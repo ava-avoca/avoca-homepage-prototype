@@ -165,3 +165,13 @@
   .visual img.photo.behind[data-s="2"] { left: 330px !important; top: 230px !important; width: 330px !important; height: 264px !important; }
   .visual img.photo[data-s="3"] { left: 191px !important; top: 300px !important; width: 560px !important; height: 281px !important; }
 }
+@media (max-width: 760px) {
+  .m-sub a { display: flex; align-items: center; gap: 14px; }
+  .m-ic { width: 22px; height: 22px; flex: none; display: grid; place-items: center; font-style: normal; color: #0072ce; }
+  .m-ic svg, .m-ic img { width: 20px; height: 20px; }
+  /* back: children vanish instantly, parents wait until they're gone */
+  .m-menu.leaving .m-sub { opacity: 0; transition: opacity .12s ease; }
+  .m-menu.leaving .m-item:not(.pick) { transition-delay: .16s; }
+  .m-menu.leaving .m-item { transition-delay: .1s; }
+}
+@media (max-width: 760px) { .m-ic img { filter: invert(27%) sepia(96%) saturate(2000%) hue-rotate(196deg) brightness(.92); } }
