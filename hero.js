@@ -177,7 +177,7 @@
         <div class="aud-stats"><span><b id="audReached">655</b> reached</span><span><b id="audReplied">0</b>% replied</span><span class="hl"><b id="audBooked">0</b> booked</span></div>
       </div>
     </div>
-    <img class="photo sc" data-s="2" src="${A}tire-tech.webp" alt="Mechanic rolling a tire" style="left:-82px;top:172px;width:280px;height:390px;object-fit:contain;object-position:bottom">
+    <img class="photo sc" data-s="2" src="${A}tire-tech.webp" alt="Mechanic rolling a tire" style="left:-124px;top:88px;width:340px;height:474px;object-fit:contain;object-position:bottom">
 
     <div class="sc panel" data-s="3" style="z-index:2;left:178px;top:96px;width:295px;height:221px">
       <div class="chart" id="chart">
