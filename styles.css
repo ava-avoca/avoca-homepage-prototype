@@ -936,3 +936,6 @@ body > .dd-list { display: block; }
 .hs2-back { border-radius: 0; width: 40px; height: 40px; top: 9px; left: -52px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); }
 .hs2-back svg { width: 14px; height: 14px; display: block; margin: auto; }
 .email-cta .hs2-back { height: 40px; }
+/* top stripe band (under the hero) matches the CTA band: 48px, 12px per stripe */
+.customers .stripes { height: 48px; display: flex; flex-direction: column; }
+.customers .stripes i { flex: 1; }
