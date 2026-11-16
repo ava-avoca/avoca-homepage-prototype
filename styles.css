@@ -932,3 +932,7 @@ body > .dd-list { display: block; }
 #heroEmailForm.open .hs2-back { opacity: 1; transform: none; pointer-events: auto; transition-delay: .35s, .35s, 0s; }
 @media (max-width: 760px) { .hs2-back { left: auto; right: 0; top: -44px; } }
 .email-cta .hs2-back { grid-column: auto; grid-row: 1; height: 34px; padding: 0; }
+/* back button: square, Font Awesome arrow, centred on the email row */
+.hs2-back { border-radius: 0; width: 40px; height: 40px; top: 9px; left: -52px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); }
+.hs2-back svg { width: 14px; height: 14px; display: block; margin: auto; }
+.email-cta .hs2-back { height: 40px; }
