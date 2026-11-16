@@ -16,7 +16,7 @@ const M_ICONS = {"HVAC": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" ari
       const eb = col.querySelector(".np-eyebrow"), ls = [...col.querySelectorAll(".np-link")];
       if (!ls.length) return;
       html += `<div class="m-group">${eb ? `<p class="m-eb">${eb.textContent.trim()}</p>` : ""}${ls.map((a) => { const t = a.textContent.trim(), img = a.querySelector(".np-ico");
-        const icon = M_ICONS[t] ? `<i class="m-ic">${M_ICONS[t]}</i>` : img ? `<i class="m-ic"><img src="${img.getAttribute("src")}" alt=""></i>` : "";
+        const icon = M_ICONS[t] ? `<i class="m-ic">${M_ICONS[t]}</i>` : img ? `<i class="m-ic"><span class="m-mask" style="-webkit-mask-image:url(${img.getAttribute("src")});mask-image:url(${img.getAttribute("src")})"></span></i>` : "";
         return `<a href="${a.getAttribute("href") || "#"}">${icon}<span>${t}</span></a>`; }).join("")}</div>`;
     });
     return html;
