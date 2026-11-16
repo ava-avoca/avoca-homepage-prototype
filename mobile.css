@@ -133,3 +133,27 @@
   .customers.bp > .cust-wrap, .cust-wrap { position: relative; left: auto; top: auto; transform: none; margin: 0 auto; }
   .customers { height: auto; }
 }
+@media (max-width: 760px) {
+  .visual { transform: none; margin-bottom: 0; }
+  /* drill-down menu */
+  .m-stage { position: relative; flex: 1; min-height: 0; }
+  .m-links { position: relative; }
+  .m-item { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 0; width: 100%;
+    font-size: 26px; font-weight: 500; letter-spacing: -.01em; color: var(--navy); padding: 16px 0; border-bottom: 1px solid rgba(13,32,79,.12);
+    transform-origin: left center; transition: opacity .3s ease, transform .5s cubic-bezier(.16,1,.3,1), font-size .45s cubic-bezier(.16,1,.3,1), border-color .3s; }
+  .m-chev { margin-left: auto; font-style: normal; font-size: 26px; opacity: .45; transition: opacity .25s; }
+  .m-back { display: grid; place-items: center; width: 0; overflow: hidden; opacity: 0; transition: width .45s cubic-bezier(.16,1,.3,1), opacity .3s ease .1s, margin .45s cubic-bezier(.16,1,.3,1); }
+  .m-back svg { width: 18px; height: 18px; flex: none; }
+  .m-menu.drill .m-item:not(.pick) { opacity: 0; pointer-events: none; }
+  .m-menu.drill .m-item.pick { transform: translateY(var(--up, 0)); font-size: 19px; border-color: transparent; }
+  .m-menu.drill .m-item.pick .m-back { width: 22px; margin-right: 10px; opacity: 1; }
+  .m-menu.drill .m-item.pick .m-chev { opacity: 0; }
+  .m-sub { position: absolute; left: 0; right: 0; top: 62px; bottom: 0; overflow-y: auto; pointer-events: none; }
+  .m-menu.drill .m-sub { pointer-events: auto; }
+  .m-group { padding: 8px 0 14px; border-top: 1px solid rgba(13,32,79,.12); }
+  .m-eb { margin: 10px 0 4px; font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: rgba(13,32,79,.5); }
+  .m-sub a { display: block; padding: 9px 0; font-size: 18px; font-weight: 500; color: var(--navy); }
+  .m-sub .m-eb, .m-sub a { opacity: 0; animation: mSub .45s cubic-bezier(.16,1,.3,1) forwards; }
+  @keyframes mSub { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+  .m-menu:not([hidden]) { overflow: hidden; }
+}

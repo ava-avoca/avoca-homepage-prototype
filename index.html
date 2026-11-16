@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="features/rings-lib.css" />
   <link rel="stylesheet" href="styles.css?v=1794853756" />
   <link rel="stylesheet" href="nav.css?v=1794853756" />
-  <link rel="stylesheet" href="mobile.css?v=2" />
+  <link rel="stylesheet" href="mobile.css?v=3" />
 </head>
 <body>
   <!-- ============ HERO ============ -->
@@ -194,9 +194,15 @@
   </section>
   <!-- mobile menu (≤ 760px) -->
   <div class="m-menu" id="mMenu" hidden>
-    <nav class="m-links">
-      <a href="#">Who We Serve</a><a href="#">Solutions</a><a href="#">Explore</a><a href="#customers-anchor">Customers</a>
-    </nav>
+    <div class="m-stage">
+      <nav class="m-links">
+        <button type="button" class="m-item" data-panel="serve"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Who We Serve</span><i class="m-chev" aria-hidden="true">›</i></button>
+        <button type="button" class="m-item" data-panel="solutions"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Solutions</span><i class="m-chev" aria-hidden="true">›</i></button>
+        <button type="button" class="m-item" data-panel="explore"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Explore</span><i class="m-chev" aria-hidden="true">›</i></button>
+        <a href="#" class="m-item m-plain"><span class="m-label">Customers</span></a>
+      </nav>
+      <div class="m-sub" aria-live="polite"></div>
+    </div>
     <div class="m-actions"><a href="#" class="m-login">Log in</a><a href="#" class="m-demo">Book a Demo</a></div>
   </div>
 
