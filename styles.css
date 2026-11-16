@@ -190,7 +190,7 @@ img { display: block; }
 .cust-wrap h2 { margin: 0; padding: 0 70px; font-size: 42px; font-weight: 500; line-height: normal; color: var(--navy); }
 .cust-row { display: flex; gap: 2px; height: 469px; }
 .feature { position: relative; width: 472px; flex: none; background: var(--blue); overflow: hidden; color: #fff; }
-.feature-texture { position: absolute; inset: 0; background: url(assets/cardboard.jpg) center / cover; mix-blend-mode: overlay; opacity: .77; }
+.feature-texture { position: absolute; inset: 0; background: url(assets/cardboard.webp) center / cover; mix-blend-mode: overlay; opacity: .77; }
 .feature-photo { position: absolute; right: 0; bottom: 0; width: 217px; height: 415.5px; }
 .feature-logo { position: absolute; left: 43px; top: 47.5px; width: 92px; height: 90px; object-fit: cover; }
 .feature-stat { position: absolute; left: 43px; bottom: 62.5px; width: 169px; display: flex; flex-direction: column; gap: 12px; font-size: 16px; font-weight: 500; }

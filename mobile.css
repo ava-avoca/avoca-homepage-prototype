@@ -157,3 +157,11 @@
   @keyframes mSub { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
   .m-menu:not([hidden]) { overflow: hidden; }
 }
+/* people pulled in beside the phone so they stay visible on narrow screens (visual canvas units) */
+@media (max-width: 760px) {
+  .visual img.photo[data-s="0"] { left: 150px !important; top: 236px !important; width: 420px !important; height: 280px !important; }
+  .visual img.photo[data-s="1"] { left: 150px !important; top: 230px !important; width: 440px !important; height: 324px !important; }
+  .visual img.photo[data-s="2"]:not(.behind) { left: 96px !important; top: 270px !important; width: 210px !important; height: 292px !important; }
+  .visual img.photo.behind[data-s="2"] { left: 250px !important; top: 230px !important; width: 330px !important; height: 264px !important; }
+  .visual img.photo[data-s="3"] { left: -20px !important; top: 300px !important; width: 560px !important; height: 281px !important; }
+}

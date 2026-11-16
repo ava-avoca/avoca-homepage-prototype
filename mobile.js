@@ -50,8 +50,9 @@
   const vis = document.querySelector(".visual"), form = document.getElementById("heroEmailForm");
   function fitPhone() {
     if (!vis || !form || !matchMedia("(max-width: 760px)").matches) { if (vis) vis.style.cssText = ""; return; }
-    const w = form.getBoundingClientRect().width, s = w / 349.6;
-    vis.style.transform = `translateX(${-153.7 * s}px) scale(${s})`;
+    // phone a bit narrower than the field and centred, so the people beside it stay in frame (visible ≈ x 110–547)
+    const w = form.getBoundingClientRect().width, s = (w * 0.8) / 349.6;
+    vis.style.transform = `translateX(${w * 0.1 - 153.7 * s}px) scale(${s})`;
     vis.style.marginBottom = `${562 * (s - 1)}px`;
   }
   addEventListener("resize", fitPhone); fitPhone(); setTimeout(fitPhone, 300);

@@ -45,7 +45,7 @@
   // ---------- header chips: 5 per scene, [x, width, bg, face]; face null = hidden ----------
   const GREY = "rgba(217,217,217,.3)", CREAM = "#f5f2ec";
   const FACES = {
-    joseph: `<img class="cover" src="${A}avatar.png" alt="">`,
+    joseph: `<img class="cover" src="${A}avatar.webp" alt="">`,
     // Apple SF Symbols from the Figma (phone.down.circle.fill / phone.circle.fill)
     decline: `<img class="sf" src="${A}phone-decline.svg" width="52" height="51" alt="Decline">`,
     accept: `<img class="sf" src="${A}phone-accept.svg" width="51" height="51" alt="Accept">`,
@@ -61,11 +61,11 @@
     // mailbox (FA's is Pro-only): drawn to match FA regular weight
     stepMail: `<div class="step-pill"><svg class="fa" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="44" stroke-linejoin="round" stroke-linecap="round"><path d="M144 112h224a112 112 0 0 1 112 112v176H32V224a112 112 0 0 1 112-112z"/><path d="M144 112a112 112 0 0 1 112 112v176"/><path d="M336 256V176h64"/></svg></div>`,
     campaign: `<div class="camp-pill"><small>${I_USERS}<span>Rehash Campaign · pulled from your CRM</span></small><b>655 Declined Services</b></div>`,
-    acme: `<img src="${A}acme.png" width="63" height="23.6" style="margin-left:-6px" alt="ACME">`,
-    av1: `<img class="cover" src="${A}av1.png" alt="">`,
-    av2: `<img class="cover" src="${A}av2.png" alt="">`,
-    av3: `<img class="cover" src="${A}av3.png" alt="">`,
-    av4: `<img class="cover" src="${A}av4.png" alt="">`,
+    acme: `<img src="${A}acme.webp" width="63" height="23.6" style="margin-left:-6px" alt="ACME">`,
+    av1: `<img class="cover" src="${A}av1.webp" alt="">`,
+    av2: `<img class="cover" src="${A}av2.webp" alt="">`,
+    av3: `<img class="cover" src="${A}av3.webp" alt="">`,
+    av4: `<img class="cover" src="${A}av4.webp" alt="">`,
   };
   const CHIPS = [
     [[5, 52, "#fff", "joseph"], [65, 51, GREY, null], [192, 52, "#F35242", "decline"], [252, 51, "#57D76A", "accept"], [252, 51, GREY, null]],
@@ -157,7 +157,7 @@
   // ---------- build DOM ----------
   const vis = document.getElementById("visual");
   vis.innerHTML = `
-    <img class="photo behind sc" data-s="2" src="${A}lift.png" alt="" style="left:239px;top:157px;width:461px;height:368px;object-fit:cover">
+    <img class="photo behind sc" data-s="2" src="${A}lift.webp" alt="" style="left:239px;top:157px;width:461px;height:368px;object-fit:cover">
     <div class="v-glass" id="glass"></div>
     <div class="v-frame" id="frame"></div>
 
@@ -165,10 +165,10 @@
       <div class="t-head"><span class="t-who" id="who"><span class="t-speaker" id="speaker"></span></span><span class="eq">${"<i></i>".repeat(4)}</span></div>
       <div class="t-lines" id="lines"></div>
     </div>
-    <img class="photo sc" data-s="0" src="${A}techs.png" alt="HVAC technicians servicing an outdoor unit" style="left:231px;top:208px;width:565px;height:377px;object-fit:cover;scale:-1 1">
+    <img class="photo sc" data-s="0" src="${A}techs.webp" alt="HVAC technicians servicing an outdoor unit" style="left:231px;top:208px;width:565px;height:377px;object-fit:cover;scale:-1 1">
 
     <div class="sc panel" data-s="1" style="z-index:2;left:178px;top:96px;width:295px;height:242px"><div class="sms-view"><div class="sms" id="sms"></div></div></div>
-    <img class="photo sc" data-s="1" src="${A}propane-tech.png" alt="Propane technician" style="left:170px;top:75px;width:684px;height:504px">
+    <img class="photo sc" data-s="1" src="${A}propane-tech.webp" alt="Propane technician" style="left:170px;top:75px;width:684px;height:504px">
 
     <div class="sc panel" data-s="2" style="z-index:2;left:174px;top:93.72px;width:303px;height:248.56px">
       <div class="aud-wrap" id="audWrap">
@@ -177,7 +177,7 @@
         <div class="aud-stats"><span><b id="audReached">655</b> reached</span><span><b id="audReplied">0</b>% replied</span><span class="hl"><b id="audBooked">0</b> booked</span></div>
       </div>
     </div>
-    <img class="photo sc" data-s="2" src="${A}tire-tech.png" alt="Mechanic rolling a tire" style="left:-82px;top:172px;width:280px;height:390px;object-fit:contain;object-position:bottom">
+    <img class="photo sc" data-s="2" src="${A}tire-tech.webp" alt="Mechanic rolling a tire" style="left:-82px;top:172px;width:280px;height:390px;object-fit:contain;object-position:bottom">
 
     <div class="sc panel" data-s="3" style="z-index:2;left:178px;top:96px;width:295px;height:221px">
       <div class="chart" id="chart">
@@ -188,7 +188,7 @@
         <div class="vals">${CHART.vals.map(([v, m], i) => `<div style="transition-delay:${0.4 + i * 0.25}s"><b>${v}</b><span>${m}</span></div>`).join("")}</div>
       </div>
     </div>
-    <img class="photo sc fade-r" data-s="3" src="${A}roofer-lg.png" alt="Roofer installing shingles" style="left:44px;top:149px;width:869px;height:436px">
+    <img class="photo sc fade-r" data-s="3" src="${A}roofer-lg.webp" alt="Roofer installing shingles" style="left:44px;top:149px;width:869px;height:436px">
     <div class="job-card" id="job" style="left:167px;top:361px;width:323.96px">
       <div class="jc-main">
       <div class="job-status">
@@ -397,7 +397,9 @@
   }
 
   // ---------- stage 4: the job card expands into Avoca's AI panel ----------
-  const AI_BOX = { left: 124.5, top: 358, width: 409 }, JOB_BOX = { left: 167, top: 361, width: 323.96 };
+  const AI_BOX_D = { left: 124.5, top: 358, width: 409 }, JOB_BOX = { left: 167, top: 361, width: 323.96 };
+  const MOB = matchMedia("(max-width: 760px)");
+  const AI_BOX = new Proxy({}, { get: (_, k) => (MOB.matches ? { left: 128, top: 358, width: 401 } : AI_BOX_D)[k], ownKeys: () => ["left", "top", "width"], getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }) });
   const px = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v + "px"]));
   function enterAI() {
     const ai = $("jcAi");
@@ -686,6 +688,6 @@
     vAt(holdFor(i) + (D / SPEED), () => { if (!window.avocaHeroHold) go((i + 1) % TABS.length); }); // hold = demo form open: finish this stage, then stay
   }
 
-  const loaded = document.readyState === "complete" ? Promise.resolve() : new Promise((r) => addEventListener("load", r, { once: true }));
+  const loaded = document.readyState !== "loading" ? Promise.resolve() : new Promise((r) => addEventListener("DOMContentLoaded", r, { once: true })); // don't wait for below-fold images
   Promise.all([loaded, document.fonts ? document.fonts.ready : null]).then(() => go(0));
 })();
