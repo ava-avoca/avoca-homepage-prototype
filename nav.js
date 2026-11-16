@@ -1,0 +1,153 @@
+/* Mega-menu nav (Planhat-style).
+ * Hover/focus/click opens; leaving the bar + menu content closes almost immediately;
+ * Escape and clicks outside close. Items fade in staggered, top-to-bottom per column.
+ */
+(() => {
+  const nav = document.getElementById("siteNav");
+  if (!nav) return;
+  const bar = nav.querySelector(".nav-bar");
+  const zone = nav.querySelector(".nav-panels");
+  const triggers = [...nav.querySelectorAll(".nav-trigger")];
+  const panels = [...nav.querySelectorAll(".nav-panel")];
+  const hero = nav.closest(".hero");
+  const narrow = matchMedia("(max-width: 1180px)");
+  const CLOSE_DELAY = 110;
+
+  // Panels stay in the layout so they can transition; visibility/inert handle hiding.
+  panels.forEach((p) => {
+    p.removeAttribute("hidden");
+    p.setAttribute("aria-hidden", "true");
+    p.inert = true;
+  });
+
+  // ---- stagger indexes: each column animates top-to-bottom in parallel ----
+  const mark = (el, i) => { el.classList.add("np-st"); el.style.setProperty("--i", i); };
+  panels.forEach((p) => {
+    p.querySelectorAll(".np-eyebrow").forEach((e) => mark(e, 0));
+    p.querySelectorAll(".np-list").forEach((list) =>
+      [...list.children].forEach((a, k) => mark(a, k + 1)));
+    p.querySelectorAll(".np-grid").forEach((grid) =>
+      [...grid.children].forEach((a, k) => mark(a, Math.floor(k / 2) + 1 + (k % 2) * 0.5)));
+    p.querySelectorAll(".np-spot-label, .np-spot-title").forEach((e) => mark(e, 0));
+    p.querySelectorAll(".np-spot-body").forEach((e) => mark(e, 0.5));
+    p.querySelectorAll(".np-spot-img").forEach((e) => mark(e, 1));
+    p.querySelectorAll(".np-about").forEach((e) => mark(e, 0));
+    // waterfall: each column starts a beat after the one to its left
+    const cols = [...p.querySelectorAll(".np-col, .np-sub, .np-about")].filter((c) => !c.querySelector(".np-sub"));
+    cols.sort((a, b) => parseFloat(getComputedStyle(a).left || 0) - parseFloat(getComputedStyle(b).left || 0));
+    p.querySelectorAll(".np-st").forEach((el) => {
+      const col = el.closest(".np-sub") || el.closest(".np-col") || el.closest(".np-about") || el;
+      let c = Math.max(0, cols.indexOf(col));
+      if (el.parentElement && el.parentElement.classList.contains("np-grid")) c += [...el.parentElement.children].indexOf(el) % 2;
+      el.style.setProperty("--c", c);
+    });
+  });
+
+  // ---- scrim covering whatever is visible below the hero ----
+  const scrim = document.createElement("div");
+  scrim.className = "nav-scrim";
+  scrim.setAttribute("aria-hidden", "true");
+  document.body.appendChild(scrim);
+  const clipScrim = () => {
+    const bottom = hero ? Math.max(0, Math.round(hero.getBoundingClientRect().bottom)) : 0;
+    scrim.style.clipPath = `inset(${bottom}px 0 0 0)`;
+  };
+
+  let current = null;
+  let closeTimer = 0;
+  let openedAt = 0;
+
+  function open(key) {
+    if (narrow.matches) return;
+    clearTimeout(closeTimer);
+    if (current === key) return;
+    current = key;
+    openedAt = performance.now();
+    clipScrim();
+    nav.classList.add("open");
+    scrim.classList.add("open");
+    nav.dataset.open = key;
+    triggers.forEach((t) => t.setAttribute("aria-expanded", String(t.dataset.menu === key)));
+    panels.forEach((p) => {
+      const on = p.dataset.panel === key;
+      p.classList.toggle("active", on);
+      p.setAttribute("aria-hidden", String(!on));
+      p.inert = !on;
+    });
+  }
+
+  function close() {
+    clearTimeout(closeTimer);
+    if (!current) return;
+    current = null;
+    nav.classList.remove("open");
+    scrim.classList.remove("open");
+    delete nav.dataset.open;
+    triggers.forEach((t) => t.setAttribute("aria-expanded", "false"));
+    panels.forEach((p) => {
+      p.classList.remove("active");
+      p.setAttribute("aria-hidden", "true");
+      p.inert = true;
+    });
+  }
+
+  const scheduleClose = () => {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(close, CLOSE_DELAY);
+  };
+
+  triggers.forEach((t) => {
+    const key = t.dataset.menu;
+    t.addEventListener("mouseenter", () => open(key));
+    t.addEventListener("focus", () => open(key));
+    t.addEventListener("click", (e) => {
+      e.preventDefault();
+      // Hover/focus already opened it; a deliberate click on the open trigger closes it.
+      if (current === key && performance.now() - openedAt > 400) close();
+      else open(key);
+    });
+  });
+
+  // Customers link: hovering it while a menu is open closes the menu (no dropdown there).
+  nav.querySelector(".nav-customers")?.addEventListener("mouseenter", () => current && scheduleClose());
+
+  // Leaving the bar + menu content (including onto the dark overlay) closes.
+  [bar, zone].forEach((el) => {
+    el.addEventListener("mouseenter", () => clearTimeout(closeTimer));
+    el.addEventListener("mouseleave", (e) => {
+      if (bar.contains(e.relatedTarget) || zone.contains(e.relatedTarget)) return;
+      scheduleClose();
+    });
+  });
+
+  nav.querySelector(".nav-backdrop").addEventListener("click", close);
+  scrim.addEventListener("click", close);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !current) return;
+    const t = triggers.find((x) => x.dataset.menu === current);
+    close();
+    t && t.focus({ preventScroll: true });
+    close(); // focusing the trigger re-opens it; keep it closed
+  });
+
+  document.addEventListener("pointerdown", (e) => {
+    if (current && !bar.contains(e.target) && !zone.contains(e.target)) close();
+  });
+
+  nav.addEventListener("focusout", (e) => {
+    if (!nav.contains(e.relatedTarget)) scheduleClose();
+  });
+
+  addEventListener("scroll", () => current && clipScrim(), { passive: true });
+  addEventListener("resize", () => current && clipScrim());
+  narrow.addEventListener("change", () => narrow.matches && close());
+})();
+
+// mark the nav once it has been opened, so closing can play the fade-swap (but page load doesn't)
+(() => {
+  const nav = document.querySelector(".nav");
+  if (!nav) return;
+  new MutationObserver(() => { if (nav.classList.contains("open") && !nav.classList.contains("was-open")) nav.classList.add("was-open"); })
+    .observe(nav, { attributes: true, attributeFilter: ["class"] });
+})();

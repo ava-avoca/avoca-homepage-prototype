@@ -1,0 +1,691 @@
+/* Avoca hero carousel — 4 scenes sharing a phone frame, a glass panel and a header row
+ * of "chips" (circles/pills) that morph position, width, color and content between scenes.
+ * ?speed=0.5 slows everything down for timing review.
+ */
+(() => {
+  const A = "assets/";
+  const SPEED = Math.max(0.1, parseFloat(new URLSearchParams(location.search).get("speed")) || 1);
+  const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- icons: Font Awesome 7 Utility ----------
+  // Paste Avoca's Font Awesome Pro kit ID here (kit.fontawesome.com/<ID>.js). Until then the
+  // inline SVG fallbacks render, so the page still works without the kit.
+  const FA_KIT = "";
+  const FA_STYLE = "fa-utility fa-semibold";
+  if (FA_KIT) {
+    const k = document.createElement("script");
+    k.src = `https://kit.fontawesome.com/${FA_KIT}.js`; k.crossOrigin = "anonymous";
+    document.head.appendChild(k);
+  }
+  const fa = (name, fallback, cls = "") => (FA_KIT ? `<i class="${FA_STYLE} fa-${name} ${cls}" aria-hidden="true"></i>` : fallback);
+  const PHONE = '<svg class="glyph" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg>';
+  const HANGUP = PHONE.replace('class="glyph"', 'class="glyph" style="rotate:135deg"');
+  const USERS = '<svg viewBox="0 0 20 16"><path fill="currentColor" d="M7 8a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm-2.5 1.2A4.5 4.5 0 0 0 0 13.7V15h14v-1.3a4.5 4.5 0 0 0-4.5-4.5zM14.5 8a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6zm.8 1.2h-1a5.6 5.6 0 0 1 1.7 4.5V15H20v-1.4a4.4 4.4 0 0 0-4.7-4.4z"/></svg>';
+  const ICON_SVG = {
+    redo: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1"/><path d="M13.5 2.5v3.2h-3.2"/></svg>',
+    megaphone: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 6.5h2.5L11 3v10L4.5 9.5H2z"/><path d="M4.5 9.5l1 4h2l-.8-3.2M13.5 6.5v3"/></svg>',
+    mailbox: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4.5 4h7a3 3 0 0 1 3 3v5h-13V7a3 3 0 0 1 3-3z"/><path d="M4.5 4a3 3 0 0 1 3 3v5M10 7h2.5"/></svg>',
+  };
+
+  const ICON = {
+    redo: fa("arrow-rotate-right", ICON_SVG.redo),
+    megaphone: fa("megaphone", ICON_SVG.megaphone),
+    mailbox: fa("mailbox", ICON_SVG.mailbox),
+  };
+  const I_USERS = fa("users", USERS);
+  const I_PHONE = fa("phone", PHONE, "glyph");
+  const I_HANGUP = fa("phone-hangup", HANGUP, "glyph");
+  const I_TEXT = fa("message-arrow-up-right", '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v8a1.5 1.5 0 0 1-1.5 1.5H8l-4 3v-3h0A1 1 0 0 1 3 13z"/><path d="M8 10.5l4-4M8.8 6.5H12v3.2" stroke-linecap="round"/></svg>');
+  const I_CALL = fa("phone-arrow-up-right", '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M4 3.5h3l1.5 3.5-2 1.3a9 9 0 0 0 5.2 5.2l1.3-2 3.5 1.5v3a1.5 1.5 0 0 1-1.6 1.5A14 14 0 0 1 2.5 5.1 1.5 1.5 0 0 1 4 3.5z"/><path d="M12 8l5-5M13.5 3H17v3.5" stroke-linecap="round"/></svg>');
+  const I_MAIL = fa("mailbox", '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 5h8.5A3.5 3.5 0 0 1 18 8.5V15H2V9a4 4 0 0 1 4-4z"/><path d="M6 5a4 4 0 0 1 4 4v6M12.5 9H15"/></svg>');
+  const I_CHECK = fa("square-check", `<img src="${A}check.svg" width="15" height="15" alt="">`, "i-check");
+  const I_PROBLEM = fa("triangle-exclamation", `<img src="${A}icon-problem.svg" width="14" height="14" alt="">`, "i-muted");
+  const I_APPT = fa("calendar", `<img src="${A}icon-appt.svg" width="14" height="14" alt="">`, "i-muted");
+
+  // ---------- header chips: 5 per scene, [x, width, bg, face]; face null = hidden ----------
+  const GREY = "rgba(217,217,217,.3)", CREAM = "#f5f2ec";
+  const FACES = {
+    joseph: `<img class="cover" src="${A}avatar.png" alt="">`,
+    // Apple SF Symbols from the Figma (phone.down.circle.fill / phone.circle.fill)
+    decline: `<img class="sf" src="${A}phone-decline.svg" width="52" height="51" alt="Decline">`,
+    accept: `<img class="sf" src="${A}phone-accept.svg" width="51" height="51" alt="Accept">`,
+    google: `<img src="${A}google.svg" width="105" height="32" alt="Google">`,
+    yelp: `<img src="${A}src-1.svg" width="51" height="51" alt="Yelp">`,
+    thumbtack: `<img src="${A}src-2.svg" width="51" height="51" alt="Thumbtack">`,
+    angi: `<img src="${A}src-3.svg" width="51" height="51" alt="Angi">`,
+    avocaSpin: `<img class="spin" src="${A}avoca-spin.svg" width="32" height="31" alt="Avoca">`,
+    rehash: `<div class="rehash-pill"><img class="spin" src="${A}avoca-spin-blue.svg" width="26" height="26" alt="Avoca"><b>Rehash</b></div>`,
+    // Font Awesome 7 (message / phone / envelope), inlined as SVG
+    stepText: `<div class="step-pill"><svg class="fa" viewBox="0 0 512 512"><path fill="currentColor" d="M203.7 512.9s0 0 0 0l-37.8 26.7c-7.3 5.2-16.9 5.8-24.9 1.7S128 529 128 520l0-72-32 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l320 0c53 0 96 43 96 96l0 224c0 53-43 96-96 96l-120.4 0-91.9 64.9zm64.3-104.1c8.1-5.7 17.8-8.8 27.7-8.8L416 400c26.5 0 48-21.5 48-48l0-224c0-26.5-21.5-48-48-48L96 80c-26.5 0-48 21.5-48 48l0 224c0 26.5 21.5 48 48 48l56 0c10.4 0 19.3 6.6 22.6 15.9 .9 2.5 1.4 5.2 1.4 8.1l0 49.7c32.7-23.1 63.3-44.7 91.9-64.9z"/></svg></div>`,
+    stepCall: `<div class="step-pill"><svg class="fa" viewBox="0 0 512 512"><path fill="currentColor" d="M160.2 25C152.3 6.1 131.7-3.9 112.1 1.4l-5.5 1.5c-64.6 17.6-119.8 80.2-103.7 156.4 37.1 175 174.8 312.7 349.8 349.8 76.3 16.2 138.8-39.1 156.4-103.7l1.5-5.5c5.4-19.7-4.7-40.3-23.5-48.1l-97.3-40.5c-16.5-6.9-35.6-2.1-47 11.8l-38.6 47.2C233.9 335.4 177.3 277 144.8 205.3L189 169.3c13.9-11.3 18.6-30.4 11.8-47L160.2 25z"/></svg></div>`,
+    // mailbox (FA's is Pro-only): drawn to match FA regular weight
+    stepMail: `<div class="step-pill"><svg class="fa" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="44" stroke-linejoin="round" stroke-linecap="round"><path d="M144 112h224a112 112 0 0 1 112 112v176H32V224a112 112 0 0 1 112-112z"/><path d="M144 112a112 112 0 0 1 112 112v176"/><path d="M336 256V176h64"/></svg></div>`,
+    campaign: `<div class="camp-pill"><small>${I_USERS}<span>Rehash Campaign · pulled from your CRM</span></small><b>655 Declined Services</b></div>`,
+    acme: `<img src="${A}acme.png" width="63" height="23.6" style="margin-left:-6px" alt="ACME">`,
+    av1: `<img class="cover" src="${A}av1.png" alt="">`,
+    av2: `<img class="cover" src="${A}av2.png" alt="">`,
+    av3: `<img class="cover" src="${A}av3.png" alt="">`,
+    av4: `<img class="cover" src="${A}av4.png" alt="">`,
+  };
+  const CHIPS = [
+    [[5, 52, "#fff", "joseph"], [65, 51, GREY, null], [192, 52, "#F35242", "decline"], [252, 51, "#57D76A", "accept"], [252, 51, GREY, null]],
+    [[0, 137.7, "#fff", "google"], [141.7, 51.1, GREY, "yelp"], [196.8, 51.1, GREY, "thumbtack"], [251.9, 51.1, GREY, "angi"], [251.9, 51.1, GREY, null]],
+    [[0, 137.7, "#fff", "rehash"], [141.7, 51.1, "#fff", "stepText"], [196.8, 51.1, GREY, "stepCall"], [251.9, 51.1, GREY, "stepMail"], [251.9, 51.1, GREY, null]],
+    [[3.8, 112, "#fff", "acme"], [142.9, 51.1, GREY, "av1"], [177.9, 51.1, GREY, "av2"], [212.9, 51.1, GREY, "av3"], [247.9, 51.1, GREY, "av4"]],
+  ];
+  const GLASS = [
+    [174, 93.72, 303, 248.56, 14.38],
+    [178, 96, 295, 242, 14],
+    [174, 93.72, 303, 248.56, 14.38],
+    [178, 96, 295, 221, 14],
+  ];
+  const FRAME_OPACITY = [1, 1, 0.3, 1];
+
+  // ---------- scene content ----------
+  const TRANSCRIPT = [
+    ["c", "My AC just died. It's 18 years old, so I think it's time for a new one."],
+    ["a", "Sorry about that, Joseph! A comfort advisor can come quote a new system. How does 8–10 AM tomorrow work?"],
+    ["c", "Tomorrow at 8 is perfect."],
+    ["a", "You're booked ✓ Tomorrow, 8–10 AM. We'll text you when we're on the way."],
+  ];
+  const SMS = [
+    ["a", "Hi Mark! Got your propane request. Running low?", 300],
+    ["me", "Yeah.. basically empty.<br>Would you be able to bring someone over right away?", 1450],
+    ["a", "How’s 8-10am looking for you?", 2800],
+  ];
+  // Rehash funnel: people who book, reply or opt out drop off before the next touch.
+  const AUD = (() => {
+    const COLS = 18, ROWS = 8, n = COLS * ROWS;
+    let seed = 11; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+    const order = [...Array(n).keys()].sort(() => rnd() - 0.5);
+    const roles = Array(n).fill("");
+    // per touch: [booked, dropped]  → 8 booked total; ~35% gone by the end (replied, booked elsewhere, opted out)
+    [[3, 26], [3, 12], [2, 9]].reduce((p, [b, d], k) => {
+      order.slice(p, p + b).forEach((i) => (roles[i] = "b" + (k + 1)));
+      order.slice(p + b, p + b + d).forEach((i) => (roles[i] = "d" + (k + 1)));
+      return p + b + d;
+    }, 0);
+    return { COLS, ROWS, roles };
+  })();
+  const TOUCHES = [
+    { day: 1, name: "Outbound Text", reached: 655, replied: 13, booked: 3, total: 1980 },
+    { day: 3, name: "AI Call", reached: 524, replied: 20, booked: 6, total: 3940 },
+    { day: 10, name: "Direct Mail", reached: 471, replied: 24, booked: 8, total: 5240 },
+  ];
+  const FLOW = [[I_TEXT, "Outbound Text", "Day 1", 655], [I_CALL, "AI Call", "Day 3", 524], [I_MAIL, "Direct Mail", "Day 10", 471]];
+  const SUGGEST = [["redo", "Rehash campaign", 5203], ["megaphone", "Upsell Opportunities", 12450], ["mailbox", "Build a Direct Mail campaign", 8293]];
+  const CHART = { dots: [[36, 73], [87, 82], [139, 116], [190, 100], [241, 141]], vals: [[102, "Jun"], [99, "Jul"], [91, "Aug"], [95, "Sep"], [83, "Oct"]], guides: [82, 119, 156] };
+  const TABS = ["Answer Every Call", "Respond Instantly", "Custom Campaigns", "Proactive Response"];
+  // headline ending per stage: "Growth lives in …"
+  const HEADS = ["every call", "every lead", "every opportunity", "your team"];
+  // The booked job is one persistent card; these values flip in at the end of each stage.
+  const JOBS = [
+    { id: "#48213", problem: "Broken Unit", appt: "Tomorrow, 8–10 AM", amount: 8495, label: "HVAC replacement",
+      pre: { status: "live", appt: "Scheduling…" } },
+    { id: "#48214", problem: "Out of propane", appt: "Today, 8–10 AM", amount: 1071, label: "Propane fill, 400 gal",
+      pre: { status: "texting", appt: "Pending" } },
+    // campaign card: top = jobs booked so far, bottom = campaign revenue total (both climb per touch)
+    { id: "Rehash", l1: "Declined services", problem: "655", l2: "Replied", appt: "24%", amount: 5240, label: "Campaign total",
+      statusText: "8 Jobs Booked", pre: { status: "live", statusText: "Running", appt: "0%", amount: 0 } },
+    { id: "#48216", problem: "Aging roof", appt: "Mon, 9–11 AM", amount: 14250, label: "Roof replacement",
+      pre: { status: "outreach", appt: "Pending" } },
+  ];
+
+  // ---------- timing (ms at speed 1) ----------
+  // Each stage: header morphs → glass-box animation (MID ms) → job card updates → hold → next.
+  const T = { ring: 800, firstLine: 900, wordStagger: 30, holdPerWord: 100, holdMin: 850, gap: 160, roll: 1500, hold: 3000 };
+  const P0 = (() => {
+    let t = T.firstLine;
+    const lines = TRANSCRIPT.map(([who, text]) => {
+      const words = text.split(/\s+/).length;
+      const item = { who, text, at: t };
+      t += words * T.wordStagger + 250 + Math.max(T.holdMin, words * T.holdPerWord) + T.gap;
+      return item;
+    });
+    return { lines, end: t - T.gap };
+  })();
+  const MID = [P0.end, 3300, 6900, 4900];
+  // each stage ends 0.75s after its last motion: the job number finishing its roll (stages 1–3),
+  // or the "Rehash campaign live" title flip (stage 4, which has no job card roll)
+  // pause after each stage's last motion before moving on: 0.5s after the call, 1s after the others
+  const END_PAUSE = [500, 1000, 1000, 1000], LAST_DIGIT = 300;
+  // call stage: the job card only flips to Booked (no number roll), so move on right after the last line + that flip
+  const lastLine = P0.lines[P0.lines.length - 1];
+  const CALL_END = lastLine.at + lastLine.text.split(/\s+/).length * T.wordStagger + 600;
+  const stageLength = (i) => (i === 0 ? CALL_END - 250 : i === 3 ? 5100 + 550 : MID[i] + 250 + T.roll + LAST_DIGIT) + END_PAUSE[i];
+
+  // ---------- build DOM ----------
+  const vis = document.getElementById("visual");
+  vis.innerHTML = `
+    <img class="photo behind sc" data-s="2" src="${A}lift.png" alt="" style="left:239px;top:157px;width:461px;height:368px;object-fit:cover">
+    <div class="v-glass" id="glass"></div>
+    <div class="v-frame" id="frame"></div>
+
+    <div class="sc panel" data-s="0" id="p0" style="z-index:2;left:174px;top:93.72px;width:303px;height:248.56px">
+      <div class="t-head"><span class="t-who" id="who"><span class="t-speaker" id="speaker"></span></span><span class="eq">${"<i></i>".repeat(4)}</span></div>
+      <div class="t-lines" id="lines"></div>
+    </div>
+    <img class="photo sc" data-s="0" src="${A}techs.png" alt="HVAC technicians servicing an outdoor unit" style="left:231px;top:208px;width:565px;height:377px;object-fit:cover;scale:-1 1">
+
+    <div class="sc panel" data-s="1" style="z-index:2;left:178px;top:96px;width:295px;height:242px"><div class="sms-view"><div class="sms" id="sms"></div></div></div>
+    <img class="photo sc" data-s="1" src="${A}propane-tech.png" alt="Propane technician" style="left:170px;top:75px;width:684px;height:504px">
+
+    <div class="sc panel" data-s="2" style="z-index:2;left:174px;top:93.72px;width:303px;height:248.56px">
+      <div class="aud-wrap" id="audWrap">
+        <div class="aud-head"><span class="aud-day">Day <span class="flip" id="audDay"><span>1</span></span></span><span class="aud-step flip" id="audStep"><span>Outbound Text</span></span></div>
+        <div class="aud" id="aud" style="--cols:${AUD.COLS}">${AUD.roles.map((r, i) => `<i class="dot" data-r="${r}" style="--d:${(i % AUD.COLS) * 26 + Math.floor(i / AUD.COLS) * 14}ms"></i>`).join("")}</div>
+        <div class="aud-stats"><span><b id="audReached">655</b> reached</span><span><b id="audReplied">0</b>% replied</span><span class="hl"><b id="audBooked">0</b> booked</span></div>
+      </div>
+    </div>
+    <img class="photo sc" data-s="2" src="${A}tire-tech.png" alt="Mechanic rolling a tire" style="left:-82px;top:172px;width:280px;height:390px;object-fit:contain;object-position:bottom">
+
+    <div class="sc panel" data-s="3" style="z-index:2;left:178px;top:96px;width:295px;height:221px">
+      <div class="chart" id="chart">
+        <p class="ttl">Job board activity</p><p class="sub">Decreasing</p><div class="badge">LOW</div>
+        ${CHART.guides.map((y) => `<div class="guide" style="top:${y}px"></div>`).join("")}
+        <svg class="line" viewBox="0 0 207.5 71" fill="none"><path d="M1.5 1.5L52.5 10.5L104.5 45L155.5 28.5L206 69.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        ${CHART.dots.map(([x, y], i) => `<div class="dot" style="left:${x}px;top:${y}px;transition-delay:${0.35 + i * 0.25}s"></div>`).join("")}
+        <div class="vals">${CHART.vals.map(([v, m], i) => `<div style="transition-delay:${0.4 + i * 0.25}s"><b>${v}</b><span>${m}</span></div>`).join("")}</div>
+      </div>
+    </div>
+    <img class="photo sc fade-r" data-s="3" src="${A}roofer-lg.png" alt="Roofer installing shingles" style="left:44px;top:149px;width:869px;height:436px">
+    <div class="job-card" id="job" style="left:167px;top:361px;width:323.96px">
+      <div class="jc-main">
+      <div class="job-status">
+        <span class="booked" id="status"><span class="st-ico">${I_CHECK}<i class="st-dot"></i></span><span class="flip" data-f="status"></span></span>
+        <span class="job-id"><span class="flip" data-f="id"></span></span>
+      </div>
+      <div class="job-details">
+        <div class="row"><span class="lbl">${I_PROBLEM}<span class="flip" data-f="l1"></span></span><span class="val"><span class="flip" data-f="problem"></span></span></div>
+        <div class="row"><span class="lbl">${I_APPT}<span class="flip" data-f="l2"></span></span><span class="val"><span class="flip" data-f="appt"></span></span></div>
+      </div>
+      <div class="divider"></div>
+      <div class="estimate"><span class="amount" id="amount"></span><span class="amount-label"><span class="flip" data-f="label"></span></span></div>
+      </div>
+      <div class="jc-ai" id="jcAi">
+        <div class="hd" id="aiHd"><span class="ai-ico"><img class="ai-logo" src="${A}logo-navy.svg" width="18" height="17" alt=""><span class="ai-grid"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i></span></span><span class="flip" id="aiTitle"></span></div>
+        <div class="rows"><div class="rows-in">${SUGGEST.map(([ic, l, n]) => `<div class="r"><span class="l">${ICON[ic]}${l}</span><span class="n">${I_USERS}<span data-n="${n}">0</span></span></div>`).join("")}</div></div>
+      </div>
+    </div>
+
+    <div class="bk-stack" id="bkStack" style="left:167px;width:323.96px;top:430px"></div>
+    <div class="v-head" id="head">${'<div class="chip hidden"></div>'.repeat(5)}</div>
+    <div class="v-caller hidden" id="caller"><span class="channel" id="channel">mobile</span><span class="name">Joseph Smith</span></div>
+  `;
+
+  const $ = (id) => document.getElementById(id);
+  const chips = [...$("head").children];
+  const glass = $("glass"), frame = $("frame"), caller = $("caller");
+  const sceneEls = (i) => vis.querySelectorAll(`.sc[data-s="${i}"]`);
+
+  // ---------- scheduler on a pausable clock ----------
+  // vNow only advances while the page isn't paused (e.g. the nav menu is open), so timers and tweens freeze in place.
+  let timers = [], rafs = [], current = -1, vNow = 0, vLast = performance.now(), PAUSED = false;
+  const vAt = (ms, fn, every = 0) => { const t = { due: vNow + ms, fn, every }; timers.push(t); return t; };
+  const at = (ms, fn) => vAt(REDUCED ? 0 : ms / SPEED, fn);
+  const every = (ms, fn) => vAt(ms / SPEED, fn, ms / SPEED);
+  (function clock(now) {
+    if (!PAUSED) vNow += now - vLast;
+    vLast = now;
+    if (!PAUSED) for (const t of timers.slice()) {
+      if (t.dead || vNow < t.due) continue;
+      if (t.every) t.due += t.every; else { t.dead = true; timers.splice(timers.indexOf(t), 1); }
+      t.fn();
+    }
+    requestAnimationFrame(clock);
+  })(performance.now());
+  addEventListener("avoca:pause", (e) => { PAUSED = e.detail; });
+  function clearAll() {
+    timers.forEach((t) => (t.dead = true));
+    rafs.forEach(cancelAnimationFrame);
+    timers = []; rafs = [];
+  }
+  function tween(dur, fn, done) {
+    if (REDUCED) { fn(1); if (done) done(); return; }
+    const t0 = vNow, d = dur / SPEED;
+    const tick = () => {
+      const x = Math.min(1, (vNow - t0) / d);
+      fn(x);
+      if (x < 1) rafs.push(requestAnimationFrame(tick)); else if (done) done();
+    };
+    rafs.push(requestAnimationFrame(tick));
+  }
+  const easeOut = (x) => 1 - Math.pow(1 - x, 4);
+  const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
+  const num = (n) => Math.round(n).toLocaleString("en-US");
+
+  // ---------- chips ----------
+  // Three beats so nothing glitches: 1) every face that's changing fades out completely,
+  // 2) the empty chips morph position / width / colour, 3) new faces fade in as the shapes settle.
+  const CHIP_FADE = 200, CHIP_IN = 480;
+  function setChips(i, animate) {
+    const smooth = animate && !REDUCED;
+    const next = CHIPS[i];
+    // beat 1: fade out outgoing content
+    chips.forEach((c, j) => {
+      c.classList.remove("ringing", "ping", "lit", "done");
+      if (c.dataset.face !== (next[j][3] || "")) c.querySelectorAll(".face").forEach((f) => f.classList.add("out"));
+    });
+    const morph = () => next.forEach(([x, w, bg, face], j) => {
+      const c = chips[j];
+      const go = () => {
+        Object.assign(c.style, { left: x + "px", width: w + "px", backgroundColor: bg });
+        c.classList.toggle("hidden", !face);
+        if (c.dataset.face === (face || "")) return;
+        c.querySelectorAll(".face").forEach((f) => f.remove());
+        c.dataset.face = face || "";
+        if (!face) return;
+        const f = document.createElement("div");
+        f.className = "face";
+        f.innerHTML = FACES[face];
+        f.style.animationDelay = smooth ? `${CHIP_IN / SPEED}ms` : "0ms"; // beat 3
+        c.appendChild(f);
+      };
+      if (smooth) at(j * 35, go); else go();
+    });
+    // beat 2 starts once the old content is gone
+    if (smooth) at(CHIP_FADE, morph); else morph();
+  }
+  function setGlass(i) {
+    const [l, t, w, h, r] = GLASS[i];
+    Object.assign(glass.style, { left: l + "px", top: t + "px", width: w + "px", height: h + "px", borderRadius: r + "px" });
+    frame.style.opacity = FRAME_OPACITY[i];
+  }
+
+  // ---------- persistent job card ----------
+  const job = $("job"), amountEl = $("amount");
+  let shownJob = -1, shownAmount = 0;
+  function flipText(el, text, instant) {
+    const old = el.querySelector("span:not(.old)");
+    if (old && old.textContent === text) return;
+    if (old && !instant) { old.className = "old"; setTimeout(() => old.remove(), 600); } else el.innerHTML = "";
+    const n = document.createElement("span");
+    n.textContent = text;
+    if (!instant) n.className = "new";
+    el.appendChild(n);
+  }
+  // Odometer: each digit column rolls upward from its old digit to the new one.
+  function rollNumber(value, from) {
+    const DIG = 35.39;
+    if (value === 0) { // campaign starting: just show $0, no roll down
+      amountEl.innerHTML = '<span class="sym">$</span><span class="sym">0</span>';
+      amountEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: REDUCED ? 1 : 400 / SPEED });
+      return;
+    }
+    const str = "$" + value.toLocaleString("en-US");
+    const digits = String(value), prevD = from > 0 ? String(from) : "";
+    const dur = REDUCED ? 1 : T.roll / SPEED;
+    amountEl.innerHTML = "";
+    amountEl.classList.add("rolling");
+    clearTimeout(rollNumber.t);
+    rollNumber.t = setTimeout(() => amountEl.classList.remove("rolling"), REDUCED ? 0 : (T.roll + str.length * 45 + 100) / SPEED);
+    let di = 0;
+    [...str].forEach((ch, k) => {
+      const delay = REDUCED ? 0 : (k * 45) / SPEED;
+      const fadeIn = (el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur * 0.8, delay, easing: "cubic-bezier(.33,1,.68,1)", fill: "backwards" });
+      if (!/\d/.test(ch)) {
+        const s = document.createElement("span"); s.className = "sym"; s.textContent = ch; amountEl.appendChild(s);
+        if (!prevD) fadeIn(s);
+        return;
+      }
+      // align digits from the right so each column rolls from the digit that was really there
+      const fromRight = digits.length - 1 - di++;
+      const pi = prevD.length - 1 - fromRight;
+      const had = pi >= 0;
+      const a = had ? +prevD[pi] : 0, b = +ch;
+      const col = document.createElement("span"); col.className = "dg";
+      const strip = document.createElement("span"); strip.className = "strip";
+      strip.innerHTML = Array.from({ length: 20 }, (_, d) => `<span>${d % 10}</span>`).join("");
+      col.appendChild(strip); amountEl.appendChild(col);
+      // proportional digits (Special Gothic Expanded): size each column to its final digit so spacing reads naturally
+      const m = document.createElement("span"); m.className = "sym"; m.textContent = ch; amountEl.appendChild(m);
+      col.style.width = m.getBoundingClientRect().width + "px"; m.remove();
+      const target = b > a || REDUCED ? b : b + 10; // always roll up; equal digits do a full turn
+      strip.style.transform = `translateY(${-a * DIG}px)`;
+      if (!had) fadeIn(col); // new column (first load, or the number gained a digit): fade in, never a solid 0
+      const anim = strip.animate(
+        [{ transform: `translateY(${-a * DIG}px)` }, { transform: `translateY(${-target * DIG}px)` }],
+        { duration: dur, delay, easing: "cubic-bezier(.45,0,.15,1)", fill: "forwards" });
+      anim.onfinish = () => { strip.style.transform = `translateY(${-b * DIG}px)`; anim.cancel(); };
+    });
+  }
+  const STATUS = { booked: "Job Booked", texting: "Texting", live: "On call", outreach: "Reaching out" };
+  function setFields(k, instant) {
+    const v = { l1: "Problem", l2: "Appointment", status: "booked", ...k };
+    ["id", "l1", "problem", "l2", "appt", "label"].forEach((f) => flipText(job.querySelector(`[data-f="${f}"]`), v[f], instant));
+    const stEl = job.querySelector('[data-f="status"]'), stText = v.statusText || STATUS[v.status];
+    if (stEl.dataset.text !== stText) { delete stEl.dataset.text; delete stEl.dataset.count; flipText(stEl, stText, instant); }
+    $("status").classList.toggle("texting", v.status !== "booked");
+  }
+  // phase "pre": the job is in progress (e.g. still texting); default: the job is booked.
+  // "N Jobs Booked": first time the label flips in; after that only the number rolls (odometer + soft fade)
+  const MR_H = 17;
+  function setBookedCount(n) {
+    const el = job.querySelector('[data-f="status"]');
+    let strip = el.querySelector(".mroll .strip");
+    if (!strip) {
+      el.innerHTML = "";
+      const wrap = document.createElement("span"); wrap.className = "new";
+      wrap.innerHTML = `<span class="mroll"><span class="strip">${Array.from({ length: 20 }, (_, d) => `<span>${d % 10}</span>`).join("")}</span></span> Job<span class="pl">s</span> Booked`;
+      el.appendChild(wrap);
+      strip = wrap.querySelector(".strip");
+      strip.style.transform = `translateY(${-n * MR_H}px)`;
+    } else {
+      const a = +el.dataset.count, target = n > a ? n : n + 10;
+      const box = strip.parentElement;
+      box.classList.add("rolling");
+      const anim = strip.animate([{ transform: `translateY(${-a * MR_H}px)` }, { transform: `translateY(${-target * MR_H}px)` }],
+        { duration: REDUCED ? 1 : 700 / SPEED, easing: "cubic-bezier(.45,0,.15,1)", fill: "forwards" });
+      anim.onfinish = () => { strip.style.transform = `translateY(${-(n % 10) * MR_H}px)`; anim.cancel(); box.classList.remove("rolling"); };
+    }
+    el.querySelector(".pl").classList.toggle("on", n !== 1);
+    el.dataset.count = n;
+    el.dataset.text = `${n} Jobs Booked`;
+    $("status").classList.remove("texting");
+  }
+
+  function updateJob(i, phase) {
+    const k = phase === "pre" ? { ...JOBS[i], ...JOBS[i].pre } : JOBS[i];
+    const first = shownJob === -1;
+    const sameJob = shownJob === i;
+    const returning = job.dataset.ret === "1";
+    delete job.dataset.ret;
+    setFields(k, returning); // first load: fields flip in (the card shell is already on screen)
+    if (first) { job.classList.add("show"); job.classList.remove("empty"); at(150, () => rollNumber(k.amount, 0)); shownAmount = k.amount; }
+    else if (!sameJob || k.amount !== shownAmount) { rollNumber(k.amount, shownAmount); shownAmount = k.amount; }
+    shownJob = i;
+  }
+
+  // ---------- stage 4: the job card expands into Avoca's AI panel ----------
+  const AI_BOX = { left: 124.5, top: 358, width: 409 }, JOB_BOX = { left: 167, top: 361, width: 323.96 };
+  const px = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v + "px"]));
+  function enterAI() {
+    const ai = $("jcAi");
+    job.classList.add("show");
+    job.style.height = job.offsetHeight + "px"; void job.offsetHeight;
+    const t = $("aiTitle");
+    t.innerHTML = '<span>Your board is <i class="ty"></i><i class="caret"></i></span>';
+    const ty = t.querySelector(".ty"), word = "looking thin";
+    [...word].forEach((c, k) => at(550 + k * 55, () => (ty.textContent += c)));
+    at(550 + word.length * 55 + 500, () => { const c = t.querySelector(".caret"); if (c) c.remove(); });
+    job.classList.add("ai");
+    Object.assign(job.style, px({ ...AI_BOX, height: ai.offsetHeight + 2.68 }));
+  }
+  function launchAI() {
+    const ai = $("jcAi");
+    ai.classList.add("launch");
+    flipText($("aiTitle"), "Launching rehash campaign");
+    Object.assign(job.style, px({ top: 350, height: $("aiHd").offsetHeight + 2.71 * 2 + 2.68 }));
+  }
+  function bookToast(name, price) {
+    const t = document.createElement("div");
+    t.className = "bk";
+    t.innerHTML = `<div class="bk-in"><div class="bk-card">${I_CHECK}<b>Job booked</b><span>${name}</span><em>${price}</em></div></div>`;
+    $("bkStack").appendChild(t);
+    void t.offsetHeight; t.classList.add("in");
+  }
+  // this month's point on the job-board chart climbs as each rehash job books
+  const OCT = [83, 85, 87, 89];
+  const octY = (v) => 1.5 + (102 - v) * 3.58;
+  function setOct(v) {
+    const ch = $("chart"), y = octY(v);
+    ch.querySelector(".line path").setAttribute("d", `M1.5 1.5L52.5 10.5L104.5 45L155.5 28.5L206 ${y.toFixed(1)}`);
+    const dots = ch.querySelectorAll(".dot"), d = dots[dots.length - 1];
+    if (v !== OCT[0]) d.style.transitionDelay = "0s";
+    d.style.top = (y + 71.5) + "px";
+    const vals = ch.querySelectorAll(".vals b"); vals[vals.length - 1].textContent = Math.round(v);
+  }
+  function bumpOct(k) {
+    tween(600, (x) => setOct(OCT[k] + (OCT[k + 1] - OCT[k]) * easeOut(x)));
+    if (k === 0) {
+      const ch = $("chart");
+      ch.classList.add("up");
+      flipText(ch.querySelector(".sub"), "Trending up");
+      flipText(ch.querySelector(".badge"), "UP");
+    }
+  }
+
+  function exitAI() {
+    $("bkStack").querySelectorAll(".bk").forEach((t) => t.classList.add("gone"));
+    setTimeout(() => ($("bkStack").innerHTML = ""), 450);
+    if (!job.classList.contains("ai")) return;
+    job.classList.remove("ai");
+    $("jcAi").classList.remove("launch");
+    const main = job.querySelector(".jc-main");
+    Object.assign(job.style, px({ ...JOB_BOX, height: main.offsetHeight + 16.09 * 2 + 2.68 }));
+    setTimeout(() => { if (!job.classList.contains("ai")) job.style.height = ""; }, 800);
+    job.dataset.ret = "1";
+  }
+
+  // Reset a scene's dynamic state while it's invisible (transitions disabled so nothing flashes).
+  function resetScene(i) {
+    const els = sceneEls(i);
+    els.forEach((e) => e.classList.add("resetting"));
+    if (i === 0) { $("lines").innerHTML = ""; $("speaker").textContent = ""; $("p0").classList.remove("speaking"); }
+    if (i === 1) { $("sms").innerHTML = ""; $("sms").style.transform = ""; $("sms").parentElement.classList.remove("over"); }
+    if (i === 2) {
+      $("aud").className = "aud"; $("aud").querySelectorAll(".dot").forEach((d) => d.classList.remove("off", "bk")); $("audWrap").classList.remove("in");
+      $("audReached").textContent = "655"; $("audReplied").textContent = "0"; $("audBooked").textContent = "0";
+      $("audDay").innerHTML = "<span>1</span>"; $("audStep").innerHTML = "<span>Outbound Text</span>";
+    }
+    if (i === 3) { $("chart").classList.remove("drawn", "lit", "up"); setOct(83); { const ds = $("chart").querySelectorAll(".dot"); ds[ds.length - 1].style.transitionDelay = "1.35s"; } flipText($("chart").querySelector(".sub"), "Decreasing", true); flipText($("chart").querySelector(".badge"), "LOW", true); vis.querySelectorAll(".jc-ai .r").forEach((r) => r.classList.remove("pick")); $("bkStack").innerHTML = ""; vis.querySelectorAll("[data-n]").forEach((n) => (n.textContent = "0")); }
+    void vis.offsetWidth;
+    els.forEach((e) => e.classList.remove("resetting"));
+  }
+
+  // ---------- scene scripts ----------
+  const SCRIPTS = [
+    // 1. A call: ring → connect → live transcript
+    () => {
+      const ch = $("channel");
+      ch.textContent = "mobile";
+      at(650, () => caller.classList.remove("hidden"));
+      at(900, () => chips[3].classList.add("ringing"));
+      at(T.ring, () => {
+        chips[3].classList.remove("ringing"); // answered: stops ringing, both buttons stay
+        let s = 0;
+        const fmt = () => (ch.textContent = `mobile · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`);
+        fmt();
+        if (!REDUCED) every(1000, () => { s++; fmt(); });
+      });
+      const panel = $("p0"), sp = $("speaker");
+      const lines = REDUCED ? P0.lines.slice(-1) : P0.lines;
+      lines.forEach((ln, idx) => at(ln.at, () => {
+        const who = ln.who === "a" ? "Avoca" : "Joseph";
+        const setWho = () => { sp.textContent = who; $("who").classList.toggle("caller", ln.who !== "a"); };
+        if (idx === 0) setWho();
+        else { $("who").classList.add("flip"); at(140, () => { setWho(); $("who").classList.remove("flip"); }); }
+        panel.classList.add("speaking");
+        const n = typeLine(ln.text);
+        at(n * T.wordStagger + 250, () => panel.classList.remove("speaking"));
+      }));
+    },
+    // 2. Speed to lead: Google LSA lead → instant text thread
+    () => {
+      SMS.forEach(([who, html, t]) => at(t, () => addBubble(who, html)));
+    },
+    // 3. Rehash campaign at scale: every touch ripples through the audience; repliers drop out, bookings light up
+    () => {
+      const aud = $("aud"), STEP = 2000, T0 = 800;
+      at(250, () => { $("audWrap").classList.add("in"); chips[1].classList.add("lit"); }); // Text step is on from the start
+      TOUCHES.forEach((t, k) => at(T0 + k * STEP, () => {
+        // header pills: current step lit, earlier ones done
+        // steps are fixed icon circles; the active one just lights up white
+        chips.slice(1, 4).forEach((c, j) => {
+          c.classList.toggle("lit", j === k); c.classList.toggle("done", j < k);
+          c.style.backgroundColor = j === k ? "#fff" : GREY;
+        });
+        if (k) { flipText($("audDay"), String(t.day)); flipText($("audStep"), t.name); }
+        aud.classList.add("r" + (k + 1));                                   // ripple left → right
+        const from = k ? TOUCHES[k - 1] : { reached: 655, replied: 0, booked: 0 };
+        // after the wave passes: drop-outs fade one after another, then bookings light up one at a time
+        at(380, () => {
+          tween(1100, (x) => {
+            const e = easeOut(x);
+            $("audReached").textContent = num(from.reached + (t.reached - from.reached) * e);
+            $("audReplied").textContent = num(from.replied + (t.replied - from.replied) * e);
+          });
+          [...aud.querySelectorAll(`.dot[data-r="d${k + 1}"]`)].forEach((d, j) => at(j * 38, () => d.classList.add("off")));
+          [...aud.querySelectorAll(`.dot[data-r="b${k + 1}"]`)].forEach((d, j) => at(400 + j * 400, () => {
+            d.classList.add("bk");
+            const n = from.booked + j + 1;
+            $("audBooked").textContent = n;
+            setBookedCount(n);
+            $("status").classList.remove("texting");
+          }));
+          // replied % on the card, and the campaign total rolls up once this touch's bookings land
+          flipText(job.querySelector('[data-f="appt"]'), `${t.replied}%`);
+          const nb = t.booked - from.booked;
+          at(400 + nb * 400, () => { rollNumber(t.total, shownAmount); shownAmount = t.total; });
+        });
+      }));
+    },
+    // 4. Team dashboard: data dips → proactive campaign picked
+    () => {
+      const chart = $("chart");
+      at(250, () => chart.classList.add("drawn"));
+      at(1300, () => chart.classList.add("lit"));
+      // the AI spots the dip: the job card expands into the AI panel right away (like the other stages' cards)
+      at(300, () => {
+        $("jcAi").querySelectorAll("[data-n]").forEach((n) => (n.textContent = num(+n.dataset.n)));
+        enterAI();
+      });
+      at(2100, () => $("jcAi").querySelector(".r").classList.add("pick"));
+      // rehash picked → panel collapses to "Launching…" (thinking grid), then jobs book underneath
+      at(2800, launchAI);
+      [["Roof inspection", "$350"], ["Gutter replacement", "$1,850"], ["Storm damage repair", "$4,200"]]
+        .forEach(([n, p], k) => at(3600 + k * 650, () => { bookToast(n, p); bumpOct(k); }));
+      at(5100, () => flipText($("aiTitle"), "Rehash campaign live · 3 booked"));
+    },
+  ];
+
+  function typeLine(text) {
+    const box = $("lines");
+    box.querySelectorAll(".t-line").forEach((o) => { o.classList.add("out"); setTimeout(() => o.remove(), 600); });
+    const p = document.createElement("p");
+    p.className = "t-line";
+    const words = text.replace(/ (AM|PM)\b/g, " $1").split(/ +/);
+    words.forEach((w, i) => {
+      const s = document.createElement("span");
+      s.className = "w";
+      s.textContent = w;
+      s.style.animationDelay = `${(i * T.wordStagger) / SPEED}ms`;
+      p.append(s, i < words.length - 1 ? " " : "");
+    });
+    box.appendChild(p);
+    return words.length;
+  }
+
+  function addBubble(who, html) {
+    const me = who === "me";
+    const m = document.createElement("div");
+    m.className = "msg" + (me ? " me" : "");
+    m.innerHTML = `<span class="who">${me ? "Mark" : "Avoca"}</span><div class="bub-wrap"><div class="bubble"><div class="txt">${html}</div><div class="dots"><i></i><i></i><i></i></div></div><img class="tail" src="${A}${me ? "tail-out" : "tail-in"}.svg" alt=""></div>`;
+    $("sms").appendChild(m);
+    const b = m.querySelector(".bubble");
+    if (!me) { b.classList.add("typed"); fitSms(); return; } // Avoca's texts land instantly; only the customer types
+    // measure the finished bubble, start at "typing…" size, then grow to fit
+    const full = { w: b.offsetWidth, h: b.offsetHeight };
+    Object.assign(b.style, { width: "52px", height: "29px" });
+    at(500, () => {
+      Object.assign(b.style, { width: full.w + "px", height: full.h + "px" });
+      b.classList.add("typed");
+      fitSms(full.h - 29);
+    });
+    fitSms();
+  }
+  // when the thread outgrows the panel, slide it up; the top edge fades out
+  function fitSms(extra = 0) {
+    const box = $("sms"), view = box.parentElement;
+    const over = Math.max(0, box.scrollHeight + extra - (view.clientHeight - 30));
+    box.style.transform = `translateY(${-over}px)`;
+    view.classList.toggle("over", over > 0);
+  }
+
+  // ---------- tabs ----------
+  const tabsEl = document.getElementById("pillars");
+  const tabs = TABS.map((label, i) => {
+    const b = document.createElement("button");
+    b.className = "pillar"; b.type = "button"; b.setAttribute("role", "tab");
+    b.innerHTML = `<span class="bar"><i></i></span><span class="label">${label}</span>`;
+    b.addEventListener("click", () => go(i, true));
+    b.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      e.preventDefault();
+      const n = (i + (e.key === "ArrowDown" ? 1 : -1) + TABS.length) % TABS.length;
+      go(n, true); tabs[n].focus();
+    });
+    tabsEl.appendChild(b);
+    return b;
+  });
+  const holdFor = (i) => (REDUCED ? 9000 : stageLength(i)) / SPEED;
+  function updateTabs(i) {
+    tabs.forEach((b, j) => {
+      b.classList.toggle("active", j === i);
+      b.setAttribute("aria-selected", j === i);
+      b.tabIndex = j === i ? 0 : -1;
+      const fill = b.querySelector(".bar i");
+      fill.style.animation = "none"; void fill.offsetWidth; fill.style.animation = "";
+    });
+    tabs[i].style.setProperty("--dur", holdFor(i) + "ms");
+  }
+
+  // ---------- headline: the last words flip in word by word (old ones lift out, new ones rise in) ----------
+  const h1rot = document.getElementById("h1rot");
+  // split the starting words too, so they can flip out like the rest
+  if (h1rot) h1rot.innerHTML = `<span>${HEADS[0].split(" ").map((w) => `<span class="hw">${w}</span>`).join(" ")}</span>`;
+  function flipHeadline(text) {
+    if (!h1rot) return;
+    const live = [...h1rot.children].filter((c) => !c.classList.contains("out"));
+    if (live.length === 1 && live[0].textContent === text) return;
+    // every phrase still on screen (including half-finished ones from fast clicks) leaves
+    live.forEach((cur) => {
+      cur.classList.add("out");
+      [...cur.querySelectorAll(".hw")].forEach((w, k) => { w.style.animation = "none"; w.style.transitionDelay = k * 50 + "ms"; });
+      setTimeout(() => cur.remove(), 700);
+    });
+    const n = document.createElement("span");
+    n.className = "in";
+    n.innerHTML = text.split(" ").map((w, k) => `<span class="hw" style="animation-delay:${230 + k * 70}ms">${w}</span>`).join(" ");
+    h1rot.appendChild(n);
+  }
+
+  // ---------- scene change: old content fades, chips morph, new content fades in ----------
+  function go(i, user) {
+    if (user && i === current) return;
+    clearAll();
+    const prev = current;
+    current = i;
+    if (prev !== -1) sceneEls(prev).forEach((e) => e.classList.remove("on", "show"));
+    if (i !== 0) caller.classList.add("hidden");
+    resetScene(i);
+    // the stage starts animating 0.1s before its tab lights up
+    if (prev === -1) updateTabs(i); else at(100, () => updateTabs(i));
+    if (prev !== -1) flipHeadline(HEADS[i]);
+    setGlass(i);
+    // First load: the phone frame, glass box and an empty job card are simply there; the content then arrives
+    // in calm steps: header bubbles → photo → card details → the call itself. Later stages switch as before.
+    const intro = prev === -1;
+    const D = intro ? 700 : 0; // everything in the stage script starts after the intro beats
+    if (intro) {
+      job.classList.add("resetting", "show", "empty"); void job.offsetWidth; job.classList.remove("resetting");
+      at(150, () => setChips(i, true));
+      sceneEls(i).forEach((e) => { if (e.classList.contains("photo")) at(550, () => e.classList.add("on")); else e.classList.add("on"); });
+    } else {
+      setChips(i, true);
+      sceneEls(i).forEach((e) => e.classList.add("on"));
+    }
+    if (D) at(D, SCRIPTS[i]); else SCRIPTS[i]();
+    if (i !== 3) {
+      exitAI();
+      // the card belongs to this stage: it flips to this stage's job (in progress)…
+      at(intro ? 1000 : 300, () => updateJob(i, "pre"));
+      // …and to Job Booked once the glass-box story lands
+      at(D + (i === 0 ? CALL_END - 350 : MID[i] + 250), () => updateJob(i));
+    }
+    vAt(holdFor(i) + (D / SPEED), () => { if (!window.avocaHeroHold) go((i + 1) % TABS.length); }); // hold = demo form open: finish this stage, then stay
+  }
+
+  const loaded = document.readyState === "complete" ? Promise.resolve() : new Promise((r) => addEventListener("load", r, { once: true }));
+  Promise.all([loaded, document.fonts ? document.fonts.ready : null]).then(() => go(0));
+})();

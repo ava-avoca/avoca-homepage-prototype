@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI coach: one CSR zooms out to every region</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+color-scheme: light;
+box-sizing: border-box;
+padding-top: env(safe-area-inset-top, 0px);
+padding-bottom: env(safe-area-inset-bottom, 0px);
+--ground: #F8F6F2; --ink: #0D204F; --muted: #5B6478; --line: #E2DDD4; --blue: #0072CE;
+--stage: #E9E6E1; --chipgrey: #F3F3EF; --body: rgba(30,41,59,.65);
+--pos: #0072CE;  --pos-bg: rgba(0,114,206,.12);
+--neg: #F35920;  --neg-bg: rgba(243,89,32,.15);
+--amb: #F59E0B;  --amb-text: #B45309; --amb-bg: rgba(245,158,11,.15);
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: 'Instrument Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.wrap { max-width: 731px; margin: 0 auto; padding: 20px 16px 28px; }
+.frame { position: relative; width: 100%; aspect-ratio: 731 / 762; overflow: hidden; background: var(--stage); border-radius: 6px; }
+#stage { position: absolute; left: 0; top: 0; width: 731px; height: 762px; transform-origin: 0 0; background: var(--stage); }
+#content, #shell, .layer { position: absolute; inset: 0; }
+.layer { pointer-events: none; }
+.abs { position: absolute; }
+.ab { position: absolute; white-space: nowrap; }
+#stage { font-weight: 500; }
+#tabs { left: 96px; top: 97.65px; width: 539px; height: 40.3px; background: #fff; overflow: hidden; }
+#panel { left: 96px; top: 146px; width: 539px; height: 518.5px; background: #fff; }
+.chip { position: absolute; top: 4px; height: 32.3px; padding-left: 12.98px; font-size: 15.14px; line-height: 32.3px; font-weight: 500; white-space: nowrap; overflow: hidden; }
+.pc { background: var(--chipgrey); color: var(--body); }
+.pc.sel { background: rgba(0,114,206,.1); color: var(--blue); }
+.cc { background: var(--chipgrey); color: var(--body); }
+.cc.sel { color: #000; }
+#root { left: 42.3px; width: 176.1px; background: var(--blue); color: #fff; padding: 0; }
+#up { left: 4px; width: 32.3px; padding: 0; background: var(--chipgrey); color: var(--ink); }
+#up svg { position: absolute; left: 9.15px; top: 10.15px; width: 14px; height: 12px; display: block; }
+#root .ic { position: absolute; left: 12.98px; top: 8.65px; width: 18px; height: 15px; }
+#root .ic svg { position: absolute; left: 0; top: 0; display: block; }
+#root .lbl { position: absolute; top: 0; left: 35.1px; }
+.g { position: absolute; }
+#g_hdr { left: 114px; top: 164.1px; width: 503px; height: 85.8px; background: var(--chipgrey); }
+#av { left: 10px; top: 10px; width: 65.8px; height: 65.8px; background: #DCE5F1; overflow: hidden; }
+#av svg, #av img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+#nm { left: 87.8px; top: 11.9px; font-size: 27px; line-height: 36px; font-weight: 600; color: #000; }
+#sub { left: 87.8px; top: 49.9px; font-size: 12px; line-height: 24px; color: var(--body); }
+.dchip { position: absolute; display: flex; align-items: center; gap: 4.8px; height: 22px; padding: 0 6px; font-size: 14.437px; line-height: 1; font-weight: 500; white-space: nowrap; }
+.dchip svg { width: 7.13px; height: 9.51px; display: block; flex: none; overflow: visible; }
+.dchip.pos { background: var(--pos-bg); color: var(--pos); }
+.dchip.neg { background: var(--neg-bg); color: var(--neg); }
+.dchip.amb { background: var(--amb-bg); color: var(--amb-text); }
+.dchip.neg svg { transform: rotate(180deg); }
+#chip1 { left: 351.1px; top: 36.9px; }
+#big { right: 24px; top: 26.9px; font-size: 32px; line-height: 32px; font-weight: 600; color: var(--ink); }
+.sk { left: 114px; width: 503px; height: 43px; }
+.sk .lab { left: 0; top: 0; font-size: 16.44px; line-height: 24px; color: var(--body); }
+.sk .num { right: 4.6px; top: 4.7px; font-size: 16px; line-height: 16px; font-weight: 600; }
+.sk .trk { left: 0; top: 36px; width: 503px; height: 7px; background: #F1F5F9; overflow: hidden; }
+.sk .trk i { position: absolute; left: 0; top: 0; width: 100%; height: 7px; transform-origin: 0 50%; transform: scaleX(0); }
+#sk1 { top: 281.9px; } #sk1 .num { color: var(--amb-text); } #sk1 .trk i { background: var(--amb); }
+#sk2 { top: 348.9px; } #sk2 .num { color: var(--blue); } #sk2 .trk i { background: var(--blue); }
+#g_tr { left: 114px; top: 423.9px; width: 503px; height: 222.3px; border-radius: 4.7px; background: #fff; box-shadow: inset 0 0 0 1.17px rgba(0,0,0,.1); }
+#th { left: 18px; top: 18px; font-size: 16px; line-height: 12px; letter-spacing: -.16px; color: #000; }
+.tr { position: absolute; left: 18px; width: 467px; height: 38.1px; }
+.tr .tm { left: 0; top: 0; font: 500 10px/7px 'DM Mono', ui-monospace, Menlo, monospace; letter-spacing: -.1px; opacity: .5; color: #000; }
+.tr .who { left: 32.9px; top: 0; font-size: 10px; line-height: 7px; letter-spacing: -.1px; color: #000; }
+.tr .tx { left: 0; top: 21.1px; font-size: 12px; line-height: 16.8px; letter-spacing: -.12px; color: #000; }
+.tag { position: absolute; right: 0; top: 8.4px; height: 21.4px; padding: 0 9.4px; font-size: 10px; line-height: 21.4px; letter-spacing: -.1px; white-space: nowrap; }
+.tag.b { background: #EDF0F8; color: #3774BA; }
+.tag.a { background: #FEF8E0; color: var(--amb-text); }
+#r1 { top: 54px; } #r2 { top: 110.1px; } #r3 { top: 166.2px; }
+#ov { left: 104px; top: 154px; width: 523px; height: 503px; background: #F1F5F9; }
+.card { position: absolute; left: 116px; width: 499px; height: 113.75px; background: #fff; box-shadow: inset 0 0 0 1px #D6E3FF; border-radius: 3px; }
+.card .row { position: absolute; left: 20px; right: 20px; top: 19px; height: 24px; display: flex; align-items: center; justify-content: space-between; }
+.card .ttl { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 20px; line-height: 24px; font-weight: 600; color: var(--ink); }
+.card .ttl svg { width: 16px; height: 17px; flex: none; }
+.card .rt { display: flex; align-items: center; gap: 16px; }
+.card .rt .dchip { position: static; }
+.card .val { font-size: 21.83px; line-height: 22px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.card .lbl2 { position: absolute; left: 16px; top: 71.75px; font-size: 12px; line-height: 16px; color: var(--ink); opacity: .65; }
+.card .trk2 { position: absolute; left: 16px; top: 93.75px; width: 467px; height: 4px; background: #EFF3FF; border-radius: 1px; overflow: hidden; }
+.card .trk2 i { position: absolute; left: 0; top: 0; width: 100%; height: 4px; border-radius: 1px; transform-origin: 0 50%; transform: scaleX(0); }
+#cur { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; z-index: 9; pointer-events: none; }
+#cur svg { position: absolute; left: -2px; top: -1px; width: 22px; height: 28px; filter: drop-shadow(0 2px 3px rgba(13,32,79,.28)); }
+#ring { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: rgba(13,32,79,.14); border: 1.5px solid rgba(13,32,79,.4); opacity: 0; z-index: 8; pointer-events: none; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 14px; }
+.bar button { font: inherit; font-size: 14px; font-weight: 500; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.bar button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.bar button:focus-visible, .bar input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.bar input[type=range] { flex: 1 1 160px; min-width: 120px; accent-color: var(--blue); }
+.bar output { font-size: 13px; color: var(--muted); min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
+.note { margin: 12px 2px 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+</style>
+<style id="framer-embed">
+:root{color-scheme:light!important}
+.bar,.note,.controls,h1{display:none!important}
+html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important;background:transparent!important}
+.wrap{max-width:none!important;padding:0!important;margin:0!important;width:100%!important;height:100%!important}
+.frame{width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;background:transparent!important}
+#stage,.stage{background:transparent!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="frame" id="frame" role="img" aria-label="Animated product preview: a single CSR's coaching metrics, then a click up to the summary of every region">
+<div id="stage">
+<div id="content">
+<div id="shell">
+<div id="tabs" class="abs">
+<div id="up" class="chip" aria-hidden="true"><svg viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 6H1.5M6 1 1 6l5 5"/></svg></div>
+<div id="root" class="chip">
+<div class="ic">
+<svg id="icPin" width="18" height="15" viewBox="0 0 18 15" fill="#fff" aria-hidden="true"><path fill-rule="evenodd" d="M6 0C2.7 0 0 2.6 0 5.9c0 3.8 4.6 8.4 5.3 9a1 1 0 0 0 1.4 0C7.4 14.3 12 9.7 12 5.9 12 2.6 9.3 0 6 0Zm0 8.4a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+<svg id="icCity" width="18" height="15" viewBox="0 0 18 15" aria-hidden="true">
+<g fill="none" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"><path d="M1.5 14V2.2c0-.4.3-.7.7-.7h6.1c.4 0 .7.3.7.7V14"/><path d="M9 6.5h6.8c.4 0 .7.3.7.7V14"/><path d="M.7 14h16.8"/></g>
+<g fill="#fff"><rect x="3.5" y="4" width="1.4" height="1.4"/><rect x="5.9" y="4" width="1.4" height="1.4"/><rect x="3.5" y="7" width="1.4" height="1.4"/><rect x="5.9" y="7" width="1.4" height="1.4"/><rect x="3.5" y="10" width="1.4" height="1.4"/><rect x="5.9" y="10" width="1.4" height="1.4"/><rect x="11.4" y="8.6" width="1.4" height="1.4"/><rect x="13.9" y="8.6" width="1.4" height="1.4"/><rect x="11.4" y="11.4" width="1.4" height="1.4"/><rect x="13.9" y="11.4" width="1.4" height="1.4"/></g>
+</svg>
+</div>
+<span class="lbl ab">Austin Metro Area</span>
+</div>
+<div class="chip pc sel" style="left:224.4px;width:70px">Jackie</div>
+<div class="chip pc" style="left:300.4px;width:70px">Sonya</div>
+<div class="chip pc" style="left:376.3px;width:68px">Carey</div>
+<div class="chip pc" style="left:450.3px;width:56px">Ellie</div>
+<div class="chip pc" style="left:512.2px;width:76px">Steven</div>
+<div class="chip cc sel" style="left:192.11px;width:71.96px">Austin</div>
+<div class="chip cc" style="left:270.07px;width:107.96px">Georgetown</div>
+<div class="chip cc" style="left:384.03px;width:101.96px">San Marcos</div>
+<div class="chip cc" style="left:491.98px;width:55.96px">Kyle</div>
+</div>
+<div id="panel" class="abs"></div>
+<div id="s1" class="layer">
+<div id="g_hdr" class="g">
+<div id="av" class="ab"><svg viewBox="0 0 65.8 65.8" aria-hidden="true"><circle cx="32.9" cy="25" r="11.5" fill="#8FA6C4"/><path d="M7 65.8C7 47.5 19.5 41.5 32.9 41.5S58.8 47.5 58.8 65.8Z" fill="#8FA6C4"/></svg></div>
+<div id="nm" class="ab">Jackie</div>
+<div id="sub" class="ab">847 reviews logged</div>
+<div id="chip1" class="dchip pos"><svg viewBox="0 0 7.13 9.51" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.57 9V1.1M.8 3.8 3.57 1.05 6.33 3.8"/></svg><span id="chip1t">12%</span></div>
+<div id="big" class="ab">72%</div>
+</div>
+<div id="sk1" class="g sk">
+<div class="lab ab">Objection handling</div><div class="num ab" id="n1">52</div>
+<div class="trk ab"><i id="f1"></i></div>
+</div>
+<div id="sk2" class="g sk">
+<div class="lab ab">Process adherence</div><div class="num ab" id="n2">88</div>
+<div class="trk ab"><i id="f2"></i></div>
+</div>
+<div id="g_tr" class="g">
+<div id="th" class="ab">Transcript</div>
+<div id="r1" class="tr"><div class="tm ab">0:12</div><div class="who ab">Jackie</div><div class="tx ab">I’m sorry to hear that. Let me check availability.</div><div class="tag b">Empathetic Response</div></div>
+<div id="r2" class="tr"><div class="tm ab">0:32</div><div class="who ab">Jackie</div><div class="tx ab">$89 diagnostic, applied if the repair is same-day.</div><div class="tag b">Clear Pricing</div></div>
+<div id="r3" class="tr"><div class="tm ab">0:55</div><div class="who ab">Customer</div><div class="tx ab">Yeah the unit is pretty old.</div><div class="tag a">Upsell Opportunity</div></div>
+</div>
+</div>
+<div id="s2" class="layer">
+<div id="ov" class="ab"></div>
+</div>
+</div>
+<div id="ring"></div>
+<div id="cur"><svg viewBox="0 0 22 28" aria-hidden="true"><path d="M3 2v20.5l5.3-5 3.6 8.2 3.4-1.5-3.6-8H19Z" fill="#0D204F" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+</div>
+</div>
+</div>
+<div class="bar" role="group" aria-label="Animation controls">
+<button id="bReplay" type="button">Replay</button>
+<button id="bPlay" type="button" aria-pressed="true">Playing</button>
+<button id="bSlow" type="button" aria-pressed="false">Slow-mo</button>
+<button id="bLoop" type="button" aria-pressed="false">Loop</button>
+<button id="bCur" type="button" aria-pressed="true">Cursor</button>
+<input id="scrub" type="range" min="0" max="7.35" step="0.01" value="0" aria-label="Timeline">
+<output id="clock">0.00s</output>
+</div>
+<p class="note">Jackie’s analysis builds 0–1.5s, the cursor clicks the back arrow at 3.4s, the arrow collapses as the view zooms out, and the four region cards land 3.85–5.2s. It ends on the region summary; turn Loop on to fade out and restart. Everything is a function of time, so Replay never flashes the end state.</p>
+</div>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const $$ = s => [...document.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, t) => a + (b - a) * t;
+const outQuart = x => 1 - Math.pow(1 - x, 4);
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const ioCubic = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+// cubic-bezier solver so JS timing matches CSS curves
+const bezier = (x1, y1, x2, y2) => t => {
+if (t <= 0) return 0; if (t >= 1) return 1;
+const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+let u = t;
+for (let i = 0; i < 8; i++) { const x = ((ax * u + bx) * u + cx) * u - t; const d = (3 * ax * u + 2 * bx) * u + cx; if (Math.abs(x) < 1e-5 || !d) break; u -= x / d; }
+return ((ay * u + by) * u + cy) * u;
+};
+const ease = bezier(.25, .1, .25, 1);        // reveals: 0.25s ease
+const barEase = bezier(.22, 1, .36, 1);      // progress bars: the curve already in the Figma file
+const IN = .25, BLUR = 8;
+// opacity 0->1 with blur 8px->0 and a tiny settle; q is the exit amount (same motion in reverse, slightly pulled back)
+const vis = (el, p, q, dy, sc, k) => {
+q = q || 0; k = k || 1;
+const op = p * (1 - q);
+const bl = (1 - p) * BLUR + q * BLUR;
+const s = lerp(sc, 1, p) * lerp(1, .97, q) * k;
+el.style.opacity = op.toFixed(3);
+el.style.filter = bl > .05 ? `blur(${bl.toFixed(2)}px)` : 'none';
+el.style.transform = `translateY(${((1 - p) * dy).toFixed(2)}px) scale(${s.toFixed(4)})`;
+el.style.visibility = op <= .001 ? 'hidden' : 'visible';
+};
+const bump = (t, a, up, down) => t < a ? 0 : t < a + up ? ioCubic((t - a) / up) : t < a + up + down ? 1 - ioCubic((t - a - up) / down) : 0;
+// ---- data ----
+const AVATAR_SRC = ''; // drop Jackie's photo (data: URI) here; the silhouette is a placeholder
+if (AVATAR_SRC) { const im = document.createElement('img'); im.alt = ''; im.src = AVATAR_SRC; const av = $('av'); av.innerHTML = ''; av.appendChild(im); }
+const ARW = '<svg viewBox="0 0 7.13 9.51" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.57 9V1.1M.8 3.8 3.57 1.05 6.33 3.8"/></svg>';
+const SPK = op => `<svg viewBox="0 0 16 17" fill="#0D204F" fill-opacity="${op}" aria-hidden="true"><path d="M5.8 4.8Q7.3 8.7 11.2 10.2Q7.3 11.7 5.8 15.6Q4.3 11.7 .4 10.2Q4.3 8.7 5.8 4.8Z"/><path d="M12.4 1Q13.25 3.15 15.4 4Q13.25 4.85 12.4 7Q11.55 4.85 9.4 4Q11.55 3.15 12.4 1Z"/><path d="M12.8 10.8Q13.47 12.53 15.2 13.2Q13.47 13.87 12.8 15.6Q12.13 13.87 10.4 13.2Q12.13 12.53 12.8 10.8Z"/></svg>`;
+const REGIONS = [
+{ t: 'Austin is underperforming',      v: 63,   vd: 0, d: 23,  dd: 0, cls: 'neg', fill: '#F35920', sp: .5 },
+{ t: 'Georgetown is a high performer', v: 92,   vd: 0, d: 12,  dd: 0, cls: 'pos', fill: '#0072CE', sp: .5 },
+{ t: 'San Marcos is trending up',      v: 86.5, vd: 1, d: 5,   dd: 0, cls: 'pos', fill: '#0072CE', sp: .3 },
+{ t: 'Kyle has stagnated',             v: 85,   vd: 0, d: .5,  dd: 1, cls: 'amb', fill: '#F59E0B', sp: .3 },
+];
+const s2 = $('s2');
+const cards = REGIONS.map((r, i) => {
+const c = document.createElement('div');
+c.className = 'card'; c.style.top = (166 + i * 121.75) + 'px';
+c.innerHTML = `<div class="row"><div class="ttl">${SPK(r.sp)}<span>${r.t}</span></div>` +
+`<div class="rt"><span class="dchip ${r.cls}">${ARW}<span class="dv">0%</span></span><span class="val">0%</span></div></div>` +
+`<div class="lbl2">Booking Rate</div><div class="trk2"><i style="background:${r.fill}"></i></div>`;
+s2.appendChild(c);
+return { r, c, rt: c.querySelector('.rt'), dv: c.querySelector('.dv'), val: c.querySelector('.val'), fill: c.querySelector('i') };
+});
+// ---- timeline (seconds) ----
+const END = 7.35, FADE = [6.9, 7.35];
+// Jackie's analysis builds 0-1.5s with heavily overlapped phases so it reads as one smooth motion
+const CHIP0 = .15, CHIP_STAG = .04;
+const HDR = .3, BIG = [.4, 1.1], DCHIP = .55;
+const SK = [{ at: .5, fill: .6 }, { at: .6, fill: .7 }], SK_DUR = .7;
+const TR = .8, ROWS = [.92, 1.03, 1.14], TAG_LAG = .1;
+const CUR_IN = 2.35, CUR_MOVE = [2.5, 3.35], CLICK = 3.4, CUR_OUT = [3.85, 4.15];
+const UP_OUT = [3.45, 3.7], SWAP = [3.45, 3.8], S1_OUT = [3.55, 3.8], TABS_OUT = 3.55, TABS_IN = 3.75, OV = 3.7;
+const CARDS = [3.85, 4.0, 4.15, 4.3], CARD_LAG = .12, CARD_DUR = .8;
+const P0 = [545, 570], P1 = [330, 245], P2 = [120, 124]; // cursor path (stage px), tip lands on the up arrow
+const shell = $('shell'), content = $('content'), s1 = $('s1');
+const up = $('up'), root = $('root'), rootLbl = root.querySelector('.lbl'), icPin = $('icPin'), icCity = $('icCity');
+const pcs = $$('.pc'), ccs = $$('.cc');
+const gHdr = $('g_hdr'), chip1 = $('chip1'), chip1t = $('chip1t'), big = $('big');
+const sks = [$('sk1'), $('sk2')], fills = [$('f1'), $('f2')], nums = [$('n1'), $('n2')], SKV = [52, 88];
+const gTr = $('g_tr'), rows = [$('r1'), $('r2'), $('r3')];
+const ov = $('ov'), cur = $('cur'), ring = $('ring');
+function render(lt, o) {
+// shell
+const sp = outCubic(prog(lt, 0, .4));
+shell.style.opacity = sp.toFixed(3);
+shell.style.transform = `translateY(${((1 - sp) * 14).toFixed(2)}px)`;
+// root chip: reveal, press, pin -> building, width + label settle
+const press = bump(lt, CLICK, .09, .2);
+const rp = ioCubic(prog(lt, SWAP[0], SWAP[1]));
+// arrow: in first, pressed by the cursor, then collapses as the metro chip slides into its place
+vis(up, ease(prog(lt, CHIP0, CHIP0 + IN)), ease(prog(lt, UP_OUT[0], UP_OUT[1])), 4, .94, 1 - .08 * press);
+const r0 = CHIP0 + CHIP_STAG;
+vis(root, ease(prog(lt, r0, r0 + IN)), 0, 4, .94);
+root.style.left = lerp(42.3, 4, rp).toFixed(2) + 'px';
+root.style.width = lerp(176.1, 182.1, rp).toFixed(2) + 'px';
+rootLbl.style.left = lerp(35.1, 37.14, rp).toFixed(2) + 'px';
+icPin.style.opacity = (1 - rp).toFixed(3);
+icPin.style.filter = rp > .01 ? `blur(${(rp * 4).toFixed(2)}px)` : 'none';
+icPin.style.transform = `scale(${lerp(1, .8, rp).toFixed(3)})`;
+icCity.style.opacity = rp.toFixed(3);
+icCity.style.filter = rp < .99 ? `blur(${((1 - rp) * 4).toFixed(2)}px)` : 'none';
+icCity.style.transform = `scale(${lerp(.8, 1, rp).toFixed(3)})`;
+// CSR chips in, then out right-to-left; city chips in
+pcs.forEach((el, i) => {
+const a = CHIP0 + (i + 2) * CHIP_STAG, b = TABS_OUT + (pcs.length - 1 - i) * .03;
+vis(el, ease(prog(lt, a, a + IN)), ease(prog(lt, b, b + .2)), 4, .94);
+});
+ccs.forEach((el, j) => {
+const a = TABS_IN + j * .06;
+vis(el, ease(prog(lt, a, a + IN)), 0, 4, .94);
+});
+// ---- state 1 ----
+vis(gHdr, ease(prog(lt, HDR, HDR + IN)), 0, 6, .985);
+const be = outQuart(prog(lt, BIG[0], BIG[1]));
+big.textContent = Math.round(72 * be) + '%';
+vis(chip1, ease(prog(lt, DCHIP, DCHIP + IN)), 0, 3, .94);
+chip1t.textContent = Math.round(12 * outQuart(prog(lt, DCHIP, BIG[1]))) + '%';
+sks.forEach((g, k) => {
+vis(g, ease(prog(lt, SK[k].at, SK[k].at + IN)), 0, 5, .985);
+const e = barEase(prog(lt, SK[k].fill, SK[k].fill + SK_DUR));
+fills[k].style.transform = `scaleX(${(e * SKV[k] / 100).toFixed(4)})`;
+nums[k].textContent = Math.round(SKV[k] * e);
+});
+vis(gTr, ease(prog(lt, TR, TR + IN)), 0, 6, .985);
+rows.forEach((r, i) => {
+const a = ROWS[i];
+const parts = r.children;
+for (let n = 0; n < 3; n++) {
+const el = parts[n];
+const p = ease(prog(lt, a, a + IN));
+el.style.opacity = p.toFixed(3);
+el.style.filter = p < 1 ? `blur(${((1 - p) * BLUR).toFixed(2)}px)` : 'none';
+el.style.transform = `translateY(${((1 - p) * 3).toFixed(2)}px)`;
+}
+vis(parts[3], ease(prog(lt, a + TAG_LAG, a + TAG_LAG + IN)), 0, 3, .94);
+});
+// zoom out: state 1 pulls back and leaves
+vis(s1, 1, ease(prog(lt, S1_OUT[0], S1_OUT[1])), 0, 1);
+// ---- state 2 ----
+vis(ov, ease(prog(lt, OV, OV + IN)), 0, 0, .985);
+cards.forEach((c, i) => {
+const a = CARDS[i], b = a + CARD_LAG;
+vis(c.c, ease(prog(lt, a, a + IN)), 0, 6, .97);
+vis(c.rt, ease(prog(lt, b, b + IN)), 0, 3, .96);
+const e = outQuart(prog(lt, b, b + CARD_DUR));
+c.val.textContent = (c.r.v * e).toFixed(c.r.vd) + '%';
+c.dv.textContent = (c.r.d * e).toFixed(c.r.dd) + '%';
+const fe = barEase(prog(lt, b, b + CARD_DUR + .1));
+c.fill.style.transform = `scaleX(${(fe * c.r.v / 100).toFixed(4)})`;
+});
+// ---- cursor ----
+const on = o.cursor;
+const cp = ioCubic(prog(lt, CUR_MOVE[0], CUR_MOVE[1]));
+const x = (1 - cp) * (1 - cp) * P0[0] + 2 * (1 - cp) * cp * P1[0] + cp * cp * P2[0];
+const y = (1 - cp) * (1 - cp) * P0[1] + 2 * (1 - cp) * cp * P1[1] + cp * cp * P2[1];
+const ca = ease(prog(lt, CUR_IN, CUR_IN + .25)) * (1 - ease(prog(lt, CUR_OUT[0], CUR_OUT[1])));
+cur.style.opacity = on ? ca.toFixed(3) : '0';
+cur.style.transform = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${(1 - .12 * press).toFixed(3)})`;
+const rg = prog(lt, CLICK, CLICK + .45);
+ring.style.opacity = on && rg > 0 && rg < 1 ? ((1 - rg) * .9).toFixed(3) : '0';
+ring.style.left = (P2[0] - 17) + 'px'; ring.style.top = (P2[1] - 17) + 'px';
+ring.style.transform = `scale(${lerp(.35, 1.25, outCubic(rg)).toFixed(3)})`;
+// loop fade: only when looping, so the final frame with Loop off is exactly state 2
+content.style.opacity = o.loop ? (1 - ioCubic(prog(lt, FADE[0], FADE[1]))).toFixed(3) : '1';
+}
+// ---- player ----
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const st = { t: 0, playing: !reduce, speed: 1, loop: false, cursor: true, last: 0 };
+const scrub = $('scrub'), clock = $('clock');
+const bPlay = $('bPlay'), bSlow = $('bSlow'), bLoop = $('bLoop'), bCur = $('bCur');
+function show(t) { st.t = t; render(t, st); scrub.value = t; clock.textContent = t.toFixed(2) + 's'; }
+function tick(now) {
+const dt = Math.min(.1, (now - st.last) / 1000); st.last = now;
+if (st.playing) {
+let t = st.t + dt * st.speed;
+if (t >= END) { if (st.loop) t = 0; else { t = END; st.playing = false; syncBtns(); parent.postMessage({ avocaAnimDone: true }, "*"); } }
+show(t);
+}
+requestAnimationFrame(tick);
+}
+function syncBtns() {
+bPlay.setAttribute('aria-pressed', String(st.playing)); bPlay.textContent = st.playing ? 'Playing' : 'Paused';
+bSlow.setAttribute('aria-pressed', String(st.speed < 1));
+bLoop.setAttribute('aria-pressed', String(st.loop));
+bCur.setAttribute('aria-pressed', String(st.cursor));
+}
+$('bReplay').onclick = () => { st.playing = true; show(0); syncBtns(); };
+bPlay.onclick = () => { if (st.t >= END) show(0); st.playing = !st.playing; syncBtns(); };
+bSlow.onclick = () => { st.speed = st.speed < 1 ? 1 : .25; syncBtns(); };
+bLoop.onclick = () => { st.loop = !st.loop; syncBtns(); show(st.t); };
+bCur.onclick = () => { st.cursor = !st.cursor; syncBtns(); show(st.t); };
+scrub.oninput = () => { st.playing = false; syncBtns(); show(parseFloat(scrub.value)); };
+const frame = $('frame'), stage = $('stage');
+const fit = () => { const W=731,H=762,fw=frame.clientWidth,fh=frame.clientHeight,k=Math.min(fw/W,fh/H); stage.style.transform = `translate(${(fw-W*k)/2}px,${(fh-H*k)/2}px) scale(${k})`; };
+new ResizeObserver(fit).observe(frame); fit();
+window.__seek = (t, opts) => { st.playing = false; if (opts) Object.assign(st, opts); show(t); };
+show(reduce ? END : 0); syncBtns();
+requestAnimationFrame(t => { st.last = t; requestAnimationFrame(tick); });
+addEventListener("message", (e) => { if (e.data && "avocaPause" in e.data) { if (e.data.avocaPause) { st.held = st.playing; st.playing = false; } else if (st.held) { st.playing = true; st.held = false; st.last = performance.now(); } } });
+})();
+</script>
+</body>
+</html>

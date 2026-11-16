@@ -1,0 +1,349 @@
+/* ================= Mega-menu nav (Planhat-style) =================
+ * Closed: white-on-sky bar over the hero.
+ * Open (.nav.open): warm near-black blurred overlay across the viewport,
+ * bar stays white, columns stagger in. Overrides base .nav rules in styles.css.
+ */
+.nav, .nav-scrim {
+  --nav-ease: cubic-bezier(.16, 1, .3, 1);
+  --nav-tint: rgba(20, 16, 12, .9);
+  --nav-blur: 32px;
+  --nav-line: rgba(255, 255, 255, .14);
+}
+.nav {
+  display: block;
+  height: auto;
+  z-index: 30;
+}
+
+/* ---------- overlay (hero part; nav.js adds a matching .nav-scrim below the hero) ---------- */
+.nav-backdrop,
+.nav-scrim {
+  background: rgba(20, 16, 12, 0);
+  backdrop-filter: blur(0px) saturate(1); -webkit-backdrop-filter: blur(0px) saturate(1);
+  pointer-events: none;
+  transition:
+    background-color .45s cubic-bezier(.33, 1, .68, 1),
+    backdrop-filter .18s ease-out, -webkit-backdrop-filter .18s ease-out;
+}
+.nav-backdrop {
+  position: absolute; top: -40px; left: calc(50% - 50vw - 2px);
+  width: calc(100vw + 4px); height: 1200px;
+}
+.nav-scrim { position: fixed; inset: 0; z-index: 40; }
+.nav.open .nav-backdrop,
+.nav-scrim.open {
+  background: var(--nav-tint);
+  backdrop-filter: blur(var(--nav-blur)) saturate(.35); -webkit-backdrop-filter: blur(var(--nav-blur)) saturate(.35);
+  pointer-events: auto;
+  transition:
+    background-color .8s var(--nav-ease),
+    backdrop-filter .22s ease-out, -webkit-backdrop-filter .22s ease-out;
+}
+
+/* ---------- bar ---------- */
+.nav-bar {
+  position: relative;
+  height: 90px;
+  display: flex; align-items: center; justify-content: space-between;
+  color: #fff; font-size: 16px; font-weight: 500;
+}
+.nav .brand { position: relative; width: 228px; height: 30px; display: block; }
+.brand-set { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; }
+
+.nav .nav-item {
+  all: unset; box-sizing: border-box; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px;
+  color: inherit; font: inherit; white-space: nowrap;
+}
+.nav .nav-trigger:nth-of-type(1) { width: 184px; }
+.nav .nav-trigger:nth-of-type(2) { width: 179px; }
+.nav .nav-trigger:nth-of-type(3) { width: 173px; }
+.nav .nav-customers { width: 174px; }
+.nav .nav-item:focus-visible { outline: 1px dashed currentColor; outline-offset: 6px; }
+
+/* "+" closed, "–" for the open item */
+.ind { position: relative; width: 9px; height: 9px; flex: none; }
+.ind::before, .ind::after {
+  content: ""; position: absolute; left: 0; top: 50%;
+  width: 9px; height: 1.2px; margin-top: -.6px; background: currentColor;
+}
+.ind::after { transform: rotate(90deg); transition: transform .3s var(--nav-ease); }
+.nav-trigger[aria-expanded="true"] .ind::after { transform: rotate(180deg); }
+
+/* account buttons: outlined LOG IN, white BOOK A DEMO with chevron */
+.nav .nav-login, .nav .nav-demo {
+  height: 38px; padding: 0 17px; gap: 18px;
+  font-size: 12px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.nav .nav-login { width: auto; border: 1px solid rgba(255,255,255,.85); color: #fff; }
+.nav .nav-login:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+.nav .nav-demo { background: #fff; color: #0d204f; border: 0; }
+.nav .nav-demo svg { transition: transform .25s var(--nav-ease); }
+.nav .nav-demo:hover svg { transform: translateX(3px); }
+
+/* ---------- panels ---------- */
+.nav-panels {
+  position: absolute; left: 0; right: 0; top: 90px; height: 470px;
+  pointer-events: none; color: #fff;
+}
+.nav.open .nav-panels { pointer-events: auto; }
+.nav-rule {
+  position: absolute; top: 0; left: -5px; right: -5px; height: 1px; background: var(--nav-line);
+  opacity: 0; transition: opacity .2s ease;
+}
+.nav-vrule {
+  position: absolute; top: 0; left: 955px; width: 1px; height: 380px; background: var(--nav-line);
+  opacity: 0; transition: opacity .2s ease;
+}
+.nav.open .nav-rule, .nav.open .nav-vrule { opacity: 1; transition-duration: .35s; }
+
+.nav-panel { position: absolute; inset: 44px 0 0 0; visibility: hidden; }
+.nav-panel[hidden] { display: block; }
+.nav-panel.active { visibility: visible; }
+
+/* column positions (Planhat proportions scaled to the 1349px content width) */
+.np-col { position: absolute; top: 0; display: flex; flex-direction: column; }
+.np-c1 { left: 10px; }
+.np-c2 { left: 330px; }
+#np-serve .np-c2 { left: 480px; }
+.np-spot { left: 690px; width: 230px; }
+.np-about {
+  position: absolute; top: -7px; left: 1002px; width: 250px; margin: 0;
+  font-size: 14px; line-height: 1.4; font-weight: 500; color: #fff;
+}
+
+.np-eyebrow {
+  margin: 0 0 30px; display: flex; align-items: center; gap: 7px;
+  font-size: 10px; font-weight: 500; line-height: 15px;
+  letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.75);
+  white-space: nowrap;
+}
+.np-se {
+  width: 9px; height: 9px; display: inline-block; flex: none;
+  background: no-repeat center / 9px 9px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 9'%3E%3Cpath d='M1 1l6.5 6.5M8 2.5V8H2.5' fill='none' stroke='white' stroke-width='1'/%3E%3C/svg%3E");
+  opacity: .9;
+}
+
+.np-list { display: flex; flex-direction: column; align-items: flex-start; }
+.np-big { gap: 20px; }
+.np-big .np-link { font-size: 24px; line-height: 26px; letter-spacing: -.02em; font-weight: 500; }
+.np-small { gap: 16px; padding-top: 2px; }
+.np-small .np-link { font-size: 14px; line-height: 17px; font-weight: 500; }
+.np-grid {
+  display: grid; grid-template-columns: 220px 220px; column-gap: 20px; row-gap: 20px;
+  justify-items: start;
+}
+.np-sub { display: flex; flex-direction: column; }
+.np-c1-solutions { flex-direction: row; gap: 0; }
+.np-c1-solutions .np-sub { width: 230px; }
+
+.np-link { display: inline-flex; align-items: center; color: #fff; white-space: nowrap; }
+.np-link .np-ico { filter: invert(1); margin-right: 10px; opacity: .85; }
+/* hover: a small → slides in before the label (Planhat) */
+.np-link::before {
+  content: ""; flex: none; width: 0; height: 10px; margin-right: 0; opacity: 0;
+  background: no-repeat left center / 10px 10px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M0 5h8.5M5.5 2l3 3-3 3' fill='none' stroke='white' stroke-width='1.1'/%3E%3C/svg%3E");
+  transition: width .22s var(--nav-ease), margin-right .22s var(--nav-ease), opacity .15s ease;
+}
+.np-big .np-link::before { height: 12px; background-size: 12px 12px; }
+.np-link:hover::before, .np-link:focus-visible::before { width: 10px; margin-right: 6px; opacity: 1; }
+.np-big .np-link:hover::before, .np-big .np-link:focus-visible::before { width: 12px; margin-right: 8px; }
+.np-link:focus-visible { outline: none; }
+
+/* spotlight: no card, label + title + muted body + image */
+.np-spot { color: #fff; }
+.np-spot-label {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px; height: 15px;
+  font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(255,255,255,.6);
+}
+.np-spot-label img { opacity: .7; }
+.np-spot-title { font-size: 14px; line-height: 17px; font-weight: 500; margin-bottom: 12px; }
+.np-spot-body { font-size: 12px; line-height: 1.42; color: rgba(255,255,255,.72); margin-bottom: 18px; }
+.np-spot-img { position: relative; display: block; width: 230px; height: 158px; overflow: hidden; background: #1c1814; }
+.np-spot-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--nav-ease); }
+.np-spot:hover .np-spot-img img, .np-spot-item:hover .np-spot-img img { transform: scale(1.03); }
+.np-spot-stack { gap: 26px; }
+.np-spot-item { display: flex; flex-direction: column; color: #fff; }
+.np-spot-item .np-spot-label { margin-bottom: 14px; }
+.np-spot-img-short { height: 128px; }
+
+/* ---------- stagger (nav.js sets --i on each .np-st) ---------- */
+.np-st {
+  opacity: 0;
+  transition: opacity .1s linear;
+}
+.nav-panel.active .np-st {
+  opacity: 1;
+  transition: opacity .32s cubic-bezier(.33, 1, .68, 1);
+  transition-delay: calc(var(--i, 0) * 55ms + 40ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav *, .nav-backdrop, .nav-scrim { transition: none !important; }
+}
+
+/* Narrow screens: dropdowns are disabled (triggers hidden by styles.css) */
+@media (max-width: 1180px) {
+  .nav-panels, .nav-backdrop, .nav-scrim { display: none; }
+}
+
+/* Fixes: dim the navy banner with the overlay; the scrim below the hero sits over bright cream,
+   so it needs a heavier tint to match the overlay on the sky. */
+.banner { transition: filter .45s cubic-bezier(.33, 1, .68, 1); }
+.hero:has(.nav.open) .banner { filter: brightness(.3) blur(6px) saturate(.4); }
+.nav-scrim.open { background: rgba(18, 15, 12, .945); }
+.nav.open .nav-backdrop { backdrop-filter: blur(var(--nav-blur)) saturate(0); -webkit-backdrop-filter: blur(var(--nav-blur)) saturate(0); background: rgba(22, 17, 12, .9); }
+
+/* ---------- tweaks: no ↘ on headers; square hover marker; icon links light up in a blue box ---------- */
+.np-se { display: none; }
+.np-link::before {
+  background: #0072ce; background-image: none;
+  height: 6px; transform: scale(0); transform-origin: left center;
+  transition: width .22s var(--nav-ease), margin-right .22s var(--nav-ease), opacity .15s ease, transform .25s var(--nav-ease);
+}
+.np-big .np-link::before { height: 8px; background-image: none; }
+.np-link:hover::before, .np-link:focus-visible::before { width: 6px; margin-right: 9px; opacity: 1; transform: scale(1); }
+.np-big .np-link:hover::before, .np-big .np-link:focus-visible::before { width: 8px; margin-right: 11px; }
+
+.np-link.has-ico::before { display: none; }
+.np-ibox {
+  display: grid; place-items: center; flex: none;
+  width: 22px; height: 22px; margin: -4px 8px -4px -4px;
+  background: transparent; transition: background-color .2s ease;
+}
+.np-ibox .np-ico { margin: 0; transition: opacity .2s ease; }
+.np-link.has-ico:hover .np-ibox, .np-link.has-ico:focus-visible .np-ibox { background: #0072ce; }
+.np-link.has-ico:hover .np-ico, .np-link.has-ico:focus-visible .np-ico { opacity: 1; }
+
+/* ================= Parchment theme + opacity/blur waterfall ================= */
+.nav, .nav-scrim { --nav-line: rgba(13, 32, 79, .14); --navy: #0d204f; }
+.nav.open .nav-backdrop {
+  background: rgba(245, 242, 237, .955);
+  backdrop-filter: blur(var(--nav-blur)) saturate(0); -webkit-backdrop-filter: blur(var(--nav-blur)) saturate(0);
+}
+.nav-scrim.open { background: rgba(245, 242, 237, .955); backdrop-filter: blur(var(--nav-blur)) saturate(0); -webkit-backdrop-filter: blur(var(--nav-blur)) saturate(0); }
+.hero:has(.nav.open) .banner { filter: blur(5px) opacity(.04); }
+
+/* bar flips to navy while open */
+.nav-bar { transition: color .35s cubic-bezier(.33, 1, .68, 1); }
+.nav.open .nav-bar { color: var(--navy); }
+.brand-set img { transition: filter .35s cubic-bezier(.33, 1, .68, 1); }
+.nav.open .brand-set img { filter: brightness(0) invert(10%) sepia(40%) saturate(3600%) hue-rotate(213deg) brightness(.85); }
+.nav.open .nav-login { color: var(--navy); border-color: rgba(13, 32, 79, .6); }
+.nav.open .nav-login:hover { background: rgba(13, 32, 79, .06); border-color: var(--navy); }
+.nav.open .nav-demo { background: var(--navy); color: #f5f2ed; }
+
+/* panel content in navy */
+.nav-panels, .np-link, .np-about, .np-spot, .np-spot-item { color: var(--navy); }
+.np-eyebrow { color: rgba(13, 32, 79, .55); }
+.np-spot-label { color: rgba(13, 32, 79, .5); }
+.np-spot-label img { filter: brightness(0); opacity: .45; }
+.np-spot-body { color: rgba(13, 32, 79, .65); }
+.np-spot-img { background: #e9e4da; }
+.np-link .np-ico { filter: none; opacity: .75; }
+.np-link.has-ico:hover .np-ico, .np-link.has-ico:focus-visible .np-ico { filter: brightness(0) invert(1); opacity: 1; }
+
+/* waterfall: fade + de-blur + settle, cascading down each column and across columns */
+.np-st {
+  opacity: 0; filter: blur(10px); transform: translateY(10px);
+  transition: opacity .12s linear, filter .12s linear, transform .12s linear;
+}
+.nav-panel.active .np-st {
+  opacity: 1; filter: blur(0); transform: none;
+  transition: opacity .5s cubic-bezier(.33, 1, .68, 1), filter .6s cubic-bezier(.33, 1, .68, 1), transform .7s var(--nav-ease);
+  transition-delay: calc(var(--i, 0) * 55ms + var(--c, 0) * 85ms + 60ms);
+}
+@media (prefers-reduced-motion: reduce) { .np-st { filter: none !important; transform: none !important; } }
+
+/* ---------- spotlight hover: navy block, parchment text ---------- */
+.np-spot, .np-spot-item { isolation: isolate; }
+.np-spot-item { position: relative; }
+.np-spot::before, .np-spot-item::before {
+  content: ""; position: absolute; inset: -16px -16px -16px -16px; z-index: -1;
+  background: var(--navy); opacity: 0; transform: scale(.98);
+  transition: opacity .25s ease, transform .35s var(--nav-ease);
+}
+.np-spot:hover::before, .np-spot:focus-visible::before,
+.np-spot-item:hover::before, .np-spot-item:focus-visible::before { opacity: 1; transform: none; }
+.np-spot-label, .np-spot-title, .np-spot-body { transition: color .25s ease; }
+.np-spot-label img { transition: filter .25s ease, opacity .25s ease; }
+.np-spot:hover .np-spot-label, .np-spot-item:hover .np-spot-label { color: rgba(245, 242, 237, .6); }
+.np-spot:hover .np-spot-label img, .np-spot-item:hover .np-spot-label img { filter: brightness(0) invert(1); opacity: .6; }
+.np-spot:hover .np-spot-title { color: #f5f2ed; }
+.np-spot:hover .np-spot-body { color: rgba(245, 242, 237, .75); }
+.np-spot:focus-visible, .np-spot-item:focus-visible { outline: none; }
+/* Solutions has two spotlight cards in one column: highlight only the hovered card */
+.np-spot.np-spot-stack::before { display: none; }
+.np-spot-stack:hover .np-spot-item:not(:hover) .np-spot-label { color: rgba(13, 32, 79, .5); }
+.np-spot-stack:hover .np-spot-item:not(:hover) .np-spot-label img { filter: brightness(0); opacity: .45; }
+
+/* One parchment, no seams: both overlay layers (over the hero, and the scrim below it) blur
+   different backgrounds, so they're nearly opaque to land on the same colour. Banner hides fully. */
+.nav.open .nav-backdrop,
+.nav-scrim.open {
+  background: rgba(245, 242, 237, .975);
+  backdrop-filter: blur(40px) saturate(0); -webkit-backdrop-filter: blur(40px) saturate(0);
+}
+.hero:has(.nav.open) .banner { filter: none; opacity: 0; transition: opacity .3s ease; }
+.banner { transition: opacity .3s ease; }
+/* the sky under the hero half is darker than the cream below it — lift that half's tint to match */
+.nav.open .nav-backdrop { background: rgba(247, 244, 239, .975); }
+
+/* spotlight hover, softer: no image zoom, no scaling block, just a slow colour fade */
+.np-spot:hover .np-spot-img img, .np-spot-item:hover .np-spot-img img { transform: none; }
+.np-spot::before, .np-spot-item::before { transform: none !important; transition: opacity .45s cubic-bezier(.33, 1, .68, 1); }
+.np-spot-label, .np-spot-title, .np-spot-body { transition: color .45s cubic-bezier(.33, 1, .68, 1); }
+.np-spot-label img { transition: filter .45s cubic-bezier(.33, 1, .68, 1), opacity .45s cubic-bezier(.33, 1, .68, 1); }
+.nav .nav-login, .nav .nav-demo { white-space: nowrap; }
+/* account buttons back to the Figma spec: Instrument Sans Medium 14px, sentence case */
+.nav .nav-login, .nav .nav-demo { font-size: 14px; font-weight: 500; letter-spacing: -.01em; text-transform: none; }
+/* Book a Demo hover: navy offset shadow slides out from behind the button */
+.nav .nav-demo { box-shadow: 0 0 0 #0d204f; transition: box-shadow .45s cubic-bezier(.16, 1, .3, 1), transform .45s cubic-bezier(.16, 1, .3, 1), background-color .2s ease, color .2s ease; }
+.nav .nav-demo:hover, .nav .nav-demo:focus-visible { box-shadow: 4px 4px 0 #0d204f; transform: translate(-2px, -2px); }
+.nav.open .nav-demo:hover, .nav.open .nav-demo:focus-visible { box-shadow: 4px 4px 0 #0072ce; }
+
+/* spotlight: square marker instead of the star; Medium weight labels, letter-spacing that doesn't thin the strokes */
+.np-spot-label img { display: none; }
+.np-spot-label::after { content: ""; width: 7px; height: 7px; flex: none; background: currentColor; opacity: .7; transition: background-color .45s cubic-bezier(.33, 1, .68, 1); }
+.np-spot:hover .np-spot-label::after, .np-spot-item:hover .np-spot-label::after { background: #0072ce; opacity: 1; }
+.np-spot-label, .np-eyebrow { font-family: "Instrument Sans", sans-serif; font-weight: 500; font-size: 11px; letter-spacing: .08em; }
+.np-spot-label { color: rgba(13, 32, 79, .62); }
+.np-spot-stack:hover .np-spot-item:not(:hover) .np-spot-label::after { background: currentColor; opacity: .7; }
+.np-spot:hover .np-spot-label, .np-spot-item:hover .np-spot-label { color: rgba(245, 242, 237, .75); }
+/* room between the two Solutions spotlight cards (hover block bleeds 16px on each side) */
+.np-spot-stack { gap: 52px; }
+
+/* white ⇄ navy swap without the bright in-between: fade out, swap colour while invisible, fade back in */
+.nav-bar > * { animation: none; }
+.nav.open .nav-bar > *   { animation: navInk .42s cubic-bezier(.33, 1, .68, 1) both; }
+.nav.was-open:not(.open) .nav-bar > * { animation: navUnink .42s cubic-bezier(.33, 1, .68, 1) both; }
+@keyframes navInk   { 0% { opacity: 1; } 40%, 55% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes navUnink { 0% { opacity: 1; } 40%, 55% { opacity: 0; } 100% { opacity: 1; } }
+/* colours / logo filter / button fills snap at the midpoint, while everything is invisible */
+.nav-bar, .nav-bar *, .brand-set img {
+  transition-property: color, filter, background-color, border-color !important;
+  transition-duration: 0s !important;
+  transition-delay: .19s !important;
+}
+
+/* smoother link hover: no width/margin animation (that reflows every frame) — the label glides right on a
+   transform and the square fades/scales in where the label used to start */
+.np-link:not(.has-ico) { position: relative; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.np-link:not(.has-ico)::before {
+  position: absolute; left: -15px; top: 50%; margin: -3px 0 0 0 !important;
+  width: 6px !important; height: 6px; opacity: 0; transform: scale(.4);
+  transition: opacity .35s cubic-bezier(.33, 1, .68, 1), transform .5s cubic-bezier(.22, 1, .36, 1) !important;
+}
+.np-big .np-link:not(.has-ico)::before { left: -19px; width: 8px !important; height: 8px; margin-top: -4px !important; }
+.np-link:not(.has-ico):hover, .np-link:not(.has-ico):focus-visible { transform: translateX(15px); }
+.np-big .np-link:not(.has-ico):hover, .np-big .np-link:not(.has-ico):focus-visible { transform: translateX(19px); }
+.np-link:not(.has-ico):hover::before, .np-link:not(.has-ico):focus-visible::before { opacity: 1; transform: none; }
+/* Explore: mission block */
+.np-mission h5 { margin: 0 0 10px; font-size: 14px; font-weight: 600; letter-spacing: -.005em; color: var(--navy); }
+.np-mission p { margin: 0 0 12px; font-size: 14px; line-height: 1.45; font-weight: 500; color: var(--navy); }
+.np-mission p + p { font-size: 13px; color: rgba(13,32,79,.65); }

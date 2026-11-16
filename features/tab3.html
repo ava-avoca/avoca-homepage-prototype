@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3.5s product: call, human-in-the-loop blob, job ticket build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+color-scheme: light;
+box-sizing: border-box;
+padding-top: env(safe-area-inset-top, 0px);
+padding-bottom: env(safe-area-inset-bottom, 0px);
+--ground: #F8F6F2; --ink: #0D204F; --muted: #5B6478; --line: #E2DDD4; --blue: #0072CE;
+--stage: #E9E6E1;
+--accept: #3DC75B; --decline: #EE5450;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: 'Instrument Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.wrap { max-width: 731px; margin: 0 auto; padding: 20px 16px 28px; }
+.frame { position: relative; width: 100%; aspect-ratio: 731 / 762; overflow: hidden; background: var(--stage); border-radius: 6px; }
+#stage { position: absolute; left: 0; top: 0; width: 731px; height: 762px; transform-origin: 0 0; background: var(--stage); }
+#content { position: absolute; inset: 0; }
+.abs { position: absolute; }
+.stripe { top: 246px; width: 10px; height: 172px; transform-origin: 50% 100%; transform: scaleY(0); }
+#s0 { left: 345px; background: #E99D24; }
+#s1 { left: 355px; background: #F35920; }
+#s2 { left: 365px; background: #0D204F; }
+#s3 { left: 375px; background: #0072CE; }
+#stem { left: 360px; top: 421px; width: 10px; height: 153px; background: #0072CE; transform-origin: 50% 100%; transform: scaleY(0); }
+#core { inset: 0; transform-origin: 367px 421px; opacity: 0; }
+#orb { left: 312px; top: 367px; width: 108px; height: 108px; border-radius: 50%; background: #0D204F; }
+#orb svg { position: absolute; left: 33.24px; top: 36.24px; width: 39.44px; height: 38.78px; display: block; }
+#badge { left: 314px; top: 294px; width: 104.12px; height: 31.6px; background: #0072CE; border: 2.364px solid #E9E6E1;
+display: flex; align-items: center; gap: 9.455px; padding: 0 9.455px; color: #fff; font-size: 12.606px; font-weight: 500;
+letter-spacing: -0.126px; white-space: nowrap; clip-path: inset(0 100% 0 0); }
+#badge svg { width: 15.76px; height: 14px; flex: none; display: block; }
+#hitlIcon { left: 422px; top: 390px; width: 60px; height: 60px; border-radius: 50%; background: #0072CE; opacity: 0; }
+#hitlIcon svg { position: absolute; left: 16px; top: 20px; width: 28px; height: 20px; }
+#hitlText { left: 500px; top: 399.5px; width: 145px; opacity: 0; }
+#hitlText .t1 { font-size: 16px; line-height: 24px; font-weight: 500; letter-spacing: -0.16px; color: #0D204F; white-space: nowrap; }
+#hitlText .t2 { font-size: 12px; line-height: 18px; font-weight: 500; color: rgba(13,32,79,.65); white-space: nowrap; }
+.av { position: absolute; border-radius: 50%; overflow: hidden; background-size: cover; background-position: center; }
+.av svg { display: block; width: 100%; height: 100%; }
+#island { left: 216.8px; top: 574.4px; width: 299.06px; height: 67px; border-radius: 40.855px; background: #0D204F; box-shadow: 0 3.27px 14.7px rgba(0,0,0,.25); opacity: 0; }
+#island .mc { position: absolute; left: 59.2px; top: 15.64px; font-size: 10.622px; line-height: 17.976px; font-weight: 500; color: #707070; white-space: nowrap; }
+#island .nm { position: absolute; left: 58.8px; top: 34.3px; font-size: 13.891px; line-height: 17.976px; font-weight: 400; color: #fff; white-space: nowrap; }
+.cbtn { position: absolute; top: 15.52px; width: 36.75px; height: 36.77px; border-radius: 50%; }
+.cbtn svg { position: absolute; left: 10.4px; top: 10.4px; width: 16px; height: 16px; }
+#decl { left: 201px; background: var(--decline); }
+#decl svg { transform: rotate(135deg); }
+#acc { left: 247.58px; background: var(--accept); }
+#avA { left: 141px; top: 595px; width: 61.85px; height: 61.85px; background: #0D204F; border: 1.32px solid rgba(13,32,79,.1); padding: 2.64px; opacity: 0; }
+#avB { left: 203px; top: 653px; width: 46.85px; height: 46.85px; background: #0D204F; border: 1px solid rgba(13,32,79,.1); padding: 2px; opacity: 0; }
+.av.inner { position: relative; width: 100%; height: 100%; }
+#avC { left: 11.44px; top: 13.07px; width: 40.85px; height: 40.85px; }
+#card { left: 141px; top: 50px; width: 448px; height: 196px; background: #fff; overflow: hidden; transform-origin: 50% 100%; opacity: 0;
+box-shadow: 0 10px 24px rgba(13,32,79,.08), 0 2px 4px rgba(13,32,79,.05); }
+#card::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(13,32,79,.13); pointer-events: none; }
+#grid { inset: 0; opacity: 0; pointer-events: none;
+background-image: linear-gradient(rgba(0,114,206,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(0,114,206,.07) 1px, transparent 1px); background-size: 16px 16px; }
+#panel { left: 18px; top: 102px; width: 412px; height: 75px; background: #F6F7F8; opacity: 0; transform-origin: 50% 100%; }
+.sk { background: #DCE8F6; transform-origin: 0 50%; transform: scaleX(0); }
+.ct { opacity: 0; clip-path: inset(-6px 100% -6px -6px); }
+#ctIcon { left: 18px; top: 18px; width: 51px; height: 51px; background: #0D204F; }
+#ctIcon svg { position: absolute; left: 12px; top: 14.5px; width: 27px; height: 22px; }
+#ctTitle { left: 85px; top: 18px; width: 228px; font-size: 20px; line-height: 26px; font-weight: 500; color: #0D204F; white-space: nowrap; }
+#ctDesc { left: 85px; top: 50px; width: 228px; font-size: 12px; line-height: 17px; font-weight: 500; letter-spacing: -0.12px; color: #5C6980; }
+#ctPrice { left: 350px; top: 22px; width: 80px; height: 32px; background: #E5F2FF; color: #0072CE; font-size: 12px; line-height: 32px; font-weight: 500; text-align: center; font-variant-numeric: tabular-nums; }
+#ctLbl { left: 16px; top: 17px; font-size: 10px; line-height: 15px; font-weight: 600; letter-spacing: .5px; color: #5C6980; white-space: nowrap; }
+#ctName { left: 16px; top: 38px; font-size: 15px; line-height: 20px; font-weight: 500; color: #0D204F; white-space: nowrap; }
+#ctStat { right: 16px; top: 41px; font-size: 12px; line-height: 17px; font-weight: 500; color: #0072CE; white-space: nowrap; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 14px; }
+.bar button { font: inherit; font-size: 14px; font-weight: 500; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.bar button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.bar button:focus-visible, .bar input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.bar input[type=range] { flex: 1 1 160px; min-width: 120px; accent-color: var(--blue); }
+.bar output { font-size: 13px; color: var(--muted); min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
+.note { margin: 12px 2px 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+</style>
+<style id="framer-embed">
+:root{color-scheme:light!important}
+.bar,.note,.controls,h1{display:none!important}
+html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important;background:transparent!important}
+.wrap{max-width:none!important;padding:0!important;margin:0!important;width:100%!important;height:100%!important}
+.frame{width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;background:transparent!important}
+#stage,.stage{background:transparent!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="frame" id="frame">
+<div id="stage">
+<div id="content">
+<div id="s0" class="abs stripe"></div><div id="s1" class="abs stripe"></div>
+<div id="s2" class="abs stripe"></div><div id="s3" class="abs stripe"></div>
+<div id="stem" class="abs"></div>
+<div id="core" class="abs">
+<svg class="abs" style="left:307px;top:360px;overflow:visible" width="178" height="121" viewBox="0 0 178 121" aria-hidden="true"><path id="blobPath" fill="#0072CE"/></svg>
+<div id="orb" class="abs">
+<svg viewBox="0 0 39.438 38.775" fill="#fff" aria-hidden="true">
+<path d="M20.6027 9.10858 L20.3455 9.08881 C14.9108 8.84478 9.50254 7.93462 4.27234 6.38469 C6.19821 8.56779 11.6725 15.0379 14.7196 21.4421 L14.7921 21.5938 C17.1071 26.1447 18.9077 30.9528 20.108 35.9389 C21.2754 32.5687 23.9268 25.5906 27.5279 20.3275 L27.673 20.1098 C30.5157 15.6381 33.886 11.5027 37.7377 7.82906 C34.1959 8.4886 26.9014 9.61643 20.6093 9.10858 L20.6027 9.10858 Z"/>
+<path d="M27.6332 23.2164 C24.8235 27.9123 22.7262 33.3997 21.6643 36.4798 L21.2686 37.6209 C21.8094 38.7883 23.3462 39.1774 24.3619 38.287 C26.4329 36.4865 28.4972 34.6859 30.5682 32.8787 C31.142 32.3775 31.3794 31.5992 31.1816 30.8671 C30.3505 27.7739 29.5195 24.6806 28.6885 21.5873 L27.6398 23.2362 L27.6266 23.2164 L27.6332 23.2164 Z"/>
+<path d="M1.75284 6.01549 C0.657993 6.1474 -0.192805 7.18949 0.0380358 8.37008 C0.565673 11.061 1.09328 13.7586 1.61432 16.4495 C1.75942 17.1948 2.32007 17.795 3.05217 17.9863 C6.15863 18.8173 9.27166 19.6483 12.3781 20.4794 C9.27825 14.7347 4.52294 9.15494 3.03896 7.4665 L1.75284 6.00893 L1.75284 6.01549 Z"/>
+<path d="M23.1682 7.57876 C28.5567 7.67109 34.2684 6.79388 37.4276 6.20689 L38.9709 5.92329 C39.8547 4.87461 39.4392 3.23233 38.1069 2.77724 C35.5149 1.88685 32.9163 0.996475 30.3243 0.106088 C29.6054 -0.137944 28.8073 0.0467091 28.2731 0.580941 C25.9779 2.88276 23.676 5.17799 21.3808 7.47981 L23.188 7.55895 L23.1748 7.58532 L23.1682 7.57876 Z"/>
+</svg>
+</div>
+</div>
+<div id="badge" class="abs">
+<svg viewBox="0 0 12 14" fill="#fff" aria-hidden="true"><path d="M2.9549 0.000177205C3.27498 0.000177205 3.54581 0.271011 3.54581 0.591086V3.15169H7.4852V0.591086C7.4852 0.271011 7.75604 0.000177205 8.07611 0.000177205C8.39619 0.000177205 8.66702 0.271011 8.66702 0.591086V3.15169H10.4397C10.7598 3.15169 11.0307 3.42253 11.0307 3.7426C11.0307 4.06268 10.7598 4.33351 10.4397 4.33351H10.2428V6.30321C10.2428 8.71609 8.44543 10.7104 6.10642 11.0059V12.8032C6.10642 13.1233 5.83558 13.3941 5.51551 13.3941C5.19543 13.3941 4.9246 13.1233 4.9246 12.8032V11.0059C2.58558 10.7104 0.788234 8.71609 0.788234 6.30321V4.33351H0.591264C0.271189 4.33351 0.000355244 4.06268 0.000355244 3.7426C0.000355244 3.42253 0.271189 3.15169 0.591264 3.15169H2.36399V0.591086C2.36399 0.271011 2.63483 0.000177205 2.9549 0.000177205ZM1.97005 4.33351V6.30321C1.97005 8.2729 3.57043 9.84866 5.51551 9.84866C7.4852 9.84866 9.06096 8.2729 9.06096 6.30321V4.33351H1.97005Z"/></svg>
+<span>CRM Sync</span>
+</div>
+<div id="hitlIcon" class="abs">
+<svg viewBox="0 0 28 20" fill="#fff" aria-hidden="true"><path d="M13.7881 7.58347C15.2961 7.58347 16.5457 6.33394 16.5457 4.82589C16.5457 3.31784 15.2961 2.06832 13.7881 2.06832C12.28 2.06832 11.0305 3.31784 11.0305 4.82589C11.0305 6.33394 12.28 7.58347 13.7881 7.58347ZM13.7881 0.000133216C16.4595 0.000133216 18.6138 2.15449 18.6138 4.82589C18.6138 7.49729 16.4595 9.65165 13.7881 9.65165C11.1167 9.65165 8.96233 7.49729 8.96233 4.82589C8.96233 2.15449 11.1167 0.000133216 13.7881 0.000133216ZM12.754 13.788C10.298 13.788 8.27293 15.8131 8.27293 18.2691V18.9585C8.27293 19.5186 7.79898 19.9926 7.23884 19.9926C6.67871 19.9926 6.20475 19.5186 6.20475 18.9585V18.2691C6.20475 14.6498 9.13468 11.7198 12.754 11.7198H14.8222C18.4415 11.7198 21.3714 14.6498 21.3714 18.2691V18.9585C21.3714 19.5186 20.8975 19.9926 20.3373 19.9926C19.7772 19.9926 19.3032 19.5186 19.3032 18.9585V18.2691C19.3032 15.8131 17.2781 13.788 14.8222 13.788H12.754ZM18.5708 9.78091C19.0878 9.30695 19.5187 8.70373 19.8634 8.10051C20.1219 8.22977 20.3804 8.27286 20.682 8.27286C21.8454 8.27286 22.7502 7.36803 22.7502 6.20468C22.7502 5.08441 21.8454 4.1365 20.682 4.1365H20.6389C20.5959 3.40402 20.3804 2.75771 20.1219 2.1114C20.2942 2.06832 20.5097 2.06832 20.682 2.06832C22.9656 2.06832 24.8184 3.92106 24.8184 6.20468C24.8184 8.4883 22.9656 10.341 20.682 10.341C19.9065 10.341 19.2171 10.1256 18.5708 9.78091ZM6.89415 2.06832C7.06649 2.06832 7.28193 2.06832 7.45428 2.1114C7.19576 2.75771 6.98032 3.4471 6.93723 4.1365H6.89415C5.77388 4.1365 4.82596 5.08441 4.82596 6.20468C4.82596 7.36803 5.77388 8.27286 6.89415 8.27286C7.19576 8.27286 7.45428 8.22977 7.7128 8.10051C8.0575 8.70373 8.48837 9.30695 9.00542 9.78091C8.35911 10.1256 7.66971 10.341 6.89415 10.341C4.61053 10.341 2.75778 8.4883 2.75778 6.20468C2.75778 3.92106 4.61053 2.06832 6.89415 2.06832ZM6.42019 12.4092C5.77388 13.0986 5.25684 13.9173 4.86905 14.8221C3.23174 15.4684 2.06839 17.0626 2.06839 18.9585C2.06839 19.5186 1.59443 19.9926 1.0343 19.9926C0.474165 19.9926 0.000206947 19.5186 0.000206947 18.9585C0.000206947 15.3822 2.88704 12.4523 6.42019 12.4092ZM22.7071 14.8221C22.3193 13.9173 21.8023 13.0986 21.156 12.4092C24.6891 12.4523 27.576 15.3822 27.576 18.9585C27.576 19.5186 27.102 19.9926 26.5419 19.9926C25.9817 19.9926 25.5078 19.5186 25.5078 18.9585C25.5078 17.0626 24.3444 15.4684 22.7071 14.8221Z"/></svg>
+</div>
+<div id="hitlText" class="abs"><div class="t1">Human in the Loop</div><div class="t2">Fallback for complex calls</div></div>
+<div id="island" class="abs">
+<div id="avC" class="av" data-photo="caller"></div>
+<div class="mc">Mobile Call</div>
+<div class="nm">Alejandro Ausejo</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="faPhone" d="M2.05664 0.158203C2.53125 0 3.05859 0.228516 3.26953 0.685547L3.95508 2.21484C4.14844 2.63672 4.02539 3.11133 3.67383 3.39258L3.25195 3.74414C3.70898 4.62305 4.41211 5.34375 5.27344 5.81836L5.64258 5.36133C5.92383 5.00977 6.41602 4.88672 6.82031 5.08008L8.34961 5.7832C8.80664 5.97656 9.03516 6.50391 8.87695 6.97852C8.52539 8.08594 7.41797 9.03516 6.04688 8.78906C3.00586 8.24414 0.791016 6.04688 0.246094 2.98828C0 1.63477 0.966797 0.527344 2.05664 0.158203ZM2.49609 1.03711C2.46094 0.966797 2.39062 0.931641 2.32031 0.949219C1.5293 1.23047 0.931641 1.98633 1.08984 2.83008C1.56445 5.53711 3.49805 7.48828 6.20508 7.96289C7.04883 8.10352 7.82227 7.50586 8.08594 6.71484C8.10352 6.64453 8.06836 6.57422 7.99805 6.53906L6.46875 5.83594C6.41602 5.81836 6.3457 5.83594 6.29297 5.88867L5.71289 6.62695C5.58984 6.76758 5.37891 6.82031 5.20312 6.73242C3.91992 6.13477 2.90039 5.08008 2.33789 3.7793C2.26758 3.60352 2.32031 3.41016 2.46094 3.28711L3.14648 2.74219C3.19922 2.70703 3.2168 2.63672 3.19922 2.56641L2.49609 1.03711Z"/></defs></svg>
+<div id="decl" class="cbtn"><svg viewBox="0 0 9 9" fill="#fff" aria-hidden="true"><use href="#faPhone"/></svg></div>
+<div id="acc" class="cbtn"><svg viewBox="0 0 9 9" fill="#fff" aria-hidden="true"><use href="#faPhone"/></svg></div>
+</div>
+<div id="avA" class="abs av" style="border-radius:50%"><div class="av inner" data-photo="a"></div></div>
+<div id="avB" class="abs av" style="border-radius:50%"><div class="av inner" data-photo="b"></div></div>
+<div id="card" class="abs">
+<div id="grid" class="abs"></div>
+<div id="panel" class="abs">
+<div id="ctLbl" class="abs">JOB TICKET</div>
+<div id="ctName" class="abs">Alejandro Ausejo</div>
+<div id="ctStat" class="abs">Creating from call</div>
+</div>
+<div id="skIcon"  class="abs sk" style="left:18px;top:18px;width:51px;height:51px"></div>
+<div id="skTitle" class="abs sk" style="left:85px;top:22px;width:130px;height:18px"></div>
+<div id="skD1"    class="abs sk" style="left:85px;top:52px;width:228px;height:8px"></div>
+<div id="skD2"    class="abs sk" style="left:85px;top:67px;width:170px;height:8px"></div>
+<div id="skPrice" class="abs sk" style="left:350px;top:22px;width:80px;height:32px"></div>
+<div id="ctIcon" class="abs ct"><svg viewBox="0 0 27 22" fill="#fff" aria-hidden="true"><path d="M2.91507 2.18639C2.50511 2.18639 2.18625 2.50525 2.18625 2.91521V8.74581C2.18625 9.15577 2.50511 9.47463 2.91507 9.47463H23.3222C23.7321 9.47463 24.051 9.15577 24.051 8.74581V2.91521C24.051 2.50525 23.7321 2.18639 23.3222 2.18639H2.91507ZM-0.00022316 2.91521C-0.00022316 1.32091 1.32077 -8.58307e-05 2.91507 -8.58307e-05H23.3222C24.9165 -8.58307e-05 26.2375 1.32091 26.2375 2.91521V8.74581C26.2375 10.3401 24.9165 11.6611 23.3222 11.6611H2.91507C1.32077 11.6611 -0.00022316 10.3401 -0.00022316 8.74581V2.91521ZM5.46596 5.10168H20.7713C21.3634 5.10168 21.8645 5.60275 21.8645 6.19492C21.8645 6.78709 21.3634 7.28816 20.7713 7.28816H5.46596C4.87379 7.28816 4.37272 6.78709 4.37272 6.19492C4.37272 5.60275 4.87379 5.10168 5.46596 5.10168ZM9.47449 18.5849V13.8476H11.661V18.5849C11.661 20.407 10.2033 21.8646 8.38126 21.8646C6.5592 21.8646 5.10155 20.407 5.10155 18.5849C5.10155 17.9928 5.60261 17.4917 6.19478 17.4917C6.78695 17.4917 7.28802 17.9928 7.28802 18.5849C7.28802 19.1771 7.78909 19.6782 8.38126 19.6782C8.97343 19.6782 9.47449 19.1771 9.47449 18.5849ZM16.7627 13.8476V18.5849C16.7627 19.1771 17.2638 19.6782 17.856 19.6782C18.4481 19.6782 18.9492 19.1771 18.9492 18.5849C18.9492 17.9928 19.4503 17.4917 20.0424 17.4917C20.6346 17.4917 21.1357 17.9928 21.1357 18.5849C21.1357 20.407 19.678 21.8646 17.856 21.8646C16.0339 21.8646 14.5763 20.407 14.5763 18.5849V13.8476H16.7627Z"/></svg></div>
+<div id="ctTitle" class="abs ct">AC Repair</div>
+<div id="ctDesc"  class="abs ct">Customers remember how fast and easy you made it.</div>
+<div id="ctPrice" class="abs ct">$12,230</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bar" role="group" aria-label="Animation controls">
+<button id="bReplay" type="button">Replay</button>
+<button id="bPlay" type="button" aria-pressed="true">Playing</button>
+<button id="bSlow" type="button" aria-pressed="false">Slow-mo</button>
+<button id="bLoop" type="button" aria-pressed="true">Loop</button>
+<input id="scrub" type="range" min="0" max="5.4" step="0.01" value="0" aria-label="Timeline">
+<output id="clock">0.00s</output>
+</div>
+<p class="note">3.5s build: call connects 0–0.8s and Avoca answers, data lines rise 0.85–1.75s, the ticket builds 1.35–2.55s (the JOB TICKET panel lands as one piece at 2.3s), then the Human in the Loop blob extends out of the circle 2.75–3.5s as the closing beat. Then a 1.3s hold and a soft reset. Everything is a function of time, so Replay never flashes the end state.</p>
+</div>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, t) => a + (b - a) * t;
+const outQuart = x => 1 - Math.pow(1 - x, 4);
+const ioCubic = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const bezier = (x1, y1, x2, y2) => t => {
+if (t <= 0) return 0; if (t >= 1) return 1;
+const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+let u = t;
+for (let i = 0; i < 8; i++) { const x = ((ax * u + bx) * u + cx) * u - t; const d = (3 * ax * u + 2 * bx) * u + cx; if (Math.abs(x) < 1e-5 || !d) break; u -= x / d; }
+return ((ay * u + by) * u + cy) * u;
+};
+const ease = bezier(.25, .1, .25, 1);      // 0.25s reveals
+const easeBlob = bezier(.16, 1, .3, 1);    // entrances, no overshoot
+const IN = .25, BLUR = 8;
+const reveal = (el, p, dy, sc) => {
+el.style.opacity = p.toFixed(3);
+el.style.filter = p < 1 ? `blur(${((1 - p) * BLUR).toFixed(2)}px)` : 'none';
+el.style.transform = `translateY(${((1 - p) * dy).toFixed(2)}px) scale(${lerp(sc, 1, p).toFixed(4)})`;
+};
+// ---- photos: paste data: URIs here (caller = island avatar, a = big floating avatar, b = small one) ----
+const PHOTOS = { caller: 'https://framerusercontent.com/images/ZQiu5x2Ych1mp4Zs4EjTZgy1FA.jpg', a: 'https://framerusercontent.com/images/4PWCgwovDtK9L6KFvHAg5mQ0s.jpg', b: 'https://framerusercontent.com/images/ZIzfykzlTUBvrDL22dI7SfuWWuk.jpg' };
+const silhouette = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#B7C0CF"/><circle cx="20" cy="16" r="7" fill="#5B6478"/><path d="M6 40c1-9 7-13 14-13s13 4 14 13z" fill="#5B6478"/></svg>';
+document.querySelectorAll('[data-photo]').forEach(el => {
+const src = PHOTOS[el.dataset.photo];
+if (src) el.style.backgroundImage = `url(${src})`; else el.innerHTML = silhouette;
+});
+// ---- blob: Figma "Union" path, morphed from a plain circle (g=0) to the exact shape (g=1) ----
+const FINAL = [ // [c1, c2, end] per cubic segment, starting at M60.5 0
+[[78.2762, 0], [94.2615, 7.6666], [105.33, 19.8736]],       // A  top arc
+[[111.567, 26.7517], [123.512, 28.7282], [132.467, 26.2756]], // B  top neck
+[[135.503, 25.444], [138.7, 25], [142, 25]],                // C
+[[161.882, 25], [178, 41.1177], [178, 61]],                 // D  lobe
+[[178, 80.8822], [161.882, 97], [142, 97]],                 // E  lobe
+[[138.545, 97], [135.203, 96.513], [132.04, 95.604]],       // F
+[[123.117, 93.0395], [111.15, 94.8685], [104.831, 101.67]], // G  bottom neck
+[[93.7834, 113.561], [78.0106, 121], [60.5, 121]],          // H  bottom arc
+[[27.0868, 121], [0, 93.9132], [0, 60.5]],                  // I
+[[0, 27.0868], [27.0868, 0], [60.5, 0]],                    // J
+];
+const CC = [60.5, 60.5], RR = 60.5, rad = d => d * Math.PI / 180;
+const ang = p => Math.atan2(p[1] - CC[1], p[0] - CC[0]);
+const onC = a => [CC[0] + RR * Math.cos(a), CC[1] + RR * Math.sin(a)];
+const COLL = FINAL.map(s => s.map(p => p.slice()));
+{
+// segments B..G collapse onto the circle's right arc between the two join points
+const a0 = ang(FINAL[0][2]), a1 = ang(FINAL[6][2]);
+const stops = [a0, rad(-28), rad(-14), 0, rad(14), rad(28), a1];
+for (let i = 0; i < 6; i++) {
+const a = stops[i], b = stops[i + 1], k = 4 / 3 * Math.tan((b - a) / 4) * RR;
+const A = onC(a), B = onC(b);
+COLL[1 + i] = [[A[0] - k * Math.sin(a), A[1] + k * Math.cos(a)], [B[0] + k * Math.sin(b), B[1] - k * Math.cos(b)], B];
+}
+}
+const f2 = v => v.toFixed(3);
+const blobD = g => {
+let d = 'M60.5 0';
+for (let i = 0; i < FINAL.length; i++) {
+d += ' C' + [0, 1, 2].map(j => f2(lerp(COLL[i][j][0], FINAL[i][j][0], g)) + ' ' + f2(lerp(COLL[i][j][1], FINAL[i][j][1], g))).join(' ');
+}
+return d + ' Z';
+};
+// ---- elements ----
+const island = $('island'), avA = $('avA'), avB = $('avB'), stem = $('stem'), core = $('core'), blobPath = $('blobPath');
+const stripes = [0, 1, 2, 3].map(i => $('s' + i));
+const badge = $('badge'), hIcon = $('hitlIcon'), hText = $('hitlText'), card = $('card'), grid = $('grid');
+const content = $('content'), ctPrice = $('ctPrice'), panel = $('panel');
+// ---- timeline (seconds) ----
+const END = 4.8, FADE_OUT = [4.8, 5.2];
+const STRIPE_START = .85, STRIPE_STAGGER = .1, STRIPE_DUR = .6;
+const HITL = 2.75; // human in the loop comes in last, once the ticket is built
+const pieces = [
+{ sk: ['skIcon'],         ct: 'ctIcon',  draw: 1.50, wipe: 1.95 },
+{ sk: ['skTitle'],        ct: 'ctTitle', draw: 1.55, wipe: 2.03 },
+{ sk: ['skD1', 'skD2'],   ct: 'ctDesc',  draw: 1.60, wipe: 2.11 },
+{ sk: ['skPrice'],        ct: 'ctPrice', draw: 1.65, wipe: 2.17 },
+].map(p => ({ ...p, sk: p.sk.map($), ct: $(p.ct) }));
+function render(lt) {
+// call connects
+reveal(island, ease(prog(lt, 0, IN)), 6, .94);
+reveal(avA, ease(prog(lt, .1, .1 + IN)), 6, .94);
+reveal(avB, ease(prog(lt, .2, .2 + IN)), 6, .94);
+stem.style.transform = `scaleY(${outQuart(prog(lt, .25, .8)).toFixed(4)})`;
+// Avoca answers
+reveal(core, ease(prog(lt, .5, .5 + IN)), 4, .94);
+// last beat: the human-in-the-loop blob extends out of the circle
+// icon and label land together with the blob, nothing trails after it
+blobPath.setAttribute('d', blobD(easeBlob(prog(lt, HITL, HITL + .5))));
+reveal(hIcon, ease(prog(lt, HITL + .1, HITL + .1 + IN)), 4, .94);
+reveal(hText, ease(prog(lt, HITL + .15, HITL + .15 + IN)), 6, .98);
+// data lines waterfall up to the ticket
+stripes.forEach((el, i) => {
+const s = STRIPE_START + i * STRIPE_STAGGER;
+el.style.transform = `scaleY(${outQuart(prog(lt, s, s + STRIPE_DUR)).toFixed(4)})`;
+});
+const bp = ioCubic(prog(lt, 1.1, 1.4));
+badge.style.clipPath = `inset(0 ${((1 - bp) * 100).toFixed(2)}% 0 0)`;
+badge.style.transform = `translateY(${((1 - bp) * 4).toFixed(2)}px)`;
+// ticket shell, skeletons, then content
+reveal(card, ease(prog(lt, 1.35, 1.35 + IN)), 8, .94);
+grid.style.opacity = (ioCubic(prog(lt, 1.45, 1.75)) * (1 - ioCubic(prog(lt, 2.35, 2.85)))).toFixed(3);
+pieces.forEach(p => {
+const w = ioCubic(prog(lt, p.wipe, p.wipe + .35));
+p.sk.forEach((s, i) => {
+const d = ioCubic(prog(lt, p.draw + i * .05, p.draw + i * .05 + .3));
+s.style.transformOrigin = w > 0 ? '100% 50%' : '0 50%';
+s.style.transform = `scaleX(${(w > 0 ? 1 - w : d).toFixed(4)})`;
+});
+p.ct.style.opacity = w > 0 ? 1 : 0;
+p.ct.style.clipPath = `inset(-6px ${((1 - w) * 100).toFixed(2)}% -6px -6px)`;
+p.ct.style.transform = `translateY(${((1 - w) * 4).toFixed(2)}px)`;
+});
+// JOB TICKET panel lands as one piece, no skeleton
+reveal(panel, ease(prog(lt, 2.3, 2.3 + IN)), 6, .94);
+const pv = Math.round(12230 * ioCubic(prog(lt, 2.17, 2.7)));
+ctPrice.textContent = '$' + pv.toLocaleString('en-US');
+content.style.opacity = (1 - ioCubic(prog(lt, FADE_OUT[0], FADE_OUT[1]))).toFixed(3);
+}
+// ---- player ----
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const st = { t: 0, playing: !reduce, speed: 1, loop: false, last: 0 };
+const scrub = $('scrub'), clock = $('clock');
+const bPlay = $('bPlay'), bSlow = $('bSlow'), bLoop = $('bLoop');
+function show(t) { st.t = t; render(t); scrub.value = t; clock.textContent = t.toFixed(2) + 's'; }
+function tick(now) {
+const dt = Math.min(.1, (now - st.last) / 1000); st.last = now;
+if (st.playing) {
+let t = st.t + dt * st.speed;
+if (t >= END) { if (st.loop) t = 0; else { t = END; st.playing = false; syncBtns(); parent.postMessage({ avocaAnimDone: true }, "*"); } }
+show(t);
+}
+requestAnimationFrame(tick);
+}
+function syncBtns() {
+bPlay.setAttribute('aria-pressed', String(st.playing)); bPlay.textContent = st.playing ? 'Playing' : 'Paused';
+bSlow.setAttribute('aria-pressed', String(st.speed < 1));
+bLoop.setAttribute('aria-pressed', String(st.loop));
+}
+$('bReplay').onclick = () => { st.playing = true; show(0); syncBtns(); };
+bPlay.onclick = () => { if (st.t >= END) show(0); st.playing = !st.playing; syncBtns(); };
+bSlow.onclick = () => { st.speed = st.speed < 1 ? 1 : .25; syncBtns(); };
+bLoop.onclick = () => { st.loop = !st.loop; syncBtns(); };
+scrub.oninput = () => { st.playing = false; syncBtns(); show(parseFloat(scrub.value)); };
+const frame = $('frame'), stage = $('stage');
+const fit = () => { const W=731,H=762,fw=frame.clientWidth,fh=frame.clientHeight,k=Math.min(fw/W,fh/H); stage.style.transform = `translate(${(fw-W*k)/2}px,${(fh-H*k)/2}px) scale(${k})`; };
+new ResizeObserver(fit).observe(frame); fit();
+window.__seek = t => { st.playing = false; show(t); };
+show(reduce ? 4.2 : 0); syncBtns();
+requestAnimationFrame(t => { st.last = t; requestAnimationFrame(tick); });
+addEventListener("message", (e) => { if (e.data && "avocaPause" in e.data) { if (e.data.avocaPause) { st.held = st.playing; st.playing = false; } else if (st.held) { st.playing = true; st.held = false; st.last = performance.now(); } } });
+})();
+</script>
+</body>
+</html>

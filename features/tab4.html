@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5s pipeline: messy opportunities organize into the process</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+color-scheme: light;
+box-sizing: border-box;
+padding-top: env(safe-area-inset-top, 0px);
+padding-bottom: env(safe-area-inset-bottom, 0px);
+--ground: #F8F6F2; --ink: #0D204F; --muted: #5B6478; --line: #E2DDD4; --blue: #0072CE;
+--stage: #EFEDE8; --card-line: #D8D7D0;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: 'Instrument Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.wrap { max-width: 731px; margin: 0 auto; padding: 20px 16px 28px; }
+.frame { position: relative; width: 100%; aspect-ratio: 731 / 800; overflow: hidden; background: var(--stage); border-radius: 6px; }
+#stage { position: absolute; left: 0; top: 0; width: 731px; height: 800px; transform-origin: 0 0; background: var(--stage); }
+#content { position: absolute; inset: 0; }
+.abs { position: absolute; }
+#board { left: 67px; top: 64.5px; width: 597px; background: #fff; border: 1px solid var(--card-line); z-index: 5;
+box-shadow: 0 8px 10px rgba(41,46,36,.07); padding: 22px 14px; opacity: 0; will-change: transform, opacity; }
+.hdr { position: relative; height: 32px; padding: 0 12px; display: flex; align-items: center; justify-content: flex-end; }
+.ttl { position: absolute; left: 12px; top: 0; font-size: 23px; line-height: 32px; font-weight: 600; color: #000; white-space: nowrap; }
+.ttl span { color: #85857F; }
+#ttlB { opacity: 0; }
+.cnt { font-size: 18px; line-height: 1; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cnt b { color: #0D204F; font-weight: 600; }
+.cnt i { color: rgba(13,32,79,.5); font-style: normal; }
+.rowwrap { margin-top: 12px; padding: 10px; }
+#list { position: relative; height: 55px; overflow: hidden; }
+.row { position: absolute; left: 0; right: 0; height: 55px; background: #F3F3EF; padding: 0 12px; display: flex; align-items: center; }
+.rowc { display: flex; align-items: center; width: 100%; opacity: 0; will-change: transform, opacity; }
+.rowc .tile { width: 31px; height: 31px; flex: none; display: grid; place-items: center; background: rgba(0,114,206,.14); color: #0072CE; }
+.rowc .tile svg { width: 17px; height: 17px; }
+.rowc .lbl { margin-left: 12px; font-size: 17.5px; font-weight: 500; color: #000; }
+.rowc .amt { margin-left: auto; font-size: 18px; font-weight: 600; color: #0D204F; font-variant-numeric: tabular-nums; }
+#stripes { left: 346px; top: 238px; width: 40px; height: 434px; z-index: 2; }
+.ln { position: absolute; top: 0; width: 10px; height: 434px; transform-origin: 50% 100%; transform: scaleY(0); }
+#l0 { left: 0; background: #E99D24; } #l1 { left: 10px; background: #F35920; }
+#l2 { left: 20px; background: #0D204F; } #l3 { left: 30px; background: #0072CE; }
+#cards { position: absolute; inset: 0; perspective: 900px; perspective-origin: 365.5px 500px; z-index: 3; }
+.card { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: flex; align-items: center; gap: 12.5px;
+background: #fff; border: .78px solid var(--card-line); padding: 3.9px 15.6px 3.9px 3.9px; opacity: 0;
+box-shadow: 0 6px 8px rgba(41,46,36,.06); will-change: transform, opacity; white-space: nowrap; backface-visibility: hidden; }
+.card .av { width: 50.8px; height: 50.8px; flex: none; display: grid; place-items: center; color: #fff; }
+.card .av svg { width: 22px; height: 22px; }
+.card p { margin: 0; line-height: 1.4; }
+.card .t1 { font-size: 15.64px; font-weight: 600; color: #000; }
+.card .t2 { font-size: 11.7px; font-weight: 500; color: rgba(30,41,59,.65); }
+#tagBox { position: absolute; left: 0; top: 0; height: 44px; background: #0D204F; overflow: hidden; z-index: 10;
+clip-path: inset(0 100% 0 0); will-change: transform, width, clip-path; }
+.lab { position: absolute; left: 0; right: 0; top: 0; height: 44px; line-height: 44px; text-align: center; white-space: nowrap;
+color: #EFEDE8; font-family: 'Instrument Sans', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 18px; letter-spacing: -.18px; opacity: 0; will-change: transform, opacity; }
+.measure { position: absolute; visibility: hidden; white-space: nowrap; font-family: 'Instrument Sans', 'Inter', system-ui, sans-serif; font-weight: 500; font-size: 18px; letter-spacing: -.18px; padding: 0 16px; }
+#tagGrid { position: absolute; left: 0; top: 0; width: 44px; height: 44px; display: grid; grid-template-columns: repeat(4, 9.95px); grid-auto-rows: 9.95px; gap: 1.4px; z-index: 10; opacity: 0; }
+#tagGrid i { background: #0072CE; display: block; }
+#tagTile { position: absolute; left: 0; top: 0; width: 44px; height: 44px; background: #0072CE; color: #fff; z-index: 10; opacity: 0; }
+#tagTile span { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; }
+#tagTile svg { width: 23px; height: 23px; }
+#tagTile .lot { position: absolute; inset: 8px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 14px; }
+.bar button { font: inherit; font-size: 14px; font-weight: 500; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.bar button[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.bar button:focus-visible, .bar input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.bar input[type=range] { flex: 1 1 160px; min-width: 120px; accent-color: var(--blue); }
+.bar output { font-size: 13px; color: var(--muted); min-width: 64px; text-align: right; font-variant-numeric: tabular-nums; }
+.note { margin: 12px 2px 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+</style>
+<style id="framer-embed">
+:root{color-scheme:light!important}
+.bar,.note,.controls,h1{display:none!important}
+html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important;background:transparent!important}
+.wrap{max-width:none!important;padding:0!important;margin:0!important;width:100%!important;height:100%!important}
+.frame{width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;background:transparent!important}
+#stage,.stage{background:transparent!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="frame" id="frame" role="img" aria-label="A field of customer opportunities floats at different depths as the camera pushes in, then sorts into three groups. One tag rides up the pipeline: 126 unsold estimates, 292 text campaigns, following up on 124 no-replies, booking 54 unsold estimates. Booked jobs then fill the job board.">
+<div id="stage">
+<div id="content">
+<div id="board" class="abs">
+<div class="hdr">
+<div class="ttl" id="ttlA">Job Board <span>Unsold Estimates</span></div>
+<div class="ttl" id="ttlB">Job board</div>
+<div class="cnt"><b id="cnt">0</b><i>/128K</i></div>
+</div>
+<div class="rowwrap"><div id="list"></div></div>
+</div>
+<div id="stripes" class="abs"><div class="ln" id="l0"></div><div class="ln" id="l1"></div><div class="ln" id="l2"></div><div class="ln" id="l3"></div></div>
+<div id="cards"></div>
+<div id="tagGrid"></div>
+<div id="tagTile"></div>
+<div id="tagBox"></div>
+</div>
+</div>
+</div>
+<div class="bar" role="group" aria-label="Animation controls">
+<button id="bReplay" type="button">Replay</button>
+<button id="bPlay" type="button" aria-pressed="true">Playing</button>
+<button id="bSlow" type="button" aria-pressed="false">Slow-mo</button>
+<button id="bLoop" type="button" aria-pressed="true">Loop</button>
+<input id="scrub" type="range" min="0" max="10.1" step="0.01" value="0" aria-label="Timeline">
+<output id="clock">0.00s</output>
+</div>
+<p class="note">0–1.7s a field of opportunities fades in at different depths, far to near, as the camera pushes in. 1.2–2.2s the cards fly forward and sort into three stacks. 1.85–2.75s the stripes rise to the board. 2.35–7.55s one tag rides up the pipeline and morphs: 126 Unsold Estimates → 292 Text Campaigns → Following up → Booking, holding about 1.2s at each stop while its icon plays a 1s moment. 7.65–8.7s booked jobs drop into the board as it grows and the counter climbs, then hold. Everything is a function of time, so Replay never flashes the end state.</p>
+</div>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, t) => a + (b - a) * t;
+const outQuart = x => 1 - Math.pow(1 - x, 4);
+const outCubic = x => 1 - Math.pow(1 - x, 3);
+const ioCubic = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const bezier = (x1, y1, x2, y2) => t => {
+if (t <= 0) return 0; if (t >= 1) return 1;
+const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+let u = t;
+for (let i = 0; i < 8; i++) { const x = ((ax * u + bx) * u + cx) * u - t; const d = (3 * ax * u + 2 * bx) * u + cx; if (Math.abs(x) < 1e-5 || !d) break; u -= x / d; }
+return ((ay * u + by) * u + cy) * u;
+};
+const ease = bezier(.25, .1, .25, 1);   // CSS `ease`
+const BLUR = 8;
+// ---- icons (stand-ins for Font Awesome Pro, which can't be loaded here) ----
+const svg = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICON = {
+dollar:   svg('<path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'),
+tools:    svg('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'),
+userplus: svg('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>'),
+messages: svg('<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>'),
+redo:     svg('<path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>'),
+cal:      svg('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>'),
+droplet:  svg('<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>'),
+bug:      svg('<path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3 3 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6 13H2"/><path d="M22 13h-4"/>'),
+};
+// ---- timeline (seconds) ----
+const END = 9.8;
+const T = {
+board: [0, .3],
+glide: [0, 1.7],
+lineStart: 1.85, lineStagger: .1, lineDur: .6,
+titleA: [1.85, 2.1], titleB: [1.95, 2.2],
+tagIn: [2.35, 2.65],
+moves: [3.6, 5.3, 7.0], moveDur: .55,
+iconMoment: 1.0,   // the ~1s icon animation each time the tag lands
+rows: [7.65, 7.95, 8.25], rowGrow: .4,
+count: [7.6, 8.7],
+fade: [9.8, 10.1],
+};
+// ---- job board rows (invented, believable jobs) ----
+const JOBS = [
+{ ico: 'tools',   t: 'AC replacement',       a: '$8,382' },
+{ ico: 'droplet', t: 'Water heater install', a: '$3,140' },
+{ ico: 'bug',     t: 'Termite treatment',    a: '$1,850' },
+];
+const list = $('list');
+const rows = JOBS.map((j, i) => {
+const r = document.createElement('div');
+r.className = 'row'; r.style.top = (i * 65) + 'px';
+r.innerHTML = `<div class="rowc"><div class="tile">${ICON[j.ico]}</div><span class="lbl">${j.t}</span><span class="amt">${j.a}</span></div>`;
+list.appendChild(r);
+return r.firstChild;
+});
+// ---- the traveling tag ----
+const STAGES = [
+{ t: '126 Unsold Estimates',           y: 588.5, ico: 'grid' },
+{ t: '292 Text Campaigns',             y: 528.5, ico: 'messages' },
+{ t: 'Following up, 124 No-Reply’s',   y: 468.5, ico: 'redo' },
+{ t: 'Booking 54 unsold estimates',    y: 408.5, ico: 'cal' },
+];
+const TAG_CX = 366;
+const tagBox = $('tagBox'), tagGrid = $('tagGrid'), tagTile = $('tagTile');
+const labs = STAGES.map(s => { const l = document.createElement('div'); l.className = 'lab'; l.textContent = s.t; tagBox.appendChild(l); return l; });
+// ---- Lordicon slots ----
+// Paste each Lordicon lottie JSON here (exported from lordicon.com) and it replaces the stand-in for that stop.
+// Playback is driven by the timeline (goToAndStop), so scrubbing and Replay stay exact.
+const LORDICON = { grid: null, messages: null, redo: null, cal: null };
+const glyphs = [null, ...STAGES.slice(1).map(s => {
+const g = document.createElement('span'); g.innerHTML = ICON[s.ico]; tagTile.appendChild(g);
+const parts = [...g.querySelectorAll('path,rect,circle')];
+parts.forEach(e => { e.setAttribute('pathLength', '1'); e.style.strokeDasharray = '1 1'; });
+return { el: g, parts, key: s.ico, anim: null };
+})];
+const lotties = [];
+if (Object.values(LORDICON).some(Boolean)) {
+const sc = document.createElement('script');
+sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie_light.min.js';
+sc.onload = () => {
+glyphs.forEach(gl => {
+if (!gl || !LORDICON[gl.key]) return;
+gl.el.innerHTML = '<div class="lot"></div>';
+gl.anim = lottie.loadAnimation({ container: gl.el.firstChild, renderer: 'svg', loop: true, autoplay: false, animationData: LORDICON[gl.key] });
+gl.parts = [];
+});
+laid = false;
+};
+document.head.appendChild(sc);
+}
+const GRID_OP = [.45,.7,.4,.75, .7,.95,.5,.65, .9,.6,.95,.45, .4,.7,.6,.9];
+tagGrid.innerHTML = GRID_OP.map(() => '<i></i>').join('');
+const gridSq = [...tagGrid.children];
+const GRID_ORDER = [0,1,4,2,5,8,3,6,9,12,7,10,13,11,14,15];   // diagonal fill
+const meas = STAGES.map(s => { const m = document.createElement('span'); m.className = 'measure'; m.textContent = s.t; document.body.appendChild(m); return m; });
+let TW = null;
+// ---- cards at camera depth ----
+const KINDS = {
+amber:  { c: '#E99D24', t: 'Unsold Estimates',   ico: 'dollar',   n: 0 },
+orange: { c: '#F35920', t: 'Maintenance Due',    ico: 'tools',    n: 1 },
+blue:   { c: '#0072CE', t: 'Membership Upsells', ico: 'userplus', n: 2 },
+};
+const ORDER = ['amber', 'orange', 'blue'];
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const rng = mulberry32(11);
+// camera depth: cards float at different distances, all facing the camera. Far = smaller, softer, fainter.
+const PERSP = 900, OX = 365.5, OY = 500;
+const SLICES = [{ z: -1700, n: 9 }, { z: -1150, n: 8 }, { z: -750, n: 6 }, { z: -420, n: 5 }, { z: -150, n: 4 }, { z: 80, n: 3 }];
+const Z_FAR = -1700, Z_NEAR = 80, S_BASE = .82, PUSH = 220;
+const STACK_Y = 683, STACK_GAP = 10, STACK_CX = 365.5;
+const fOf = z => PERSP / (PERSP - z);
+const project = p => { const f = fOf(p.z); return { x: OX + (p.x - OX) * f, y: OY + (p.y - OY) * f, f }; };
+const total = SLICES.reduce((a, sl) => a + sl.n, 0);
+const types = [];
+for (let i = 0; i < total; i++) types.push(ORDER[i % 3]);
+for (let i = types.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [types[i], types[j]] = [types[j], types[i]]; }
+const cardsEl = $('cards');
+const cards = [], boxes = [];
+let idx = 0;
+SLICES.forEach((sl, si) => {
+const f = fOf(sl.z + PUSH * .5);              // lay out for mid-push so the field fills the frame
+const w = 230 * S_BASE * f, h = 60 * S_BASE * f;
+for (let j = 0; j < sl.n; j++) {
+let best = null;
+for (let tries = 0; tries < 600; tries++) {
+const b = { x: -w * .25 + rng() * (731 - w * .5), y: 262 + rng() * (790 - 262 - h * .5), w, h, si };
+best = b;
+if (!boxes.some(o => Math.abs(o.si - si) <= 1 && b.x < o.x + o.w + 10 && b.x + b.w + 10 > o.x && b.y < o.y + o.h + 10 && b.y + b.h + 10 > o.y)) break;
+}
+boxes.push(best);
+const k = types[idx++];
+const el = document.createElement('div');
+el.className = 'card';
+el.innerHTML = `<div class="av" style="background:${KINDS[k].c}">${ICON[KINDS[k].ico]}</div><div><p class="t1">${KINDS[k].t}</p><p class="t2">105,490 Customers</p></div>`;
+cardsEl.appendChild(el);
+cards.push({
+k, el, slice: si, wz: sl.z,
+wx: OX + (best.x - OX) / f, wy: OY + (best.y - OY) / f,   // back-project the screen spot to world space
+a: .1 + si * .1 + rng() * .1,                              // far cards first, rolling toward the camera
+layer: 2, hero: false,
+});
+}
+});
+// pick three visible cards per type to become the stack (nearest to their stack = front)
+let laid = false;
+function layout() {
+const W = {};
+cards.forEach(c => { W[c.k] = c.el.offsetWidth; });
+const total = ORDER.reduce((a, k) => a + W[k], 0) + STACK_GAP * 2;
+let sx = STACK_CX - total / 2; const stack = {};
+ORDER.forEach(k => { stack[k] = { x: sx, w: W[k] }; sx += W[k] + STACK_GAP; });
+cards.forEach(c => { c.hero = false; c.layer = 2; });
+ORDER.forEach(k => {
+const st = stack[k], cx = st.x + st.w / 2;
+const cand = cards.filter(c => c.k === k).map(c => {
+const p = project({ x: c.wx, y: c.wy, z: c.wz + PUSH }); const px = p.x + W[k] * S_BASE * p.f * .4;
+const vis = px > 20 && px < 711 && p.y > 280 && p.y < 780;
+return { c, d: Math.hypot(px - cx, p.y - STACK_Y) + (vis ? 0 : 5000) + (SLICES.length - 1 - c.slice) * 60 };
+}).sort((a, b) => a.d - b.d);
+cand.slice(0, 3).forEach((o, i) => { o.c.hero = true; o.c.layer = i; });
+});
+const SC = [1, .9, .81], DY = [0, 14.66, 28.34];
+cards.forEach(c => {
+const st = stack[c.k], L = c.layer;
+c.s1 = SC[L]; c.x1 = st.x + st.w * (1 - SC[L]) / 2; c.y1 = STACK_Y + DY[L];
+if (c.hero) { c.m = 1.3 + KINDS[c.k].n * .06 + L * .05; c.md = .8; c.z = 100 - L; }
+else { c.m = 1.2 + rng() * .3; c.md = .7; c.z = 20 + c.slice * 2; }
+c.el.style.zIndex = c.z;
+});
+TW = meas.map(m => m.offsetWidth);
+laid = true;
+}
+if (document.fonts) document.fonts.ready.then(() => { laid = false; });
+const board = $('board'), ttlA = $('ttlA'), ttlB = $('ttlB'), cnt = $('cnt');
+const lines = [0, 1, 2, 3].map(i => $('l' + i));
+const content = $('content');
+const reveal = (el, p, dy, sc, blur = BLUR) => {
+el.style.opacity = p.toFixed(3);
+el.style.filter = p < 1 ? `blur(${((1 - p) * blur).toFixed(2)}px)` : 'none';
+el.style.transform = `translateY(${((1 - p) * dy).toFixed(2)}px) scale(${lerp(sc, 1, p).toFixed(4)})`;
+};
+function render(lt) {
+if (!laid) layout();
+// board
+reveal(board, ease(prog(lt, ...T.board)), 8, .985);
+const pa = ease(prog(lt, ...T.titleA)), pb = ease(prog(lt, ...T.titleB));
+ttlA.style.opacity = (1 - pa).toFixed(3); ttlA.style.filter = pa > 0 ? `blur(${(pa * 6).toFixed(2)}px)` : 'none';
+ttlB.style.opacity = pb.toFixed(3); ttlB.style.filter = pb < 1 ? `blur(${((1 - pb) * 6).toFixed(2)}px)` : 'none';
+ttlB.style.transform = `translateY(${((1 - pb) * 4).toFixed(2)}px)`;
+const n = Math.round(32122 * outCubic(prog(lt, ...T.count)));
+cnt.textContent = n ? '$' + n.toLocaleString('en-US') : '0';
+// the board fills: the first job takes the empty slot, the next ones grow the board down over the stripes
+let grow = 0;
+rows.forEach((rc, i) => {
+const s = T.rows[i];
+if (i > 0) grow += ioCubic(prog(lt, s, s + T.rowGrow));
+reveal(rc, ease(prog(lt, s + .12, s + .42)), 6, .98, 6);
+});
+list.style.height = (55 + 65 * grow).toFixed(2) + 'px';
+// cards: fade in far-to-near while the camera pushes in, then fly forward into the stacks
+const push = PUSH * outCubic(prog(lt, ...T.glide));
+cards.forEach(c => {
+const ap = ease(prog(lt, c.a, c.a + .3));
+const mv = ioCubic(prog(lt, c.m, c.m + c.md));
+const z0 = c.wz + push;
+const x = lerp(c.wx, c.x1, mv), y = lerp(c.wy, c.y1, mv) + (1 - ap) * 10, z = lerp(z0, 0, mv);
+const s = lerp(S_BASE, c.s1, mv) * lerp(.94, 1, ap);
+const depth = clamp((z0 - Z_FAR) / (Z_NEAR + PUSH - Z_FAR));       // 0 = far, 1 = near
+const fog = lerp(lerp(.5, 1, depth), 1, mv);                          // far cards sit back in the haze
+const dof = (1 - depth) * 1.8 * (1 - mv);                             // and a touch of depth-of-field
+const op = (c.hero ? ap : ap * (1 - prog(mv, .5, 1))) * fog;
+const bl = Math.max((1 - ap) * BLUR, dof);
+c.el.style.opacity = op.toFixed(3);
+c.el.style.filter = bl > .05 ? `blur(${bl.toFixed(2)}px)` : 'none';
+c.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) scale(${s.toFixed(4)})`;
+c.el.style.visibility = op < .002 ? 'hidden' : 'visible';
+});
+// stripes waterfall upward from the stacks to the board
+lines.forEach((el, i) => {
+const s = T.lineStart + i * T.lineStagger;
+el.style.transform = `scaleY(${outQuart(prog(lt, s, s + T.lineDur)).toFixed(4)})`;
+});
+// one tag: wipes in, then rides up the stripes and morphs text, width and icon at each stop
+let sp = 0;
+T.moves.forEach(m => { sp += ioCubic(prog(lt, m, m + T.moveDur)); });
+const k = Math.min(STAGES.length - 2, Math.floor(sp)), f = sp - k;
+const y = lerp(STAGES[k].y, STAGES[k + 1].y, f);
+const w = lerp(TW[k], TW[k + 1], f);
+const left = TAG_CX - w / 2;
+const wi = ioCubic(prog(lt, ...T.tagIn));
+tagBox.style.width = w.toFixed(2) + 'px';
+tagBox.style.clipPath = `inset(0 ${((1 - wi) * 100).toFixed(2)}% 0 0)`;
+tagBox.style.transform = `translate(${left.toFixed(2)}px, ${(y + (1 - wi) * 4).toFixed(2)}px)`;
+labs.forEach((l, i) => {
+let o = 0, dy = 0;
+if (i === k) { o = 1 - prog(f, 0, .45); dy = -10 * prog(f, 0, .45); }
+else if (i === k + 1) { o = prog(f, .35, 1); dy = 10 * (1 - prog(f, .35, 1)); }
+l.style.opacity = o.toFixed(3);
+l.style.filter = o < 1 && o > 0 ? `blur(${((1 - o) * 6).toFixed(2)}px)` : 'none';
+l.style.transform = `translateY(${dy.toFixed(2)}px)`;
+});
+// icon: the grid hands over to a blue tile; glyphs crossfade inside the tile
+const tileW = sp >= 1 ? 1 : (k === 0 ? prog(f, .2, .8) : 1);
+const ICON_GAP = 12, ICON_W = 44;
+tagGrid.style.opacity = (1 - tileW).toFixed(3);
+tagGrid.style.transform = `translate(${(left - ICON_W - ICON_GAP).toFixed(2)}px, ${y.toFixed(2)}px)`;
+// grid moment: squares fill in one by one over ~1s
+gridSq.forEach((q, i) => {
+const s0 = T.tagIn[0] + .05 + GRID_ORDER[i] * .045;
+const qp = ease(prog(lt, s0, s0 + .3));
+q.style.opacity = (GRID_OP[i] * qp).toFixed(3);
+q.style.transform = `scale(${lerp(.6, 1, qp).toFixed(3)})`;
+});
+tagTile.style.opacity = tileW.toFixed(3);
+tagTile.style.transform = `translate(${(left - ICON_W - ICON_GAP).toFixed(2)}px, ${y.toFixed(2)}px) scale(${lerp(.85, 1, tileW).toFixed(4)})`;
+glyphs.forEach((gl, i) => {
+if (!gl) return;
+let o = 0;
+if (i === k + 1) o = prog(f, .3, .9);
+else if (i === k && k > 0) o = 1 - prog(f, .1, .6);
+gl.el.style.opacity = o.toFixed(3);
+// the 1s moment starts as the tile lands at this stop
+const m0 = T.moves[i - 1] + T.moveDur * .6;
+const mp = prog(lt, m0, m0 + T.iconMoment);
+if (gl.anim) { gl.anim.goToAndStop(mp * (gl.anim.totalFrames - 1), true); }
+else {
+const dp = outCubic(prog(mp, 0, .7));
+gl.parts.forEach((e, j) => { e.style.strokeDashoffset = (1 - clamp(dp * 1.25 - j * .08)).toFixed(3); });
+gl.el.style.transform = `scale(${lerp(.86, 1, ease(prog(mp, 0, .5))).toFixed(3)})`;
+}
+});
+content.style.opacity = (1 - ioCubic(prog(lt, ...T.fade))).toFixed(3);
+}
+// ---- player ----
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const st = { t: 0, playing: !reduce, speed: 1, loop: false, last: 0 };
+const scrub = $('scrub'), clock = $('clock');
+const bPlay = $('bPlay'), bSlow = $('bSlow'), bLoop = $('bLoop');
+function show(t) { st.t = t; render(t); scrub.value = t; clock.textContent = t.toFixed(2) + 's'; }
+function tick(now) {
+const dt = Math.min(.1, (now - st.last) / 1000); st.last = now;
+if (st.playing) {
+let t = st.t + dt * st.speed;
+if (t >= END) { if (st.loop) t = 0; else { t = END; st.playing = false; syncBtns(); parent.postMessage({ avocaAnimDone: true }, "*"); } }
+show(t);
+}
+requestAnimationFrame(tick);
+}
+function syncBtns() {
+bPlay.setAttribute('aria-pressed', String(st.playing)); bPlay.textContent = st.playing ? 'Playing' : 'Paused';
+bSlow.setAttribute('aria-pressed', String(st.speed < 1));
+bLoop.setAttribute('aria-pressed', String(st.loop));
+}
+$('bReplay').onclick = () => { st.playing = true; show(0); syncBtns(); };
+bPlay.onclick = () => { if (st.t >= END) show(0); st.playing = !st.playing; syncBtns(); };
+bSlow.onclick = () => { st.speed = st.speed < 1 ? 1 : .25; syncBtns(); };
+bLoop.onclick = () => { st.loop = !st.loop; syncBtns(); };
+scrub.oninput = () => { st.playing = false; syncBtns(); show(parseFloat(scrub.value)); };
+const frame = $('frame'), stage = $('stage');
+const fit = () => { const W=731,H=800,fw=frame.clientWidth,fh=frame.clientHeight,k=Math.min(fw/W,fh/H); stage.style.transform = `translate(${(fw-W*k)/2}px,${(fh-H*k)/2}px) scale(${k})`; };
+new ResizeObserver(fit).observe(frame); fit();
+window.__seek = t => { st.playing = false; show(t); };
+show(reduce ? 9.2 : 0); syncBtns();
+requestAnimationFrame(t => { st.last = t; requestAnimationFrame(tick); });
+addEventListener("message", (e) => { if (e.data && "avocaPause" in e.data) { if (e.data.avocaPause) { st.held = st.playing; st.playing = false; } else if (st.held) { st.playing = true; st.held = false; st.last = performance.now(); } } });
+})();
+</script>
+</body>
+</html>

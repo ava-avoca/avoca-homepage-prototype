@@ -1,0 +1,64 @@
+/* Avoca Product Rings styles (extracted from the shared artifact) */
+.ar { --ar-label: rgba(13, 32, 79, .5); container-type: inline-size; }
+.ar[data-bg="solid"] { background: var(--ar-bg, #F8F6F2); }
+.ar-stage { position: relative; width: 100%; aspect-ratio: 1180 / 840; }
+.ar-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.ar-labels { position: absolute; inset: 0; pointer-events: none; }
+.ar-label {
+  position: absolute;
+  width: max-content;
+  max-width: 20cqw;
+  font-family: var(--ar-font, "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif);
+  font-weight: 500;
+  font-size: clamp(10.5px, 1.55cqw, 17px);
+  line-height: 1.25;
+  letter-spacing: 0.005em;
+  color: var(--ar-label, rgba(13, 32, 79, 0.5)); 
+  opacity: 0;
+  will-change: opacity, translate;
+}
+.ar[data-labels="off"] .ar-labels { display: none; }
+.ar[data-intro="on"] .ar-stage { aspect-ratio: 1500 / 840; }
+.ar[data-intro="on"] .ar-label { font-size: clamp(10px, 1.22cqw, 17px); max-width: 15.7cqw; }
+.ar-dot-label {
+  position: absolute;
+  white-space: pre;
+  text-align: center;
+  translate: -50% -100%;
+  font-family: var(--ar-font, "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif);
+  font-weight: 500;
+  font-size: clamp(10px, 1.13cqw, 19px);
+  line-height: 1.2;
+  color: var(--ar-dot-label, #0D204F);
+  opacity: 0;
+  will-change: opacity, translate;
+}
+.ar[data-labels="off"] .ar-dot-label { display: none; }
+.ar-label.has-icon { display: flex; align-items: center; gap: 0.45em; white-space: nowrap; max-width: none; }
+.ar-icon {
+  flex: none; width: 1.3em; height: 1.3em; display: grid; place-items: center;
+  color: var(--ar-icon-color, #0D204F); opacity: var(--ar-icon-opacity, 0.5); 
+}
+.ar-label .ar-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ar-label .ar-icon svg.is-fill { fill: currentColor; stroke-width: 0; }
+.ar-card, .ar-btn { position: absolute; opacity: 0; font-family: var(--ar-font, "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif); font-weight: 500; color: #0D142F; will-change: transform, opacity; }
+.ar-card { width: calc(277 * var(--u)); box-shadow: calc(-8.5 * var(--u)) calc(8.5 * var(--u)) 0 #0072CE; transform-origin: 50% 50%; }
+.ar-card-top { background: #F8F6F2; height: calc(40 * var(--u)); padding: 0 calc(16 * var(--u)) 0 calc(20 * var(--u)); display: flex; align-items: center; justify-content: space-between; font-size: calc(11 * var(--u)); white-space: nowrap; box-sizing: border-box; border: calc(1 * var(--u)) solid #E9E6E1; border-bottom: 0; }
+.ar-card-body { background: #E9E6E1; padding: calc(9 * var(--u)) calc(10 * var(--u)) calc(9 * var(--u)) calc(8.5 * var(--u)); display: grid; gap: calc(5.5 * var(--u)); }
+.ar-card-line { display: flex; align-items: center; gap: calc(8 * var(--u)); font-size: calc(9.2 * var(--u)); line-height: calc(15.5 * var(--u)); white-space: nowrap; opacity: 0; }
+.ar-ct { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ar-ci { flex: none; width: calc(10 * var(--u)); height: calc(10 * var(--u)); display: grid; place-items: center; }
+.ar-ci-send { width: calc(13 * var(--u)); height: calc(13 * var(--u)); }
+.ar-ci svg { width: 100%; height: 100%; fill: currentColor; stroke: currentColor; stroke-width: 0; stroke-linejoin: round; }
+.ar-btn { width: calc(105 * var(--u)); height: calc(34 * var(--u)); display: grid; place-items: center; font-size: calc(9.6 * var(--u)); background: #E9E6E1; letter-spacing: 0.01em; }/* evolved finale: typed title + growing option list */
+.ar-stage { transform-origin: 50% 50%; will-change: transform; }
+.ar-card-top { justify-content: flex-start; gap: 0; }
+.ar-card-top .ar-ci-send { margin-left: auto; }
+.ar-title { white-space: pre; }
+.ar-caret { display: inline-block; width: calc(1 * var(--u)); height: calc(12 * var(--u)); margin-left: calc(1.5 * var(--u)); background: #0072CE; }
+.ar-card-body { gap: 0; padding-top: 0; padding-bottom: 0; }
+.ar-card-line { max-height: 0; overflow: hidden; }
+.ar-card { transform-origin: 50% 0; }
+.ar-card { transform-origin: 50% 50%; z-index: 2; }
+.ar-card-body { overflow: hidden; }
+.ar-card-body { box-sizing: border-box; }
