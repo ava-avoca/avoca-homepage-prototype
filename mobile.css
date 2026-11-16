@@ -175,3 +175,4 @@
   .m-menu.leaving .m-item { transition-delay: .1s; }
 }
 @media (max-width: 760px) { .m-ic img { filter: invert(27%) sepia(96%) saturate(2000%) hue-rotate(196deg) brightness(.92); } }
+@media (max-width: 760px) { .email-cta, #heroEmailForm { width: min(320px, 84%) !important; align-self: center; margin-left: auto; margin-right: auto; } }

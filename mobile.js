@@ -56,7 +56,7 @@ const M_ICONS = {"HVAC": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" ari
   function fitPhone() {
     if (!vis || !form || !matchMedia("(max-width: 760px)").matches) { if (vis) vis.style.cssText = ""; return; }
     // phone a bit narrower than the field and centred, so the people beside it stay in frame (visible ≈ x 110–547)
-    const w = form.getBoundingClientRect().width, s = (w * 0.8) / 349.6;
+    const w = form.parentElement.getBoundingClientRect().width, s = (w * 0.8) / 349.6; // size from the column, not the (narrower) field
     vis.style.transform = `translateX(${w * 0.1 - 153.7 * s}px) scale(${s})`;
     vis.style.marginBottom = `${562 * (s - 1)}px`;
   }
