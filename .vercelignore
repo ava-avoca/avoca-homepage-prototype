@@ -6,3 +6,4 @@ serve.py
 *.jpg
 !assets/sky-poster.jpg
 !assets/logo-icon.svg
+!assets/og.jpg
