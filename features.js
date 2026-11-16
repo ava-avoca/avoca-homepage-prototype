@@ -52,6 +52,7 @@
   let ticking = false;
   function onScroll() {
     ticking = false;
+    if (matchMedia("(max-width: 760px)").matches) return;
     const r = scroller.getBoundingClientRect();
     const total = scroller.offsetHeight - innerHeight;
     const p = Math.min(1, Math.max(0, -r.top / total));
@@ -61,7 +62,9 @@
   addEventListener("resize", () => { fit(); onScroll(); });
 
   // clicking a feature scrolls to its slice of the section
+  const mobile = matchMedia("(max-width: 760px)");
   items.forEach((it, i) => it.querySelector(".ft-head").addEventListener("click", () => {
+    if (mobile.matches) { activate(i); return; }   // mobile: plain accordion, no scroll-jacking
     const top = scroller.getBoundingClientRect().top + scrollY;
     const total = scroller.offsetHeight - innerHeight;
     scrollTo({ top: top + total * ((i + .5) / N), behavior: "smooth" });

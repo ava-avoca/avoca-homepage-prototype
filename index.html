@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="features/rings-lib.css" />
   <link rel="stylesheet" href="styles.css?v=1794853756" />
   <link rel="stylesheet" href="nav.css?v=1794853756" />
+  <link rel="stylesheet" href="mobile.css?v=2" />
 </head>
 <body>
   <!-- ============ HERO ============ -->
@@ -43,6 +44,7 @@
           <div class="nav-actions">
             <a href="#" class="btn-ghost nav-login">Log in</a>
             <a href="#" class="btn-white nav-demo">Book a Demo</a>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
           </div>
         </div>
 
@@ -190,6 +192,13 @@
       <div class="visual" id="visual" aria-live="polite"></div>
     </div>
   </section>
+  <!-- mobile menu (≤ 760px) -->
+  <div class="m-menu" id="mMenu" hidden>
+    <nav class="m-links">
+      <a href="#">Who We Serve</a><a href="#">Solutions</a><a href="#">Explore</a><a href="#customers-anchor">Customers</a>
+    </nav>
+    <div class="m-actions"><a href="#" class="m-login">Log in</a><a href="#" class="m-demo">Book a Demo</a></div>
+  </div>
 
 
   <!-- ============ CUSTOMERS ============ -->
@@ -422,6 +431,7 @@
   <script>window.avocaOrbit = AvocaOrbit.mount(document.getElementById("orbitMount"));</script>
   <script src="cta-form.js"></script>
   <script src="stripes.js"></script>
+  <script src="mobile.js"></script>
   <script src="pause.js"></script>
   <script src="grid.js?v=1794853756"></script>
   <script>

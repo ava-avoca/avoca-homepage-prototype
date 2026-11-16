@@ -1,0 +1,135 @@
+/* ================= Mobile (≤ 760px) — Figma "Mobile Break" (Noodling 27:2337) ================= */
+.nav-burger, .m-menu { display: none; }
+@media (max-width: 760px) {
+  html, body { overflow-x: clip; }
+
+  /* ---------- hero ---------- */
+  .hero { height: auto; padding-bottom: 0; overflow: hidden; }
+  .banner { display: none; }
+  .hero-inner { position: relative; inset: auto; left: auto; transform: none; width: auto; padding: 0 16px; }
+  .sky, .cardboard, .blue-overlay { top: 0; height: 100%; }
+
+  /* nav: logo · burger · Book a Demo, hairline below */
+  .nav { position: relative; top: 0; height: auto; }
+  .nav-bar { height: 76px; display: flex; align-items: center; gap: 0; }
+  .nav-bar::after { content: ""; position: absolute; left: -16px; right: -16px; bottom: 0; height: 1px; background: rgba(255,255,255,.25); }
+  .nav .brand { width: auto; margin-right: auto; }
+  .nav .nav-trigger, .nav .nav-customers, .nav .nav-login, .nav-panels, .nav-backdrop { display: none !important; }
+  .nav-actions { display: flex; align-items: center; gap: 14px; }
+  .nav .nav-demo { height: 36px; padding: 0 14px; font-size: 14px; }
+  .nav-burger { all: unset; cursor: pointer; display: grid; gap: 4px; width: 22px; padding: 8px 4px; }
+  .nav-burger i { display: block; height: 1.5px; background: #fff; border-radius: 1px; transition: transform .3s cubic-bezier(.16,1,.3,1), opacity .2s; }
+  body.m-open .nav-burger i:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+  body.m-open .nav-burger i:nth-child(2) { opacity: 0; }
+  body.m-open .nav-burger i:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+  .m-menu:not([hidden]) { display: flex; flex-direction: column; justify-content: space-between; position: fixed; inset: 76px 0 0; z-index: 60; background: #f5f2ed; padding: 28px 16px 32px; animation: mIn .35s cubic-bezier(.16,1,.3,1); }
+  @keyframes mIn { from { opacity: 0; transform: translateY(-8px); } }
+  .m-links { display: flex; flex-direction: column; }
+  .m-links a { font-size: 26px; font-weight: 500; letter-spacing: -.01em; color: var(--navy); padding: 16px 0; border-bottom: 1px solid rgba(13,32,79,.12); }
+  .m-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .m-actions a { height: 52px; display: grid; place-items: center; font-size: 16px; font-weight: 500; border: 1.5px solid var(--navy); color: var(--navy); }
+  .m-actions .m-demo { background: var(--navy); color: #f5f2ed; }
+  body.m-open .nav-bar { position: relative; z-index: 61; }
+
+  /* copy: centred, 2-line headline */
+  .hero-copy { position: relative; top: auto; width: 100%; margin: 44px 0 0; gap: 0; text-align: center; align-items: center; }
+  .hero-copy h1 { font-size: clamp(44px, 13.5vw, 58px); line-height: .95; text-box: none; }
+  .h1-lead { display: inline; }
+  .h1-rot { display: grid; justify-items: center; }
+  .hero-copy .sub { margin: 18px auto 0; font-size: 16px; line-height: 1.45; white-space: normal; max-width: 330px; }
+  .hero-copy .sub br { display: none; }
+  /* email: full width, icon-only arrow button */
+  .email-cta, #heroEmailForm { margin-top: 36px; width: 100% !important; grid-template-columns: 1fr auto; align-self: stretch; }
+  .fl-field { width: auto; height: 56px; }
+  #heroEmailForm > button { width: 56px; height: 56px; padding: 0; justify-content: center; gap: 0; font-size: 0; }
+  #heroEmailForm > button svg { width: 15px; height: 15px; display: block; }
+  .hero.demo-open .hero-copy { top: auto; }
+  .hero-step2 .cta-fields { grid-template-columns: 1fr; }
+  .hero-step2 .cta-wide { grid-column: auto; }
+
+  /* pillars hidden; phone sits under the form, frame width = content width */
+  .pillars { display: none; }
+  .visual { position: relative; right: auto; left: 0; bottom: auto; margin: 44px 0 0;
+    width: 618px; height: 562px; transform-origin: 0 0;
+    transform: translateX(calc(-153.7px * var(--ms))) scale(var(--ms)); --ms: calc((100vw - 32px) / 349.6px);
+    margin-bottom: calc(562px * (var(--ms) - 1)); }
+  @supports not (width: calc(1px / 1px)) { .visual { --ms: 1; transform: translateX(-138px); } }
+  .hero .stripes { position: relative; }
+}
+@media (max-width: 760px) { .nav-burger { order: -1; } }
+
+/* ---------- below the hero ---------- */
+@media (max-width: 760px) {
+  .bp-frame { display: none; }
+  .cust-wrap, .st-wrap, .ft-wrap, .ft-grid, .ct-wrap, .ft-in { width: calc(100% - 32px) !important; max-width: none; }
+  section h2 { letter-spacing: -.01em; }
+
+  /* logo grid section */
+  .customers { padding: 0 0 64px; }
+  .cust-wrap { padding-top: 72px; gap: 36px; }
+  .cust-wrap h2 { font-size: 28px; padding: 0; }
+  .cust-row { gap: 2px; }
+  .feature { height: 380px; }
+  .grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 120px; }
+  .cell.stat .stat-txt { left: 18px; bottom: 16px; } .logo-tl { left: 18px; top: 18px; } .cell .arr { top: 18px; right: 18px; }
+  .big { font-size: 32px; }
+
+  /* customer stories */
+  .st-ticker { height: 52px; }
+  .st-wrap { padding-top: 64px; }
+  .st-head { flex-direction: column; align-items: stretch; gap: 24px; margin-bottom: 28px; }
+  .st-head h2 { font-size: 30px; }
+  .st-all { width: 100%; }
+  .st-media { grid-template-columns: 1fr; gap: 2px; }
+  .st-player { aspect-ratio: 16 / 9; }
+  .st-tags { left: 10px; bottom: 10px; gap: 6px; } .st-tag { padding: 6px 9px; font-size: 11.5px; }
+  .st-tiles { grid-template-rows: none; grid-template-columns: none; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; height: auto; }
+  .st-tiles::-webkit-scrollbar { display: none; }
+  .st-tile { flex: 0 0 132px; height: 78px; }
+  .st-lbox { width: 56px; height: 22px; top: 9px; right: 9px; } .st-lbox img { max-width: 56px; max-height: 22px; }
+  .st-tile .st-face { width: 62% !important; left: -4% !important; top: 14% !important; }
+  .st-info { height: auto; grid-template-columns: 1fr; gap: 36px; margin-top: 40px; }
+  .st-stat { padding: 0; gap: 8px; } .st-num { font-size: 52px; } .st-lbl { font-size: 17px; }
+  .st-quote { margin: 0; padding: 0 0 0 28px; } .st-quote q { font-size: 18px; } .st-who { font-size: 16px; gap: 4px; margin-top: 18px; }
+  .st-products { padding: 30px 22px 24px; }
+
+  /* features: plain stacked accordion, graphic under the list */
+  .feat { padding-top: 0; }
+  .ft-scroll { height: auto !important; }
+  .ft-sticky { position: static; height: auto; padding: 72px 0 64px; display: block; }
+  .ft-grid { display: flex; flex-direction: column; gap: 36px; }
+  .ft-intro { padding: 0 0 32px; } .ft-intro h2 { white-space: normal; font-size: 28px; } .ft-intro h2 br { display: none; }
+  .ft-mark { display: none; }
+  .ft-item.on::after { left: 0; right: 0; }
+  .ft-title { font-size: 20px; }
+  .ft-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+  .ft-panel { width: 100%; height: auto !important; max-height: none; aspect-ratio: 731 / 762; }
+  .ft-replay { right: 10px; bottom: 10px; }
+
+  /* rings */
+  .rg-scroll { height: 200vh; }
+  .rg-sticky { padding-top: 12vh; }
+  .rg-copy h2 { font-size: 26px; } .rg-copy p { font-size: 15px; padding: 0 8px; }
+  #ringsMount { width: 112vw; margin-left: -6vw; }
+
+  /* control & security */
+  .ctrl { padding: 80px 0 72px; }
+  .ct-head { margin-bottom: 48px; } .ct-head h2 { font-size: 28px; } .ct-head p br { display: none; }
+  .ct-card { min-height: 0; padding: 24px 20px; }
+  .ct-tools { margin-top: 64px; } .ct-tools-h { margin-bottom: 28px; }
+  .tl-tile { width: 72px; height: 72px; } .tl-tile img { inset: 16px; width: calc(100% - 32px); height: calc(100% - 32px); }
+
+  /* CTA + footer */
+  .cta { height: auto; padding: 96px 0 120px; }
+  .cta-in { width: calc(100% - 32px); }
+  .cta-fields { grid-template-columns: 1fr; } .cta-wide { grid-column: auto; }
+  .site-ft { padding: 64px 0 32px; }
+  .ft-top { grid-template-columns: 1fr 1fr; gap: 36px 20px; padding-bottom: 48px; }
+  .ft-brand { grid-column: 1 / -1; }
+  .ft-bot { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .ft-bot nav { flex-wrap: wrap; gap: 14px 18px; }
+}
+@media (max-width: 760px) {
+  .customers.bp > .cust-wrap, .cust-wrap { position: relative; left: auto; top: auto; transform: none; margin: 0 auto; }
+  .customers { height: auto; }
+}
