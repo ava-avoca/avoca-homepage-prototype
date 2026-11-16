@@ -3,3 +3,4 @@
 features/rings-lib.orig.js
 features/rings.html
 assets/integrations/src/
+.env*
