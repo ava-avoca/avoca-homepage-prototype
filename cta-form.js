@@ -49,7 +49,7 @@
     window.avocaHeroHold = true;
     document.querySelector(".hero").classList.add("demo-open");
     // widen the box a little as it becomes step 2
-    f.style.width = f.offsetWidth + "px"; void f.offsetWidth; f.style.width = f.offsetWidth + 64 + "px";
+    if (!matchMedia("(max-width: 760px)").matches) { f.style.width = f.offsetWidth + "px"; void f.offsetWidth; f.style.width = f.offsetWidth + 64 + "px"; }
     f.classList.add("open"); s2.classList.add("entering");
   });
   // back: fold step 2 away, bring the email row and the pillar tabs back, let the carousel carry on
