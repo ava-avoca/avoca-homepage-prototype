@@ -685,7 +685,7 @@
       // …and to Job Booked once the glass-box story lands
       at(D + (i === 0 ? CALL_END - 350 : MID[i] + 250), () => updateJob(i));
     }
-    vAt(holdFor(i) + (D / SPEED), () => { if (!window.avocaHeroHold) go((i + 1) % TABS.length); }); // hold = demo form open: finish this stage, then stay
+    vAt(holdFor(i) + (D / SPEED), () => { const nx = () => go((i + 1) % TABS.length); if (!window.avocaHeroHold) nx(); else window.avocaHeroPending = nx; }); // hold = demo form open: finish this stage, then stay
   }
 
   const loaded = document.readyState !== "loading" ? Promise.resolve() : new Promise((r) => addEventListener("DOMContentLoaded", r, { once: true })); // don't wait for below-fold images

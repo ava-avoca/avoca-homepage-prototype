@@ -592,7 +592,21 @@ document.querySelectorAll(".spd").forEach(b => b.addEventListener("click", e => 
   play();
 }));
 syncSpeed();
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(play);
+// ?hold → build up to the skeleton frame, freeze there, and continue when the page sends {avocaPlay:true}
+(() => {
+  const hold = /[?&]hold\b/.test(location.search);
+  const _st = window.setTimeout.bind(window), _ct = window.clearTimeout.bind(window);
+  const jobs = new Map(); let nid = 1, paused = false;
+  window.setTimeout = (fn, ms = 0) => { const i = nid++, j = { fn, due: performance.now() + ms };
+    j.h = paused ? null : _st(() => { jobs.delete(i); fn(); }, ms); jobs.set(i, j); return i; };
+  window.clearTimeout = (i) => { const j = jobs.get(i); if (j) { _ct(j.h); jobs.delete(i); } };
+  const freeze = () => { paused = true; const now = performance.now();
+    jobs.forEach((j) => { _ct(j.h); j.rem = Math.max(0, j.due - now); }); document.getAnimations().forEach((a) => a.pause()); };
+  const thaw = () => { if (!paused) return; paused = false; const now = performance.now();
+    jobs.forEach((j, i) => { j.due = now + j.rem; j.h = _st(() => { jobs.delete(i); j.fn(); }, j.rem); }); document.getAnimations().forEach((a) => a.play()); };
+  addEventListener("message", (e) => { if (e.data && e.data.avocaPlay) thaw(); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { play(); if (hold) _st(freeze, 1100); });
+})();
 </script>
 </body>
 </html>

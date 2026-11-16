@@ -19,7 +19,12 @@
       const on = j === i;
       f.classList.toggle("on", on);
       // fresh load = the animation plays from the start each time its tab opens
-      if (on) f.src = `features/${f.dataset.tab}.html?r=${Date.now()}`;
+      if (on) {
+        // first tab waits on its skeleton frame until the panel is actually in view
+        const hold = j === 0 && !seen;
+        f.src = `features/${f.dataset.tab}.html?r=${Date.now()}${hold ? "&hold" : ""}`;
+        if (hold) f.onload = () => { if (seen) f.contentWindow.postMessage({ avocaPlay: true }, "*"); };
+      }
     });
     replay.classList.remove("show");
   }
@@ -47,6 +52,12 @@
     items.forEach((x, k) => x.classList.toggle("on", k === keep));
     panel.style.height = max + "px";
   }
+  let seen = false;
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting || seen) return;
+    seen = true;
+    if (frames[0] && frames[0].contentWindow) frames[0].contentWindow.postMessage({ avocaPlay: true }, "*");
+  }, { threshold: 0.55 }).observe(panel);
   function fit() { stage.style.transform = `scale(${panel.clientHeight / 762})`; }
 
   let ticking = false;
