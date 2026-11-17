@@ -1243,3 +1243,7 @@ body[data-platform="old"] #avo { display: none; }
 .avo-wheel.formed .avo-comet { opacity: 1; }
 @keyframes avoOrbit { to { rotate: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .avo-comet { animation: none; } }
+/* avo v6: no scattered intro, slower orbit, more air */
+.avo-comet { animation-duration: 14s; transition: none; }
+.avo-sticky { padding: 200px 0; }
+.avo-node { transition: none; }

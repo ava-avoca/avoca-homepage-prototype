@@ -60,5 +60,6 @@
     setTimeout(() => { state.formed = true; place(true); setTimeout(() => setActive(0), 700); }, 700);
   }, { threshold: 0.55 }).observe(wheel);
   nodes.forEach((n, i) => n.addEventListener("mouseenter", () => { if (state.formed) setActive(i); }));
-  place(false);
+  // start already gathered (no scattered "tools" state)
+  formedOnce = true; state.formed = true; place(true); setActive(0);
 })();
