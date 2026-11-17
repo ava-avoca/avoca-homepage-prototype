@@ -1224,3 +1224,11 @@ body[data-platform="old"] #avo { display: none; }
 .avo-text { min-height: calc(var(--R) * 2 + 64px); height: calc(var(--R) * 2 + 64px); }
 .avo-copy h2 { margin-top: -6px; }
 .avo-text { height: calc(var(--R) * 2 + 88px); min-height: 0; align-self: center; } .avo-wheel { align-self: center; } .avo-copy h2 { margin-top: -8px; }
+/* avo v4: no scroll-jacking; square nodes; copy and detail sit together */
+.avo-scroll { height: auto; }
+.avo-sticky { position: static; height: auto; padding: 140px 0; }
+.avo-text { height: auto !important; display: flex; flex-direction: column; gap: 56px; }
+.avo-wheel.formed .avo-dot { border-radius: 0; }
+.avo-ring .avo-arc { transition: stroke-dasharray .7s cubic-bezier(.65,0,.35,1); }
+.avo-node { cursor: default; }
+.avo-wheel.formed .avo-node { cursor: pointer; }

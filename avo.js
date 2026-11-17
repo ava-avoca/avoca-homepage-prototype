@@ -15,7 +15,7 @@
     ["attract", "Attract", "#F59E0B", "Brings in new demand from search and direct mail before customers go looking elsewhere."],
   ];
   // scattered "before" positions (fractions of the radius, relative to the circle centre)
-  const SCATTER = [[-1.35, -1.15], [0.85, -1.3], [1.25, 0.3], [0.45, 1.35], [-0.85, 1.05], [-1.4, 0.05]];
+  const SCATTER = [[-0.55, -0.42], [0.18, -0.62], [0.62, -0.05], [0.12, 0.5], [-0.38, 0.28], [-0.82, 0.12]];
   const N = NODES.length;
   const scroller = sec.querySelector(".avo-scroll"), wheel = sec.querySelector(".avo-wheel"), copies = [...sec.querySelectorAll(".avo-copy")];
   const det = sec.querySelector(".avo-detail");
@@ -46,24 +46,18 @@
       det.classList.remove("swap"); det.classList.add("on");
     }, 180);
   }
-  function onScroll() {
-    const r = scroller.getBoundingClientRect(), total = scroller.offsetHeight - innerHeight;
-    const p = Math.min(1, Math.max(0, -r.top / total));
-    const formed = p > 0.14;
-    // the line traces the circle continuously with the scroll, and the Avoca mark turns with it
-    const q = formed ? Math.min(1, (p - 0.14) / 0.86) : 0;
-    arc.style.strokeDasharray = `${q * 100} 100`;
-    wheel.style.setProperty("--spin", q * 360 + "deg");
-    const a = formed ? Math.min(N - 1, Math.floor(((p - 0.14) / 0.86) * N)) : null;
-    if (formed !== state.formed) { state.formed = formed; place(formed); }
-    if (a !== state.active) { state.active = a; activate(a); }
+  // no scroll-jacking: the tools gather onto the circle once the section is in view; hover a product to read about it
+  let formedOnce = false;
+  function setActive(a) {
+    if (a === state.active) return;
+    state.active = a; activate(a);
+    arc.style.strokeDasharray = `${(a / N) * 100} 100`;
   }
-  addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", onScroll);
-  // clicking a product jumps the scroll to it
-  nodes.forEach((n, i) => n.addEventListener("click", () => {
-    const top = scroller.getBoundingClientRect().top + scrollY, total = scroller.offsetHeight - innerHeight;
-    scrollTo({ top: top + total * (0.14 + ((i + 0.5) / N) * 0.86), behavior: "smooth" });
-  }));
-  place(false); onScroll();
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting || formedOnce) return;
+    formedOnce = true;
+    setTimeout(() => { state.formed = true; place(true); setTimeout(() => setActive(0), 700); }, 700);
+  }, { threshold: 0.55 }).observe(wheel);
+  nodes.forEach((n, i) => n.addEventListener("mouseenter", () => { if (state.formed) setActive(i); }));
+  place(false);
 })();
