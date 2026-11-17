@@ -73,7 +73,8 @@
     [[5, 52, "#fff", "joseph"], [65, 51, GREY, null], [192, 52, "#F35242", "decline"], [252, 51, "#57D76A", "accept"], [252, 51, GREY, null]],
     [[0, 137.7, "#fff", "google"], [141.7, 51.1, GREY, "yelp"], [196.8, 51.1, GREY, "thumbtack"], [251.9, 51.1, GREY, "angi"], [251.9, 51.1, GREY, null]],
     [[0, 137.7, "#fff", "rehash"], [141.7, 51.1, "#fff", "stepText"], [196.8, 51.1, GREY, "stepCall"], [251.9, 51.1, GREY, "stepMail"], [251.9, 51.1, GREY, null]],
-    [[3.8, 112, "#fff", "acme"], [142.9, 51.1, GREY, "av1"], [177.9, 51.1, GREY, "av2"], [212.9, 51.1, GREY, "av3"], [247.9, 51.1, GREY, "av4"]],
+    HB ? [[3.8, 112, "#fff", "acme"], [177.9, 51.1, GREY, "av1"], [212.9, 51.1, GREY, "av2"], [247.9, 51.1, GREY, "av3"], [247.9, 51.1, GREY, null]]   // B: three people, matching the three notifications
+       : [[3.8, 112, "#fff", "acme"], [142.9, 51.1, GREY, "av1"], [177.9, 51.1, GREY, "av2"], [212.9, 51.1, GREY, "av3"], [247.9, 51.1, GREY, "av4"]],
   ];
   const GLASS = [
     [174, 93.72, 303, 248.56, 14.38],
