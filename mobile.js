@@ -68,9 +68,9 @@ const M_ICONS = Object.assign({"Speed to Lead": "<svg viewBox=\"0 0 256 256\" fi
   function fitPhone() {
     if (!vis || !form || !matchMedia("(max-width: 760px)").matches) { if (vis) vis.style.cssText = ""; return; }
     // phone a bit narrower than the field and centred, so the people beside it stay in frame (visible ≈ x 110–547)
-    const col = form.parentElement.getBoundingClientRect(), w = col.width, s = (w * 0.8) / 349.6; // size from the column, not the (narrower) field
+    const col = form.parentElement.getBoundingClientRect(), w = col.width, K = 0.92, s = (w * K) / 349.6; // size from the column, not the (narrower) field
     const off = col.left - vis.parentElement.getBoundingClientRect().left - parseFloat(getComputedStyle(vis.parentElement).paddingLeft); // column may be centred (max-width)
-    vis.style.transform = `translateX(${off + w * 0.1 - 153.7 * s}px) scale(${s})`;
+    vis.style.transform = `translateX(${off + (w * (1 - K)) / 2 - 153.7 * s}px) scale(${s})`;
     vis.style.marginBottom = `${562 * (s - 1)}px`;
   }
   addEventListener("resize", fitPhone); fitPhone(); setTimeout(fitPhone, 300);
