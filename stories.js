@@ -12,7 +12,7 @@
       tags: [["industry", P("Industry")], ["size", "40+ brands"]], stat: ["40+", "Brands on one playbook"],
       quote: "We had such an outstanding improvement to the business through Avoca’s Responder that we just doubled down.",
       author: "Keith Chisholm", role: "CTO, Sila Services", products: ["Responder"], extra: ["43", "Locations nationwide · full rollout"] },
-    { slug: "genz-ryan", name: "Genz-Ryan", logo: "genzryan-logo.svg", img: null,
+    { slug: "genz-ryan", loopMux: "KJ9ccQaZ00dbzOTLKDeshQKOXKutd02pVQhOaa8fpgGeU", name: "Genz-Ryan", logo: "genzryan-logo.svg", img: null,
       tags: [["industry", "HVAC"], ["size", "Minnesota"]], stat: ["115", "Jobs booked in month one"],
       quote: "I can set it and forget it, and it will just help me fill the board when I need the capacity and pause when I don’t need the capacity.",
       author: "Autumn Brekke", role: "Genz-Ryan", products: ["Outbound Campaign", "Coach", "Human-in-the-loop"], extra: ["24%", P("Label needed in Sanity")] },

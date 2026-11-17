@@ -1081,3 +1081,5 @@ body > .dd-list { display: block; }
 .st-lb-close:hover { background: rgba(245,242,237,.1); }
 body.lb-open { overflow: hidden; }
 .st-lightbox[hidden] { display: none; }
+/* frame corner squares never sit over a following navy section */
+.bp:has(+ .ctrl) > .bp-frame .bl, .bp:has(+ .ctrl) > .bp-frame .br { display: none; }
