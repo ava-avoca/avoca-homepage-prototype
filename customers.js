@@ -176,7 +176,7 @@
       const pos = sec[k] + ((sec[k + 1] ?? tocEl.offsetHeight) - sec[k]) * f;
       ticks.forEach((t) => {
         const near = Math.exp(-((t.y - pos) ** 2) / (2 * 11 ** 2));
-        t.el.style.width = (t.sec ? 12 : 7) + 20 * near + "px";
+        t.el.style.width = (t.sec ? 20 : 7) + 16 * near + "px";
         t.el.classList.toggle("done", t.y <= pos + 1);
       });
     };

@@ -211,3 +211,4 @@ body.cms { background: var(--cream); color: var(--navy); }
 .cs-err { margin: 0; font-size: 12px; color: #b3261e; padding: 0 4px; }
 .cs-done { margin: 0; padding: 16px 12px; font-size: 14px; color: var(--navy); }
 .cs-form [hidden] { display: none !important; }
+.cs-ticks i.sec { background: rgba(13,32,79,.6); }
