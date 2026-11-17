@@ -297,3 +297,13 @@
   .stories .st-num { font-size: 34px !important; }
   #rings { display: none !important; }   /* "Jobs slip between tools" scroll piece is desktop-only */
 }
+/* stories mobile v2: more breathing room, no All Customers link, cards wider (just the edge of the next one shows) */
+@media (max-width: 760px) {
+  .stories .st-all { display: none; }
+  .stories .st-head { margin-bottom: 36px; }
+  .st-slide { flex: 0 0 calc(100% - 6px); }
+  .st-swipe { gap: 8px; }
+  .stories .st-info { margin-top: 48px; gap: 44px; }
+  .stories .st-stat { gap: 10px; }
+  .stories { padding-bottom: 80px; }
+}
