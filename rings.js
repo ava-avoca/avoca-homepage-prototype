@@ -35,7 +35,7 @@
   function setStep(s) {
     if (s === step) return;
     step = s;
-    if (s !== 1) { mount.classList.remove("rg-building"); setHot(null); settled = false; }
+    if (s !== 1) { mount.classList.remove("rg-building"); setHot(null); settled = false; touched = false; }
     if (s === 1) { R.play(FRAME1); mount.classList.add("rg-building"); R.focusRing("none"); } // everything builds dimmed; blue rises to full when it becomes the default
     else { R.pause(); R.seek(FRAME1); }
   }
@@ -88,8 +88,16 @@
     R.setCard(r ? CARDS[r] : null, r || "blue");
     mount.style.cursor = r ? "pointer" : "";
   }
-  mount.addEventListener("mousemove", (e) => setHot(step === 1 && !R.isPlaying() ? R.ringAt(e.clientX, e.clientY) : null));
-  mount.addEventListener("mouseleave", () => setHot(null));
+  // blue stays the default until another ring is hovered; only after that does hovering out show all rings together
+  let touched = false;
+  const rest = () => (touched ? null : "blue");
+  mount.addEventListener("mousemove", (e) => {
+    if (step !== 1 || R.isPlaying() || !settled) return;
+    const r = R.ringAt(e.clientX, e.clientY);
+    if (r && r !== "blue") touched = true;
+    setHot(r || rest());
+  });
+  mount.addEventListener("mouseleave", () => { if (settled) setHot(rest()); });
   addEventListener("avoca:pause", (e) => {
     if (e.detail) { sec.dataset.was = R.isPlaying() ? "1" : ""; R.pause(); } else if (sec.dataset.was) R.play();
   });
