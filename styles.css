@@ -939,3 +939,25 @@ body > .dd-list { display: block; }
 /* top stripe band (under the hero) matches the CTA band: 48px, 12px per stripe */
 .customers .stripes { height: 48px; display: flex; flex-direction: column; }
 .customers .stripes i { flex: 1; }
+
+/* "Built with the tools…" flanked by rules that fade out at their far ends */
+.ct-tools-h { display: flex; align-items: center; justify-content: center; gap: 24px; }
+.ct-tools-h::before, .ct-tools-h::after { content: ""; flex: 0 1 220px; height: 1px; }
+.ct-tools-h::before { background: linear-gradient(90deg, rgba(245,242,237,0), rgba(245,242,237,.45)); }
+.ct-tools-h::after { background: linear-gradient(90deg, rgba(245,242,237,.45), rgba(245,242,237,0)); }
+
+/* logo section: equal space above the header (below the stripes) and below the grid (above the industries ticker) */
+.customers { height: auto; }
+.customers.bp > .cust-wrap, .cust-wrap { position: relative; top: auto; left: auto; transform: none; margin: 0 auto; padding: 113px 0 112px; }
+
+/* narrower desktops: hide the big feature tile so the logo grid doesn't get cramped */
+@media (min-width: 761px) and (max-width: 1500px) { .cust-row .feature { display: none; } }
+
+/* narrower desktops: smaller pillar tabs */
+@media (min-width: 1181px) and (max-width: 1600px) {
+  .pillars { gap: 2px; }
+  .pillar { height: 32px; gap: 20px; }
+  .pillar .bar { height: 32px; }
+  .pillar .label { font-size: 12px; }
+  .pillar.active .label { font-size: 15px; }
+}
