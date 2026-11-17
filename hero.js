@@ -6,6 +6,8 @@
   const A = "assets/";
   const SPEED = Math.max(0.1, parseFloat(new URLSearchParams(location.search).get("speed")) || 1);
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Masthead variant B (A/B test): shorter 3.5s stages, 2-line call, customer-side campaign sequence, team notifications
+  const HB = document.body.dataset.hero === "b";
 
   // ---------- icons: Font Awesome 7 Utility ----------
   // Paste Avoca's Font Awesome Pro kit ID here (kit.fontawesome.com/<ID>.js). Until then the
@@ -82,13 +84,20 @@
   const FRAME_OPACITY = [1, 1, 0.3, 1];
 
   // ---------- scene content ----------
-  const TRANSCRIPT = [
+  const TRANSCRIPT = HB ? [
+    ["a", "Sorry to hear your AC is broken! Would 8 AM tomorrow work?"],
+    ["c", "Yes, that's perfect. Book it."],
+  ] : [
     ["c", "My AC just died. It's 18 years old, so I think it's time for a new one."],
     ["a", "Sorry about that, Joseph! A comfort advisor can come quote a new system. How does 8–10 AM tomorrow work?"],
     ["c", "Tomorrow at 8 is perfect."],
     ["a", "You're booked ✓ Tomorrow, 8–10 AM. We'll text you when we're on the way."],
   ];
-  const SMS = [
+  const SMS = HB ? [
+    ["a", "Hi Mark! Got your propane request. Running low?", 250],
+    ["me", "Yeah.. basically empty.<br>Can someone come today?", 800],
+    ["a", "How’s 8-10am looking for you?", 1650],
+  ] : [
     ["a", "Hi Mark! Got your propane request. Running low?", 300],
     ["me", "Yeah.. basically empty.<br>Would you be able to bring someone over right away?", 1450],
     ["a", "How’s 8-10am looking for you?", 2800],
@@ -133,7 +142,8 @@
 
   // ---------- timing (ms at speed 1) ----------
   // Each stage: header morphs → glass-box animation (MID ms) → job card updates → hold → next.
-  const T = { ring: 800, firstLine: 900, wordStagger: 30, holdPerWord: 100, holdMin: 850, gap: 160, roll: 1500, hold: 3000 };
+  const T = HB ? { ring: 600, firstLine: 500, wordStagger: 30, holdPerWord: 70, holdMin: 700, gap: 120, roll: 900, hold: 3000 }
+              : { ring: 800, firstLine: 900, wordStagger: 30, holdPerWord: 100, holdMin: 850, gap: 160, roll: 1500, hold: 3000 };
   const P0 = (() => {
     let t = T.firstLine;
     const lines = TRANSCRIPT.map(([who, text]) => {
@@ -144,7 +154,7 @@
     });
     return { lines, end: t - T.gap };
   })();
-  const MID = [P0.end, 3300, 6900, 4900];
+  const MID = HB ? [P0.end, 1900, 2300, 3000] : [P0.end, 3300, 6900, 4900];
   // each stage ends 0.75s after its last motion: the job number finishing its roll (stages 1–3),
   // or the "Rehash campaign live" title flip (stage 4, which has no job card roll)
   // pause after each stage's last motion before moving on: 0.5s after the call, 1s after the others
@@ -152,7 +162,7 @@
   // call stage: the job card only flips to Booked (no number roll), so move on right after the last line + that flip
   const lastLine = P0.lines[P0.lines.length - 1];
   const CALL_END = lastLine.at + lastLine.text.split(/\s+/).length * T.wordStagger + 600;
-  const stageLength = (i) => (i === 0 ? CALL_END - 250 : i === 3 ? 5100 + 550 : MID[i] + 250 + T.roll + LAST_DIGIT) + END_PAUSE[i];
+  const stageLength = HB ? () => 3500 : (i) => (i === 0 ? CALL_END - 250 : i === 3 ? 5100 + 550 : MID[i] + 250 + T.roll + LAST_DIGIT) + END_PAUSE[i];
 
   // ---------- build DOM ----------
   const vis = document.getElementById("visual");
@@ -170,13 +180,19 @@
     <div class="sc panel" data-s="1" style="z-index:2;left:178px;top:96px;width:295px;height:242px"><div class="sms-view"><div class="sms" id="sms"></div></div></div>
     <img class="photo sc" data-s="1" src="${A}propane-tech.webp" alt="Propane technician" style="left:170px;top:75px;width:684px;height:504px">
 
-    <div class="sc panel" data-s="2" style="z-index:2;left:174px;top:93.72px;width:303px;height:248.56px">
+${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;top:93.72px;width:303px;height:248.56px">
       <div class="aud-wrap" id="audWrap">
         <div class="aud-head"><span class="aud-day">Day <span class="flip" id="audDay"><span>1</span></span></span><span class="aud-step flip" id="audStep"><span>Outbound Text</span></span></div>
         <div class="aud" id="aud" style="--cols:${AUD.COLS}">${AUD.roles.map((r, i) => `<i class="dot" data-r="${r}" style="--d:${(i % AUD.COLS) * 26 + Math.floor(i / AUD.COLS) * 14}ms"></i>`).join("")}</div>
         <div class="aud-stats"><span><b id="audReached">655</b> reached</span><span><b id="audReplied">0</b>% replied</span><span class="hl"><b id="audBooked">0</b> booked</span></div>
       </div>
-    </div>
+    </div>`}
+    ${HB ? `<div class="sc panel b-seq" data-s="2" style="z-index:2;left:174px;top:93.72px;width:303px;height:248.56px">
+      <div class="b-step b-sms"><span class="b-from">Coolpoint HVAC</span><p>Hi Dana, your AC quote is still open. Want $200 off if you book this week?</p></div>
+      <div class="b-step b-gap"><i></i><span>2 days later</span><i></i></div>
+      <div class="b-step b-call"><span class="b-av">C</span><span class="b-cl"><b>Coolpoint HVAC</b><span>Incoming call…</span></span><span class="b-btn no">${I_HANGUP}</span><span class="b-btn yes">${I_PHONE}</span></div>
+      <div class="b-step b-mail"><span class="b-mail-art"><i></i><i></i><i></i><i></i></span><span class="b-mail-txt"><b>Fall tune-up, $89</b><span>Mailer delivered · Book by Oct 31</span></span></div>
+    </div>` : ""}
     <img class="photo sc" data-s="2" src="${A}tire-tech.webp" alt="Mechanic rolling a tire" style="left:-62px;top:182px;width:272px;height:380px;object-fit:contain;object-position:bottom">
 
     <div class="sc panel" data-s="3" style="z-index:2;left:178px;top:96px;width:295px;height:221px">
@@ -208,6 +224,7 @@
       </div>
     </div>
 
+    ${HB ? `<div class="b-notes sc" data-s="3" id="bNotes">${[["Owner", "Your board is looking thin"], ["CSR Manager", "Booking rate is down for 2 CSRs"], ["Service Manager", "3 techs are open Thursday afternoon"]].map(([r, t]) => `<div class="b-note"><img src="${A}logo-navy.svg" width="22" height="21" alt=""><span class="b-nt">${t}</span><span class="b-role">${r}</span></div>`).join("")}</div>` : ""}
     <div class="bk-stack" id="bkStack" style="left:167px;width:323.96px;top:430px"></div>
     <div class="v-head" id="head">${'<div class="chip hidden"></div>'.repeat(5)}</div>
     <div class="v-caller hidden" id="caller"><span class="channel" id="channel">mobile</span><span class="name">Joseph Smith</span></div>
@@ -466,11 +483,13 @@
     els.forEach((e) => e.classList.add("resetting"));
     if (i === 0) { $("lines").innerHTML = ""; $("speaker").textContent = ""; $("p0").classList.remove("speaking"); }
     if (i === 1) { $("sms").innerHTML = ""; $("sms").style.transform = ""; $("sms").parentElement.classList.remove("over"); }
-    if (i === 2) {
+    if (i === 2 && !HB) {
       $("aud").className = "aud"; $("aud").querySelectorAll(".dot").forEach((d) => d.classList.remove("off", "bk")); $("audWrap").classList.remove("in");
       $("audReached").textContent = "655"; $("audReplied").textContent = "0"; $("audBooked").textContent = "0";
       $("audDay").innerHTML = "<span>1</span>"; $("audStep").innerHTML = "<span>Outbound Text</span>";
     }
+    if (HB && i === 2) vis.querySelectorAll(".b-seq .b-step").forEach((e) => e.classList.remove("in", "ring"));
+    if (HB && i === 3) $("bNotes").querySelectorAll(".b-note").forEach((e) => e.classList.remove("in"));
     if (i === 3) { $("chart").classList.remove("drawn", "lit", "up"); setOct(83); { const ds = $("chart").querySelectorAll(".dot"); ds[ds.length - 1].style.transitionDelay = "1.35s"; } flipText($("chart").querySelector(".sub"), "Decreasing", true); flipText($("chart").querySelector(".badge"), "LOW", true); vis.querySelectorAll(".jc-ai .r").forEach((r) => r.classList.remove("pick")); $("bkStack").innerHTML = ""; vis.querySelectorAll("[data-n]").forEach((n) => (n.textContent = "0")); }
     void vis.offsetWidth;
     els.forEach((e) => e.classList.remove("resetting"));
@@ -507,6 +526,15 @@
     () => {
       SMS.forEach(([who, html, t]) => at(t, () => addBubble(who, html)));
     },
+    // 3B. Campaign, as the customer lives it: a text → time passes → a call → a mailer
+    HB ? () => {
+      const steps = [...vis.querySelectorAll(".b-seq .b-step")];
+      [[150, 1], [800, -1], [1200, 2], [1800, 3]].forEach(([t, chip], k) => at(t, () => {
+        steps[k].classList.add("in");
+        if (chip > 0) chips.slice(1, 4).forEach((c, j) => { c.classList.toggle("lit", j === chip - 1); c.classList.toggle("done", j < chip - 1); c.style.backgroundColor = j === chip - 1 ? "#fff" : GREY; });
+      }));
+      at(1250, () => vis.querySelector(".b-call").classList.add("ring"));
+    } :
     // 3. Rehash campaign at scale: every touch ripples through the audience; repliers drop out, bookings light up
     () => {
       const aud = $("aud"), STEP = 2000, T0 = 800;
@@ -543,6 +571,13 @@
         });
       }));
     },
+    // 4B. Team dashboard dips → Avoca pings three people with what matters to each of them
+    HB ? () => {
+      const chart = $("chart");
+      at(200, () => chart.classList.add("drawn"));
+      at(900, () => chart.classList.add("lit"));
+      [...$("bNotes").children].forEach((n, k) => at(1000 + k * 650, () => n.classList.add("in")));
+    } :
     // 4. Team dashboard: data dips → proactive campaign picked
     () => {
       const chart = $("chart");
@@ -679,6 +714,7 @@
       sceneEls(i).forEach((e) => e.classList.add("on"));
     }
     if (D) at(D, SCRIPTS[i]); else SCRIPTS[i]();
+    if (HB) job.classList.toggle("away", i === 3);
     if (i !== 3) {
       exitAI();
       // the card belongs to this stage: it flips to this stage's job (in progress)…

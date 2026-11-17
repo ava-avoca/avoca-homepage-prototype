@@ -567,3 +567,45 @@ img.fade-r {
 body[data-hero="b"] .job-card .job-status,
 body[data-hero="b"] .job-card .job-details,
 body[data-hero="b"] .job-card .divider { display: none; }
+
+/* ===== Masthead B: campaign as the customer sees it (text → time passes → call → mailer) ===== */
+.b-seq { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 14px 16px; }
+.b-step { opacity: 0; transform: translateY(8px); filter: blur(4px); transition: opacity .4s ease, transform .55s cubic-bezier(.16,1,.3,1), filter .45s ease; }
+.b-step.in { opacity: 1; transform: none; filter: none; }
+.b-sms { background: #fff; color: #0d204f; padding: 8px 11px 9px; border-radius: 14px 14px 14px 4px; max-width: 88%; box-shadow: 0 4px 14px rgba(13,32,79,.12); }
+.b-sms .b-from { display: block; font-size: 9.5px; color: #8992ac; margin-bottom: 2px; }
+.b-sms p { margin: 0; font-size: 11.5px; line-height: 1.35; }
+.b-gap { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,.9); font-size: 10.5px; letter-spacing: .04em; }
+.b-gap i { flex: 1; height: 1px; background: rgba(255,255,255,.45); }
+.b-call { display: flex; align-items: center; gap: 9px; background: rgba(13,32,79,.88); color: #fff; padding: 8px 10px; border-radius: 12px; }
+.b-av { width: 28px; height: 28px; flex: none; border-radius: 50%; background: #0072ce; display: grid; place-items: center; font-size: 13px; }
+.b-cl { flex: 1; display: grid; font-size: 11.5px; line-height: 1.25; } .b-cl span { font-size: 9.5px; opacity: .7; }
+.b-btn { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: #fff; flex: none; }
+.b-btn.no { background: #f04438; } .b-btn.yes { background: #22c55e; }
+.b-btn svg, .b-btn i { width: 13px; height: 13px; font-size: 12px; }
+.b-call.ring .b-btn.yes { animation: bRing .9s ease-in-out 2; }
+@keyframes bRing { 0%,100% { transform: none; } 25% { transform: rotate(-14deg) scale(1.08); } 75% { transform: rotate(14deg) scale(1.08); } }
+.b-mail { display: flex; align-items: center; gap: 10px; background: #f8f6f2; color: #0d204f; padding: 7px; box-shadow: 0 4px 14px rgba(13,32,79,.12); }
+.b-mail-art { width: 58px; height: 40px; flex: none; display: flex; flex-direction: column; background: #0072ce; padding: 22px 0 0; }
+.b-mail-art i { flex: 1; } .b-mail-art i:nth-child(1) { background: #f59e0b; } .b-mail-art i:nth-child(2) { background: #f35920; } .b-mail-art i:nth-child(3) { background: #0d204f; } .b-mail-art i:nth-child(4) { background: #0072ce; }
+.b-mail-txt { display: grid; font-size: 11.5px; line-height: 1.3; } .b-mail-txt span { font-size: 9.5px; color: #8992ac; }
+
+/* ===== Masthead B: three team notifications (owner, CSR manager, service manager) ===== */
+.b-notes { position: absolute; z-index: 6; left: 150px; top: 356px; width: 360px; display: grid; gap: 8px; }
+.b-note { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #f8f6f2; border: 1px solid #e9e6e1; box-shadow: 4px 4px 0 #0072ce;
+  opacity: 0; transform: translateY(10px); filter: blur(4px); transition: opacity .4s ease, transform .55s cubic-bezier(.16,1,.3,1), filter .45s ease; }
+.b-note.in { opacity: 1; transform: none; filter: none; }
+.b-note img { flex: none; filter: invert(30%) sepia(90%) saturate(2400%) hue-rotate(196deg) brightness(.95); }
+.b-nt { flex: 1; font-size: 14px; font-weight: 500; color: #0d204f; letter-spacing: -.01em; }
+.b-role { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #8992ac; white-space: nowrap; }
+
+/* ===== Masthead B layout: phone shifted left, people larger and always on the right of the phone ===== */
+@media (min-width: 761px) {
+  body[data-hero="b"] .visual > :not(.photo) { translate: -70px 0; }
+  body[data-hero="b"] .visual img.photo[data-s="0"] { left: 200px !important; top: 140px !important; width: 666px !important; height: 445px !important; }
+  body[data-hero="b"] .visual img.photo[data-s="1"] { left: 150px !important; top: 0 !important; width: 790px !important; height: 582px !important; }
+  /* tire tech on the right, pushing the wheel rightwards; lift + trucks behind on the left */
+  body[data-hero="b"] .visual img.photo[data-s="2"]:not(.behind) { left: 400px !important; top: 112px !important; width: 336px !important; height: 470px !important; scale: -1 1; }
+  body[data-hero="b"] .visual img.photo.behind[data-s="2"] { left: -60px !important; top: 150px !important; width: 470px !important; height: 375px !important; scale: -1 1; }
+  body[data-hero="b"] .visual img.photo[data-s="3"] { left: 30px !important; top: 92px !important; width: 980px !important; height: 492px !important; }
+}

@@ -1,5 +1,5 @@
 /* Masthead A/B: variant A = the current animated carousel (untouched); variant B = new design slot.
- * B currently = same animation as A, with the job card trimmed to just the total (no status / detail rows).
+ * B: same scenes, 3.5s each; job card = total only; 2-line call; customer-side campaign sequence; three team notifications.
  * Choose with the floating toggle (bottom-left), or ?hero=a / ?hero=b. The choice is remembered per browser. */
 (() => {
   const KEY = "avoca-hero-variant", VARIANTS = ["a", "b"];
@@ -21,6 +21,7 @@
     try { localStorage.setItem(KEY, v); } catch (e) {}
     const u = new URL(location.href); u.searchParams.set("hero", v); history.replaceState(null, "", u);
   }
-  ui.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) apply(b.dataset.v); });
+  // switching variants reloads, so each masthead runs its own timeline from a clean start
+  ui.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && b.dataset.v !== cur) { apply(b.dataset.v); location.reload(); } });
   apply(cur);
 })();
