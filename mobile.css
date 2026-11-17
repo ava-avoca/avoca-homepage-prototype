@@ -215,3 +215,9 @@
   .ft-mpanel .ft-stage { overflow: hidden; }
 }
 @media (max-width: 760px) { .ct-tools-h { white-space: nowrap; gap: 14px; } .ct-tools-h::before, .ct-tools-h::after { flex: 1 1 0; min-width: 16px; } }
+@media (max-width: 760px) {
+  .hero-inner { margin-left: 0; }
+  .nav.float { left: 0; right: 0; padding: 0 16px; height: 64px; }
+  .nav.float .nav-bar { height: 64px; }
+  .nav.float .nav-bar::after { display: none; }
+}

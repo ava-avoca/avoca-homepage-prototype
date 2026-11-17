@@ -359,3 +359,6 @@
 #np-serve .np-about { display: none; }
 #np-serve .np-spot { left: 1009px; right: 0; width: auto; }
 #np-serve .np-spot-img { width: 100%; height: auto; aspect-ratio: 17 / 10; }
+/* Explore: Discover + Connect share one left-aligned container */
+#np-explore .np-pair { flex-direction: row; align-items: flex-start; gap: 96px; }
+#np-explore .np-sub { display: flex; flex-direction: column; }
