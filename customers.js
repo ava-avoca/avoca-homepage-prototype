@@ -121,8 +121,10 @@
       <div class="cs-brand">${c.logo ? `<img src="${img(c.logo, 160)}" alt="">` : ""}<b>${esc(c.name)}</b></div>
       <div class="cs-group"><p class="cs-eb">Company</p><ul>${row(I_BLD, co[0])}${row(I_TRADE, co[1] || c.industry)}${row(I_PIN, co[2])}</ul></div>
       ${productsOf(c).length ? `<div class="cs-group"><p class="cs-eb">Avoca products</p><ul>${productsOf(c).map((p) => row(I_PROD, p)).join("")}</ul></div>` : ""}
-      ${toc.length ? `<nav class="cs-toc" aria-label="On this page">${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</nav>` : ""}
-      <a class="cs-demo" href="#">Book a Demo</a>`;
+      <div class="cs-stick">
+        ${toc.length ? `<nav class="cs-toc" aria-label="On this page">${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</nav>` : ""}
+        <a class="cs-demo" href="#">Book a Demo</a>
+      </div>`;
     // table of contents follows the reading position
     const links = [...story.querySelectorAll(".cs-toc a")];
     const heads = links.map((a) => document.getElementById(a.hash.slice(1)));
