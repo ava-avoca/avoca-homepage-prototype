@@ -123,3 +123,6 @@ body.cms { background: var(--cream); color: var(--navy); }
 .cs-rule i:first-child { left: -11.5px; } .cs-rule i:last-child { right: -11.5px; }
 .cs-body { margin-top: 72px; }
 .cms .cs-top { overflow-x: clip; }
+.cs-back { display: inline-flex; align-items: center; gap: 12px; font-size: 16px; color: rgba(13,32,79,.55); transition: color .2s; }
+.cs-back svg { width: 13px; height: 13px; transition: transform .25s cubic-bezier(.16,1,.3,1); }
+.cs-back:hover { color: var(--navy); } .cs-back:hover svg { transform: translate(-2px, -2px); }

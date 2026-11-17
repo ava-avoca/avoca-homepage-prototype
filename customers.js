@@ -117,6 +117,7 @@
     const co = COMPANY[c.name] || [null, c.industry, null];
     const row = (ic, t) => (t ? `<li><span class="ic">${ic}</span>${esc(t)}</li>` : "");
     document.getElementById("csSide").innerHTML = `
+      <a class="cs-back" href="customers.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>All Customers</a>
       <div class="cs-brand">${c.logo ? `<img src="${img(c.logo, 160)}" alt="">` : ""}<b>${esc(c.name)}</b></div>
       <div class="cs-group"><p class="cs-eb">Company</p><ul>${row(I_BLD, co[0])}${row(I_TRADE, co[1] || c.industry)}${row(I_PIN, co[2])}</ul></div>
       ${productsOf(c).length ? `<div class="cs-group"><p class="cs-eb">Avoca products</p><ul>${productsOf(c).map((p) => row(I_PROD, p)).join("")}</ul></div>` : ""}
