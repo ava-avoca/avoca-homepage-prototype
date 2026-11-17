@@ -308,8 +308,15 @@
       if (d && d[2]) {
         var dl = document.createElement('div');
         dl.className = 'ar-dot-label';
-        dl.textContent = d[2];
-        var dq = pct(d[0], d[1] - TI.bigSize / 2 - 8);
+        var dic = iconFor(n);
+        if (dic) {
+          var dObj = typeof dic === 'object';
+          dl.classList.add('has-icon');
+          dl.innerHTML = '<span class="ar-icon"><svg viewBox="' + (dObj ? dic.vb : '0 0 24 24') + '"' + (dObj ? ' class="is-fill"' : '') +
+            (dObj && dic.stroke ? ' style="stroke-width:' + dic.stroke + '"' : '') + ' aria-hidden="true">' + (dObj ? dic.body : dic) + '</svg></span><span></span>';
+          dl.lastChild.textContent = d[2];
+        } else dl.textContent = d[2];
+        var dq = pct(d[0], d[1] - TI.bigSize / 2 - 20);
         dl.style.left = dq[0]; dl.style.top = dq[1];
         n.dotLabel = dl;
         labelBox.appendChild(dl);
