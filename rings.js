@@ -19,7 +19,7 @@
   let chaos = null;
   const R = AvocaRings.mount(document.getElementById("ringsMount"), {
     intro: window.AVOCA_INTRO, transparent: true, autoplay: false,
-    onTick: (t, total) => { setHead(t >= FLIP ? 1 : 0); if (t >= total && step === 1 && !settled) { settled = true; setHot("blue"); } },
+    onTick: (t, total) => { setHead(t >= FLIP ? 1 : 0); if (t >= total - 1800 && step === 1 && !settled) { settled = true; setHot("blue"); } },
   });
   // soft card shadow on each UI piece
   (() => {

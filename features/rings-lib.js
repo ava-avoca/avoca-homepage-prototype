@@ -404,7 +404,8 @@
           a = clamp01((t - TI.sqStart - j * TI.sqStagger) / TI.sqDur);
           op = clamp01(a * 3); sc = Math.max(0, outBack(a));
           // Big solid dots on the before screen; shrink to node size and gain the white border.
-          var k = inOutCubic(clamp01((t - TI.shrinkStart - j * 30) / TI.shrinkDur));
+          var k = finale ? inOutCubic(clamp01((t - OFF - T.travelStart - i * T.travelStagger) / T.travelDur)) // shrink while flying in
+                         : inOutCubic(clamp01((t - TI.shrinkStart - j * 30) / TI.shrinkDur));
           var size = TI.bigSize + (G.S - TI.bigSize) * k;
           n.cr.setAttribute('x', f(-size / 2)); n.cr.setAttribute('y', f(-size / 2));
           n.cr.setAttribute('width', f(size)); n.cr.setAttribute('height', f(size));
@@ -428,7 +429,8 @@
         var x = u * u * s[0] + 2 * u * m * cx + m * m * e[0];
         var y = u * u * s[1] + 2 * u * m * cy + m * m * e[1];
         var rot = (n.angle % 90) * m;
-        n.sq.setAttribute('transform', 'translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(rot) + ') scale(' + f(sc * Wn / G.W) + ')');
+        var ks = finale ? 1 + (Wn / G.W - 1) * m : Wn / G.W; // finale: full size on the before screen, shrinking while they travel
+        n.sq.setAttribute('transform', 'translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(rot) + ') scale(' + f(sc * ks) + ')');
         n.sq.setAttribute('opacity', f(op));
         var l = outCubic(clamp01((rt - T.labelStart - i * T.labelStagger) / T.labelDur));
         n.label.style.opacity = f(l);
@@ -454,9 +456,10 @@
         fin.card.style.opacity = f(ce);
         fin.card.style.transform = 'translate(-50%, -50%) scale(' + f(TI.cardScale * (0.62 + 0.38 * SOLID)) + ')';
         fin.card.style.boxShadow = f(4 * ce) + 'px ' + f(4 * ce) + 'px 0 #0072CE';
-        var nch = Math.max(0, Math.min(finale.title.length, Math.floor((ft - TI.typeStart) / TI.typeMs)));
-        fin.title.textContent = finale.title.slice(0, nch);
-        fin.caret.style.opacity = (ft > TI.typeStart && (nch < finale.title.length || Math.floor(ft / 450) % 2)) && ft < TI.finEnd - 300 ? 1 : 0;
+        var ttl = curTitle || finale.title;
+        var nch = Math.max(0, Math.min(ttl.length, Math.floor((ft - TI.typeStart) / TI.typeMs)));
+        if (!swapping) fin.title.textContent = ttl.slice(0, nch);
+        fin.caret.style.opacity = (ft > TI.typeStart && (nch < ttl.length || Math.floor(ft / 450) % 2)) && ft < TI.finEnd - 300 ? 1 : 0;
         fin.lines.forEach(function (row, k) {
           var raw = clamp01((ft - TI.lineStart - k * TI.lineStagger) / TI.lineDur);
           var la = outCubic(raw);
@@ -550,12 +553,12 @@
       live.forEach(function (n) { n.sq.style.opacity = r && n.ring !== r ? '0.18' : ''; });
     }
     // swap the card's suggestions (end state) — content: { title, lines: [[icon, text, tag, ringKey]] } or null for the default
-    var cardTok = 0;
+    var cardTok = 0, curTitle = null, swapping = false;
     function setCard(content, ringKey) {
       if (!fin) return;
       var c = content || finale, col = COLORS[ringKey] || '#0072CE', tok = ++cardTok;
       fin.card.style.boxShadow = '4px 4px 0 ' + col;
-      fin.card.classList.add('ar-swap');
+      fin.card.classList.add('ar-swap'); swapping = true; curTitle = c.title;
       setTimeout(function () {
         if (tok !== cardTok) return;
         fin.title.textContent = c.title; fin.caret.style.opacity = 0;
@@ -566,7 +569,7 @@
           var tg = row.querySelector('.ar-tag');
           if (tg) { tg.textContent = ln[2] || ''; tg.style.setProperty('--c', COLORS[ln[3]] || '#0072CE'); }
         });
-        fin.card.classList.remove('ar-swap');
+        fin.card.classList.remove('ar-swap'); swapping = false;
       }, 160);
     }
     return {
