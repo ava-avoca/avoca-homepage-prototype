@@ -117,7 +117,7 @@
   // ---------- desktop hover: play (opens the full story video) + "Read more" ----------
   const playerEl = root.querySelector(".st-player");
   playerEl.insertAdjacentHTML("beforeend",
-    `<button type="button" class="st-play" aria-label="Watch the full story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>` +
+    `<button type="button" class="st-play" aria-label="Watch the full story"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></button>` +
     `<a href="#" class="st-more st-tag">Read more <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>`);
   const lb = document.createElement("div"); lb.className = "st-lightbox"; lb.hidden = true;
   lb.innerHTML = `<div class="st-lb-frame"></div><button type="button" class="st-lb-close" aria-label="Close video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>`;
