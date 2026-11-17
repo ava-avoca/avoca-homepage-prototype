@@ -347,3 +347,6 @@
 .np-mission h5 { margin: 0 0 10px; font-size: 14px; font-weight: 600; letter-spacing: -.005em; color: var(--navy); }
 .np-mission p { margin: 0 0 12px; font-size: 14px; line-height: 1.45; font-weight: 500; color: var(--navy); }
 .np-mission p + p { font-size: 13px; color: rgba(13,32,79,.65); }
+/* hover: label stays put; the square just fades in to its left */
+.np-link:not(.has-ico):hover, .np-link:not(.has-ico):focus-visible,
+.np-big .np-link:not(.has-ico):hover, .np-big .np-link:not(.has-ico):focus-visible { transform: none; }
