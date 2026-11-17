@@ -22,7 +22,7 @@
   wheel.insertAdjacentHTML("beforeend",
     `<svg class="avo-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.6"/><circle class="avo-arc" cx="50" cy="50" r="49.6" pathLength="100"/></svg>
      <div class="avo-comet"></div>
-     <div class="avo-core"><img class="avo-logo" src="assets/logo-navy.svg" alt="Avoca" width="64" height="61"></div>` +
+     <div class="avo-core"><img class="avo-logo" src="assets/avoca-spin-navy.svg" alt="Avoca" width="72" height="72"></div>` +
     NODES.map(([k, name, c], i) => `<div class="avo-node" data-i="${i}" style="--c:${c}"><span class="avo-dot">${ICONS[k]}</span><span class="avo-lbl">${name}</span></div>`).join(""));
   const nodes = [...wheel.querySelectorAll(".avo-node")], arc = wheel.querySelector(".avo-arc");
   const ang = (i) => (i / N) * 2 * Math.PI - Math.PI / 2;
