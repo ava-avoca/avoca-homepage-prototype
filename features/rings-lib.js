@@ -454,7 +454,7 @@
         var ca = clamp01((ft - TI.boxStart) / TI.boxDur);
         var ce = outCubic(ca);
         fin.card.style.opacity = f(ce);
-        fin.card.style.transform = 'translate(-50%, -50%) scale(' + f(TI.cardScale * (0.62 + 0.38 * SOLID)) + ')';
+        fin.card.style.transform = 'translate(-50%, -50%) scale(' + f(TI.cardScale * (0.95 + 0.05 * ce)) + ')'; // arrives at (almost) its final size
         fin.card.style.boxShadow = f(4 * ce) + 'px ' + f(4 * ce) + 'px 0 #0072CE';
         var ttl = curTitle || finale.title;
         var nch = Math.max(0, Math.min(ttl.length, Math.floor((ft - TI.typeStart) / TI.typeMs)));
