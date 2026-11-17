@@ -563,3 +563,7 @@ img.fade-r {
 .chip.ringing::before, .chip.ringing::after { animation: none !important; opacity: 0 !important; }
 .chip.ringing .face, .chip.ringing .face svg, .chip.ringing .face i, .chip.ringing .face img.sf { animation: none !important; }
 .chart.up .badge { opacity: 0 !important; transform: scale(.6) !important; }
+/* Masthead variant B: job card shows only the total (nothing above the divider) */
+body[data-hero="b"] .job-card .job-status,
+body[data-hero="b"] .job-card .job-details,
+body[data-hero="b"] .job-card .divider { display: none; }

@@ -1,4 +1,4 @@
-@import url("visual.css?v=1794853756");
+@import url("visual.css?v=1794942800");
 :root {
   color-scheme: light;
   --navy: #0d204f;
@@ -1100,8 +1100,7 @@ body.lb-open { overflow: hidden; }
 .st-lb-close:hover { background: rgba(13,32,79,.06); }
 /* ================= Masthead A/B ================= */
 .hero-b { display: none; }
-body[data-hero="b"] .visual, body[data-hero="b"] .pillars { display: none !important; }
-body[data-hero="b"] .hero-b { display: block; position: absolute; right: -116px; bottom: 0; width: 618px; height: 562px; }
+body[data-hero="b-slot"] .hero-b { display: block; position: absolute; right: -116px; bottom: 0; width: 618px; height: 562px; }
 .hero-b-stage { position: absolute; inset: 40px 40px 0; display: grid; place-content: center; gap: 10px; text-align: center; color: #fff;
   background: rgba(255,255,255,.08); }
 .hero-b-stage p { margin: 0; font-size: 16px; opacity: .85; }

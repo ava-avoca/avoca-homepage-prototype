@@ -1,4 +1,5 @@
 /* Masthead A/B: variant A = the current animated carousel (untouched); variant B = new design slot.
+ * B currently = same animation as A, with the job card trimmed to just the total (no status / detail rows).
  * Choose with the floating toggle (bottom-left), or ?hero=a / ?hero=b. The choice is remembered per browser. */
 (() => {
   const KEY = "avoca-hero-variant", VARIANTS = ["a", "b"];
@@ -16,7 +17,7 @@
     document.body.dataset.hero = v;
     ui.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
     document.getElementById("heroB")?.setAttribute("aria-hidden", String(v !== "b"));
-    dispatchEvent(new CustomEvent("avoca:hero-pause", { detail: v !== "a" }));
+    dispatchEvent(new CustomEvent("avoca:hero-pause", { detail: false })); // A and B share the same animation timeline
     try { localStorage.setItem(KEY, v); } catch (e) {}
     const u = new URL(location.href); u.searchParams.set("hero", v); history.replaceState(null, "", u);
   }
