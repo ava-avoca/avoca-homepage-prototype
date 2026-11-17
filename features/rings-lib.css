@@ -77,3 +77,4 @@
 .ar-sq-ico.is-fill { fill: currentColor; stroke-width: 0; }
 .ar-card { box-shadow: 4px 4px 0 #0072CE; }
 .ar-stage > svg path, .ar-stage > svg g { transition: opacity .35s ease; }
+.ar-dot-label { translate: -50% 0; }

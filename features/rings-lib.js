@@ -88,7 +88,7 @@
     sqStart: 1100, sqStagger: 80, sqDur: 450,
     fadeStart: 2600, fadeDur: 700,           // and fades out as one piece
     dotLabelOut: 2750, dotLabelOutDur: 400,
-    bigSize: 34, shrinkStart: 2900, shrinkDur: 650,
+    bigSize: 50, shrinkStart: 2900, shrinkDur: 650,
     offset: 2850,
     // finale (relative to the ring timeline): card pops in the middle, lines appear, Launch button is pressed
     solidStart: 3500, solidDur: 1700, ringEndW: 11, ringEndK: 1.22, cardScale: 1.72, iconGap: 38,          // gaps close, tints go full colour, node squares fade: 4 solid rings
@@ -328,7 +328,7 @@
         var dl = document.createElement('div');
         dl.className = 'ar-dot-label';
         dl.textContent = d[2];
-        var dq = pct(d[0], d[1] - TI.bigSize / 2 - 20);
+        var dq = pct(d[0], d[1] + TI.bigSize / 2 + 14);
         dl.style.left = dq[0]; dl.style.top = dq[1];
         n.dotLabel = dl;
         labelBox.appendChild(dl);
@@ -405,11 +405,11 @@
           n.cr.setAttribute('x', f(-size / 2)); n.cr.setAttribute('y', f(-size / 2));
           n.cr.setAttribute('width', f(size)); n.cr.setAttribute('height', f(size));
           n.wr.setAttribute('opacity', f(k));
-          if (n.ico) { var isz = size * 0.6; n.ico.setAttribute('width', f(isz)); n.ico.setAttribute('height', f(isz)); n.ico.setAttribute('x', f(-isz / 2)); n.ico.setAttribute('y', f(-isz / 2)); n.ico.setAttribute('opacity', f(1 - clamp01(k * 2.2))); }
+          if (n.ico) { var isz = size * 0.46; n.ico.setAttribute('width', f(isz)); n.ico.setAttribute('height', f(isz)); n.ico.setAttribute('x', f(-isz / 2)); n.ico.setAttribute('y', f(-isz / 2)); n.ico.setAttribute('opacity', f(1 - clamp01(k * 2.2))); }
           if (n.dotLabel) {
             var lo = outCubic(a) * (1 - inOutCubic(clamp01((t - TI.dotLabelOut - j * 30) / TI.dotLabelOutDur)));
             n.dotLabel.style.opacity = f(lo);
-            n.dotLabel.style.translate = '-50% calc(-100% + ' + f(6 * (1 - outCubic(a))) + 'px)';
+            n.dotLabel.style.translate = '-50% ' + f(-6 * (1 - outCubic(a))) + 'px';
           }
         } else {
           a = clamp01((rt - i * T.appearStagger) / T.appearDur);
