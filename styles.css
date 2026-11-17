@@ -1232,3 +1232,4 @@ body[data-platform="old"] #avo { display: none; }
 .avo-ring .avo-arc { transition: stroke-dasharray .7s cubic-bezier(.65,0,.35,1); }
 .avo-node { cursor: default; }
 .avo-wheel.formed .avo-node { cursor: pointer; }
+.ft-item:last-child::after, .ft-item.on:last-child::after { display: none; }
