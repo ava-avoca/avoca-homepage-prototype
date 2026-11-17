@@ -237,3 +237,10 @@
   .m-ic, .m-ic svg, .m-ic img { width: 18px; height: 18px; }
   .m-mask { width: 16px; height: 16px; }
 }
+/* mobile menu v3: more air under eyebrows; smoother back (sub out → header home → siblings in) */
+@media (max-width: 760px) {
+  .m-eb { margin-bottom: 10px; }
+  .m-menu.leaving .m-sub { opacity: 0; transition: opacity .14s ease; }
+  .m-menu.leaving .m-item.was-pick { transition-delay: .1s, .1s, .1s, .1s, .1s, .1s, .1s; }
+  .m-menu.leaving .m-item:not(.was-pick) { transition: opacity .32s ease .42s, transform .45s cubic-bezier(.16,1,.3,1) .4s; }
+}

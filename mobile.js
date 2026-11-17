@@ -37,12 +37,14 @@ const M_ICONS = Object.assign({"Speed to Lead": "<svg viewBox=\"0 0 256 256\" fi
   }
   // back: clear the child list first, then bring the parent items back (no overlap)
   function back() {
-    if (busy && openKey) return; lock(460);
+    if (busy && openKey) return; lock(720);
     openKey = null;
     m.classList.add("leaving");
-    items.forEach((i) => i.classList.remove("pick"));
+    items.forEach((i) => { if (i.classList.contains("pick")) i.classList.add("was-pick"); i.classList.remove("pick"); });
     m.classList.remove("drill");
-    setTimeout(() => { if (!openKey) { sub.innerHTML = ""; m.classList.remove("leaving"); } }, 220);
+    // children fade first, then the header slides home, then the siblings fade back in (CSS delays under .leaving)
+    setTimeout(() => { if (!openKey) sub.innerHTML = ""; }, 200);
+    setTimeout(() => { if (!openKey) { m.classList.remove("leaving"); items.forEach((i) => i.classList.remove("was-pick")); } }, 900);
   }
   items.forEach((btn) => btn.addEventListener("click", (e) => {
     if (!btn.dataset.panel) return;
