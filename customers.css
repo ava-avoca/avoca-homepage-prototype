@@ -102,3 +102,24 @@ body.cms { background: var(--cream); color: var(--navy); }
 .cs-demo:hover { box-shadow: 4px 4px 0 #0072ce; transform: translate(-2px, -2px); }
 .cs-more { padding: 110px 0 130px; border-top: 1px solid var(--rule); }
 .cs-more .ch-h2 { margin-bottom: 48px; }
+/* story v2: name beside the logo (no box), Company + Products lists with icons, blueprint rails around the article */
+.cs-brand { display: flex; align-items: center; gap: 14px; }
+.cs-brand img { width: 52px; height: 52px; object-fit: contain; flex: none; }
+.cs-brand b { font-size: 18px; font-weight: 500; letter-spacing: -.01em; }
+.cs-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.cs-eb { margin: 0 0 14px; font-size: 13px; color: rgba(13,32,79,.55); }
+.cs-group li { display: flex; align-items: center; gap: 14px; font-size: 15px; }
+.cs-group .ic { width: 18px; height: 18px; flex: none; display: grid; place-items: center; color: var(--navy); }
+.cs-group .ic svg { width: 18px; height: 18px; }
+.cs-side { gap: 36px; }
+.cs-main { position: relative; padding: 0 56px; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); max-width: 920px; }
+.cs-layout { gap: 72px; }
+.cs-top { padding-top: 0; } .cs-main { padding-top: 110px; padding-bottom: 120px; } .cs-side { margin-top: 110px; }
+.cs-stat b { color: #0072ce; }
+.cs-rule { position: relative; height: 1px; margin: 72px -56px 0; }
+.cs-rule::before { content: ""; position: absolute; top: 0; left: 50%; width: 100vw; height: 1px; translate: -50% 0; background: var(--rule); }
+.cs-rule i { position: absolute; top: -11px; width: 22px; height: 22px; background: var(--cream); }
+.cs-rule i::after { content: ""; position: absolute; left: 8px; top: 8px; width: 6px; height: 6px; background: rgba(13,32,79,.35); }
+.cs-rule i:first-child { left: -11.5px; } .cs-rule i:last-child { right: -11.5px; }
+.cs-body { margin-top: 72px; }
+.cms .cs-top { overflow-x: clip; }

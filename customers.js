@@ -11,6 +11,25 @@
   const img = (u, w) => (u ? `${u}${u.includes("?") ? "&" : "?"}w=${w}&auto=format` : "");
   const PRODUCT_NAME = { "Outbound Campaign": "Outbound", "Responder Hybrid": "Responder", "Human-in-the-loop": "Human in the Loop", WebChat: "Web Chat" };
   const pname = (p) => PRODUCT_NAME[p] || p;
+  // company facts per customer (from each story) + the Avoca products it runs (Sanity field, plus any named in the story)
+  const PH = (d) => `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+  const I_BLD = PH("M240,208H224V96a16,16,0,0,0-16-16H144V32a16,16,0,0,0-24.88-13.32L39.12,72A16,16,0,0,0,32,85.34V208H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM208,96V208H144V96ZM48,85.34,128,32V208H48ZM112,112v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm-32,0v16a8,8,0,0,1-16,0V112a8,8,0,1,1,16,0Zm0,56v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Zm32,0v16a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0Z");
+  const I_TRADE = PH("M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z");
+  const I_PIN = PH("M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z");
+  const I_PROD = PH("M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a48,48,0,0,1-96,0,8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0Z");
+  const COMPANY = {
+    "Brody Pennell": ["200+ employees", "HVAC", "Los Angeles, CA"],
+    "Sila Services": ["40+ brands", "HVAC, Plumbing & Electrical", "Northeast, Mid-Atlantic & Midwest"],
+    "GBI Pools": ["15 trucks", "Pools", "Ottawa, ON"],
+    "Genz-Ryan": ["Single location", "HVAC, Plumbing & Electrical", "Burnsville, MN"],
+    "Shipley Energy": ["Multi-division", "Energy & Fuel", "York, PA"],
+    "Lodi Garage Door": ["3 markets", "Garage Door", "Phoenix, AZ"],
+    "Granite Comfort": ["9 brands", "HVAC & Plumbing", "6 states"],
+    "Viking Pest Control": ["Multi-state", "Pest Control", "NJ, PA, DE & MD"],
+  };
+  const MENTIONS = [["Responder", /Responder|AI CSR|voice agent/i], ["Coach", /\bCoach\b/], ["Speed to Lead", /Speed to Lead/i], ["Outbound", /Outbound/i],
+    ["Simple Scheduler", /Simple Scheduler|web schedul/i], ["Web Chat", /Web Chat|\bchat\b/i], ["Human in the Loop", /Human[- ]in[- ]the[- ]Loop/i], ["Direct Mail", /Direct Mail/i], ["Attract", /Avoca Attract/i]];
+  const productsOf = (c) => [...new Set([...c.products.map(pname), ...MENTIONS.filter(([, r]) => r.test(c.body || "")).map(([n]) => n)])];
   const url = (c) => `customer.html?slug=${encodeURIComponent(c.slug)}`;
   // a headline number pulled from the story ("16.4x", "$100M+", "90%"…) for cards and stat callouts
   const STAT_RE = /(\$?\d[\d,.]*\s?(?:x|%|M\+?|K\+?|\+)|\$\d[\d,.]*)/i;
@@ -72,6 +91,7 @@
       v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${esc(c.name)} customer story" allow="autoplay; encrypted-media; fullscreen" allowfullscreen frameborder="0"></iframe>`;
     }, { once: true });
     const stats = impact(c).slice(0, 2);
+    document.getElementById("csStats").insertAdjacentHTML("afterend", `<div class="cs-rule" aria-hidden="true"><i></i><i></i></div>`);
     document.getElementById("csStats").innerHTML = stats.map((s) => `<div class="cs-stat"><b>${esc(s.big)}</b><span>${esc(s.text)}</span></div>`).join("");
 
     // body: the Sanity field is lightweight markdown (## headings, - bullets, **bold**, quote bullets, [image n] placeholders)
@@ -94,12 +114,12 @@
     if (c.quote) out.splice(Math.min(out.length, 4), 0, `<blockquote class="cs-quote"><p>“${esc(c.quote.trim())}”</p>${c.quoteAuthorName ? `<cite><b>${esc(c.quoteAuthorName)}</b>${c.quoteAuthorTitle ? `, ${esc(c.quoteAuthorTitle)}` : ""}</cite>` : ""}</blockquote>`);
     document.getElementById("csBody").innerHTML = out.join("");
 
+    const co = COMPANY[c.name] || [null, c.industry, null];
+    const row = (ic, t) => (t ? `<li><span class="ic">${ic}</span>${esc(t)}</li>` : "");
     document.getElementById("csSide").innerHTML = `
-      ${c.logo ? `<div class="cs-logo"><img src="${img(c.logo, 320)}" alt="${esc(c.name)}"></div>` : `<div class="cs-logo cs-logo-txt">${esc(c.name)}</div>`}
-      <dl class="cs-facts">
-        ${c.industry ? `<dt>Industry</dt><dd>${esc(c.industry)}</dd>` : ""}
-        ${c.products.length ? `<dt>Avoca products</dt><dd>${c.products.map((p) => `<span>${esc(pname(p))}</span>`).join("")}</dd>` : ""}
-      </dl>
+      <div class="cs-brand">${c.logo ? `<img src="${img(c.logo, 160)}" alt="">` : ""}<b>${esc(c.name)}</b></div>
+      <div class="cs-group"><p class="cs-eb">Company</p><ul>${row(I_BLD, co[0])}${row(I_TRADE, co[1] || c.industry)}${row(I_PIN, co[2])}</ul></div>
+      ${productsOf(c).length ? `<div class="cs-group"><p class="cs-eb">Avoca products</p><ul>${productsOf(c).map((p) => row(I_PROD, p)).join("")}</ul></div>` : ""}
       ${toc.length ? `<nav class="cs-toc" aria-label="On this page">${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</nav>` : ""}
       <a class="cs-demo" href="#">Book a Demo</a>`;
     // table of contents follows the reading position
