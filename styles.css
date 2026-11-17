@@ -1274,3 +1274,6 @@ body[data-platform="old"] #avo { display: none; }
 .avo-card-r .n { min-width: 64px; height: 28px; padding: 0 10px; display: grid; place-items: center; background: #f8f6f2; font-size: 12px; color: rgba(13,32,79,.7); font-variant-numeric: tabular-nums; }
 .avo-card-r.pick { color: var(--navy); }
 .avo-card-r.pick .n { background: #0072ce; color: #fff; }
+/* avo detail: plain fade (no lift) */
+.avo-detail h3, .avo-detail p, .avo-card { transition: opacity .3s ease !important; transform: none !important; }
+.avo-detail.swap h3, .avo-detail.swap p, .avo-detail.swap .avo-card { opacity: 0; transform: none !important; }

@@ -57,7 +57,7 @@
       det.querySelector(".avo-card").innerHTML = `<div class="avo-card-hd"><img src="assets/logo-navy.svg" width="22" height="21" alt=""><span>${t}</span></div>` +
         `<div class="avo-card-rows">${rows.map(([ic, l, n], k) => `<div class="avo-card-r${k ? "" : " pick"}"><span class="ic">${ICONS[ic]}</span><span class="l">${l}</span><span class="n">${n}</span></div>`).join("")}</div>`;
       det.classList.remove("swap"); det.classList.add("on");
-    }, 180);
+    }, 300);
   }
   // no scroll-jacking: the tools gather onto the circle once the section is in view; hover a product to read about it
   let formedOnce = false;
@@ -76,7 +76,7 @@
   formedOnce = true; state.formed = true; place(true);
   // the comet sweeps the circle (one lap / 14s); each square lights up as the comet reaches it, and the detail follows.
   // hovering the circle pauses the sweep so you can read; leaving resumes it.
-  const comet = wheel.querySelector(".avo-comet"), logo = wheel.querySelector(".avo-logo"), LAP = 14000;
+  const comet = wheel.querySelector(".avo-comet"), logo = wheel.querySelector(".avo-logo"), LAP = 24000;
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let deg = 0, last = performance.now(), paused = false, seen = false, target = null;
   // hovering a square holds it and glides the line to it (shortest way round)
@@ -86,8 +86,7 @@
   new IntersectionObserver(([e]) => (seen = e.isIntersecting)).observe(wheel);
   (function tick(now) {
     if (paused && target != null) {
-      const d = ((target - deg + 540) % 360) - 180;
-      deg = Math.abs(d) < 0.3 ? target : (deg + d * Math.min(1, (now - last) / 90) + 360) % 360;
+      if (deg !== target) { deg = target; comet.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: "ease-out" }); } // jump, fade in
     } else if (!paused && seen && !RM) deg = (deg + ((now - last) / LAP) * 360) % 360;
     last = now;
     comet.style.rotate = deg + "deg"; if (logo) logo.style.rotate = deg + "deg";
