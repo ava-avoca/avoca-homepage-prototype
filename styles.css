@@ -1056,3 +1056,28 @@ body > .dd-list { display: block; }
 .nav.float.on-dark:not(.open) .nav-burger i { background: #f5f2ed; }
 @media (min-width: 761px) { .stories { padding-bottom: 56px; } }
 @media (min-width: 761px) { .st-info { height: 240px; } }
+/* stories: hover affordances on the video — centre play (opens the full story) + "Read more" tag top-right */
+.st-play { all: unset; position: absolute; left: 50%; top: 50%; z-index: 3; width: 76px; height: 76px; display: grid; place-items: center; cursor: pointer;
+  background: rgba(248,246,242,.92); color: var(--navy); border-radius: 50%; transform: translate(-50%, -50%) scale(.85); opacity: 0;
+  transition: opacity .3s ease, transform .45s cubic-bezier(.16,1,.3,1), background-color .2s; }
+.st-play svg { width: 26px; height: 26px; margin-left: 4px; }
+.st-play:hover { background: #fff; }
+.st-more { position: absolute; top: 16px; right: 16px; z-index: 3; color: var(--navy); opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .45s cubic-bezier(.16,1,.3,1); }
+.st-more svg { width: 11px; height: 11px; }
+@media (hover: hover) and (min-width: 761px) {
+  .st-player:hover .st-more, .st-more:focus-visible { opacity: 1; transform: none; }
+  .stories.has-full .st-player:hover .st-play, .st-play:focus-visible { opacity: 1; transform: translate(-50%, -50%); }
+}
+.stories:not(.has-full) .st-play { display: none; }
+@media (max-width: 760px) { .st-play, .st-more { display: none; } }
+/* full-video lightbox */
+.st-lightbox { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: rgba(13,32,79,.86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; transition: opacity .3s ease; }
+.st-lightbox.on { opacity: 1; }
+.st-lb-frame { width: min(1200px, 90vw, calc(82vh * 16 / 9)); aspect-ratio: 16 / 9; background: #0d204f; box-shadow: 8px 8px 0 #0072ce; transform: scale(.96); transition: transform .45s cubic-bezier(.16,1,.3,1); }
+.st-lightbox.on .st-lb-frame { transform: none; }
+.st-lb-frame video, .st-lb-frame iframe { width: 100%; height: 100%; display: block; border: 0; }
+.st-lb-close { all: unset; position: absolute; top: 24px; right: 24px; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; color: #f5f2ed; border: 1px solid rgba(245,242,237,.35); }
+.st-lb-close svg { width: 16px; height: 16px; }
+.st-lb-close:hover { background: rgba(245,242,237,.1); }
+body.lb-open { overflow: hidden; }
+.st-lightbox[hidden] { display: none; }
