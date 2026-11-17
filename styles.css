@@ -961,3 +961,16 @@ body > .dd-list { display: block; }
   .pillar .label { font-size: 12px; }
   .pillar.active .label { font-size: 15px; }
 }
+/* features: the graphic column shrinks with the window (never overflows); tags wrap instead of truncating */
+@media (min-width: 761px) {
+  .ft-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(36px, 4.5vw, 60px); }
+  .ft-panel { width: 100%; height: auto !important; aspect-ratio: 731 / 762; max-height: calc(100vh - 140px); max-width: calc((100vh - 140px) * 731 / 762); justify-self: end; }
+  .ft-tags { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  .ft-tags span { overflow: visible; white-space: nowrap; }
+}
+@media (min-width: 761px) and (max-width: 1180px) {
+  .ft-scroll { height: calc(100vh + 5 * 75vh) !important; } .ft-sticky { position: sticky; height: 100vh; padding: 0; display: flex; }
+  .ft-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ft-intro h2 { white-space: normal; font-size: 28px; }
+  .ft-intro { padding-bottom: 28px; }
+}

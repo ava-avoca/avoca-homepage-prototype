@@ -58,7 +58,7 @@
     seen = true;
     if (frames[0] && frames[0].contentWindow) frames[0].contentWindow.postMessage({ avocaPlay: true }, "*");
   }, { threshold: 0.55 }).observe(panel);
-  function fit() { stage.style.transform = `scale(${panel.clientHeight / 762})`; }
+  function fit() { stage.style.transform = `scale(${Math.min(panel.clientWidth / 731, panel.clientHeight / 762)})`; }
 
   let ticking = false;
   function onScroll() {
