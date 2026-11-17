@@ -10,7 +10,7 @@
   const FRAME1 = 2200;       // before-screen fully in, each piece already has its channel dot
   const FLIP = 3200 + 350;   // header flips as the dots start to converge (ring timeline offset + travel start)
   const TRIGGER = 0.12;      // fraction of the pinned scroll that starts the animation
-  let step = 0;
+  let step = 0, settled = false;
   const setHead = (i) => copies.forEach((c, j) => c.classList.toggle("on", j === i));
   // Cleaner before-screen (Ramp-like): drop the big washed-out backdrop, show the UI pieces crisp as separate floating
   // cards with a soft shadow instead of faint overlapping greys.
@@ -19,7 +19,7 @@
   let chaos = null;
   const R = AvocaRings.mount(document.getElementById("ringsMount"), {
     intro: window.AVOCA_INTRO, transparent: true, autoplay: false,
-    onTick: (t) => setHead(t >= FLIP ? 1 : 0),
+    onTick: (t, total) => { setHead(t >= FLIP ? 1 : 0); if (t >= total && step === 1 && !settled) { settled = true; setHot("blue"); } },
   });
   // soft card shadow on each UI piece
   (() => {
@@ -35,7 +35,7 @@
   function setStep(s) {
     if (s === step) return;
     step = s;
-    if (s !== 1) setHot(null);
+    if (s !== 1) { setHot(null); settled = false; }
     if (s === 1) R.play(FRAME1);
     else { R.pause(); R.seek(FRAME1); }
   }
