@@ -996,3 +996,8 @@ body > .dd-list { display: block; }
 .bp-frame i { background: var(--cream); }
 /* stories: tighter gap between the video card and the stats row */
 @media (min-width: 761px) { .st-info { margin-top: 48px; } }
+/* desktop hero: tabs hug the bottom of the hero (gap shrinks naturally); phone keeps more breathing room from the copy */
+@media (min-width: 1181px) { .pillars { top: auto; bottom: 48px; } }
+@media (min-width: 1181px) and (max-width: 1600px) {
+  .visual { left: clamp(580px, calc(847px - (1600px - 100vw) * 1.25), 847px); }
+}
