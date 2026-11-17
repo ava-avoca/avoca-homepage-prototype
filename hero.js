@@ -163,7 +163,7 @@
   // call stage: the job card only flips to Booked (no number roll), so move on right after the last line + that flip
   const lastLine = P0.lines[P0.lines.length - 1];
   const CALL_END = lastLine.at + lastLine.text.split(/\s+/).length * T.wordStagger + 600;
-  const stageLength = HB ? () => 4000 : (i) => (i === 0 ? CALL_END - 250 : i === 3 ? 5100 + 550 : MID[i] + 250 + T.roll + LAST_DIGIT) + END_PAUSE[i];
+  const stageLength = HB ? () => 5500 : (i) => (i === 0 ? CALL_END - 250 : i === 3 ? 5100 + 550 : MID[i] + 250 + T.roll + LAST_DIGIT) + END_PAUSE[i];
 
   // ---------- build DOM ----------
   const vis = document.getElementById("visual");
@@ -326,6 +326,12 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
   // Odometer: each digit column rolls upward from its old digit to the new one.
   function rollNumber(value, from) {
     const DIG = 35.39;
+    if (HB) { // B: no counting — the total simply appears (fades in) at its final value
+      amountEl.classList.remove("rolling");
+      amountEl.innerHTML = "$" + value.toLocaleString("en-US");
+      amountEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: REDUCED ? 1 : 450 / SPEED });
+      return;
+    }
     if (value === 0) { // campaign starting: just show $0, no roll down
       amountEl.innerHTML = '<span class="sym">$</span><span class="sym">0</span>';
       amountEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: REDUCED ? 1 : 400 / SPEED });
@@ -530,7 +536,7 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
     // 3B. Campaign, as the customer lives it: one moment at a time (text → call → mailer)
     HB ? () => {
       const steps = [...vis.querySelectorAll(".b-seq .b-step")], days = ["First day", "The next day", "The last day"];
-      [150, 1450, 2750].forEach((t, k) => at(t, () => {
+      [200, 1900, 3600].forEach((t, k) => at(t, () => {
         steps.forEach((st, j) => { st.classList.toggle("in", j === k); st.classList.toggle("out", j < k); });
         if (k) flipText($("bDay"), days[k]);
         chips.slice(1, 4).forEach((c, j) => { c.classList.toggle("lit", j === k); c.classList.toggle("done", j < k); c.style.backgroundColor = GREY; });
@@ -578,7 +584,7 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
       const chart = $("chart");
       at(200, () => chart.classList.add("drawn"));
       at(900, () => chart.classList.add("lit"));
-      [...$("bNotes").children].forEach((n, k) => at(1000 + k * 650, () => n.classList.add("in")));
+      [...$("bNotes").children].forEach((n, k) => at(1100 + k * 900, () => n.classList.add("in")));
     } :
     // 4. Team dashboard: data dips → proactive campaign picked
     () => {
@@ -720,7 +726,7 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
     if (i !== 3) {
       exitAI();
       // the card belongs to this stage: it flips to this stage's job (in progress)…
-      at(intro ? 1000 : 300, () => updateJob(i, "pre"));
+      at(intro ? 1000 : 300, () => updateJob(i, HB ? undefined : "pre")); // B: the card shows its end state straight away
       // …and to Job Booked once the glass-box story lands
       at(D + (i === 0 ? CALL_END - 350 : MID[i] + 250), () => updateJob(i));
     }
