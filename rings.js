@@ -19,7 +19,7 @@
   let chaos = null;
   const R = AvocaRings.mount(document.getElementById("ringsMount"), {
     intro: window.AVOCA_INTRO, transparent: true, autoplay: false,
-    onTick: (t, total) => { setHead(t >= FLIP ? 1 : 0); if (t >= total - 1800 && step === 1 && !settled) { settled = true; setHot("blue"); } },
+    onTick: (t, total) => { setHead(t >= FLIP ? 1 : 0); if (t >= total - 1800 && step === 1 && !settled) { settled = true; mount.classList.remove("rg-building"); setHot("blue"); } },
   });
   // soft card shadow on each UI piece
   (() => {
@@ -35,8 +35,8 @@
   function setStep(s) {
     if (s === step) return;
     step = s;
-    if (s !== 1) { setHot(null); settled = false; }
-    if (s === 1) { R.play(FRAME1); R.focusRing("none"); } // everything builds dimmed; blue rises to full when it becomes the default
+    if (s !== 1) { mount.classList.remove("rg-building"); setHot(null); settled = false; }
+    if (s === 1) { R.play(FRAME1); mount.classList.add("rg-building"); R.focusRing("none"); } // everything builds dimmed; blue rises to full when it becomes the default
     else { R.pause(); R.seek(FRAME1); }
   }
   function onScroll() {
