@@ -90,6 +90,10 @@
     root.querySelectorAll(".st-tile").forEach((t, j) => t.classList.toggle("on", j === i));
     if (window.__stSync) window.__stSync(i, user);
     root.classList.toggle("has-full", !!(s.mux || s.yt));
+    // "Read more" → that customer's CMS story (customers.html when there isn't one yet)
+    const CMS = { "brody-pennell": "brody-pennell-platform-consolidation", "sila-services": "sila-services", "genz-ryan": "genz-ryan-outbound", "lodi-garage-door": "lodi-garage-door-record-months" };
+    const more = root.querySelector(".st-more");
+    if (more) more.href = CMS[s.slug] ? `customer.html?slug=${CMS[s.slug]}` : "customers.html";
     root.classList.add("swap");
     setTimeout(() => {
       loadVideo(s);
