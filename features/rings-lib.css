@@ -78,3 +78,8 @@
 .ar-card { box-shadow: 4px 4px 0 #0072CE; }
 .ar-stage > svg path, .ar-stage > svg g { transition: opacity .35s ease; }
 .ar-dot-label { translate: -50% 0; }
+/* finale card: wider, each suggestion carries a product tag */
+.ar-card { width: calc(318 * var(--u)); }
+.ar-ct { flex: 1; }
+.ar-tag { flex: none; margin-left: calc(6 * var(--u)); padding: 0 calc(5 * var(--u)); font-size: calc(7.2 * var(--u)); line-height: calc(13 * var(--u));
+  color: var(--c); background: color-mix(in srgb, var(--c) 14%, #F8F6F2); }
