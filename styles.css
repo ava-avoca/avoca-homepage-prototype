@@ -1010,3 +1010,6 @@ body > .dd-list { display: block; }
   .ft-introrow .ft-intro p { font-size: 17px; max-width: 620px; }
 }
 @media (min-width: 900px) and (max-width: 1180px) { .ft-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.st-tile[data-i="0"] .st-face { left: 0; top: 9.8%; width: 50%; }
+/* features: list markers sit above the blueprint rail */
+.feat > .ft-scroll { z-index: 3; }

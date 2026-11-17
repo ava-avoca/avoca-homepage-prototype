@@ -36,7 +36,7 @@
 
   // Figma 3710:5668 tiles: illustrated portrait + logo; Brody Pennell is the navy logo tile
   // tiles: portrait bottom-left + logo in a fixed top-right box; active → navy, portrait out, logo centred in white
-  const TILE = { "brody-pennell": ["", "brody-mark.svg"], "sila-services": ["sila", "sila-lg.webp"], "genz-ryan": ["genzryan", "genzryan-lg.webp"],
+  const TILE = { "brody-pennell": ["brody", "brody-mark.svg"], "sila-services": ["sila", "sila-lg.webp"], "genz-ryan": ["genzryan", "genzryan-lg.webp"],
     "hl-bowman": ["hlbowman", "hlbowman-lg.webp"], "lodi-garage-door": ["lodi", "lodi-lg.webp"] };
   root.querySelector(".st-tiles").innerHTML = STORIES.map((s, i) => {
     const [p, l] = TILE[s.slug] || ["", s.logo];
