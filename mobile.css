@@ -318,3 +318,9 @@
   .cta-form button { height: 52px !important; font-size: 16px !important; }
   .cta-form { gap: 12px; }
 }
+/* mobile menu v5: smaller parent items (less size change into the header = smoother) */
+@media (max-width: 760px) {
+  .m-item { font-size: 22px; padding: 14px 0; will-change: transform; }
+  .m-chev { font-size: 22px; }
+  .m-menu.drill .m-item.pick { font-size: 17px; }
+}
