@@ -18,8 +18,8 @@
   items.forEach((c) => (c.opacity = 0)); // background product pieces hidden for now — just the channel dots
   let chaos = null;
   const R = AvocaRings.mount(document.getElementById("ringsMount"), {
-    intro: window.AVOCA_INTRO, transparent: true, autoplay: false,
-    onTick: (t, total) => { setHead(t >= FLIP ? 1 : 0); if (t >= total - 1300 && step === 1 && !settled) { settled = true; mount.classList.remove("rg-building"); setHot("blue"); } },
+    intro: window.AVOCA_INTRO, transparent: true, autoplay: false, ringX: 300,
+    onTick: (t, total) => { setHead(t >= FLIP ? 1 : 0); if (t >= total - 1300 && step === 1 && !settled) { settled = true; mount.classList.remove("rg-building"); list.classList.add("in"); setHot("blue"); } },
   });
   // soft card shadow on each UI piece
   (() => {
@@ -35,7 +35,7 @@
   function setStep(s) {
     if (s === step) return;
     step = s;
-    if (s !== 1) { mount.classList.remove("rg-building"); setHot(null); settled = false; touched = false; }
+    if (s !== 1) { list.classList.remove("in"); mount.classList.remove("rg-building"); setHot(null); settled = false; touched = false; }
     if (s === 1) { R.play(FRAME1); mount.classList.add("rg-building"); R.focusRing("none"); } // everything builds dimmed; blue rises to full when it becomes the default
     else { R.pause(); R.seek(FRAME1); }
   }
@@ -45,7 +45,7 @@
   }
   addEventListener("scroll", onScroll, { passive: true });
 
-  // end state: hover a ring → it stays vivid, the rest dim, and a short note explains that ring (bottom right)
+  // end state: hover a ring → it stays vivid, the rest dim, and the list on the left highlights that ring
   const CARDS = {
     blue: { title: "Here’s what came in overnight", lines: [
       ["responder", "14 after-hours calls answered. 9 booked.", "Responder", "blue"],
@@ -70,21 +70,18 @@
     orange: ["Win every lead", "Speed-to-Lead reaches new leads in seconds, and Coach scores every call so the team closes more."],
     gold: ["Grow demand", "Attract brings in new searches and AI-Powered Direct Mail reaches homes before they need you."],
   };
-  const note = document.createElement("aside");
-  note.className = "rg-note"; note.setAttribute("aria-live", "polite");
-  note.innerHTML = '<div class="rg-note-head"><i class="rg-note-dot"></i><h3></h3></div><p></p>';
-  sec.querySelector(".rg-sticky").appendChild(note);
+  // end state: every ring's story in a list on the left; the active one is full strength, the rest recede
+  const list = document.createElement("aside");
+  list.className = "rg-list"; list.setAttribute("aria-live", "polite");
+  list.innerHTML = Object.entries(RING_INFO).map(([k, [t, d]]) =>
+    `<div class="rg-li" data-ring="${k}" style="--c:${AvocaRings.colors[k]}"><div class="rg-li-head"><i></i><h3>${t}</h3></div><p>${d}</p></div>`).join("");
+  sec.querySelector(".rg-sticky").appendChild(list);
   const mount = document.getElementById("ringsMount");
   let hot = null;
   function setHot(r) {
     if (r === hot) return;
     hot = r; R.focusRing(r);
-    if (r) {
-      note.querySelector("h3").textContent = RING_INFO[r][0];
-      note.querySelector("p").textContent = RING_INFO[r][1];
-      note.style.setProperty("--c", AvocaRings.colors[r]);
-    }
-    note.classList.toggle("on", !!r);
+    list.querySelectorAll(".rg-li").forEach((li) => li.classList.toggle("on", !r || li.dataset.ring === r));
     R.setCard(r ? CARDS[r] : null, r || "blue");
     mount.style.cursor = r ? "pointer" : "";
   }

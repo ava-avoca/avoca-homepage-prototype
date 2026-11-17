@@ -1115,3 +1115,15 @@ body[data-hero="b-slot"] .hero-b { display: block; position: absolute; right: -1
 .ab-toggle button[aria-pressed="true"] { background: #0072ce; }
 .ab-toggle button:focus-visible { outline: 1px dashed #f5f2ed; outline-offset: 1px; }
 .hero-b-stage.ph { color: #fff !important; outline-color: rgba(255,255,255,.6); outline-offset: -1px; }
+/* rings end state: list of all four ring stories on the left; rings on the right */
+.rg-note { display: none; }
+.rg-list { position: absolute; left: max(48px, calc((100% - var(--fw)) / 2 + 69px)); top: 50%; width: 340px; display: grid; gap: 28px; translate: 0 -20%;
+  opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+.rg-list.in { opacity: 1; }
+.rg-li { opacity: .35; transition: opacity .5s cubic-bezier(.65,0,.35,1); }
+.rg-li.on { opacity: 1; }
+.rg-li-head { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; margin-bottom: 10px; border-bottom: 1px solid var(--rule); }
+.rg-li-head i { width: 8px; height: 8px; background: var(--c); flex: none; }
+.rg-li h3 { margin: 0; font-size: 18px; font-weight: 500; letter-spacing: -.01em; color: var(--navy); }
+.rg-li p { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(13,32,79,.7); }
+@media (max-width: 1180px) { .rg-list { display: none; } }

@@ -189,6 +189,7 @@
     var VB = intro ? INTRO_VB : G.VB;
     var OFF = intro ? TI.offset : 0;
     var finale = intro && intro.finale ? intro.finale : null;
+    var CXO = finale ? (opts.ringX || 0) : 0; // finale: rings (and card) sit off-centre, e.g. to the right of a text column
     var total = OFF + (finale ? TI.finEnd : T.total);
     var phases = intro ? [
       { name: 'Before', t: 0 }, { name: 'Dots', t: TI.sqStart },
@@ -256,6 +257,7 @@
         gIntro.appendChild(c.g);
       });
     }
+    if (CXO) gBands.setAttribute('transform', 'translate(' + CXO + ' 0)');
     svg.appendChild(gBands); svg.appendChild(gSquares);
     var gLogo = null;
     if (intro && intro.finale) {
@@ -346,7 +348,7 @@
     if (finale) {
       // Sizes in canvas units (--u), measured from the art direction: card 277 x 112, button 105 x 34.
       fin = { card: document.createElement('div'), lines: [], btn: document.createElement('div') };
-      var cq = pct(0, 0);
+      var cq = pct(CXO, 0);
       fin.card.className = 'ar-card';
       fin.card.style.left = cq[0]; fin.card.style.top = cq[1];
       var top = document.createElement('div'); top.className = 'ar-card-top';
@@ -421,7 +423,7 @@
           op = outCubic(a); sc = 0.6 + 0.4 * outBack(a);
         }
         var m = inOutCubic(clamp01((rt - T.travelStart - i * T.travelStagger) / T.travelDur));
-        var s = startPos(n), e = pt(n.angle, r);
+        var s = startPos(n), e = pt(n.angle, r); e = [e[0] + CXO, e[1]];
         var dx = e[0] - s[0], dy = e[1] - s[1];
         var bend = intro ? 0.06 : 0.22; // before screen: dots move almost straight in to their nearest node
         var cx = (s[0] + e[0]) / 2 - dy * bend, cy = (s[1] + e[1]) / 2 + dx * bend;
@@ -544,7 +546,7 @@
     function ringAt(cx, cy) {
       var m = svg.getScreenCTM(); if (!m) return null;
       var p = svg.createSVGPoint(); p.x = cx; p.y = cy; p = p.matrixTransform(m.inverse());
-      var d = Math.sqrt(p.x * p.x + p.y * p.y), best = null, bd = 1e9;
+      var d = Math.sqrt((p.x - CXO) * (p.x - CXO) + p.y * p.y), best = null, bd = 1e9;
       Object.keys(lastRad).forEach(function (r) { var dd = Math.abs(d - lastRad[r]); if (dd < bd) { bd = dd; best = r; } });
       return bd <= lastW * 0.5 + 6 ? best : null;
     }
