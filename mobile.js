@@ -27,8 +27,9 @@ const M_ICONS = Object.assign({"Speed to Lead": "<svg viewBox=\"0 0 256 256\" fi
     if (busy) return; lock(520);
     const key = btn.dataset.panel;
     openKey = key;
-    const lr = links.getBoundingClientRect(), br = btn.getBoundingClientRect();
-    btn.style.setProperty("--up", `${lr.top - br.top}px`);
+    // header rises flush to the top of the sheet (above the sheet's padding)
+    const mr = m.getBoundingClientRect(), br = btn.getBoundingClientRect();
+    btn.style.setProperty("--up", `${mr.top - br.top}px`);
     m.classList.add("drill"); btn.classList.add("pick");
     sub.innerHTML = buildSub(key);
     [...sub.querySelectorAll(".m-eb, a")].forEach((el, i) => (el.style.animationDelay = 220 + i * 28 + "ms"));
@@ -49,7 +50,8 @@ const M_ICONS = Object.assign({"Speed to Lead": "<svg viewBox=\"0 0 256 256\" fi
     btn.classList.contains("pick") ? back() : openSection(btn);
   }));
 
-  const set = (on) => { b.setAttribute("aria-expanded", on); document.body.classList.toggle("m-open", on); m.hidden = !on; if (!on) back(); };
+  const set = (on) => {
+    if (on) { const bar = document.querySelector(".nav-bar"); m.style.top = Math.max(0, Math.round(bar.getBoundingClientRect().bottom)) + "px"; } b.setAttribute("aria-expanded", on); document.body.classList.toggle("m-open", on); m.hidden = !on; if (!on) back(); };
   b.addEventListener("click", () => set(b.getAttribute("aria-expanded") !== "true"));
   m.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a && !a.closest(".m-item[data-panel]")) set(false); });
   addEventListener("keydown", (e) => { if (e.key === "Escape") openKey ? back() : set(false); });
