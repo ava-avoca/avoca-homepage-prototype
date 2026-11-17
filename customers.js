@@ -123,8 +123,16 @@
       ${productsOf(c).length ? `<div class="cs-group"><p class="cs-eb">Avoca products</p><ul>${productsOf(c).map((p) => row(I_PROD, p)).join("")}</ul></div>` : ""}
       <div class="cs-stick">
         ${toc.length ? `<nav class="cs-toc" aria-label="On this page">${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</nav>` : ""}
-        <a class="cs-demo" href="#">Book a Demo</a>
+        <form class="cs-form" onsubmit="event.preventDefault(); location.href='index.html#cta'"><input type="email" placeholder="Work Email" aria-label="Work email"><button type="submit">Book a Demo</button></form>
       </div>`;
+    // the pinned block starts level with the article (below the divider under the stats)
+    const stick = story.querySelector(".cs-stick"), rule = story.querySelector(".cs-rule");
+    const align = () => {
+      stick.style.marginTop = "0px";
+      const d = rule.getBoundingClientRect().top - stick.getBoundingClientRect().top + 72;
+      stick.style.marginTop = Math.max(0, d) + "px";
+    };
+    addEventListener("load", align); addEventListener("resize", align); align();
     // table of contents follows the reading position
     const links = [...story.querySelectorAll(".cs-toc a")];
     const heads = links.map((a) => document.getElementById(a.hash.slice(1)));
