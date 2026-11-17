@@ -67,7 +67,11 @@
     if (r.top < 90 || r.bottom > innerHeight - 140) scrollTo({ top: scrollY + r.top - innerHeight / 3, behavior: "smooth" });
     ui();
   }
-  function play() { if (!blocks.length) collect(); playing = true; dock.classList.add("on"); document.body.classList.add("ls-open"); speak(); }
+  // the docked player spans exactly the article column (between its blueprint rails)
+  const main = document.querySelector(".cs-main");
+  const fit = () => { if (!main) return; const r = main.getBoundingClientRect(); dock.style.left = r.left + "px"; dock.style.width = r.width + "px"; };
+  addEventListener("resize", fit); fit();
+  function play() { fit(); if (!blocks.length) collect(); playing = true; dock.classList.add("on"); document.body.classList.add("ls-open"); speak(); }
   function pause() { playing = false; token++; synth.cancel(); ui(); }
   const toggle = () => (playing ? pause() : play());
   const jump = (dir) => { // previous / next section heading

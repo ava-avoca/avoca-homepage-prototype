@@ -39,7 +39,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "8"
+V = "9"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">

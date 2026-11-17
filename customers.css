@@ -191,3 +191,4 @@ body.cms { background: var(--cream); color: var(--navy); }
 .cs-toc a.past::before { background: var(--navy); }
 .cs-toc a.past { color: rgba(13,32,79,.7); }
 .cs-toc a.on::before { width: 26px; height: 2px; }
+.ls-dock { translate: 0 calc(100% + 40px); } .ls-dock.on { translate: 0 0; } .ls-row { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 14px; } .ls-speeds button { padding: 5px 5px; }
