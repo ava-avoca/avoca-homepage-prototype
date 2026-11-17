@@ -61,5 +61,22 @@
   }, { threshold: 0.55 }).observe(wheel);
   nodes.forEach((n, i) => n.addEventListener("mouseenter", () => { if (state.formed) setActive(i); }));
   // start already gathered (no scattered "tools" state)
-  formedOnce = true; state.formed = true; place(true); setActive(0);
+  formedOnce = true; state.formed = true; place(true);
+  // the comet sweeps the circle (one lap / 14s); each square lights up as the comet reaches it, and the detail follows.
+  // hovering the circle pauses the sweep so you can read; leaving resumes it.
+  const comet = wheel.querySelector(".avo-comet"), logo = wheel.querySelector(".avo-logo"), LAP = 14000;
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let deg = 0, last = performance.now(), paused = false, seen = false;
+  wheel.addEventListener("mouseenter", () => (paused = true));
+  wheel.addEventListener("mouseleave", () => (paused = false));
+  new IntersectionObserver(([e]) => (seen = e.isIntersecting)).observe(wheel);
+  (function tick(now) {
+    if (!paused && seen && !RM) deg = (deg + ((now - last) / LAP) * 360) % 360;
+    last = now;
+    comet.style.rotate = deg + "deg"; if (logo) logo.style.rotate = deg + "deg";
+    const at = Math.floor((deg + 0.5) / (360 / N)) % N;
+    if (!paused && at !== state.active) setActive(at);
+    requestAnimationFrame(tick);
+  })(last);
+  setActive(0);
 })();

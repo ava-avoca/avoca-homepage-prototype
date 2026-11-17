@@ -1253,3 +1253,6 @@ body[data-platform="old"] #avo { display: none; }
 .avo-core { display: grid !important; opacity: 1 !important; scale: 1 !important; }
 .avo-logo { width: 72px; rotate: 0deg; transition: none; animation: avoOrbit 14s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .avo-logo { animation: none; } }
+/* avo v8: rotation driven by avo.js (comet + mark in lockstep, squares light as the comet reaches them) */
+.avo-comet, .avo-logo { animation: none !important; }
+.avo-dot { transition: background-color .35s ease, border-color .35s ease; }
