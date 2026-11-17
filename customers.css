@@ -220,3 +220,35 @@ body.cms { background: var(--cream); color: var(--navy); }
 .cs-media { box-shadow: none; border: 1px solid rgba(13,32,79,.18); padding: 6px; background: #f8f6f2; aspect-ratio: auto; }
 .cs-media > img, .cs-video { position: relative; inset: auto; display: block; width: 100%; aspect-ratio: 16 / 9; }
 .cs-video img, .cs-video iframe { position: absolute; inset: 0; }
+/* ---------- story rich blocks ---------- */
+.cs-quote, .cs-pull.cs-hidden { display: none; }
+.cs-qcard { position: relative; margin: 64px 0; display: grid; grid-template-columns: 1fr 230px; min-height: 250px; background: #f8f6f2; border: 2px solid var(--navy); box-shadow: 10px 10px 0 var(--navy); }
+.cs-qtext { position: relative; padding: 40px 24px 36px 76px; }
+.cs-qmark { position: absolute; left: 32px; top: 44px; width: 22px; height: 22px; color: var(--navy); }
+.cs-qcard blockquote { margin: 0 0 28px; font-size: 19px; line-height: 1.75; color: var(--navy); }
+.cs-qcard mark { background: #f59e0b; color: #fff; padding: 2px 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.cs-qcard figcaption { font-size: 16px; line-height: 1.5; color: var(--navy); }
+.cs-qface { position: absolute; right: 18px; bottom: 0; width: 250px; height: calc(100% + 34px); object-fit: contain; object-position: bottom center; pointer-events: none; }
+.cs-call { position: relative; margin: 72px 0 56px; background: #f3f1ed; border: 1.5px solid #b6bcc8; }
+.cs-call-tag { position: absolute; top: -16px; left: 44px; display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; background: var(--navy); color: #fff; font-size: 14px; }
+.cs-call-tag svg { width: 14px; height: 14px; }
+.cs-call-top { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; gap: 20px; padding: 44px 44px 0; }
+.cs-call-top button { all: unset; cursor: pointer; width: 40px; height: 40px; display: grid; place-items: center; background: #0072ce; color: #fff; transition: background-color .2s; }
+.cs-call-top button:hover { background: var(--navy); } .cs-call-top svg { width: 16px; height: 16px; }
+.cs-call.playing .cs-call-play svg path { d: path("M88 56v144M168 56v144"); }
+.cs-call-line { margin: 0; text-align: center; font-size: 21px; color: var(--navy); transition: opacity .2s; }
+.cs-call.ai .cs-call-line { color: #0072ce; }
+.cs-call-track { position: relative; height: 3px; margin: 26px 44px 34px; background: #b6bcc8; }
+.cs-call-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #0072ce; transition: width .6s cubic-bezier(.65,0,.35,1); }
+.cs-call-track b { position: absolute; top: 50%; width: 9px; height: 9px; translate: -50% -50%; background: #b6bcc8; transition: background-color .3s; }
+.cs-call-track b.on { background: #0072ce; }
+.cs-call-meta { display: grid; grid-template-columns: 1fr 1.4fr 1.4fr; margin: 0; border-top: 1.5px solid #b6bcc8; }
+.cs-call-meta > div { padding: 18px 36px 20px; } .cs-call-meta > div + div { border-left: 1.5px solid #b6bcc8; }
+.cs-call-meta dt { font-size: 15px; color: rgba(13,32,79,.45); } .cs-call-meta dd { margin: 4px 0 0; font-size: 19px; color: var(--navy); }
+.cs-band { position: relative; margin: 64px 0; display: flex; align-items: center; gap: 36px; padding: 34px 36px 52px; background: #fff; border: 3px solid var(--navy); }
+.cs-band > b { font-family: "Special Gothic Expanded One", sans-serif; font-weight: 400; font-size: 64px; line-height: 1; color: var(--navy); white-space: nowrap; }
+.cs-band > i { width: 2px; height: 40px; background: rgba(13,32,79,.3); flex: none; }
+.cs-band > span { font-size: 18px; line-height: 1.5; color: var(--navy); }
+.cs-band-stripes { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; display: flex; flex-direction: column; }
+.cs-band-stripes i { flex: 1; } .cs-band-stripes i:nth-child(1) { background: #f59e0b; } .cs-band-stripes i:nth-child(2) { background: #f35920; } .cs-band-stripes i:nth-child(3) { background: var(--navy); } .cs-band-stripes i:nth-child(4) { background: #0072ce; }
+.hero.hero-slim { background: var(--navy); }

@@ -112,8 +112,40 @@
       flush(); out.push(`<p>${inline(l)}</p>`);
     });
     flush();
-    if (c.quote) out.splice(Math.min(out.length, 4), 0, `<blockquote class="cs-quote"><p>“${esc(c.quote.trim())}”</p>${c.quoteAuthorName ? `<cite><b>${esc(c.quoteAuthorName)}</b>${c.quoteAuthorTitle ? `, ${esc(c.quoteAuthorTitle)}` : ""}</cite>` : ""}</blockquote>`);
+    // rich blocks (direction from the Figma): portrait quote card, call player, stat banner — slotted between sections
+    const PORTRAIT = { "Brody Pennell": "brody", "Sila Services": "sila", "Genz-Ryan": "genzryan", "Lodi Garage Door": "lodi" };
+    const face = `assets/customers/${PORTRAIT[c.name] || ["sila", "genzryan", "lodi", "hlbowman"][ALL.indexOf(c) % 4]}-portrait.webp`;
+    const hl = (q) => { // highlight up to two key phrases (numbers first, else the clause after "Avoca")
+      let n = 0, t = esc(q.trim());
+      t = t.replace(/(\$?\d[\d,.]*\s?(?:%|x|\+)?(?:\s+[A-Za-z’'-]+){1,4})/g, (m) => (n++ < 2 ? `<mark>${m}</mark>` : m));
+      if (!n) t = t.replace(/(Avoca(?:’s)?(?:\s+[A-Za-z’'-]+){1,5})/, "<mark>$1</mark>");
+      if (!/<mark>/.test(t)) t = t.replace(/^((?:\S+\s+){2})((?:\S+\s+){4}\S+)/, "$1<mark>$2</mark>");
+      return t;
+    };
+    const QM = '<svg class="cs-qmark" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64L0 216zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-136z"/></svg>';
+    const who = c.quoteAuthorName ? `${esc(c.quoteAuthorName)}${c.quoteAuthorTitle ? `, ${esc(c.quoteAuthorTitle.replace(/\s*\(.*\)/, ""))}` : ""}<br>` : "";
+    const quoteCard = c.quote ? `<figure class="cs-qcard"><div class="cs-qtext">${QM}<blockquote>${hl(c.quote)}</blockquote><figcaption>${who}${esc(c.name)}</figcaption></div><img class="cs-qface" src="${face}" alt=""></figure>` : "";
+    const CALL = [["Customer", "Hi, my AC stopped blowing cold this morning."], ["Avoca", "Sorry to hear that. I can get a tech out today."], ["Customer", "Could you get me in before 5?"], ["Avoca", "You're booked for 2 to 4 PM. See you then."]];
+    const callCard = `<div class="cs-call" data-k="0"><span class="cs-call-tag"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69Z"/></svg>Maintenance Call</span>
+      <div class="cs-call-top"><button type="button" class="cs-call-play" aria-label="Play the call"><svg viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round" d="M80 48v160l128-80z"/></svg></button><p class="cs-call-line">${esc(CALL[0][1])}</p><button type="button" class="cs-call-ff" aria-label="Next line"><svg viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round" d="M32 64v128l96-64zM128 64v128l96-64z"/></svg></button></div>
+      <div class="cs-call-track"><i class="cs-call-fill"></i>${CALL.map((_, k) => `<b style="left:${(k / (CALL.length - 1)) * 100}%"></b>`).join("")}</div>
+      <dl class="cs-call-meta"><div><dt>Customer</dt><dd>Dana Whitfield</dd></div><div><dt>Issue</dt><dd>AC not cooling</dd></div><div><dt>Booked</dt><dd>Today, 2–4 PM</dd></div></dl></div>`;
+    const st = impact(c)[2] || impact(c)[0];
+    const statBanner = st ? `<div class="cs-band"><b>${esc(st.big)}</b><i></i><span>${esc(st.text)}</span><div class="cs-band-stripes"><i></i><i></i><i></i><i></i></div></div>` : "";
+    const h2s = out.map((h, k) => (h.startsWith("<h2") ? k : -1)).filter((k) => k >= 0);
+    [[h2s[4] ?? out.length, statBanner], [h2s[3] ?? out.length, callCard], [h2s[2] ?? Math.min(out.length, 4), quoteCard]].forEach(([at, html]) => { if (html) out.splice(at, 0, html); });
     document.getElementById("csBody").innerHTML = out.join("");
+    // call card: play walks the transcript and fills the track; skip jumps a line
+    const call = story.querySelector(".cs-call");
+    if (call) {
+      let k = 0, timer = 0;
+      const show = (n) => { k = n; call.querySelector(".cs-call-line").textContent = CALL[k][1]; call.classList.toggle("ai", CALL[k][0] === "Avoca");
+        call.querySelector(".cs-call-fill").style.width = (k / (CALL.length - 1)) * 100 + "%"; call.querySelectorAll(".cs-call-track b").forEach((b, j) => b.classList.toggle("on", j <= k)); };
+      const stop = () => { clearInterval(timer); timer = 0; call.classList.remove("playing"); };
+      call.querySelector(".cs-call-play").addEventListener("click", () => { if (timer) return stop(); call.classList.add("playing"); if (k >= CALL.length - 1) show(0); timer = setInterval(() => { if (k >= CALL.length - 1) return stop(); show(k + 1); }, 1800); });
+      call.querySelector(".cs-call-ff").addEventListener("click", () => show((k + 1) % CALL.length));
+      show(0);
+    }
 
     const co = COMPANY[c.name] || [null, c.industry, null];
     const row = (ic, t) => (t ? `<li><span class="ic">${ic}</span>${esc(t)}</li>` : "");
