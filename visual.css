@@ -649,3 +649,12 @@ body[data-hero="b"] .b-role { font-size: 10.5px; }
 /* Variant C: each alert carries its person's face (they arrive together) */
 .b-av-sm { width: 26px; height: 26px; flex: none; border-radius: 50%; background: center / cover no-repeat; box-shadow: 0 0 0 2px #fff; }
 body[data-hero-v="c"] .b-note { gap: 10px; }
+/* B/C Activate Your Team v3: chart removed; three persona messages (header + description) fill the phone */
+body[data-hero="b"] .sc.panel[data-s="3"] { display: none !important; }
+body[data-hero="b"] .b-notes { left: 150px; top: 100px; width: 372px; gap: 10px; }
+body[data-hero="b"] .b-note { align-items: flex-start; padding: 14px 16px; }
+body[data-hero="b"] .b-note .b-think, body[data-hero="b"] .b-av-sm { margin-top: 2px; }
+body[data-hero="b"] .b-nt { display: grid; gap: 4px; font-size: 15px; }
+body[data-hero="b"] .b-nt b { font-weight: 500; }
+body[data-hero="b"] .b-nt span { font-size: 12.5px; line-height: 1.4; color: #5b6478; }
+body[data-hero="b"] .b-role { margin-top: 3px; }
