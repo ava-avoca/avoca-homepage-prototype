@@ -88,10 +88,10 @@
     sqStart: 1100, sqStagger: 80, sqDur: 450,
     fadeStart: 2600, fadeDur: 700,           // and fades out as one piece
     dotLabelOut: 2750, dotLabelOutDur: 400,
-    bigSize: 24, shrinkStart: 2900, shrinkDur: 650,
+    bigSize: 34, shrinkStart: 2900, shrinkDur: 650,
     offset: 2850,
     // finale (relative to the ring timeline): card pops in the middle, lines appear, Launch button is pressed
-    solidStart: 3500, solidDur: 1700, ringEndW: 11, ringEndK: 1.22, cardScale: 2.05, iconGap: 38,          // gaps close, tints go full colour, node squares fade: 4 solid rings
+    solidStart: 3500, solidDur: 1700, ringEndW: 11, ringEndK: 1.22, cardScale: 1.72, iconGap: 38,          // gaps close, tints go full colour, node squares fade: 4 solid rings
     logoStart: 3900, logoDur: 500, logoY: -128, logoSize: 72,
     boxStart: 3500, boxDur: 800,               // card expands in with its drop shadow
     typeStart: 3850, typeMs: 26,               // title types in…
@@ -277,6 +277,16 @@
       n.cr = svgEl('rect', { x: -G.S / 2, y: -G.S / 2, width: G.S, height: G.S,
         fill: color, 'fill-opacity': n.tint ? TINT : 1 });
       n.sq.appendChild(n.wr); n.sq.appendChild(n.cr);
+      var sqIc = intro && iconFor(n);
+      if (sqIc) {
+        var so = typeof sqIc === 'object';
+        n.ico = svgEl('svg', { viewBox: so ? sqIc.vb : '0 0 24 24', width: 20, height: 20, x: -10, y: -10, overflow: 'visible' });
+        n.ico.setAttribute('class', 'ar-sq-ico' + (so ? ' is-fill' : ''));
+        n.ico.style.color = n.tint ? color : '#F8F6F2';
+        if (so && sqIc.stroke) n.ico.style.strokeWidth = sqIc.stroke;
+        n.ico.innerHTML = so ? sqIc.body : sqIc;
+        n.sq.appendChild(n.ico);
+      }
       gSquares.appendChild(n.sq);
 
       // ring label (end state)
@@ -309,6 +319,7 @@
       lab.style.transform = lab.classList.contains('is-icon') ? 'translate(-50%,-50%)' : 'translate(' + tx + ',' + ty + ')';
       lab.style.textAlign = sx > 0.3 ? 'left' : sx < -0.3 ? 'right' : 'center';
       n.lx = sx; n.ly = cy; n.label = lab;
+      if (intro && intro.finale) lab.style.display = 'none';
       labelBox.appendChild(lab);
 
       // dot label (before screen): sits just above the dot
@@ -316,14 +327,7 @@
       if (d && d[2]) {
         var dl = document.createElement('div');
         dl.className = 'ar-dot-label';
-        var dic = iconFor(n);
-        if (dic) {
-          var dObj = typeof dic === 'object';
-          dl.classList.add('has-icon');
-          dl.innerHTML = '<span class="ar-icon"><svg viewBox="' + (dObj ? dic.vb : '0 0 24 24') + '"' + (dObj ? ' class="is-fill"' : '') +
-            (dObj && dic.stroke ? ' style="stroke-width:' + dic.stroke + '"' : '') + ' aria-hidden="true">' + (dObj ? dic.body : dic) + '</svg></span><span></span>';
-          dl.lastChild.textContent = d[2];
-        } else dl.textContent = d[2];
+        dl.textContent = d[2];
         var dq = pct(d[0], d[1] - TI.bigSize / 2 - 20);
         dl.style.left = dq[0]; dl.style.top = dq[1];
         n.dotLabel = dl;
@@ -371,6 +375,7 @@
     el.appendChild(stage);
 
     var cur = 0, raf = 0, t0 = 0, playing = false;
+    var lastRad = {}, lastW = G.W;
 
     function render(t) {
       cur = t;
@@ -387,6 +392,7 @@
       var Wn = G.W + (TI.ringEndW - G.W) * SOLID; // rings get thinner as the card grows, staying edge to edge
       var K = 1 - (1 - TI.ringEndK) * SOLID;
       var ringR = function (ring) { return G.R * K - ORDERS[order].indexOf(ring) * Wn; };
+      lastW = Wn; ORDERS[order].forEach(function (rg) { lastRad[rg] = ringR(rg); });
       live.forEach(function (n, j) {
         var i = n.index, r = ringR(n.ring);
         var a, op, sc;
@@ -399,6 +405,7 @@
           n.cr.setAttribute('x', f(-size / 2)); n.cr.setAttribute('y', f(-size / 2));
           n.cr.setAttribute('width', f(size)); n.cr.setAttribute('height', f(size));
           n.wr.setAttribute('opacity', f(k));
+          if (n.ico) { var isz = size * 0.6; n.ico.setAttribute('width', f(isz)); n.ico.setAttribute('height', f(isz)); n.ico.setAttribute('x', f(-isz / 2)); n.ico.setAttribute('y', f(-isz / 2)); n.ico.setAttribute('opacity', f(1 - clamp01(k * 2.2))); }
           if (n.dotLabel) {
             var lo = outCubic(a) * (1 - inOutCubic(clamp01((t - TI.dotLabelOut - j * 30) / TI.dotLabelOutDur)));
             n.dotLabel.style.opacity = f(lo);
@@ -442,7 +449,7 @@
         var ce = outCubic(ca);
         fin.card.style.opacity = f(ce);
         fin.card.style.transform = 'translate(-50%, -50%) scale(' + f(TI.cardScale * (0.62 + 0.38 * SOLID)) + ')';
-        fin.card.style.boxShadow = 'calc(' + f(-8.5 * ce) + ' * var(--u)) calc(' + f(8.5 * ce) + ' * var(--u)) 0 #0072CE';
+        fin.card.style.boxShadow = f(4 * ce) + 'px ' + f(4 * ce) + 'px 0 #0072CE';
         var nch = Math.max(0, Math.min(finale.title.length, Math.floor((ft - TI.typeStart) / TI.typeMs)));
         fin.title.textContent = finale.title.slice(0, nch);
         fin.caret.style.opacity = (ft > TI.typeStart && (nch < finale.title.length || Math.floor(ft / 450) % 2)) && ft < TI.finEnd - 300 ? 1 : 0;
@@ -526,7 +533,20 @@
       }
     }
 
+    // ring hit-test + focus (end state): which ring is under a client point, and dim the others
+    function ringAt(cx, cy) {
+      var m = svg.getScreenCTM(); if (!m) return null;
+      var p = svg.createSVGPoint(); p.x = cx; p.y = cy; p = p.matrixTransform(m.inverse());
+      var d = Math.sqrt(p.x * p.x + p.y * p.y), best = null, bd = 1e9;
+      Object.keys(lastRad).forEach(function (r) { var dd = Math.abs(d - lastRad[r]); if (dd < bd) { bd = dd; best = r; } });
+      return bd <= lastW * 0.5 + 6 ? best : null;
+    }
+    function focusRing(r) {
+      bands.forEach(function (b) { b.path.style.opacity = r && b.ring !== r ? '0.18' : ''; });
+      live.forEach(function (n) { n.sq.style.opacity = r && n.ring !== r ? '0.18' : ''; });
+    }
     return {
+      ringAt: ringAt, focusRing: focusRing,
       play: play, pause: pause, seek: seek, setOrder: setOrder, setShowLabels: setShowLabels,
       setTransparent: setTransparent, isTransparent: function () { return transparent; },
       svgMarkup: svgMarkup, duration: total, phases: phases,

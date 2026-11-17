@@ -1016,3 +1016,11 @@ body > .dd-list { display: block; }
 /* stories: loops blur-fade between customers (two stacked players) */
 .st-player video { opacity: 0; filter: blur(14px); transform: scale(1.03); transition: opacity .6s cubic-bezier(.33,1,.68,1), filter .7s cubic-bezier(.33,1,.68,1), transform .9s cubic-bezier(.16,1,.3,1); }
 .st-player video.live, .stories.swap .st-player video.live { opacity: 1; filter: none; transform: none; }
+/* rings: hover note (bottom right, Planhat-style) */
+.rg-note { position: absolute; right: max(48px, calc((100% - var(--fw)) / 2 + 69px)); bottom: 10vh; width: 300px; padding-top: 16px; border-top: 1px solid var(--rule);
+  opacity: 0; transform: translateY(8px); filter: blur(4px); transition: opacity .35s ease, transform .5s cubic-bezier(.16,1,.3,1), filter .4s ease; pointer-events: none; }
+.rg-note.on { opacity: 1; transform: none; filter: none; }
+.rg-note-dot { display: block; width: 8px; height: 8px; background: var(--c, #0072ce); margin-bottom: 12px; }
+.rg-note h3 { margin: 0 0 8px; font-size: 18px; font-weight: 500; letter-spacing: -.01em; color: var(--navy); }
+.rg-note p { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(13,32,79,.7); }
+@media (max-width: 1180px) { .rg-note { display: none; } }

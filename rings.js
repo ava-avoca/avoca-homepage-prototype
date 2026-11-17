@@ -35,6 +35,7 @@
   function setStep(s) {
     if (s === step) return;
     step = s;
+    if (s !== 1) setHot(null);
     if (s === 1) R.play(FRAME1);
     else { R.pause(); R.seek(FRAME1); }
   }
@@ -43,6 +44,33 @@
     setStep(-r.top / total >= TRIGGER ? 1 : 0);
   }
   addEventListener("scroll", onScroll, { passive: true });
+
+  // end state: hover a ring → it stays vivid, the rest dim, and a short note explains that ring (bottom right)
+  const RING_INFO = {
+    blue: ["Book every job", "Responder answers every call and Simple Scheduler puts the job straight on the board."],
+    navy: ["Fill the board", "Outbound Campaigns reach past customers and unsold estimates the moment capacity opens up."],
+    orange: ["Win every lead", "Speed-to-Lead reaches new leads in seconds, and Coach scores every call so the team closes more."],
+    gold: ["Grow demand", "Attract brings in new searches and AI-Powered Direct Mail reaches homes before they need you."],
+  };
+  const note = document.createElement("aside");
+  note.className = "rg-note"; note.setAttribute("aria-live", "polite");
+  note.innerHTML = '<i class="rg-note-dot"></i><h3></h3><p></p>';
+  sec.querySelector(".rg-sticky").appendChild(note);
+  const mount = document.getElementById("ringsMount");
+  let hot = null;
+  function setHot(r) {
+    if (r === hot) return;
+    hot = r; R.focusRing(r);
+    if (r) {
+      note.querySelector("h3").textContent = RING_INFO[r][0];
+      note.querySelector("p").textContent = RING_INFO[r][1];
+      note.style.setProperty("--c", AvocaRings.colors[r]);
+    }
+    note.classList.toggle("on", !!r);
+    mount.style.cursor = r ? "pointer" : "";
+  }
+  mount.addEventListener("mousemove", (e) => setHot(step === 1 && !R.isPlaying() ? R.ringAt(e.clientX, e.clientY) : null));
+  mount.addEventListener("mouseleave", () => setHot(null));
   addEventListener("avoca:pause", (e) => {
     if (e.detail) { sec.dataset.was = R.isPlaying() ? "1" : ""; R.pause(); } else if (sec.dataset.was) R.play();
   });
