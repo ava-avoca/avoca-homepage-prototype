@@ -1040,3 +1040,8 @@ body > .dd-list { display: block; }
 .nav.float .nav-demo:hover, .nav.float .nav-demo:focus-visible { box-shadow: 4px 4px 0 #0072ce; }
 .nav.float .nav-burger i { background: var(--navy); }
 .hero.nav-floating { z-index: 60; }
+/* rings note v2: dot + title in one row above the rule, description below */
+.rg-note { padding-top: 0; border-top: 0; }
+.rg-note-head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--rule); }
+.rg-note-head .rg-note-dot { margin: 0; flex: none; }
+.rg-note-head h3 { margin: 0; }

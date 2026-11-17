@@ -83,3 +83,7 @@
 .ar-ct { flex: 1; }
 .ar-tag { flex: none; margin-left: calc(6 * var(--u)); padding: 0 calc(5 * var(--u)); font-size: calc(7.2 * var(--u)); line-height: calc(13 * var(--u));
   color: var(--c); background: color-mix(in srgb, var(--c) 14%, #F8F6F2); }
+.ar-card { transition: box-shadow .4s ease; }
+.ar-card .ar-title, .ar-card .ar-card-line > * { transition: opacity .16s ease, filter .16s ease; }
+.ar-card.ar-swap .ar-title, .ar-card.ar-swap .ar-card-line > * { opacity: 0; filter: blur(3px); }
+.ar-ci svg.is-stroke { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

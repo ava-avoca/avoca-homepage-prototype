@@ -340,6 +340,7 @@
     stage.style.setProperty('--u', 'calc(100cqw / ' + VB[2] + ')');
     var fin = null;
     function iconSvg(ic) {
+      if (typeof ic === 'string') return '<svg viewBox="0 0 24 24" class="is-stroke" aria-hidden="true">' + ic + '</svg>';
       return '<svg viewBox="' + ic.vb + '"' + (ic.stroke ? ' style="stroke-width:' + ic.stroke + '"' : '') + ' aria-hidden="true">' + ic.body + '</svg>';
     }
     if (finale) {
@@ -547,8 +548,28 @@
       bands.forEach(function (b) { b.path.style.opacity = r && b.ring !== r ? '0.18' : ''; });
       live.forEach(function (n) { n.sq.style.opacity = r && n.ring !== r ? '0.18' : ''; });
     }
+    // swap the card's suggestions (end state) — content: { title, lines: [[icon, text, tag, ringKey]] } or null for the default
+    var cardTok = 0;
+    function setCard(content, ringKey) {
+      if (!fin) return;
+      var c = content || finale, col = COLORS[ringKey] || '#0072CE', tok = ++cardTok;
+      fin.card.style.boxShadow = '4px 4px 0 ' + col;
+      fin.card.classList.add('ar-swap');
+      setTimeout(function () {
+        if (tok !== cardTok) return;
+        fin.title.textContent = c.title; fin.caret.style.opacity = 0;
+        fin.lines.forEach(function (row, k) {
+          var ln = c.lines[k]; if (!ln) return;
+          row.querySelector('.ar-ci').innerHTML = iconSvg(ICONS[ln[0]]);
+          row.querySelector('.ar-ct').textContent = ln[1];
+          var tg = row.querySelector('.ar-tag');
+          if (tg) { tg.textContent = ln[2] || ''; tg.style.setProperty('--c', COLORS[ln[3]] || '#0072CE'); }
+        });
+        fin.card.classList.remove('ar-swap');
+      }, 160);
+    }
     return {
-      ringAt: ringAt, focusRing: focusRing,
+      ringAt: ringAt, focusRing: focusRing, setCard: setCard,
       play: play, pause: pause, seek: seek, setOrder: setOrder, setShowLabels: setShowLabels,
       setTransparent: setTransparent, isTransparent: function () { return transparent; },
       svgMarkup: svgMarkup, duration: total, phases: phases,

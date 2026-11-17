@@ -46,6 +46,24 @@
   addEventListener("scroll", onScroll, { passive: true });
 
   // end state: hover a ring → it stays vivid, the rest dim, and a short note explains that ring (bottom right)
+  const CARDS = {
+    blue: { title: "Here’s what came in overnight", lines: [
+      ["responder", "14 after-hours calls answered. 9 booked.", "Responder", "blue"],
+      ["scheduler", "3 jobs self-booked from your website.", "Scheduler", "blue"],
+      ["phone", "2 emergencies sent to the on-call tech.", "Responder", "blue"]] },
+    navy: { title: "Your board has room next week", lines: [
+      ["campaigns", "Next week is 62% booked. Run a rehash?", "Outbound", "navy"],
+      ["megaphone", "48 memberships renew this month. Remind?", "Outbound", "navy"],
+      ["chats", "6 cancelled jobs. Text to reschedule?", "Outbound", "navy"]] },
+    orange: { title: "Leads that need you today", lines: [
+      ["speed", "5 new Angi leads, all reached in 60s.", "Speed to Lead", "orange"],
+      ["coach", "9 callers didn’t book yesterday. Call back?", "Coach", "orange"],
+      ["trend", "Booking rate is up 12% this week.", "Coach", "orange"]] },
+    gold: { title: "Demand you can create", lines: [
+      ["attract", "Water heater searches up 30% near you.", "Attract", "gold"],
+      ["mailboxFile", "212 unsold estimates. Mail them a nudge?", "Direct Mail", "gold"],
+      ["globe", "Your AC repair page now ranks #3.", "Attract", "gold"]] },
+  };
   const RING_INFO = {
     blue: ["Book every job", "Responder answers every call and Simple Scheduler puts the job straight on the board."],
     navy: ["Fill the board", "Outbound Campaigns reach past customers and unsold estimates the moment capacity opens up."],
@@ -54,7 +72,7 @@
   };
   const note = document.createElement("aside");
   note.className = "rg-note"; note.setAttribute("aria-live", "polite");
-  note.innerHTML = '<i class="rg-note-dot"></i><h3></h3><p></p>';
+  note.innerHTML = '<div class="rg-note-head"><i class="rg-note-dot"></i><h3></h3></div><p></p>';
   sec.querySelector(".rg-sticky").appendChild(note);
   const mount = document.getElementById("ringsMount");
   let hot = null;
@@ -67,6 +85,7 @@
       note.style.setProperty("--c", AvocaRings.colors[r]);
     }
     note.classList.toggle("on", !!r);
+    R.setCard(r ? CARDS[r] : null, r || "blue");
     mount.style.cursor = r ? "pointer" : "";
   }
   mount.addEventListener("mousemove", (e) => setHot(step === 1 && !R.isPlaying() ? R.ringAt(e.clientX, e.clientY) : null));
