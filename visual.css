@@ -646,3 +646,6 @@ body[data-hero="b"] .b-role { font-size: 10.5px; }
 .b-note .b-think { flex: none; opacity: 1; transform: none; width: 18px; height: 18px; }
 .b-note .b-think i { animation: aiPix 1.2s ease-in-out infinite; animation-delay: calc(var(--d) * 90ms); }
 .b-seq .b-mail { display: block; } .b-post { width: 100%; }
+/* Variant C: each alert carries its person's face (they arrive together) */
+.b-av-sm { width: 26px; height: 26px; flex: none; border-radius: 50%; background: center / cover no-repeat; box-shadow: 0 0 0 2px #fff; }
+body[data-hero-v="c"] .b-note { gap: 10px; }

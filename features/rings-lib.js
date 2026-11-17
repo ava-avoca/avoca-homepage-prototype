@@ -91,7 +91,7 @@
     bigSize: 50, shrinkStart: 2900, shrinkDur: 650,
     offset: 2850,
     // finale (relative to the ring timeline): card pops in the middle, lines appear, Launch button is pressed
-    solidStart: 1100, solidDur: 1000, ringEndW: 11, ringEndK: 1.22, cardScale: 1.72, iconGap: 38,          // gaps close, tints go full colour, node squares fade: 4 solid rings
+    solidStart: 1100, solidDur: 1000, ringEndW: 20, ringEndK: 1.22, cardScale: 1.72, iconGap: 38,          // gaps close, tints go full colour, node squares fade: 4 solid rings
     logoStart: 3900, logoDur: 500, logoY: -128, logoSize: 72,
     boxStart: 1100, boxDur: 600,               // card expands in with its drop shadow
     typeStart: 1350, typeMs: 20,               // title types in…

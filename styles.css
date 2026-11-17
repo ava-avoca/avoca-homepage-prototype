@@ -1,4 +1,4 @@
-@import url("visual.css?v=1794943700");
+@import url("visual.css?v=1794943800");
 :root {
   color-scheme: light;
   --navy: #0d204f;
@@ -1127,3 +1127,5 @@ body[data-hero="b-slot"] .hero-b { display: block; position: absolute; right: -1
 .rg-li h3 { margin: 0; font-size: 18px; font-weight: 500; letter-spacing: -.01em; color: var(--navy); }
 .rg-li p { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(13,32,79,.7); }
 @media (max-width: 1180px) { .rg-list { display: none; } }
+/* rings v3: list on the right of the rings */
+.rg-list { left: auto; right: max(48px, calc((100% - var(--fw)) / 2 + 69px)); }

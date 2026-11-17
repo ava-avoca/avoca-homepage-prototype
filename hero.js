@@ -8,6 +8,7 @@
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Masthead variant B (A/B test): shorter 3.5s stages, 2-line call, customer-side campaign sequence, team notifications
   const HB = document.body.dataset.hero === "b";
+  const HC = document.body.dataset.heroV === "c"; // variant C = B, but the team alerts land together (parallel work)
 
   // ---------- icons: Font Awesome 7 Utility ----------
   // Paste Avoca's Font Awesome Pro kit ID here (kit.fontawesome.com/<ID>.js). Until then the
@@ -125,7 +126,7 @@
   const FLOW = [[I_TEXT, "Outbound Text", "Day 1", 655], [I_CALL, "AI Call", "Day 3", 524], [I_MAIL, "Direct Mail", "Day 10", 471]];
   const SUGGEST = [["redo", "Rehash campaign", 5203], ["megaphone", "Upsell Opportunities", 12450], ["mailbox", "Build a Direct Mail campaign", 8293]];
   const CHART = { dots: [[36, 73], [87, 82], [139, 116], [190, 100], [241, 141]], vals: [[102, "Jun"], [99, "Jul"], [91, "Aug"], [95, "Sep"], [83, "Oct"]], guides: [82, 119, 156] };
-  const TABS = ["Answer Every Call", "Respond Instantly", "Custom Campaigns", "Proactive Response"];
+  const TABS = ["Answer Every Call", "Respond Instantly", "Fill Your Board", "Activate Your Team"];
   // headline ending per stage: "Growth lives in …"
   const HEADS = ["every call", "every lead", "every opportunity", "your team"];
   // The booked job is one persistent card; these values flip in at the end of each stage.
@@ -229,7 +230,7 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
       </div>
     </div>
 
-    ${HB ? `<div class="b-notes sc" data-s="3" id="bNotes">${[["Owner", "Your board is looking thin"], ["CSR Manager", "Booking rate is down for 2 CSRs"], ["Service Manager", "3 techs are open Thursday afternoon"]].map(([r, t]) => `<div class="b-note"><span class="ai-grid b-think"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i></span><span class="b-nt">${t}</span><span class="b-role">${r}</span></div>`).join("")}</div>` : ""}
+    ${HB ? `<div class="b-notes sc" data-s="3" id="bNotes">${[["Owner", "Next week\u2019s board is thin", "av1"], ["CSR Manager", "2 CSRs are booking less", "av2"], ["Technician", "2 new jobs on Thursday", "av3"]].map(([r, t, av]) => `<div class="b-note">${HC ? `<span class="b-av-sm" style="background-image:url(${A}${av}.webp)"></span>` : ""}<span class="ai-grid b-think"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i></span><span class="b-nt">${t}</span><span class="b-role">${r}</span></div>`).join("")}</div>` : ""}
     <div class="bk-stack" id="bkStack" style="left:167px;width:323.96px;top:430px"></div>
     <div class="v-head" id="head">${'<div class="chip hidden"></div>'.repeat(5)}</div>
     <div class="v-caller hidden" id="caller"><span class="channel" id="channel">mobile</span><span class="name">Joseph Smith</span></div>
@@ -588,7 +589,7 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
       const chart = $("chart");
       at(200, () => chart.classList.add("drawn"));
       at(900, () => chart.classList.add("lit"));
-      [...$("bNotes").children].forEach((n, k) => at(1100 + k * 900, () => n.classList.add("in")));
+      [...$("bNotes").children].forEach((n, k) => at(HC ? 1300 + k * 120 : 1100 + k * 900, () => n.classList.add("in")));
     } :
     // 4. Team dashboard: data dips → proactive campaign picked
     () => {

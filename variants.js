@@ -1,8 +1,9 @@
 /* Masthead A/B: variant A = the current animated carousel (untouched); variant B = new design slot.
+ * C: B with the three team alerts landing at once (parallel work), each with that person's face.
  * B: same scenes, 3.5s each; job card = total only; 2-line call; customer-side campaign sequence; three team notifications.
  * Choose with the floating toggle (bottom-left), or ?hero=a / ?hero=b. The choice is remembered per browser. */
 (() => {
-  const KEY = "avoca-hero-variant", VARIANTS = ["a", "b"];
+  const KEY = "avoca-hero-variant", VARIANTS = ["a", "b", "c"];
   const fromUrl = new URLSearchParams(location.search).get("hero");
   let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
   let cur = VARIANTS.includes(fromUrl) ? fromUrl : VARIANTS.includes(saved) ? saved : "a";
@@ -14,9 +15,10 @@
 
   function apply(v) {
     cur = v;
-    document.body.dataset.hero = v;
+    document.body.dataset.hero = v === "c" ? "b" : v; // C builds on B
+    document.body.dataset.heroV = v;
     ui.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
-    document.getElementById("heroB")?.setAttribute("aria-hidden", String(v !== "b"));
+    
     dispatchEvent(new CustomEvent("avoca:hero-pause", { detail: false })); // A and B share the same animation timeline
     try { localStorage.setItem(KEY, v); } catch (e) {}
     const u = new URL(location.href); u.searchParams.set("hero", v); history.replaceState(null, "", u);

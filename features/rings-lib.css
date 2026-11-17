@@ -94,3 +94,5 @@
 .ar-stage > svg path, .ar-stage > svg g { transition: opacity .5s cubic-bezier(.65,0,.35,1); }
 /* card: prompt only (no option rows for now) */
 #rings .ar-card-body { display: none; }
+/* rings v3: no product card in the centre — just the thick rings */
+#rings .ar-card { display: none !important; }

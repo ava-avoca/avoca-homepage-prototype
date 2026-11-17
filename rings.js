@@ -18,7 +18,7 @@
   items.forEach((c) => (c.opacity = 0)); // background product pieces hidden for now — just the channel dots
   let chaos = null;
   const R = AvocaRings.mount(document.getElementById("ringsMount"), {
-    intro: window.AVOCA_INTRO, transparent: true, autoplay: false, ringX: 300,
+    intro: window.AVOCA_INTRO, transparent: true, autoplay: false, ringX: -300,
     onTick: (t, total) => { setHead(t >= FLIP ? 1 : 0); if (t >= total - 1300 && step === 1 && !settled) { settled = true; mount.classList.remove("rg-building"); list.classList.add("in"); setHot("blue"); } },
   });
   // soft card shadow on each UI piece
