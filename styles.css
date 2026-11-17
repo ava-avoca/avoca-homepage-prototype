@@ -1013,3 +1013,6 @@ body > .dd-list { display: block; }
 .st-tile[data-i="0"] .st-face { left: 0; top: 9.8%; width: 50%; }
 /* features: list markers sit above the blueprint rail */
 .feat > .ft-scroll { z-index: 3; }
+/* stories: loops blur-fade between customers (two stacked players) */
+.st-player video { opacity: 0; filter: blur(14px); transform: scale(1.03); transition: opacity .6s cubic-bezier(.33,1,.68,1), filter .7s cubic-bezier(.33,1,.68,1), transform .9s cubic-bezier(.16,1,.3,1); }
+.st-player video.live, .stories.swap .st-player video.live { opacity: 1; filter: none; transform: none; }

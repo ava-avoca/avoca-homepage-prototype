@@ -46,41 +46,40 @@
     </button>`;
   }).join("");
 
-  const video = root.querySelector("video"), tagsEl = root.querySelector(".st-tags"), poster = root.querySelector(".st-poster");
-  let hls = null, cur = -1, timer = 0;
+  const video0 = root.querySelector(".st-player video"), tagsEl = root.querySelector(".st-tags"), poster = root.querySelector(".st-poster");
+  // two stacked players: the next loop loads underneath and blur-fades in once it's actually playing (no flash)
+  const video1 = video0.cloneNode(); video0.after(video1);
+  const vids = [video0, video1], hlsOf = [null, null];
+  let front = 0, cur = -1, timer = 0, loadTok = 0;
+  let video = video0;
   const DWELL = 10000;
 
-  // Mux (HLS) or YouTube (muted autoplay loop, no chrome); a story with neither shows a "video coming" placeholder
-  const ytBox = document.createElement("div"); ytBox.className = "st-yt"; video.after(ytBox);
+  // YouTube fallback (muted autoplay loop, no chrome); a story with no video shows a "video coming" placeholder
+  const ytBox = document.createElement("div"); ytBox.className = "st-yt"; video1.after(ytBox);
+  function retire(k) { const v = vids[k]; v.classList.remove("live"); setTimeout(() => { if (!v.classList.contains("live")) { v.pause(); if (hlsOf[k]) { hlsOf[k].destroy(); hlsOf[k] = null; } v.removeAttribute("src"); v.load(); } }, 700); }
   function loadVideo(s) {
-    ytBox.innerHTML = ""; const yt = s.yt && !s.loop && !s.loopMux; root.classList.toggle("no-video", !s.mux && !s.yt && !s.loop && !s.loopMux); root.classList.toggle("is-yt", !!yt);
-    poster.style.backgroundImage = s.img ? `url(${A}${s.img}-poster.webp)` : "none";
-    // 10s muted loop (preferred), streamed from Mux
-    if (s.loopMux || s.loop) {
-      if (hls) { hls.destroy(); hls = null; }
-      video.poster = s.img ? `${A}${s.img}-poster.webp` : "";
-      if (s.loopMux) {
-        const src = `https://stream.mux.com/${s.loopMux}.m3u8`;
-        if (window.Hls && Hls.isSupported()) { hls = new Hls({ capLevelToPlayerSize: true }); hls.attachMedia(video); hls.loadSource(src); }
-        else video.src = src;
-      } else video.src = `${A}loops/${s.loop}.mp4`;
-      video.currentTime = 0; video.play().catch(() => {});
+    const tok = ++loadTok;
+    const pid = s.loopMux || s.mux;
+    root.classList.toggle("no-video", !pid && !s.yt); root.classList.toggle("is-yt", !pid && !!s.yt);
+    if (!pid) {
+      retire(front);
+      poster.style.backgroundImage = s.img ? `url(${A}${s.img}-poster.webp)` : "none";
+      ytBox.innerHTML = s.yt ? `<iframe src="https://www.youtube-nocookie.com/embed/${s.yt}?autoplay=1&mute=1&loop=1&playlist=${s.yt}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0" title="${s.name} customer story" allow="autoplay; encrypted-media" frameborder="0"></iframe>` : "";
       return;
     }
-    if (s.yt) {
-      video.pause(); video.removeAttribute("src");
-      ytBox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${s.yt}?autoplay=1&mute=1&loop=1&playlist=${s.yt}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0" title="${s.name} customer story" allow="autoplay; encrypted-media" frameborder="0"></iframe>`;
-      return;
-    }
-    if (!s.mux) { video.pause(); return; }
-    const src = `https://stream.mux.com/${s.mux}.m3u8`;
-    video.poster = `${A}${s.img}-poster.webp`;
-    if (window.Hls && Hls.isSupported()) {
-      if (!hls) { hls = new Hls({ capLevelToPlayerSize: true, startLevel: -1 }); hls.attachMedia(video); }
-      hls.loadSource(src);
-    } else video.src = src;
-    video.currentTime = 0;
-    video.play().catch(() => {});
+    ytBox.innerHTML = "";
+    const k = 1 - front, v = vids[k], src = `https://stream.mux.com/${pid}.m3u8`;
+    if (hlsOf[k]) { hlsOf[k].destroy(); hlsOf[k] = null; }
+    if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); hlsOf[k] = h; h.attachMedia(v); h.loadSource(src); }
+    else v.src = src;
+    v.currentTime = 0;
+    v.addEventListener("playing", () => {
+      if (tok !== loadTok) return;
+      const old = front; front = k; video = v;
+      v.classList.add("live"); retire(old);
+      poster.style.backgroundImage = s.img ? `url(${A}${s.img}-poster.webp)` : "none";
+    }, { once: true });
+    v.play().catch(() => {});
   }
 
 
