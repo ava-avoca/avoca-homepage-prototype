@@ -36,7 +36,7 @@
     if (s === step) return;
     step = s;
     if (s !== 1) { setHot(null); settled = false; }
-    if (s === 1) R.play(FRAME1);
+    if (s === 1) { R.play(FRAME1); R.focusRing("none"); } // everything builds dimmed; blue rises to full when it becomes the default
     else { R.pause(); R.seek(FRAME1); }
   }
   function onScroll() {

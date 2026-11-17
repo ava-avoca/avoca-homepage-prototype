@@ -87,3 +87,4 @@
 .ar-card .ar-title, .ar-card .ar-card-line > * { transition: opacity .16s ease, filter .16s ease; }
 .ar-card.ar-swap .ar-title, .ar-card.ar-swap .ar-card-line > * { opacity: 0; filter: blur(3px); }
 .ar-ci svg.is-stroke { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ar-stage > svg path, .ar-stage > svg g { transition: opacity .6s ease; }
