@@ -156,6 +156,8 @@
 (() => {
   const nav = document.querySelector(".nav"), hero = document.querySelector(".hero");
   if (!nav || !hero) return;
+  // inner pages (customers): the standard cream bar is always pinned at the top
+  if (document.body.classList.contains("cms")) { nav.classList.add("float", "show"); return; }
   let lastY = scrollY, floating = false;
   // while floating, the bar lives directly under <body> (no hero stacking context can paint over it); a spacer holds its place
   const spacer = document.createElement("div"); spacer.className = "nav-spacer"; spacer.setAttribute("aria-hidden", "true");

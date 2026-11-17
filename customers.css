@@ -212,3 +212,11 @@ body.cms { background: var(--cream); color: var(--navy); }
 .cs-done { margin: 0; padding: 16px 12px; font-size: 14px; color: var(--navy); }
 .cs-form [hidden] { display: none !important; }
 .cs-ticks i.sec { background: rgba(13,32,79,.6); }
+/* standard (cream) nav, pinned; the slim hero just reserves its height */
+.hero.hero-slim { height: 72px; background: var(--cream); overflow: visible; }
+.hero-slim .hero-inner { z-index: 70; }
+.hero.hero-slim { position: relative; z-index: 70; }
+/* story video: thin border, no drop shadow */
+.cs-media { box-shadow: none; border: 1px solid rgba(13,32,79,.18); padding: 6px; background: #f8f6f2; aspect-ratio: auto; }
+.cs-media > img, .cs-video { position: relative; inset: auto; display: block; width: 100%; aspect-ratio: 16 / 9; }
+.cs-video img, .cs-video iframe { position: absolute; inset: 0; }
