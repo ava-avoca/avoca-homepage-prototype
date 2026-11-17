@@ -1256,3 +1256,7 @@ body[data-platform="old"] #avo { display: none; }
 /* avo v8: rotation driven by avo.js (comet + mark in lockstep, squares light as the comet reaches them) */
 .avo-comet, .avo-logo { animation: none !important; }
 .avo-dot { transition: background-color .35s ease, border-color .35s ease; }
+/* stories: parchment behind the player (no navy flash), first loop blur-fades in like the others */
+.st-player, .st-player video, .st-poster { background-color: #efe8dc; }
+.st-player .st-poster { opacity: 0; transition: opacity .6s ease; }
+.stories.no-video .st-player .st-poster, .stories.is-yt .st-player .st-poster { opacity: 1; }
