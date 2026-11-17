@@ -626,3 +626,8 @@ body[data-hero="b"] .b-note img { display: none; }
 .chip.lit .step-pill .ic-f { opacity: 1; } .chip.lit .step-pill .ic-r { opacity: 0; }
 .chip:not(.lit) .step-pill { opacity: .75; }
 .chip.lit .step-pill { color: #fff; opacity: 1; }
+/* B notifications: a little larger */
+body[data-hero="b"] .b-notes { left: 136px; top: 346px; width: 400px; gap: 9px; }
+body[data-hero="b"] .b-note { padding: 15px 16px; }
+body[data-hero="b"] .b-nt { font-size: 15.5px; }
+body[data-hero="b"] .b-role { font-size: 10.5px; }
