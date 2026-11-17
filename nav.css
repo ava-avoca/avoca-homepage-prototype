@@ -355,3 +355,7 @@
 #np-serve .np-small .np-link { font-size: 24px; line-height: 26px; letter-spacing: -.02em; }
 #np-serve .np-small .np-ibox { width: 30px; height: 30px; margin: -2px 12px -2px -6px; }
 #np-serve .np-small .np-ico { width: 18px; height: 18px; }
+/* Who We Serve: no "AI partner" blurb; spotlight moves past the divider, flush right, and grows */
+#np-serve .np-about { display: none; }
+#np-serve .np-spot { left: 1009px; right: 0; width: auto; }
+#np-serve .np-spot-img { width: 100%; height: auto; aspect-ratio: 17 / 10; }
