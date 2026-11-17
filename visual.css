@@ -664,3 +664,4 @@ body[data-hero="b"] .b-note { gap: 14px; padding: 16px 18px; }
 body[data-hero="b"] .b-av-sm { width: 34px; height: 34px; margin-top: 0; }
 body[data-hero="b"] .b-nt { gap: 3px; }
 body[data-hero="b"] .b-nt .b-role { font-style: normal; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: #8992ac; margin: 0 0 2px; }
+body[data-hero="b"] .b-notes { left: 196px; top: 172px; }  /* off-centre to the right, vertically centred on the phone */

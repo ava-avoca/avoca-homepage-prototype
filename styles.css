@@ -1,4 +1,4 @@
-@import url("visual.css?v=1794944000");
+@import url("visual.css?v=1794944100");
 :root {
   color-scheme: light;
   --navy: #0d204f;
@@ -1129,3 +1129,4 @@ body[data-hero="b-slot"] .hero-b { display: block; position: absolute; right: -1
 @media (max-width: 1180px) { .rg-list { display: none; } }
 /* rings v3: list on the right of the rings */
 .rg-list { left: auto; right: max(48px, calc((100% - var(--fw)) / 2 + 69px)); }
+.st-tile[data-i="3"] .st-face { scale: -1 1; }
