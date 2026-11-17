@@ -138,19 +138,36 @@
     const links = [...story.querySelectorAll(".cs-toc a")];
     const heads = links.map((a) => document.getElementById(a.hash.slice(1)));
     const tocEl = story.querySelector(".cs-toc");
-    if (tocEl) tocEl.insertAdjacentHTML("afterbegin", '<span class="cs-toc-fill" aria-hidden="true"></span>');
-    const fill = story.querySelector(".cs-toc-fill");
+    // ruler: real tick elements; one tick sits exactly on each heading's label, the rest every 6px.
+    // the reading position glides down the ruler and the ticks around it grow (a magnifier); passed ticks turn navy.
+    let ticks = [];
+    function buildRuler() {
+      if (!tocEl) return;
+      tocEl.querySelector(".cs-ticks")?.remove();
+      const box = document.createElement("div"); box.className = "cs-ticks"; box.setAttribute("aria-hidden", "true");
+      const h = tocEl.offsetHeight, secY = links.map((a) => a.offsetTop + a.offsetHeight / 2);
+      ticks = [];
+      for (let y = 2; y < h - 1; y += 6) if (secY.every((s) => Math.abs(s - y) > 3)) ticks.push({ y, sec: false });
+      secY.forEach((y) => ticks.push({ y, sec: true }));
+      ticks.sort((a, b) => a.y - b.y).forEach((t) => { t.el = document.createElement("i"); t.el.className = t.sec ? "sec" : ""; t.el.style.top = t.y + "px"; box.appendChild(t.el); });
+      tocEl.prepend(box);
+      tocEl._sec = secY;
+    }
     const spy = () => {
       let k = 0; heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 160) k = i; });
       links.forEach((a, i) => { a.classList.toggle("on", i === k); a.classList.toggle("past", i < k); });
-      if (!fill || !links.length) return;
-      // the ticks fill down to the reading position: between the current heading's tick and the next one
-      const cur = heads[k], nxt = heads[k + 1], bodyEnd = document.getElementById("csBody").getBoundingClientRect().bottom;
-      const a0 = cur.getBoundingClientRect().top, a1 = nxt ? nxt.getBoundingClientRect().top : bodyEnd;
-      const f = Math.max(0, Math.min(1, (160 - a0) / Math.max(1, a1 - a0)));
-      const y0 = links[k].offsetTop + links[k].offsetHeight / 2, y1 = links[k + 1] ? links[k + 1].offsetTop + links[k + 1].offsetHeight / 2 : tocEl.offsetHeight;
-      fill.style.height = (heads[0].getBoundingClientRect().top > 160 ? 0 : y0 + (y1 - y0) * f) + "px";
+      if (!tocEl || !ticks.length) return;
+      const sec = tocEl._sec, cur = heads[k], nxt = heads[k + 1];
+      const a0 = cur.getBoundingClientRect().top, a1 = nxt ? nxt.getBoundingClientRect().top : document.getElementById("csBody").getBoundingClientRect().bottom;
+      const f = heads[0].getBoundingClientRect().top > 160 ? 0 : Math.max(0, Math.min(1, (160 - a0) / Math.max(1, a1 - a0)));
+      const pos = sec[k] + ((sec[k + 1] ?? tocEl.offsetHeight) - sec[k]) * f;
+      ticks.forEach((t) => {
+        const near = Math.exp(-((t.y - pos) ** 2) / (2 * 11 ** 2));
+        t.el.style.width = (t.sec ? 12 : 7) + 20 * near + "px";
+        t.el.classList.toggle("done", t.y <= pos + 1);
+      });
     };
+    buildRuler(); addEventListener("resize", () => { buildRuler(); spy(); }); addEventListener("load", () => { buildRuler(); spy(); });
     addEventListener("scroll", spy, { passive: true }); spy();
 
     document.getElementById("csMore").innerHTML = ALL.filter((x) => x !== c && x.name !== c.name).slice(0, 3).map(card).join("");
