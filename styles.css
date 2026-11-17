@@ -1202,3 +1202,25 @@ body[data-platform="old"] #avo { display: none; }
 .avo-wheel.formed .avo-node.lbl-c[data-i="3"] .avo-lbl { top: auto; bottom: -24px; }
 /* type rule: Instrument Sans Medium only */
 .avo *, .b-day, .b-post-brand, .b-post-copy b { font-weight: 500 !important; }
+/* avo v3: closer to Planhat — empty centre, crisper ring, mixed dot sizes, copy spans the circle's height */
+.avo-core { display: none; }
+.avo-grid { --R: min(240px, 28vh); align-items: stretch; }
+.avo-wheel { --R: inherit; }
+.avo-ring circle { stroke: rgba(13,32,79,.3); }
+.avo-ring .avo-arc { stroke: var(--navy); stroke-width: .5; }
+.avo-wheel.formed .avo-dot { background: var(--cream); border: 1px solid rgba(13,32,79,.7); }
+.avo-wheel.formed .avo-node:nth-child(even of .avo-node) .avo-dot { width: 9px; height: 9px; }
+.avo-wheel.formed .avo-node:nth-child(odd of .avo-node) .avo-dot { width: 15px; height: 15px; }
+.avo-wheel.formed .avo-node.on .avo-dot { width: 17px !important; height: 17px !important; background: var(--navy); }
+.avo-wheel.formed .avo-lbl { font-size: 11.5px; letter-spacing: .14em; color: rgba(13,32,79,.8); }
+.avo-wheel.formed .avo-node.on .avo-lbl { color: var(--navy); }
+.avo-text { min-height: calc(var(--R) * 2 + 40px); align-self: center; }
+.avo-copy h2 { font-size: clamp(30px, 2.5vw, 40px); }
+.avo-copy p { font-size: 16px; max-width: 360px; }
+.avo-detail h3::before { display: none; }
+.avo-detail h3 { font-size: 16px; margin-bottom: 14px; }
+.avo-detail p { max-width: 380px; }
+/* avo: copy block spans exactly the circle incl. its top/bottom labels — H2 lines up with the top label, the detail ends at the bottom label */
+.avo-text { min-height: calc(var(--R) * 2 + 64px); height: calc(var(--R) * 2 + 64px); }
+.avo-copy h2 { margin-top: -6px; }
+.avo-text { height: calc(var(--R) * 2 + 88px); min-height: 0; align-self: center; } .avo-wheel { align-self: center; } .avo-copy h2 { margin-top: -8px; }
