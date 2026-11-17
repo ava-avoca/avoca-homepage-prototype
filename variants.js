@@ -24,6 +24,22 @@
     const u = new URL(location.href); u.searchParams.set("hero", v); history.replaceState(null, "", u);
   }
   // switching variants reloads, so each masthead runs its own timeline from a clean start
+  // Platform section: new "Avo at the centre" vs the old rings (?rings=old)
+  const PKEY = "avoca-platform";
+  let plat = new URLSearchParams(location.search).get("rings") === "old" ? "old" : (() => { try { return localStorage.getItem(PKEY) || "new"; } catch (e) { return "new"; } })();
+  const pui = document.createElement("div");
+  pui.className = "ab-toggle ab-plat"; pui.setAttribute("role", "group"); pui.setAttribute("aria-label", "Platform section");
+  pui.innerHTML = '<span class="ab-label">Platform</span><button type="button" data-p="new">New</button><button type="button" data-p="old">Old</button>';
+  document.body.appendChild(pui);
+  function applyPlat(p) {
+    plat = p; document.body.dataset.platform = p;
+    pui.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.p === p)));
+    try { localStorage.setItem(PKEY, p); } catch (e) {}
+    dispatchEvent(new Event("scroll"));
+  }
+  pui.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) applyPlat(b.dataset.p); });
+  applyPlat(plat);
+
   ui.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && b.dataset.v !== cur) { apply(b.dataset.v); location.reload(); } });
   apply(cur);
 })();

@@ -1130,3 +1130,57 @@ body[data-hero="b-slot"] .hero-b { display: block; position: absolute; right: -1
 /* rings v3: list on the right of the rings */
 .rg-list { left: auto; right: max(48px, calc((100% - var(--fw)) / 2 + 69px)); }
 .st-tile[data-i="3"] .st-face { scale: -1 1; }
+/* ================= Avo at the centre (new platform section) ================= */
+.avo { background: var(--cream); color: var(--navy); }
+.avo-scroll { height: 420vh; position: relative; z-index: 1; }
+.avo-sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
+.avo-grid { width: min(1350px, calc(var(--fw) - 138px)); margin: 0 auto; display: grid; grid-template-columns: 1.15fr 1fr; gap: 80px; align-items: center; }
+.avo-wheel { --R: min(250px, 30vh); position: relative; width: calc(var(--R) * 2); height: calc(var(--R) * 2); margin: 0 auto; }
+.avo-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; rotate: -90deg; }
+.avo-ring circle { fill: none; stroke: rgba(13,32,79,.16); stroke-width: .35; vector-effect: non-scaling-stroke; transition: opacity .7s ease; }
+.avo-ring .avo-arc { stroke: var(--navy); stroke-width: 2; stroke-dasharray: 0 100; transition: stroke-dasharray .8s cubic-bezier(.65,0,.35,1); }
+.avo-wheel:not(.formed) .avo-ring circle { opacity: 0; }
+.avo-core { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; justify-items: center; gap: 6px; text-align: center;
+  opacity: 0; scale: .9; transition: opacity .6s ease .25s, scale .8s cubic-bezier(.16,1,.3,1) .25s; }
+.avo-wheel.formed .avo-core { opacity: 1; scale: 1; }
+.avo-core-ic { width: 76px; height: 76px; display: grid; place-items: center; background: var(--navy); color: #f5f2ed; box-shadow: 6px 6px 0 #0072ce; margin-bottom: 8px; }
+.avo-core-ic svg { width: 34px; height: 34px; }
+.avo-core b { font-size: 20px; font-weight: 500; letter-spacing: -.01em; }
+.avo-core span:last-child { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: rgba(13,32,79,.55); }
+.avo-node { position: absolute; left: 50%; top: 50%; display: flex; align-items: center; gap: 12px; cursor: pointer;
+  translate: calc(-50% + var(--x) * var(--R)) calc(-50% + var(--y) * var(--R));
+  transition: translate 1s cubic-bezier(.65,0,.35,1); }
+.avo-node:nth-child(odd) { transition-delay: .05s; }
+.avo-dot { width: 40px; height: 40px; flex: none; display: grid; place-items: center; background: #f5f2ed; color: rgba(13,32,79,.55); border: 1px solid rgba(13,32,79,.18);
+  transition: background-color .4s ease, color .4s ease, border-color .4s ease, scale .5s cubic-bezier(.16,1,.3,1); }
+.avo-dot svg { width: 18px; height: 18px; }
+.avo-lbl { position: absolute; left: calc(100% - 28px + 40px); white-space: nowrap; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: rgba(13,32,79,.55); transition: color .4s ease; }
+.avo-node { width: 40px; height: 40px; }
+.avo-node .avo-lbl { left: 54px; }
+.avo-node.lbl-l .avo-lbl { left: auto; right: 54px; }
+.avo-node.lbl-c .avo-lbl { left: 50%; translate: -50% 0; top: -26px; }
+.avo-node.lbl-c[data-i="3"] .avo-lbl { top: auto; bottom: -26px; }
+.avo-wheel:not(.formed) .avo-dot { background: #fff; color: var(--c); border-color: color-mix(in srgb, var(--c) 35%, transparent); box-shadow: 0 8px 22px rgba(13,32,79,.08); }
+.avo-wheel:not(.formed) .avo-lbl { color: var(--navy); }
+.avo-node.on .avo-dot { background: var(--c); color: #fff; border-color: var(--c); scale: 1.18; }
+.avo-node.on .avo-lbl { color: var(--navy); }
+.avo-text { display: grid; align-content: space-between; min-height: min(560px, 62vh); }
+.avo-copies { display: grid; }
+.avo-copy { grid-area: 1 / 1; opacity: 0; filter: blur(8px); transform: translateY(10px); transition: opacity .5s ease, filter .5s ease, transform .6s cubic-bezier(.16,1,.3,1); }
+.avo-copy.on { opacity: 1; filter: none; transform: none; transition-delay: .12s; }
+.avo-copy h2 { margin: 0 0 18px; font-size: clamp(32px, 2.8vw, 44px); font-weight: 500; letter-spacing: -.02em; line-height: 1.1; }
+.avo-copy p { margin: 0; max-width: 440px; font-size: 17px; line-height: 1.55; color: rgba(13,32,79,.8); }
+.avo-detail { border-top: 1px solid var(--rule); padding-top: 22px; opacity: 0; transition: opacity .4s ease; }
+.avo-detail.on { opacity: 1; }
+.avo-detail h3 { margin: 0 0 12px; font-size: 18px; font-weight: 500; display: flex; align-items: center; gap: 10px; }
+.avo-detail h3::before { content: ""; width: 8px; height: 8px; background: var(--c, #0072ce); }
+.avo-detail p { margin: 0; max-width: 440px; font-size: 15px; line-height: 1.55; color: rgba(13,32,79,.65); }
+.avo-detail h3, .avo-detail p { transition: opacity .18s ease, transform .3s ease; }
+.avo-detail.swap h3, .avo-detail.swap p { opacity: 0; transform: translateY(4px); }
+/* Platform toggle: new = Avo section, old = rings */
+body:not([data-platform="old"]) #rings { display: none; }
+body[data-platform="old"] #avo { display: none; }
+@media (max-width: 1180px) { .avo-grid { grid-template-columns: 1fr; gap: 40px; } .avo-text { min-height: 0; gap: 28px; } .avo-wheel { --R: min(200px, 26vh); } }
+@media (max-width: 760px) { #avo { display: none; } }
+.ab-plat { bottom: 52px; } .ab-plat button { width: 38px; }
+.avo-ring .avo-arc { vector-effect: none; stroke-width: .6; }
