@@ -104,6 +104,18 @@
   addEventListener("resize", fitM);
   mobile.addEventListener("change", () => { fitM(); mPanels.forEach((p) => mio.unobserve(p) || mio.observe(p)); });
 
+  // ---------- tablet (761–1180): header + description sit on top and scroll away; only the list + graphic pin ----------
+  const tablet = matchMedia("(min-width: 761px) and (max-width: 1180px)");
+  const intro = sec.querySelector(".ft-intro"), introHome = intro.parentElement;
+  const top = document.createElement("div"); top.className = "ft-wrap ft-introrow";
+  scroller.before(top);
+  function placeIntro() {
+    if (tablet.matches) top.appendChild(intro); else introHome.prepend(intro);
+    fit();
+  }
+  tablet.addEventListener("change", placeIntro);
+  placeIntro();
+
   fitM();
   fit();
   activate(0);
