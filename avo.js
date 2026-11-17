@@ -78,12 +78,17 @@
   // hovering the circle pauses the sweep so you can read; leaving resumes it.
   const comet = wheel.querySelector(".avo-comet"), logo = wheel.querySelector(".avo-logo"), LAP = 14000;
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let deg = 0, last = performance.now(), paused = false, seen = false;
+  let deg = 0, last = performance.now(), paused = false, seen = false, target = null;
+  // hovering a square holds it and glides the line to it (shortest way round)
+  nodes.forEach((n, i) => n.addEventListener("mouseenter", () => { target = (i * 360) / N; }));
   wheel.addEventListener("mouseenter", () => (paused = true));
-  wheel.addEventListener("mouseleave", () => (paused = false));
+  wheel.addEventListener("mouseleave", () => { paused = false; target = null; });
   new IntersectionObserver(([e]) => (seen = e.isIntersecting)).observe(wheel);
   (function tick(now) {
-    if (!paused && seen && !RM) deg = (deg + ((now - last) / LAP) * 360) % 360;
+    if (paused && target != null) {
+      const d = ((target - deg + 540) % 360) - 180;
+      deg = Math.abs(d) < 0.3 ? target : (deg + d * Math.min(1, (now - last) / 90) + 360) % 360;
+    } else if (!paused && seen && !RM) deg = (deg + ((now - last) / LAP) * 360) % 360;
     last = now;
     comet.style.rotate = deg + "deg"; if (logo) logo.style.rotate = deg + "deg";
     const at = Math.floor((deg + 0.5) / (360 / N)) % N;
