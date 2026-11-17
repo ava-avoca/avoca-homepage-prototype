@@ -162,7 +162,7 @@
   // call stage: the job card only flips to Booked (no number roll), so move on right after the last line + that flip
   const lastLine = P0.lines[P0.lines.length - 1];
   const CALL_END = lastLine.at + lastLine.text.split(/\s+/).length * T.wordStagger + 600;
-  const stageLength = HB ? () => 3500 : (i) => (i === 0 ? CALL_END - 250 : i === 3 ? 5100 + 550 : MID[i] + 250 + T.roll + LAST_DIGIT) + END_PAUSE[i];
+  const stageLength = HB ? () => 4000 : (i) => (i === 0 ? CALL_END - 250 : i === 3 ? 5100 + 550 : MID[i] + 250 + T.roll + LAST_DIGIT) + END_PAUSE[i];
 
   // ---------- build DOM ----------
   const vis = document.getElementById("visual");
