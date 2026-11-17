@@ -157,7 +157,13 @@
   const nav = document.querySelector(".nav"), hero = document.querySelector(".hero");
   if (!nav || !hero) return;
   let lastY = scrollY, floating = false;
+  const darks = [...document.querySelectorAll(".ctrl, .cta, .site-ft")];
+  function theme() {
+    const probe = nav.offsetHeight / 2 || 36;
+    nav.classList.toggle("on-dark", darks.some((d) => { const r = d.getBoundingClientRect(); return r.top <= probe && r.bottom > probe; }));
+  }
   function update() {
+    theme();
     const y = scrollY, past = hero.getBoundingClientRect().bottom < 0, dy = y - lastY;
     if (Math.abs(dy) < 4 && floating === past) return;
     if (past && !floating) {
