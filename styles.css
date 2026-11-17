@@ -1277,3 +1277,4 @@ body[data-platform="old"] #avo { display: none; }
 /* avo detail: plain fade (no lift) */
 .avo-detail h3, .avo-detail p, .avo-card { transition: opacity .3s ease !important; transform: none !important; }
 .avo-detail.swap h3, .avo-detail.swap p, .avo-detail.swap .avo-card { opacity: 0; transform: none !important; }
+.avo-detail { border-top: 0; padding-top: 0; }
