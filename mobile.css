@@ -200,3 +200,18 @@
 @media (max-width: 760px) {
   .hero-copy { max-width: 480px; margin-left: auto; margin-right: auto; }
 }
+/* features on mobile: every feature expanded, each followed by its own graphic */
+.ft-mpanel { display: none; }
+@media (max-width: 760px) {
+  .ft-panel { display: none; }
+  .ft-head { cursor: default; pointer-events: none; }
+  .ft-item .ft-title { opacity: 1; }
+  .ft-item .ft-body { grid-template-rows: 1fr; }
+  .ft-item .ft-inner > * { opacity: 1; filter: none; transform: none; }
+  .ft-item .ft-inner, .ft-item.on .ft-inner { padding-bottom: 0; }
+  .ft-item + .ft-item { margin-top: 56px; }
+  .ft-item::after, .ft-item.on::after { display: none; }
+  .ft-mpanel { display: block; position: relative; width: 100%; aspect-ratio: 731 / 762; margin-top: 32px; background: #efe8dc; border: 1px solid #f8f6f2; overflow: hidden; }
+  .ft-mpanel .ft-stage { overflow: hidden; }
+}
+@media (max-width: 760px) { .ct-tools-h { white-space: nowrap; gap: 14px; } .ct-tools-h::before, .ct-tools-h::after { flex: 1 1 0; min-width: 16px; } }

@@ -9,6 +9,7 @@
   const frames = [...sec.querySelectorAll(".ft-anim")];
   const stage = sec.querySelector(".ft-stage"), panel = sec.querySelector(".ft-panel");
   const N = items.length;
+  const mobile = matchMedia("(max-width: 760px)");
   let cur = -1;
 
   function activate(i) {
@@ -18,6 +19,7 @@
     frames.forEach((f, j) => {
       const on = j === i;
       f.classList.toggle("on", on);
+      if (mobile.matches) return;
       // fresh load = the animation plays from the start each time its tab opens
       if (on) {
         // first tab waits on its skeleton frame until the panel is actually in view
@@ -73,14 +75,36 @@
   addEventListener("resize", () => { fit(); onScroll(); });
 
   // clicking a feature scrolls to its slice of the section
-  const mobile = matchMedia("(max-width: 760px)");
   items.forEach((it, i) => it.querySelector(".ft-head").addEventListener("click", () => {
-    if (mobile.matches) { activate(i); return; }   // mobile: plain accordion, no scroll-jacking
+    if (mobile.matches) return;   // mobile: every feature is already open, each with its own graphic
     const top = scroller.getBoundingClientRect().top + scrollY;
     const total = scroller.offsetHeight - innerHeight;
     scrollTo({ top: top + total * ((i + .5) / N), behavior: "smooth" });
   }));
 
+  // ---------- mobile: all features expanded, each with its own graphic that plays when scrolled into view ----------
+  const mPanels = items.map((it, i) => {
+    const p = document.createElement("div");
+    p.className = "ft-mpanel";
+    p.innerHTML = `<div class="ft-stage"><iframe class="ft-anim on" title="${frames[i].title}"></iframe></div>` + replay.outerHTML;
+    it.querySelector(".ft-inner").appendChild(p);
+    const f = p.querySelector("iframe"), rb = p.querySelector(".ft-replay");
+    const play = () => { rb.classList.remove("show"); f.src = `features/${frames[i].dataset.tab}.html?r=${Date.now()}`; };
+    rb.addEventListener("click", play);
+    addEventListener("message", (e) => { if (e.data && e.data.avocaAnimDone && e.source === f.contentWindow) rb.classList.add("show"); });
+    p._play = play;
+    return p;
+  });
+  const fitM = () => mPanels.forEach((p) => (p.firstChild.style.transform = `scale(${p.clientWidth / 731})`));
+  const mio = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting || !mobile.matches || e.target._played) return;
+    e.target._played = true; e.target._play();
+  }), { threshold: 0.5 });
+  mPanels.forEach((p) => mio.observe(p));
+  addEventListener("resize", fitM);
+  mobile.addEventListener("change", () => { fitM(); mPanels.forEach((p) => mio.unobserve(p) || mio.observe(p)); });
+
+  fitM();
   fit();
   activate(0);
   onScroll();
