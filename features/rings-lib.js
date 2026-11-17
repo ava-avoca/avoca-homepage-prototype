@@ -91,7 +91,7 @@
     bigSize: 24, shrinkStart: 2900, shrinkDur: 650,
     offset: 2850,
     // finale (relative to the ring timeline): card pops in the middle, lines appear, Launch button is pressed
-    solidStart: 3500, solidDur: 1700, ringEndW: 11, ringEndK: 0.95, cardScale: 1.45,          // gaps close, tints go full colour, node squares fade: 4 solid rings
+    solidStart: 3500, solidDur: 1700, ringEndW: 11, ringEndK: 1.22, cardScale: 2.05, iconGap: 38,          // gaps close, tints go full colour, node squares fade: 4 solid rings
     logoStart: 3900, logoDur: 500, logoY: -128, logoSize: 72,
     boxStart: 3500, boxDur: 800,               // card expands in with its drop shadow
     typeStart: 3850, typeMs: 26,               // title types in…
@@ -283,7 +283,15 @@
       var lab = document.createElement('div');
       lab.className = 'ar-label';
       var ic = iconFor(n);
-      if (ic) {
+      if (ic && intro && intro.finale) {
+        // end state: icon only, in a pale tile of its ring colour
+        var io = typeof ic === 'object';
+        lab.classList.add('is-icon');
+        lab.style.setProperty('--c', color);
+        lab.setAttribute('title', labelFor(n));
+        lab.innerHTML = '<span class="ar-ibox"><svg viewBox="' + (io ? ic.vb : '0 0 24 24') + '"' + (io ? ' class="is-fill"' : '') +
+          (io && ic.stroke ? ' style="stroke-width:' + ic.stroke + '"' : '') + ' aria-hidden="true">' + (io ? ic.body : ic) + '</svg></span>';
+      } else if (ic) {
         lab.classList.add('has-icon');
         var isObj = typeof ic === 'object';
         lab.innerHTML = '<span class="ar-icon"><svg viewBox="' + (isObj ? ic.vb : '0 0 24 24') + '"' +
@@ -298,7 +306,7 @@
       lab.style.left = q[0]; lab.style.top = q[1];
       var tx = sx > 0.3 ? '0%' : sx < -0.3 ? '-100%' : '-50%';
       var ty = cy < -0.3 ? '-100%' : cy > 0.3 ? '0%' : '-50%';
-      lab.style.transform = 'translate(' + tx + ',' + ty + ')';
+      lab.style.transform = lab.classList.contains('is-icon') ? 'translate(-50%,-50%)' : 'translate(' + tx + ',' + ty + ')';
       lab.style.textAlign = sx > 0.3 ? 'left' : sx < -0.3 ? 'right' : 'center';
       n.lx = sx; n.ly = cy; n.label = lab;
       labelBox.appendChild(lab);
@@ -413,7 +421,7 @@
         n.sq.setAttribute('opacity', f(op));
         var l = outCubic(clamp01((rt - T.labelStart - i * T.labelStagger) / T.labelDur));
         n.label.style.opacity = f(l);
-        if (finale) { var lp = pt(n.angle, G.LABEL_R * K + (G.W - Wn)), lq = pct(lp[0], lp[1]); n.label.style.left = lq[0]; n.label.style.top = lq[1]; }
+        if (finale) { var lp = pt(n.angle, G.R * K + Wn / 2 + TI.iconGap), lq = pct(lp[0], lp[1]); n.label.style.left = lq[0]; n.label.style.top = lq[1]; }
         n.label.style.translate = f(-n.lx * 10 * (1 - l)) + 'px ' + f(-n.ly * 10 * (1 - l)) + 'px';
       });
       bands.forEach(function (b) {
