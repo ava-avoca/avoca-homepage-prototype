@@ -345,3 +345,7 @@
   .hero-inner { padding-top: env(safe-area-inset-top, 0px); }
   .nav.float { height: calc(64px + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
 }
+/* constant navy band behind the status bar / Dynamic Island on mobile, wherever you are on the page */
+@media (max-width: 760px) {
+  body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: #0D204F; z-index: 1000; pointer-events: none; }
+}
