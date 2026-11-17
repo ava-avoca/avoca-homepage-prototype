@@ -258,3 +258,23 @@
       border-color .3s ease, background-color .45s ease var(--land, .62s), margin var(--hdur, .6s) cubic-bezier(.22,1,.36,1) .14s; }
 
 }
+/* logo grid on mobile: no featured case study; long (stat) tiles alternate with pairs of logo squares, never two longs in a row */
+@media (max-width: 760px) {
+  .cust-row .feature { display: none !important; }
+  .grid { grid-auto-rows: 120px; }
+  .grid > .cell.rspan2 { grid-row: auto; }
+  .grid > .cell:nth-child(3) { display: none; }            /* plain Granite logo (Granite has its own stat tile) */
+  .grid > .cell:nth-child(1) { order: 1; }                 /* Shipley — long */
+  .grid > .cell:nth-child(4) { order: 2; } .grid > .cell:nth-child(5) { order: 3; }
+  .grid > .cell:nth-child(2) { order: 4; }                 /* Genz-Ryan — long */
+  .grid > .cell:nth-child(6) { order: 5; } .grid > .cell:nth-child(7) { order: 6; }
+  .grid > .cell:nth-child(8) { order: 7; }                 /* Granite — long */
+  .grid > .cell:nth-child(9) { order: 8; } .grid > .cell:nth-child(10) { order: 9; }
+  /* Shipley as a long tile: logo top-left, stat bottom-left (same footprint as Genz-Ryan) */
+  .grid > .cell:nth-child(1) .logo-tl { top: 18px; left: 18px; }
+}
+@media (max-width: 760px) {
+  .grid > .cell:nth-child(1) .logo-tl { top: auto; left: auto; bottom: 16px; right: 18px; width: 96px; height: auto; }
+  .customers { padding-bottom: 3rem !important; }
+  .customers .cust-wrap { padding-bottom: 0 !important; }
+}
