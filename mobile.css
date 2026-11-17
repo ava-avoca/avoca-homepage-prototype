@@ -324,3 +324,12 @@
   .m-chev { font-size: 22px; }
   .m-menu.drill .m-item.pick { font-size: 17px; }
 }
+/* stories mobile v3: more air between every block */
+@media (max-width: 760px) {
+  .stories .st-wrap { padding-top: 80px; }
+  .stories .st-head { margin-bottom: 48px; }
+  .stories .st-info { margin-top: 64px; gap: 60px; }
+  .stories .st-who { margin-top: 24px; }
+  .stories .st-stat { gap: 14px; }
+  .stories { padding-bottom: 104px; }
+}
