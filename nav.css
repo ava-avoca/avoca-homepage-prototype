@@ -362,3 +362,7 @@
 /* Explore: Discover + Connect share one left-aligned container */
 #np-explore .np-pair { flex-direction: row; align-items: flex-start; gap: 96px; }
 #np-explore .np-sub { display: flex; flex-direction: column; }
+/* mega-menu big links a touch smaller */
+.np-big .np-link, #np-serve .np-small .np-link { font-size: 21px; line-height: 24px; }
+.np-big { gap: 18px; } #np-serve .np-small { gap: 18px; }
+#np-serve .np-small .np-ibox { width: 26px; height: 24px; margin: 0 12px 0 -4px; }
