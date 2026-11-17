@@ -142,3 +142,4 @@ body.cms { background: var(--cream); color: var(--navy); }
 .cs-form input::placeholder { color: var(--navy); opacity: .8; }
 .cs-form button { all: unset; cursor: pointer; padding: 13px 14px; background: var(--navy); color: #f5f2ed; font-size: 15px; transition: background-color .2s; }
 .cs-form button:hover { background: #0072ce; }
+.cs-rule::before { left: -100vw; right: -100vw; width: auto; translate: none; }
