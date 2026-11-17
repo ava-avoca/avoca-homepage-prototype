@@ -631,3 +631,18 @@ body[data-hero="b"] .b-notes { left: 136px; top: 346px; width: 400px; gap: 9px; 
 body[data-hero="b"] .b-note { padding: 15px 16px; }
 body[data-hero="b"] .b-nt { font-size: 15.5px; }
 body[data-hero="b"] .b-role { font-size: 10.5px; }
+/* B: real postcard for the direct-mail moment */
+.b-seq .b-mail { background: none; box-shadow: none; padding: 0; left: 26px; right: 26px; translate: 0 -46%; }
+.b-post { position: relative; display: grid; grid-template-columns: 44% 1fr; height: 136px; background: #f8f6f2; box-shadow: 0 10px 26px rgba(13,32,79,.22); rotate: -2deg; overflow: hidden; }
+.b-post-img { background: center / cover no-repeat; }
+.b-post-copy { display: flex; flex-direction: column; justify-content: center; padding: 10px 12px 14px; color: #0d204f; }
+.b-post-brand { font-size: 8px; letter-spacing: .14em; color: #0072ce; font-weight: 600; }
+.b-post-copy b { font-size: 17px; line-height: 1.05; margin-top: 4px; font-weight: 600; letter-spacing: -.01em; }
+.b-post-price { font-family: "Special Gothic Expanded One", sans-serif; font-size: 26px; line-height: 1.1; color: #f35920; }
+.b-post-cta { font-size: 7.5px; color: #5b6478; margin-top: 3px; }
+.b-post-stripes { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; display: flex; flex-direction: column; }
+.b-post-stripes i { flex: 1; } .b-post-stripes i:nth-child(1) { background: #f59e0b; } .b-post-stripes i:nth-child(2) { background: #f35920; } .b-post-stripes i:nth-child(3) { background: #0d204f; } .b-post-stripes i:nth-child(4) { background: #0072ce; }
+/* B notes: thinking squares on the left (fixed width, so the note's centre never shifts) */
+.b-note .b-think { flex: none; opacity: 1; transform: none; width: 18px; height: 18px; }
+.b-note .b-think i { animation: aiPix 1.2s ease-in-out infinite; animation-delay: calc(var(--d) * 90ms); }
+.b-seq .b-mail { display: block; } .b-post { width: 100%; }

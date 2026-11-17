@@ -163,7 +163,7 @@
   // call stage: the job card only flips to Booked (no number roll), so move on right after the last line + that flip
   const lastLine = P0.lines[P0.lines.length - 1];
   const CALL_END = lastLine.at + lastLine.text.split(/\s+/).length * T.wordStagger + 600;
-  const stageLength = HB ? () => 5500 : (i) => (i === 0 ? CALL_END - 250 : i === 3 ? 5100 + 550 : MID[i] + 250 + T.roll + LAST_DIGIT) + END_PAUSE[i];
+  const stageLength = HB ? (i) => (i === 1 ? 4000 : 5500) : (i) => (i === 0 ? CALL_END - 250 : i === 3 ? 5100 + 550 : MID[i] + 250 + T.roll + LAST_DIGIT) + END_PAUSE[i];
 
   // ---------- build DOM ----------
   const vis = document.getElementById("visual");
@@ -189,10 +189,14 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
       </div>
     </div>`}
     ${HB ? `<div class="sc panel b-seq" data-s="2" style="z-index:2;left:174px;top:93.72px;width:303px;height:248.56px">
-      <div class="b-day"><span class="flip" id="bDay"><span>First day</span></span></div>
+      <div class="b-day"><span class="flip" id="bDay"><span>Day 1</span></span></div>
       <div class="b-step b-sms"><span class="b-from">Coolpoint HVAC</span><p>Hi Dana, your AC quote is still open. Want $200 off if you book this week?</p></div>
       <div class="b-step b-call"><span class="b-av">C</span><span class="b-cl"><b>Coolpoint HVAC</b><span>Incoming call…</span></span><span class="b-btn no">${I_HANGUP}</span><span class="b-btn yes">${I_PHONE}</span></div>
-      <div class="b-step b-mail"><span class="b-mail-art"><i></i><i></i><i></i><i></i></span><span class="b-mail-txt"><b>Fall tune-up, $89</b><span>Mailer delivered · Book by Oct 31</span></span></div>
+      <div class="b-step b-mail"><div class="b-post">
+        <div class="b-post-img" style="background-image:url(${A}techs.webp)"></div>
+        <div class="b-post-copy"><span class="b-post-brand">COOLPOINT HVAC</span><b>Fall tune-up</b><span class="b-post-price">$89</span><span class="b-post-cta">Book by Oct 31 · coolpointhvac.com</span></div>
+        <div class="b-post-stripes"><i></i><i></i><i></i><i></i></div>
+      </div></div>
     </div>` : ""}
     <img class="photo sc" data-s="2" src="${A}tire-tech.webp" alt="Mechanic rolling a tire" style="left:-62px;top:182px;width:272px;height:380px;object-fit:contain;object-position:bottom">
 
@@ -225,7 +229,7 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
       </div>
     </div>
 
-    ${HB ? `<div class="b-notes sc" data-s="3" id="bNotes">${[["Owner", "Your board is looking thin"], ["CSR Manager", "Booking rate is down for 2 CSRs"], ["Service Manager", "3 techs are open Thursday afternoon"]].map(([r, t]) => `<div class="b-note"><img src="${A}logo-navy.svg" width="22" height="21" alt=""><span class="b-nt">${t}</span><span class="b-role">${r}</span></div>`).join("")}</div>` : ""}
+    ${HB ? `<div class="b-notes sc" data-s="3" id="bNotes">${[["Owner", "Your board is looking thin"], ["CSR Manager", "Booking rate is down for 2 CSRs"], ["Service Manager", "3 techs are open Thursday afternoon"]].map(([r, t]) => `<div class="b-note"><span class="ai-grid b-think"><i style="--d:0"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i style="--d:6"></i></span><span class="b-nt">${t}</span><span class="b-role">${r}</span></div>`).join("")}</div>` : ""}
     <div class="bk-stack" id="bkStack" style="left:167px;width:323.96px;top:430px"></div>
     <div class="v-head" id="head">${'<div class="chip hidden"></div>'.repeat(5)}</div>
     <div class="v-caller hidden" id="caller"><span class="channel" id="channel">mobile</span><span class="name">Joseph Smith</span></div>
@@ -495,7 +499,7 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
       $("audReached").textContent = "655"; $("audReplied").textContent = "0"; $("audBooked").textContent = "0";
       $("audDay").innerHTML = "<span>1</span>"; $("audStep").innerHTML = "<span>Outbound Text</span>";
     }
-    if (HB && i === 2) { vis.querySelectorAll(".b-seq .b-step").forEach((e) => e.classList.remove("in", "out", "ring")); $("bDay").innerHTML = "<span>First day</span>"; }
+    if (HB && i === 2) { vis.querySelectorAll(".b-seq .b-step").forEach((e) => e.classList.remove("in", "out", "ring")); $("bDay").innerHTML = "<span>Day 1</span>"; }
     if (HB && i === 3) $("bNotes").querySelectorAll(".b-note").forEach((e) => e.classList.remove("in"));
     if (i === 3) { $("chart").classList.remove("drawn", "lit", "up"); setOct(83); { const ds = $("chart").querySelectorAll(".dot"); ds[ds.length - 1].style.transitionDelay = "1.35s"; } flipText($("chart").querySelector(".sub"), "Decreasing", true); flipText($("chart").querySelector(".badge"), "LOW", true); vis.querySelectorAll(".jc-ai .r").forEach((r) => r.classList.remove("pick")); $("bkStack").innerHTML = ""; vis.querySelectorAll("[data-n]").forEach((n) => (n.textContent = "0")); }
     void vis.offsetWidth;
@@ -535,7 +539,7 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
     },
     // 3B. Campaign, as the customer lives it: one moment at a time (text → call → mailer)
     HB ? () => {
-      const steps = [...vis.querySelectorAll(".b-seq .b-step")], days = ["First day", "The next day", "The last day"];
+      const steps = [...vis.querySelectorAll(".b-seq .b-step")], days = ["Day 1", "Day 2", "Day 7"];
       [200, 1900, 3600].forEach((t, k) => at(t, () => {
         steps.forEach((st, j) => { st.classList.toggle("in", j === k); st.classList.toggle("out", j < k); });
         if (k) flipText($("bDay"), days[k]);
