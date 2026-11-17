@@ -17,6 +17,15 @@
   // scattered "before" positions (fractions of the radius, relative to the circle centre)
   const SCATTER = [[-0.55, -0.42], [0.18, -0.62], [0.62, -0.05], [0.12, 0.5], [-0.38, 0.28], [-0.82, 0.12]];
   const N = NODES.length;
+  // Avo card per product: what the agent would surface for you right now (first row = its pick)
+  const AVO = [
+    ["14 calls answered overnight", [["responder", "Booked while you slept", "9"], ["scheduler", "Callbacks scheduled", "3"], ["coach", "Sent to the on-call tech", "2"]]],
+    ["5 new leads in the last hour", [["speed", "Reached in under 60 seconds", "5"], ["responder", "Qualified on the phone", "4"], ["scheduler", "Booked onto the board", "3"]]],
+    ["Tomorrow\u2019s board is filling up", [["scheduler", "Self-booked online", "7"], ["responder", "Booked by phone", "12"], ["outbound", "Open slots left", "3"]]],
+    ["Your board is looking thin", [["outbound", "Rehash campaign", "5,203"], ["attract", "Upsell opportunities", "12,450"], ["speed", "Build a direct mail campaign", "8,293"]]],
+    ["2 CSRs are booking less", [["coach", "Calls to review", "18"], ["responder", "Missed booking moments", "6"], ["scheduler", "Coaching sessions to set", "2"]]],
+    ["Demand you can create", [["attract", "Water heater searches nearby", "+30%"], ["outbound", "Unsold estimates to mail", "212"], ["speed", "New leads this week", "48"]]],
+  ];
   const scroller = sec.querySelector(".avo-scroll"), wheel = sec.querySelector(".avo-wheel"), copies = [...sec.querySelectorAll(".avo-copy")];
   const det = sec.querySelector(".avo-detail");
   wheel.insertAdjacentHTML("beforeend",
@@ -44,6 +53,9 @@
     setTimeout(() => {
       const [, name, c, d] = NODES[a];
       det.querySelector("h3").textContent = name; det.querySelector("p").textContent = d; det.style.setProperty("--c", c);
+      const [t, rows] = AVO[a];
+      det.querySelector(".avo-card").innerHTML = `<div class="avo-card-hd"><img src="assets/logo-navy.svg" width="22" height="21" alt=""><span>${t}</span></div>` +
+        `<div class="avo-card-rows">${rows.map(([ic, l, n], k) => `<div class="avo-card-r${k ? "" : " pick"}"><span class="ic">${ICONS[ic]}</span><span class="l">${l}</span><span class="n">${n}</span></div>`).join("")}</div>`;
       det.classList.remove("swap"); det.classList.add("on");
     }, 180);
   }

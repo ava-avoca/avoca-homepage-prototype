@@ -1261,3 +1261,16 @@ body[data-platform="old"] #avo { display: none; }
 .st-player .st-poster { opacity: 0; transition: opacity .6s ease; }
 .stories.no-video .st-player .st-poster, .stories.is-yt .st-player .st-poster { opacity: 1; }
 .avo-logo { width: 80px; height: 80px; opacity: .5; transform-origin: 50% 50%; }
+/* avo detail: Avo card under the description (same language as the hero's AI panel) */
+.avo-card { margin-top: 26px; max-width: 420px; background: #e9e6e1; border: 1px solid #e9e6e1; transition: opacity .18s ease, transform .3s ease; }
+.avo-detail.swap .avo-card { opacity: 0; transform: translateY(4px); }
+.avo-card-hd { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: #f8f6f2; font-size: 16px; color: var(--navy); }
+.avo-card-hd img { filter: invert(30%) sepia(90%) saturate(2400%) hue-rotate(196deg) brightness(.95); flex: none; }
+.avo-card-rows { padding: 8px 14px 12px 18px; display: grid; gap: 4px; }
+.avo-card-r { display: flex; align-items: center; gap: 12px; height: 36px; font-size: 14px; color: rgba(13,32,79,.55); }
+.avo-card-r .ic { width: 16px; height: 16px; flex: none; display: grid; place-items: center; }
+.avo-card-r .ic svg { width: 16px; height: 16px; }
+.avo-card-r .l { flex: 1; }
+.avo-card-r .n { min-width: 64px; height: 28px; padding: 0 10px; display: grid; place-items: center; background: #f8f6f2; font-size: 12px; color: rgba(13,32,79,.7); font-variant-numeric: tabular-nums; }
+.avo-card-r.pick { color: var(--navy); }
+.avo-card-r.pick .n { background: #0072ce; color: #fff; }
