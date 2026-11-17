@@ -91,3 +91,4 @@
 /* build: tiles fade slowly from full colour to the dimmed state over the whole build; then blue pops */
 .ar-stage > svg path, .ar-stage > svg g { transition: opacity .35s cubic-bezier(.16,1,.3,1); }
 .rg-building .ar-stage > svg path, .rg-building .ar-stage > svg g { transition: opacity 1.9s cubic-bezier(.45,0,.55,1); }
+.ar-stage > svg path, .ar-stage > svg g { transition: opacity .5s cubic-bezier(.65,0,.35,1); }
