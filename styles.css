@@ -1054,3 +1054,5 @@ body > .dd-list { display: block; }
 .nav.float.on-dark:not(.open) .nav-login { color: #f5f2ed; border-color: rgba(245,242,237,.45); }
 .nav.float.on-dark:not(.open) .nav-demo { background: #f5f2ed; color: var(--navy); }
 .nav.float.on-dark:not(.open) .nav-burger i { background: #f5f2ed; }
+@media (min-width: 761px) { .stories { padding-bottom: 56px; } }
+@media (min-width: 761px) { .st-info { height: 240px; } }
