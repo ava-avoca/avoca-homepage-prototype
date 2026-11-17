@@ -88,6 +88,7 @@
     cur = i;
     const s = STORIES[i];
     root.querySelectorAll(".st-tile").forEach((t, j) => t.classList.toggle("on", j === i));
+    if (window.__stSync) window.__stSync(i, user);
     root.classList.add("swap");
     setTimeout(() => {
       loadVideo(s);
@@ -112,6 +113,37 @@
     clearTimeout(timer);
     timer = setTimeout(() => show((cur + 1) % STORIES.length), user ? DWELL * 2 : DWELL);
   }
+  // ---------- mobile: swipe carousel of story cards (neighbours peek in); the live player docks into the active card ----------
+  const mob = matchMedia("(max-width: 760px)");
+  const media = root.querySelector(".st-media"), player = root.querySelector(".st-player");
+  const track = document.createElement("div"); track.className = "st-swipe";
+  track.innerHTML = STORIES.map((s, i) => `<div class="st-slide" data-i="${i}" style="${s.img ? `background-image:url(${A}${s.img}-poster.webp)` : ""}">
+    ${s.img ? "" : `<img class="st-slide-logo" src="${A}${s.logo}" alt="">`}<span class="st-slide-name">${s.name}</span></div>`).join("");
+  media.before(track);
+  const slides = [...track.children];
+  let swipeLock = false;
+  function dock(i) {
+    if (!mob.matches) { if (player.parentElement !== media) media.prepend(player); return; }
+    if (player.parentElement !== slides[i]) slides[i].appendChild(player);
+  }
+  window.__stSync = (i, user) => {
+    dock(i);
+    slides.forEach((sl, j) => sl.classList.toggle("on", j === i));
+    if (mob.matches && user !== "swipe") { swipeLock = true; track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: "smooth" }); setTimeout(() => (swipeLock = false), 600); }
+  };
+  let st = 0;
+  track.addEventListener("scroll", () => {
+    if (swipeLock) return;
+    clearTimeout(st);
+    st = setTimeout(() => {
+      const x = track.scrollLeft + slides[0].offsetLeft;
+      let best = 0, bd = 1e9;
+      slides.forEach((sl, j) => { const d = Math.abs(sl.offsetLeft - x); if (d < bd) { bd = d; best = j; } });
+      if (best !== cur) show(best, "swipe");
+    }, 90);
+  }, { passive: true });
+  mob.addEventListener("change", () => { dock(cur < 0 ? 0 : cur); });
+
   root.querySelector(".st-tiles").addEventListener("click", (e) => { const t = e.target.closest(".st-tile"); if (t) show(+t.dataset.i, true); });
   // scroll-in: quote rule draws down, products shadow slides out
   const info = root.querySelector(".st-info");

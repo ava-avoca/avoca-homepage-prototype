@@ -278,3 +278,22 @@
   .customers { padding-bottom: 3rem !important; }
   .customers .cust-wrap { padding-bottom: 0 !important; }
 }
+/* customer stories on mobile: swipe carousel (next card peeks in); quote → stat → products */
+.st-swipe { display: none; }
+@media (max-width: 760px) {
+  .st-swipe { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; margin: 0 -16px; padding: 0 16px; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .st-swipe::-webkit-scrollbar { display: none; }
+  .st-slide { position: relative; flex: 0 0 84%; aspect-ratio: 4 / 3; scroll-snap-align: start; overflow: hidden; background: #efe8dc center / cover no-repeat; display: grid; place-items: center; }
+  .st-slide:not(.on)::after { content: ""; position: absolute; inset: 0; background: rgba(245,242,237,.25); }
+  .st-slide-name { display: none; }
+  .st-slide-logo { width: 46%; height: auto; }
+  .st-slide .st-player { position: absolute; inset: 0; aspect-ratio: auto; z-index: 1; }
+  .stories .st-media { display: none; }
+  .stories .st-info { margin-top: 32px; gap: 28px; }
+  .stories .st-quote { order: 1; } .stories .st-stat { order: 2; } .stories .st-products { order: 3; }
+  .stories .st-num { font-size: 40px !important; line-height: 1; } .stories .st-lbl { font-size: 15px !important; }
+}
+@media (max-width: 760px) {
+  .stories .st-num { font-size: 34px !important; }
+  #rings { display: none !important; }   /* "Jobs slip between tools" scroll piece is desktop-only */
+}
