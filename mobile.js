@@ -24,7 +24,7 @@ const M_ICONS = Object.assign({"Speed to Lead": "<svg viewBox=\"0 0 256 256\" fi
   let busy = false;
   const lock = (ms) => { busy = true; setTimeout(() => (busy = false), ms); };
   function openSection(btn) {
-    if (busy) return; lock(520);
+    if (busy) return; lock(850);
     const key = btn.dataset.panel;
     openKey = key;
     // header rises flush to the top of the sheet (above the sheet's padding)
@@ -32,7 +32,7 @@ const M_ICONS = Object.assign({"Speed to Lead": "<svg viewBox=\"0 0 256 256\" fi
     btn.style.setProperty("--up", `${mr.top - br.top}px`);
     m.classList.add("drill"); btn.classList.add("pick");
     sub.innerHTML = buildSub(key);
-    [...sub.querySelectorAll(".m-eb, a")].forEach((el, i) => (el.style.animationDelay = 220 + i * 28 + "ms"));
+    [...sub.querySelectorAll(".m-eb, a")].forEach((el, i) => (el.style.animationDelay = 620 + i * 30 + "ms"));
     sub.scrollTop = 0;
   }
   // back: clear the child list first, then bring the parent items back (no overlap)
