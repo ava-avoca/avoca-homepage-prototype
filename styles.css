@@ -1247,3 +1247,9 @@ body[data-platform="old"] #avo { display: none; }
 .avo-comet { animation-duration: 14s; transition: none; }
 .avo-sticky { padding: 200px 0; }
 .avo-node { transition: none; }
+/* avo v7: equal squares; Avoca mark spins in the centre at the comet's pace */
+.avo-wheel.formed .avo-node .avo-dot { width: 12px !important; height: 12px !important; }
+.avo-wheel.formed .avo-node.on .avo-dot { width: 12px !important; height: 12px !important; }
+.avo-core { display: grid !important; opacity: 1 !important; scale: 1 !important; }
+.avo-logo { width: 72px; rotate: 0deg; transition: none; animation: avoOrbit 14s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .avo-logo { animation: none; } }
