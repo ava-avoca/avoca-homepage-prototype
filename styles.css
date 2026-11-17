@@ -1083,3 +1083,7 @@ body.lb-open { overflow: hidden; }
 .st-lightbox[hidden] { display: none; }
 /* frame corner squares never sit over a following navy section */
 .bp:has(+ .ctrl) > .bp-frame .bl, .bp:has(+ .ctrl) > .bp-frame .br { display: none; }
+/* products box shadow: always bottom-right (smaller on mobile) */
+.st-info.in .st-products { box-shadow: 8px 8px 0 var(--orange); }
+@media (prefers-reduced-motion: reduce) { .st-products { box-shadow: 8px 8px 0 var(--orange); } }
+@media (max-width: 760px) { .st-info.in .st-products { box-shadow: 4px 4px 0 var(--orange); } }
