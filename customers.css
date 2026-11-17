@@ -176,3 +176,18 @@ body.cms { background: var(--cream); color: var(--navy); }
 .ls-vsel { font: 500 12px "Instrument Sans", sans-serif; color: #f5f2ed; background: rgba(245,242,237,.1); border: 1px solid rgba(245,242,237,.2); padding: 6px 8px; }
 .ls-vsel option { color: var(--navy); }
 .ls-x { all: unset; cursor: pointer; width: 30px; height: 30px; display: grid; place-items: center; opacity: .7; } .ls-x:hover { opacity: 1; } .ls-x svg { width: 12px; height: 12px; }
+/* story v3 */
+.cs-title { font-size: clamp(30px, 2.4vw, 40px); margin-bottom: 36px; }
+.cs-media { overflow: visible; box-shadow: 8px 8px 0 #0072ce; }
+.cs-media > img, .cs-video { overflow: hidden; }
+.cs-stats { margin-top: 16px; }
+.cs-stat { background: #efe8dc; border-color: #e6ddcf; }
+.cs-brand { padding: 14px; background: #f8f6f2; border: 1px solid rgba(13,32,79,.12); }
+.cs-brand img { width: 46px; height: 46px; }
+/* contents: navy ticks fill down as you read; the current section's tick extends */
+.cs-toc-fill { position: absolute; left: 0; top: 4px; width: 8px; height: 0; pointer-events: none; transition: height .25s linear;
+  background: repeating-linear-gradient(180deg, var(--navy) 0 1px, transparent 1px 5px); }
+.cs-toc a::before { transition: width .35s cubic-bezier(.16,1,.3,1), height .2s, background-color .3s; }
+.cs-toc a.past::before { background: var(--navy); }
+.cs-toc a.past { color: rgba(13,32,79,.7); }
+.cs-toc a.on::before { width: 26px; height: 2px; }
