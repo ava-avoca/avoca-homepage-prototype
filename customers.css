@@ -143,3 +143,36 @@ body.cms { background: var(--cream); color: var(--navy); }
 .cs-form button { all: unset; cursor: pointer; padding: 13px 14px; background: var(--navy); color: #f5f2ed; font-size: 15px; transition: background-color .2s; }
 .cs-form button:hover { background: #0072ce; }
 .cs-rule::before { left: -100vw; right: -100vw; width: auto; translate: none; }
+/* ---------- listen to this article ---------- */
+.ls-bar { position: relative; display: flex; align-items: center; gap: 18px; margin: 72px 0 -16px; padding: 7px; background: #f8f6f2; border: 1px solid rgba(13,32,79,.14); }
+.ls-play { all: unset; cursor: pointer; width: 50px; height: 50px; display: grid; place-items: center; background: #0072ce; color: #fff; flex: none; transition: background-color .2s; }
+.ls-play:hover { background: var(--navy); }
+.ls-play svg { width: 18px; height: 18px; }
+.ls-txt { display: grid; gap: 2px; }
+.ls-txt b { font-weight: 500; font-size: 17px; color: var(--navy); }
+.ls-voice { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: rgba(13,32,79,.55); }
+.ls-voice svg { width: 11px; height: 11px; }
+.ls-menu { position: absolute; z-index: 5; left: 72px; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; background: #fff; border: 1px solid rgba(13,32,79,.14); box-shadow: 0 12px 30px rgba(13,32,79,.12); min-width: 200px; }
+.ls-menu button { all: unset; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; width: 100%; box-sizing: border-box; padding: 9px 10px; font-size: 14px; color: var(--navy); }
+.ls-menu button span { color: rgba(13,32,79,.5); font-size: 12px; }
+.ls-menu button:hover { background: #f3f0ea; }
+.cs-body .ls-on { background: rgba(0,114,206,.08); box-shadow: -10px 0 0 rgba(0,114,206,.08), 10px 0 0 rgba(0,114,206,.08); transition: background-color .3s; }
+.cs-body { margin-top: 56px; }
+/* docked player */
+.ls-dock { position: fixed; z-index: 80; left: 50%; bottom: 20px; width: min(980px, calc(100% - 48px)); translate: -50% calc(100% + 40px); background: var(--navy); color: #f5f2ed;
+  box-shadow: 0 18px 40px rgba(13,32,79,.3); transition: translate .5s cubic-bezier(.16,1,.3,1); }
+.ls-dock.on { translate: -50% 0; }
+.ls-prog { height: 3px; background: rgba(245,242,237,.15); } .ls-prog i { display: block; height: 100%; width: 0; background: #0072ce; transition: width .4s ease; }
+.ls-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding: 14px 18px; }
+.ls-now { display: grid; gap: 2px; min-width: 0; } .ls-now b { font-weight: 500; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ls-sec { font-size: 12px; color: rgba(245,242,237,.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ls-ctrls { display: flex; align-items: center; gap: 8px; }
+.ls-ctrls button { all: unset; cursor: pointer; width: 34px; height: 34px; display: grid; place-items: center; color: #f5f2ed; opacity: .8; } .ls-ctrls button:hover { opacity: 1; }
+.ls-ctrls svg { width: 14px; height: 14px; }
+.ls-ctrls .ls-pp { width: 44px; height: 44px; background: #0072ce; opacity: 1; } .ls-ctrls .ls-pp svg { width: 16px; height: 16px; }
+.ls-opts { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.ls-speeds { display: flex; gap: 2px; }
+.ls-speeds button { all: unset; cursor: pointer; padding: 5px 7px; font-size: 12px; color: rgba(245,242,237,.65); } .ls-speeds button[aria-pressed="true"] { background: rgba(245,242,237,.14); color: #fff; }
+.ls-vsel { font: 500 12px "Instrument Sans", sans-serif; color: #f5f2ed; background: rgba(245,242,237,.1); border: 1px solid rgba(245,242,237,.2); padding: 6px 8px; }
+.ls-vsel option { color: var(--navy); }
+.ls-x { all: unset; cursor: pointer; width: 30px; height: 30px; display: grid; place-items: center; opacity: .7; } .ls-x:hover { opacity: 1; } .ls-x svg { width: 12px; height: 12px; }

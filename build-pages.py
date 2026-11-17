@@ -32,13 +32,14 @@ tail = f'''
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="data/customers.js?v={{V}}"></script>
   <script src="customers.js?v={{V}}"></script>
+  <script src="listen.js?v={{V}}"></script>
   <script src="cta-form.js"></script>
   <script src="stripes.js"></script>
   <script src="mobile.js?v=36"></script>
 </body>
 </html>
 '''
-V = "6"
+V = "7"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
