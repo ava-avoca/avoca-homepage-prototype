@@ -8,8 +8,8 @@
   if (!sec || !window.AvocaRings) return;
   const scroller = sec.querySelector(".rg-scroll"), copies = [...sec.querySelectorAll(".rg-copy")];
   const FRAME1 = 2200;       // before-screen fully in, each piece already has its channel dot
-  const FLIP = 3200 + 350;   // header flips as the dots start to converge (ring timeline offset + travel start)
-  const TRIGGER = 0.12;      // fraction of the pinned scroll that starts the animation
+  const FLIP = 2850 + 400;   // header flips as the dots start to converge (ring timeline offset + travel start)
+  const TRIGGER = -0.04;   // a touch before the section pins      // fraction of the pinned scroll that starts the animation
   let step = 0, settled = false;
   const setHead = (i) => copies.forEach((c, j) => c.classList.toggle("on", j === i));
   // Cleaner before-screen (Ramp-like): drop the big washed-out backdrop, show the UI pieces crisp as separate floating
@@ -19,7 +19,7 @@
   let chaos = null;
   const R = AvocaRings.mount(document.getElementById("ringsMount"), {
     intro: window.AVOCA_INTRO, transparent: true, autoplay: false,
-    onTick: (t, total) => { setHead(t >= FLIP ? 1 : 0); if (t >= total - 1800 && step === 1 && !settled) { settled = true; mount.classList.remove("rg-building"); setHot("blue"); } },
+    onTick: (t, total) => { setHead(t >= FLIP ? 1 : 0); if (t >= total - 1300 && step === 1 && !settled) { settled = true; mount.classList.remove("rg-building"); setHot("blue"); } },
   });
   // soft card shadow on each UI piece
   (() => {
