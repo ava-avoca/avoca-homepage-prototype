@@ -606,7 +606,7 @@ body[data-hero="b"] .job-card .divider { display: none; }
   body[data-hero="b"] .visual img.photo[data-s="1"] { left: 150px !important; top: 0 !important; width: 790px !important; height: 582px !important; }
   /* tire tech on the right, pushing the wheel rightwards; lift + trucks behind on the left */
   body[data-hero="b"] .visual img.photo[data-s="2"]:not(.behind) { left: 360px !important; top: 112px !important; width: 336px !important; height: 470px !important; scale: -1 1; }
-  body[data-hero="b"] .visual img.photo.behind[data-s="2"] { left: -10px !important; top: 230px !important; width: 400px !important; height: 320px !important; scale: 1 1; }
+  body[data-hero="b"] .visual img.photo.behind[data-s="2"] { left: -110px !important; top: 230px !important; width: 400px !important; height: 320px !important; scale: 1 1; }
   body[data-hero="b"] .visual img.photo[data-s="3"] { left: 30px !important; top: 92px !important; width: 980px !important; height: 492px !important; }
 }
 
@@ -619,3 +619,10 @@ body[data-hero="b"] .b-note img { display: none; }
 .b-seq .b-step { position: absolute; left: 18px; right: 18px; top: 50%; translate: 0 -40%; }
 .b-seq .b-sms { right: auto; max-width: 250px; }
 .b-seq .b-step.out { opacity: 0; transform: translateY(-10px); filter: blur(4px); }
+/* campaign step circles v2: circles stay translucent; active step = filled white icon, others = regular icon (less motion) */
+.chip .step-pill { position: relative; color: #fff; }
+.chip .step-pill .ic-r, .chip .step-pill .ic-f { transition: opacity .35s ease; transform: none !important; }
+.chip .step-pill .ic-f { position: absolute; opacity: 0; }
+.chip.lit .step-pill .ic-f { opacity: 1; } .chip.lit .step-pill .ic-r { opacity: 0; }
+.chip:not(.lit) .step-pill { opacity: .75; }
+.chip.lit .step-pill { color: #fff; opacity: 1; }

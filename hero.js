@@ -58,10 +58,10 @@
     avocaSpin: `<img class="spin" src="${A}avoca-spin.svg" width="32" height="31" alt="Avoca">`,
     rehash: `<div class="rehash-pill"><img class="spin" src="${A}avoca-spin-blue.svg" width="26" height="26" alt="Avoca"><b>Rehash</b></div>`,
     // Font Awesome 7 (message / phone / envelope), inlined as SVG
-    stepText: `<div class="step-pill"><svg class="fa" viewBox="0 0 512 512"><path fill="currentColor" d="M203.7 512.9s0 0 0 0l-37.8 26.7c-7.3 5.2-16.9 5.8-24.9 1.7S128 529 128 520l0-72-32 0c-53 0-96-43-96-96L0 128C0 75 43 32 96 32l320 0c53 0 96 43 96 96l0 224c0 53-43 96-96 96l-120.4 0-91.9 64.9zm64.3-104.1c8.1-5.7 17.8-8.8 27.7-8.8L416 400c26.5 0 48-21.5 48-48l0-224c0-26.5-21.5-48-48-48L96 80c-26.5 0-48 21.5-48 48l0 224c0 26.5 21.5 48 48 48l56 0c10.4 0 19.3 6.6 22.6 15.9 .9 2.5 1.4 5.2 1.4 8.1l0 49.7c32.7-23.1 63.3-44.7 91.9-64.9z"/></svg></div>`,
-    stepCall: `<div class="step-pill"><svg class="fa" viewBox="0 0 512 512"><path fill="currentColor" d="M160.2 25C152.3 6.1 131.7-3.9 112.1 1.4l-5.5 1.5c-64.6 17.6-119.8 80.2-103.7 156.4 37.1 175 174.8 312.7 349.8 349.8 76.3 16.2 138.8-39.1 156.4-103.7l1.5-5.5c5.4-19.7-4.7-40.3-23.5-48.1l-97.3-40.5c-16.5-6.9-35.6-2.1-47 11.8l-38.6 47.2C233.9 335.4 177.3 277 144.8 205.3L189 169.3c13.9-11.3 18.6-30.4 11.8-47L160.2 25z"/></svg></div>`,
+    stepText: `<div class="step-pill"><svg class="fa ic-r" viewBox="0 0 256 256"><path fill="currentColor" d="M216,48H40A16,16,0,0,0,24,64V224a15.85,15.85,0,0,0,9.24,14.5A16.13,16.13,0,0,0,40,240a15.89,15.89,0,0,0,10.25-3.78l.09-.07L83,208H216a16,16,0,0,0,16-16V64A16,16,0,0,0,216,48ZM216,192H80a8,8,0,0,0-5.23,1.95L40,224V64H216Z"/></svg><svg class="fa ic-f" viewBox="0 0 256 256"><path fill="currentColor" d="M232,64V192a16,16,0,0,1-16,16H83l-32.6,28.16-.09.07A15.89,15.89,0,0,1,40,240a16.13,16.13,0,0,1-6.8-1.52A15.85,15.85,0,0,1,24,224V64A16,16,0,0,1,40,48H216A16,16,0,0,1,232,64Z"/></svg></div>`,
+    stepCall: `<div class="step-pill"><svg class="fa ic-r" viewBox="0 0 256 256"><path fill="currentColor" d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></svg><svg class="fa ic-f" viewBox="0 0 256 256"><path fill="currentColor" d="M231.88,175.08A56.26,56.26,0,0,1,176,224C96.6,224,32,159.4,32,80A56.26,56.26,0,0,1,80.92,24.12a16,16,0,0,1,16.62,9.52l21.12,47.15,0,.12A16,16,0,0,1,117.39,96c-.18.27-.37.52-.57.77L96,121.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,16,16,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,231.88,175.08Z"/></svg></div>`,
     // mailbox (FA's is Pro-only): drawn to match FA regular weight
-    stepMail: `<div class="step-pill"><svg class="fa" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="44" stroke-linejoin="round" stroke-linecap="round"><path d="M144 112h224a112 112 0 0 1 112 112v176H32V224a112 112 0 0 1 112-112z"/><path d="M144 112a112 112 0 0 1 112 112v176"/><path d="M336 256V176h64"/></svg></div>`,
+    stepMail: `<div class="step-pill"><svg class="fa ic-r" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="40" stroke-linejoin="round" stroke-linecap="round"><path d="M144 112h224a112 112 0 0 1 112 112v176H32V224a112 112 0 0 1 112-112z"/><path d="M144 112a112 112 0 0 1 112 112v176"/><path d="M336 256V176h64"/></svg><svg class="fa ic-f" viewBox="0 0 512 512" stroke-linejoin="round" stroke-linecap="round"><path fill="currentColor" stroke="currentColor" stroke-width="40" d="M144 112h224a112 112 0 0 1 112 112v176H32V224a112 112 0 0 1 112-112z"/><path fill="none" stroke="#7DB5EC" stroke-width="32" d="M144 152a80 80 0 0 1 80 80v150M336 256V176h64"/></svg></div>`,
     campaign: `<div class="camp-pill"><small>${I_USERS}<span>Rehash Campaign · pulled from your CRM</span></small><b>655 Declined Services</b></div>`,
     acme: `<img src="${A}acme.webp" width="63" height="23.6" style="margin-left:-6px" alt="ACME">`,
     av1: `<img class="cover" src="${A}av1.webp" alt="">`,
@@ -72,7 +72,7 @@
   const CHIPS = [
     [[5, 52, "#fff", "joseph"], [65, 51, GREY, null], [192, 52, "#F35242", "decline"], [252, 51, "#57D76A", "accept"], [252, 51, GREY, null]],
     [[0, 137.7, "#fff", "google"], [141.7, 51.1, GREY, "yelp"], [196.8, 51.1, GREY, "thumbtack"], [251.9, 51.1, GREY, "angi"], [251.9, 51.1, GREY, null]],
-    [[0, 137.7, "#fff", "rehash"], [141.7, 51.1, "#fff", "stepText"], [196.8, 51.1, GREY, "stepCall"], [251.9, 51.1, GREY, "stepMail"], [251.9, 51.1, GREY, null]],
+    [[0, 137.7, "#fff", "rehash"], [141.7, 51.1, GREY, "stepText"], [196.8, 51.1, GREY, "stepCall"], [251.9, 51.1, GREY, "stepMail"], [251.9, 51.1, GREY, null]],
     HB ? [[3.8, 112, "#fff", "acme"], [177.9, 51.1, GREY, "av1"], [212.9, 51.1, GREY, "av2"], [247.9, 51.1, GREY, "av3"], [247.9, 51.1, GREY, null]]   // B: three people, matching the three notifications
        : [[3.8, 112, "#fff", "acme"], [142.9, 51.1, GREY, "av1"], [177.9, 51.1, GREY, "av2"], [212.9, 51.1, GREY, "av3"], [247.9, 51.1, GREY, "av4"]],
   ];
@@ -533,7 +533,7 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
       [150, 1450, 2750].forEach((t, k) => at(t, () => {
         steps.forEach((st, j) => { st.classList.toggle("in", j === k); st.classList.toggle("out", j < k); });
         if (k) flipText($("bDay"), days[k]);
-        chips.slice(1, 4).forEach((c, j) => { c.classList.toggle("lit", j === k); c.classList.toggle("done", j < k); c.style.backgroundColor = j === k ? "#fff" : GREY; });
+        chips.slice(1, 4).forEach((c, j) => { c.classList.toggle("lit", j === k); c.classList.toggle("done", j < k); c.style.backgroundColor = GREY; });
         if (k === 1) at(150, () => steps[1].classList.add("ring"));
       }));
     } :
@@ -546,7 +546,7 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
         // steps are fixed icon circles; the active one just lights up white
         chips.slice(1, 4).forEach((c, j) => {
           c.classList.toggle("lit", j === k); c.classList.toggle("done", j < k);
-          c.style.backgroundColor = j === k ? "#fff" : GREY;
+          c.style.backgroundColor = GREY;
         });
         if (k) { flipText($("audDay"), String(t.day)); flipText($("audStep"), t.name); }
         aud.classList.add("r" + (k + 1));                                   // ripple left → right
