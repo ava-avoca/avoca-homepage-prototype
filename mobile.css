@@ -196,3 +196,7 @@
 }
 @media (max-width: 760px) { .m-sub .m-group { opacity: 0; animation: mSub .4s cubic-bezier(.16,1,.3,1) .2s forwards; } }
 @media (max-width: 760px) { .hs2-back { display: none !important; } }
+/* wider phones / small tablets: cap the hero column so the phone mockup and type don't balloon */
+@media (max-width: 760px) {
+  .hero-copy { max-width: 480px; margin-left: auto; margin-right: auto; }
+}
