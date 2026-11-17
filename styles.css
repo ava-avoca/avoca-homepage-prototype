@@ -991,3 +991,8 @@ body > .dd-list { display: block; }
   .pillar:focus-visible .label { outline: none; }
 }
 @keyframes fillBarX { to { transform: scaleX(1); } }
+/* blueprint squares: same cream as the sections, painted above the rules so each reads as a gap in the line */
+.bp-frame { z-index: 2; }
+.bp-frame i { background: var(--cream); }
+/* stories: tighter gap between the video card and the stats row */
+@media (min-width: 761px) { .st-info { margin-top: 48px; } }
