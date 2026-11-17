@@ -1087,3 +1087,5 @@ body.lb-open { overflow: hidden; }
 .st-info.in .st-products { box-shadow: 8px 8px 0 var(--orange); }
 @media (prefers-reduced-motion: reduce) { .st-products { box-shadow: 8px 8px 0 var(--orange); } }
 @media (max-width: 760px) { .st-info.in .st-products { box-shadow: 4px 4px 0 var(--orange); } }
+.nav.float { z-index: 70; }
+@media (min-width: 761px) { .cust-wrap h2 { max-width: 880px; } }

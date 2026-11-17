@@ -157,6 +157,12 @@
   const nav = document.querySelector(".nav"), hero = document.querySelector(".hero");
   if (!nav || !hero) return;
   let lastY = scrollY, floating = false;
+  // while floating, the bar lives directly under <body> (no hero stacking context can paint over it); a spacer holds its place
+  const spacer = document.createElement("div"); spacer.className = "nav-spacer"; spacer.setAttribute("aria-hidden", "true");
+  function lift(on) {
+    if (on) { spacer.style.height = getComputedStyle(nav).position === "absolute" ? "0px" : nav.offsetHeight + "px"; nav.before(spacer); document.body.appendChild(nav); }
+    else if (spacer.parentNode) spacer.replaceWith(nav);
+  }
   const darks = [...document.querySelectorAll(".ctrl, .cta, .site-ft")];
   function theme() {
     const probe = nav.offsetHeight / 2 || 36;
@@ -167,15 +173,15 @@
     const y = scrollY, past = hero.getBoundingClientRect().bottom < 0, dy = y - lastY;
     if (Math.abs(dy) < 4 && floating === past) return;
     if (past && !floating) {
-      floating = true;
+      floating = true; lift(true);
       nav.classList.add("float", "snap"); hero.classList.add("nav-floating");
       void nav.offsetWidth; nav.classList.remove("snap");
     } else if (!past && floating && y <= 0 + hero.offsetTop) {
-      floating = false; nav.classList.remove("float", "show"); hero.classList.remove("nav-floating");
+      floating = false; nav.classList.remove("float", "show"); hero.classList.remove("nav-floating"); lift(false);
     }
     if (floating && !nav.classList.contains("open")) nav.classList.toggle("show", dy < 0);
     // back inside the hero: once the original bar position is in view, drop the float
-    if (floating && !past && hero.getBoundingClientRect().top > -40) { floating = false; nav.classList.remove("float", "show"); hero.classList.remove("nav-floating"); }
+    if (floating && !past && hero.getBoundingClientRect().top > -40) { floating = false; nav.classList.remove("float", "show"); hero.classList.remove("nav-floating"); lift(false); }
     lastY = y;
   }
   addEventListener("scroll", update, { passive: true });

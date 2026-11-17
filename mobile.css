@@ -333,3 +333,10 @@
   .stories .st-stat { gap: 14px; }
   .stories { padding-bottom: 104px; }
 }
+/* mobile: logo-grid heading closer to the hero, no forced line break */
+@media (max-width: 760px) {
+  .cust-wrap { padding-top: 48px !important; }
+  .cust-wrap h2 br { display: none; }
+}
+/* iOS Safari tints the status-bar area from the hero's own background: make it sky blue, not navy */
+@media (max-width: 760px) { .hero { background: #2b8ce3; } }
