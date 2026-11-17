@@ -340,3 +340,8 @@
 }
 /* iOS Safari tints the status-bar area from the hero's own background: make it sky blue, not navy */
 @media (max-width: 760px) { .hero { background: #2b8ce3; } }
+/* edge-to-edge on iPhone: the hero runs under the status bar / Dynamic Island; content keeps clear of it */
+@media (max-width: 760px) {
+  .hero-inner { padding-top: env(safe-area-inset-top, 0px); }
+  .nav.float { height: calc(64px + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+}
