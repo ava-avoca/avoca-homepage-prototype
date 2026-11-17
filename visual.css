@@ -613,3 +613,9 @@ body[data-hero="b"] .job-card .divider { display: none; }
 /* B notifications: flat (no shadow), no Avoca mark */
 body[data-hero="b"] .b-note { box-shadow: none; }
 body[data-hero="b"] .b-note img { display: none; }
+/* B campaign v2: one moment at a time under a day label */
+.b-seq { display: block; position: relative; }
+.b-day { position: absolute; left: 18px; top: 16px; font-size: 13px; font-weight: 600; color: #fff; letter-spacing: -.01em; }
+.b-seq .b-step { position: absolute; left: 18px; right: 18px; top: 50%; translate: 0 -40%; }
+.b-seq .b-sms { right: auto; max-width: 250px; }
+.b-seq .b-step.out { opacity: 0; transform: translateY(-10px); filter: blur(4px); }

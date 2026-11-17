@@ -188,8 +188,8 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
       </div>
     </div>`}
     ${HB ? `<div class="sc panel b-seq" data-s="2" style="z-index:2;left:174px;top:93.72px;width:303px;height:248.56px">
+      <div class="b-day"><span class="flip" id="bDay"><span>First day</span></span></div>
       <div class="b-step b-sms"><span class="b-from">Coolpoint HVAC</span><p>Hi Dana, your AC quote is still open. Want $200 off if you book this week?</p></div>
-      <div class="b-step b-gap"><i></i><span>2 days later</span><i></i></div>
       <div class="b-step b-call"><span class="b-av">C</span><span class="b-cl"><b>Coolpoint HVAC</b><span>Incoming call…</span></span><span class="b-btn no">${I_HANGUP}</span><span class="b-btn yes">${I_PHONE}</span></div>
       <div class="b-step b-mail"><span class="b-mail-art"><i></i><i></i><i></i><i></i></span><span class="b-mail-txt"><b>Fall tune-up, $89</b><span>Mailer delivered · Book by Oct 31</span></span></div>
     </div>` : ""}
@@ -488,7 +488,7 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
       $("audReached").textContent = "655"; $("audReplied").textContent = "0"; $("audBooked").textContent = "0";
       $("audDay").innerHTML = "<span>1</span>"; $("audStep").innerHTML = "<span>Outbound Text</span>";
     }
-    if (HB && i === 2) vis.querySelectorAll(".b-seq .b-step").forEach((e) => e.classList.remove("in", "ring"));
+    if (HB && i === 2) { vis.querySelectorAll(".b-seq .b-step").forEach((e) => e.classList.remove("in", "out", "ring")); $("bDay").innerHTML = "<span>First day</span>"; }
     if (HB && i === 3) $("bNotes").querySelectorAll(".b-note").forEach((e) => e.classList.remove("in"));
     if (i === 3) { $("chart").classList.remove("drawn", "lit", "up"); setOct(83); { const ds = $("chart").querySelectorAll(".dot"); ds[ds.length - 1].style.transitionDelay = "1.35s"; } flipText($("chart").querySelector(".sub"), "Decreasing", true); flipText($("chart").querySelector(".badge"), "LOW", true); vis.querySelectorAll(".jc-ai .r").forEach((r) => r.classList.remove("pick")); $("bkStack").innerHTML = ""; vis.querySelectorAll("[data-n]").forEach((n) => (n.textContent = "0")); }
     void vis.offsetWidth;
@@ -526,14 +526,15 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
     () => {
       SMS.forEach(([who, html, t]) => at(t, () => addBubble(who, html)));
     },
-    // 3B. Campaign, as the customer lives it: a text → time passes → a call → a mailer
+    // 3B. Campaign, as the customer lives it: one moment at a time (text → call → mailer)
     HB ? () => {
-      const steps = [...vis.querySelectorAll(".b-seq .b-step")];
-      [[150, 1], [800, -1], [1200, 2], [1800, 3]].forEach(([t, chip], k) => at(t, () => {
-        steps[k].classList.add("in");
-        if (chip > 0) chips.slice(1, 4).forEach((c, j) => { c.classList.toggle("lit", j === chip - 1); c.classList.toggle("done", j < chip - 1); c.style.backgroundColor = j === chip - 1 ? "#fff" : GREY; });
+      const steps = [...vis.querySelectorAll(".b-seq .b-step")], days = ["First day", "The next day", "The last day"];
+      [150, 1450, 2750].forEach((t, k) => at(t, () => {
+        steps.forEach((st, j) => { st.classList.toggle("in", j === k); st.classList.toggle("out", j < k); });
+        if (k) flipText($("bDay"), days[k]);
+        chips.slice(1, 4).forEach((c, j) => { c.classList.toggle("lit", j === k); c.classList.toggle("done", j < k); c.style.backgroundColor = j === k ? "#fff" : GREY; });
+        if (k === 1) at(150, () => steps[1].classList.add("ring"));
       }));
-      at(1250, () => vis.querySelector(".b-call").classList.add("ring"));
     } :
     // 3. Rehash campaign at scale: every touch ripples through the audience; repliers drop out, bookings light up
     () => {
