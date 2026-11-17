@@ -1009,4 +1009,4 @@ body > .dd-list { display: block; }
   .ft-introrow .ft-intro h2 { font-size: clamp(38px, 4.6vw, 50px); line-height: 1.12; white-space: normal; margin-bottom: 20px; }
   .ft-introrow .ft-intro p { font-size: 17px; max-width: 620px; }
 }
-@media (min-width: 761px) and (max-width: 1180px) { .ft-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ft-tags span { overflow: hidden; text-overflow: ellipsis; } }
+@media (min-width: 900px) and (max-width: 1180px) { .ft-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
