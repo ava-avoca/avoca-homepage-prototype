@@ -974,3 +974,20 @@ body > .dd-list { display: block; }
   .ft-intro h2 { white-space: normal; font-size: 28px; }
   .ft-intro { padding-bottom: 28px; }
 }
+/* compressed hero (short or narrow desktop): the tab list collapses into a label + dot pager */
+@media (min-width: 761px) and (max-width: 1180px), (min-width: 761px) and (max-height: 820px) {
+  .pillars { flex-direction: row; align-items: center; gap: 12px; width: auto; padding-top: 44px; }
+  .pillar, .pillar .bar { height: 12px; }
+  .pillar { gap: 0; }
+  .pillar .bar { width: 12px; border-radius: 6px; background: rgba(255,255,255,.4); transition: width .45s var(--ease-out), background .3s; }
+  .pillar:hover .bar { background: rgba(255,255,255,.65); }
+  .pillar.active .bar { width: 48px; background: rgba(255,255,255,.4); }
+  .pillar .bar i { transform: scaleX(0); transform-origin: left; border-radius: 6px; }
+  .pillar.active .bar i { animation-name: fillBarX; }
+  .pillar.done .bar i { transform: scaleX(0); }
+  .pillar .label, .pillar.active .label { position: absolute; top: 0; left: 0; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .35s var(--ease-io); }
+  .pillar.active .label { opacity: .85; }
+  .pillar:focus-visible .bar { outline: 1px dashed rgba(255,255,255,.7); outline-offset: 3px; }
+  .pillar:focus-visible .label { outline: none; }
+}
+@keyframes fillBarX { to { transform: scaleX(1); } }
