@@ -1184,3 +1184,21 @@ body[data-platform="old"] #avo { display: none; }
 @media (max-width: 760px) { #avo { display: none; } }
 .ab-plat { bottom: 52px; } .ab-plat button { width: 38px; }
 .avo-ring .avo-arc { vector-effect: none; stroke-width: .6; }
+/* avo v2: Planhat-style second state — small dots, Avoca mark turning in the centre, copy pushed right */
+.avo-grid { grid-template-columns: 1fr 440px; gap: 160px; }
+.avo-text { justify-self: end; width: 440px; }
+.avo-ring .avo-arc { transition: none; }
+.avo-core { gap: 0; }
+.avo-logo { width: 64px; height: auto; display: block; rotate: var(--spin, 0deg); transition: rotate .2s linear; }
+.avo-node { display: grid; place-items: center; }
+.avo-dot { transition: width .6s cubic-bezier(.65,0,.35,1), height .6s cubic-bezier(.65,0,.35,1), border-radius .6s cubic-bezier(.65,0,.35,1), background-color .4s ease, border-color .4s ease, box-shadow .4s ease, scale .5s cubic-bezier(.16,1,.3,1); }
+.avo-dot svg { transition: opacity .25s ease; }
+.avo-wheel.formed .avo-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--cream); border: 1px solid rgba(13,32,79,.45); }
+.avo-wheel.formed .avo-dot svg { opacity: 0; }
+.avo-wheel.formed .avo-node.on .avo-dot { width: 20px; height: 20px; background: var(--navy); border-color: var(--navy); scale: 1; }
+.avo-wheel.formed .avo-node .avo-lbl { left: calc(50% + 24px); }
+.avo-wheel.formed .avo-node.lbl-l .avo-lbl { left: auto; right: calc(50% + 24px); }
+.avo-wheel.formed .avo-node.lbl-c .avo-lbl { left: 50%; top: -24px; }
+.avo-wheel.formed .avo-node.lbl-c[data-i="3"] .avo-lbl { top: auto; bottom: -24px; }
+/* type rule: Instrument Sans Medium only */
+.avo *, .b-day, .b-post-brand, .b-post-copy b { font-weight: 500 !important; }

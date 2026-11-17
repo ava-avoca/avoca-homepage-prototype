@@ -15,13 +15,13 @@
     ["attract", "Attract", "#F59E0B", "Brings in new demand from search and direct mail before customers go looking elsewhere."],
   ];
   // scattered "before" positions (fractions of the radius, relative to the circle centre)
-  const SCATTER = [[-0.95, -0.9], [0.55, -1.05], [0.9, 0.05], [0.35, 1.05], [-0.6, 0.8], [-1.15, -0.05]];
+  const SCATTER = [[-1.35, -1.15], [0.85, -1.3], [1.25, 0.3], [0.45, 1.35], [-0.85, 1.05], [-1.4, 0.05]];
   const N = NODES.length;
   const scroller = sec.querySelector(".avo-scroll"), wheel = sec.querySelector(".avo-wheel"), copies = [...sec.querySelectorAll(".avo-copy")];
   const det = sec.querySelector(".avo-detail");
   wheel.insertAdjacentHTML("beforeend",
     `<svg class="avo-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.6"/><circle class="avo-arc" cx="50" cy="50" r="49.6" pathLength="100"/></svg>
-     <div class="avo-core"><span class="avo-core-ic">${ICONS.avo}</span><b>Avo</b><span>Your AI agent</span></div>` +
+     <div class="avo-core"><img class="avo-logo" src="assets/logo-navy.svg" alt="Avoca" width="64" height="61"></div>` +
     NODES.map(([k, name, c], i) => `<div class="avo-node" data-i="${i}" style="--c:${c}"><span class="avo-dot">${ICONS[k]}</span><span class="avo-lbl">${name}</span></div>`).join(""));
   const nodes = [...wheel.querySelectorAll(".avo-node")], arc = wheel.querySelector(".avo-arc");
   const ang = (i) => (i / N) * 2 * Math.PI - Math.PI / 2;
@@ -38,7 +38,6 @@
   }
   function activate(a) {
     nodes.forEach((n, i) => n.classList.toggle("on", i === a));
-    arc.style.strokeDasharray = `${a == null ? 0 : (a / N) * 100} 100`; // progress from 12 o'clock to the active product
     if (a == null) { det.classList.remove("on"); return; }
     det.classList.add("swap");
     setTimeout(() => {
@@ -51,6 +50,10 @@
     const r = scroller.getBoundingClientRect(), total = scroller.offsetHeight - innerHeight;
     const p = Math.min(1, Math.max(0, -r.top / total));
     const formed = p > 0.14;
+    // the line traces the circle continuously with the scroll, and the Avoca mark turns with it
+    const q = formed ? Math.min(1, (p - 0.14) / 0.86) : 0;
+    arc.style.strokeDasharray = `${q * 100} 100`;
+    wheel.style.setProperty("--spin", q * 360 + "deg");
     const a = formed ? Math.min(N - 1, Math.floor(((p - 0.14) / 0.86) * N)) : null;
     if (formed !== state.formed) { state.formed = formed; place(formed); }
     if (a !== state.active) { state.active = a; activate(a); }
