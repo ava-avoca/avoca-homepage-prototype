@@ -124,8 +124,21 @@
       ${productsOf(c).length ? `<div class="cs-group"><p class="cs-eb">Avoca products</p><ul>${productsOf(c).map((p) => row(P_ICONS[p] || I_PROD, p)).join("")}</ul></div>` : ""}
       <div class="cs-stick">
         ${toc.length ? `<nav class="cs-toc" aria-label="On this page">${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</nav>` : ""}
-        <form class="cs-form" onsubmit="event.preventDefault(); location.href='index.html#cta'"><input type="email" placeholder="Work Email" aria-label="Work email"><button type="submit">Book a Demo</button></form>
+        <div class="cs-form" id="csForm">
+          <form class="cs-f1" novalidate><label class="cta-f cs-email"><input type="email" placeholder="Work Email" autocomplete="email"></label><p class="cs-err" hidden>Add in your work email.</p><button type="submit">Book a Demo</button></form>
+          <form class="cs-f2" hidden novalidate><div class="cs-fields">${(document.querySelector("#ctaStep2 .cta-fields") || {}).innerHTML || ""}</div><button type="submit">Book a Demo</button></form>
+          <p class="cs-done" hidden>Thanks, we’ll be in touch shortly.</p>
+        </div>
       </div>`;
+    // sidebar demo form: email first, then the second step opens below it (one column)
+    const sf = document.getElementById("csForm"), f1 = sf.querySelector(".cs-f1"), f2 = sf.querySelector(".cs-f2");
+    f1.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f1.querySelector("input").value.trim());
+      sf.querySelector(".cs-err").hidden = ok; if (!ok) return;
+      f1.querySelector("button").hidden = true; f2.hidden = false; sf.classList.add("open");
+    });
+    f2.addEventListener("submit", (e) => { e.preventDefault(); f1.hidden = f2.hidden = true; sf.querySelector(".cs-done").hidden = false; });
     // the pinned block starts level with the article (below the divider under the stats)
     const stick = story.querySelector(".cs-stick"), rule = story.querySelector(".cs-rule");
     const align = () => {
