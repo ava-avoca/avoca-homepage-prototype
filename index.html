@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="https://avoca-homepage-prototype.vercel.app/assets/og.jpg" />
   <link rel="icon" href="assets/logo-icon.svg" />
   <link rel="stylesheet" href="features/rings-lib.css?v=10" />
-  <link rel="stylesheet" href="styles.css?v=1794942600" />
+  <link rel="stylesheet" href="styles.css?v=1794942700" />
   <link rel="stylesheet" href="nav.css?v=1794941900" />
   <link rel="stylesheet" href="mobile.css?v=36" />
 </head>
@@ -204,8 +204,12 @@
       <!-- Pillar tabs (filled by hero.js) -->
       <div class="pillars" role="tablist" aria-label="What Avoca does" id="pillars"></div>
 
-      <!-- Animated visual -->
+      <!-- Animated visual (masthead variant A) -->
       <div class="visual" id="visual" aria-live="polite"></div>
+      <!-- Masthead variant B (A/B test; toggle bottom-left, or ?hero=b) -->
+      <div class="hero-b" id="heroB" aria-hidden="true">
+        <div class="hero-b-stage ph"><span class="hero-b-tag">Variant B</span><p>New masthead animation goes here</p></div>
+      </div>
     </div>
   </section>
   <!-- mobile menu (≤ 760px) -->
@@ -443,7 +447,8 @@
   </footer>
 
   <script src="nav.js?v=1794942300"></script>
-  <script src="hero.js?v=1794940200"></script>
+  <script src="hero.js?v=1794942700"></script>
+  <script src="variants.js?v=1"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="stories.js?v=23"></script>
   <script src="features.js?v=16"></script>

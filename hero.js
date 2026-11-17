@@ -235,6 +235,7 @@
     requestAnimationFrame(clock);
   })(performance.now());
   addEventListener("avoca:pause", (e) => { PAUSED = e.detail; });
+  addEventListener("avoca:hero-pause", (e) => { PAUSED = e.detail; }); // masthead A/B: freeze variant A while B is showing
   function clearAll() {
     timers.forEach((t) => (t.dead = true));
     rafs.forEach(cancelAnimationFrame);
