@@ -24,15 +24,19 @@ const M_ICONS = Object.assign({"Speed to Lead": "<svg viewBox=\"0 0 256 256\" fi
   let busy = false;
   const lock = (ms) => { busy = true; setTimeout(() => (busy = false), ms); };
   function openSection(btn) {
-    if (busy) return; lock(850);
+    if (busy) return; lock(1100);
     const key = btn.dataset.panel;
     openKey = key;
     // header rises flush to the top of the sheet (above the sheet's padding)
     const mr = m.getBoundingClientRect(), br = btn.getBoundingClientRect();
     btn.style.setProperty("--up", `${mr.top - br.top}px`);
+    // same glide speed whichever item was tapped: duration scales with the distance it travels
+    const dist = Math.abs(mr.top - br.top), hdur = Math.min(0.95, 0.42 + dist * 0.0022), land = 0.14 + hdur * 0.8;
+    m.style.setProperty("--hdur", hdur.toFixed(2) + "s"); m.style.setProperty("--land", land.toFixed(2) + "s");
     m.classList.add("drill"); btn.classList.add("pick");
     sub.innerHTML = buildSub(key);
-    [...sub.querySelectorAll(".m-eb, a")].forEach((el, i) => (el.style.animationDelay = 620 + i * 30 + "ms"));
+    [...sub.querySelectorAll(".m-eb, a")].forEach((el, i) => (el.style.animationDelay = Math.round(land * 1000) + i * 30 + "ms"));
+    sub.querySelectorAll(".m-group").forEach((g) => g.style.setProperty("animation-delay", (land - 0.04).toFixed(2) + "s", "important"));
     sub.scrollTop = 0;
   }
   // back: clear the child list first, then bring the parent items back (no overlap)
