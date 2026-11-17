@@ -1,0 +1,90 @@
+"""Builds customers.html (CMS home) and customer.html (CMS story) from index.html's shared chrome
+(head, nav, mobile menu, industries ticker, Book a Demo, footer). Re-run after changing those parts of index.html."""
+import re
+src = open("index.html").read()
+L = src.split("\n")
+def block(start_pat, end_pat, inclusive=True):
+    i = next(k for k, l in enumerate(L) if re.search(start_pat, l))
+    j = next(k for k in range(i + 1, len(L)) if re.search(end_pat, L[k]))
+    return "\n".join(L[i:j + 1 if inclusive else j])
+head = src[:src.index("</head>")]
+head = re.sub(r"<title>.*?</title>", "<title>{TITLE}</title>", head)
+head = head.replace('<link rel="stylesheet" href="features/rings-lib.css?v=16" />\n', "")
+head += '  <link rel="stylesheet" href="customers.css?v={V}" />\n</head>'
+nav = block(r'<nav class="nav" id="siteNav"', r"^      </nav>")
+nav = nav.replace('<a class="brand" href="#"', '<a class="brand" href="index.html"').replace('class="nav-link nav-item nav-customers">', 'class="nav-link nav-item nav-customers" href="customers.html">').replace('href="#" class="nav-link nav-item nav-customers"', 'class="nav-link nav-item nav-customers" href="customers.html"')
+mmenu = block(r'<div class="m-menu" id="mMenu"', r"^  </div>")
+ticker = block(r'<div class="ticker st-ticker"', r"^    </div>")
+cta = block(r'<section class="cta"', r"^  </section>")
+footer = block(r'<footer class="site-ft">', r"</footer>")
+top = f'''<body class="cms">
+  <section class="hero hero-slim" aria-label="Avoca">
+    <div class="hero-inner">
+{nav}
+    </div>
+  </section>
+{mmenu}
+'''
+tail = f'''
+{cta}
+{footer}
+  <script src="nav.js?v=1794942300"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+  <script src="data/customers.js?v={{V}}"></script>
+  <script src="customers.js?v={{V}}"></script>
+  <script src="cta-form.js"></script>
+  <script src="stripes.js"></script>
+  <script src="mobile.js?v=36"></script>
+</body>
+</html>
+'''
+V = "1"
+home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
+  <main class="cms-home" id="cmsHome">
+    <section class="ch-hero bp" data-frame="on">
+      <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+      <div class="cms-wrap">
+        <header class="ch-head"><h1>Our customers, their words</h1><p>The operators who run their front office on Avoca, in their own words and numbers.</p></header>
+        <div class="ch-feature" id="chFeature"></div>
+      </div>
+    </section>
+''' + ticker + '''
+    <section class="ch-list bp" data-frame="on">
+      <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+      <div class="cms-wrap">
+        <h2 class="ch-h2">The AI partner for 1,000+ businesses of every size and trade.</h2>
+        <div class="ch-filters" id="chFilters" role="tablist" aria-label="Filter by product"></div>
+        <div class="ch-grid" id="chGrid"></div>
+      </div>
+    </section>
+    <section class="ch-trades bp" data-frame="on">
+      <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+      <div class="cms-wrap ch-trades-in">
+        <div><h2 class="ch-h2">Built for every trade</h2><p>See how Avoca powers teams across the home services industry.</p></div>
+        <div class="ch-trade-list" id="chTrades"></div>
+      </div>
+    </section>
+  </main>
+''' + tail
+story = head.replace("{TITLE}", "Customer story | Avoca") + "\n" + top + '''
+  <main class="cms-story" id="cmsStory">
+    <section class="cs-top">
+      <div class="cms-wrap cs-layout">
+        <aside class="cs-side" id="csSide"></aside>
+        <div class="cs-main">
+          <h1 class="cs-title" id="csTitle"></h1>
+          <div class="cs-media" id="csMedia"></div>
+          <div class="cs-stats" id="csStats"></div>
+          <article class="cs-body" id="csBody"></article>
+        </div>
+      </div>
+    </section>
+    <section class="cs-more bp" data-frame="on">
+      <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+      <div class="cms-wrap"><h2 class="ch-h2">More stories</h2><div class="ch-grid" id="csMore"></div></div>
+    </section>
+  </main>
+''' + tail
+open("customers.html", "w").write(home.replace("{V}", V))
+open("customer.html", "w").write(story.replace("{V}", V))
+print("built customers.html, customer.html")
