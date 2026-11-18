@@ -1316,3 +1316,6 @@ body[data-bg="still"] .hero .sky video, body[data-bg="still"] .hero > .cardboard
 body[data-bg="still"] .hero .sky { background: url("assets/sky-cardboard.webp") center / cover no-repeat; }
 .ab-bg { bottom: 52px; } .ab-bg button { width: 46px; }
 .ab-toggle:not(.ab-plat):not(.ab-bg) { bottom: 52px; } .ab-toggle.ab-bg { bottom: 16px; } /* Masthead above Background */
+/* step-two Book a Demo: no hover shadow or lift, just a slightly brighter fill */
+.cta-step2 > button { transition: background-color .2s ease; }
+.cta-step2 > button:hover, .cta-step2 > button:focus-visible { box-shadow: none !important; transform: none !important; background: color-mix(in srgb, var(--navy) 82%, var(--blue)); }
