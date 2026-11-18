@@ -165,13 +165,9 @@
     if (on) { spacer.style.height = getComputedStyle(nav).position === "absolute" ? "0px" : nav.offsetHeight + "px"; nav.before(spacer); document.body.appendChild(nav); }
     else if (spacer.parentNode) spacer.replaceWith(nav);
   }
-  const darks = [...document.querySelectorAll(".ctrl, .cta, .site-ft")];
-  function theme() {
-    const probe = nav.offsetHeight / 2 || 36;
-    nav.classList.toggle("on-dark", darks.some((d) => { const r = d.getBoundingClientRect(); return r.top <= probe && r.bottom > probe; }));
-  }
+  // floating bar is always the navy variant (same as the customer pages), over light and dark sections alike
+  function theme() { nav.classList.toggle("on-dark", nav.classList.contains("float")); }
   function update() {
-    theme();
     const y = scrollY, past = hero.getBoundingClientRect().bottom < 0, dy = y - lastY;
     if (Math.abs(dy) < 4 && floating === past) return;
     if (past && !floating) {
@@ -184,7 +180,7 @@
     if (floating && !nav.classList.contains("open")) nav.classList.toggle("show", dy < 0);
     // back inside the hero: once the original bar position is in view, drop the float
     if (floating && !past && hero.getBoundingClientRect().top > -40) { floating = false; nav.classList.remove("float", "show"); hero.classList.remove("nav-floating"); lift(false); }
-    lastY = y;
+    theme(); lastY = y;
   }
   addEventListener("scroll", update, { passive: true });
 })();

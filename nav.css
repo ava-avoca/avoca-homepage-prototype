@@ -221,7 +221,7 @@
 .np-link.has-ico:hover .np-ico, .np-link.has-ico:focus-visible .np-ico { opacity: 1; }
 
 /* ================= Parchment theme + opacity/blur waterfall ================= */
-.nav, .nav-scrim { --nav-line: color-mix(in srgb, var(--navy) 14%, transparent); --navy: var(--navy); }
+.nav, .nav-scrim { --nav-line: color-mix(in srgb, var(--navy) 14%, transparent); }
 .nav.open .nav-backdrop {
   background: color-mix(in srgb, var(--cream) 95.5%, transparent);
   backdrop-filter: blur(var(--nav-blur)) saturate(0); -webkit-backdrop-filter: blur(var(--nav-blur)) saturate(0);
