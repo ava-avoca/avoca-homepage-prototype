@@ -410,3 +410,7 @@ html.vx-lock { overflow: hidden; }
 .mc-tag:hover, .mc-tag:focus-visible { background: var(--cream-2); border-color: color-mix(in srgb, var(--navy) 14%, transparent); }
 .mc-tag:hover .mc-x, .mc-tag:focus-visible .mc-x { visibility: visible; }
 .mc-empty { margin: -12px auto 40px; max-width: 520px; text-align: center; font-size: 16px; line-height: 1.6; color: color-mix(in srgb, var(--navy) 65%, transparent); }
+/* sidebar sits evenly between the window edge and the article's left line */
+@media (min-width: 901px) {
+  .cms-story .cs-layout { column-gap: clamp(32px, (100vw - 1349px) / 2, 72px); } /* = the window-edge → sidebar gap (≥32px), up to 72px */
+}
