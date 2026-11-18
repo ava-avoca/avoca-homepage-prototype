@@ -482,3 +482,8 @@ html.vx-lock { overflow: hidden; }
 /* call tag: semibold label + bold icon, matching the 2px navy line it sits in */
 .cs-call-tag { font-weight: 600; }
 .cs-call-tag svg { color: var(--navy); }
+/* customer pages: announcement banner in brand blue (the nav below is navy) */
+.hero-slim .banner { position: relative; background: var(--blue); }
+.hero.hero-slim { height: auto; padding-bottom: 72px; }
+.nav.float { transition: transform .45s cubic-bezier(.16,1,.3,1); }
+@media (max-width: 760px) { .hero-slim .banner { display: none; } }

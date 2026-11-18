@@ -160,6 +160,10 @@
   if (document.body.classList.contains("cms")) {
     // content pages: the bar tucks away while you scroll down and comes straight back the moment you scroll up
     nav.classList.add("float", "show", "on-dark");
+    // the blue announcement banner sits above the bar at the top of the page; the bar slides up over it as you scroll
+    const ban = document.querySelector(".hero-slim .banner");
+    const pin = () => { nav.style.top = ban ? Math.max(0, ban.offsetHeight - scrollY) + "px" : ""; };
+    pin(); addEventListener("scroll", pin, { passive: true }); addEventListener("resize", pin);
     let lastY = scrollY;
     addEventListener("scroll", () => {
       const y = scrollY, dy = y - lastY;

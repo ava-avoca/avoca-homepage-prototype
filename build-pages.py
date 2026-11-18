@@ -19,6 +19,11 @@ cta = block(r'<section class="cta"', r"^  </section>")
 footer = block(r'<footer class="site-ft">', r"</footer>")
 top = f'''<body class="cms">
   <section class="hero hero-slim" aria-label="Avoca">
+    <div class="banner banner-blue">
+      <span>Avoca raised $125M to get you more from every opportunity</span>
+      <a href="#" class="banner-link">learn more</a>
+      <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    </div>
     <div class="hero-inner">
 {nav}
     </div>
@@ -28,7 +33,7 @@ top = f'''<body class="cms">
 tail = f'''
 {cta}
 {footer}
-  <script src="nav.js?v=1794961000"></script>
+  <script src="nav.js?v=1794969000"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="data/customers.js?v={{V}}"></script>
   <script src="customers.js?v={{V}}"></script>
@@ -43,7 +48,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "74"
+V = "75"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -93,7 +98,7 @@ story = head.replace("{TITLE}", "Customer story | Avoca") + "\n" + top + '''
 guide = head.replace("{TITLE}", "Styles | Avoca").replace("</head>", '  <link rel="stylesheet" href="styles-page.css?v={V}" />\n</head>') + "\n" + top + '''
   <main class="sg-page"><div class="sg-app" id="sgRoot"></div></main>
 ''' + '''
-  <script src="nav.js?v=1794961000"></script>
+  <script src="nav.js?v=1794969000"></script>
   <script src="tokens-model.js?v={V}"></script>
   <script src="styles-page.js?v={V}"></script>
   <script src="mobile.js?v=36"></script>
