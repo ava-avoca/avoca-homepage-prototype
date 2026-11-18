@@ -1311,3 +1311,8 @@ body[data-platform="old"] #avo { display: none; }
   .cust-wrap h2 .h2-l { display: block; white-space: nowrap; }
 }
 .ab-toggle[hidden] { display: none; } .ab-toggle:not(.ab-plat) { bottom: 16px; }
+/* hero background variant: still image (Figma sky + cardboard + overlay baked in), no video */
+body[data-bg="still"] .hero .sky video, body[data-bg="still"] .hero > .cardboard, body[data-bg="still"] .hero > .blue-overlay { display: none; }
+body[data-bg="still"] .hero .sky { background: url("assets/sky-cardboard.webp") center / cover no-repeat; }
+.ab-bg { bottom: 52px; } .ab-bg button { width: 46px; }
+.ab-toggle:not(.ab-plat):not(.ab-bg) { bottom: 52px; } .ab-toggle.ab-bg { bottom: 16px; } /* Masthead above Background */

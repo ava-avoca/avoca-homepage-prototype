@@ -47,4 +47,21 @@
 
   ui.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && b.dataset.v !== cur) { apply(b.dataset.v); location.reload(); } });
   apply(cur);
+
+  // Background: "video" (moving sky) or "still" (Figma 3841:3636 sky + cardboard + blue overlay as one image)
+  const BKEY = "avoca-bg";
+  const BQ = new URLSearchParams(location.search).get("bg");
+  let bg = BQ === "still" || BQ === "video" ? BQ : (() => { try { return localStorage.getItem(BKEY) || "video"; } catch (e) { return "video"; } })();
+  const bui = document.createElement("div");
+  bui.className = "ab-toggle ab-bg"; bui.setAttribute("role", "group"); bui.setAttribute("aria-label", "Hero background");
+  bui.innerHTML = '<span class="ab-label">Background</span><button type="button" data-b="video">Video</button><button type="button" data-b="still">Still</button>';
+  document.body.appendChild(bui);
+  function applyBg(b) {
+    bg = b; document.body.dataset.bg = b;
+    bui.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.b === b)));
+    try { localStorage.setItem(BKEY, b); } catch (e) {}
+    const v = document.querySelector(".hero .sky video"); if (v) { if (b === "still") v.pause(); else v.play?.().catch(() => {}); }
+  }
+  bui.addEventListener("click", (e) => { const x = e.target.closest("button"); if (x) applyBg(x.dataset.b); });
+  applyBg(bg);
 })();
