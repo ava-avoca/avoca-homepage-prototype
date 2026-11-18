@@ -167,7 +167,7 @@
   // call stage: the job card only flips to Booked (no number roll), so move on right after the last line + that flip
   const lastLine = P0.lines[P0.lines.length - 1];
   const CALL_END = lastLine.at + lastLine.text.split(/\s+/).length * T.wordStagger + 600;
-  const stageLength = HB ? (i) => (i === 1 ? 4000 : 5500) : (i) => (i === 0 ? CALL_END - 250 : i === 3 ? 5100 + 550 : MID[i] + 250 + T.roll + LAST_DIGIT) + END_PAUSE[i];
+  const stageLength = HB ? (i) => (i === 1 ? 4000 : HC && i === 3 ? 3800 : 5500) : (i) => (i === 0 ? CALL_END - 250 : i === 3 ? 5100 + 550 : MID[i] + 250 + T.roll + LAST_DIGIT) + END_PAUSE[i];
 
   // ---------- build DOM ----------
   const vis = document.getElementById("visual");
@@ -592,7 +592,7 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
       const chart = $("chart");
       at(200, () => chart.classList.add("drawn"));
       at(900, () => chart.classList.add("lit"));
-      [...$("bNotes").children].forEach((n, k) => at(HC ? 1300 + k * 120 : 1100 + k * 900, () => n.classList.add("in")));
+      [...$("bNotes").children].forEach((n, k) => at(HC ? 450 + k * 120 : 1100 + k * 900, () => n.classList.add("in")));
     } :
     // 4. Team dashboard: data dips → proactive campaign picked
     () => {
