@@ -82,7 +82,7 @@ body.cms { background: var(--cream); color: var(--navy); }
 .cs-pull { margin: 32px 0; padding: 4px 0 4px 26px; border-left: 3px solid #0072ce; }
 .cs-pull p { margin: 0 0 10px; font-size: 21px; line-height: 1.45; color: var(--navy); }
 .cs-pull cite { font-style: normal; font-size: 14px; color: rgba(13,32,79,.6); }
-.cs-quote { margin: 48px 0; padding: 34px 36px; background: #f8f6f2; border: 1px solid rgba(13,32,79,.12); box-shadow: 8px 8px 0 var(--orange); }
+.cs-quote { margin: 48px 0; padding: 34px 36px; background: #f8f6f2; border: 1px solid rgba(13,32,79,.12); box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--orange); }
 .cs-quote p { margin: 0 0 18px; font-size: 22px; line-height: 1.45; color: var(--navy); }
 .cs-quote cite { font-style: normal; font-size: 14px; color: rgba(13,32,79,.65); } .cs-quote cite b { color: var(--navy); }
 /* sidebar */
@@ -178,7 +178,7 @@ body.cms { background: var(--cream); color: var(--navy); }
 .ls-x { all: unset; cursor: pointer; width: 30px; height: 30px; display: grid; place-items: center; opacity: .7; } .ls-x:hover { opacity: 1; } .ls-x svg { width: 12px; height: 12px; }
 /* story v3 */
 .cs-title { font-size: clamp(30px, 2.4vw, var(--fs-h1-article)); margin-bottom: 36px; }
-.cs-media { overflow: visible; box-shadow: 8px 8px 0 #0072ce; }
+.cs-media { overflow: visible; box-shadow: var(--shadow-offset) var(--shadow-offset) 0 #0072ce; }
 .cs-media > img, .cs-video { overflow: hidden; }
 .cs-stats { margin-top: 16px; }
 .cs-stat { background: #efe8dc; border-color: #e6ddcf; }
@@ -222,7 +222,7 @@ body.cms { background: var(--cream); color: var(--navy); }
 .cs-video img, .cs-video iframe { position: absolute; inset: 0; }
 /* ---------- story rich blocks ---------- */
 .cs-quote, .cs-pull.cs-hidden { display: none; }
-.cs-qcard { position: relative; margin: 64px 0; display: grid; grid-template-columns: 1fr 230px; min-height: 250px; background: #f8f6f2; border: 2px solid var(--navy); box-shadow: 10px 10px 0 var(--navy); }
+.cs-qcard { position: relative; margin: 64px 0; display: grid; grid-template-columns: 1fr 230px; min-height: 250px; background: #f8f6f2; border: 2px solid var(--navy); box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--navy); }
 .cs-qtext { position: relative; padding: 40px 24px 36px 76px; }
 .cs-qmark { position: absolute; left: 32px; top: 44px; width: 22px; height: 22px; color: var(--navy); }
 .cs-qcard blockquote { margin: 0 0 28px; font-size: 19px; line-height: 1.75; color: var(--navy); }

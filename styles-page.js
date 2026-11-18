@@ -149,7 +149,7 @@
   }
   function effectsCanvas(items) {
     return `<div class="sg-sec">Effects</div><div class="sg-grid fx">${items.map((t) => {
-      const pv = t.name === "--stripes" ? `<span class="sg-fx-stripe"></span>` : t.name === "--radius" ? `<span class="sg-fx-box" style="border-radius:var(--radius)"></span>` : `<span class="sg-fx-box" style="box-shadow:var(${t.name})"></span>`;
+      const pv = t.name === "--stripes" ? `<span class="sg-fx-stripe"></span>` : t.name === "--radius" ? `<span class="sg-fx-box" style="border-radius:var(--radius)"></span>` : `<span class="sg-fx-box" style="box-shadow:var(--shadow-hard)"></span>`;
       return card(t, `<span class="sg-fx">${pv}</span><span class="sg-cap">${meta(t, esc(t.note || cur(t.name)))}</span>`);
     }).join("")}</div>`;
   }
@@ -216,7 +216,7 @@
     const t = tokens[sel], isColor = /^Color/.test(t.group);
     const pv = isColor ? `<div class="sg-ipv sw"><span style="background:var(${t.name})"></span></div>`
       : /^Space/.test(t.group) ? `<div class="sg-ipv"><span class="sg-sq" style="width:var(${t.name});height:var(${t.name})"></span></div>`
-      : /^Shape/.test(t.group) ? `<div class="sg-ipv">${t.name === "--stripes" ? `<span class="sg-fx-stripe"></span>` : `<span class="sg-fx-box" style="${t.name === "--radius" ? "border-radius" : "box-shadow"}:var(${t.name})"></span>`}</div>`
+      : /^Shape/.test(t.group) ? `<div class="sg-ipv">${t.name === "--stripes" ? `<span class="sg-fx-stripe"></span>` : `<span class="sg-fx-box" style="${t.name === "--radius" ? "border-radius:var(--radius)" : "box-shadow:var(--shadow-hard)"}"></span>`}</div>`
       : /^Motion/.test(t.group) ? `<div class="sg-ipv">${curve(live(t.name))}</div>`
       : t.name.startsWith("--font") ? `<div class="sg-ipv text"><span style="font-family:var(${t.name});font-size:40px;${t.name === "--font-sans" ? "font-weight:500" : ""}">Aa Bb 0123</span></div>` : "";
     el.innerHTML = `<div class="sg-ih"><span class="sg-k">${esc(t.group)}</span><h2>${short(t.name)}</h2>${alias(t.name) ? `<span class="sg-alias">→ ${short(alias(t.name))}</span>` : ""}</div>${pv}<div class="sg-k pad">Value</div>${field(t.name)}`;

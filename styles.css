@@ -1,4 +1,4 @@
-@import url("tokens.css?v=1");
+@import url("tokens.css?v=2");
 @import url("visual.css?v=1794947000");
 :root { color-scheme: light; } /* all tokens live in tokens.css */
 
@@ -107,7 +107,7 @@ img { display: block; }
   padding: 2px;
   background: var(--cream);
   border: 1px solid rgba(245,242,237,.5);
-  box-shadow: 6px 6px 0 var(--navy);
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--navy);
 }
 .email-cta input {
   width: 272px; padding: 0 16px; border: 0; outline: 0; background: transparent;
@@ -237,7 +237,7 @@ a.cell:hover .arr { opacity: .8; transform: translate(2px,-2px); }
 
 /* ================= Work email: floating label + shadow that slides out on load ================= */
 .email-cta { animation: ctaShadow 1s cubic-bezier(.16, 1, .3, 1) .35s both; }
-@keyframes ctaShadow { from { box-shadow: 0 0 0 var(--navy); } to { box-shadow: 6px 6px 0 var(--navy); } }
+@keyframes ctaShadow { from { box-shadow: 0 0 0 var(--navy); } to { box-shadow: var(--shadow-hard); } }
 .fl-field { position: relative; display: block; width: 272px; height: 50px; cursor: text; }
 .fl-field input {
   width: 100%; height: 100%; padding: 17px 16px 0;
@@ -251,7 +251,7 @@ a.cell:hover .arr { opacity: .8; transform: translate(2px,-2px); }
 }
 .fl-field input:focus + span,
 .fl-field input:not(:placeholder-shown) + span { transform: translateY(-128%) scale(.62); opacity: .8; }
-@media (prefers-reduced-motion: reduce) { .email-cta { animation: none; box-shadow: 6px 6px 0 var(--navy); } }
+@media (prefers-reduced-motion: reduce) { .email-cta { animation: none; box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--navy); } }
 @media (max-width: 640px) { .fl-field { width: 100%; } .email-cta .fl-field input { padding: 17px 16px 0; } }
 
 /* ================= Headline: rotating ending ("Growth lives in …") ================= */
@@ -299,9 +299,9 @@ body, button, input, select, textarea { font-family: var(--font-sans); font-weig
 .chart .sub, .chart .vals span, .sms .bubble, .msg .who, .t-line, .t-speaker, .v-caller .channel, .v-caller .name, .aud-step, .np-spot-body { font-weight: 500; }
 /* hero Book a Demo hover: the form's shadow pushes further out */
 .email-cta { transition: box-shadow .45s cubic-bezier(.16, 1, .3, 1), transform .45s cubic-bezier(.16, 1, .3, 1); }
-.email-cta:has(button:hover), .email-cta:has(button:focus-visible) { animation: none; box-shadow: 10px 10px 0 var(--navy); transform: translate(-2px, -2px); }
-.email-cta.ready { animation: none; box-shadow: 6px 6px 0 var(--navy); }
-.email-cta.ready:has(button:hover), .email-cta.ready:has(button:focus-visible) { box-shadow: 10px 10px 0 var(--navy); transform: translate(-2px, -2px); }
+.email-cta:has(button:hover), .email-cta:has(button:focus-visible) { animation: none; box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0 var(--navy); transform: translate(-2px, -2px); }
+.email-cta.ready { animation: none; box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--navy); }
+.email-cta.ready:has(button:hover), .email-cta.ready:has(button:focus-visible) { box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0 var(--navy); transform: translate(-2px, -2px); }
 
 /* ================= Industries ticker (from the site's stats-ticker, logo removed) ================= */
 .ticker {
@@ -606,7 +606,7 @@ body, button, input, select, textarea { font-family: var(--font-sans); font-weig
 .cta-email svg { width: 20px; height: 16px; }
 .cta-form button { all: unset; cursor: pointer; height: 73px; background: var(--navy); color: #f5f2ed; font-size: 22px; text-align: center;
   box-shadow: 0 0 0 #0072ce; transition: box-shadow .45s cubic-bezier(.16,1,.3,1), transform .45s cubic-bezier(.16,1,.3,1); }
-.cta-form button:hover, .cta-form button:focus-visible { box-shadow: 6px 6px 0 #0072ce; transform: translate(-3px, -3px); }
+.cta-form button:hover, .cta-form button:focus-visible { box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0 #0072ce; transform: translate(-2px, -2px); }
 .stripes-ft { position: relative; height: 48px; }
 .site-ft { background: var(--navy); color: #f5f2ed; padding: 96px 0 40px; }
 .ft-in { width: min(1350px, calc(100% - 96px)); margin: 0 auto; }
@@ -770,7 +770,7 @@ body > .dd-list { display: block; }
 .cta-email input::placeholder { color: rgba(13,32,79,.45); }
 /* hero form: no hover shadow push — the shadow stays at its resting 6px offset */
 .email-cta.ready:has(button:hover), .email-cta.ready:has(button:focus-visible),
-.email-cta:has(button:hover), .email-cta:has(button:focus-visible) { box-shadow: 6px 6px 0 var(--navy); transform: none; }
+.email-cta:has(button:hover), .email-cta:has(button:focus-visible) { box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--navy); transform: none; }
 /* dropdown: chevron always visible in the field; industry icons in the list + chosen value */
 .cta-form .cta-f.dd > button.dd-btn > svg { display: block; flex: none; width: 13px; height: 9px; margin-left: 10px; color: rgba(13,32,79,.6); }
 .dd-opt { display: flex; align-items: center; gap: 12px; }
@@ -1057,7 +1057,7 @@ body > .dd-list { display: block; }
 /* full-video lightbox */
 .st-lightbox { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: rgba(13,32,79,.86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; transition: opacity .3s ease; }
 .st-lightbox.on { opacity: 1; }
-.st-lb-frame { width: min(1200px, 90vw, calc(82vh * 16 / 9)); aspect-ratio: 16 / 9; background: #0d204f; box-shadow: 8px 8px 0 #0072ce; transform: scale(.96); transition: transform .45s cubic-bezier(.16,1,.3,1); }
+.st-lb-frame { width: min(1200px, 90vw, calc(82vh * 16 / 9)); aspect-ratio: 16 / 9; background: #0d204f; box-shadow: var(--shadow-offset) var(--shadow-offset) 0 #0072ce; transform: scale(.96); transition: transform .45s cubic-bezier(.16,1,.3,1); }
 .st-lightbox.on .st-lb-frame { transform: none; }
 .st-lb-frame video, .st-lb-frame iframe { width: 100%; height: 100%; display: block; border: 0; }
 .st-lb-close { all: unset; position: absolute; top: 24px; right: 24px; width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer; color: #f5f2ed; border: 1px solid rgba(245,242,237,.35); }
@@ -1068,8 +1068,8 @@ body.lb-open { overflow: hidden; }
 /* frame corner squares never sit over a following navy section */
 .bp:has(+ .ctrl) > .bp-frame .bl, .bp:has(+ .ctrl) > .bp-frame .br { display: none; }
 /* products box shadow: always bottom-right (smaller on mobile) */
-.st-info.in .st-products { box-shadow: 8px 8px 0 var(--orange); }
-@media (prefers-reduced-motion: reduce) { .st-products { box-shadow: 8px 8px 0 var(--orange); } }
+.st-info.in .st-products { box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--orange); }
+@media (prefers-reduced-motion: reduce) { .st-products { box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--orange); } }
 @media (max-width: 760px) { .st-info.in .st-products { box-shadow: 4px 4px 0 var(--orange); } }
 .nav.float { z-index: 70; }
 @media (min-width: 761px) { .cust-wrap h2 { max-width: 880px; } }
@@ -1128,7 +1128,7 @@ body[data-hero="b-slot"] .hero-b { display: block; position: absolute; right: -1
 .avo-core { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; justify-items: center; gap: 6px; text-align: center;
   opacity: 0; scale: .9; transition: opacity .6s ease .25s, scale .8s cubic-bezier(.16,1,.3,1) .25s; }
 .avo-wheel.formed .avo-core { opacity: 1; scale: 1; }
-.avo-core-ic { width: 76px; height: 76px; display: grid; place-items: center; background: var(--navy); color: #f5f2ed; box-shadow: 6px 6px 0 #0072ce; margin-bottom: 8px; }
+.avo-core-ic { width: 76px; height: 76px; display: grid; place-items: center; background: var(--navy); color: #f5f2ed; box-shadow: var(--shadow-offset) var(--shadow-offset) 0 #0072ce; margin-bottom: 8px; }
 .avo-core-ic svg { width: 34px; height: 34px; }
 .avo-core b { font-size: 20px; font-weight: 500; letter-spacing: -.01em; }
 .avo-core span:last-child { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: rgba(13,32,79,.55); }
