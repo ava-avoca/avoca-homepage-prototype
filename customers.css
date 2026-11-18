@@ -261,3 +261,39 @@ body.cms { background: var(--cream); color: var(--navy); }
 /* maintenance call tag: quiet outlined label on the page colour, regular-weight icon, so the player controls lead */
 .cs-call-tag { background: var(--cream); color: var(--navy); border: 1px solid color-mix(in srgb, var(--navy) 22%, transparent); padding: 6px 12px; gap: 8px; font-size: 13px; }
 .cs-call-tag svg { width: 15px; height: 15px; color: color-mix(in srgb, var(--navy) 70%, transparent); }
+
+/* ================= Story page: editorial pass (legibility + breathing room) ================= */
+.cms-story .cs-main { --cs-pad: clamp(56px, 7vw, 128px); padding-left: var(--cs-pad); padding-right: var(--cs-pad); }
+.cms-story .cs-rule { margin-left: calc(var(--cs-pad) * -1); margin-right: calc(var(--cs-pad) * -1); }
+/* one reading measure for everything in the column (~70 characters per line), centred between the rails */
+.cms-story .cs-main > :not(.cs-rule) { max-width: 760px; margin-left: auto; margin-right: auto; }
+.cms-story .cs-title { font-size: clamp(30px, 2.5vw, 40px); line-height: 1.12; letter-spacing: -.02em; margin-bottom: 44px; text-wrap: balance; }
+.cms-story .cs-body { font-size: 18px; line-height: 1.75; color: color-mix(in srgb, var(--navy) 88%, transparent); text-wrap: pretty; }
+.cms-story .cs-body p { margin: 0 0 1.3em; }
+.cms-story .cs-body h2 { margin: 80px 0 20px; font-size: var(--fs-h3); line-height: 1.22; text-wrap: balance; }
+.cms-story .cs-body h2:first-child { margin-top: 0; }
+.cms-story .cs-body ul { gap: 14px; margin-bottom: 1.6em; }
+.cms-story .cs-body li { padding-left: 26px; }
+.cms-story .cs-body li::before { top: .7em; width: 6px; height: 6px; }
+.cms-story .cs-body :is(.cs-qcard, .cs-call, .cs-band) { margin-top: 72px; margin-bottom: 72px; }
+.cms-story .cs-stats { margin-top: 20px; gap: 12px; }
+.cms-side { font-size: 15px; }
+
+/* phones + small tablets: one column, article first, comfortable gutters */
+@media (max-width: 900px) {
+  .cms-story .cs-top > .cms-wrap { width: 100%; }
+  .cms-story .cs-layout { display: flex; flex-direction: column; gap: 0; }
+  .cms-story .cs-main { --cs-pad: 22px; order: 1; border: 0; padding-top: 48px; padding-bottom: 56px; }
+  .cms-story .cs-side { order: 2; position: static; margin: 0; padding: 40px 22px 64px; border-top: 1px solid var(--rule); }
+  .cms-story .cs-rule { margin-top: 48px; } .cms-story .cs-rule i { display: none; }
+  .cms-story .cs-title { font-size: 30px; margin-bottom: 28px; }
+  .cms-story .cs-body { font-size: 17px; line-height: 1.7; }
+  .cms-story .cs-body h2 { margin-top: 56px; font-size: 24px; }
+  .cms-story .cs-stats { grid-template-columns: 1fr; }
+  .cms-story .cs-body :is(.cs-qcard, .cs-call, .cs-band) { margin-top: 48px; margin-bottom: 48px; }
+  .cms-story .cs-qcard { grid-template-columns: 1fr; min-height: 0; } .cms-story .cs-qface { display: none; }
+  .cms-story .cs-qtext { padding: 28px 22px 26px; } .cms-story .cs-qcard blockquote { font-size: 17px; line-height: 1.65; margin-bottom: 20px; }
+  .cms-story .cs-qcard figcaption { font-size: 14px; }
+  .cms-story .cs-qmark { position: static; display: block; margin-bottom: 14px; width: 20px; height: 20px; }
+  .cms-story .cs-stick, .cms-story .cs-toc { display: none; }
+}
