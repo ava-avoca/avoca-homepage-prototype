@@ -10,6 +10,13 @@
 
   const v = document.getElementById("eraVideo");
   if (!v) return;
+  // local placeholder (reference footage, kept out of git + deploys); falls back to Avoca's own Mux footage
+  const PLACEHOLDER = "assets/hero-placeholder.mp4";
+  fetch(PLACEHOLDER, { method: "HEAD" }).then((r) => {
+    if (!r.ok) return startMux();
+    v.removeAttribute("poster"); v.src = PLACEHOLDER; v.play().catch(() => {});
+  }).catch(() => startMux());
+  function startMux() {
   const src = "https://stream.mux.com/mB02QvuewYlR26fkzu780202R01WQq556fxH016ucXi17gQs.m3u8"; // Brody Pennell b-roll (Avoca's own footage)
   const attach = () => {
     if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); h.attachMedia(v); h.loadSource(src); }
@@ -19,5 +26,6 @@
   // hls.js is an async script later in the page: wait for it (Safari plays HLS natively and doesn't need it)
   const ready = () => { if (window.Hls) return attach(); const hs = document.getElementById("hlsjs"); if (hs) hs.addEventListener("load", attach, { once: true }); else attach(); };
   document.readyState === "loading" ? addEventListener("DOMContentLoaded", ready, { once: true }) : ready();
+  }
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) v.removeAttribute("autoplay");
 })();

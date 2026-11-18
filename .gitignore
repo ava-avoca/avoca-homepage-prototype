@@ -4,3 +4,6 @@ features/rings-lib.orig.js
 features/rings.html
 assets/integrations/src/
 .env*
+
+# reference-only placeholder video (third-party footage): local use, never committed or deployed
+assets/hero-placeholder.mp4
