@@ -367,10 +367,10 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
       const col = document.createElement("span"); col.className = "dg";
       const strip = document.createElement("span"); strip.className = "strip";
       strip.innerHTML = Array.from({ length: 20 }, (_, d) => `<span>${d % 10}</span>`).join("");
-      col.appendChild(strip); amountEl.appendChild(col);
-      // proportional digits (Special Gothic Expanded): size each column to its final digit so spacing reads naturally
-      const m = document.createElement("span"); m.className = "sym"; m.textContent = ch; amountEl.appendChild(m);
-      col.style.width = m.getBoundingClientRect().width + "px"; m.remove();
+      // proportional digits (Special Gothic Expanded): an invisible copy of the final digit sizes the column,
+      // so the width is right even if the card isn't laid out yet or the font is still loading (was measured once → 0px → "$,")
+      const gh = document.createElement("span"); gh.className = "gh"; gh.textContent = ch;
+      col.append(gh, strip); amountEl.appendChild(col);
       const target = b > a || REDUCED ? b : b + 10; // always roll up; equal digits do a full turn
       strip.style.transform = `translateY(${-a * DIG}px)`;
       if (!had) fadeIn(col); // new column (first load, or the number gained a digit): fade in, never a solid 0
