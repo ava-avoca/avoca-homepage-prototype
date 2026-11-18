@@ -36,11 +36,11 @@ tail = f'''
   <script src="cta-form.js"></script>
   <script src="stripes.js"></script>
   <script src="mobile.js?v=36"></script>
-  <script src="devgrid.js?v=2"></script>
+  <script src="devgrid.js?v=3"></script>
 </body>
 </html>
 '''
-V = "18"
+V = "19"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -87,6 +87,17 @@ story = head.replace("{TITLE}", "Customer story | Avoca") + "\n" + top + '''
     </section>
   </main>
 ''' + tail
+guide = head.replace("{TITLE}", "Styles | Avoca").replace("</head>", '  <link rel="stylesheet" href="styles-page.css?v={V}" />\n</head>') + "\n" + top + '''
+  <main class="sg-page"><div class="cms-wrap sg" id="sgRoot"></div></main>
+''' + footer + '''
+  <script src="nav.js?v=1794946600"></script>
+  <script src="styles-page.js?v={V}"></script>
+  <script src="mobile.js?v=36"></script>
+  <script src="devgrid.js?v=3"></script>
+</body>
+</html>
+'''
+open("styles.html", "w").write(guide.replace("{V}", V))
 open("customers.html", "w").write(home.replace("{V}", V))
 open("customer.html", "w").write(story.replace("{V}", V))
-print("built customers.html, customer.html")
+print("built customers.html, customer.html, styles.html")

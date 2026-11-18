@@ -35,7 +35,7 @@
     .dg-cols { --n: 4; --g: 16px; width: calc(100% - 40px); } .dg-cols i:nth-child(n+5) { display: none; } }
   .dg-btn { position: fixed; right: 16px; bottom: 16px; z-index: 2147483001; display: flex; gap: 2px; padding: 4px; background: #0D204F;
     font: 500 12px/1 "Instrument Sans", system-ui, sans-serif; }
-  .dg-btn button { all: unset; cursor: pointer; padding: 6px 9px; color: #f5f2ed; }
+  .dg-btn button, .dg-btn a { all: unset; cursor: pointer; padding: 6px 9px; color: #f5f2ed; }
   .dg-btn button[aria-pressed="true"] { background: #0072ce; }
   `;
   document.head.appendChild(css);
@@ -47,7 +47,7 @@
 
   const ui = document.createElement("div");
   ui.className = "dg-btn"; ui.setAttribute("role", "group"); ui.setAttribute("aria-label", "Layout grid");
-  ui.innerHTML = '<button type="button" data-k="on">Grid</button><button type="button" data-k="rows">Rows</button>';
+  ui.innerHTML = '<button type="button" data-k="on">Grid</button><button type="button" data-k="rows">Rows</button><a href="styles.html">Styles</a>';
 
   function label() {
     const cs = getComputedStyle(cols);
