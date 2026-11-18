@@ -110,4 +110,9 @@ class H(http.server.SimpleHTTPRequestHandler):
             self.send_json(200, man)
         except urllib.error.HTTPError as e: self.send_json(502, {"error": f"ElevenLabs {e.code}: {e.read()[:300].decode('utf8', 'ignore')}"})
         except Exception as e: self.send_json(500, {"error": str(e)})
-http.server.ThreadingHTTPServer(("127.0.0.1", 5173), functools.partial(H, directory=ROOT)).serve_forever()
+class Server(http.server.ThreadingHTTPServer):
+    # the default backlog is 5 queued connections; a page load fires ~80 requests at once, so some were refused
+    # and an image (often the nav wordmark) randomly showed as broken
+    request_queue_size = 256
+    daemon_threads = True
+Server(("127.0.0.1", 5173), functools.partial(H, directory=ROOT)).serve_forever()
