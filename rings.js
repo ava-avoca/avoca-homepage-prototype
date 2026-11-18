@@ -18,7 +18,7 @@
   items.forEach((c) => (c.opacity = 0)); // background product pieces hidden for now — just the channel dots
   let chaos = null;
   const R = AvocaRings.mount(document.getElementById("ringsMount"), {
-    intro: window.AVOCA_INTRO, transparent: true, autoplay: false, ringX: -300, order: "brand", // outer → inner: mustard, orange, navy, blue
+    intro: window.AVOCA_INTRO, transparent: true, autoplay: false, ringX: -300, // ring order outer → inner: blue, navy, orange, mustard (default "frames")
     onTick: (t, total) => { setHead(t >= FLIP ? 1 : 0); if (t >= total - 1300 && step === 1 && !settled) { settled = true; mount.classList.remove("rg-building"); anchor(); setAct(REST); list.classList.add("in"); logo.classList.add("in"); setHot("blue"); } },
   });
   // soft card shadow on each UI piece
@@ -87,8 +87,8 @@
     `<div class="rg-li" data-i="${i}" tabindex="0"><div class="rg-li-head"><b>${String(i + 1).padStart(2, "0")}</b><h3>${t}</h3></div>` +
     `<div class="rg-box"><div><div class="rg-box-in">${rows.map(([ic, l]) => `<div class="rg-ab"><span class="ic">${PH(IC[ic])}</span><span>${l}</span></div>`).join("")}</div></div></div></div>`).join("");
   let act = null;
-  const RING_OF = ["gold", "orange", "navy", "blue"]; // statements follow the rings outer → inner; 04 = blue
-  const REST = String(RING_OF.indexOf("blue")); // the animation ends on blue, so 04 is open by default
+  const RING_OF = ["blue", "navy", "orange", "gold"]; // statements follow the rings outer → inner; 01 = blue
+  const REST = String(RING_OF.indexOf("blue")); // the animation ends on blue, so 01 is open by default
   // centre the list on the rings at its open height (one box is always open once settled). Measured from the closed
   // height + one box, so switching between statements never shifts the list under the cursor.
   const anchor = () => {

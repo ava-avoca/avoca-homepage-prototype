@@ -1296,15 +1296,6 @@ body[data-platform="old"] #avo { display: none; }
 }
 /* name + title: a step below the quote at every width */
 .stories .st-who { font-size: var(--fs-sm); }
-/* stories: stat + quote + name in one left-aligned column, products box on the right */
-.st-main { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; min-width: 0; }
-.st-main .st-stat { gap: 6px; padding: 0; }
-.st-main .st-quote { padding: 0; margin: 0; max-width: 640px; }
-.st-main .st-quote::before { display: none; }
-.st-main .st-qmark { position: static; display: block; width: auto; padding: 0; margin: 0 0 10px; background: none; }
-@media (min-width: 761px) {
-  .st-info { grid-template-columns: minmax(0, 1fr) 372px; gap: 64px; align-items: start; height: auto; min-height: 240px; }
-}
 
 /* phones: platform circle sections */
 @media (max-width: 760px) {
@@ -1319,3 +1310,4 @@ body[data-platform="old"] #avo { display: none; }
   .cust-wrap h2 { max-width: none; font-size: min(var(--fs-h2), 4.4vw); }
   .cust-wrap h2 .h2-l { display: block; white-space: nowrap; }
 }
+.ab-toggle[hidden] { display: none; } .ab-toggle:not(.ab-plat) { bottom: 16px; }
