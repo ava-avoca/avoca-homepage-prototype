@@ -134,7 +134,7 @@
       if (!/<mark>/.test(t)) t = t.replace(/^((?:\S+\s+){2})((?:\S+\s+){4}\S+)/, "$1<mark>$2</mark>");
       return t;
     };
-    const QM = '<svg class="cs-qmark" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64L0 216zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-136z"/></svg>';
+    const QM = '<svg class="cs-qmark" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" transform="rotate(180 128 128)" d="M116,72v88a48.05,48.05,0,0,1-48,48,8,8,0,0,1,0-16,32,32,0,0,0,32-32v-8H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56h60A16,16,0,0,1,116,72ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Z"/></svg>'; // slab quote (Phosphor quotes, fill), turned to read as an opening mark
     const who = c.quoteAuthorName ? `${esc(c.quoteAuthorName)}${c.quoteAuthorTitle ? `, ${esc(c.quoteAuthorTitle.replace(/\s*\(.*\)/, ""))}` : ""}<br>` : "";
     // every pull quote in the story uses the same portrait card as the headline quote (portrait, quote, highlighted key phrase)
     const pullCard = ([text, by]) => `<figure class="cs-qcard"><div class="cs-qtext">${QM}<blockquote>${hl(text)}</blockquote><figcaption>${by ? esc(by) + "<br>" : ""}${esc(c.name)}</figcaption></div>${faceImg(by)}</figure>`;
@@ -146,7 +146,12 @@
       <div class="cs-call-track"><i class="cs-call-fill"></i>${CALL.map((_, k) => `<b style="left:${(k / (CALL.length - 1)) * 100}%"></b>`).join("")}</div>
       <dl class="cs-call-meta"><div><dt>Customer</dt><dd>Dana Whitfield</dd></div><div><dt>Issue</dt><dd>AC not cooling</dd></div><div><dt>Booked</dt><dd>Today, 2–4 PM</dd></div></dl></div>`;
     const st = impact(c)[2] || impact(c)[0];
-    const statBanner = st ? `<div class="cs-band"><b>${esc(st.big)}</b><i></i><span>${esc(st.text)}</span><div class="cs-band-stripes"><i></i><i></i><i></i><i></i></div></div>` : "";
+    // stat banner: big number, then (when the stat is a quote) the quote with its speaker and title on their own lines,
+    // set against a full-height line with the slab quote mark sitting in a break at its top
+    const bandQ = st && st.text.match(/^["“](.+?)["”]\s*[—–-]\s*([^,]+)(?:,\s*(.+))?$/);
+    const statBanner = st ? `<div class="cs-band${bandQ ? " has-q" : ""}"><b>${esc(st.big)}</b>${bandQ
+      ? `<figure class="cs-band-q">${QM}<blockquote>${esc(bandQ[1])}</blockquote><figcaption>${esc(bandQ[2].trim())}${bandQ[3] ? `, ${esc(bandQ[3].trim())}` : ""}<br>${esc(c.name)}</figcaption></figure>`
+      : `<i></i><span>${esc(st.text)}</span>`}<div class="cs-band-stripes"><i></i><i></i><i></i><i></i></div></div>` : "";
     const h2s = out.map((h, k) => (h.startsWith("<h2") ? k : -1)).filter((k) => k >= 0);
     [[h2s[4] ?? out.length, statBanner], [h2s[3] ?? out.length, callCard], [h2s[2] ?? Math.min(out.length, 4), quoteCard]].forEach(([at, html]) => { if (html) out.splice(at, 0, html); });
     document.getElementById("csBody").innerHTML = out.join("");

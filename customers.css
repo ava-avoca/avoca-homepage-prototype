@@ -416,3 +416,14 @@ html.vx-lock { overflow: hidden; }
 }
 /* portrait placeholder until the speaker's own photo exists: a flat grey skeleton of the illustration */
 .cs-qface.skel { filter: grayscale(1) contrast(.22) brightness(1.42); opacity: .5; }
+/* stat banner with a quote: full-height line, slab quote mark in a break at its top, speaker + title on their own lines */
+.cs-band.has-q { align-items: stretch; gap: 48px; padding-top: 40px; }
+.cs-band.has-q > b { align-self: center; }
+.cs-band-q { position: relative; margin: 0; padding: 4px 0 4px 44px; border-left: 2px solid var(--navy); }
+.cs-band-q .cs-qmark { position: absolute; left: -13px; top: -8px; width: 24px; height: 22px; padding: 8px 0; box-sizing: content-box; background: var(--cream); color: var(--navy); }
+.cs-band-q blockquote { margin: 0 0 20px; font-size: 19px; line-height: 1.6; color: var(--navy); text-wrap: pretty; }
+.cs-band-q figcaption { font-size: 15px; line-height: 1.5; color: color-mix(in srgb, var(--navy) 70%, transparent); }
+@media (max-width: 900px) { .cs-band.has-q { flex-direction: column; gap: 28px; } .cs-band.has-q > b { align-self: flex-start; } }
+.cs-band-q figcaption { color: var(--navy); font-size: 16px; }
+.cs-qcard .cs-qmark, .cs-band-q .cs-qmark { width: 26px; height: 24px; left: -14px; }
+.cs-qcard .cs-qmark svg, .cs-qmark { color: var(--navy); }
