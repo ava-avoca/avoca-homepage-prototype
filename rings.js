@@ -85,6 +85,7 @@
     `<div class="rg-li" data-i="${i}" tabindex="0"><div class="rg-li-head"><b>${String(i + 1).padStart(2, "0")}</b><h3>${t}</h3></div>` +
     `<div class="rg-box"><div><div class="rg-box-in">${rows.map(([ic, l]) => `<div class="rg-ab"><span class="ic">${PH(IC[ic])}</span><span>${l}</span></div>`).join("")}</div></div></div></div>`).join("");
   let act = null;
+  const RING_OF = ["blue", "navy", "orange"]; // statement → ring (outer three)
   // centre the list on the rings at its open height (one box is always open once settled). Measured from the closed
   // height + one box, so switching between statements never shifts the list under the cursor.
   const anchor = () => {
@@ -98,6 +99,7 @@
     act = i;
     list.classList.toggle("has-act", i != null);
     list.querySelectorAll(".rg-li").forEach((li) => li.classList.toggle("act", li.dataset.i === String(i)));
+    if (settled && i != null) setHot(RING_OF[i], true); // light the matching ring
   }
   list.addEventListener("mouseover", (e) => { const li = e.target.closest(".rg-li"); if (li) setAct(li.dataset.i); });
   list.addEventListener("mouseleave", () => setAct(settled ? "0" : null)); // rest state: 01 open, matching the blue ring
@@ -111,22 +113,22 @@
   logo.className = "rg-logo"; logo.src = "assets/avoca-spin-navy.svg"; logo.alt = "";
   mount.append(logo, list);
   let hot = null;
-  function setHot(r) {
+  function setHot(r, fromList) {
+    if (!fromList && settled) { const i = RING_OF.indexOf(r), want = i >= 0 ? String(i) : null; if (want !== act) setAct(want); } // ring hover → its statement (gold has none: all close)
     if (r === hot) return;
     hot = r; R.focusRing(r);
     R.setCard(r ? CARDS[r] : null, r || "blue");
     mount.style.cursor = r ? "pointer" : "";
   }
-  // blue stays the default until another ring is hovered; only after that does hovering out show all rings together
+  // rest state is blue + statement 01; hovering a ring or a statement lights the pair
   let touched = false;
-  const rest = () => (touched ? null : "blue");
+  const rest = () => "blue";
   mount.addEventListener("mousemove", (e) => {
-    if (step !== 1 || R.isPlaying() || !settled) return;
+    if (step !== 1 || R.isPlaying() || !settled || e.target.closest(".rg-list")) return; // the list drives its own ring
     const r = R.ringAt(e.clientX, e.clientY);
-    if (r && r !== "blue") touched = true;
-    setHot(r || rest());
+    if (r) setHot(r);
   });
-  mount.addEventListener("mouseleave", () => { if (settled) setHot(rest()); });
+  mount.addEventListener("mouseleave", () => { if (settled) { setHot(rest()); setAct("0"); } });
   addEventListener("avoca:pause", (e) => {
     if (e.detail) { sec.dataset.was = R.isPlaying() ? "1" : ""; R.pause(); } else if (sec.dataset.was) R.play();
   });
