@@ -1118,7 +1118,20 @@ body[data-hero="b-slot"] .hero-b { display: block; position: absolute; right: -1
 .rg-points .rg-li-head b { flex: none; font-weight: 500; font-size: var(--fs-sm); color: var(--blue); font-variant-numeric: tabular-nums; }
 .rg-points .rg-li h3 { line-height: 1.35; }
 /* list sits inside the ring stage: right of the rings, vertically centred on them */
-#ringsMount .rg-list { left: 62%; right: auto; top: 50%; translate: 0 -50%; width: min(340px, 36%); gap: 22px; }
+#ringsMount .rg-list { left: 62%; right: auto; top: 50%; translate: 0 -50%; width: min(360px, 36%); gap: 22px; }
+.rg-list.in { pointer-events: auto; }
+.rg-points .rg-li { opacity: 1; cursor: default; outline: none; transition: opacity .35s var(--ease-io); }
+.rg-points.has-act .rg-li:not(.act) { opacity: .4; }
+/* key-abilities box: opens under the active statement */
+.rg-box { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease-out); }
+.rg-box > div { overflow: hidden; min-height: 0; }
+.rg-li.act .rg-box { grid-template-rows: 1fr; }
+.rg-box-in { margin-top: 14px; padding: 10px 16px; background: color-mix(in srgb, var(--navy) 6%, var(--cream)); display: grid;
+  opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .45s var(--ease-out); }
+.rg-li.act .rg-box-in { opacity: 1; transform: none; transition-delay: .08s; }
+.rg-ab { display: flex; align-items: center; gap: 12px; height: 38px; font-size: 15px; color: color-mix(in srgb, var(--navy) 55%, transparent); }
+.rg-ab:first-child { color: var(--navy); }
+.rg-ab .ic { width: 18px; height: 18px; flex: none; display: grid; place-items: center; } .rg-ab .ic svg { width: 18px; height: 18px; }
 .rg-logo { position: absolute; left: 30%; top: 50%; width: 8%; max-width: 88px; translate: -50% -50%; opacity: 0; pointer-events: none;
   transition: opacity .8s ease; animation: rgSpin 14s linear infinite; }
 .rg-logo.in { opacity: .5; }
