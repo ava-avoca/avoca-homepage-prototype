@@ -213,7 +213,13 @@
       if (matchMedia("(max-width: 900px)").matches) return;
       const over = stick.getBoundingClientRect().top + 40 - rule.getBoundingClientRect().top;
       if (over > 0) rule.style.marginTop = parseFloat(getComputedStyle(rule).marginTop) + over + "px";
-      const d = rule.getBoundingClientRect().top - stick.getBoundingClientRect().top + 72;
+      // the article starts as far below the divider as it sits in from the left rail (equal top / side spacing)
+      const art = document.getElementById("csBody"), mainEl = story.querySelector(".cs-main");
+      art.style.marginTop = "";
+      const gapX = art.getBoundingClientRect().left - mainEl.getBoundingClientRect().left;
+      const gapY = art.getBoundingClientRect().top - rule.getBoundingClientRect().top;
+      art.style.marginTop = parseFloat(getComputedStyle(art).marginTop) + (gapX - gapY) + "px";
+      const d = art.getBoundingClientRect().top - stick.getBoundingClientRect().top;
       stick.style.marginTop = Math.max(0, d) + "px";
     };
     addEventListener("load", align); addEventListener("resize", align); align();
