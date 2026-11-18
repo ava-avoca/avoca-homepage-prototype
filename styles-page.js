@@ -42,7 +42,7 @@
     { id: "font", label: "Fonts", icon: "Ag", items: () => inGroup(/families|scale/).filter((t) => !t.name.startsWith("--fs-")) },
     { id: "space", label: "Spacing", icon: "↔", items: () => inGroup(/^Space/) },
     { id: "layout", label: "Layout", icon: "▥", items: () => inGroup(/^Layout/) },
-    { id: "effects", label: "Effects", icon: "◫", items: () => inGroup(/^Shape/) },
+    { id: "effects", label: "Effects", icon: "◫", items: () => inGroup(/^Shape/).filter((t) => t.name !== "--shadow-hard") }, // shadow-hard is derived from shadow-offset
     { id: "motion", label: "Motion", icon: "∿", items: () => inGroup(/^Motion/) },
     { id: "comp", label: "Components", icon: "❖", items: () => [] },
   ];
@@ -54,7 +54,7 @@
   const cur = (n) => edits[n] ?? tokens[n]?.def ?? "";
   const live = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || cur(n);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const short = (n) => n.replace(/^--/, "");
+  const short = (n) => (n === "--shadow-offset" ? "shadow" : n.replace(/^--/, ""));
   const alias = (n) => (cur(n).match(/^var\((--[\w-]+)\)$/) || [])[1];
   const probe = document.createElement("i"); probe.style.display = "none"; document.body.appendChild(probe);
   function rgba(v) { probe.style.color = ""; probe.style.color = v; const m = getComputedStyle(probe).color.match(/[\d.]+/g) || [0, 0, 0]; return { r: +m[0], g: +m[1], b: +m[2], a: m[3] == null ? 1 : +m[3] }; }
@@ -150,7 +150,8 @@
   function effectsCanvas(items) {
     return `<div class="sg-sec">Effects</div><div class="sg-grid fx">${items.map((t) => {
       const pv = t.name === "--stripes" ? `<span class="sg-fx-stripe"></span>` : t.name === "--radius" ? `<span class="sg-fx-box" style="border-radius:var(--radius)"></span>` : `<span class="sg-fx-box" style="box-shadow:var(--shadow-hard)"></span>`;
-      return card(t, `<span class="sg-fx">${pv}</span><span class="sg-cap">${meta(t, esc(t.note || cur(t.name)))}</span>`);
+      const val = t.name === "--shadow-offset" ? `${pxv(t.name)}px offset · no blur · navy` : t.name === "--stripes" ? "amber · orange · navy · blue, equal bands" : esc(t.note || cur(t.name));
+      return card(t, `<span class="sg-fx">${pv}</span><span class="sg-cap">${meta(t, val)}</span>`);
     }).join("")}</div>`;
   }
   function curve(v) {
