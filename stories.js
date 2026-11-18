@@ -41,7 +41,7 @@
   root.querySelector(".st-tiles").innerHTML = STORIES.map((s, i) => {
     const [p, l] = TILE[s.slug] || ["", s.logo];
     return `<button class="st-tile" data-i="${i}" aria-label="${s.name}">
-      ${p ? `<img loading="lazy" decoding="async" class="st-face" src="${A}${p}-portrait.webp" alt="">` : ""}
+      ${s.loopMux ? `<img loading="lazy" decoding="async" class="st-photo" src="https://image.mux.com/${s.loopMux}/thumbnail.webp?time=3&width=480" alt="">` : ""}
       <span class="st-lbox">${s.slug === "brody-pennell" ? `<img loading="lazy" decoding="async" class="st-lg st-lg-dark" src="${A}brody-dark.svg" alt="${s.name}"><img loading="lazy" decoding="async" class="st-lg st-lg-white" src="${A}brody-light.svg" alt="">` : `<img loading="lazy" decoding="async" class="st-lg" src="${A}${l}" alt="${s.name}">`}</span>
     </button>`;
   }).join("");

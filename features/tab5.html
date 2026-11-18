@@ -16,8 +16,8 @@ padding-bottom: env(safe-area-inset-bottom, 0px);
 --ground: #F8F6F2; --ink: #0D204F; --muted: #5B6478; --line: #E2DDD4; --blue: #0072CE;
 --stage: #E9E6E1; --chipgrey: #F3F3EF; --body: rgba(30,41,59,.65);
 --pos: #0072CE;  --pos-bg: rgba(0,114,206,.12);
---neg: #F35920;  --neg-bg: rgba(243,89,32,.15);
---amb: #F59E0B;  --amb-text: #B45309; --amb-bg: rgba(245,158,11,.15);
+--neg: #0B4A9E;  --neg-bg: rgba(11,74,158,.15);
+--amb: #7FBCF0;  --amb-text: #B45309; --amb-bg: rgba(127,188,240,.15);
 }
 html { scroll-padding-top: env(safe-area-inset-top, 0px); }
 * { box-sizing: border-box; }
@@ -216,10 +216,10 @@ if (AVATAR_SRC) { const im = document.createElement('img'); im.alt = ''; im.src 
 const ARW = '<svg viewBox="0 0 7.13 9.51" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.57 9V1.1M.8 3.8 3.57 1.05 6.33 3.8"/></svg>';
 const SPK = op => `<svg viewBox="0 0 16 17" fill="#0D204F" fill-opacity="${op}" aria-hidden="true"><path d="M5.8 4.8Q7.3 8.7 11.2 10.2Q7.3 11.7 5.8 15.6Q4.3 11.7 .4 10.2Q4.3 8.7 5.8 4.8Z"/><path d="M12.4 1Q13.25 3.15 15.4 4Q13.25 4.85 12.4 7Q11.55 4.85 9.4 4Q11.55 3.15 12.4 1Z"/><path d="M12.8 10.8Q13.47 12.53 15.2 13.2Q13.47 13.87 12.8 15.6Q12.13 13.87 10.4 13.2Q12.13 12.53 12.8 10.8Z"/></svg>`;
 const REGIONS = [
-{ t: 'Austin is underperforming',      v: 63,   vd: 0, d: 23,  dd: 0, cls: 'neg', fill: '#F35920', sp: .5 },
+{ t: 'Austin is underperforming',      v: 63,   vd: 0, d: 23,  dd: 0, cls: 'neg', fill: '#0B4A9E', sp: .5 },
 { t: 'Georgetown is a high performer', v: 92,   vd: 0, d: 12,  dd: 0, cls: 'pos', fill: '#0072CE', sp: .5 },
 { t: 'San Marcos is trending up',      v: 86.5, vd: 1, d: 5,   dd: 0, cls: 'pos', fill: '#0072CE', sp: .3 },
-{ t: 'Kyle has stagnated',             v: 85,   vd: 0, d: .5,  dd: 1, cls: 'amb', fill: '#F59E0B', sp: .3 },
+{ t: 'Kyle has stagnated',             v: 85,   vd: 0, d: .5,  dd: 1, cls: 'amb', fill: '#7FBCF0', sp: .3 },
 ];
 const s2 = $('s2');
 const cards = REGIONS.map((r, i) => {

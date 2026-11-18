@@ -127,7 +127,9 @@
     // anyone else gets a greyed-out skeleton of it (Brody's when the company has no portrait yet) until their photo exists.
     const PERSON = { brody: "Lawrence Castillo", sila: "Keith Chisholm", genzryan: "Autumn Brekke", hlbowman: "Bryan Enders", lodi: "Sam Sciotto" };
     const pkey = PORTRAIT[c.name] || "brody";
-    const faceImg = (speaker) => {
+    // A New Era: no illustrated portraits — every quote card shows the company's real photo (Sanity)
+    const faceImg = () => `<img class="cs-qface cs-qphoto" src="${img(c.thumb || c.hero, 700)}" alt="">`;
+    const faceImgRetro = (speaker) => {
       const real = PORTRAIT[c.name] && speaker && new RegExp(PERSON[pkey].split(" ").pop(), "i").test(speaker);
       return `<img class="cs-qface${real ? "" : " skel"}" src="assets/customers/${pkey}-portrait.webp" alt="${real ? esc(PERSON[pkey]) : ""}">`;
     };

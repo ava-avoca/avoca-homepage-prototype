@@ -250,7 +250,7 @@ body.cms { background: var(--cream); color: var(--navy); }
 .cs-band > i { width: 2px; height: 40px; background: color-mix(in srgb, var(--navy) 30%, transparent); flex: none; }
 .cs-band > span { font-size: 18px; line-height: 1.5; color: var(--navy); }
 .cs-band-stripes { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; display: flex; flex-direction: column; }
-.cs-band-stripes i { flex: 1; } .cs-band-stripes i:nth-child(1) { background: var(--amber); } .cs-band-stripes i:nth-child(2) { background: var(--orange); } .cs-band-stripes i:nth-child(3) { background: var(--navy); } .cs-band-stripes i:nth-child(4) { background: var(--blue); }
+.cs-band-stripes i { flex: 1; } .cs-band-stripes i:nth-child(1) { background: var(--ombre-1); } .cs-band-stripes i:nth-child(2) { background: var(--blue); } .cs-band-stripes i:nth-child(3) { background: var(--ombre-3); } .cs-band-stripes i:nth-child(4) { background: var(--navy); }
 .hero.hero-slim { background: var(--navy); }
 /* story page: sidebar edge lines up with the nav logo (nav spans min(1349px, 100vw - 64px)), freeing room for the article */
 .cms-story .cs-top > .cms-wrap { width: min(1349px, calc(100vw - 64px)); }
@@ -317,7 +317,7 @@ body.cms { background: var(--cream); color: var(--navy); }
 .cs-qcard .cs-qmark { left: -13px; top: 40px; width: 24px; height: 22px; padding: 8px 0; box-sizing: content-box; background: var(--cream-2); display: grid; place-items: center; }
 .cs-qcard .cs-qmark svg { width: 20px; height: 18px; display: block; }
 .cs-qtext { padding-left: 52px; }
-.cs-qcard mark { background: linear-gradient(var(--amber), var(--amber)) no-repeat 0 0 / 0% 100%; color: var(--navy); transition: background-size .9s cubic-bezier(.65,0,.35,1), color .4s ease .35s; }
+.cs-qcard mark { background: linear-gradient(var(--blue), var(--blue)) no-repeat 0 0 / 0% 100%; color: var(--navy); transition: background-size .9s cubic-bezier(.65,0,.35,1), color .4s ease .35s; }
 .cs-qcard.in mark { background-size: 100% 100%; color: #fff; }
 .cs-qcard.in mark:nth-of-type(2) { transition-delay: .5s, .85s; }
 @media (prefers-reduced-motion: reduce) { .cs-qcard mark { transition: none; background-size: 100% 100%; color: #fff; } }
@@ -487,3 +487,10 @@ html.vx-lock { overflow: hidden; }
 .hero.hero-slim { height: auto; padding-bottom: 72px; }
 .nav.float { transition: transform .45s cubic-bezier(.16,1,.3,1); }
 @media (max-width: 760px) { .hero-slim .banner { display: none; } }
+
+/* A New Era: highlights in brand blue */
+.cs-qcard.in mark { color: #fff; }
+/* A New Era: quote cards carry a real photo panel (no cutout illustration) */
+.cs-qcard { grid-template-columns: 1fr 34%; box-shadow: none; }
+.cs-qface.cs-qphoto { position: static; width: 100%; height: 100%; min-height: 250px; object-fit: cover; scale: none !important; filter: none !important; opacity: 1 !important; border-left: 2px solid var(--navy); }
+@media (max-width: 900px) { .cms-story .cs-qface.cs-qphoto { display: block; min-height: 180px; border-left: 0; border-top: 2px solid var(--navy); } }

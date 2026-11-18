@@ -163,10 +163,10 @@ img { display: block; }
 .customers { position: relative; height: 939px; background: var(--cream); overflow: hidden; }
 .stripes { position: absolute; top: 0; left: 0; right: 0; height: calc(var(--stripe) * 4); display: flex; flex-direction: column; }
 .stripes i { flex: 1; }
-.stripes i:nth-child(1) { background: var(--amber); }
-.stripes i:nth-child(2) { background: var(--orange); }
-.stripes i:nth-child(3) { background: var(--navy); }
-.stripes i:nth-child(4) { background: var(--blue); }
+.stripes i:nth-child(1) { background: var(--ombre-1); }
+.stripes i:nth-child(2) { background: var(--blue); }
+.stripes i:nth-child(3) { background: var(--ombre-3); }
+.stripes i:nth-child(4) { background: var(--navy); }
 
 .cust-wrap {
   position: absolute; top: 134px; left: 50%; transform: translateX(-50%);
@@ -181,7 +181,7 @@ img { display: block; }
 .feature-logo { position: absolute; left: 43px; top: 47.5px; width: 92px; height: 90px; object-fit: cover; }
 .feature-stat { position: absolute; left: 43px; bottom: 62.5px; width: 169px; display: flex; flex-direction: column; gap: 12px; font-size: 16px; font-weight: 500; }
 .big { font-family: var(--font-num); font-size: var(--fs-stat); line-height: normal; }
-.feature-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; background: #fb8102; }
+.feature-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; background: var(--blue); }
 
 .grid { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(3, 1fr); gap: 2px; }
 .cell { position: relative; background: var(--tile); display: grid; place-items: center; transition: background .25s; }
@@ -1321,3 +1321,53 @@ html.js .cust-row .feature, html.js .cust-row .grid > .cell { opacity: 0; }
 html.js .cust-row.reveal.in .pop { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { html.js .cust-row .feature, html.js .cust-row .grid > .cell { opacity: 1; } }
 @media (min-width: 761px) { .cust-row .feature .big { font-size: calc(var(--fs-stat) * 1.12); } } /* featured 16.4x: hero number of the grid (65px) */
+
+/* ================= A New Era: Legora-style masthead ================= */
+.era-hero, .era-logos { display: none; }
+body[data-era="new"] .hero { height: min(100vh, 1040px); min-height: 680px; background: var(--navy); }
+body[data-era="new"] .hero > .sky, body[data-era="new"] .hero > .cardboard, body[data-era="new"] .hero > .blue-overlay,
+body[data-era="new"] .hero .hero-copy, body[data-era="new"] .hero .pillars, body[data-era="new"] .hero .visual, body[data-era="new"] .hero > .stripes { display: none !important; }
+body[data-era="new"] .era-hero { display: block; position: absolute; inset: 0; z-index: 1; }
+.era-media, .era-media video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.era-media video { object-fit: cover; filter: saturate(.75) contrast(1.02); }
+.era-shade { position: absolute; inset: 0; background:
+  linear-gradient(to bottom, color-mix(in srgb, var(--navy) 55%, transparent) 0%, transparent 20%, transparent 42%, color-mix(in srgb, var(--navy) 88%, transparent) 100%); }
+.era-copy { position: absolute; left: 0; right: 0; bottom: clamp(56px, 8vh, 96px); display: grid; justify-items: center; gap: 22px; padding: 0 24px; text-align: center; color: #fff; }
+.era-h1 { margin: 0; font-family: var(--font-sans); font-weight: 500; font-size: clamp(40px, 4.2vw, 68px); line-height: 1.05; letter-spacing: -.025em; text-transform: none; }
+.era-sub { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; justify-content: center; }
+.era-sub p { margin: 0; font-size: 18px; color: rgba(255,255,255,.85); }
+.era-cta { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 6px 0 16px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 15px; text-decoration: none; transition: background-color .2s ease; }
+.era-cta span { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--blue); }
+.era-cta svg { width: 14px; height: 14px; }
+.era-cta:hover { background: color-mix(in srgb, var(--blue) 85%, #fff); }
+/* nav sits on the footage: no rails, calm */
+body[data-era="new"] .hero .hero-inner { z-index: 3; }
+/* trusted-by logo bar */
+body[data-era="new"] .era-logos { display: flex; align-items: center; gap: 32px; padding: 22px max(24px, calc((100vw - 1488px) / 2)); background: var(--cream-2); border-bottom: 1px solid var(--rule); overflow: hidden; }
+.era-logos-label { flex: none; font-size: 13px; color: color-mix(in srgb, var(--navy) 55%, transparent); }
+.era-marquee { flex: 1; overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+.era-track { display: flex; align-items: center; gap: 64px; width: max-content; animation: eraMarquee 40s linear infinite; }
+.era-track img { height: 26px; width: auto; filter: grayscale(1); opacity: .55; }
+@keyframes eraMarquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .era-track { animation: none; } }
+@media (max-width: 760px) { body[data-era="new"] .hero { height: 88svh; min-height: 560px; } .era-sub p { font-size: 16px; } body[data-era="new"] .era-logos { flex-direction: column; align-items: flex-start; gap: 12px; } }
+body[data-era="new"] .ab-toggle { display: none !important; } /* retro masthead/background variants live on the Retro branch */
+/* A New Era: story tiles use real footage thumbnails (no illustrated portraits) */
+.st-tile .st-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85); transition: transform .6s cubic-bezier(.16,1,.3,1), opacity .4s ease; }
+.st-tile .st-photo + .st-lbox, .st-tile:has(.st-photo)::after { position: relative; }
+.st-tile:has(.st-photo)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in srgb, var(--navy) 70%, transparent), transparent 60%); }
+.st-tile:has(.st-photo) .st-lbox { position: absolute; z-index: 2; left: 14px; bottom: 12px; top: auto; right: auto; }
+.st-tile:has(.st-photo) .st-lbox img { filter: brightness(0) invert(1) !important; opacity: .95 !important; }
+.st-tile:has(.st-photo) .st-lg-dark { display: none; }
+.st-tile:hover .st-photo { transform: scale(1.04); }
+.st-tile.on:has(.st-photo)::after { background: color-mix(in srgb, var(--navy) 55%, transparent); }
+/* A New Era: feature tile is a real photo with a navy wash (no cardboard texture, no illustration) */
+.cust-row .feature-texture { display: none; }
+.cust-row .feature-photo { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; filter: saturate(.8); }
+.cust-row .feature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, color-mix(in srgb, var(--navy) 35%, transparent) 0%, color-mix(in srgb, var(--navy) 85%, transparent) 100%); }
+.cust-row .feature > :not(.feature-photo):not(.feature-texture) { z-index: 1; }
+.cust-row .feature-logo { filter: none; }
+/* A New Era: closing CTA on a clean navy → blue ombre (no sky, no cardboard grain) */
+body[data-era="new"] .cta > .sky, body[data-era="new"] .cta > .cardboard, body[data-era="new"] .cta > .blue-overlay { display: none !important; }
+body[data-era="new"] .cta { background: linear-gradient(160deg, var(--navy) 0%, var(--ombre-3) 55%, var(--blue) 100%); }
+body[data-era="new"] .grain::before, body[data-era="new"] .grain::after { display: none; }

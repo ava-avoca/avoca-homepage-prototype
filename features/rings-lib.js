@@ -17,7 +17,7 @@
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
 
-  var COLORS = { gold: '#F59E0B', orange: '#F35920', navy: '#0D142F', blue: '#0072CE' };
+  var COLORS = { gold: '#7FBCF0', orange: '#0B4A9E', navy: '#0D204F', blue: '#0072CE' }; // A New Era ombre: gold = light blue, orange = deep blue
   var TINT = 0.4; // tint = 40% opacity of the main colour
   var BORDER = '#F8F6F2'; // node border = the page background colour
   // Label icons (24px line icons, drawn in white on a blue tile).
@@ -55,7 +55,8 @@
   };
   var ORDERS = { // outer → inner
     brand:  ['gold', 'orange', 'navy', 'blue'],
-    frames: ['blue', 'navy', 'orange', 'gold']
+    frames: ['blue', 'navy', 'orange', 'gold'],
+    ombre:  ['gold', 'blue', 'orange', 'navy']  // outer → inner: light blue, brand blue, deep blue, navy
   };
   var DEFAULT_LABELS = ['AI CSR', 'Outbound Campaigns', 'AI CSR Coaching', 'Speed to Lead',
     'AI CSR Coaching', 'Direct Mail', 'Outbound Messaging', 'Web Chat'];
