@@ -462,3 +462,9 @@ html.vx-lock { overflow: hidden; }
 @media (min-width: 901px) {
   .cms-story .cs-main { border-image: linear-gradient(to bottom, var(--rule) calc(100% - 180px), transparent) 1; }
 }
+/* tags sit close together; the × only takes space while hovered */
+.mc-tag, .mc-tag.on { padding: 0 10px; gap: 7px; transition: color .2s, border-color .2s, background-color .2s, padding .25s ease; }
+.mc-tag .mc-x { visibility: visible; width: 0; margin-left: -7px; overflow: hidden; opacity: 0; transition: width .25s ease, margin .25s ease, opacity .2s ease; }
+.mc-tag:hover, .mc-tag:focus-visible { padding-right: 4px; }
+.mc-tag:hover .mc-x, .mc-tag:focus-visible .mc-x { width: 28px; margin-left: 0; opacity: 1; }
+.mc-card .ch-card-tags { display: none; } /* More Stories cards: no product tags */
