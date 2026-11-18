@@ -19,7 +19,7 @@
   let chaos = null;
   const R = AvocaRings.mount(document.getElementById("ringsMount"), {
     intro: window.AVOCA_INTRO, transparent: true, autoplay: false, ringX: -300,
-    onTick: (t, total) => { setHead(t >= FLIP ? 1 : 0); if (t >= total - 1300 && step === 1 && !settled) { settled = true; mount.classList.remove("rg-building"); list.classList.add("in"); setHot("blue"); } },
+    onTick: (t, total) => { setHead(t >= FLIP ? 1 : 0); if (t >= total - 1300 && step === 1 && !settled) { settled = true; mount.classList.remove("rg-building"); list.classList.add("in"); logo.classList.add("in"); setHot("blue"); } },
   });
   // soft card shadow on each UI piece
   (() => {
@@ -35,7 +35,7 @@
   function setStep(s) {
     if (s === step) return;
     step = s;
-    if (s !== 1) { list.classList.remove("in"); mount.classList.remove("rg-building"); setHot(null); settled = false; touched = false; }
+    if (s !== 1) { list.classList.remove("in"); logo.classList.remove("in"); mount.classList.remove("rg-building"); setHot(null); settled = false; touched = false; }
     if (s === 1) { R.play(FRAME1); mount.classList.add("rg-building"); R.focusRing("none"); } // everything builds dimmed; blue rises to full when it becomes the default
     else { R.pause(); R.seek(FRAME1); }
   }
@@ -74,14 +74,18 @@
   const POINTS = [
     "A place for all of your team to work from.",
     "A single source of truth from a data and analytics perspective.",
-    "A single source of truth",
+    "A single source of truth.",
   ];
   const list = document.createElement("aside");
   list.className = "rg-list rg-points";
   list.innerHTML = POINTS.map((t, i) =>
     `<div class="rg-li on"><div class="rg-li-head"><b>${String(i + 1).padStart(2, "0")}</b><h3>${t}</h3></div></div>`).join("");
-  sec.querySelector(".rg-sticky").appendChild(list);
   const mount = document.getElementById("ringsMount");
+  // the list and a spinning Avoca mark live inside the ring stage, so both stay locked to the rings' centre line
+  // (finale ring centre = 30% across, 50% down the stage; see ringX)
+  const logo = document.createElement("img");
+  logo.className = "rg-logo"; logo.src = "assets/avoca-spin-navy.svg"; logo.alt = "";
+  mount.append(logo, list);
   let hot = null;
   function setHot(r) {
     if (r === hot) return;
