@@ -1312,3 +1312,4 @@ body[data-platform="old"] #avo { display: none; }
   #avo .avo-wheel .avo-lbl { font-size: 10px; letter-spacing: .06em; }
   /* old rings: the desktop finale sits left of centre (ringX) for the list; on phones centre the rings and let them fill the width */
 }
+.ab-toggle:not(.ab-plat) { bottom: 52px; } .ab-plat { bottom: 16px; } /* Masthead toggle above Platform */
