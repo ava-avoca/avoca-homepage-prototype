@@ -85,8 +85,14 @@
     `<div class="rg-li" data-i="${i}" tabindex="0"><div class="rg-li-head"><b>${String(i + 1).padStart(2, "0")}</b><h3>${t}</h3></div>` +
     `<div class="rg-box"><div><div class="rg-box-in">${rows.map(([ic, l]) => `<div class="rg-ab"><span class="ic">${PH(IC[ic])}</span><span>${l}</span></div>`).join("")}</div></div></div></div>`).join("");
   let act = null;
-  // centre the list on the rings using its closed height, so opening a box grows downward instead of shifting items
-  const anchor = () => { if (act == null && list.offsetHeight) list.style.translate = `0 ${-list.offsetHeight / 2}px`; };
+  // centre the list on the rings at its open height (one box is always open once settled). Measured from the closed
+  // height + one box, so switching between statements never shifts the list under the cursor.
+  const anchor = () => {
+    const box = list.querySelector(".rg-box-in"); if (!list.offsetHeight || !box) return;
+    const closed = [...list.children].reduce((h, li) => h + li.querySelector(".rg-li-head").offsetHeight, 0) + 22 * (list.children.length - 1);
+    const open = closed + box.offsetHeight + parseFloat(getComputedStyle(box).marginTop);
+    list.style.translate = `0 ${-open / 2}px`;
+  };
   addEventListener("resize", anchor);
   function setAct(i) {
     act = i;
