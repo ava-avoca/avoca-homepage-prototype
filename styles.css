@@ -1,5 +1,5 @@
 @import url("tokens.css?v=4");
-@import url("visual.css?v=1794970400");
+@import url("visual.css?v=1794970500");
 :root { color-scheme: light; } /* all tokens live in tokens.css */
 
 * { box-sizing: border-box; }
