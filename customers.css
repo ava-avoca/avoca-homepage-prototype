@@ -478,3 +478,4 @@ html.vx-lock { overflow: hidden; }
 .cms-story .cs-title { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; text-wrap: wrap;
   font-size: clamp(40px, 3.8vw, 60px); line-height: .95; letter-spacing: -.005em; margin-bottom: 40px; }
 @media (max-width: 900px) { .cms-story .cs-title { font-size: 40px; line-height: .98; } }
+.mc-card:hover, .mc-card:focus-within { box-shadow: none; } /* never a hover drop shadow on this site */
