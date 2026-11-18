@@ -1,4 +1,6 @@
-/* styles.html: renders tokens.css as a living style guide and lets you edit any token.
+/* styles.html: a Figma/Framer-style variables browser for tokens.css.
+ * Left: collections. Center: visual canvas (swatches, text styles, spacing, layout, effects, motion).
+ * Right: inspector for the selected variable (color picker + alpha, drag-to-scrub numbers).
  * Edits apply to every page in this browser (tokens-live.js) and export as CSS to paste into tokens.css. */
 (async () => {
   const root = document.getElementById("sgRoot");
@@ -6,116 +8,271 @@
   const KEY = window.avocaTokens?.KEY || "avoca-tokens";
   const src = await fetch("tokens.css?" + Date.now()).then((r) => r.text());
 
-  // ---- parse tokens.css into groups: "/* ---------- Group: name ---------- */" then "--x: value; /* note */"
-  const groups = []; let g = null;
+  // ---------- parse tokens.css ----------
+  const tokens = {}; let group = "";
   src.split("\n").forEach((line) => {
     const h = line.match(/\/\*\s*-+\s*(.+?)\s*-+\s*\*\//);
-    if (h) { g = { name: h[1], tokens: [] }; groups.push(g); return; }
-    if (!g) return;
+    if (h) { group = h[1]; return; }
+    if (!group) return;
     const note = (line.match(/\/\*\s*(.+?)\s*\*\//) || [])[1] || "";
-    for (const m of line.replace(/\/\*.*?\*\//g, "").matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) g.tokens.push({ name: m[1], def: m[2].trim(), note });
+    for (const m of line.replace(/\/\*.*?\*\//g, "").matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g))
+      tokens[m[1]] = { name: m[1], def: m[2].trim(), note, group };
   });
+  const T = Object.values(tokens);
+  const inGroup = (re) => T.filter((t) => re.test(t.group));
 
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } };
-  let edits = load();
-  const cur = (t) => edits[t.name] ?? t.def;
+  // composite text styles (Figma "text styles") built from the type tokens
+  const TEXT = [
+    { id: "Display / H1", fam: "--font-display", size: "--fs-h1", lh: "--lh-display", ls: "--ls-display", upper: 1, use: "Homepage hero", sample: "Growth lives in every call" },
+    { id: "Display / Page H1", fam: "--font-display", size: "--fs-h1-page", lh: "--lh-display", ls: "--ls-display", upper: 1, use: "Customers page", sample: "Our customers, their words" },
+    { id: "Heading / Article H1", fam: "--font-sans", size: "--fs-h1-article", lh: "--lh-heading", ls: "--ls-heading", use: "Story titles", sample: "How Viking Pest covered every after-hours call" },
+    { id: "Heading / H2", fam: "--font-sans", size: "--fs-h2", lh: "--lh-heading", ls: "--ls-heading", use: "Section headings", sample: "The AI partner for every trade" },
+    { id: "Heading / H3", fam: "--font-sans", size: "--fs-h3", lh: "--lh-heading", ls: "--ls-heading", use: "Feature titles, story H2s", sample: "Answer every call" },
+    { id: "Heading / H4", fam: "--font-sans", size: "--fs-h4", lh: "--lh-heading", ls: "--ls-heading", use: "Card titles", sample: "Speed to Lead" },
+    { id: "Heading / H5", fam: "--font-sans", size: "--fs-h5", lh: "--lh-heading", ls: "--ls-heading", use: "List + detail titles", sample: "AI CSR" },
+    { id: "Body / Large", fam: "--font-sans", size: "--fs-body-lg", lh: "--lh-body", use: "Intros", sample: "Answer every call, follow up on every lead and fill the board." },
+    { id: "Body / Default", fam: "--font-sans", size: "--fs-body", lh: "--lh-body", use: "Paragraphs", sample: "Answer every call, follow up on every lead and fill the board." },
+    { id: "Body / Small", fam: "--font-sans", size: "--fs-sm", lh: "--lh-body", use: "Meta, labels", sample: "Answer every call, follow up on every lead and fill the board." },
+    { id: "Body / Caption", fam: "--font-sans", size: "--fs-xs", lh: "--lh-body", use: "Eyebrows, captions", sample: "ANSWER EVERY CALL · FILL THE BOARD" },
+    { id: "Number / Stat", fam: "--font-num", size: "--fs-stat", lh: "--lh-heading", ls: "--ls-display", use: "Big numbers", sample: "$8,495" },
+  ];
+  const COLLECTIONS = [
+    { id: "color", label: "Color", icon: "◐", items: () => inGroup(/^Color/) },
+    { id: "type", label: "Typography", icon: "Aa", items: () => TEXT },
+    { id: "font", label: "Fonts", icon: "Ag", items: () => inGroup(/families|scale/).filter((t) => !t.name.startsWith("--fs-")) },
+    { id: "space", label: "Spacing", icon: "↔", items: () => inGroup(/^Space/) },
+    { id: "layout", label: "Layout", icon: "▥", items: () => inGroup(/^Layout/) },
+    { id: "effects", label: "Effects", icon: "◫", items: () => inGroup(/^Shape/) },
+    { id: "motion", label: "Motion", icon: "∿", items: () => inGroup(/^Motion/) },
+    { id: "comp", label: "Components", icon: "❖", items: () => [] },
+  ];
+
+  // ---------- state ----------
+  let edits = {}; try { edits = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  let col = (location.hash.slice(1) && COLLECTIONS.find((c) => c.id === location.hash.slice(1))?.id) || "color";
+  let sel = null, view = "grid", q = "";
+  const cur = (n) => edits[n] ?? tokens[n]?.def ?? "";
+  const live = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || cur(n);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const isHex = (v) => /^#[0-9a-f]{6}$/i.test(v);
+  const short = (n) => n.replace(/^--/, "");
+  const alias = (n) => (cur(n).match(/^var\((--[\w-]+)\)$/) || [])[1];
+  const probe = document.createElement("i"); probe.style.display = "none"; document.body.appendChild(probe);
+  function rgba(v) { probe.style.color = ""; probe.style.color = v; const m = getComputedStyle(probe).color.match(/[\d.]+/g) || [0, 0, 0]; return { r: +m[0], g: +m[1], b: +m[2], a: m[3] == null ? 1 : +m[3] }; }
+  const hex = ({ r, g, b }) => "#" + [r, g, b].map((x) => Math.round(x).toString(16).padStart(2, "0")).join("");
+  const colorLabel = (v) => { const c = rgba(v); return hex(c).toUpperCase() + (c.a < 1 ? ` · ${Math.round(c.a * 100)}%` : ""); };
+  const num = (v) => { const m = String(v).match(/^(-?[\d.]+)(px|em|ms|s|%)?$/); return m ? { n: +m[1], u: m[2] || "" } : null; };
+  const stepOf = (u) => (u === "px" ? 1 : u === "em" ? 0.005 : u === "" ? 0.01 : 1);
+  const round = (x, u) => +x.toFixed(u === "px" ? 0 : 3);
+  const pxv = (n) => { const x = num(live(n)); return x ? `${x.n}${x.u === "px" ? "" : x.u}` : live(n); };
 
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(edits)); } catch (e) {}
     window.avocaTokens?.apply();
     const n = Object.keys(edits).length;
-    bar.querySelector(".sg-count").textContent = n ? `${n} edited token${n > 1 ? "s" : ""}` : "No edits";
-    bar.classList.toggle("dirty", n > 0);
-    root.querySelectorAll("[data-tok]").forEach((row) => row.classList.toggle("edited", row.dataset.tok in edits));
+    root.querySelector(".sg-edits").innerHTML = n ? `<b>${n}</b> edited` : "No edits";
+    root.querySelector(".sg-foot").classList.toggle("dirty", n > 0);
   }
-  function set(name, v, def) {
-    v = v.trim();
-    if (!v || v === def) delete edits[name]; else edits[name] = v;
+  let raf = 0;
+  function set(n, v) {
+    v = String(v).trim();
+    if (!v || v === tokens[n].def) delete edits[n]; else edits[n] = v;
     save();
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { renderCanvas(); renderSide(); syncInspector(); });
   }
 
-  // ---- previews per group
-  const swatch = (t) => `<span class="sg-sw" style="background:var(${t.name})"></span>`;
-  function typeSample(t) {
-    const n = t.name, disp = /h1$/.test(n) && n === "--fs-h1" || n === "--fs-h1-page";
-    const fam = disp ? "var(--font-display)" : n === "--fs-stat" ? "var(--font-num)" : "var(--font-sans)";
-    const text = n === "--fs-stat" ? "$8,495" : disp ? "Growth lives in every call" : /h\d/.test(n) ? "The AI partner for every trade" : "Answer every call, follow up on every lead and fill the board.";
-    const extra = disp ? "text-transform:uppercase;line-height:var(--lh-display);letter-spacing:var(--ls-display)" : /h\d|stat/.test(n) ? "line-height:var(--lh-heading);letter-spacing:var(--ls-heading)" : "line-height:var(--lh-body)";
-    return `<div class="sg-type" style="font-family:${fam};font-size:var(${n});${extra}">${text}</div>`;
-  }
-  function preview(gname, t) {
-    if (/^Color/.test(gname)) return swatch(t);
-    if (/scale/.test(gname)) return typeSample(t);
-    if (/families/.test(gname) && t.name.startsWith("--font")) return `<div class="sg-type" style="font-family:var(${t.name});font-size:28px;${t.name === "--font-display" ? "text-transform:uppercase" : ""}">Aa Bb 0123 Avoca</div>`;
-    if (/Space/.test(gname)) return `<span class="sg-space" style="width:var(${t.name})"></span>`;
-    if (/Shape/.test(gname)) return t.name === "--stripes" ? `<span class="sg-stripe"></span>` : t.name === "--radius" ? `<span class="sg-box" style="border-radius:var(--radius)"></span>` : `<span class="sg-box" style="box-shadow:var(${t.name})"></span>`;
-    if (/Motion/.test(gname)) return `<span class="sg-ease"><i style="transition-timing-function:var(${t.name})"></i></span>`;
-    return "";
-  }
-  function control(t) {
-    const v = cur(t);
-    const color = isHex(v) ? `<input type="color" value="${v}" data-c="${t.name}" aria-label="${t.name} color" />` : "";
-    return `${color}<input class="sg-in" type="text" value="${esc(v)}" data-n="${t.name}" spellcheck="false" aria-label="${t.name}" />`;
-  }
-
-  const nav = groups.map((g, i) => `<a href="#sg-${i}">${esc(g.name)}</a>`).join("");
+  // ---------- shell ----------
   root.innerHTML = `
-    <aside class="sg-nav"><div class="sg-eyebrow">Styles</div>${nav}<a href="#sg-comp">Components</a></aside>
-    <div class="sg-main">
-      <header class="sg-head"><h1>Styles</h1>
-        <p>Every key style on the site, read straight from <code>tokens.css</code>. Edit a value and it applies to every page in this browser (open the homepage in another tab to watch). When it's right, copy the CSS and paste it into <code>tokens.css</code>.</p></header>
-      ${groups.map((g, i) => `
-        <section class="sg-group" id="sg-${i}"><h2>${esc(g.name)}</h2>
-          ${g.tokens.map((t) => `
-            <div class="sg-row ${/scale/.test(g.name) ? "is-type" : ""}" data-tok="${t.name}">
-              <div class="sg-meta"><code>${t.name}</code>${t.note ? `<span>${esc(t.note)}</span>` : ""}</div>
-              <div class="sg-prev">${preview(g.name, t)}</div>
-              <div class="sg-ctl">${control(t)}<button type="button" class="sg-reset" data-r="${t.name}" title="Reset to tokens.css">Reset</button></div>
-            </div>`).join("")}
-        </section>`).join("")}
-      <section class="sg-group" id="sg-comp"><h2>Components</h2>
-        <div class="sg-comps">
-          <div class="sg-c"><span class="sg-cap">Primary button</span><button class="sg-btn">Book a Demo</button></div>
-          <div class="sg-c"><span class="sg-cap">Navy button</span><button class="sg-btn navy">Book a Demo</button></div>
-          <div class="sg-c"><span class="sg-cap">Outline (on navy)</span><div class="sg-dark"><button class="sg-btn ghost">Log in</button></div></div>
-          <div class="sg-c wide"><span class="sg-cap">Email CTA (hard shadow)</span><div class="sg-email"><span>Work Email</span><b>Get Started ↗</b></div></div>
-          <div class="sg-c"><span class="sg-cap">Stat</span><div class="sg-stat"><b>115</b><span>Unsold estimates sold in month one</span></div></div>
-          <div class="sg-c"><span class="sg-cap">Chips</span><div class="sg-chips"><span class="on">All</span><span>AI CSR</span><span>Coach</span></div></div>
-          <div class="sg-c wide"><span class="sg-cap">Brand stripes</span><span class="sg-stripe big"></span></div>
-          <div class="sg-c wide"><span class="sg-cap">Quote card</span><blockquote class="sg-quote">“We doubled our booked calls <mark>without adding a CSR</mark>.”<cite>Owner, Coolpoint HVAC</cite></blockquote></div>
-        </div>
-      </section>
-    </div>`;
+    <aside class="sg-side">
+      <div class="sg-side-h">Collections</div>
+      <nav class="sg-cols"></nav>
+      <div class="sg-foot"><span class="sg-edits"></span><button type="button" data-a="copy">Copy CSS</button><button type="button" data-a="reset">Reset all</button></div>
+    </aside>
+    <section class="sg-center">
+      <header class="sg-top"><div><h1 class="sg-title"></h1><span class="sg-sub"></span></div>
+        <div class="sg-tools"><input class="sg-search" type="search" placeholder="Search" aria-label="Search variables" />
+          <div class="sg-seg" role="group" aria-label="View"><button type="button" data-v="grid" title="Grid">▦</button><button type="button" data-v="list" title="List">☰</button></div></div></header>
+      <div class="sg-canvas"></div>
+    </section>
+    <aside class="sg-insp"></aside>`;
+  const $ = (s) => root.querySelector(s);
 
-  const bar = document.createElement("div");
-  bar.className = "sg-bar";
-  bar.innerHTML = '<span class="sg-count"></span><button type="button" data-a="copy">Copy CSS</button><button type="button" data-a="reset">Reset all</button>';
-  document.body.appendChild(bar);
+  function renderSide() {
+    $(".sg-cols").innerHTML = COLLECTIONS.map((c) => {
+      const items = c.items(); const ed = items.filter((t) => (t.name ? t.name in edits : [t.size, t.lh, t.ls, t.fam].some((k) => k && k in edits))).length;
+      return `<button type="button" class="${c.id === col ? "on" : ""}" data-col="${c.id}"><i>${c.icon}</i><span>${c.label}</span>${ed ? `<em class="dot"></em>` : ""}<small>${items.length || ""}</small></button>`;
+    }).join("");
+  }
 
-  const defs = Object.fromEntries(groups.flatMap((g) => g.tokens.map((t) => [t.name, t.def])));
-  root.addEventListener("input", (e) => {
-    const n = e.target.dataset.n || e.target.dataset.c; if (!n) return;
-    const row = e.target.closest(".sg-row");
-    if (e.target.dataset.c) row.querySelector(".sg-in").value = e.target.value;
-    else { const c = row.querySelector("[data-c]"); if (c && isHex(e.target.value.trim())) c.value = e.target.value.trim(); }
-    set(n, e.target.dataset.c ? e.target.value : e.target.value, defs[n]);
-  });
+  // ---------- canvas renderers ----------
+  const card = (t, inner, cls = "") => `<button type="button" class="sg-card ${cls} ${sel === t.name ? "sel" : ""} ${t.name in edits ? "edited" : ""}" data-sel="${t.name}">${inner}</button>`;
+  const meta = (t, val) => `<span class="sg-nm">${short(t.name)}</span><span class="sg-val">${val}</span>${alias(t.name) ? `<span class="sg-alias">→ ${short(alias(t.name))}</span>` : ""}`;
+
+  function colorCanvas(items) {
+    const groups = [...new Set(items.map((t) => t.group))];
+    return groups.map((g) => {
+      const ts = items.filter((t) => t.group === g);
+      if (view === "list") return `<div class="sg-sec">${esc(g.replace(/^Color:\s*/, ""))}</div><div class="sg-table">${ts.map((t) =>
+        `<button type="button" class="sg-tr ${sel === t.name ? "sel" : ""} ${t.name in edits ? "edited" : ""}" data-sel="${t.name}"><span class="sg-chip" style="--c:var(${t.name})"></span><span class="sg-nm">${short(t.name)}</span><span class="sg-val">${alias(t.name) ? `<span class="sg-alias">${short(alias(t.name))}</span>` : colorLabel(live(t.name))}</span><span class="sg-note">${esc(t.note)}</span></button>`).join("")}</div>`;
+      return `<div class="sg-sec">${esc(g.replace(/^Color:\s*/, ""))}</div><div class="sg-grid sw">${ts.map((t) =>
+        card(t, `<span class="sg-swatch"><span style="background:var(${t.name})"></span></span><span class="sg-cap">${meta(t, colorLabel(live(t.name)))}</span>`)).join("")}</div>`;
+    }).join("");
+  }
+  function typeCanvas(items) {
+    return `<div class="sg-sec">Text styles</div><div class="sg-styles">${items.map((s) => {
+      const st = `font-family:var(${s.fam});font-size:var(${s.size});line-height:var(${s.lh});${s.ls ? `letter-spacing:var(${s.ls});` : ""}${s.upper ? "text-transform:uppercase;" : ""}${s.fam === "--font-sans" ? "font-weight:500;" : "font-weight:400;"}`;
+      const famName = live(s.fam).split(",")[0].replace(/"/g, "");
+      const lh = num(live(s.lh)); const ls = s.ls ? num(live(s.ls)) : null;
+      const edited = [s.size, s.lh, s.ls, s.fam].some((k) => k && k in edits);
+      return `<button type="button" class="sg-ts ${sel === s.id ? "sel" : ""} ${edited ? "edited" : ""}" data-sel="${s.id}">
+        <span class="sg-ag" style="font-family:var(${s.fam});${s.upper ? "text-transform:uppercase;" : ""}">Ag</span>
+        <span class="sg-ts-meta"><span class="sg-nm">${s.id}</span><span class="sg-val">${famName} · ${pxv(s.size)}/${lh ? Math.round(lh.n * 100) + "%" : "auto"}${ls ? ` · ${Math.round(ls.n * 100)}%` : ""}${s.upper ? " · Upper" : ""}</span><span class="sg-note">${s.use}</span></span>
+        <span class="sg-spec" style="${st}">${s.sample}</span></button>`;
+    }).join("")}</div>`;
+  }
+  function fontCanvas(items) {
+    const fams = items.filter((t) => t.name.startsWith("--font")), rest = items.filter((t) => !t.name.startsWith("--font"));
+    return `<div class="sg-sec">Families</div><div class="sg-grid fonts">${fams.map((t) => card(t,
+      `<span class="sg-font" style="font-family:var(${t.name});${t.name === "--font-display" ? "text-transform:uppercase;" : ""}${t.name === "--font-sans" ? "font-weight:500" : ""}">Aa</span><span class="sg-glyphs" style="font-family:var(${t.name});${t.name === "--font-sans" ? "font-weight:500" : ""}">ABCDEFGHIJKLM<br>abcdefghijklm<br>0123456789 $%&</span><span class="sg-cap">${meta(t, esc(live(t.name).split(",")[0].replace(/"/g, "")))}</span>`)).join("")}</div>
+      <div class="sg-sec">Weight, line height, tracking</div><div class="sg-grid nums">${rest.map((t) => card(t, `<span class="sg-big">${esc(live(t.name))}</span><span class="sg-cap">${meta(t, esc(t.note || ""))}</span>`)).join("")}</div>`;
+  }
+  function spaceCanvas(items) {
+    if (view === "grid") return `<div class="sg-sec">Scale</div><div class="sg-grid space">${items.map((t) => card(t,
+      `<span class="sg-sq-wrap"><span class="sg-sq" style="width:var(${t.name});height:var(${t.name})"></span></span><span class="sg-cap">${meta(t, pxv(t.name))}</span>`)).join("")}</div>`;
+    return `<div class="sg-sec">Scale</div><div class="sg-table">${items.map((t) =>
+      `<button type="button" class="sg-tr ${sel === t.name ? "sel" : ""} ${t.name in edits ? "edited" : ""}" data-sel="${t.name}"><span class="sg-nm">${short(t.name)}</span><span class="sg-val">${pxv(t.name)}</span><span class="sg-bar" style="width:var(${t.name})"></span></button>`).join("")}</div>`;
+  }
+  function layoutCanvas(items) {
+    return `<div class="sg-sec">Frame · 1728</div>
+      <div class="sg-frame"><div class="sg-rails"><div class="sg-content">${"<i></i>".repeat(12)}</div></div>
+        <span class="sg-lab l1">rails ${esc(tokens["--fw"].def.match(/\d+px/)?.[0] || "")}</span><span class="sg-lab l2">content ${pxv("--content")}</span><span class="sg-lab l3">12 col · ${pxv("--gutter")} gutter</span></div>
+      <div class="sg-sec">Variables</div><div class="sg-grid nums">${items.map((t) => card(t, `<span class="sg-big">${esc(t.name === "--fw" ? "1488" : pxv(t.name))}</span><span class="sg-cap">${meta(t, esc(t.note || ""))}</span>`)).join("")}</div>`;
+  }
+  function effectsCanvas(items) {
+    return `<div class="sg-sec">Effects</div><div class="sg-grid fx">${items.map((t) => {
+      const pv = t.name === "--stripes" ? `<span class="sg-fx-stripe"></span>` : t.name === "--radius" ? `<span class="sg-fx-box" style="border-radius:var(--radius)"></span>` : `<span class="sg-fx-box" style="box-shadow:var(${t.name})"></span>`;
+      return card(t, `<span class="sg-fx">${pv}</span><span class="sg-cap">${meta(t, esc(t.note || cur(t.name)))}</span>`);
+    }).join("")}</div>`;
+  }
+  function curve(v) {
+    const m = (v.match(/cubic-bezier\(([^)]+)\)/) || [])[1]; if (!m) return "";
+    const [x1, y1, x2, y2] = m.split(",").map(Number); const P = (x, y) => `${8 + x * 104},${112 - y * 96}`;
+    return `<svg viewBox="0 0 120 128" class="sg-curve"><path d="M8 112H112M8 16V112" class="ax"/><path d="M${P(0, 0)} L${P(x1, y1)} M${P(1, 1)} L${P(x2, y2)}" class="hd"/><path d="M${P(0, 0)} C${P(x1, y1)} ${P(x2, y2)} ${P(1, 1)}" class="cv"/><circle cx="${P(x1, y1).split(",")[0]}" cy="${P(x1, y1).split(",")[1]}" r="3"/><circle cx="${P(x2, y2).split(",")[0]}" cy="${P(x2, y2).split(",")[1]}" r="3"/></svg>`;
+  }
+  function motionCanvas(items) {
+    return `<div class="sg-sec">Easing · hover to play</div><div class="sg-grid motion">${items.map((t) => card(t,
+      `<span class="sg-mo">${curve(live(t.name))}<span class="sg-track"><i style="transition-timing-function:var(${t.name})"></i></span></span><span class="sg-cap">${meta(t, esc(live(t.name).replace("cubic-bezier", "")))}</span>`)).join("")}</div>`;
+  }
+  function compCanvas() {
+    return `<div class="sg-sec">Components · built from the variables</div><div class="sg-comps">
+      <div class="sg-c"><span class="sg-k">Primary button</span><span class="sg-btn">Book a Demo</span></div>
+      <div class="sg-c"><span class="sg-k">Navy button</span><span class="sg-btn navy">Book a Demo</span></div>
+      <div class="sg-c"><span class="sg-k">Outline on navy</span><span class="sg-dark"><span class="sg-btn ghost">Log in</span></span></div>
+      <div class="sg-c wide"><span class="sg-k">Email CTA · hard shadow</span><span class="sg-email"><span>Work Email</span><b>Get Started ↗</b></span></div>
+      <div class="sg-c"><span class="sg-k">Stat</span><span class="sg-stat"><b>115</b><span>Unsold estimates sold in month one</span></span></div>
+      <div class="sg-c"><span class="sg-k">Chips</span><span class="sg-chips"><span class="on">All</span><span>AI CSR</span><span>Coach</span></span></div>
+      <div class="sg-c"><span class="sg-k">Brand stripes</span><span class="sg-fx-stripe"></span></div>
+      <div class="sg-c wide"><span class="sg-k">Quote card</span><blockquote class="sg-quote">“We doubled our booked calls <mark>without adding a CSR</mark>.”<cite>Owner, Coolpoint HVAC</cite></blockquote></div></div>`;
+  }
+  const RENDER = { color: colorCanvas, type: typeCanvas, font: fontCanvas, space: spaceCanvas, layout: layoutCanvas, effects: effectsCanvas, motion: motionCanvas, comp: compCanvas };
+
+  function renderCanvas() {
+    const c = COLLECTIONS.find((x) => x.id === col);
+    let items = c.items();
+    if (q) items = items.filter((t) => (t.name || t.id).toLowerCase().includes(q) || (t.note || t.use || "").toLowerCase().includes(q));
+    $(".sg-title").textContent = c.label;
+    $(".sg-sub").textContent = col === "comp" ? "Preview" : `${items.length} ${col === "type" ? "styles" : "variables"}`;
+    $(".sg-seg").hidden = !["color", "space"].includes(col);
+    $(".sg-seg").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === view)));
+    $(".sg-canvas").innerHTML = RENDER[col](items) || "";
+  }
+
+  // ---------- inspector ----------
+  function field(n, label) {
+    const v = cur(n), x = num(v);
+    const isColor = /^Color/.test(tokens[n].group) && !alias(n);
+    let ctl;
+    if (isColor) {
+      const c = rgba(live(n));
+      ctl = `<div class="sg-colorrow"><label class="sg-pick" style="--c:${live(n)}"><input type="color" value="${hex(c)}" data-pick="${n}" /></label>
+        <input class="sg-in" data-n="${n}" value="${esc(v)}" spellcheck="false" /></div>
+        <div class="sg-alpha"><span>Opacity</span><input type="range" min="0" max="100" value="${Math.round(c.a * 100)}" data-alpha="${n}" style="--c:${hex(c)}" /><b>${Math.round(c.a * 100)}%</b></div>`;
+    } else if (x) {
+      ctl = `<div class="sg-numrow"><span class="sg-scrub" data-scrub="${n}" title="Drag to change">${label ? esc(label) : "↔"}</span><input class="sg-in" data-n="${n}" value="${esc(v)}" spellcheck="false" /></div>`;
+    } else ctl = `<textarea class="sg-in area" data-n="${n}" spellcheck="false" rows="2">${esc(v)}</textarea>`;
+    return `<div class="sg-field ${n in edits ? "edited" : ""}" data-f="${n}"><div class="sg-fh"><code>${short(n)}</code>${n in edits ? `<button type="button" class="sg-rs" data-r="${n}">Reset</button>` : ""}</div>${ctl}${tokens[n].note ? `<p>${esc(tokens[n].note)}</p>` : ""}</div>`;
+  }
+  function renderInspector() {
+    const el = $(".sg-insp");
+    if (!sel) { el.innerHTML = `<div class="sg-empty"><b>No selection</b><span>Select a variable or text style to inspect and edit it. Changes show on every page in this browser.</span></div>`; return; }
+    const s = TEXT.find((x) => x.id === sel);
+    if (s) {
+      const st = `font-family:var(${s.fam});font-size:var(${s.size});line-height:var(${s.lh});${s.ls ? `letter-spacing:var(${s.ls});` : ""}${s.upper ? "text-transform:uppercase;" : ""}font-weight:${s.fam === "--font-sans" ? 500 : 400}`;
+      el.innerHTML = `<div class="sg-ih"><span class="sg-k">Text style</span><h2>${s.id}</h2><span class="sg-note">${s.use}</span></div>
+        <div class="sg-ipv text"><span style="${st}">${s.sample}</span></div>
+        <div class="sg-k pad">Properties</div>${field(s.size, "Size")}${field(s.lh, "LH")}${s.ls ? field(s.ls, "LS") : ""}${field(s.fam)}
+        <p class="sg-hint">Line height, tracking and family are shared with other styles.</p>`;
+      return;
+    }
+    const t = tokens[sel], isColor = /^Color/.test(t.group);
+    const pv = isColor ? `<div class="sg-ipv sw"><span style="background:var(${t.name})"></span></div>`
+      : /^Space/.test(t.group) ? `<div class="sg-ipv"><span class="sg-sq" style="width:var(${t.name});height:var(${t.name})"></span></div>`
+      : /^Shape/.test(t.group) ? `<div class="sg-ipv">${t.name === "--stripes" ? `<span class="sg-fx-stripe"></span>` : `<span class="sg-fx-box" style="${t.name === "--radius" ? "border-radius" : "box-shadow"}:var(${t.name})"></span>`}</div>`
+      : /^Motion/.test(t.group) ? `<div class="sg-ipv">${curve(live(t.name))}</div>`
+      : t.name.startsWith("--font") ? `<div class="sg-ipv text"><span style="font-family:var(${t.name});font-size:40px;${t.name === "--font-sans" ? "font-weight:500" : ""}">Aa Bb 0123</span></div>` : "";
+    el.innerHTML = `<div class="sg-ih"><span class="sg-k">${esc(t.group)}</span><h2>${short(t.name)}</h2>${alias(t.name) ? `<span class="sg-alias">→ ${short(alias(t.name))}</span>` : ""}</div>${pv}<div class="sg-k pad">Value</div>${field(t.name)}`;
+  }
+  function syncInspector() {
+    // refresh values without stealing focus from the field being typed in
+    $(".sg-insp").querySelectorAll("[data-f]").forEach((f) => {
+      const n = f.dataset.f; f.classList.toggle("edited", n in edits);
+      const fh = f.querySelector(".sg-fh"); const rs = fh.querySelector(".sg-rs");
+      if (n in edits && !rs) fh.insertAdjacentHTML("beforeend", `<button type="button" class="sg-rs" data-r="${n}">Reset</button>`); else if (!(n in edits) && rs) rs.remove();
+      const inp = f.querySelector("[data-n]"); if (inp && document.activeElement !== inp) inp.value = cur(n);
+      const pick = f.querySelector("[data-pick]"), al = f.querySelector("[data-alpha]");
+      if (pick) { const c = rgba(live(n)); if (document.activeElement !== pick) pick.value = hex(c); pick.parentElement.style.setProperty("--c", live(n));
+        if (al && document.activeElement !== al) al.value = Math.round(c.a * 100); if (al) { al.style.setProperty("--c", hex(c)); al.nextElementSibling.textContent = Math.round(c.a * 100) + "%"; } }
+    });
+  }
+
+  // ---------- events ----------
   root.addEventListener("click", (e) => {
-    const r = e.target.closest("[data-r]"); if (!r) return;
-    const row = r.closest(".sg-row"), d = defs[r.dataset.r];
-    row.querySelector(".sg-in").value = d; const c = row.querySelector("[data-c]"); if (c && isHex(d)) c.value = d;
-    set(r.dataset.r, d, d);
-  });
-  bar.addEventListener("click", async (e) => {
-    const a = e.target.closest("button")?.dataset.a;
-    if (a === "reset") { edits = {}; save(); root.querySelectorAll(".sg-row").forEach((row) => { const n = row.dataset.tok; row.querySelector(".sg-in").value = defs[n]; const c = row.querySelector("[data-c]"); if (c && isHex(defs[n])) c.value = defs[n]; }); }
+    const c = e.target.closest("[data-col]");
+    if (c) { col = c.dataset.col; sel = null; q = ""; $(".sg-search").value = ""; history.replaceState(null, "", "#" + col); renderSide(); renderCanvas(); renderInspector(); $(".sg-canvas").scrollTop = 0; return; }
+    const v = e.target.closest("[data-v]"); if (v) { view = v.dataset.v; renderCanvas(); return; }
+    const r = e.target.closest("[data-r]"); if (r) { set(r.dataset.r, tokens[r.dataset.r].def); return; }
+    const s = e.target.closest("[data-sel]"); if (s) { sel = s.dataset.sel; renderCanvas(); renderInspector(); return; }
+    const a = e.target.closest("[data-a]")?.dataset.a;
+    if (a === "reset") { edits = {}; save(); renderSide(); renderCanvas(); renderInspector(); }
     if (a === "copy") {
-      const css = ":root {\n" + Object.entries(edits).map(([k, v]) => `  ${k}: ${v};`).join("\n") + "\n}";
-      try { await navigator.clipboard.writeText(css); e.target.textContent = "Copied"; } catch (err) { prompt("Copy:", css); }
-      setTimeout(() => (e.target.textContent = "Copy CSS"), 1400);
+      const css = Object.keys(edits).length ? ":root {\n" + Object.entries(edits).map(([k, v]) => `  ${k}: ${v};`).join("\n") + "\n}" : "/* no edits */";
+      const b = e.target.closest("button");
+      navigator.clipboard.writeText(css).then(() => { b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy CSS"), 1400); }, () => prompt("Copy:", css));
     }
   });
-  save();
+  root.addEventListener("input", (e) => {
+    const t = e.target;
+    if (t.classList.contains("sg-search")) { q = t.value.trim().toLowerCase(); renderCanvas(); return; }
+    if (t.dataset.n) set(t.dataset.n, t.value);
+    if (t.dataset.pick) { const a = rgba(live(t.dataset.pick)).a; set(t.dataset.pick, a < 1 ? withAlpha(t.value, a) : t.value); }
+    if (t.dataset.alpha) { const n = t.dataset.alpha, c = rgba(live(n)), a = +t.value / 100; set(n, a < 1 ? withAlpha(hex(c), a) : hex(c)); }
+  });
+  function withAlpha(h, a) { const c = rgba(h); return `rgba(${c.r}, ${c.g}, ${c.b}, ${+a.toFixed(2)})`; }
+  // arrow keys nudge numbers (shift = ×10), like Figma
+  root.addEventListener("keydown", (e) => {
+    const t = e.target; if (!t.dataset?.n || !/^Arrow(Up|Down)$/.test(e.key)) return;
+    const x = num(t.value.trim()); if (!x) return;
+    e.preventDefault(); const d = stepOf(x.u) * (e.shiftKey ? 10 : 1) * (e.key === "ArrowUp" ? 1 : -1);
+    t.value = round(x.n + d, x.u) + x.u; set(t.dataset.n, t.value);
+  });
+  // drag the label to scrub a number
+  root.addEventListener("pointerdown", (e) => {
+    const s = e.target.closest("[data-scrub]"); if (!s) return;
+    const n = s.dataset.scrub, x0 = e.clientX, start = num(cur(n)); if (!start) return;
+    e.preventDefault(); s.setPointerCapture(e.pointerId); document.body.classList.add("sg-scrubbing");
+    const move = (ev) => { const v = round(start.n + Math.round((ev.clientX - x0) / 2) * stepOf(start.u), start.u) + start.u; set(n, v); };
+    const up = () => { s.removeEventListener("pointermove", move); document.body.classList.remove("sg-scrubbing"); };
+    s.addEventListener("pointermove", move); s.addEventListener("pointerup", up, { once: true }); s.addEventListener("pointercancel", up, { once: true });
+  });
+
+  renderSide(); renderCanvas(); renderInspector(); save();
 })();
