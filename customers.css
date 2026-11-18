@@ -479,3 +479,6 @@ html.vx-lock { overflow: hidden; }
   font-size: clamp(40px, 3.8vw, 60px); line-height: .95; letter-spacing: -.005em; margin-bottom: 40px; }
 @media (max-width: 900px) { .cms-story .cs-title { font-size: 40px; line-height: .98; } }
 .mc-card:hover, .mc-card:focus-within { box-shadow: none; } /* never a hover drop shadow on this site */
+/* call tag: semibold label + bold icon, matching the 2px navy line it sits in */
+.cs-call-tag { font-weight: 600; }
+.cs-call-tag svg { color: var(--navy); }
