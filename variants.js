@@ -11,7 +11,7 @@
 
   const ui = document.createElement("div");
   ui.className = "ab-toggle"; ui.setAttribute("role", "group"); ui.setAttribute("aria-label", "Masthead variant");
-  ui.innerHTML = '<span class="ab-label">Masthead</span>' + VARIANTS.map((v) => `<button type="button" data-v="${v}">${v.toUpperCase()}</button>`).join("");
+  ui.innerHTML = '<span class="ab-label">Masthead</span>' + VARIANTS.map((v) => `<button type="button" data-v="${v}">${{ a: "More", c: "Less" }[v] || v.toUpperCase()}</button>`).join("");
   document.body.appendChild(ui);
 
   function apply(v) {

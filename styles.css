@@ -1313,3 +1313,4 @@ body[data-platform="old"] #avo { display: none; }
   /* old rings: the desktop finale sits left of centre (ringX) for the list; on phones centre the rings and let them fill the width */
 }
 .ab-toggle:not(.ab-plat) { bottom: 52px; } .ab-plat { bottom: 16px; } /* Masthead toggle above Platform */
+.ab-toggle:not(.ab-plat) button { width: 42px; }
