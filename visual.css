@@ -608,7 +608,7 @@ body[data-hero="b"] .job-card .divider { display: none; }
   body[data-hero="b"] .visual img.photo[data-s="1"] { left: 150px !important; top: 0 !important; width: 790px !important; height: 582px !important; }
   /* tire tech on the right, pushing the wheel rightwards; lift + trucks behind on the left */
   /* auto shop photo (Figma 3309:1634): one cutout behind the phone, mechanic on the right */
-  body[data-hero="b"] .visual img.photo.behind[data-s="2"] { left: 165px !important; top: 90px !important; width: 396px !important; height: 495px !important; scale: 1 1; }
+  body[data-hero="b"] .visual img.photo.behind[data-s="2"] { left: 165px !important; top: 90px !important; width: 396px !important; height: 495px !important; }
   body[data-hero="b"] .visual img.photo[data-s="3"] { left: 30px !important; top: 92px !important; width: 980px !important; height: 492px !important; }
 }
 
@@ -670,8 +670,9 @@ body[data-hero="b"] .b-notes { left: 196px; top: 172px; }  /* off-centre to the 
 body[data-hero="b"] .b-notes { left: 162px; }
 body[data-hero="b"] .b-notes { left: 104px; }  /* hang over the phone's left edge */
 
-/* Masthead A (desktop): people ~10% smaller (anchored at their feet) and the whole scene nudged right */
+/* Masthead A and B/C (desktop): people ~10% smaller (anchored at their feet) and the whole scene nudged right */
 @media (min-width: 1181px) {
-  body[data-hero="a"] .visual { translate: 48px 0; }
-  body[data-hero="a"] .visual img.photo { scale: .9; transform-origin: 50% 100%; }
+  body[data-hero] .visual { translate: 48px 0; }
+  body[data-hero] .visual img.photo { scale: .9; transform-origin: 50% 100%; }
+  body[data-hero] .visual img.photo[src*="techs.webp"] { scale: -.9 .9 !important; } /* keeps its mirror (inline scale:-1 1) */
 }
