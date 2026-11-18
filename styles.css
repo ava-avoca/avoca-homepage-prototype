@@ -1371,3 +1371,4 @@ body[data-era="new"] .ab-toggle { display: none !important; } /* retro masthead/
 body[data-era="new"] .cta > .sky, body[data-era="new"] .cta > .cardboard, body[data-era="new"] .cta > .blue-overlay { display: none !important; }
 body[data-era="new"] .cta { background: linear-gradient(160deg, var(--navy) 0%, var(--ombre-3) 55%, var(--blue) 100%); }
 body[data-era="new"] .grain::before, body[data-era="new"] .grain::after { display: none; }
+.st-info.in .st-products { box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--blue); } @media (max-width: 760px) { .st-info.in .st-products { box-shadow: 4px 4px 0 var(--blue); } } @media (prefers-reduced-motion: reduce) { .st-products { box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--blue); } }
