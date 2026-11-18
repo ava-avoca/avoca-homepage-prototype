@@ -1377,3 +1377,7 @@ body[data-era="new"] .grain::before, body[data-era="new"] .grain::after { displa
 .era-cta { border-radius: 0; height: 46px; padding: 0 16px 0 20px; gap: 12px; font-size: 16px; }
 .era-cta span { border-radius: 0; background: none; color: #fff; width: auto; height: auto; }
 .era-cta:hover { background: color-mix(in srgb, var(--blue) 82%, #fff); }
+/* masthead shade: just a soft pool of light-navy at the bottom behind the copy, not a full-height gradient */
+.era-shade { background:
+  linear-gradient(to bottom, color-mix(in srgb, var(--navy) 40%, transparent) 0%, transparent 14%),
+  radial-gradient(75% 45% at 50% 100%, color-mix(in srgb, var(--navy) 78%, transparent) 0%, color-mix(in srgb, var(--navy) 35%, transparent) 55%, transparent 100%); }
