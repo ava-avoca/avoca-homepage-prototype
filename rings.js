@@ -41,7 +41,8 @@
   }
   function onScroll() {
     const r = scroller.getBoundingClientRect(), total = scroller.offsetHeight - innerHeight;
-    setStep(-r.top / total >= TRIGGER ? 1 : 0);
+    if (step === 1) return; // one-way: once the build has triggered it stays built (scrolling back up never rewinds it)
+    if (-r.top / total >= TRIGGER) setStep(1);
   }
   addEventListener("scroll", onScroll, { passive: true });
 
