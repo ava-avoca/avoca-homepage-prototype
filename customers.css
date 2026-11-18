@@ -455,3 +455,6 @@ html.vx-lock { overflow: hidden; }
 .cs-call-meta > div + div { border-left-width: 2px; }
 .cs-band { border-width: 2px; }
 @media (max-width: 900px) { .cs-call-meta > div + div { border-left-width: 0; border-top-width: 2px; } }
+/* stat banner quote: a short run of line above the quote mark, like the quote cards */
+.cs-band-q { padding-top: 22px; }
+.cs-band-q .cs-qmark { top: 14px; }
