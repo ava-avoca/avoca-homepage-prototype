@@ -414,3 +414,5 @@ html.vx-lock { overflow: hidden; }
 @media (min-width: 901px) {
   .cms-story .cs-layout { column-gap: clamp(32px, (100vw - 1349px) / 2, 72px); } /* = the window-edge → sidebar gap (≥32px), up to 72px */
 }
+/* portrait placeholder until the speaker's own photo exists: a flat grey skeleton of the illustration */
+.cs-qface.skel { filter: grayscale(1) contrast(.22) brightness(1.42); opacity: .5; }

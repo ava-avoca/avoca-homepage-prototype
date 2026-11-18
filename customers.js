@@ -119,7 +119,14 @@
     flush();
     // rich blocks (direction from the Figma): portrait quote card, call player, stat banner — slotted between sections
     const PORTRAIT = { "Brody Pennell": "brody", "Sila Services": "sila", "Genz-Ryan": "genzryan", "Lodi Garage Door": "lodi" };
-    const face = `assets/customers/${PORTRAIT[c.name] || ["sila", "genzryan", "lodi", "hlbowman"][ALL.indexOf(c) % 4]}-portrait.webp`;
+    // who each portrait actually shows. A quote only gets the real portrait when that person is the speaker;
+    // anyone else gets a greyed-out skeleton of it (Brody's when the company has no portrait yet) until their photo exists.
+    const PERSON = { brody: "Lawrence Castillo", sila: "Keith Chisholm", genzryan: "Autumn Brekke", hlbowman: "Bryan Enders", lodi: "Sam Sciotto" };
+    const pkey = PORTRAIT[c.name] || "brody";
+    const faceImg = (speaker) => {
+      const real = PORTRAIT[c.name] && speaker && new RegExp(PERSON[pkey].split(" ").pop(), "i").test(speaker);
+      return `<img class="cs-qface${real ? "" : " skel"}" src="assets/customers/${pkey}-portrait.webp" alt="${real ? esc(PERSON[pkey]) : ""}">`;
+    };
     const hl = (q) => { // highlight up to two key phrases (numbers first, else the clause after "Avoca")
       let n = 0, t = esc(q.trim());
       t = t.replace(/(\$?\d[\d,.]*\s?(?:%|x|\+)?(?:\s+[A-Za-z’'-]+){1,4})/g, (m) => (n++ < 2 ? `<mark>${m}</mark>` : m));
@@ -130,9 +137,9 @@
     const QM = '<svg class="cs-qmark" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64L0 216zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-136z"/></svg>';
     const who = c.quoteAuthorName ? `${esc(c.quoteAuthorName)}${c.quoteAuthorTitle ? `, ${esc(c.quoteAuthorTitle.replace(/\s*\(.*\)/, ""))}` : ""}<br>` : "";
     // every pull quote in the story uses the same portrait card as the headline quote (portrait, quote, highlighted key phrase)
-    const pullCard = ([text, by]) => `<figure class="cs-qcard"><div class="cs-qtext">${QM}<blockquote>${hl(text)}</blockquote><figcaption>${by ? esc(by) + "<br>" : ""}${esc(c.name)}</figcaption></div><img class="cs-qface" src="${face}" alt=""></figure>`;
+    const pullCard = ([text, by]) => `<figure class="cs-qcard"><div class="cs-qtext">${QM}<blockquote>${hl(text)}</blockquote><figcaption>${by ? esc(by) + "<br>" : ""}${esc(c.name)}</figcaption></div>${faceImg(by)}</figure>`;
     for (let k = 0; k < out.length; k++) out[k] = out[k].replace(/\u0000PULL(\d+)\u0000/, (_, n) => pullCard(pulls[+n]));
-    const quoteCard = c.quote ? `<figure class="cs-qcard"><div class="cs-qtext">${QM}<blockquote>${hl(c.quote)}</blockquote><figcaption>${who}${esc(c.name)}</figcaption></div><img class="cs-qface" src="${face}" alt=""></figure>` : "";
+    const quoteCard = c.quote ? `<figure class="cs-qcard"><div class="cs-qtext">${QM}<blockquote>${hl(c.quote)}</blockquote><figcaption>${who}${esc(c.name)}</figcaption></div>${faceImg(c.quoteAuthorName)}</figure>` : "";
     const CALL = [["Customer", "Hi, my AC stopped blowing cold this morning."], ["Avoca", "Sorry to hear that. I can get a tech out today."], ["Customer", "Could you get me in before 5?"], ["Avoca", "You're booked for 2 to 4 PM. See you then."]];
     const callCard = `<div class="cs-call" data-k="0"><span class="cs-call-tag"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/></svg>Maintenance Call</span>
       <div class="cs-call-top"><button type="button" class="cs-call-play" aria-label="Play the call"><svg viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round" d="M80 48v160l128-80z"/></svg></button><p class="cs-call-line">${esc(CALL[0][1])}</p><button type="button" class="cs-call-ff" aria-label="Next line"><svg viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round" d="M32 64v128l96-64zM128 64v128l96-64z"/></svg></button></div>
