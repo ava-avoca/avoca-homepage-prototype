@@ -3,9 +3,10 @@
  * B: same scenes, 3.5s each; job card = total only; 2-line call; customer-side campaign sequence; three team notifications.
  * Choose with the floating toggle (bottom-left), or ?hero=a / ?hero=b. The choice is remembered per browser. */
 (() => {
-  const KEY = "avoca-hero-variant", VARIANTS = ["a", "b", "c"];
-  const fromUrl = new URLSearchParams(location.search).get("hero");
-  let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+  const KEY = "avoca-hero-variant", VARIANTS = ["a", "c"]; // B retired from the test; C still builds on B's scenes
+  const fix = (v) => (v === "b" ? "c" : v);
+  const fromUrl = fix(new URLSearchParams(location.search).get("hero"));
+  let saved = null; try { saved = fix(localStorage.getItem(KEY)); } catch (e) {}
   let cur = VARIANTS.includes(fromUrl) ? fromUrl : VARIANTS.includes(saved) ? saved : "a";
 
   const ui = document.createElement("div");

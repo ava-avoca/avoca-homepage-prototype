@@ -36,6 +36,7 @@ tail = f'''
   <script src="cta-form.js"></script>
   <script src="stripes.js"></script>
   <script src="mobile.js?v=36"></script>
+  <script src="devgrid.js?v=2"></script>
 </body>
 </html>
 '''
