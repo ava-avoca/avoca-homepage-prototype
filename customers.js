@@ -86,6 +86,12 @@
     const c = ALL.find((x) => x.slug === slug) || ALL[0];
     document.title = `${c.name} | Avoca customer story`;
     document.getElementById("csTitle").textContent = c.headline;
+    document.title = `${c.headline} | ${c.name} case study | Avoca`;
+    const ld = document.createElement("script"); ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: c.headline, name: `${c.name} case study`,
+      about: { "@type": "Organization", name: c.name }, publisher: { "@type": "Organization", name: "Avoca", url: "https://www.avoca.ai" },
+      ...(c.hero ? { image: img(c.hero, 1400) } : {}) });
+    document.head.appendChild(ld);
     // SEO eyebrow: names the customer + "case study" right above the H1
     document.getElementById("csTitle").insertAdjacentHTML("beforebegin", `<p class="cs-eyebrow">${esc(c.name)} · Avoca case study</p>`);
     document.getElementById("csMedia").innerHTML = c.youtubeId
@@ -171,7 +177,7 @@
     const row = (ic, t) => (t ? `<li><span class="ic">${ic}</span>${esc(t)}</li>` : "");
     document.getElementById("csSide").innerHTML = `
       <a class="cs-back" href="customers.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>All Customers</a>
-      <div class="cs-brand">${c.logo ? `<img src="${img(c.logo, 160)}" alt="">` : ""}<b>${esc(c.name)}</b></div>
+      <div class="cs-brand" itemscope itemtype="https://schema.org/Organization">${c.logo ? `<img src="${img(c.logo, 160)}" alt="${esc(c.name)} logo" itemprop="logo">` : ""}<span class="cs-brand-txt"><span class="cs-brand-name" itemprop="name">${esc(c.name)}</span><span class="cs-brand-sub">Case study</span></span></div>
       <div class="cs-group"><p class="cs-eb">Company</p><ul>${row(I_BLD, co[0])}${row(I_TRADE, co[1] || c.industry)}${row(I_PIN, co[2])}</ul></div>
       ${productsOf(c).length ? `<div class="cs-group"><p class="cs-eb">Avoca products</p><ul>${productsOf(c).map((p) => row(P_ICONS[p] || I_PROD, p)).join("")}</ul></div>` : ""}
       <div class="cs-stick">
