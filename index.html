@@ -24,7 +24,7 @@
   <script src="tokens-live.js?v=1"></script>
   <link rel="stylesheet" href="features/rings-lib.css?v=16" />
   <link rel="stylesheet" href="styles.css?v=1794964100" />
-  <link rel="stylesheet" href="nav.css?v=1794962200" />
+  <link rel="stylesheet" href="nav.css?v=1794965100" />
   <link rel="stylesheet" href="mobile.css?v=40" />
   <link rel="stylesheet" href="layout.css" />
 </head>
@@ -56,7 +56,6 @@
           <button type="button" class="nav-link nav-item nav-trigger" data-menu="solutions" aria-expanded="false" aria-controls="np-solutions">Solutions <span class="ind" aria-hidden="true"></span></button>
           <button type="button" class="nav-link nav-item nav-trigger" data-menu="explore" aria-expanded="false" aria-controls="np-explore">Explore <span class="ind" aria-hidden="true"></span></button>
           <a href="customers.html" class="nav-link nav-item nav-customers">Customers</a>
-          <a href="https://www.avoca.ai/try-avoca" class="nav-link nav-item nav-talk">Talk to AI</a>
           <div class="nav-actions">
             <a href="#" class="btn-ghost nav-login">Log in</a>
             <a href="#" class="btn-white nav-demo">Book a Demo</a>
@@ -133,12 +132,20 @@
               </div>
             </div>
             <div class="np-col np-spot np-spot-stack">
+              <a href="https://www.avoca.ai/try-avoca" class="np-spot-item np-talk">
+                <span class="np-spot-label">Try it · Talk to AI <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
+                <span class="np-spot-title">Call our AI and hear it book a job</span>
+                <span class="np-spot-img np-spot-img-short np-talk-vis" aria-hidden="true">
+                  <span class="np-talk-call"><img src="assets/logo-icon.svg" alt="" /><span><b>Avoca AI</b><small>Calling · 0:12</small></span><i class="np-talk-btn"><img src="assets/phone-accept.svg" alt="" /></i></span>
+                  <span class="np-talk-wave"><i style="--h:30"></i><i style="--h:55"></i><i style="--h:80"></i><i style="--h:45"></i><i style="--h:95"></i><i style="--h:60"></i><i style="--h:35"></i><i style="--h:70"></i><i style="--h:100"></i><i style="--h:50"></i><i style="--h:75"></i><i style="--h:40"></i><i style="--h:85"></i><i style="--h:55"></i><i style="--h:30"></i><i style="--h:65"></i><i style="--h:90"></i><i style="--h:45"></i><i style="--h:70"></i><i style="--h:35"></i></span>
+                </span>
+              </a>
               <a href="#" class="np-spot-item">
                 <span class="np-spot-label">New · Google LSA <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
                 <span class="np-spot-title">Book jobs straight from Google Local Services</span>
                 <span class="np-spot-img np-spot-img-short"><img src="assets/nav/spot-lsa.webp" alt="Direct booking from Google LSA" /></span>
               </a>
-              <a href="#" class="np-spot-item">
+              <a href="#" class="np-spot-item" hidden><!-- parked: Tasks & Inbox spotlight -->
                 <span class="np-spot-label">New · Tasks &amp; Inbox <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
                 <span class="np-spot-title">Know exactly what to do next</span>
                 <span class="np-spot-img np-spot-img-short"><img src="assets/nav/spot-tasks.webp" alt="Tasks and Inbox in the Avoca dashboard" /></span>
