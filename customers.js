@@ -42,11 +42,13 @@
       return { big: m ? m[0].trim() : "", text: t };
     }).filter((s) => s.big);
   }
+  // card previews: one consistent length (~110 characters, cut on a word)
+  const preview = (t, n = 110) => { t = String(t).replace(/\s+/g, " ").trim(); if (t.length <= n) return t; return t.slice(0, n).replace(/[\s,;:.–-]+\S*$/, "") + "…"; };
   const card = (c) => `<a class="ch-card" href="${url(c)}">
       <span class="ch-card-img"><img loading="lazy" src="${img(c.thumb, 720)}" alt=""></span>
       <span class="ch-card-tags">${c.products.slice(0, 3).map((p) => `<i>${esc(pname(p))}</i>`).join("")}${c.industry ? `<i>${esc(c.industry)}</i>` : ""}</span>
       <b class="ch-card-name">${esc(c.name)}</b>
-      <span class="ch-card-sum">${esc(c.roiSummary || c.excerpt || "")}</span>
+      <span class="ch-card-sum">${esc(preview(c.roiSummary || c.excerpt || ""))}</span>
     </a>`;
 
   // ---------------- CMS home ----------------
@@ -215,6 +217,33 @@
     buildRuler(); addEventListener("resize", () => { buildRuler(); spy(); }); addEventListener("load", () => { buildRuler(); spy(); });
     addEventListener("scroll", spy, { passive: true }); spy();
 
-    document.getElementById("csMore").innerHTML = ALL.filter((x) => x !== c && x.name !== c.name).slice(0, 3).map(card).join("");
+    // More stories: tags from this story (size, trade, country, main product). Toggle a tag and the three closest
+    // other customers are re-picked from whatever tags are still on.
+    const BIG = /200\+|brands|multi|9 brands|40\+/i;
+    const tagsOf = (x) => {
+      const co = COMPANY[x.name] || [];
+      const trade = (co[1] || x.industry || "").split(/,|&/)[0].trim();
+      const country = /,\s*(ON|BC|AB|QC)\b/.test(co[2] || "") ? "Canada" : co[2] || x.industry ? "USA" : "";
+      return [
+        co[0] && { k: "size", label: BIG.test(co[0]) ? "Enterprise" : "Growing business", icon: I_BLD },
+        trade && { k: "trade", label: trade, icon: I_TRADE },
+        country && { k: "country", label: country, icon: I_PIN },
+        productsOf(x)[0] && { k: "product", label: productsOf(x)[0], icon: P_ICONS[productsOf(x)[0]] || I_PROD },
+      ].filter(Boolean);
+    };
+    const mine = tagsOf(c), on = new Set(mine.map((t) => t.k));
+    const others = ALL.filter((x) => x !== c && x.name !== c.name);
+    const tagEl = document.getElementById("csMoreTags"), grid = document.getElementById("csMore");
+    function renderMore() {
+      tagEl.innerHTML = mine.map((t) => `<button type="button" class="mc-tag${on.has(t.k) ? " on" : ""}" data-k="${t.k}" aria-pressed="${on.has(t.k)}" title="${on.has(t.k) ? "Remove" : "Add"} ${esc(t.label)}">
+        <span class="mc-ic">${t.icon}</span><span>${esc(t.label)}</span><span class="mc-x" aria-hidden="true">${on.has(t.k) ? "×" : "+"}</span></button>`).join("");
+      const want = mine.filter((t) => on.has(t.k));
+      const score = (x) => { const tx = tagsOf(x); return want.reduce((s, t) => s + (tx.some((u) => u.k === t.k && u.label === t.label) ? (t.k === "trade" ? 3 : t.k === "product" ? 2 : 1) : 0), 0); };
+      const picks = others.map((x, i) => ({ x, s: score(x), i })).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, 3).map((o) => o.x);
+      grid.classList.add("swap");
+      setTimeout(() => { grid.innerHTML = picks.map((x) => `<div class="mc-card">${card(x)}</div>`).join(""); grid.classList.remove("swap"); }, grid.children.length ? 180 : 0);
+    }
+    tagEl.addEventListener("click", (e) => { const b = e.target.closest(".mc-tag"); if (!b) return; on.has(b.dataset.k) ? on.delete(b.dataset.k) : on.add(b.dataset.k); renderMore(); });
+    renderMore();
   }
 })();

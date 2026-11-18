@@ -297,3 +297,17 @@ body.cms { background: var(--cream); color: var(--navy); }
   .cms-story .cs-qmark { position: static; display: block; margin-bottom: 14px; width: 20px; height: 20px; }
   .cms-story .cs-stick, .cms-story .cs-toc { display: none; }
 }
+
+/* ================= More stories: tag filter + lifted cards ================= */
+.mc-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -12px auto 40px; }
+.mc-tag { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 4px 0 12px; font-size: 15px; color: color-mix(in srgb, var(--navy) 45%, transparent);
+  border: 1px solid transparent; transition: color .2s, border-color .2s, background-color .2s; }
+.mc-tag.on { color: var(--navy); background: var(--cream-2); border-color: color-mix(in srgb, var(--navy) 14%, transparent); }
+.mc-ic, .mc-ic svg { width: 16px; height: 16px; display: block; }
+.mc-x { display: grid; place-items: center; width: 28px; height: 28px; font-size: 18px; line-height: 1; color: currentColor; }
+.mc-tag.on .mc-x { background: var(--navy); color: var(--cream); }
+.mc-tag:hover { color: var(--navy); } .mc-tag:focus-visible { outline: 1.5px solid var(--blue); outline-offset: 2px; }
+.mc-grid { transition: opacity .18s ease; } .mc-grid.swap { opacity: 0; }
+.mc-card { padding: 12px 12px 20px; border: 1px solid transparent; transition: transform .35s cubic-bezier(.16,1,.3,1), background-color .25s, border-color .25s, box-shadow .35s; }
+.mc-card:hover, .mc-card:focus-within { transform: translateY(-4px); background: var(--cream-2); border-color: color-mix(in srgb, var(--navy) 12%, transparent); box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--navy) 40%, transparent); }
+.mc-card .ch-card-sum { -webkit-line-clamp: 2; }

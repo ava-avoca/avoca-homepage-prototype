@@ -43,7 +43,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "41"
+V = "42"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -86,7 +86,7 @@ story = head.replace("{TITLE}", "Customer story | Avoca") + "\n" + top + '''
     </section>
     <section class="cs-more bp" data-frame="on">
       <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
-      <div class="cms-wrap"><h2 class="ch-h2">More stories</h2><div class="ch-grid" id="csMore"></div></div>
+      <div class="cms-wrap"><h2 class="ch-h2">More stories</h2><div class="mc-tags" id="csMoreTags" role="group" aria-label="Matching on"></div><div class="ch-grid mc-grid" id="csMore"></div></div>
     </section>
   </main>
 ''' + tail
