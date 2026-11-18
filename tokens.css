@@ -65,6 +65,7 @@
   --radius: 0px;            /* square corners everywhere except the phone */
   --shadow-offset: 6px;     /* the one shadow: hard, no blur; offset shared by every colored shadow (hover lifts add 2px) */
   --shadow-hard: var(--shadow-offset) var(--shadow-offset) 0 var(--navy); /* shorthand, not a separate style */
+  --stripe: 8px;            /* one band of the brand stripes; matches the ring thickness */
   --stripes: linear-gradient(to bottom, var(--amber) 0 25%, var(--orange) 25% 50%, var(--navy) 50% 75%, var(--blue) 75%);
 
   /* ---------- Motion ---------- */
