@@ -294,7 +294,6 @@ body.cms { background: var(--cream); color: var(--navy); }
   .cms-story .cs-qcard { grid-template-columns: 1fr; min-height: 0; } .cms-story .cs-qface { display: none; }
   .cms-story .cs-qtext { padding: 28px 22px 26px; } .cms-story .cs-qcard blockquote { font-size: 17px; line-height: 1.65; margin-bottom: 20px; }
   .cms-story .cs-qcard figcaption { font-size: 14px; }
-  .cms-story .cs-qmark { position: static; display: block; margin-bottom: 14px; width: 20px; height: 20px; }
   .cms-story .cs-stick, .cms-story .cs-toc { display: none; }
 }
 
@@ -314,3 +313,12 @@ body.cms { background: var(--cream); color: var(--navy); }
 /* stat banner: product-section parchment, same light 1.5px edge as the call card, stripes on the shared band height */
 .cs-band { background: var(--tile); border: 1.5px solid #b6bcc8; padding-bottom: calc(var(--stripe) * 4 + 30px); }
 .cs-band-stripes { height: calc(var(--stripe) * 4); }
+/* quote card: the quote mark sits in a break in the card's left line; highlights wipe in when the card scrolls into view */
+.cs-qcard .cs-qmark { left: -13px; top: 40px; width: 24px; height: 22px; padding: 8px 0; box-sizing: content-box; background: var(--cream-2); display: grid; place-items: center; }
+.cs-qcard .cs-qmark svg { width: 20px; height: 18px; display: block; }
+.cs-qtext { padding-left: 52px; }
+.cs-qcard mark { background: linear-gradient(var(--amber), var(--amber)) no-repeat 0 0 / 0% 100%; color: var(--navy); transition: background-size .9s cubic-bezier(.65,0,.35,1), color .4s ease .35s; }
+.cs-qcard.in mark { background-size: 100% 100%; color: #fff; }
+.cs-qcard.in mark:nth-of-type(2) { transition-delay: .5s, .85s; }
+@media (prefers-reduced-motion: reduce) { .cs-qcard mark { transition: none; background-size: 100% 100%; color: #fff; } }
+@media (max-width: 900px) { .cms-story .cs-qtext { padding: 28px 22px 26px 30px; } .cs-qcard .cs-qmark { top: 28px; } }

@@ -174,6 +174,9 @@
     });
     f2.addEventListener("submit", (e) => { e.preventDefault(); f1.hidden = f2.hidden = true; sf.querySelector(".cs-done").hidden = false; });
     // the pinned block starts level with the article (below the divider under the stats)
+    // quote highlights wipe in once the card is 20% up into the viewport
+    const qio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); qio.unobserve(e.target); } }), { rootMargin: "0px 0px -20% 0px" });
+    story.querySelectorAll(".cs-qcard").forEach((q) => qio.observe(q));
     const stick = story.querySelector(".cs-stick"), rule = story.querySelector(".cs-rule");
     // If the sidebar above it (brand, company, products) runs past the divider, the divider moves down so the
     // contents list always starts cleanly below the line.

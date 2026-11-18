@@ -1,12 +1,18 @@
 # Local dev server with caching disabled, so edits always show on refresh.
 # POST /__tokens {"--fs-h1": "60px", ...} writes those values into tokens.css (used by the Tweak panel / styles page).
-import http.server, functools, json, re, os
+import http.server, functools, json, re, os, hashlib, urllib.request, urllib.error
 ROOT = os.path.dirname(os.path.abspath(__file__))
 class H(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Cache-Control", "no-store, must-revalidate")
         super().end_headers()
+    def do_GET(self):
+        if self.path.split("?")[0] == "/__voices":
+            return self.voices()
+        return super().do_GET()
     def do_POST(self):
+        if self.path == "/__tts":
+            return self.tts()
         if self.path == "/__layout":
             return self.save_layout()
         if self.path != "/__tokens":
@@ -45,4 +51,61 @@ class H(http.server.SimpleHTTPRequestHandler):
             self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(b'{"ok":true}')
         except Exception as e:
             self.send_error(400, str(e))
+    # ---------- ElevenLabs (key from .env.local, never sent to the browser) ----------
+    def el_key(self):
+        for name in (".env.local", ".env"):
+            path = os.path.join(ROOT, name)
+            if os.path.exists(path):
+                for line in open(path):
+                    m = re.match(r"\s*ELEVENLABS_API_KEY\s*=\s*['\"]?([^'\"\s]+)", line)
+                    if m: return m.group(1)
+        return os.environ.get("ELEVENLABS_API_KEY")
+    def send_json(self, code, obj):
+        body = json.dumps(obj).encode()
+        self.send_response(code); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(body)
+    def el(self, url, payload=None):
+        req = urllib.request.Request(url, data=json.dumps(payload).encode() if payload is not None else None,
+                                     headers={"xi-api-key": self.el_key(), "Content-Type": "application/json", "Accept": "*/*"})
+        with urllib.request.urlopen(req, timeout=120) as r: return r.read()
+    def voices(self):
+        # GET /__voices → the workspace's ElevenLabs voices, cached to data/voices-el.json so the deployed site has the list too
+        if not self.el_key(): return self.send_json(412, {"error": "Add ELEVENLABS_API_KEY to .env.local"})
+        try:
+            data = json.loads(self.el("https://api.elevenlabs.io/v2/voices?page_size=100"))
+            out = [{"id": v["voice_id"], "name": v.get("name", ""), "category": v.get("category", ""), "labels": v.get("labels") or {},
+                    "description": (v.get("description") or "")[:160], "previewUrl": v.get("preview_url")} for v in data.get("voices", [])]
+            os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
+            json.dump(out, open(os.path.join(ROOT, "data", "voices-el.json"), "w"), indent=1)
+            self.send_json(200, out)
+        except urllib.error.HTTPError as e: self.send_json(502, {"error": f"ElevenLabs {e.code}: {e.read()[:200].decode('utf8', 'ignore')}"})
+        except Exception as e: self.send_json(500, {"error": str(e)})
+    def tts(self):
+        # POST /__tts {slug, voiceId, model, blocks:[text]} → assets/audio/<slug>/<voiceId>/<n>.mp3 + manifest.json (cached by text hash)
+        if not self.el_key(): return self.send_json(412, {"error": "Add ELEVENLABS_API_KEY to .env.local"})
+        try:
+            r = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+            slug, vid, model = r.get("slug", ""), r.get("voiceId", ""), r.get("model") or "eleven_multilingual_v2"
+            if not re.fullmatch(r"[\w-]{1,120}", slug) or not re.fullmatch(r"[\w-]{8,40}", vid) or not re.fullmatch(r"[\w-]{3,40}", model):
+                return self.send_json(400, {"error": "bad slug/voice/model"})
+            folder = os.path.join(ROOT, "assets", "audio", slug, vid); os.makedirs(folder, exist_ok=True)
+            mpath = os.path.join(folder, "manifest.json")
+            old = json.load(open(mpath)) if os.path.exists(mpath) else {"blocks": []}
+            prev = {b["hash"]: b["file"] for b in old.get("blocks", []) if os.path.exists(os.path.join(folder, b["file"]))}
+            blocks = []
+            for i, text in enumerate(r.get("blocks", [])[:200]):
+                text = str(text)[:4000]
+                h = hashlib.sha1((model + "|" + text).encode()).hexdigest()[:12]
+                f = prev.get(h) or f"{h}.mp3"
+                if f not in prev.values() or not os.path.exists(os.path.join(folder, f)):
+                    audio = self.el(f"https://api.elevenlabs.io/v1/text-to-speech/{vid}?output_format=mp3_44100_128", {"text": text, "model_id": model})
+                    open(os.path.join(folder, f), "wb").write(audio)
+                blocks.append({"hash": h, "file": f})
+            keep = {b["file"] for b in blocks}
+            for f in os.listdir(folder):
+                if f.endswith(".mp3") and f not in keep and not f.startswith("sample-"): os.remove(os.path.join(folder, f))
+            man = {"voiceId": vid, "model": model, "blocks": blocks}
+            json.dump(man, open(mpath, "w"), indent=1)
+            self.send_json(200, man)
+        except urllib.error.HTTPError as e: self.send_json(502, {"error": f"ElevenLabs {e.code}: {e.read()[:300].decode('utf8', 'ignore')}"})
+        except Exception as e: self.send_json(500, {"error": str(e)})
 http.server.ThreadingHTTPServer(("127.0.0.1", 5173), functools.partial(H, directory=ROOT)).serve_forever()
