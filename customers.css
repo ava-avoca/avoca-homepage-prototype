@@ -470,3 +470,7 @@ html.vx-lock { overflow: hidden; }
 .mc-card .ch-card-tags { display: none; } /* More Stories cards: no product tags */
 .cs-brand-txt { gap: 5px; }
 .cs-brand-sub { font-size: 14px; letter-spacing: 0; text-transform: none; font-weight: 600; color: color-mix(in srgb, var(--navy) 55%, transparent); }
+/* call card + stat banner: solid navy 2px lines, same as the quote cards */
+.cs-call, .cs-band { border-color: var(--navy); }
+.cs-call-meta { border-top-color: var(--navy); }
+.cs-call-meta > div + div { border-left-color: var(--navy); border-top-color: var(--navy); }
