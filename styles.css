@@ -1286,3 +1286,12 @@ body[data-platform="old"] #avo { display: none; }
 .avo-detail h3, .avo-detail p, .avo-card { transition: opacity .3s ease !important; transform: none !important; }
 .avo-detail.swap h3, .avo-detail.swap p, .avo-detail.swap .avo-card { opacity: 0; transform: none !important; }
 .avo-detail { border-top: 0; padding-top: 0; }
+/* stories stat + quote: smaller, on the type tokens (desktop; phone sizes live in mobile.css) */
+@media (min-width: 761px) {
+  .st-stat b, .st-num { font-size: var(--fs-stat); }
+  .st-stat span, .st-lbl { font-size: var(--fs-body-lg); }
+  .st-quote q { font-size: var(--fs-body-lg); line-height: var(--lh-body); }
+  .st-who { gap: 6px; margin-top: 22px; }
+}
+/* name + title: a step below the quote at every width */
+.stories .st-who { font-size: var(--fs-sm); }

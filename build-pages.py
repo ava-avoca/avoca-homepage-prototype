@@ -38,7 +38,7 @@ tail = f'''
   <script src="mobile.js?v=36"></script>
   <script src="devgrid.js?v=4"></script>
   <script src="tokens-model.js?v=2"></script>
-  <script src="tokens-panel.js?v=2"></script>
+  <script src="tokens-panel.js?v=4"></script>
 </body>
 </html>
 '''

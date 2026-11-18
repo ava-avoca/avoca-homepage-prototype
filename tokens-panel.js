@@ -57,6 +57,14 @@
   .tw-f button { all: unset; cursor: pointer; text-align: center; padding: 7px 0; border: 1px solid rgba(13,32,79,.14); }
   .tw-f button:hover { border-color: #0d204f; } .tw-f button.pri { background: #0072ce; border-color: #0072ce; color: #fff; }
   .tw-f button:disabled { opacity: .4; cursor: default; }
+  .tw-insp { all: unset; cursor: pointer; padding: 4px 7px; color: rgba(13,32,79,.6); font-size: 13px; line-height: 1; } .tw-insp[aria-pressed=true] { background: #0072ce; color: #fff; }
+  .tw-hover { outline: 1.5px dashed #f35920 !important; outline-offset: 2px !important; cursor: crosshair !important; }
+  .tw-pick { margin: 10px 12px 2px; padding: 10px; border: 1px solid rgba(13,32,79,.14); background: #f8f6f2; }
+  .tw-pick b { display: block; font-weight: 500; margin-bottom: 6px; }
+  .tw-pick dl { display: grid; grid-template-columns: 74px 1fr; gap: 3px 8px; margin: 0; font-size: 11px; }
+  .tw-pick dt { color: rgba(13,32,79,.5); } .tw-pick dd { margin: 0; font-family: ui-monospace, Menlo, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tw-pick i { display: inline-block; width: 9px; height: 9px; margin-right: 5px; vertical-align: -1px; border: 1px solid rgba(13,32,79,.2); background: var(--c); }
+  .tw-pick .warn { margin-top: 8px; color: #b45309; font-size: 11px; }
   .tw-hl { outline: 1.5px solid #0072ce !important; outline-offset: 2px !important; background-color: rgba(0,114,206,.06) !important; }
   .tw-hl-tag { position: absolute; z-index: 2147483001; pointer-events: none; font: 500 10px/1 ui-monospace, Menlo, monospace; color: #fff; background: #0072ce; padding: 3px 5px; }
   `;
@@ -64,7 +72,7 @@
 
   const el = document.createElement("aside");
   el.className = "tw"; el.setAttribute("aria-label", "Tweak styles");
-  el.innerHTML = `<div class="tw-h"><b>Tweak</b><div class="tw-tabs"><button type="button" data-t="type">Type</button><button type="button" data-t="color">Color</button><button type="button" data-t="layout">Layout</button></div><button type="button" class="tw-x" data-close aria-label="Close">×</button></div>
+  el.innerHTML = `<div class="tw-h"><b>Tweak</b><div class="tw-tabs"><button type="button" data-t="type">Type</button><button type="button" data-t="color">Color</button><button type="button" data-t="layout">Layout</button></div><button type="button" class="tw-insp" data-insp aria-pressed="true" title="Click any text on the page to inspect it (Option-click works even when the panel is closed)">⌖</button><button type="button" class="tw-x" data-close aria-label="Close">×</button></div>
     <div class="tw-body"></div>
     <div class="tw-f"><span class="tw-st"></span><button type="button" class="pri" data-a="save">Save</button><button type="button" data-a="copy">Copy CSS</button><button type="button" data-a="reset">Reset</button></div>`;
   document.body.appendChild(el);
@@ -87,7 +95,7 @@
   function render() {
     el.querySelectorAll("[data-t]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === tab)));
     if (tab === "type") {
-      body.innerHTML = `<div class="tw-sec">Text styles</div>` + M.TEXT.map((s) => {
+      body.innerHTML = pickCard() + `<div class="tw-sec">Text styles</div>` + M.TEXT.map((s) => {
         const ed = [s.size, s.lh, s.ls].some((k) => k && k in edits);
         return `<div class="tw-item ${expanded === s.id ? "x" : ""} ${ed ? "edited" : ""}" data-s="${s.id}">
           <button type="button" class="tw-row" data-exp="${s.id}"><i class="tw-ag" style="font-family:var(${s.fam});font-style:normal">Ag</i><span>${s.id}</span><small>${M.num(live(s.size))?.n ?? ""}</small></button>
@@ -154,7 +162,7 @@
     open = v; el.classList.toggle("open", v);
     try { localStorage.setItem(OPEN_KEY, v ? "1" : "0"); } catch (e) {}
     document.querySelector('.dg-btn [data-k="tweak"]')?.setAttribute("aria-pressed", String(v));
-    if (v) render(); else highlight();
+    if (v) render(); else { highlight(); setHover?.(null); }
   }
 
   el.addEventListener("click", async (e) => {
@@ -200,6 +208,61 @@
   addEventListener("avoca:tokens", (e) => { edits = { ...e.detail }; if (open) sync(); });
   addEventListener("keydown", (e) => { if (e.shiftKey && e.code === "KeyT" && !e.target.closest?.("input, textarea, select, [contenteditable]")) setOpen(!open); });
   let st = 0; addEventListener("scroll", () => { clearTimeout(st); st = setTimeout(highlight, 150); }, { passive: true });
+
+  // ---- inspect: click text on the page → its style opens here
+  let inspecting = true, picked = null, hoverEl = null;
+  const pxOf = (n) => { const x = M.num(live(n)); return !x ? NaN : x.u === "rem" ? x.n * 16 : x.n; };
+  const famKey = (f) => f.split(",")[0].replace(/["']/g, "").trim();
+  function matchStyle(cs) {
+    const size = parseFloat(cs.fontSize), fam = famKey(cs.fontFamily);
+    const hits = M.TEXT.filter((s) => Math.abs(pxOf(s.size) - size) < 0.6 && famKey(live(s.fam)) === fam);
+    // same size in two styles (e.g. H5 and Body / Large): pick the one whose line height matches
+    const lh = cs.lineHeight === "normal" ? NaN : parseFloat(cs.lineHeight) / size;
+    hits.sort((a, b) => Math.abs((+live(a.lh) || 0) - lh) - Math.abs((+live(b.lh) || 0) - lh));
+    return hits[0] || null;
+  }
+  function colorName(rgb) {
+    const hex = toHex(rgb);
+    const t = Object.values(tokens).find((t) => /^Color/.test(t.group) && /^#[0-9a-f]{6}$/i.test(live(t.name)) && toHex(live(t.name)) === hex);
+    return t ? t.name.slice(2) : hex.toUpperCase();
+  }
+  function pickCard() {
+    if (!picked) return "";
+    const { el: pe, cs, style } = picked;
+    const tag = pe.tagName.toLowerCase() + (pe.classList.length ? "." + [...pe.classList].filter((c) => !/^tw-/.test(c)).slice(0, 2).join(".") : "");
+    return `<div class="tw-pick"><b>${esc(style ? style.id : "Selected text")}</b><dl>
+      <dt>Element</dt><dd>${esc(tag)}</dd>
+      <dt>Font</dt><dd>${esc(famKey(cs.fontFamily))} · ${cs.fontWeight}</dd>
+      <dt>Size / LH</dt><dd>${Math.round(parseFloat(cs.fontSize) * 10) / 10}px / ${cs.lineHeight === "normal" ? "normal" : Math.round(parseFloat(cs.lineHeight)) + "px"}</dd>
+      <dt>Tracking</dt><dd>${esc(cs.letterSpacing)}</dd>
+      <dt>Color</dt><dd><i style="--c:${cs.color}"></i>${esc(colorName(cs.color))}</dd></dl>
+      ${style ? "" : `<p class="warn">Not on a text style yet (fixed size). Tell Claude which style it should use.</p>`}</div>`;
+  }
+  function inspect(target) {
+    const t = target.closest("h1,h2,h3,h4,h5,h6,p,li,a,button,label,blockquote,q,figcaption,span,b,strong,em,small,div") || target;
+    const cs = getComputedStyle(t), style = matchStyle(cs);
+    picked = { el: t, cs, style };
+    tab = "type"; if (style) expanded = style.id;
+    if (!open) setOpen(true); else render();
+    if (style) body.querySelector(`[data-s="${CSS.escape(style.id)}"]`)?.scrollIntoView({ block: "nearest" });
+    else body.scrollTop = 0;
+  }
+  const skip = (t) => !t || el.contains(t) || t.closest?.(".dg-btn, .ab-toggle, .dg");
+  function setHover(t) { if (hoverEl) hoverEl.classList.remove("tw-hover"); hoverEl = t; if (t) t.classList.add("tw-hover"); }
+  addEventListener("mouseover", (e) => {
+    if (!(open && inspecting) && !e.altKey) return setHover(null);
+    if (skip(e.target) || ![...e.target.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim())) return setHover(null);
+    setHover(e.target);
+  }, true);
+  addEventListener("click", (e) => {
+    if (skip(e.target)) return;
+    if (!(open && inspecting) && !e.altKey) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    inspect(e.target);
+  }, true);
+  el.querySelector("[data-insp]").addEventListener("click", (e) => {
+    inspecting = !inspecting; e.currentTarget.setAttribute("aria-pressed", String(inspecting)); if (!inspecting) setHover(null);
+  });
   window.avocaTweak = { toggle: () => setOpen(!open), isOpen: () => open };
   setOpen(open);
 })();
