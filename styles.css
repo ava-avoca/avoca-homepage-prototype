@@ -1381,3 +1381,30 @@ body[data-era="new"] .grain::before, body[data-era="new"] .grain::after { displa
 .era-shade { background:
   linear-gradient(to bottom, color-mix(in srgb, var(--navy) 40%, transparent) 0%, transparent 14%),
   radial-gradient(75% 45% at 50% 100%, color-mix(in srgb, var(--navy) 78%, transparent) 0%, color-mix(in srgb, var(--navy) 35%, transparent) 55%, transparent 100%); }
+
+/* ================= A New Era v2: Scale-style masthead — nav on parchment, video as an inset card, no navy ================= */
+body[data-era="new"] .hero { background: var(--cream-2); height: 100vh; min-height: 640px; max-height: 1100px; }
+body[data-era="new"] .hero > .banner { background: var(--blue); }
+body[data-era="new"] .era-hero { top: 128px; left: 24px; right: 24px; bottom: 24px; overflow: hidden; background: #e8e6e1; }
+body[data-era="new"] .era-shade { display: none; }
+body[data-era="new"] .era-copy { top: 50%; bottom: auto; translate: 0 -50%; }
+body[data-era="new"] .era-h1 { text-shadow: 0 2px 30px rgba(0,0,0,.18); }
+/* nav reads dark on the parchment */
+body[data-era="new"] .hero .nav:not(.float) .nav-bar { color: var(--navy); }
+body[data-era="new"] .hero .nav:not(.float) .brand-set img { filter: brightness(0) invert(10%) sepia(40%) saturate(3600%) hue-rotate(213deg) brightness(.85); }
+body[data-era="new"] .hero .nav:not(.float) .nav-login { color: var(--navy); border-color: color-mix(in srgb, var(--navy) 30%, transparent); }
+body[data-era="new"] .hero .nav:not(.float) .nav-demo { background: var(--blue); color: #fff; }
+@media (max-width: 760px) { body[data-era="new"] .era-hero { top: 84px; left: 12px; right: 12px; bottom: 12px; } }
+
+/* Scale-style dropdown: a frosted panel the height of the menu; the page below stays visible, blurred and softly washed */
+body[data-era="new"] .nav.open .nav-backdrop {
+  height: 1600px;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--cream-2) 97%, transparent) 0 680px, color-mix(in srgb, var(--cream-2) 30%, transparent) 680px);
+  backdrop-filter: blur(18px) saturate(.8); -webkit-backdrop-filter: blur(18px) saturate(.8);
+}
+body[data-era="new"] .nav-scrim.open { background: color-mix(in srgb, var(--cream-2) 30%, transparent); backdrop-filter: blur(18px) saturate(.8); -webkit-backdrop-filter: blur(18px) saturate(.8); }
+body[data-era="new"] .hero:has(.nav.open) .banner { opacity: 1; }
+body[data-era="new"] .nav.open .nav-backdrop { box-shadow: none; }
+body[data-era="new"] .nav.open .nav-backdrop::after { content: ""; position: absolute; left: 0; right: 0; top: 680px; height: 1px; background: var(--rule); }
+/* neutral (not navy) softening so white type reads on bright footage */
+body[data-era="new"] .era-media::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 45% at 50% 50%, rgba(0,0,0,.28), rgba(0,0,0,.08) 70%, transparent); }
