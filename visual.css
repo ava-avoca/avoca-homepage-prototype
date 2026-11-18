@@ -676,3 +676,12 @@ body[data-hero="b"] .b-notes { left: 104px; }  /* hang over the phone's left edg
   body[data-hero] .visual img.photo { scale: .9; transform-origin: 50% 100%; }
   body[data-hero] .visual img.photo[src*="techs.webp"] { scale: -.9 .9 !important; } /* keeps its mirror (inline scale:-1 1) */
 }
+/* wide desktops (16" MacBook = 1728): phone's right edge lines up with the nav's Book a Demo; people a touch larger */
+@media (min-width: 1601px) {
+  body[data-hero] .visual { translate: 0 0; }
+}
+@media (min-width: 1181px) {
+  body[data-hero] .visual img.photo { scale: .95; }
+  body[data-hero] .visual img.photo[src*="techs.webp"] { scale: -.95 .95 !important; }
+}
+@media (min-width: 1601px) { body[data-hero="b"] .visual { translate: 70px 0; } } /* B/C's phone sits 70px further left in its layout; same right-edge alignment */
