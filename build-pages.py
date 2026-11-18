@@ -39,6 +39,7 @@ tail = f'''
   <script src="devgrid.js?v=4"></script>
   <script src="tokens-model.js?v=2"></script>
   <script src="tokens-panel.js?v=4"></script>
+  <script src="layout-editor.js?v=3"></script>
 </body>
 </html>
 '''
