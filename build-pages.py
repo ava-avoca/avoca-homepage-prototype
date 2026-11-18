@@ -28,7 +28,7 @@ top = f'''<body class="cms">
 tail = f'''
 {cta}
 {footer}
-  <script src="nav.js?v=1794953000"></script>
+  <script src="nav.js?v=1794961000"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="data/customers.js?v={{V}}"></script>
   <script src="customers.js?v={{V}}"></script>
@@ -93,7 +93,7 @@ story = head.replace("{TITLE}", "Customer story | Avoca") + "\n" + top + '''
 guide = head.replace("{TITLE}", "Styles | Avoca").replace("</head>", '  <link rel="stylesheet" href="styles-page.css?v={V}" />\n</head>') + "\n" + top + '''
   <main class="sg-page"><div class="sg-app" id="sgRoot"></div></main>
 ''' + '''
-  <script src="nav.js?v=1794953000"></script>
+  <script src="nav.js?v=1794961000"></script>
   <script src="tokens-model.js?v={V}"></script>
   <script src="styles-page.js?v={V}"></script>
   <script src="mobile.js?v=36"></script>

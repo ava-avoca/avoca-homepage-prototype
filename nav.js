@@ -157,7 +157,18 @@
   const nav = document.querySelector(".nav"), hero = document.querySelector(".hero");
   if (!nav || !hero) return;
   // inner pages (customers): the standard cream bar is always pinned at the top
-  if (document.body.classList.contains("cms")) { nav.classList.add("float", "show", "on-dark"); return; }
+  if (document.body.classList.contains("cms")) {
+    // content pages: the bar tucks away while you scroll down and comes straight back the moment you scroll up
+    nav.classList.add("float", "show", "on-dark");
+    let lastY = scrollY;
+    addEventListener("scroll", () => {
+      const y = scrollY, dy = y - lastY;
+      if (Math.abs(dy) < 4) return;
+      if (!nav.classList.contains("open")) nav.classList.toggle("show", dy < 0 || y < 80);
+      lastY = y;
+    }, { passive: true });
+    return;
+  }
   let lastY = scrollY, floating = false;
   // while floating, the bar lives directly under <body> (no hero stacking context can paint over it); a spacer holds its place
   const spacer = document.createElement("div"); spacer.className = "nav-spacer"; spacer.setAttribute("aria-hidden", "true");
