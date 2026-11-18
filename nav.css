@@ -59,6 +59,9 @@
 .nav .nav-trigger:nth-of-type(2) { width: 179px; }
 .nav .nav-trigger:nth-of-type(3) { width: 173px; }
 .nav .nav-customers { width: 174px; }
+.nav .nav-talk { width: 120px; }
+/* five items: tighten the fixed slots so the row still fits from 1181px up */
+@media (max-width: 1440px) { .nav .nav-trigger:nth-of-type(1) { width: 160px; } .nav .nav-trigger:nth-of-type(2) { width: 150px; } .nav .nav-trigger:nth-of-type(3) { width: 138px; } .nav .nav-customers { width: 128px; } }
 .nav .nav-item:focus-visible { outline: 1px dashed currentColor; outline-offset: 6px; }
 
 /* "+" closed, "–" for the open item */
@@ -366,3 +369,4 @@
 .np-big .np-link, #np-serve .np-small .np-link { font-size: 21px; line-height: 24px; }
 .np-big { gap: 18px; } #np-serve .np-small { gap: 18px; }
 #np-serve .np-small .np-ibox { width: 26px; height: 24px; margin: 0 12px 0 -4px; }
+@media (max-width: 1280px) { .nav .brand { width: 150px; } .nav .nav-trigger:nth-of-type(1) { width: 144px; } .nav .nav-trigger:nth-of-type(2) { width: 130px; } .nav .nav-trigger:nth-of-type(3) { width: 118px; } .nav .nav-customers { width: 112px; } .nav .nav-talk { width: 96px; } }

@@ -86,6 +86,8 @@
     const c = ALL.find((x) => x.slug === slug) || ALL[0];
     document.title = `${c.name} | Avoca customer story`;
     document.getElementById("csTitle").textContent = c.headline;
+    // SEO eyebrow: names the customer + "case study" right above the H1
+    document.getElementById("csTitle").insertAdjacentHTML("beforebegin", `<p class="cs-eyebrow">${esc(c.name)} · Avoca case study</p>`);
     document.getElementById("csMedia").innerHTML = c.youtubeId
       ? `<div class="cs-video" data-yt="${esc(c.youtubeId)}"><img src="${img(c.hero, 1600)}" alt=""><button type="button" class="ch-play" aria-label="Play the ${esc(c.name)} story"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></button></div>`
       : `<img src="${img(c.hero, 1600)}" alt="">`;
@@ -102,13 +104,14 @@
     const out = [], toc = [];
     let list = null;
     const flush = () => { if (list) { out.push(`<ul>${list.join("")}</ul>`); list = null; } };
+    const pulls = [];
     (c.body || "").split("\n").forEach((raw) => {
       const l = raw.trim();
       if (!l || /^\[image \d+\]$/i.test(l)) { flush(); return; }
       const h = l.match(/^##\s+(.*)/);
       if (h) { flush(); const id = "s" + toc.length; toc.push([id, h[1].replace(/[:*]+$/, "")]); out.push(`<h2 id="${id}">${inline(h[1])}</h2>`); return; }
       const q = l.match(/^-\s*["“](.+?)["”]\s*[—–-]?\s*(.*)$/);
-      if (q) { flush(); out.push(`<blockquote class="cs-pull"><p>“${inline(q[1])}”</p>${q[2] ? `<cite>${inline(q[2])}</cite>` : ""}</blockquote>`); return; }
+      if (q) { flush(); pulls.push([q[1].replace(/\*\*/g, ""), q[2].replace(/\*\*/g, "")]); out.push(`\u0000PULL${pulls.length - 1}\u0000`); return; } // becomes a portrait quote card below
       const b = l.match(/^-\s*(?:\d+\.\s*)?(.*)/);
       if (b) { (list = list || []).push(`<li>${inline(b[1])}</li>`); return; }
       flush(); out.push(`<p>${inline(l)}</p>`);
@@ -126,6 +129,9 @@
     };
     const QM = '<svg class="cs-qmark" viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64L0 216zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-136z"/></svg>';
     const who = c.quoteAuthorName ? `${esc(c.quoteAuthorName)}${c.quoteAuthorTitle ? `, ${esc(c.quoteAuthorTitle.replace(/\s*\(.*\)/, ""))}` : ""}<br>` : "";
+    // every pull quote in the story uses the same portrait card as the headline quote (portrait, quote, highlighted key phrase)
+    const pullCard = ([text, by]) => `<figure class="cs-qcard"><div class="cs-qtext">${QM}<blockquote>${hl(text)}</blockquote><figcaption>${by ? esc(by) + "<br>" : ""}${esc(c.name)}</figcaption></div><img class="cs-qface" src="${face}" alt=""></figure>`;
+    for (let k = 0; k < out.length; k++) out[k] = out[k].replace(/\u0000PULL(\d+)\u0000/, (_, n) => pullCard(pulls[+n]));
     const quoteCard = c.quote ? `<figure class="cs-qcard"><div class="cs-qtext">${QM}<blockquote>${hl(c.quote)}</blockquote><figcaption>${who}${esc(c.name)}</figcaption></div><img class="cs-qface" src="${face}" alt=""></figure>` : "";
     const CALL = [["Customer", "Hi, my AC stopped blowing cold this morning."], ["Avoca", "Sorry to hear that. I can get a tech out today."], ["Customer", "Could you get me in before 5?"], ["Avoca", "You're booked for 2 to 4 PM. See you then."]];
     const callCard = `<div class="cs-call" data-k="0"><span class="cs-call-tag"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/></svg>Maintenance Call</span>
@@ -176,7 +182,7 @@
     // the pinned block starts level with the article (below the divider under the stats)
     // quote highlights wipe in once the card is 20% up into the viewport
     const qio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); qio.unobserve(e.target); } }), { rootMargin: "0px 0px -20% 0px" });
-    story.querySelectorAll(".cs-qcard").forEach((q) => qio.observe(q));
+    story.querySelectorAll(".cs-qcard, .cs-band").forEach((q) => qio.observe(q));
     const stick = story.querySelector(".cs-stick"), rule = story.querySelector(".cs-rule");
     // If the sidebar above it (brand, company, products) runs past the divider, the divider moves down so the
     // contents list always starts cleanly below the line.

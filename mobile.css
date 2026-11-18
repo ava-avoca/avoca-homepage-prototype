@@ -14,7 +14,7 @@
   .nav-bar { height: 76px; display: flex; align-items: center; gap: 0; }
   .nav-bar::after { content: ""; position: absolute; left: -16px; right: -16px; bottom: 0; height: 1px; background: rgba(255,255,255,.25); }
   .nav .brand { width: auto; margin-right: auto; }
-  .nav .nav-trigger, .nav .nav-customers, .nav .nav-login, .nav-panels, .nav-backdrop { display: none !important; }
+  .nav .nav-trigger, .nav .nav-customers, .nav .nav-talk, .nav .nav-login, .nav-panels, .nav-backdrop { display: none !important; }
   .nav-actions { display: flex; align-items: center; gap: 14px; }
   .nav .nav-demo { height: 36px; padding: 0 14px; font-size: 14px; }
   .nav-burger { all: unset; cursor: pointer; display: grid; gap: 4px; width: 22px; padding: 8px 4px; }

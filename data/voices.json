@@ -1,0 +1,6 @@
+[
+  { "key": "sarah", "name": "Sarah", "role": "AI CSR", "voiceId": null, "colors": ["#0072ce", "#7cc4ff", "#f5f2ed"] },
+  { "key": "alex", "name": "Alex", "role": "V3 voice", "voiceId": null, "colors": ["#0d204f", "#3b4fd8", "#9fb3ff"] },
+  { "key": "tucker", "name": "Tucker", "role": "V3 voice", "voiceId": null, "colors": ["#f35920", "#f59e0b", "#ffe1b8"] },
+  { "key": "erin", "name": "Erin", "role": "V3 voice", "voiceId": null, "colors": ["#0b8fcc", "#5b7fa6", "#dbe9f5"] }
+]
