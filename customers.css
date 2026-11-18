@@ -402,3 +402,11 @@ html.vx-lock { overflow: hidden; }
 .cms-story .cs-eyebrow { margin: 0 0 18px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
 .vx-scrim[hidden] { display: none; }
 .vx-actions button[hidden] { display: none; }
+/* More Stories tags: plain labels at rest (no gap, no border); hover reveals the outline + × to remove */
+.mc-tags { gap: 0; }
+.mc-tags[hidden], .mc-empty[hidden] { display: none; }
+.mc-tag, .mc-tag.on { color: var(--navy); background: none; border: 1px solid transparent; padding: 0 4px 0 12px; }
+.mc-tag .mc-x { visibility: hidden; background: var(--navy); color: var(--cream); }
+.mc-tag:hover, .mc-tag:focus-visible { background: var(--cream-2); border-color: color-mix(in srgb, var(--navy) 14%, transparent); }
+.mc-tag:hover .mc-x, .mc-tag:focus-visible .mc-x { visibility: visible; }
+.mc-empty { margin: -12px auto 40px; max-width: 520px; text-align: center; font-size: 16px; line-height: 1.6; color: color-mix(in srgb, var(--navy) 65%, transparent); }
