@@ -161,8 +161,7 @@
 @media (max-width: 760px) {
   .visual img.photo[data-s="0"] { left: 200px !important; top: 236px !important; width: 420px !important; height: 280px !important; }
   .visual img.photo[data-s="1"] { left: 225px !important; top: 262px !important; width: 440px !important; height: 324px !important; }
-  .visual img.photo[data-s="2"]:not(.behind) { left: 20px !important; top: 210px !important; width: 260px !important; height: 362px !important; }
-  .visual img.photo.behind[data-s="2"] { left: 330px !important; top: 230px !important; width: 330px !important; height: 264px !important; }
+  .visual img.photo.behind[data-s="2"] { left: 300px !important; top: 150px !important; width: 340px !important; height: 425px !important; }
   .visual img.photo[data-s="3"] { left: 191px !important; top: 300px !important; width: 560px !important; height: 281px !important; }
 }
 @media (max-width: 760px) {

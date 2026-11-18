@@ -169,7 +169,7 @@
   // ---------- build DOM ----------
   const vis = document.getElementById("visual");
   vis.innerHTML = `
-    <img class="photo behind sc" data-s="2" src="${A}lift.webp" alt="" style="left:239px;top:157px;width:461px;height:368px;object-fit:cover">
+    <img class="photo behind sc" data-s="2" src="${A}auto-shop.webp" alt="Mechanic working under a car on a lift" style="left:235px;top:90px;width:396px;height:495px;object-fit:contain;object-position:bottom">
     <div class="v-glass" id="glass"></div>
     <div class="v-frame" id="frame"></div>
 
@@ -199,7 +199,6 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
         <div class="b-post-stripes"><i></i><i></i><i></i><i></i></div>
       </div></div>
     </div>` : ""}
-    <img class="photo sc" data-s="2" src="${A}tire-tech.webp" alt="Mechanic rolling a tire" style="left:-62px;top:182px;width:272px;height:380px;object-fit:contain;object-position:bottom">
 
     <div class="sc panel" data-s="3" style="z-index:2;left:178px;top:96px;width:295px;height:221px">
       <div class="chart" id="chart">
