@@ -1314,3 +1314,8 @@ body[data-platform="old"] #avo { display: none; }
 }
 .ab-toggle:not(.ab-plat) { bottom: 52px; } .ab-plat { bottom: 16px; } /* Masthead toggle above Platform */
 .ab-toggle:not(.ab-plat) button { width: 42px; }
+/* customers heading: exactly two lines above the phone breakpoint */
+@media (min-width: 761px) {
+  .cust-wrap h2 { max-width: none; font-size: min(var(--fs-h2), 4.4vw); }
+  .cust-wrap h2 .h2-l { display: block; white-space: nowrap; }
+}

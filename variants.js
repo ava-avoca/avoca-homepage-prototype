@@ -27,7 +27,9 @@
   // switching variants reloads, so each masthead runs its own timeline from a clean start
   // Platform section: new "Avo at the centre" vs the old rings (?rings=old)
   const PKEY = "avoca-platform";
-  let plat = new URLSearchParams(location.search).get("rings") === "old" ? "old" : (() => { try { return localStorage.getItem(PKEY) || "new"; } catch (e) { return "new"; } })();
+  // default is Old (the rings); ?rings=new|old overrides, otherwise the last choice in this browser
+  const PQ = new URLSearchParams(location.search).get("rings");
+  let plat = PQ === "old" || PQ === "new" ? PQ : (() => { try { return localStorage.getItem(PKEY) || "old"; } catch (e) { return "old"; } })();
   const pui = document.createElement("div");
   pui.className = "ab-toggle ab-plat"; pui.setAttribute("role", "group"); pui.setAttribute("aria-label", "Platform section");
   pui.innerHTML = '<span class="ab-label">Platform</span><button type="button" data-p="new">New</button><button type="button" data-p="old">Old</button>';
