@@ -141,11 +141,17 @@
       return t;
     };
     const QM = '<svg class="cs-qmark" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" transform="rotate(180 128 128)" d="M116,72v88a48.05,48.05,0,0,1-48,48,8,8,0,0,1,0-16,32,32,0,0,0,32-32v-8H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56h60A16,16,0,0,1,116,72ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Z"/></svg>'; // slab quote (Phosphor quotes, fill), turned to read as an opening mark
-    const who = c.quoteAuthorName ? `${esc(c.quoteAuthorName)}${c.quoteAuthorTitle ? `, ${esc(c.quoteAuthorTitle.replace(/\s*\(.*\)/, ""))}` : ""}<br>` : "";
+    // one speaker per caption: name, then title on its own line. A headline quote with no author in Sanity is
+    // attributed to the person in the company's portrait (e.g. Lawrence Castillo for Brody Pennell).
+    const ROLE = { brody: "President and Operating Partner", sila: "CTO, Sila Services", genzryan: "", hlbowman: "President, HL Bowman", lodi: "President, Lodi Garage Door" };
+    const caption = (name, title) => name ? `<span class="cs-qwho">${esc(name)}</span>${title ? `<span class="cs-qrole">${esc(title)}</span>` : ""}` : `<span class="cs-qwho">${esc(c.name)}</span>`;
+    const split = (by) => { const m = String(by || "").match(/^([^,]+?)\s*,\s*(.+)$/); return m ? [m[1], m[2]] : [by || "", ""]; };
+    const headName = c.quoteAuthorName || (PORTRAIT[c.name] ? PERSON[pkey] : "");
+    const headTitle = c.quoteAuthorName ? (c.quoteAuthorTitle || "").replace(/\s*\(.*\)/, "") : (PORTRAIT[c.name] ? ROLE[pkey] : "");
     // every pull quote in the story uses the same portrait card as the headline quote (portrait, quote, highlighted key phrase)
-    const pullCard = ([text, by]) => `<figure class="cs-qcard"><div class="cs-qtext">${QM}<blockquote>${hl(text)}</blockquote><figcaption>${by ? esc(by) + "<br>" : ""}${esc(c.name)}</figcaption></div>${faceImg(by)}</figure>`;
+    const pullCard = ([text, by]) => `<figure class="cs-qcard"><div class="cs-qtext">${QM}<blockquote>${hl(text)}</blockquote><figcaption>${caption(...split(by))}</figcaption></div>${faceImg(by)}</figure>`;
     for (let k = 0; k < out.length; k++) out[k] = out[k].replace(/\u0000PULL(\d+)\u0000/, (_, n) => pullCard(pulls[+n]));
-    const quoteCard = c.quote ? `<figure class="cs-qcard"><div class="cs-qtext">${QM}<blockquote>${hl(c.quote)}</blockquote><figcaption>${who}${esc(c.name)}</figcaption></div>${faceImg(c.quoteAuthorName)}</figure>` : "";
+    const quoteCard = c.quote ? `<figure class="cs-qcard"><div class="cs-qtext">${QM}<blockquote>${hl(c.quote)}</blockquote><figcaption>${caption(headName, headTitle)}</figcaption></div>${faceImg(headName)}</figure>` : "";
     const CALL = [["Customer", "Hi, my AC stopped blowing cold this morning."], ["Avoca", "Sorry to hear that. I can get a tech out today."], ["Customer", "Could you get me in before 5?"], ["Avoca", "You're booked for 2 to 4 PM. See you then."]];
     const callCard = `<div class="cs-call" data-k="0"><span class="cs-call-tag"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/></svg>Maintenance Call</span>
       <div class="cs-call-top"><button type="button" class="cs-call-play" aria-label="Play the call"><svg viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round" d="M80 48v160l128-80z"/></svg></button><p class="cs-call-line">${esc(CALL[0][1])}</p><button type="button" class="cs-call-ff" aria-label="Next line"><svg viewBox="0 0 256 256"><path fill="none" stroke="currentColor" stroke-width="18" stroke-linejoin="round" d="M32 64v128l96-64zM128 64v128l96-64z"/></svg></button></div>
@@ -156,7 +162,7 @@
     // set against a full-height line with the slab quote mark sitting in a break at its top
     const bandQ = st && st.text.match(/^["“](.+?)["”]\s*[—–-]\s*([^,]+)(?:,\s*(.+))?$/);
     const statBanner = st ? `<div class="cs-band${bandQ ? " has-q" : ""}"><b>${esc(st.big)}</b>${bandQ
-      ? `<figure class="cs-band-q">${QM}<blockquote>${esc(bandQ[1])}</blockquote><figcaption>${esc(bandQ[2].trim())}${bandQ[3] ? `, ${esc(bandQ[3].trim())}` : ""}<br>${esc(c.name)}</figcaption></figure>`
+      ? `<figure class="cs-band-q">${QM}<blockquote>${esc(bandQ[1])}</blockquote><figcaption>${caption(bandQ[2].trim(), (bandQ[3] || "").trim())}</figcaption></figure>`
       : `<i></i><span>${esc(st.text)}</span>`}<div class="cs-band-stripes"><i></i><i></i><i></i><i></i></div></div>` : "";
     const h2s = out.map((h, k) => (h.startsWith("<h2") ? k : -1)).filter((k) => k >= 0);
     [[h2s[4] ?? out.length, statBanner], [h2s[3] ?? out.length, callCard], [h2s[2] ?? Math.min(out.length, 4), quoteCard]].forEach(([at, html]) => { if (html) out.splice(at, 0, html); });
