@@ -468,3 +468,5 @@ html.vx-lock { overflow: hidden; }
 .mc-tag:hover, .mc-tag:focus-visible { padding-right: 4px; }
 .mc-tag:hover .mc-x, .mc-tag:focus-visible .mc-x { width: 28px; margin-left: 0; opacity: 1; }
 .mc-card .ch-card-tags { display: none; } /* More Stories cards: no product tags */
+.cs-brand-txt { gap: 5px; }
+.cs-brand-sub { font-size: 14px; letter-spacing: 0; text-transform: none; font-weight: 600; color: color-mix(in srgb, var(--navy) 55%, transparent); }

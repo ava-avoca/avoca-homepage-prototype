@@ -92,8 +92,6 @@
       about: { "@type": "Organization", name: c.name }, publisher: { "@type": "Organization", name: "Avoca", url: "https://www.avoca.ai" },
       ...(c.hero ? { image: img(c.hero, 1400) } : {}) });
     document.head.appendChild(ld);
-    // SEO eyebrow: names the customer + "case study" right above the H1
-    document.getElementById("csTitle").insertAdjacentHTML("beforebegin", `<p class="cs-eyebrow">${esc(c.name)} · Avoca case study</p>`);
     document.getElementById("csMedia").innerHTML = c.youtubeId
       ? `<div class="cs-video" data-yt="${esc(c.youtubeId)}"><img src="${img(c.hero, 1600)}" alt=""><button type="button" class="ch-play" aria-label="Play the ${esc(c.name)} story"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></button></div>`
       : `<img src="${img(c.hero, 1600)}" alt="">`;
