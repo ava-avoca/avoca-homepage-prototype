@@ -12,6 +12,14 @@
     .sort((a, b) => a.key - b.key)
     .forEach(({ el }, i) => { el.classList.add("pop"); el.style.setProperty("--d", `${i * 70}ms`); });
   row.classList.add("reveal");
-  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { row.classList.add("in"); io.disconnect(); } }, { rootMargin: "0px 0px -18% 0px" });
+  // start the wave only once every logo in the row has decoded (max 900ms), so nothing pops in mid-cascade
+  const ready = Promise.race([
+    Promise.all([...row.querySelectorAll("img")].map((i) => (i.decode ? i.decode().catch(() => {}) : Promise.resolve()))),
+    new Promise((r) => setTimeout(r, 900)),
+  ]);
+  const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); ready.then(() => requestAnimationFrame(() => row.classList.add("in"))); } }, { rootMargin: "0px 0px -18% 0px" });
   io.observe(row);
+  // closing CTA sky video: attach + play only when it's close to view
+  const cv = document.querySelector(".cta .sky video[data-src]");
+  if (cv) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { cv.src = cv.dataset.src; cv.removeAttribute("data-src"); cv.play().catch(() => {}); o.disconnect(); } }, { rootMargin: "600px 0px" }).observe(cv);
 })();

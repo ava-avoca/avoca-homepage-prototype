@@ -1316,3 +1316,7 @@ body[data-bg="still"] .hero .sky { background: url("assets/sky-cardboard.webp") 
 .cta-step2 > button { transition: background-color .2s ease; }
 .cta-step2 > button:hover, .cta-step2 > button:focus-visible { box-shadow: none !important; transform: none !important; background: color-mix(in srgb, var(--navy) 82%, var(--blue)); }
 @media (min-width: 761px) { .cust-row .big { font-size: calc(var(--fs-stat) * .84); } } /* grid ROI numbers a step smaller (50 → 42px) */
+/* customer grid starts hidden before first paint (JS on), so tiles never flash in and then vanish */
+html.js .cust-row .feature, html.js .cust-row .grid > .cell { opacity: 0; }
+html.js .cust-row.reveal.in .pop { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { html.js .cust-row .feature, html.js .cust-row .grid > .cell { opacity: 1; } }

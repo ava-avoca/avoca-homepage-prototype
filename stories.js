@@ -70,8 +70,9 @@
     ytBox.innerHTML = "";
     const k = 1 - front, v = vids[k], src = `https://stream.mux.com/${pid}.m3u8`;
     if (hlsOf[k]) { hlsOf[k].destroy(); hlsOf[k] = null; }
-    if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); hlsOf[k] = h; h.attachMedia(v); h.loadSource(src); }
-    else v.src = src;
+    const attach = () => { if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); hlsOf[k] = h; h.attachMedia(v); h.loadSource(src); } else v.src = src; };
+    const hs = document.getElementById("hlsjs"); // hls.js loads async; native-HLS browsers (Safari) don't need it
+    if (!window.Hls && hs && !v.canPlayType("application/vnd.apple.mpegurl")) hs.addEventListener("load", attach, { once: true }); else attach();
     v.currentTime = 0;
     v.addEventListener("playing", () => {
       if (tok !== loadTok) return;

@@ -1,10 +1,12 @@
-# Local dev server with caching disabled, so edits always show on refresh.
+# Local dev server: every request revalidates (edits show on refresh), unchanged files come back as 304s.
 # POST /__tokens {"--fs-h1": "60px", ...} writes those values into tokens.css (used by the Tweak panel / styles page).
 import http.server, functools, json, re, os, hashlib, urllib.request, urllib.error
 ROOT = os.path.dirname(os.path.abspath(__file__))
 class H(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
-        self.send_header("Cache-Control", "no-store, must-revalidate")
+        # no-cache = always check with the server, but reuse the cached copy on 304 (edits still show on refresh;
+        # images / video aren't re-downloaded and re-decoded on every reload, which caused logo pop-in)
+        self.send_header("Cache-Control", "no-cache")
         super().end_headers()
     def do_GET(self):
         if self.path.split("?")[0] == "/__voices":
