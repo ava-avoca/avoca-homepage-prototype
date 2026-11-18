@@ -19,7 +19,7 @@
   let chaos = null;
   const R = AvocaRings.mount(document.getElementById("ringsMount"), {
     intro: window.AVOCA_INTRO, transparent: true, autoplay: false, ringX: -300,
-    onTick: (t, total) => { setHead(t >= FLIP ? 1 : 0); if (t >= total - 1300 && step === 1 && !settled) { settled = true; mount.classList.remove("rg-building"); anchor(); list.classList.add("in"); logo.classList.add("in"); setHot("blue"); } },
+    onTick: (t, total) => { setHead(t >= FLIP ? 1 : 0); if (t >= total - 1300 && step === 1 && !settled) { settled = true; mount.classList.remove("rg-building"); anchor(); setAct("0"); list.classList.add("in"); logo.classList.add("in"); setHot("blue"); } },
   });
   // soft card shadow on each UI piece
   (() => {
@@ -94,9 +94,9 @@
     list.querySelectorAll(".rg-li").forEach((li) => li.classList.toggle("act", li.dataset.i === String(i)));
   }
   list.addEventListener("mouseover", (e) => { const li = e.target.closest(".rg-li"); if (li) setAct(li.dataset.i); });
-  list.addEventListener("mouseleave", () => setAct(null));
+  list.addEventListener("mouseleave", () => setAct(settled ? "0" : null)); // rest state: 01 open, matching the blue ring
   list.addEventListener("focusin", (e) => { const li = e.target.closest(".rg-li"); if (li) setAct(li.dataset.i); });
-  list.addEventListener("focusout", (e) => { if (!list.contains(e.relatedTarget)) setAct(null); });
+  list.addEventListener("focusout", (e) => { if (!list.contains(e.relatedTarget)) setAct(settled ? "0" : null); });
   list.addEventListener("click", (e) => { const li = e.target.closest(".rg-li"); if (li && matchMedia("(hover: none)").matches) setAct(act === li.dataset.i ? null : li.dataset.i); });
   const mount = document.getElementById("ringsMount");
   // the list and a spinning Avoca mark live inside the ring stage, so both stay locked to the rings' centre line
