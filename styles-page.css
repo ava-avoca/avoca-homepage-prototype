@@ -1,6 +1,6 @@
 /* styles.html: Figma/Framer-style variables browser */
 .sg-page { background: var(--cream-2); color: var(--text); }
-.sg-app { display: grid; grid-template-columns: 232px minmax(0, 1fr) 312px; height: calc(100vh - 72px); margin-top: 0; border-top: 1px solid var(--rule); font-size: 13px; }
+.sg-app { display: grid; grid-template-columns: 232px minmax(0, 1fr) 0px; transition: grid-template-columns .35s var(--ease-out); height: calc(100vh - 72px); margin-top: 0; border-top: 1px solid var(--rule); font-size: 13px; }
 .sg-app button { font: inherit; color: inherit; }
 .sg-k, .sg-side-h, .sg-sec { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
 
@@ -109,7 +109,13 @@
 .sg-quote mark { background: rgba(245,158,11,.35); color: inherit; } .sg-quote cite { display: block; margin-top: 16px; font-style: normal; font-size: var(--fs-sm); color: var(--text-muted); }
 
 /* right: inspector */
-.sg-insp { background: var(--white); border-left: 1px solid var(--rule); overflow: auto; min-height: 0; }
+.sg-app.has-sel { grid-template-columns: 232px minmax(0, 1fr) 312px; }
+.sg-insp { background: var(--white); border-left: 1px solid var(--rule); overflow: auto; min-height: 0; min-width: 0; }
+.sg-app:not(.has-sel) .sg-insp { border-left: 0; overflow: hidden; }
+.sg-insp > * { width: 312px; box-sizing: border-box; }
+.sg-ih { position: relative; }
+.sg-x { all: unset; cursor: pointer; position: absolute; top: 14px; right: 14px; width: 28px; height: 28px; display: grid; place-items: center; font-size: 20px; line-height: 1; color: var(--text-faint); }
+.sg-x:hover { background: var(--cream-2); color: var(--text); }
 .sg-empty { display: flex; flex-direction: column; gap: 8px; padding: 28px 20px; color: var(--text-faint); line-height: 1.5; } .sg-empty b { color: var(--text); font-weight: 500; }
 .sg-ih { display: flex; flex-direction: column; gap: 6px; padding: 20px 20px 16px; border-bottom: 1px solid var(--rule); }
 .sg-ih h2 { margin: 0; font-size: 18px; font-weight: 500; letter-spacing: -.01em; }

@@ -204,11 +204,12 @@
   }
   function renderInspector() {
     const el = $(".sg-insp");
-    if (!sel) { el.innerHTML = `<div class="sg-empty"><b>No selection</b><span>Select a variable or text style to inspect and edit it. Changes show on every page in this browser.</span></div>`; return; }
+    root.classList.toggle("has-sel", !!sel); // inspector only appears once something is selected
+    if (!sel) { el.innerHTML = ""; return; }
     const s = TEXT.find((x) => x.id === sel);
     if (s) {
       const st = `font-family:var(${s.fam});font-size:var(${s.size});line-height:var(${s.lh});${s.ls ? `letter-spacing:var(${s.ls});` : ""}${s.upper ? "text-transform:uppercase;" : ""}font-weight:${s.fam === "--font-sans" ? 500 : 400}`;
-      el.innerHTML = `<div class="sg-ih"><span class="sg-k">Text style</span><h2>${s.id}</h2><span class="sg-note">${s.use}</span></div>
+      el.innerHTML = `<div class="sg-ih"><button type="button" class="sg-x" data-close aria-label="Close">×</button><span class="sg-k">Text style</span><h2>${s.id}</h2><span class="sg-note">${s.use}</span></div>
         <div class="sg-ipv text"><span style="${st}">${s.sample}</span></div>
         <div class="sg-k pad">Properties</div>${field(s.size, "Size")}${field(s.lh, "LH")}${s.ls ? field(s.ls, "LS") : ""}${field(s.fam)}
         <p class="sg-hint">Line height, tracking and family are shared with other styles.</p>`;
@@ -220,7 +221,7 @@
       : /^Shape/.test(t.group) ? `<div class="sg-ipv">${t.name === "--stripes" ? `<span class="sg-fx-stripe"></span>` : `<span class="sg-fx-box" style="${t.name === "--radius" ? "border-radius:var(--radius)" : "box-shadow:var(--shadow-hard)"}"></span>`}</div>`
       : /^Motion/.test(t.group) ? `<div class="sg-ipv">${curve(live(t.name))}</div>`
       : t.name.startsWith("--font") ? `<div class="sg-ipv text"><span style="font-family:var(${t.name});font-size:40px;${t.name === "--font-sans" ? "font-weight:500" : ""}">Aa Bb 0123</span></div>` : "";
-    el.innerHTML = `<div class="sg-ih"><span class="sg-k">${esc(t.group)}</span><h2>${short(t.name)}</h2>${alias(t.name) ? `<span class="sg-alias">→ ${short(alias(t.name))}</span>` : ""}</div>${pv}<div class="sg-k pad">Value</div>${field(t.name)}`;
+    el.innerHTML = `<div class="sg-ih"><button type="button" class="sg-x" data-close aria-label="Close">×</button><span class="sg-k">${esc(t.group)}</span><h2>${short(t.name)}</h2>${alias(t.name) ? `<span class="sg-alias">→ ${short(alias(t.name))}</span>` : ""}</div>${pv}<div class="sg-k pad">Value</div>${field(t.name)}`;
   }
   function syncInspector() {
     // refresh values without stealing focus from the field being typed in
@@ -242,6 +243,7 @@
     const v = e.target.closest("[data-v]"); if (v) { view = v.dataset.v; renderCanvas(); return; }
     const r = e.target.closest("[data-r]"); if (r) { set(r.dataset.r, tokens[r.dataset.r].def); return; }
     const s = e.target.closest("[data-sel]"); if (s) { sel = s.dataset.sel; renderCanvas(); renderInspector(); return; }
+    if (sel && (e.target.closest("[data-close]") || (e.target.closest(".sg-canvas") && !e.target.closest(".sg-c")))) { sel = null; renderCanvas(); renderInspector(); return; }
     const a = e.target.closest("[data-a]")?.dataset.a;
     if (a === "reset") { edits = {}; save(); renderSide(); renderCanvas(); renderInspector(); }
     if (a === "copy") {
@@ -275,5 +277,6 @@
     s.addEventListener("pointermove", move); s.addEventListener("pointerup", up, { once: true }); s.addEventListener("pointercancel", up, { once: true });
   });
 
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && sel && !e.target.closest?.("input, textarea")) { sel = null; renderCanvas(); renderInspector(); } });
   renderSide(); renderCanvas(); renderInspector(); save();
 })();
