@@ -252,3 +252,5 @@ body.cms { background: var(--cream); color: var(--navy); }
 .cs-band-stripes { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; display: flex; flex-direction: column; }
 .cs-band-stripes i { flex: 1; } .cs-band-stripes i:nth-child(1) { background: var(--amber); } .cs-band-stripes i:nth-child(2) { background: var(--orange); } .cs-band-stripes i:nth-child(3) { background: var(--navy); } .cs-band-stripes i:nth-child(4) { background: var(--blue); }
 .hero.hero-slim { background: var(--navy); }
+/* story page: sidebar edge lines up with the nav logo (nav spans min(1349px, 100vw - 64px)), freeing room for the article */
+.cms-story .cs-top > .cms-wrap { width: min(1349px, calc(100vw - 64px)); }
