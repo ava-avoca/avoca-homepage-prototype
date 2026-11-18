@@ -20,7 +20,7 @@
 }
 .v-frame {
   z-index: 3; left: 153.7px; top: 0; width: 349.6px; height: 757px;
-  border: 2px solid #fff; border-radius: 46.6px; pointer-events: none;
+  border: 2px solid rgba(255,255,255,.5); border-radius: 46.6px; pointer-events: none; /* 50% in every variant */
   transition: opacity .6s var(--ease-io);
 }
 
@@ -669,3 +669,9 @@ body[data-hero="b"] .b-nt .b-role { font-style: normal; font-size: 9.5px; letter
 body[data-hero="b"] .b-notes { left: 196px; top: 172px; }  /* off-centre to the right, vertically centred on the phone */
 body[data-hero="b"] .b-notes { left: 162px; }
 body[data-hero="b"] .b-notes { left: 104px; }  /* hang over the phone's left edge */
+
+/* Masthead A (desktop): people ~10% smaller (anchored at their feet) and the whole scene nudged right */
+@media (min-width: 1181px) {
+  body[data-hero="a"] .visual { translate: 48px 0; }
+  body[data-hero="a"] .visual img.photo { scale: .9; transform-origin: 50% 100%; }
+}
