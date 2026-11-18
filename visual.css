@@ -690,3 +690,4 @@ body[data-hero="b"] .b-notes { left: 104px; }  /* hang over the phone's left edg
   body[data-hero] .visual { translate: -120px 0; }
   body[data-hero="b"] .visual { translate: -50px 0; }
 }
+.visual img.photo[src*="auto-shop-illo"] { z-index: 4; } /* in front of the glass box + campaign panel, behind the campaign total card */

@@ -172,7 +172,7 @@
   // ---------- build DOM ----------
   const vis = document.getElementById("visual");
   vis.innerHTML = `
-    <img class="photo behind sc" data-s="2" src="${A}auto-shop.webp" alt="Mechanic working under a car on a lift" style="left:235px;top:90px;width:396px;height:495px;object-fit:contain;object-position:bottom">
+    <img class="photo behind sc" data-s="2" src="${A}auto-shop-illo.webp" alt="Mechanic working under a car on a lift" style="left:235px;top:90px;width:396px;height:495px;object-fit:contain;object-position:bottom">
     <div class="v-glass" id="glass"></div>
     <div class="v-frame" id="frame"></div>
 
