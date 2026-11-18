@@ -128,6 +128,8 @@
   const SUGGEST = [["redo", "Rehash campaign", 5203], ["megaphone", "Upsell Opportunities", 12450], ["mailbox", "Build a Direct Mail campaign", 8293]];
   const CHART = { dots: [[36, 73], [87, 82], [139, 116], [190, 100], [241, 141]], vals: [[102, "Jun"], [99, "Jul"], [91, "Aug"], [95, "Sep"], [83, "Oct"]], guides: [82, 119, 156] };
   const TABS = ["Answer Every Call", "Respond Instantly", "Fill Your Board", "Activate Your Team"];
+  const ORDER = [3, 2, 1, 0]; // display + play order (reversed): Activate Your Team → … → Answer Every Call
+  const nextOf = (i, d = 1) => ORDER[(ORDER.indexOf(i) + d + ORDER.length) % ORDER.length];
   // headline ending per stage: "Growth lives in …"
   const HEADS = ["every call", "every lead", "every opportunity", "your team"];
   // The booked job is one persistent card; these values flip in at the end of each stage.
@@ -656,7 +658,8 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
 
   // ---------- tabs ----------
   const tabsEl = document.getElementById("pillars");
-  const tabs = TABS.map((label, i) => {
+  const tabs = [];
+  ORDER.forEach((i) => { const label = TABS[i]; tabs[i] = (() => {
     const b = document.createElement("button");
     b.className = "pillar"; b.type = "button"; b.setAttribute("role", "tab");
     b.innerHTML = `<span class="bar"><i></i></span><span class="label">${label}</span>`;
@@ -664,12 +667,12 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
     b.addEventListener("keydown", (e) => {
       if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
       e.preventDefault();
-      const n = (i + (e.key === "ArrowDown" ? 1 : -1) + TABS.length) % TABS.length;
+      const n = nextOf(i, e.key === "ArrowDown" ? 1 : -1);
       go(n, true); tabs[n].focus();
     });
     tabsEl.appendChild(b);
     return b;
-  });
+  })(); });
   const holdFor = (i) => (REDUCED ? 9000 : stageLength(i)) / SPEED;
   function updateTabs(i) {
     tabs.forEach((b, j) => {
@@ -736,9 +739,9 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
       // …and to Job Booked once the glass-box story lands
       at(D + (i === 0 ? CALL_END - 350 : MID[i] + 250), () => updateJob(i));
     }
-    vAt(holdFor(i) + (D / SPEED), () => { const nx = () => go((i + 1) % TABS.length); if (!window.avocaHeroHold) nx(); else window.avocaHeroPending = nx; }); // hold = demo form open: finish this stage, then stay
+    vAt(holdFor(i) + (D / SPEED), () => { const nx = () => go(nextOf(i)); if (!window.avocaHeroHold) nx(); else window.avocaHeroPending = nx; }); // hold = demo form open: finish this stage, then stay
   }
 
   const loaded = document.readyState !== "loading" ? Promise.resolve() : new Promise((r) => addEventListener("DOMContentLoaded", r, { once: true })); // don't wait for below-fold images
-  Promise.all([loaded, document.fonts ? document.fonts.ready : null]).then(() => go(0));
+  Promise.all([loaded, document.fonts ? document.fonts.ready : null]).then(() => go(ORDER[0]));
 })();
