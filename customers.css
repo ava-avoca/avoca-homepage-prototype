@@ -449,3 +449,9 @@ html.vx-lock { overflow: hidden; }
 .cs-qwho, .cs-qrole { display: block; }
 .cs-qwho { color: var(--navy); font-weight: 500; }
 .cs-qrole { margin-top: 2px; color: color-mix(in srgb, var(--navy) 60%, transparent); }
+/* one line weight for every story block: 2px, same as the quote cards */
+.cs-call { border-width: 2px; }
+.cs-call-meta { border-top-width: 2px; }
+.cs-call-meta > div + div { border-left-width: 2px; }
+.cs-band { border-width: 2px; }
+@media (max-width: 900px) { .cs-call-meta > div + div { border-left-width: 0; border-top-width: 2px; } }
