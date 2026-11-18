@@ -685,3 +685,8 @@ body[data-hero="b"] .b-notes { left: 104px; }  /* hang over the phone's left edg
   body[data-hero] .visual img.photo[src*="techs.webp"] { scale: -.95 .95 !important; }
 }
 @media (min-width: 1601px) { body[data-hero="b"] .visual { translate: 70px 0; } } /* B/C's phone sits 70px further left in its layout; same right-edge alignment */
+/* wide desktops: whole scene 120px further left so the people have room on the right (both variants) */
+@media (min-width: 1601px) {
+  body[data-hero] .visual { translate: -120px 0; }
+  body[data-hero="b"] .visual { translate: -50px 0; }
+}
