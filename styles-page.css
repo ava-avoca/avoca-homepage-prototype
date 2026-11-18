@@ -151,3 +151,4 @@ body.sg-scrubbing, body.sg-scrubbing * { cursor: ew-resize !important; user-sele
   background: linear-gradient(to right, var(--blue) var(--f, 50%), var(--rule) var(--f, 50%)); }
 .sg-range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; background: var(--white); border: 1.5px solid var(--blue); border-radius: 50%; }
 .sg-range::-moz-range-thumb { width: 14px; height: 14px; background: var(--white); border: 1.5px solid var(--blue); border-radius: 50%; }
+.sg-body .sg-app { height: 100vh; border-top: 0; }

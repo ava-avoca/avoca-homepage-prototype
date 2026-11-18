@@ -48,7 +48,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "75"
+V = "76"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -95,10 +95,9 @@ story = head.replace("{TITLE}", "Customer story | Avoca") + "\n" + top + '''
     </section>
   </main>
 ''' + tail
-guide = head.replace("{TITLE}", "Styles | Avoca").replace("</head>", '  <link rel="stylesheet" href="styles-page.css?v={V}" />\n</head>') + "\n" + top + '''
+guide = head.replace("{TITLE}", "Styles | Avoca").replace("</head>", '  <link rel="stylesheet" href="styles-page.css?v={V}" />\n</head>') + "\n" + '<body class="cms sg-body">\n' + '''
   <main class="sg-page"><div class="sg-app" id="sgRoot"></div></main>
 ''' + '''
-  <script src="nav.js?v=1794969000"></script>
   <script src="tokens-model.js?v={V}"></script>
   <script src="styles-page.js?v={V}"></script>
   <script src="mobile.js?v=36"></script>
