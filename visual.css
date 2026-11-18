@@ -135,7 +135,7 @@
   background: #fff; color: var(--navy); font-size: 12.28px; line-height: 1.2;
   transition: width .35s var(--ease-out), height .35s var(--ease-out);
 }
-.msg.me .bubble { background: #00dd5b; color: #f5f2ec; line-height: 1.3; }
+.msg.me .bubble { background: #0072CE; color: #f5f2ec; line-height: 1.3; }
 .bubble .txt { opacity: 0; transition: opacity .3s var(--ease-io) .1s; }
 .bubble.typed .txt { opacity: 1; }
 .bubble .dots { position: absolute; left: 12px; top: 50%; display: flex; gap: 3px; transform: translateY(-50%); transition: opacity .2s; }
@@ -194,7 +194,7 @@
 .job-card.white { background: #fff; border-color: color-mix(in srgb, var(--navy) 30%, transparent); }
 .job-card.show { opacity: 1; transform: none; }
 .job-status { display: flex; align-items: center; justify-content: space-between; height: 25.47px; }
-.booked { display: flex; align-items: center; gap: 6.7px; padding: 3.93px 7.86px; background: #dcf1d9; font-size: 14.08px; line-height: 16.89px; font-weight: 500; letter-spacing: -.14px; white-space: nowrap; }
+.booked { display: flex; align-items: center; gap: 6.7px; padding: 3.93px 7.86px; background: #E3EEFA; font-size: 14.08px; line-height: 16.89px; font-weight: 500; letter-spacing: -.14px; white-space: nowrap; }
 .booked img { transform: scale(0); }
 .job-card.show .booked img { animation: pop .5s var(--ease-settle) .35s forwards; }
 @keyframes pop { 0% { transform: scale(0) rotate(-20deg); } 100% { transform: scale(1) rotate(0); } }
@@ -303,7 +303,7 @@
 .chip .face i.glyph { font-size: 22px; color: #fff; }
 .chip.ringing .face i { animation: wiggle 1.3s ease-in-out infinite; }
 .camp-pill small i { font-size: 7px; }
-.booked i.i-check { font-size: 15px; color: #3aa65a; }
+.booked i.i-check { font-size: 15px; color: #0072CE; }
 .booked i.i-check, .lbl i { line-height: 1; }
 .job-card.show .booked i.i-check { animation: pop .5s var(--ease-settle) .35s both; }
 .lbl i.i-muted { font-size: 13px; color: #8992ac; width: 14px; text-align: center; }
@@ -583,7 +583,7 @@ body[data-hero="b"] .job-card .divider { display: none; }
 .b-av { width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--blue); display: grid; place-items: center; font-size: 13px; }
 .b-cl { flex: 1; display: grid; font-size: 11.5px; line-height: 1.25; } .b-cl span { font-size: 9.5px; opacity: .7; }
 .b-btn { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: #fff; flex: none; }
-.b-btn.no { background: #f04438; } .b-btn.yes { background: #22c55e; }
+.b-btn.no { background: #0B4A9E; } .b-btn.yes { background: #0072CE; }
 .b-btn svg, .b-btn i { width: 13px; height: 13px; font-size: 12px; }
 .b-call.ring .b-btn.yes { animation: bRing .9s ease-in-out 2; }
 @keyframes bRing { 0%,100% { transform: none; } 25% { transform: rotate(-14deg) scale(1.08); } 75% { transform: rotate(14deg) scale(1.08); } }

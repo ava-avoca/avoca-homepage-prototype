@@ -71,7 +71,7 @@
     av4: `<img class="cover" src="${A}av4.webp" alt="">`,
   };
   const CHIPS = [
-    [[5, 52, "#fff", "joseph"], [65, 51, GREY, null], [192, 52, "#F35242", "decline"], [252, 51, "#57D76A", "accept"], [252, 51, GREY, null]],
+    [[5, 52, "#fff", "joseph"], [65, 51, GREY, null], [192, 52, "#0B4A9E", "decline"], [252, 51, "#0072CE", "accept"], [252, 51, GREY, null]],
     [[0, 137.7, "#fff", "google"], [141.7, 51.1, GREY, "yelp"], [196.8, 51.1, GREY, "thumbtack"], [251.9, 51.1, GREY, "angi"], [251.9, 51.1, GREY, null]],
     [[0, 137.7, "#fff", "rehash"], [141.7, 51.1, GREY, "stepText"], [196.8, 51.1, GREY, "stepCall"], [251.9, 51.1, GREY, "stepMail"], [251.9, 51.1, GREY, null]],
     HB ? [[3.8, 112, "#fff", "acme"], [177.9, 51.1, GREY, "av1"], [212.9, 51.1, GREY, "av2"], [247.9, 51.1, GREY, "av3"], [247.9, 51.1, GREY, null]]   // B: three people, matching the three notifications
