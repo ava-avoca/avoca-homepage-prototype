@@ -37,12 +37,12 @@ tail = f'''
   <script src="stripes.js"></script>
   <script src="mobile.js?v=36"></script>
   <script src="devgrid.js?v=4"></script>
-  <script src="tokens-model.js?v=1"></script>
-  <script src="tokens-panel.js?v=1"></script>
+  <script src="tokens-model.js?v=2"></script>
+  <script src="tokens-panel.js?v=2"></script>
 </body>
 </html>
 '''
-V = "25"
+V = "26"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">

@@ -34,7 +34,12 @@ window.AvocaTokenModel = (() => {
   ];
 
   // slider ranges per token (min, max, step); unit comes from the value
-  function range(n) {
+  // ranges are written in px; for rem values they're converted at 16px = 1rem
+  function range(n, unit) {
+    const r = baseRange(n);
+    return r && unit === "rem" ? [r[0] / 16, r[1] / 16, 0.0625] : r;
+  }
+  function baseRange(n) {
     if (/^--fs-/.test(n)) return [8, 120, 1];
     if (/^--lh-/.test(n)) return [0.6, 2, 0.01];
     if (/^--ls-/.test(n)) return [-0.1, 0.1, 0.005];
@@ -46,7 +51,7 @@ window.AvocaTokenModel = (() => {
     if (n === "--fw-medium") return [400, 700, 100];
     return null;
   }
-  const num = (v) => { const m = String(v).trim().match(/^(-?[\d.]+)(px|em|ms|s|%)?$/); return m ? { n: +m[1], u: m[2] || "" } : null; };
+  const num = (v) => { const m = String(v).trim().match(/^(-?[\d.]+)(px|rem|em|ms|s|%)?$/); return m ? { n: +m[1], u: m[2] || "" } : null; };
 
   const getEdits = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } };
   function setEdits(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} window.avocaTokens?.apply(); dispatchEvent(new CustomEvent("avoca:tokens", { detail: o })); }

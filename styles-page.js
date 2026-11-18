@@ -47,9 +47,9 @@
   function rgba(v) { probe.style.color = ""; probe.style.color = v; const m = getComputedStyle(probe).color.match(/[\d.]+/g) || [0, 0, 0]; return { r: +m[0], g: +m[1], b: +m[2], a: m[3] == null ? 1 : +m[3] }; }
   const hex = ({ r, g, b }) => "#" + [r, g, b].map((x) => Math.round(x).toString(16).padStart(2, "0")).join("");
   const colorLabel = (v) => { const c = rgba(v); return hex(c).toUpperCase() + (c.a < 1 ? ` · ${Math.round(c.a * 100)}%` : ""); };
-  const num = (v) => { const m = String(v).match(/^(-?[\d.]+)(px|em|ms|s|%)?$/); return m ? { n: +m[1], u: m[2] || "" } : null; };
-  const stepOf = (u) => (u === "px" ? 1 : u === "em" ? 0.005 : u === "" ? 0.01 : 1);
-  const round = (x, u) => +x.toFixed(u === "px" ? 0 : 3);
+  const num = (v) => { const m = String(v).trim().match(/^(-?[\d.]+)(px|rem|em|ms|s|%)?$/); return m ? { n: +m[1], u: m[2] || "" } : null; };
+  const stepOf = (u) => (u === "px" ? 1 : u === "rem" ? 0.0625 : u === "em" ? 0.005 : u === "" ? 0.01 : 1);
+  const round = (x, u) => +x.toFixed(u === "px" ? 0 : 4);
   const pxv = (n) => { const x = num(live(n)); return x ? `${x.n}${x.u === "px" ? "" : x.u}` : live(n); };
 
   function save() {
@@ -186,7 +186,7 @@
         <input class="sg-in" data-n="${n}" value="${esc(v)}" spellcheck="false" /></div>
         <div class="sg-alpha"><span>Opacity</span><input type="range" min="0" max="100" value="${Math.round(c.a * 100)}" data-alpha="${n}" style="--c:${hex(c)}" /><b>${Math.round(c.a * 100)}%</b></div>`;
     } else if (x) {
-      const r = window.AvocaTokenModel.range(n);
+      const r = window.AvocaTokenModel.range(n, x.u);
       ctl = `<div class="sg-numrow"><span class="sg-scrub" data-scrub="${n}" title="Drag to change">${label ? esc(label) : "↔"}</span><input class="sg-in" data-n="${n}" value="${esc(v)}" spellcheck="false" /></div>`
         + (r ? `<input class="sg-range" type="range" min="${r[0]}" max="${r[1]}" step="${r[2]}" value="${x.n}" data-rng="${n}" style="--f:${((x.n - r[0]) / (r[1] - r[0])) * 100}%" aria-label="${n} slider" />` : "");
     } else ctl = `<textarea class="sg-in area" data-n="${n}" spellcheck="false" rows="2">${esc(v)}</textarea>`;
@@ -220,8 +220,8 @@
       const fh = f.querySelector(".sg-fh"); const rs = fh.querySelector(".sg-rs");
       if (n in edits && !rs) fh.insertAdjacentHTML("beforeend", `<button type="button" class="sg-rs" data-r="${n}">Reset</button>`); else if (!(n in edits) && rs) rs.remove();
       const inp = f.querySelector("[data-n]"); if (inp && document.activeElement !== inp) inp.value = cur(n);
-      const rg = f.querySelector("[data-rng]"), rr = window.AvocaTokenModel.range(n), xx = num(cur(n));
-      if (rg && xx) { if (document.activeElement !== rg) rg.value = xx.n; rg.style.setProperty("--f", ((xx.n - rr[0]) / (rr[1] - rr[0])) * 100 + "%"); }
+      const rg = f.querySelector("[data-rng]"), xx = num(cur(n)), rr = xx && window.AvocaTokenModel.range(n, xx.u);
+      if (rg && xx && rr) { [rg.min, rg.max, rg.step] = rr; if (document.activeElement !== rg) rg.value = xx.n; rg.style.setProperty("--f", ((xx.n - rr[0]) / (rr[1] - rr[0])) * 100 + "%"); }
       const pick = f.querySelector("[data-pick]"), al = f.querySelector("[data-alpha]");
       if (pick) { const c = rgba(live(n)); if (document.activeElement !== pick) pick.value = hex(c); pick.parentElement.style.setProperty("--c", live(n));
         if (al && document.activeElement !== al) al.value = Math.round(c.a * 100); if (al) { al.style.setProperty("--c", hex(c)); al.nextElementSibling.textContent = Math.round(c.a * 100) + "%"; } }

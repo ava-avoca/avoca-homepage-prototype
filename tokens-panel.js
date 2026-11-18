@@ -78,7 +78,7 @@
   const usage = Object.fromEntries(Object.keys(tokens).map((n) => [n, M.TEXT.filter((s) => [s.size, s.lh, s.ls].includes(n)).length]));
 
   function prop(n, label) {
-    const r = M.range(n), x = M.num(cur(n)); if (!r || !x) return "";
+    const x = M.num(cur(n)), r = x && M.range(n, x.u); if (!r || !x) return "";
     const f = ((x.n - r[0]) / (r[1] - r[0])) * 100;
     return `<div class="tw-p ${usage[n] > 1 ? "shared" : ""}" data-n="${n}" title="${n}${usage[n] > 1 ? ` · shared by ${usage[n]} styles` : ""}">
       <label data-scrub="${n}">${label}</label><input type="range" min="${r[0]}" max="${r[1]}" step="${r[2]}" value="${x.n}" style="--f:${f}%" data-n="${n}" aria-label="${n}" />
@@ -114,10 +114,11 @@
   }
   function sync() { // update values in place (keeps focus/drag)
     el.querySelectorAll(".tw-p").forEach((p) => {
-      const n = p.dataset.n, x = M.num(cur(n)), r = M.range(n);
+      const n = p.dataset.n, x = M.num(cur(n)), r = M.range(n, x?.u);
       const rg = p.querySelector("input[type=range]"), tx = p.querySelector("input[type=text]");
+      if (x && r) [rg.min, rg.max, rg.step] = r;
       if (x && document.activeElement !== rg) rg.value = x.n;
-      if (x) rg.style.setProperty("--f", ((x.n - r[0]) / (r[1] - r[0])) * 100 + "%");
+      if (x && r) rg.style.setProperty("--f", ((x.n - r[0]) / (r[1] - r[0])) * 100 + "%");
       if (document.activeElement !== tx) tx.value = cur(n);
     });
     el.querySelectorAll(".tw-item").forEach((it) => { const s = M.TEXT.find((x) => x.id === it.dataset.s); it.classList.toggle("edited", [s.size, s.lh, s.ls].some((k) => k && k in edits)); it.querySelector(".tw-row small").textContent = M.num(live(s.size))?.n ?? ""; });
@@ -183,14 +184,14 @@
   });
   el.addEventListener("keydown", (e) => {
     const t = e.target; if (t.type !== "text" || !t.dataset.n || !/^Arrow(Up|Down)$/.test(e.key)) return;
-    const x = M.num(t.value), r = M.range(t.dataset.n); if (!x || !r) return;
+    const x = M.num(t.value), r = x && M.range(t.dataset.n, x.u); if (!x || !r) return;
     e.preventDefault(); const v = +(x.n + r[2] * (e.shiftKey ? 10 : 1) * (e.key === "ArrowUp" ? 1 : -1)).toFixed(3);
     t.value = v + x.u; set(t.dataset.n, t.value);
   });
   // drag a property label to scrub
   el.addEventListener("pointerdown", (e) => {
     const s = e.target.closest("[data-scrub]"); if (!s) return;
-    const n = s.dataset.scrub, x0 = e.clientX, start = M.num(cur(n)), r = M.range(n); if (!start || !r) return;
+    const n = s.dataset.scrub, x0 = e.clientX, start = M.num(cur(n)), r = start && M.range(n, start.u); if (!start || !r) return;
     e.preventDefault(); s.setPointerCapture(e.pointerId);
     const move = (ev) => set(n, Math.min(r[1], Math.max(r[0], +(start.n + Math.round((ev.clientX - x0) / 2) * r[2]).toFixed(3))) + start.u);
     s.addEventListener("pointermove", move);
