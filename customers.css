@@ -458,3 +458,7 @@ html.vx-lock { overflow: hidden; }
 /* stat banner quote: a short run of line above the quote mark, like the quote cards */
 .cs-band-q { padding-top: 22px; }
 .cs-band-q .cs-qmark { top: 14px; }
+/* article rails fade out at the bottom instead of stopping dead */
+@media (min-width: 901px) {
+  .cms-story .cs-main { border-image: linear-gradient(to bottom, var(--rule) calc(100% - 180px), transparent) 1; }
+}
