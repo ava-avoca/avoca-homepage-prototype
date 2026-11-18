@@ -47,7 +47,7 @@
 
   const ui = document.createElement("div");
   ui.className = "dg-btn"; ui.setAttribute("role", "group"); ui.setAttribute("aria-label", "Layout grid");
-  ui.innerHTML = '<button type="button" data-k="on">Grid</button><button type="button" data-k="rows">Rows</button><a href="styles.html">Styles</a>';
+  ui.innerHTML = '<button type="button" data-k="on">Grid</button><button type="button" data-k="rows">Rows</button><button type="button" data-k="tweak" aria-pressed="false">Tweak</button><a href="styles.html">Styles</a>';
 
   function label() {
     const cs = getComputedStyle(cols);
@@ -57,12 +57,13 @@
     ov.classList.toggle("on", st.on); ov.classList.toggle("rows", st.rows);
     ui.querySelector('[data-k="on"]').setAttribute("aria-pressed", String(st.on));
     ui.querySelector('[data-k="rows"]').setAttribute("aria-pressed", String(st.on && st.rows));
+    ui.querySelector('[data-k="tweak"]').setAttribute("aria-pressed", String(!!window.avocaTweak?.isOpen()));
     try { localStorage.setItem(KEY, JSON.stringify({ on: st.on, rows: st.rows })); } catch (e) {}
     if (st.on) label();
   }
   function flip(k) { if (k === "rows" && !st.on) st.on = true; st[k] = !st[k]; render(); }
 
-  ui.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) flip(b.dataset.k); });
+  ui.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.k === "tweak") return window.avocaTweak?.toggle(); flip(b.dataset.k); });
   addEventListener("keydown", (e) => {
     if (!e.shiftKey || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.("input, textarea, select, [contenteditable]")) return;
     if (e.code === "KeyG") flip("on"); else if (e.code === "KeyR") flip("rows");

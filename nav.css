@@ -78,7 +78,7 @@
 }
 .nav .nav-login { width: auto; border: 1px solid rgba(255,255,255,.85); color: #fff; }
 .nav .nav-login:hover { background: rgba(255,255,255,.1); border-color: #fff; }
-.nav .nav-demo { background: #fff; color: #0d204f; border: 0; }
+.nav .nav-demo { background: #fff; color: var(--navy); border: 0; }
 .nav .nav-demo svg { transition: transform .25s var(--nav-ease); }
 .nav .nav-demo:hover svg { transform: translateX(3px); }
 
@@ -202,7 +202,7 @@
 /* ---------- tweaks: no ↘ on headers; square hover marker; icon links light up in a blue box ---------- */
 .np-se { display: none; }
 .np-link::before {
-  background: #0072ce; background-image: none;
+  background: var(--blue); background-image: none;
   height: 6px; transform: scale(0); transform-origin: left center;
   transition: width .22s var(--nav-ease), margin-right .22s var(--nav-ease), opacity .15s ease, transform .25s var(--nav-ease);
 }
@@ -217,16 +217,16 @@
   background: transparent; transition: background-color .2s ease;
 }
 .np-ibox .np-ico { margin: 0; transition: opacity .2s ease; }
-.np-link.has-ico:hover .np-ibox, .np-link.has-ico:focus-visible .np-ibox { background: #0072ce; }
+.np-link.has-ico:hover .np-ibox, .np-link.has-ico:focus-visible .np-ibox { background: var(--blue); }
 .np-link.has-ico:hover .np-ico, .np-link.has-ico:focus-visible .np-ico { opacity: 1; }
 
 /* ================= Parchment theme + opacity/blur waterfall ================= */
-.nav, .nav-scrim { --nav-line: rgba(13, 32, 79, .14); --navy: #0d204f; }
+.nav, .nav-scrim { --nav-line: color-mix(in srgb, var(--navy) 14%, transparent); --navy: var(--navy); }
 .nav.open .nav-backdrop {
-  background: rgba(245, 242, 237, .955);
+  background: color-mix(in srgb, var(--cream) 95.5%, transparent);
   backdrop-filter: blur(var(--nav-blur)) saturate(0); -webkit-backdrop-filter: blur(var(--nav-blur)) saturate(0);
 }
-.nav-scrim.open { background: rgba(245, 242, 237, .955); backdrop-filter: blur(var(--nav-blur)) saturate(0); -webkit-backdrop-filter: blur(var(--nav-blur)) saturate(0); }
+.nav-scrim.open { background: color-mix(in srgb, var(--cream) 95.5%, transparent); backdrop-filter: blur(var(--nav-blur)) saturate(0); -webkit-backdrop-filter: blur(var(--nav-blur)) saturate(0); }
 .hero:has(.nav.open) .banner { filter: blur(5px) opacity(.04); }
 
 /* bar flips to navy while open */
@@ -234,16 +234,16 @@
 .nav.open .nav-bar { color: var(--navy); }
 .brand-set img { transition: filter .35s cubic-bezier(.33, 1, .68, 1); }
 .nav.open .brand-set img { filter: brightness(0) invert(10%) sepia(40%) saturate(3600%) hue-rotate(213deg) brightness(.85); }
-.nav.open .nav-login { color: var(--navy); border-color: rgba(13, 32, 79, .6); }
-.nav.open .nav-login:hover { background: rgba(13, 32, 79, .06); border-color: var(--navy); }
-.nav.open .nav-demo { background: var(--navy); color: #f5f2ed; }
+.nav.open .nav-login { color: var(--navy); border-color: color-mix(in srgb, var(--navy) 60%, transparent); }
+.nav.open .nav-login:hover { background: color-mix(in srgb, var(--navy) 6%, transparent); border-color: var(--navy); }
+.nav.open .nav-demo { background: var(--navy); color: var(--cream); }
 
 /* panel content in navy */
 .nav-panels, .np-link, .np-about, .np-spot, .np-spot-item { color: var(--navy); }
-.np-eyebrow { color: rgba(13, 32, 79, .55); }
-.np-spot-label { color: rgba(13, 32, 79, .5); }
+.np-eyebrow { color: color-mix(in srgb, var(--navy) 55%, transparent); }
+.np-spot-label { color: color-mix(in srgb, var(--navy) 50%, transparent); }
 .np-spot-label img { filter: brightness(0); opacity: .45; }
-.np-spot-body { color: rgba(13, 32, 79, .65); }
+.np-spot-body { color: color-mix(in srgb, var(--navy) 65%, transparent); }
 .np-spot-img { background: #e9e4da; }
 .np-link .np-ico { filter: none; opacity: .75; }
 .np-link.has-ico:hover .np-ico, .np-link.has-ico:focus-visible .np-ico { filter: brightness(0) invert(1); opacity: 1; }
@@ -272,21 +272,21 @@
 .np-spot-item:hover::before, .np-spot-item:focus-visible::before { opacity: 1; transform: none; }
 .np-spot-label, .np-spot-title, .np-spot-body { transition: color .25s ease; }
 .np-spot-label img { transition: filter .25s ease, opacity .25s ease; }
-.np-spot:hover .np-spot-label, .np-spot-item:hover .np-spot-label { color: rgba(245, 242, 237, .6); }
+.np-spot:hover .np-spot-label, .np-spot-item:hover .np-spot-label { color: color-mix(in srgb, var(--cream) 60%, transparent); }
 .np-spot:hover .np-spot-label img, .np-spot-item:hover .np-spot-label img { filter: brightness(0) invert(1); opacity: .6; }
-.np-spot:hover .np-spot-title { color: #f5f2ed; }
-.np-spot:hover .np-spot-body { color: rgba(245, 242, 237, .75); }
+.np-spot:hover .np-spot-title { color: var(--cream); }
+.np-spot:hover .np-spot-body { color: color-mix(in srgb, var(--cream) 75%, transparent); }
 .np-spot:focus-visible, .np-spot-item:focus-visible { outline: none; }
 /* Solutions has two spotlight cards in one column: highlight only the hovered card */
 .np-spot.np-spot-stack::before { display: none; }
-.np-spot-stack:hover .np-spot-item:not(:hover) .np-spot-label { color: rgba(13, 32, 79, .5); }
+.np-spot-stack:hover .np-spot-item:not(:hover) .np-spot-label { color: color-mix(in srgb, var(--navy) 50%, transparent); }
 .np-spot-stack:hover .np-spot-item:not(:hover) .np-spot-label img { filter: brightness(0); opacity: .45; }
 
 /* One parchment, no seams: both overlay layers (over the hero, and the scrim below it) blur
    different backgrounds, so they're nearly opaque to land on the same colour. Banner hides fully. */
 .nav.open .nav-backdrop,
 .nav-scrim.open {
-  background: rgba(245, 242, 237, .975);
+  background: color-mix(in srgb, var(--cream) 97.5%, transparent);
   backdrop-filter: blur(40px) saturate(0); -webkit-backdrop-filter: blur(40px) saturate(0);
 }
 .hero:has(.nav.open) .banner { filter: none; opacity: 0; transition: opacity .3s ease; }
@@ -303,18 +303,18 @@
 /* account buttons back to the Figma spec: Instrument Sans Medium 14px, sentence case */
 .nav .nav-login, .nav .nav-demo { font-size: 14px; font-weight: 500; letter-spacing: -.01em; text-transform: none; }
 /* Book a Demo hover: navy offset shadow slides out from behind the button */
-.nav .nav-demo { box-shadow: 0 0 0 #0d204f; transition: box-shadow .45s cubic-bezier(.16, 1, .3, 1), transform .45s cubic-bezier(.16, 1, .3, 1), background-color .2s ease, color .2s ease; }
-.nav .nav-demo:hover, .nav .nav-demo:focus-visible { box-shadow: 4px 4px 0 #0d204f; transform: translate(-2px, -2px); }
-.nav.open .nav-demo:hover, .nav.open .nav-demo:focus-visible { box-shadow: 4px 4px 0 #0072ce; }
+.nav .nav-demo { box-shadow: 0 0 0 var(--navy); transition: box-shadow .45s cubic-bezier(.16, 1, .3, 1), transform .45s cubic-bezier(.16, 1, .3, 1), background-color .2s ease, color .2s ease; }
+.nav .nav-demo:hover, .nav .nav-demo:focus-visible { box-shadow: 4px 4px 0 var(--navy); transform: translate(-2px, -2px); }
+.nav.open .nav-demo:hover, .nav.open .nav-demo:focus-visible { box-shadow: 4px 4px 0 var(--blue); }
 
 /* spotlight: square marker instead of the star; Medium weight labels, letter-spacing that doesn't thin the strokes */
 .np-spot-label img { display: none; }
 .np-spot-label::after { content: ""; width: 7px; height: 7px; flex: none; background: currentColor; opacity: .7; transition: background-color .45s cubic-bezier(.33, 1, .68, 1); }
-.np-spot:hover .np-spot-label::after, .np-spot-item:hover .np-spot-label::after { background: #0072ce; opacity: 1; }
+.np-spot:hover .np-spot-label::after, .np-spot-item:hover .np-spot-label::after { background: var(--blue); opacity: 1; }
 .np-spot-label, .np-eyebrow { font-family: "Instrument Sans", sans-serif; font-weight: 500; font-size: 11px; letter-spacing: .08em; }
-.np-spot-label { color: rgba(13, 32, 79, .62); }
+.np-spot-label { color: color-mix(in srgb, var(--navy) 62%, transparent); }
 .np-spot-stack:hover .np-spot-item:not(:hover) .np-spot-label::after { background: currentColor; opacity: .7; }
-.np-spot:hover .np-spot-label, .np-spot-item:hover .np-spot-label { color: rgba(245, 242, 237, .75); }
+.np-spot:hover .np-spot-label, .np-spot-item:hover .np-spot-label { color: color-mix(in srgb, var(--cream) 75%, transparent); }
 /* room between the two Solutions spotlight cards (hover block bleeds 16px on each side) */
 .np-spot-stack { gap: 52px; }
 
@@ -346,7 +346,7 @@
 /* Explore: mission block */
 .np-mission h5 { margin: 0 0 10px; font-size: 14px; font-weight: 600; letter-spacing: -.005em; color: var(--navy); }
 .np-mission p { margin: 0 0 12px; font-size: 14px; line-height: 1.45; font-weight: 500; color: var(--navy); }
-.np-mission p + p { font-size: 13px; color: rgba(13,32,79,.65); }
+.np-mission p + p { font-size: 13px; color: color-mix(in srgb, var(--navy) 65%, transparent); }
 /* hover: label stays put; the square just fades in to its left */
 .np-link:not(.has-ico):hover, .np-link:not(.has-ico):focus-visible,
 .np-big .np-link:not(.has-ico):hover, .np-big .np-link:not(.has-ico):focus-visible { transform: none; }

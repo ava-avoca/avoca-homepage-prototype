@@ -22,20 +22,7 @@
   const inGroup = (re) => T.filter((t) => re.test(t.group));
 
   // composite text styles (Figma "text styles") built from the type tokens
-  const TEXT = [
-    { id: "Display / H1", fam: "--font-display", size: "--fs-h1", lh: "--lh-display", ls: "--ls-display", upper: 1, use: "Homepage hero", sample: "Growth lives in every call" },
-    { id: "Display / Page H1", fam: "--font-display", size: "--fs-h1-page", lh: "--lh-display", ls: "--ls-display", upper: 1, use: "Customers page", sample: "Our customers, their words" },
-    { id: "Heading / Article H1", fam: "--font-sans", size: "--fs-h1-article", lh: "--lh-heading", ls: "--ls-heading", use: "Story titles", sample: "How Viking Pest covered every after-hours call" },
-    { id: "Heading / H2", fam: "--font-sans", size: "--fs-h2", lh: "--lh-heading", ls: "--ls-heading", use: "Section headings", sample: "The AI partner for every trade" },
-    { id: "Heading / H3", fam: "--font-sans", size: "--fs-h3", lh: "--lh-heading", ls: "--ls-heading", use: "Feature titles, story H2s", sample: "Answer every call" },
-    { id: "Heading / H4", fam: "--font-sans", size: "--fs-h4", lh: "--lh-heading", ls: "--ls-heading", use: "Card titles", sample: "Speed to Lead" },
-    { id: "Heading / H5", fam: "--font-sans", size: "--fs-h5", lh: "--lh-heading", ls: "--ls-heading", use: "List + detail titles", sample: "AI CSR" },
-    { id: "Body / Large", fam: "--font-sans", size: "--fs-body-lg", lh: "--lh-body", use: "Intros", sample: "Answer every call, follow up on every lead and fill the board." },
-    { id: "Body / Default", fam: "--font-sans", size: "--fs-body", lh: "--lh-body", use: "Paragraphs", sample: "Answer every call, follow up on every lead and fill the board." },
-    { id: "Body / Small", fam: "--font-sans", size: "--fs-sm", lh: "--lh-body", use: "Meta, labels", sample: "Answer every call, follow up on every lead and fill the board." },
-    { id: "Body / Caption", fam: "--font-sans", size: "--fs-xs", lh: "--lh-body", use: "Eyebrows, captions", sample: "ANSWER EVERY CALL · FILL THE BOARD" },
-    { id: "Number / Stat", fam: "--font-num", size: "--fs-stat", lh: "--lh-heading", ls: "--ls-display", use: "Big numbers", sample: "$8,495" },
-  ];
+  const TEXT = window.AvocaTokenModel.TEXT; // shared with the Tweak panel
   const COLLECTIONS = [
     { id: "color", label: "Color", icon: "◐", items: () => inGroup(/^Color/) },
     { id: "type", label: "Typography", icon: "Aa", items: () => TEXT },
@@ -71,6 +58,7 @@
     const n = Object.keys(edits).length;
     root.querySelector(".sg-edits").innerHTML = n ? `<b>${n}</b> edited` : "No edits";
     root.querySelector(".sg-foot").classList.toggle("dirty", n > 0);
+    const sv = root.querySelector('[data-a="save"]'); sv.disabled = !n || !window.AvocaTokenModel.LOCAL; sv.title = window.AvocaTokenModel.LOCAL ? "Write these values into tokens.css" : "Only works when running locally";
   }
   let raf = 0;
   function set(n, v) {
@@ -85,7 +73,7 @@
     <aside class="sg-side">
       <div class="sg-side-h">Collections</div>
       <nav class="sg-cols"></nav>
-      <div class="sg-foot"><span class="sg-edits"></span><button type="button" data-a="copy">Copy CSS</button><button type="button" data-a="reset">Reset all</button></div>
+      <div class="sg-foot"><span class="sg-edits"></span><button type="button" data-a="save" class="wide">Save to tokens.css</button><button type="button" data-a="copy">Copy CSS</button><button type="button" data-a="reset">Reset all</button></div>
     </aside>
     <section class="sg-center">
       <header class="sg-top"><div><h1 class="sg-title"></h1><span class="sg-sub"></span></div>
@@ -198,7 +186,9 @@
         <input class="sg-in" data-n="${n}" value="${esc(v)}" spellcheck="false" /></div>
         <div class="sg-alpha"><span>Opacity</span><input type="range" min="0" max="100" value="${Math.round(c.a * 100)}" data-alpha="${n}" style="--c:${hex(c)}" /><b>${Math.round(c.a * 100)}%</b></div>`;
     } else if (x) {
-      ctl = `<div class="sg-numrow"><span class="sg-scrub" data-scrub="${n}" title="Drag to change">${label ? esc(label) : "↔"}</span><input class="sg-in" data-n="${n}" value="${esc(v)}" spellcheck="false" /></div>`;
+      const r = window.AvocaTokenModel.range(n);
+      ctl = `<div class="sg-numrow"><span class="sg-scrub" data-scrub="${n}" title="Drag to change">${label ? esc(label) : "↔"}</span><input class="sg-in" data-n="${n}" value="${esc(v)}" spellcheck="false" /></div>`
+        + (r ? `<input class="sg-range" type="range" min="${r[0]}" max="${r[1]}" step="${r[2]}" value="${x.n}" data-rng="${n}" style="--f:${((x.n - r[0]) / (r[1] - r[0])) * 100}%" aria-label="${n} slider" />` : "");
     } else ctl = `<textarea class="sg-in area" data-n="${n}" spellcheck="false" rows="2">${esc(v)}</textarea>`;
     return `<div class="sg-field ${n in edits ? "edited" : ""}" data-f="${n}"><div class="sg-fh"><code>${short(n)}</code>${n in edits ? `<button type="button" class="sg-rs" data-r="${n}">Reset</button>` : ""}</div>${ctl}${tokens[n].note ? `<p>${esc(tokens[n].note)}</p>` : ""}</div>`;
   }
@@ -230,6 +220,8 @@
       const fh = f.querySelector(".sg-fh"); const rs = fh.querySelector(".sg-rs");
       if (n in edits && !rs) fh.insertAdjacentHTML("beforeend", `<button type="button" class="sg-rs" data-r="${n}">Reset</button>`); else if (!(n in edits) && rs) rs.remove();
       const inp = f.querySelector("[data-n]"); if (inp && document.activeElement !== inp) inp.value = cur(n);
+      const rg = f.querySelector("[data-rng]"), rr = window.AvocaTokenModel.range(n), xx = num(cur(n));
+      if (rg && xx) { if (document.activeElement !== rg) rg.value = xx.n; rg.style.setProperty("--f", ((xx.n - rr[0]) / (rr[1] - rr[0])) * 100 + "%"); }
       const pick = f.querySelector("[data-pick]"), al = f.querySelector("[data-alpha]");
       if (pick) { const c = rgba(live(n)); if (document.activeElement !== pick) pick.value = hex(c); pick.parentElement.style.setProperty("--c", live(n));
         if (al && document.activeElement !== al) al.value = Math.round(c.a * 100); if (al) { al.style.setProperty("--c", hex(c)); al.nextElementSibling.textContent = Math.round(c.a * 100) + "%"; } }
@@ -237,7 +229,7 @@
   }
 
   // ---------- events ----------
-  root.addEventListener("click", (e) => {
+  root.addEventListener("click", async (e) => {
     const c = e.target.closest("[data-col]");
     if (c) { col = c.dataset.col; sel = null; q = ""; $(".sg-search").value = ""; history.replaceState(null, "", "#" + col); renderSide(); renderCanvas(); renderInspector(); $(".sg-canvas").scrollTop = 0; return; }
     const v = e.target.closest("[data-v]"); if (v) { view = v.dataset.v; renderCanvas(); return; }
@@ -246,6 +238,17 @@
     if (sel && (e.target.closest("[data-close]") || (e.target.closest(".sg-canvas") && !e.target.closest(".sg-c")))) { sel = null; renderCanvas(); renderInspector(); return; }
     const a = e.target.closest("[data-a]")?.dataset.a;
     if (a === "reset") { edits = {}; save(); renderSide(); renderCanvas(); renderInspector(); }
+    if (a === "save") {
+      const b = e.target.closest("button"); b.textContent = "Saving…";
+      try {
+        await window.AvocaTokenModel.saveToFile(edits);
+        Object.assign(tokens, await window.AvocaTokenModel.load());
+        document.querySelectorAll('link[rel=stylesheet][href*="styles.css"]').forEach((l) => { const u = new URL(l.href); u.searchParams.set("t", Date.now()); l.href = u; });
+        await new Promise((r) => setTimeout(r, 400));
+        edits = {}; save(); renderSide(); renderCanvas(); renderInspector(); b.textContent = "Saved ✓";
+      } catch (err) { b.textContent = "Save failed"; console.error(err); }
+      setTimeout(() => (b.textContent = "Save to tokens.css"), 1500);
+    }
     if (a === "copy") {
       const css = Object.keys(edits).length ? ":root {\n" + Object.entries(edits).map(([k, v]) => `  ${k}: ${v};`).join("\n") + "\n}" : "/* no edits */";
       const b = e.target.closest("button");
@@ -256,6 +259,7 @@
     const t = e.target;
     if (t.classList.contains("sg-search")) { q = t.value.trim().toLowerCase(); renderCanvas(); return; }
     if (t.dataset.n) set(t.dataset.n, t.value);
+    if (t.dataset.rng) set(t.dataset.rng, +t.value + (num(cur(t.dataset.rng))?.u ?? ""));
     if (t.dataset.pick) { const a = rgba(live(t.dataset.pick)).a; set(t.dataset.pick, a < 1 ? withAlpha(t.value, a) : t.value); }
     if (t.dataset.alpha) { const n = t.dataset.alpha, c = rgba(live(n)), a = +t.value / 100; set(n, a < 1 ? withAlpha(hex(c), a) : hex(c)); }
   });
@@ -277,6 +281,7 @@
     s.addEventListener("pointermove", move); s.addEventListener("pointerup", up, { once: true }); s.addEventListener("pointercancel", up, { once: true });
   });
 
+  addEventListener("avoca:tokens", (e) => { if (JSON.stringify(e.detail) === JSON.stringify(edits)) return; edits = { ...e.detail }; save(); renderSide(); renderCanvas(); syncInspector(); });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && sel && !e.target.closest?.("input, textarea")) { sel = null; renderCanvas(); renderInspector(); } });
   renderSide(); renderCanvas(); renderInspector(); save();
 })();

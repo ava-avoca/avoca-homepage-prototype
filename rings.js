@@ -70,18 +70,22 @@
     orange: ["Win every lead", "Speed-to-Lead reaches new leads in seconds, and Coach scores every call so the team closes more."],
     gold: ["Grow demand", "Attract brings in new searches and AI-Powered Direct Mail reaches homes before they need you."],
   };
-  // end state: every ring's story in a list on the left; the active one is full strength, the rest recede
+  // end state: three value statements beside the rings (static: not tied to a single ring)
+  const POINTS = [
+    "A place for all of your team to work from.",
+    "A single source of truth from a data and analytics perspective.",
+    "A single source of truth",
+  ];
   const list = document.createElement("aside");
-  list.className = "rg-list"; list.setAttribute("aria-live", "polite");
-  list.innerHTML = Object.entries(RING_INFO).map(([k, [t, d]]) =>
-    `<div class="rg-li" data-ring="${k}" style="--c:${AvocaRings.colors[k]}"><div class="rg-li-head"><i></i><h3>${t}</h3></div><p>${d}</p></div>`).join("");
+  list.className = "rg-list rg-points";
+  list.innerHTML = POINTS.map((t, i) =>
+    `<div class="rg-li on"><div class="rg-li-head"><b>${String(i + 1).padStart(2, "0")}</b><h3>${t}</h3></div></div>`).join("");
   sec.querySelector(".rg-sticky").appendChild(list);
   const mount = document.getElementById("ringsMount");
   let hot = null;
   function setHot(r) {
     if (r === hot) return;
     hot = r; R.focusRing(r);
-    list.querySelectorAll(".rg-li").forEach((li) => li.classList.toggle("on", !r || li.dataset.ring === r));
     R.setCard(r ? CARDS[r] : null, r || "blue");
     mount.style.cursor = r ? "pointer" : "";
   }
