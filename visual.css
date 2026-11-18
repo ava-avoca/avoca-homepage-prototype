@@ -634,8 +634,8 @@ body[data-hero="b"] .b-note { padding: 15px 16px; }
 body[data-hero="b"] .b-nt { font-size: 15.5px; }
 body[data-hero="b"] .b-role { font-size: 10.5px; }
 /* B: real postcard for the direct-mail moment */
-.b-seq .b-mail { background: none; box-shadow: none; padding: 0; left: 26px; right: 26px; translate: 0 -46%; }
-.b-post { position: relative; display: grid; grid-template-columns: 44% 1fr; height: 136px; background: var(--cream-2); box-shadow: 0 10px 26px color-mix(in srgb, var(--navy) 22%, transparent); rotate: -2deg; overflow: hidden; }
+.b-seq .b-mail { background: none; box-shadow: none; padding: 0; left: 18px; right: 18px; translate: 0 -40%; } /* same inset + centre line as the other moments */
+.b-post { position: relative; display: grid; grid-template-columns: 44% 1fr; height: 136px; background: var(--cream-2); box-shadow: 0 10px 26px color-mix(in srgb, var(--navy) 22%, transparent); rotate: 0deg; overflow: hidden; }
 .b-post-img { background: center / cover no-repeat; }
 .b-post-copy { display: flex; flex-direction: column; justify-content: center; padding: 10px 12px 14px; color: var(--navy); }
 .b-post-brand { font-size: 8px; letter-spacing: .14em; color: var(--blue); font-weight: 600; }

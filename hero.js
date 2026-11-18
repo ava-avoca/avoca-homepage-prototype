@@ -77,13 +77,14 @@
     HB ? [[3.8, 112, "#fff", "acme"], [177.9, 51.1, GREY, "av1"], [212.9, 51.1, GREY, "av2"], [247.9, 51.1, GREY, "av3"], [247.9, 51.1, GREY, null]]   // B: three people, matching the three notifications
        : [[3.8, 112, "#fff", "acme"], [142.9, 51.1, GREY, "av1"], [177.9, 51.1, GREY, "av2"], [212.9, 51.1, GREY, "av3"], [247.9, 51.1, GREY, "av4"]],
   ];
-  const GLASS = [
+  // B/C: one glass box size for every scene and a steady phone outline, so only the product content changes
+  const GLASS = HB ? Array(4).fill([174, 93.72, 303, 248.56, 14.38]) : [
     [174, 93.72, 303, 248.56, 14.38],
     [178, 96, 295, 242, 14],
     [174, 93.72, 303, 248.56, 14.38],
     [178, 96, 295, 221, 14],
   ];
-  const FRAME_OPACITY = [1, 1, 0.3, 1];
+  const FRAME_OPACITY = HB ? [1, 1, 1, 1] : [1, 1, 0.3, 1];
 
   // ---------- scene content ----------
   const TRANSCRIPT = HB ? [
