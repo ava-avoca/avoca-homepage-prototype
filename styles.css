@@ -1372,3 +1372,8 @@ body[data-era="new"] .cta > .sky, body[data-era="new"] .cta > .cardboard, body[d
 body[data-era="new"] .cta { background: linear-gradient(160deg, var(--navy) 0%, var(--ombre-3) 55%, var(--blue) 100%); }
 body[data-era="new"] .grain::before, body[data-era="new"] .grain::after { display: none; }
 .st-info.in .st-products { box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--blue); } @media (max-width: 760px) { .st-info.in .st-products { box-shadow: 4px 4px 0 var(--blue); } } @media (prefers-reduced-motion: reduce) { .st-products { box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--blue); } }
+/* A New Era masthead keeps the house display type (Special Gothic Condensed, uppercase) and sharp buttons */
+.era-h1 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(56px, 6vw, 104px); line-height: .9; letter-spacing: -.005em; }
+.era-cta { border-radius: 0; height: 46px; padding: 0 16px 0 20px; gap: 12px; font-size: 16px; }
+.era-cta span { border-radius: 0; background: none; color: #fff; width: auto; height: auto; }
+.era-cta:hover { background: color-mix(in srgb, var(--blue) 82%, #fff); }
