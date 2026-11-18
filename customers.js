@@ -175,12 +175,18 @@
     f2.addEventListener("submit", (e) => { e.preventDefault(); f1.hidden = f2.hidden = true; sf.querySelector(".cs-done").hidden = false; });
     // the pinned block starts level with the article (below the divider under the stats)
     const stick = story.querySelector(".cs-stick"), rule = story.querySelector(".cs-rule");
+    // If the sidebar above it (brand, company, products) runs past the divider, the divider moves down so the
+    // contents list always starts cleanly below the line.
     const align = () => {
-      stick.style.marginTop = "0px";
+      stick.style.marginTop = "0px"; rule.style.marginTop = "";
+      if (matchMedia("(max-width: 900px)").matches) return;
+      const over = stick.getBoundingClientRect().top + 40 - rule.getBoundingClientRect().top;
+      if (over > 0) rule.style.marginTop = parseFloat(getComputedStyle(rule).marginTop) + over + "px";
       const d = rule.getBoundingClientRect().top - stick.getBoundingClientRect().top + 72;
       stick.style.marginTop = Math.max(0, d) + "px";
     };
     addEventListener("load", align); addEventListener("resize", align); align();
+    document.fonts?.ready.then(align);
     // table of contents follows the reading position
     const links = [...story.querySelectorAll(".cs-toc a")];
     const heads = links.map((a) => document.getElementById(a.hash.slice(1)));
