@@ -255,3 +255,9 @@ body.cms { background: var(--cream); color: var(--navy); }
 /* story page: sidebar edge lines up with the nav logo (nav spans min(1349px, 100vw - 64px)), freeing room for the article */
 .cms-story .cs-top > .cms-wrap { width: min(1349px, calc(100vw - 64px)); }
 .cms-story .cs-main { max-width: none; } /* right rail lines up with the nav's Book a Demo edge */
+/* portrait sits flush right; Brody's source art is mirrored, so flip it back (object-position flips with it) */
+.cs-qface { right: 0; object-position: bottom right; }
+.cs-qface[src*="brody-portrait"] { scale: -1 1; object-position: bottom left; }
+/* maintenance call tag: quiet outlined label on the page colour, regular-weight icon, so the player controls lead */
+.cs-call-tag { background: var(--cream); color: var(--navy); border: 1px solid color-mix(in srgb, var(--navy) 22%, transparent); padding: 6px 12px; gap: 8px; font-size: 13px; }
+.cs-call-tag svg { width: 15px; height: 15px; color: color-mix(in srgb, var(--navy) 70%, transparent); }
