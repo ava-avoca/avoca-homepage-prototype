@@ -254,3 +254,4 @@ body.cms { background: var(--cream); color: var(--navy); }
 .hero.hero-slim { background: var(--navy); }
 /* story page: sidebar edge lines up with the nav logo (nav spans min(1349px, 100vw - 64px)), freeing room for the article */
 .cms-story .cs-top > .cms-wrap { width: min(1349px, calc(100vw - 64px)); }
+.cms-story .cs-main { max-width: none; } /* right rail lines up with the nav's Book a Demo edge */
