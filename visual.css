@@ -691,3 +691,8 @@ body[data-hero="b"] .b-notes { left: 104px; }  /* hang over the phone's left edg
   body[data-hero="b"] .visual { translate: -50px 0; }
 }
 .visual img.photo[src*="auto-shop-illo"] { z-index: 4; } /* in front of the glass box + campaign panel, behind the campaign total card */
+/* auto repair illustration: mirrored, larger, mechanic's head on the phone's right edge (both variants, desktop) */
+@media (min-width: 1181px) {
+  body[data-hero] .visual img.photo.behind[data-s="2"][src*="auto-shop-illo"] { left: var(--ar-x, 330px) !important; top: -10px !important; width: 480px !important; height: 595px !important; scale: -.95 .95 !important; }
+}
+@media (min-width: 1181px) { body[data-hero="b"] .visual { --ar-x: 260px; } } /* B/C stage sits 70px right of A */
