@@ -1509,3 +1509,30 @@ body[data-era="new"] .feat .ft-intro { display: none; }
   .v3-tile.t6 { grid-column: span 2; aspect-ratio: 16 / 10; }
   body[data-era="new"] .hero .nav-bar::after { background: color-mix(in srgb, var(--cream) 25%, transparent); }
 }
+
+/* ================= v3 contrast pass: fewer colours, no washes, no blur =================
+   Palette on the page: navy, cream/parchment, one brand blue, white. Flat fills only. */
+/* hero: footage at full strength under a flat neutral dim (no navy gradient) so cream type keeps its contrast */
+body[data-era="new"] .era-shade { background: rgba(0, 0, 0, .3); }
+.era-side p { color: var(--cream); }
+/* nav menu: solid parchment panel; the page below stays sharp (no frosted blur, no wash) */
+body[data-era="new"] .nav.open .nav-backdrop { height: 680px; background: var(--cream-2); backdrop-filter: none; -webkit-backdrop-filter: none; border-bottom: 1px solid var(--rule); }
+body[data-era="new"] .nav.open .nav-backdrop::after { display: none; }
+body[data-era="new"] .nav-scrim.open { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* edge fades off: logo bar + ticker end hard at the rails */
+.v3-logos::after { display: none; }
+body[data-era="new"] .ticker { -webkit-mask-image: none; mask-image: none; }
+body[data-era="new"] .v3-logos { overflow: hidden; }
+body[data-era="new"] .v3-logos .v3-logo-track { clip-path: inset(0 calc((100vw - var(--fw)) / 2)); }
+/* reveals: opacity + rise only, never blur */
+body[data-era="new"] .ft-inner > *, body[data-era="new"] .rg-copy, body[data-era="new"] .np-st,
+body[data-era="new"] .cta-title, body[data-era="new"] .cta-title.out { filter: none !important; }
+@keyframes ctaFieldUp { 0% { transform: translateY(18px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+/* closing CTA: one flat brand blue (no ombre, no sky, no grain, no multiply wash); no ombre stripe band above the footer */
+body[data-era="new"] .cta { background: var(--blue); }
+body[data-era="new"] .cta .cta-blue, body[data-era="new"] .cta .cta-grain, body[data-era="new"] .cta > .sky,
+body[data-era="new"] .cta > .cardboard, body[data-era="new"] .cta > .blue-overlay { display: none !important; }
+body[data-era="new"] .stripes-ft { display: none; }
+body[data-era="new"] .tl-row { -webkit-mask-image: none; mask-image: none; width: var(--fw); margin-left: auto; margin-right: auto; }
+/* platform list: inactive points stay readable (navy at 60%, not a faint grey) */
+body[data-era="new"] .rg-points.has-act .rg-li:not(.act) { opacity: .6; }
