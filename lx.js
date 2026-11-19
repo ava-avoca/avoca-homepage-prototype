@@ -1,23 +1,22 @@
 /* Layers masthead (v2, Scale-style). The opening video card stays the footage the whole way down;
- * on scroll it tilts back into a deep-navy stack of hairline wireframe planes:
- *   lanes   (front)  dashed lead lanes with arrow markers           → 01 Drive leads
- *   inner            a smaller frame floating in front of the video
- *   contour          live contour lines traced from the footage      → 03 Grow
- *   slots   (behind) diamonds and arrow-boxes, the board            → 02 Book jobs
- *   back    (far)    outer frame with a second contour pass + time tokens
- * Connectors are projected into screen space every frame so they really span the depth between planes.
- * Motion is scroll-driven with an inertial follow. */
+ * on scroll it tilts back into a deep-navy stack of hairline planes. Every chapter reads input → Avoca → output:
+ *   door  (front, left)  the customer's front door: lead sources, the inbound call, the CSR call
+ *   core  (middle)       Avoca at work: the footage, with live contours traced from it
+ *   sys   (front, right) what lands in their system: the lead record, the ServiceTitan job, the Coach score
+ * Chapters (the jobs Avoca does): 01 Drive leads · 02 Book jobs · 03 Grow. Plane content swaps per chapter
+ * (wipes left → right); connectors are projected into screen space so they span the depth between planes.
+ * Examples are real records with identifying details removed; numbers are published ones. */
 (() => {
   const sec = document.getElementById("layers");
   if (!sec) return;
   const $ = (s, el = sec) => el.querySelector(s);
   const stack = $(".lx-stack"), core = $(".lx-core"), vid = $(".lx-core video");
-  const W = Object.fromEntries(["lanes", "inner", "contour", "slots", "back"].map((k) => [k, $(`[data-wire="${k}"]`)]));
+  const W = Object.fromEntries(["door", "sys", "mid", "contour", "back"].map((k) => [k, $(`[data-wire="${k}"]`)]));
   const T = Object.fromEntries(["hero", "intro", "c0", "c1", "c2", "out", "rail"].map((k) => [k, $(`[data-txt="${k}"]`)]));
   const railBars = [...sec.querySelectorAll(".lx-rail i")];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- footage: V1's customer + b-roll cut (Mux). Same video on load and in the stack ---------- */
+  /* ---------- footage: V1's customer + b-roll loop (Mux). Same video on load and in the stack ---------- */
   const PLAYBACK = "8001VQjDLB01dnWHFLSFy1j021LB5i01FVkfSAD9PFhYsSc"; // "Hero loop v2: wide opener (v1)" on Mux
   const SRC = `https://stream.mux.com/${PLAYBACK}.m3u8`;
   vid.crossOrigin = "anonymous"; // lets the contour tracer read frames
@@ -30,40 +29,90 @@
   const ready = () => { if (window.Hls) return attach(); const hs = document.getElementById("hlsjs"); if (hs) hs.addEventListener("load", attach, { once: true }); else attach(); };
   document.readyState === "loading" ? addEventListener("DOMContentLoaded", ready, { once: true }) : ready();
 
-  /* ---------- plane art: hairlines in a 1600×900 space (strokes stay 1px at any scale) ---------- */
+  /* ---------- drawing helpers (plane space = 1600 × 900; hairlines stay 1px at any scale) ---------- */
   const NS = "http://www.w3.org/2000/svg";
   const svg = (el, inner) => { const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 1600 900"); s.setAttribute("preserveAspectRatio", "none"); s.setAttribute("aria-hidden", "true"); s.innerHTML = inner; el.prepend(s); return s; };
   const tri = (x, y, r = 0, k = 1) => `<path class="g" d="M${-7 * k} ${-6 * k} L${7 * k} 0 L${-7 * k} ${6 * k}Z" transform="translate(${x} ${y}) rotate(${r})"/>`;
-  const dia = (x, y, s = 15) => `<path class="g" d="M${x} ${y - s} L${x + s * .72} ${y} L${x} ${y + s} L${x - s * .72} ${y}Z"/>`;
-  const abox = (x, y) => `<rect class="g" x="${x - 13}" y="${y - 13}" width="26" height="26"/><path class="g" d="M${x - 6} ${y + 6} L${x + 6} ${y - 6} M${x - 1} ${y - 6} H${x + 6} V${y + 1}"/>`;
   const tok = (el, t, x, y, cls = "") => el.insertAdjacentHTML("beforeend", `<span class="lx-tok ${cls}" style="left:${(x / 16).toFixed(2)}%;top:${(y / 9).toFixed(2)}%">${t}</span>`);
   const frame = `<rect class="f" x="0.5" y="0.5" width="1599" height="899"/>`;
+  const card = (x, y, w, h) => `<rect class="card" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+  const rule = (x0, x1, y) => `<path class="ln faint" d="M${x0} ${y} H${x1}"/>`;
+  const wave = (x0, x1, y, amp, seed = 1) => {      // a call recording, drawn as one hairline
+    let d = `M${x0} ${y}`;
+    for (let x = x0; x <= x1; x += 4) {
+      const t = (x - x0) / (x1 - x0), env = Math.sin(Math.PI * t) ** .4 * (.35 + .65 * Math.abs(Math.sin(t * 17 + seed)));
+      d += ` L${x} ${(y + Math.sin(x * .3 + seed) * amp * env).toFixed(1)}`;
+    }
+    return `<path class="ln wave" d="${d}"/>`;
+  };
+  const chapter = (plane, ch, art) => { const el = document.createElement("div"); el.className = "lx-cc"; el.dataset.ch = ch; plane.append(el); svg(el, art); return el; };
 
-  // anchors (plane-space, 0..1600 × 0..900) that connectors run between
-  const LANES = [170, 255, 340, 425, 510, 595, 680, 765];
-  const A_LANE = LANES.map((y) => [600, y]);                         // on `lanes`
-  const SLOT_Y = [210, 360, 510, 660];
-  const A_SLOT = SLOT_Y.map((y) => [1330, y]);                       // on `slots`
-
-  svg(W.lanes, `${frame}
-    <rect class="f2" x="54" y="64" width="64" height="40"/><rect class="f2" x="54" y="116" width="96" height="40"/>
-    <path class="ln dash" d="${LANES.map((y) => `M96 ${y} H600`).join(" ")}"/>
-    ${LANES.map((y) => tri(78, y) + tri(600, y, 0, .8)).join("")}`);
-  ["Google LSA", "Missed call", "Web form", "Angi", "Nextdoor", "Web chat", "Yelp", "Referral"].forEach((t, i) => tok(W.lanes, t, 112, LANES[i] - 22, "src"));
-
-  svg(W.inner, `<rect class="f" x="0.5" y="0.5" width="1599" height="899"/>`);
-
-  let slotArt = "";
-  [1010, 1130, 1250].forEach((x, c) => [150, 260, 370, 480, 590, 700].forEach((y, r) => { if ((c + r) % 3 !== 1) slotArt += dia(x + (r % 2) * 18, y + c * 14); }));
-  svg(W.slots, `${frame}${slotArt}${A_SLOT.map(([x, y]) => abox(x, y)).join("")}
-    <path class="ln dash" d="${A_SLOT.map(([x, y]) => `M${x + 13} ${y} H1470`).join(" ")}"/>`);
-  ["Mon 9:00", "Tue 1:30", "Wed 8:00", "Fri 3:15"].forEach((t, i) => tok(W.slots, t, 1484, SLOT_Y[i], "slot"));
-
+  /* ---------- static planes ---------- */
+  svg(W.door, frame); tok(W.door, "Front door", 70, 70, "tag");
+  svg(W.sys, frame); tok(W.sys, "Your system", 1530, 70, "tag r");
+  svg(W.mid, frame);
   const backSvg = svg(W.back, `${frame}<path class="ln contour" d=""/>`);
-  ["00:04", "00:11", "01:32", "02:07"].forEach((t, i) => tok(W.back, t, 1530, 190 + i * 170, "time"));
-
   const contourSvg = svg(W.contour, `<path class="ln contour" d=""/>`);
   const cPaths = [contourSvg.querySelector("path"), backSvg.querySelector(".contour")];
+
+  /* ---------- chapter content + connector routes ([door point] → [sys point], strong) ---------- */
+  const ROUTES = [[], [], []];
+  const SX = 1030, SW = 545;                           // the system column on the right plane
+
+  // 01 Drive leads: every source → one lead record → AI call-back 5 s later → job booked
+  (() => {
+    const src = ["Google LSA", "Web form", "Web chat", "Missed call", "Angi", "Yelp", "Nextdoor", "Thumbtack"];
+    const ys = src.map((_, i) => 190 + i * 78);
+    const d = chapter(W.door, 0, `<path class="ln dash" d="${ys.map((y) => `M96 ${y} H600`).join(" ")}"/>
+      <path class="ln hot" d="M96 ${ys[1]} H600"/>${ys.map((y) => tri(78, y) + tri(600, y, 0, .8)).join("")}`);
+    src.forEach((t, i) => tok(d, t, 112, ys[i] - 24, i === 1 ? "src hot" : "src"));
+    tok(d, "Plumbing · Tue 9:42 PM", 320, ys[1] - 24, "s");
+    ys.forEach((y, i) => ROUTES[0].push([[600, y], [SX, 236 + (i - 3.5) * 5], i === 1]));
+
+    const s = chapter(W.sys, 0, `${card(SX, 180, SW, 112)}${card(SX, 332, SW, 112)}${card(SX, 484, SW, 112)}
+      <path class="ln dash" d="M${SX + 40} 292 V332 M${SX + 40} 444 V484"/>${tri(SX + 40, 330, 90, .7)}${tri(SX + 40, 482, 90, .7)}
+      ${rule(SX, SX + SW, 650)}`);
+    [["New lead · Plumbing", "Web form", "9:42:00 PM", 180], ["AI calls back", "+5 s", "9:42:05 PM", 332], ["Job booked", "$678", "Same call", 484]]
+      .forEach(([k, v, t, y]) => { tok(s, k, SX + 28, y + 34, "k"); tok(s, v, SX + 28, y + 78, "v"); tok(s, t, SX + SW - 28, y + 34, "s r"); });
+    tok(s, "First contact", SX, 690, "k"); tok(s, "8.4 s", SX, 742, "v blue");
+    tok(s, "Within 60 s", SX + 300, 690, "k"); tok(s, "85%", SX + 300, 742, "v blue");
+    tok(s, "Median · Oct 2026 · 76K leads", SX, 800, "s");
+  })();
+
+  // 02 Book jobs: the 6:52 AM no-heat call → a ServiceTitan job, written before the office opens
+  (() => {
+    const d = chapter(W.door, 1, `${wave(80, 600, 640, 46, 2)}<path class="ln faint" d="M80 700 H600 M80 694 V706 M340 694 V706 M600 694 V706"/>
+      <path class="ln hot" d="M80 450 H96"/>`);
+    tok(d, "Inbound call", 80, 180, "k"); tok(d, "Tue 6:52 AM", 80, 230, "v"); tok(d, "Before the office opens", 80, 278, "s");
+    tok(d, "Caller ID", 80, 350, "k"); tok(d, "Existing member", 80, 392, "q");
+    tok(d, "“Our heat is not running.”", 80, 480, "q hot");
+    tok(d, "00:00", 80, 735, "s"); tok(d, "01:04", 340, 735, "s"); tok(d, "02:08", 600, 735, "s r");
+    const rows = [["Type", "NO HEAT · Emergency"], ["Customer", "Member"], ["Slot", "Today · 8–12 AM"], ["Member fee", "$49"], ["Call", "2:08"]];
+    const ry = rows.map((_, i) => 290 + i * 80);
+    const s = chapter(W.sys, 1, `${card(SX, 160, SW, 600)}${rule(SX, SX + SW, 232)}${ry.slice(1).map((y) => rule(SX + 24, SX + SW - 24, y - 40)).join("")}${rule(SX, SX + SW, 680)}`);
+    tok(s, "New job · ServiceTitan", SX + 28, 197, "k");
+    rows.forEach(([k, v], i) => { tok(s, k, SX + 28, ry[i], "k"); tok(s, v, SX + SW - 28, ry[i], i === 0 ? "v2 r hot" : "v2 r"); });
+    tok(s, "Completed · Invoiced", SX + 28, 720, "k"); tok(s, "$1,924", SX + SW - 28, 720, "v2 r blue");
+    ROUTES[1].push([[480, 480], [SX, ry[0]], true], [[330, 392], [SX, ry[1]], false], [[330, 392], [SX, ry[3]], false], [[360, 640], [SX, ry[2]], true], [[600, 640], [SX, ry[4]], false]);
+  })();
+
+  // 03 Grow: a 3:50 CSR call, scored by Coach; the miss becomes a callback
+  (() => {
+    const marks = [[69, "01:09"], [96, "01:36"], [176, "02:56"], [205, "03:25"], [208, "03:28"]].map(([t, l]) => [80 + 520 * t / 230, l]);
+    const d = chapter(W.door, 2, `${wave(80, 600, 470, 52, 5)}<path class="ln faint" d="M80 540 H600"/>
+      ${marks.map(([x], i) => `<rect class="${i === 4 ? "mk miss" : "mk"}" x="${x - 5}" y="465" width="10" height="10"/><path class="ln faint" d="M${x} 482 V${i % 2 ? 586 : 548}"/>`).join("")}`);
+    tok(d, "CSR call", 80, 260, "k"); tok(d, "3:50", 80, 310, "v");
+    marks.forEach(([x, l], i) => tok(d, l, x, i % 2 ? 610 : 572, "s c"));
+    const rows = [["✓", "Paraphrased the issue", "01:09"], ["✓", "Showed empathy", "01:36"], ["✓", "Clear next step", "02:56"], ["✓", "Offered a membership", "03:25"], ["✕", "Checked other issues", "03:28"]];
+    const ry = rows.map((_, i) => 380 + i * 62);
+    const s = chapter(W.sys, 2, `${card(SX, 160, SW, 640)}${rule(SX, SX + SW, 232)}${rule(SX, SX + SW, 696)}`);
+    tok(s, "Coach score", SX + 28, 197, "k"); tok(s, "Every CSR call", SX + SW - 28, 197, "s r");
+    tok(s, "59<small>/100</small>", SX + 28, 292, "big");
+    rows.forEach(([m, t, l], i) => { tok(s, `<i>${m}</i>${t}`, SX + 28, ry[i], i === 4 ? "row miss" : "row"); tok(s, l, SX + SW - 28, ry[i], "s r"); });
+    tok(s, "Bookable · not booked", SX + 28, 728, "k"); tok(s, "→ Callback flagged", SX + 28, 768, "v2 blue");
+    marks.forEach(([x], i) => ROUTES[2].push([[x, 470], [SX, ry[i]], i === 4]));
+  })();
+  const ccs = [...sec.querySelectorAll(".lx-cc")];
 
   /* ---------- live contours traced from the footage (marching squares on a downsampled frame) ---------- */
   const GX = 144, GY = 81, cv = document.createElement("canvas"); cv.width = GX; cv.height = GY;
@@ -78,13 +127,13 @@
       if (!lum) lum = new Float32Array(n);
       const cur = new Float32Array(n);
       for (let i = 0; i < n; i++) cur[i] = (d[i * 4] * .299 + d[i * 4 + 1] * .587 + d[i * 4 + 2] * .114) / 255;
-      const b = new Float32Array(n);                                   // 3×3 blur so contours read as soft blobs
+      const b = new Float32Array(n);
       for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++) {
         let s = 0, c = 0;
         for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const xx = x + i, yy = y + j; if (xx >= 0 && yy >= 0 && xx < GX && yy < GY) { s += cur[yy * GX + xx]; c++; } }
         b[y * GX + x] = s / c;
       }
-      for (let i = 0; i < n; i++) lum[i] = lum[i] ? lum[i] * .55 + b[i] * .45 : b[i]; // temporal smoothing: no flicker
+      for (let i = 0; i < n; i++) lum[i] = lum[i] ? lum[i] * .55 + b[i] * .45 : b[i];
       const sorted = Float32Array.from(lum).sort();
       const levels = [sorted[(n * .38) | 0], sorted[(n * .72) | 0]];
       const sx = 1600 / (GX - 1), sy = 900 / (GY - 1);
@@ -99,37 +148,26 @@
         for (let k = 0; k + 1 < q.length; k += 2) p += `M${q[k][0] | 0} ${q[k][1] | 0}L${q[k + 1][0] | 0} ${q[k + 1][1] | 0}`;
       }
       cPaths.forEach((el) => el.setAttribute("d", p));
-    } catch (err) { traceOK = false; fallbackContours(); }
-  }
-  function fallbackContours() { // if frames can't be read (CORS), a static terrain stands in
-    const f = (x, y) => Math.exp(-((x - 520) ** 2 + (y - 480) ** 2) / 90000) + .8 * Math.exp(-((x - 1080) ** 2 + (y - 330) ** 2) / 110000) + .12 * Math.sin(x / 90) * Math.sin(y / 70);
-    let p = "";
-    for (const lv of [.25, .5, .75]) for (let y = 0; y < 900; y += 15) for (let x = 0; x < 1600; x += 15) {
-      const a = f(x, y), b = f(x + 15, y), c = f(x + 15, y + 15), e = f(x, y + 15), q = [], t = (u, v) => (lv - u) / (v - u);
-      if ((a > lv) !== (b > lv)) q.push([x + t(a, b) * 15, y]); if ((b > lv) !== (c > lv)) q.push([x + 15, y + t(b, c) * 15]);
-      if ((e > lv) !== (c > lv)) q.push([x + t(e, c) * 15, y + 15]); if ((a > lv) !== (e > lv)) q.push([x, y + t(a, e) * 15]);
-      for (let k = 0; k + 1 < q.length; k += 2) p += `M${q[k][0] | 0} ${q[k][1] | 0}L${q[k + 1][0] | 0} ${q[k + 1][1] | 0}`;
-    }
-    cPaths.forEach((el) => el.setAttribute("d", p));
+    } catch (err) { traceOK = false; }
   }
 
-  /* ---------- connectors: screen-space splines between anchors on different planes ---------- */
+  /* ---------- connectors (screen space) ---------- */
   const over = $(".lx-links");
-  const ROUTES = A_LANE.map((a, i) => [a, A_SLOT[[0, 0, 1, 1, 1, 2, 3, 3][i]], i]); // lanes bundle into the four slots
-  over.innerHTML = ROUTES.map(() => `<path class="lk" pathLength="1"/>`).join("") + ROUTES.map(() => `<rect class="pulse" width="5" height="5"/>`).join("");
+  const LINKS = ROUTES.flatMap((rs, ch) => rs.map(([a, b, strong]) => ({ a, b, strong, ch })));
+  over.innerHTML = LINKS.map((l) => `<path class="lk${l.strong ? " strong" : ""}" pathLength="1"/>`).join("") + LINKS.map(() => `<rect class="pulse" width="5" height="5"/>`).join("");
   const links = [...over.querySelectorAll(".lk")], pulses = [...over.querySelectorAll(".pulse")];
 
   /* ---------- choreography ---------- */
   let vw, vh, W0, H0, KEYS, END = 8.4, PO, PERSP = 2600;
   const P = (cx, cy, w, rx, ry, rz, gap, spread) => ({ cx, cy, w, rx, ry, rz, gap, spread });
-  const PLANE = { lanes: [2.2, -.11], inner: [1.4, -.035], contour: [.35, 0], slots: [-1.2, .06], back: [-2.3, .12] }; // [z × gap, x × W0 × spread]
+  const PLANE = { door: [2.2, -.1], sys: [1.25, .02], contour: [.35, 0], mid: [-1.1, .06], back: [-2.3, .12] }; // [z × gap, x × W0 × spread]
   function measure() {
     vw = innerWidth; vh = innerHeight; W0 = stack.offsetWidth; H0 = stack.offsetHeight;
     PO = [vw * .5, vh * .45];
     const n = vw < 900;
     const A = P(.5, (stack.offsetTop + H0 / 2) / vh, W0 / vw, 0, 0, 0, 0, 0);
     const B = P(.5, n ? .36 : .44, n ? .74 : .6, 4, -9, 0, .05, 1);
-    const C = P(n ? .5 : .4, n ? .33 : .5, n ? .56 : .38, 4, -30, 0, .2, .45);   // one pose for every chapter: stack left, copy right; only the emphasis moves
+    const C = P(n ? .5 : .39, n ? .33 : .5, n ? .56 : .42, 3, -19, 0, .17, .45);   // one pose for every chapter: stack left, copy right
     const O = P(.5, n ? .34 : .4, n ? .8 : .58, 0, 0, 0, 0, 0);
     KEYS = [[0, A], [.06, A], [1.15, B], [1.95, B], [2.6, C], [6.7, C], [7.4, O], [END, O]];
     sec.style.height = `${(END + 1) * vh}px`;
@@ -156,15 +194,14 @@
   };
 
   let M = null; const off = {};
-  // CSS-equivalent projection of a plane-space point to the screen
-  function project(key, x, y) {
+  function project(key, x, y) {                       // CSS-equivalent projection of a plane point to the screen
     const [z, ox] = off[key], px = x / 1600 * W0 + ox - W0 / 2, py = y / 900 * H0 - H0 / 2;
     const q = M.transformPoint(new DOMPoint(px, py, z));
     const sx = q.x + W0 / 2 + stack.offsetLeft, sy = q.y + H0 / 2 + stack.offsetTop, k = PERSP / (PERSP - q.z);
     return [PO[0] + (sx - PO[0]) * k, PO[1] + (sy - PO[1]) * k];
   }
 
-  let litNow = [0, 0, 0], linkOp = 0;
+  let chW = [0, 0, 0];
   function render(u) {
     const p = at(u), s = (p.w * vw) / W0;
     const tx = p.cx * vw - vw / 2, ty = p.cy * vh - H0 / 2 - stack.offsetTop;
@@ -174,9 +211,10 @@
 
     const dark = ss(.1, .42, u), fold = 1 - ss(6.85, 7.35, u);
     sec.style.setProperty("--dark", dark.toFixed(3));
-    const lit = [win(u, 2.5, 3.6), win(u, 4.1, 5.2), win(u, 5.7, 6.8)], any = Math.max(...lit);
-    litNow = lit;
-    const em = (i) => 1 - any * .72 + lit[i] * .72;             // emphasis: the lit chapter's planes carry, the rest recede
+    // chapter content weights: each chapter's door + system content wipes in, holds, wipes out
+    chW = [ss(.95, 1.7, u) * (1 - ss(3.7, 4.0, u)), ss(3.85, 4.3, u) * (1 - ss(5.3, 5.6, u)), ss(5.45, 5.9, u)].map((w) => w * fold);
+    ccs.forEach((el) => el.style.setProperty("--w", chW[+el.dataset.ch].toFixed(3)));
+
     const g = p.gap * W0, wIn = (a) => ss(a, a + .55, u) * fold;
     const set = (key, op, draw) => {
       const [zm, xm] = PLANE[key], z = zm * g, x = xm * W0 * p.spread;
@@ -186,25 +224,26 @@
       el.style.opacity = op.toFixed(3); el.style.visibility = op < .005 ? "hidden" : "visible";
       el.style.setProperty("--draw", draw.toFixed(3));
     };
-    set("back", wIn(.5) * em(2) * .9, ss(.5, 1.5, u));
-    set("slots", wIn(.6) * em(1), ss(.6, 1.6, u));
-    set("contour", wIn(.7) * (1 - any * .5 + lit[2] * .5), 1);
-    set("inner", wIn(.75) * (1 - any * .6), ss(.75, 1.5, u));
-    set("lanes", wIn(.65) * em(0), ss(.65, 1.7, u));
+    set("back", wIn(.5) * .8, ss(.5, 1.5, u));
+    set("mid", wIn(.55) * .8, ss(.55, 1.5, u));
+    set("contour", wIn(.7) * .75, 1);
+    set("sys", wIn(.75), ss(.75, 1.7, u));
+    set("door", wIn(.65), ss(.65, 1.7, u));
+    core.style.setProperty("--dim", (ss(1.0, 1.8, u) * .5 * fold + dark * .1).toFixed(3));
 
-    core.style.setProperty("--dim", (any * .58 + dark * .15 * (1 - any)).toFixed(3));
-
-    // connectors
-    linkOp = ss(1.0, 1.5, u) * fold * (1 - any * .55 + Math.max(lit[0], lit[1]) * .55);
-    const draw = ss(1.0, 1.8, u);
-    over.style.opacity = linkOp.toFixed(3);
-    if (linkOp > .005) ROUTES.forEach(([a, b, i], k) => {
-      const A = project("lanes", a[0], a[1]), B = project("slots", b[0] - 13, b[1]);
-      const dx = B[0] - A[0], wob = (i % 2 ? 1 : -1) * 26;
-      links[k].setAttribute("d", `M${A[0].toFixed(1)} ${A[1].toFixed(1)} C ${(A[0] + dx * .45).toFixed(1)} ${(A[1] + wob).toFixed(1)}, ${(B[0] - dx * .5).toFixed(1)} ${(B[1] - wob).toFixed(1)}, ${B[0].toFixed(1)} ${B[1].toFixed(1)}`);
-      links[k].style.strokeDashoffset = (1 - draw).toFixed(3);
+    const linkIn = ss(1.2, 1.7, u) * fold;
+    over.style.opacity = linkIn.toFixed(3);
+    if (linkIn > .005) LINKS.forEach((l, k) => {
+      const w = chW[l.ch], el = links[k];
+      el.style.opacity = (w * (l.strong ? .95 : .5)).toFixed(3);
+      if (w < .005) return;
+      const A = project("door", l.a[0], l.a[1]), B = project("sys", l.b[0], l.b[1]);
+      const dx = B[0] - A[0], wob = (k % 2 ? 1 : -1) * 22;
+      el.setAttribute("d", `M${A[0].toFixed(1)} ${A[1].toFixed(1)} C ${(A[0] + dx * .45).toFixed(1)} ${(A[1] + wob).toFixed(1)}, ${(B[0] - dx * .5).toFixed(1)} ${(B[1] - wob).toFixed(1)}, ${B[0].toFixed(1)} ${B[1].toFixed(1)}`);
+      el.style.strokeDashoffset = (1 - w).toFixed(3);
     });
 
+    const lit = [win(u, 2.5, 3.6), win(u, 4.1, 5.2), win(u, 5.7, 6.8)];
     show(T.hero, 1 - ss(0, .2, u), -12);
     show(T.intro, win(u, 1.2, 1.95));
     show(T.c0, lit[0]); show(T.c1, lit[1]); show(T.c2, lit[2]);
@@ -223,13 +262,12 @@
     if (Math.abs(target - cur) < .0004) cur = target;
     render(cur);
     if (cur > .5 && cur < 7.4) trace(now);
-    // pulses: a blue packet travels each connector while leads/booking are in play
-    const live = linkOp > .05 && !reduce;
-    pulses.forEach((el, k) => {
-      if (!live) { el.style.opacity = 0; return; }
-      const path = links[k], L = path.getTotalLength(), f = ((now / 1000) * (.22 + k * .013) + k * .37) % 1, pt = path.getPointAtLength(f * L);
+    pulses.forEach((el, k) => {                         // a blue packet travels each live connector
+      const w = chW[LINKS[k].ch];
+      if (reduce || w < .3) { el.style.opacity = 0; return; }
+      const path = links[k], L = path.getTotalLength(), f = ((now / 1000) * (.24 + (k % 5) * .02) + k * .37) % 1, pt = path.getPointAtLength(f * L);
       el.setAttribute("x", (pt.x - 2.5).toFixed(1)); el.setAttribute("y", (pt.y - 2.5).toFixed(1));
-      el.style.opacity = (Math.sin(f * Math.PI) * (.4 + Math.max(litNow[0], litNow[1]) * .6)).toFixed(3);
+      el.style.opacity = (Math.sin(f * Math.PI) * w * (LINKS[k].strong ? 1 : .55)).toFixed(3);
     });
     if (active && !reduce) raf = requestAnimationFrame(loop);
     else last = 0;

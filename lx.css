@@ -134,3 +134,38 @@ body[data-era="new"] .hero { height: 128px; min-height: 0; max-height: none; ove
 @media (prefers-reduced-motion: reduce) { .lx-hgrid::before, .lx-hgrid::after, .lx-hrule, .lx-hdiv, .lx-hmk, .lx-hcopy h1, .lx-hside > * { animation: none; } }
 .lx-txt .lx-hside p { margin: 0; }                    /* the chapter paragraph margin doesn't apply here */
 .lx-hside { gap: 20px; }
+
+/* ---------- chapter content on the door + system planes (lx.js builds it; --w = this chapter's weight) ---------- */
+.lx-cc { position: absolute; inset: 0; --w: 0; opacity: var(--w); clip-path: inset(-10% calc((1 - var(--w)) * 120% - 10%) -10% -10%); }
+.lx-wire .card { fill: rgba(3, 8, 23, .74); stroke: var(--lx-ink); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .9; }
+.lx-wire .ln.faint { opacity: .3; }
+.lx-wire .ln.hot { stroke: var(--ombre-1); opacity: 1; }
+.lx-wire .ln.wave { opacity: .7; stroke-linejoin: round; }
+.lx-wire .mk { fill: var(--lx-ink); }
+.lx-wire .mk.miss { fill: none; stroke: var(--lx-ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.lx-links .lk.strong { stroke: var(--ombre-1); }
+
+/* plane type: sized in vw because the stack renders at ~0.4 scale */
+.lx-cc .lx-tok { opacity: .85; }
+.lx-tok.tag { font-size: 1.15vw; letter-spacing: .18em; text-transform: uppercase; opacity: calc(var(--draw) * .5); }
+.lx-tok.r { translate: -100% -50%; text-align: right; }
+.lx-tok.c { translate: -50% -50%; }
+.lx-tok.k { font-size: 1.25vw; letter-spacing: .14em; text-transform: uppercase; opacity: .55 !important; }
+.lx-tok.v { font-family: var(--font-num); font-size: 2.6vw; font-weight: 400; letter-spacing: 0; }
+.lx-tok.v2 { font-size: 1.75vw; letter-spacing: .01em; }
+.lx-tok.s { font-size: 1.1vw; letter-spacing: .06em; opacity: .5 !important; }
+.lx-tok.q { font-size: 1.9vw; letter-spacing: -.005em; }
+.lx-tok.src { font-size: 1.35vw; }
+.lx-tok.hot, .lx-tok.blue { color: var(--ombre-1); opacity: 1 !important; }
+.lx-tok.big { font-family: var(--font-num); font-size: 6vw; line-height: 1; letter-spacing: -.01em; }
+.lx-tok.big small { font-size: .32em; opacity: .5; margin-left: .3em; }
+.lx-tok.row { font-size: 1.5vw; display: flex; gap: .9vw; align-items: center; }
+.lx-tok.row i { font-style: normal; color: var(--ombre-1); width: 1.4vw; }
+.lx-tok.row.miss { opacity: .55 !important; }
+.lx-tok.row.miss i { color: var(--lx-ink); }
+
+/* stat line in each chapter's copy */
+.lx-stat { display: flex; align-items: baseline; gap: 12px; margin: -8px 0 30px !important; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--cream) 14%, transparent); font-size: 14px !important; color: color-mix(in srgb, var(--cream) 62%, transparent); }
+.lx-stat b { font-family: var(--font-num); font-weight: 400; font-size: 26px; color: var(--cream); letter-spacing: -.01em; }
+.lx-stat b { white-space: nowrap; }
+@media (max-width: 760px) { .lx-stat { flex-wrap: wrap; gap: 4px 10px; } .lx-stat b { font-size: 22px; } }
