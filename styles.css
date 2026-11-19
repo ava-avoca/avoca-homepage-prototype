@@ -1751,4 +1751,3 @@ body[data-era="new"] .stories .st-ticker { width: 100%; height: 64px; border-top
 .vt-copy { gap: 44px; }
 .vt-copy h2 { font-size: clamp(40px, 4.2vw, 66px); line-height: 1.06; letter-spacing: -.035em; }
 .vt-cta { height: 36px; padding: 0 16px; font-size: 14px; }
-body[data-era="new"] .rg-points .rg-li-head b { color: var(--earth-rust); }
