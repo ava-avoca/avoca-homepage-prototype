@@ -55,3 +55,7 @@ body[data-era="new"] .ft-replay { display: none; }
   .tm-ph { position: relative; left: auto !important; top: auto !important; width: auto !important; height: auto !important; aspect-ratio: 4 / 5; }
   .tm-ph:nth-child(7) { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
 }
+
+/* products: 6 layers plus the closing cube stage */
+body[data-era="new"] .feat .ft-scroll { height: calc(100vh + 7 * 70vh) !important; }
+@media (max-width: 760px) { body[data-era="new"] .feat .ft-scroll { height: auto !important; } }

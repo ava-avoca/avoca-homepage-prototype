@@ -15,7 +15,6 @@
     if (i === cur) return;
     cur = i;
     items.forEach((it, j) => { it.classList.toggle("on", j === i); it.classList.toggle("past", j < i); });
-    window.AvocaSys && window.AvocaSys.set(i);
   }
 
   // the diagram panel is as tall as the list with its tallest product open
@@ -35,7 +34,9 @@
     const r = scroller.getBoundingClientRect();
     const total = scroller.offsetHeight - innerHeight;
     const p = Math.min(1, Math.max(0, -r.top / total));
-    activate(Math.min(N - 1, Math.floor(p * N)));
+    const stage = Math.min(N, Math.floor(p * (N + 1))); // N + 1 stages: each product, then the stack closes into the cube
+    activate(Math.min(N - 1, stage));
+    window.AvocaSys && window.AvocaSys.set(stage);
   }
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener("resize", () => { sizePanel(); onScroll(); });
@@ -44,7 +45,7 @@
     if (mobile.matches) return;
     const top = scroller.getBoundingClientRect().top + scrollY;
     const total = scroller.offsetHeight - innerHeight;
-    scrollTo({ top: top + total * ((i + .5) / N), behavior: "smooth" });
+    scrollTo({ top: top + total * ((i + .5) / (N + 1)), behavior: "smooth" });
   }));
 
   // phones: everything open; the diagram steps through the layers on its own while it's on screen

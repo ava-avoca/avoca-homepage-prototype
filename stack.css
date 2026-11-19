@@ -88,36 +88,53 @@
 .stk.cube .stk-slab .stk-edge { box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); }
 .stk.cube .stk-slab:first-child .stk-edge { box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 30px 60px rgba(13, 32, 79, .22); }
 
-/* the city: solid square blocks in a light-to-dark blue ombre; the cream gaps are the streets */
+/* the city: off-white square blocks, warm grey streets between them */
 .stk-city { position: absolute; left: calc(var(--s) * -1.4); top: calc(var(--s) * -1.4); width: calc(var(--s) * 2.8); height: calc(var(--s) * 2.8);
   transform: translateZ(-26px); opacity: 0; transition: opacity .8s ease;
-  -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent); mask-image: radial-gradient(closest-side, #000 60%, transparent); }
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent); mask-image: radial-gradient(closest-side, #000 62%, transparent); }
 .stk-city svg { width: 100%; height: 100%; display: block; overflow: visible; }
-.stk-city .blk { fill: url(#stkOmbre); }
-.stk-city .rt { fill: none; stroke: var(--navy); stroke-width: .08; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.stk-city .road { fill: #ded8cd; }
+.stk-city .blk { fill: #f8f6f1; }
+.stk-city .rt { fill: none; stroke: var(--blue); stroke-width: .07; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .stk.cube .stk-city { opacity: 1; transition-delay: .3s; }
 .stk.cube .stk-city .rt { animation: cityRoute 1.1s cubic-bezier(.65,0,.35,1) calc(.7s + var(--k) * .16s) forwards; }
 @keyframes cityRoute { to { stroke-dashoffset: 0; } }
 
-/* little 3D houses: four walls and a hip roof, popping up at the end of each route */
+/* buildings (stack.js generates footprints, heights and roofs); they rise up on the last layer */
 .stk-homes { position: absolute; left: calc(var(--s) * -1.4); top: calc(var(--s) * -1.4); width: calc(var(--s) * 2.8); height: calc(var(--s) * 2.8);
-  transform: translateZ(-25px); transform-style: preserve-3d; pointer-events: none; --cell: calc(var(--s) * 2.8 / 12); --w: calc(var(--cell) * .5); --h: calc(var(--cell) * .34); --L: calc(var(--w) * .6403); }
-.hs { position: absolute; left: calc(var(--cell) * (var(--c) + .5) - var(--w) / 2); top: calc(var(--cell) * (var(--r) + .5) - var(--w) / 2);
-  width: var(--w); height: var(--w); transform-style: preserve-3d; transform-origin: 50% 50% 0; transform: scale3d(1, 1, .001); opacity: 0;
-  transition: transform .6s cubic-bezier(.34,1.5,.5,1), opacity .25s ease; }
-.hs i { position: absolute; display: block; backface-visibility: visible; }
-.hs .w { background: #fff; }
-.hs .wf, .hs .wb { left: 0; width: var(--w); height: var(--h); transform-origin: top; transform: rotateX(90deg); }
-.hs .wb { top: 0; background: #e9eef6; } .hs .wf { top: var(--w); background: #f7f9fc; }
-.hs .wl, .hs .wr { top: 0; width: var(--h); height: var(--w); transform-origin: left; transform: rotateY(-90deg); }
-.hs .wl { left: 0; background: #dfe7f2; } .hs .wr { left: var(--w); background: #fff; }
-.hs .rf { background: var(--navy); }
-.hs .rfr { left: 0; top: calc(var(--w) - var(--L)); width: var(--w); height: var(--L); transform-origin: bottom; transform: translateZ(var(--h)) rotateX(-38.66deg); clip-path: polygon(0 100%, 100% 100%, 50% 0); background: #1b3266; }
-.hs .rb { left: 0; top: 0; width: var(--w); height: var(--L); transform-origin: top; transform: translateZ(var(--h)) rotateX(38.66deg); clip-path: polygon(0 0, 100% 0, 50% 100%); }
-.hs .rl { left: 0; top: 0; width: var(--L); height: var(--w); transform-origin: left; transform: translateZ(var(--h)) rotateY(-38.66deg); clip-path: polygon(0 0, 0 100%, 100% 50%); background: #0b1a40; }
-.hs .rr { left: calc(var(--w) - var(--L)); top: 0; width: var(--L); height: var(--w); transform-origin: right; transform: translateZ(var(--h)) rotateY(38.66deg); clip-path: polygon(100% 0, 100% 100%, 0 50%); background: #24407a; }
-.stk.cube .hs { transform: scale3d(1, 1, 1); opacity: 1; transition-delay: calc(1.5s + var(--k) * .16s); }
-@media (prefers-reduced-motion: reduce) { .stk.cube .stk-city .rt { animation: none; stroke-dashoffset: 0; } .stk.cube .hs { transition: none; } }
+  transform: translateZ(-25px); transform-style: preserve-3d; pointer-events: none; --cell: calc(var(--s) * 2.8 / 12); display: none; }
+.stk.cube .stk-homes { display: block; }
+.bld, .tree { position: absolute; transform-style: preserve-3d; transform-origin: 50% 50% 0; transform: scale3d(1, 1, .001); opacity: 0;
+  transition: transform .7s cubic-bezier(.34,1.4,.5,1), opacity .3s ease; }
+.stk.cube .bld, .stk.cube .tree { transform: scale3d(1, 1, 1); opacity: 1; transition-delay: calc(1.1s + var(--k) * 12ms); }
+.bld i { position: absolute; display: block; backface-visibility: visible; }
+.bld .bw { transform-origin: top; transform: rotateX(90deg); background: var(--wc); }
+.bld .bw.b { background: color-mix(in srgb, var(--wc) 88%, #0d204f); }
+.bld .bs { transform-origin: left; transform: rotateY(-90deg); background: color-mix(in srgb, var(--wc) 80%, #0d204f); }
+.bld .bs.r { background: var(--wc); }
+.bld .bt { background: color-mix(in srgb, var(--wc) 70%, var(--rc)); }
+.bld .rp { background: var(--rc); } .bld .rp.dk { background: color-mix(in srgb, var(--rc) 75%, #000); }
+.bld .rg { transform-origin: left; background: color-mix(in srgb, var(--wc) 85%, #0d204f); clip-path: polygon(0 0, 0 100%, 100% 50%); }
+.bld.job .bw.f, .bld.job .bs.r { background: #fff; }
+.tree { width: calc(var(--cell) * .14); height: calc(var(--cell) * .14); }
+.tree i { position: absolute; inset: 0; border-radius: 50%; transform: translateZ(calc(var(--cell) * .12)); background: #7fbcf0; }
+.tree i + i { transform: translateZ(calc(var(--cell) * .2)) scale(.7); background: #a9d1f5; }
+
+/* the final cube: one more scroll and the stack closes into a solid block with the Avoca mark */
+.stk-cube { position: absolute; left: calc(var(--s) * -.5); top: calc(var(--s) * -.5); width: var(--s); height: var(--s); transform-style: preserve-3d;
+  --ch: calc(var(--s) * .72); transform: scale3d(1, 1, .2); opacity: 0; transition: transform .9s cubic-bezier(.16,1,.3,1), opacity .4s ease; pointer-events: none; }
+.stk-cube .cf { position: absolute; display: grid; place-items: center; }
+.stk-cube .top { inset: 0; transform: translateZ(var(--ch)); background: linear-gradient(135deg, #1b3266, #0d204f); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+.stk-cube .top img { width: 30%; height: auto; filter: brightness(0) invert(1); }
+.stk-cube .f, .stk-cube .b { left: 0; width: var(--s); height: var(--ch); transform-origin: top; transform: rotateX(90deg); }
+.stk-cube .f { top: var(--s); background: linear-gradient(#0b4a9e, #0d204f); } .stk-cube .b { top: 0; background: #0d204f; }
+.stk-cube .l, .stk-cube .r { top: 0; width: var(--ch); height: var(--s); transform-origin: left; transform: rotateY(-90deg); }
+.stk-cube .l { left: 0; background: #0a1838; } .stk-cube .r { left: var(--s); background: linear-gradient(90deg, #0d204f, #0072ce); }
+.stk.final .stk-cube { transform: none; opacity: 1; }
+.stk.final .stk-slab { opacity: 0; transition: opacity .35s ease; }
+.stk.cube.final .stk-scene { transform: translateY(calc(var(--s) * .3)) rotateX(58deg) rotateZ(-40deg) scale(.58); }
+
+@media (prefers-reduced-motion: reduce) { .stk.cube .stk-city .rt { animation: none; stroke-dashoffset: 0; } .bld, .tree, .stk-cube { transition: none; } }
 /* pull back a little so the grid reads around the cube */
 .stk.cube .stk-scene { transform: translateY(calc(var(--gap) * .9)) rotateX(58deg) rotateZ(-40deg) scale(.72); }
 .stk.cube .stk-floor { opacity: .9; }

@@ -26,21 +26,60 @@
     "Coach Your Team": `<div class="sk-card"><div class="sk-row"><span class="sk-k">Avg call score</span><em class="sk-up">+8%</em></div><b class="sk-big">94</b>
         <div class="sk-bar"><span>Booking rate</span><i style="--w:68%"></i></div><div class="sk-bar"><span>Unbooked reasons</span><i style="--w:24%"></i></div></div>`,
   };
-  // the city: solid blue-ombre blocks with cream streets between them; on the last layer the cube plugs in,
-  // routes run along the streets and little 3D houses pop up where the jobs are
+  // the city: off-white blocks with streets between them, filled with a mix of 3D buildings (houses, townhouses,
+  // shops, apartment blocks, trees). On the last layer the cube plugs in, routes run along the streets to booked homes,
+  // and the buildings rise. One more scroll and the stack becomes a solid cube with the Avoca mark on top.
   const G = 12, H = G / 2;
   const JOBS = [[2, 3], [9, 2], [3, 9], [9, 8], [7, 10], [1, 6], [10, 5], [5, 1]];
-  const blocks = []; for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) if (Math.abs(r - 5.5) + Math.abs(c - 5.5) > 2.5) blocks.push([r, c]);
+  const isJob = (c, r) => JOBS.some(([jc, jr]) => jc === c && jr === r);
+  const rnd = (n) => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
+  const u = (v) => `calc(var(--cell) * ${(+v).toFixed(3)})`;
+  const WALL = ["#fbfaf7", "#f1efe9", "#e9edf3", "#f6f3ec", "#e2e8f0"], ROOF = ["#0d204f", "#1b3266", "#0b4a9e", "#3a4c78", "#5b6b8c"];
+  const face = (cls, st) => `<i class="${cls}" style="${st}"></i>`;
+  function box(x, y, w, d, h, wc, roof, rc, rh, k, job) {
+    let f = "";
+    f += face("bw f", `left:0;top:${u(d)};width:${u(w)};height:${u(h)}`);
+    f += face("bw b", `left:0;top:0;width:${u(w)};height:${u(h)}`);
+    f += face("bs l", `left:0;top:0;width:${u(h)};height:${u(d)}`);
+    f += face("bs r", `left:${u(w)};top:0;width:${u(h)};height:${u(d)}`);
+    if (roof === "flat") f += face("bt", `left:0;top:0;width:${u(w)};height:${u(d)};transform:translateZ(${u(h)})`);
+    else { // gable along x
+      const half = d / 2, L = Math.hypot(half, rh), th = Math.atan2(rh, half) * 180 / Math.PI;
+      f += face("rp", `left:0;top:${u(d - L)};width:${u(w)};height:${u(L)};transform-origin:bottom;transform:translateZ(${u(h)}) rotateX(${-th}deg)`);
+      f += face("rp dk", `left:0;top:0;width:${u(w)};height:${u(L)};transform-origin:top;transform:translateZ(${u(h)}) rotateX(${th}deg)`);
+      f += face("rg", `left:0;top:0;width:${u(rh)};height:${u(d)};transform:translateZ(${u(h)}) rotateY(-90deg)`);
+      f += face("rg", `left:${u(w)};top:0;width:${u(rh)};height:${u(d)};transform:translateZ(${u(h)}) rotateY(-90deg)`);
+    }
+    return `<div class="bld${job ? " job" : ""}" style="left:${u(x)};top:${u(y)};width:${u(w)};height:${u(d)};--wc:${wc};--rc:${job ? "#0072CE" : rc};--k:${k}">${f}</div>`;
+  }
+  const blds = []; let k = 0;
+  for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) {
+    const dist = Math.hypot(r + .5 - H, c + .5 - H); if (dist < 2.4 || dist > 5.6) continue;
+    const n = r * G + c, t = rnd(n), wc = WALL[Math.floor(rnd(n + 1) * WALL.length)], rc = ROOF[Math.floor(rnd(n + 2) * ROOF.length)];
+    const x = c + .14, y = r + .14, S = .72, job = isJob(c, r);
+    if (job || t < .38) { // single house, gable roof, random footprint
+      const w = .36 + rnd(n + 3) * .16, d = .3 + rnd(n + 4) * .12; blds.push(box(x + (S - w) / 2, y + (S - d) / 2, w, d, .2 + rnd(n + 5) * .08, wc, "gable", rc, .14, k++, job));
+    } else if (t < .58) { // two small houses
+      blds.push(box(x + .04, y + .06, .28, .26, .18, wc, "gable", rc, .12, k++));
+      blds.push(box(x + .38, y + .4, .28, .26, .2, WALL[(n + 2) % 5], "gable", ROOF[(n + 3) % 5], .12, k++));
+    } else if (t < .72) { // row of townhouses
+      blds.push(box(x + .04, y + .2, .64, .3, .32, wc, "gable", rc, .12, k++));
+    } else if (t < .84) { // shop / garage, flat roof
+      blds.push(box(x + .06, y + .1, .6, .5, .2, wc, "flat", rc, 0, k++));
+    } else if (t < .93) { // apartment block
+      blds.push(box(x + .12, y + .12, .46, .46, .6 + rnd(n + 6) * .35, wc, "flat", rc, 0, k++));
+    } else { // park: a few trees
+      for (let q = 0; q < 3; q++) blds.push(`<div class="tree" style="left:${u(x + .12 + rnd(n + q) * .45)};top:${u(y + .12 + rnd(n + q + 9) * .45)};--k:${k++}"><i></i><i></i></div>`);
+    }
+  }
   const route = ([c, r]) => `M${H} ${H} L${c} ${H} L${c} ${r + .5}`;
   const city = `<div class="stk-city"><svg viewBox="0 0 ${G} ${G}" preserveAspectRatio="none">
-      <defs><linearGradient id="stkOmbre" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${G}" y2="${G}">
-        <stop offset="0" stop-color="#7FBCF0"/><stop offset=".38" stop-color="#0072CE"/><stop offset=".7" stop-color="#0B4A9E"/><stop offset="1" stop-color="#0D204F"/></linearGradient></defs>
-      ${blocks.map(([r, c]) => `<rect class="blk" x="${c + .12}" y="${r + .12}" width=".76" height=".76"/>`).join("")}
+      <rect class="road" x="0" y="0" width="${G}" height="${G}"/>
+      ${Array.from({ length: G * G }, (_, n) => [Math.floor(n / G), n % G]).filter(([r, c]) => Math.hypot(r + .5 - H, c + .5 - H) >= 2.4).map(([r, c]) => `<rect class="blk" x="${c + .12}" y="${r + .12}" width=".76" height=".76"/>`).join("")}
       ${JOBS.map((j, k) => `<path class="rt" d="${route(j)}" style="--k:${k}" pathLength="1"/>`).join("")}
     </svg></div>
-    <div class="stk-homes">${JOBS.map(([c, r], k) => `<div class="hs" style="--c:${c};--r:${r};--k:${k}">
-      <i class="w wb"></i><i class="w wf"></i><i class="w wl"></i><i class="w wr"></i>
-      <i class="rf rb"></i><i class="rf rfr"></i><i class="rf rl"></i><i class="rf rr"></i></div>`).join("")}</div>`;
+    <div class="stk-homes">${blds.join("")}</div>
+    <div class="stk-cube"><i class="cf top"><img src="assets/logo-icon.svg" alt="" /></i><i class="cf f"></i><i class="cf b"></i><i class="cf l"></i><i class="cf r"></i></div>`;
   root.innerHTML = `<div class="stk-scene">${city}<div class="stk-floor"></div>${slabs.map((s, i) => `
     <div class="stk-slab" data-i="${i}" style="--i:${i}">
       <div class="stk-edge"></div>
@@ -52,6 +91,8 @@
   function set(i) {
     if (i === step) return;
     step = i;
+    root.classList.toggle("final", i >= N); // one scroll past the last product: the stack becomes a solid cube
+    i = Math.min(i, N - 1);
     els.forEach((el, k) => { el.classList.toggle("on", k <= i); el.classList.toggle("cur", k === i); el.classList.toggle("below", k < i); });
     root.style.setProperty("--n", i + 1);
     root.classList.toggle("whole", i === N - 1);
