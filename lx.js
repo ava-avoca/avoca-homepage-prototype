@@ -18,7 +18,7 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- footage: V1's customer + b-roll cut (Mux). Same video on load and in the stack ---------- */
-  const PLAYBACK = "nkEWg8sPvAhX7eK5iMjEYecLSuq02i1hiXOfTCnuabIY";
+  const PLAYBACK = "8001VQjDLB01dnWHFLSFy1j021LB5i01FVkfSAD9PFhYsSc"; // "Hero loop v2: wide opener (v1)" on Mux
   const SRC = `https://stream.mux.com/${PLAYBACK}.m3u8`;
   vid.crossOrigin = "anonymous"; // lets the contour tracer read frames
   vid.poster = `https://image.mux.com/${PLAYBACK}/thumbnail.webp?time=2&width=1920`;
