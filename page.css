@@ -26,7 +26,6 @@ body[data-era="new"] .ft-item.on .ft-mark { width: 40px; height: 40px; backgroun
 body[data-era="new"] .ft-title { opacity: .6; }
 body[data-era="new"] .ft-item.on .ft-title, body[data-era="new"] .ft-head:hover .ft-title { opacity: 1; }
 body[data-era="new"] .ft-replay { display: none; }
-body[data-era="new"] .sys-stage { background-color: transparent; }
 
 /* ---------- Every Team. Every Size. ---------- */
 .tm { position: relative; background: var(--cream); padding: 136px 0 120px; color: var(--navy); }
