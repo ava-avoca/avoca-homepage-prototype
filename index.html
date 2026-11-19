@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="styles.css?v=1794973101" />
   <link rel="stylesheet" href="nav.css?v=1794972000" />
   <link rel="stylesheet" href="mobile.css?v=40" />
-  <link rel="stylesheet" href="lx.css?v=40" />
+  <link rel="stylesheet" href="lx.css?v=52" />
   <link rel="stylesheet" href="layout.css" />
 </head>
 <body>
@@ -243,12 +243,12 @@
       <div class="lx-bg" aria-hidden="true"></div>
       <div class="lx-scene" aria-hidden="true">
         <div class="lx-stack">
-          <div class="lx-plane lx-wire" data-wire="back"></div>
-          <div class="lx-plane lx-wire" data-wire="mid"></div>
-          <div class="lx-plane lx-core"><video muted playsinline loop autoplay preload="auto"></video></div>
-          <div class="lx-plane lx-wire" data-wire="contour"></div>
-          <div class="lx-plane lx-wire" data-wire="sys"></div>
-          <div class="lx-plane lx-wire" data-wire="door"></div>
+          <div class="lx-plane lx-glass" data-plane="coach"></div>
+          <div class="lx-plane lx-glass" data-plane="camp"></div>
+          <div class="lx-plane lx-core" data-plane="core"><video muted playsinline loop autoplay preload="auto"></video></div>
+          <div class="lx-plane lx-glass" data-plane="board"></div>
+          <div class="lx-plane lx-glass" data-plane="leads"></div>
+          <div class="lx-plane lx-glass" data-plane="web"></div>
         </div>
       </div>
       <svg class="lx-links" aria-hidden="true" preserveAspectRatio="none"></svg>
@@ -267,80 +267,45 @@
         <p>On track to book $1B in jobs for service businesses in 2026.</p>
       </div>
       <div class="lx-txt lx-ch r" data-txt="c0">
-        <p class="lx-eyebrow">Drive leads</p>
-        <h2>Every lead,<br>answered first.</h2>
-        <p>Speed to Lead, Google LSA, Web Chat and Outbound reach every lead while it’s still warm.</p>
-        <p class="lx-stat"><b>8.4 s</b>median first contact</p>
-        <a class="lx-btn quiet" href="#">Explore Speed to Lead <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+        <p class="lx-eyebrow"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,56v64a8,8,0,0,1-16,0V75.31l-82.34,82.35a8,8,0,0,1-11.32,0L96,123.31,29.66,189.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0L136,140.69,212.69,64H168a8,8,0,0,1,0-16h64A8,8,0,0,1,240,56Z"/></svg>Drive More Traffic</p>
+        <h2>Websites that keep the phone ringing.</h2>
+        <p>Avoca builds your site, tests every variant and keeps the one that books more jobs.</p>
+        <a class="lx-btn quiet" href="#">Explore Attract <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
       </div>
       <div class="lx-txt lx-ch r" data-txt="c1">
-        <p class="lx-eyebrow">Book jobs</p>
-        <h2>Every call,<br>booked.</h2>
-        <p>AI CSR, our human backup and Simple Scheduler book the job and write it into your CRM, day or night.</p>
-        <p class="lx-stat"><b>55% → 90%</b>booking rate at Aire Serv</p>
-        <a class="lx-btn quiet" href="#">Explore AI CSR <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+        <p class="lx-eyebrow"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M216,80H184V48a16,16,0,0,0-16-16H40A16,16,0,0,0,24,48V176a8,8,0,0,0,13,6.22L72,154V184a16,16,0,0,0,16,16h93.59L219,230.22a8,8,0,0,0,5,1.78,8,8,0,0,0,8-8V96A16,16,0,0,0,216,80ZM66.55,137.78,40,159.25V48H168v88H71.58A8,8,0,0,0,66.55,137.78ZM216,207.25l-26.55-21.47a8,8,0,0,0-5-1.78H88V152h80a16,16,0,0,0,16-16V96h32Z"/></svg>Convert Every Lead</p>
+        <h2>Every lead, answered first.</h2>
+        <p>Google LSA, web forms, Angi and every inbound get a reply in seconds, on any channel.</p>
+        <a class="lx-btn quiet" href="#">Explore Speed to Lead <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
       </div>
       <div class="lx-txt lx-ch r" data-txt="c2">
-        <p class="lx-eyebrow">Grow your business</p>
-        <h2>Every call,<br>coached.</h2>
-        <p>Coach scores every CSR call and flags the ones worth a callback. Analytics shows where the growth is.</p>
-        <p class="lx-stat"><b>5x</b>less time spent on QA</p>
+        <p class="lx-eyebrow"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></svg>Answer Every Call</p>
+        <h2>Every call, booked.</h2>
+        <p>AI picks up day and night, handles the hard conversations and writes the job straight into ServiceTitan.</p>
+        <a class="lx-btn quiet" href="#">Explore AI CSR <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+      </div>
+      <div class="lx-txt lx-ch r" data-txt="c3">
+        <p class="lx-eyebrow"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z"/></svg>Fill the Board</p>
+        <h2>A full board, every season.</h2>
+        <p>Campaigns turn old estimates and past customers into booked jobs, by text, call and mail.</p>
+        <a class="lx-btn quiet" href="#">Explore Outbound <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+      </div>
+      <div class="lx-txt lx-ch r" data-txt="c4">
+        <p class="lx-eyebrow"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg>Coach Your Team</p>
+        <h2>Every call, coached.</h2>
+        <p>Coach scores every CSR call, so you see who needs help and where jobs slip away.</p>
         <a class="lx-btn quiet" href="#">Explore Coach <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
       </div>
       <div class="lx-end">
         <h2>1,000+ of the best service businesses run their front office on Avoca.</h2>
+        <ul class="lx-logos" aria-label="Customers"><li style="--i:0"><img src="assets/l-sila.svg" alt="Sila Services" decoding="async"></li><li style="--i:1"><img src="assets/l-apex.svg" alt="Apex Service Partners" decoding="async"></li><li style="--i:2"><img src="assets/l-granite.svg" alt="Granite Comfort" decoding="async"></li><li style="--i:3"><img src="assets/l-shipley.svg" alt="Shipley Energy" decoding="async"></li><li style="--i:4"><img src="assets/l-genzryan.svg" alt="Genz-Ryan" decoding="async"></li><li style="--i:5"><img src="assets/l-windownation.svg" alt="Window Nation" decoding="async"></li><li style="--i:6"><img src="assets/l-lodi.svg" alt="Lodi Garage Doors" decoding="async"></li><li style="--i:7"><img src="assets/l-straightaway.svg" alt="Straightaway Tire & Auto" decoding="async"></li><li style="--i:8"><img src="assets/l-omnia.svg" alt="Omnia Exterior Solutions" decoding="async"></li><li style="--i:9"><img src="assets/brody-logo.webp" alt="Brody Pennell" decoding="async"></li></ul>
       </div>
       <div class="lx-txt lx-rail" data-txt="rail" aria-hidden="true">
-        <div>01 Drive leads<b><i></i></b></div><div>02 Book jobs<b><i></i></b></div><div>03 Grow<b><i></i></b></div>
+        <div>01 Traffic<b><i></i></b></div><div>02 Leads<b><i></i></b></div><div>03 Calls<b><i></i></b></div><div>04 Board<b><i></i></b></div><div>05 Team<b><i></i></b></div>
       </div>
     </div>
   </section>
 
-  <!-- ============ CUSTOMERS ============ -->
-  <!-- data-frame="on|off" toggles the bounding lines for a section -->
-  <section class="customers bp" data-frame="off">
-    <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
-    <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="cust-wrap">
-      <h2><span class="h2-l">The AI partner for 1,000+ businesses</span> <span class="h2-l">of every size and trade.</span></h2>
-      <div class="cust-row">
-        <a href="#" class="feature">
-          <div class="feature-texture"></div>
-          <img decoding="async" class="feature-photo" src="https://image.mux.com/mB02QvuewYlR26fkzu780202R01WQq556fxH016ucXi17gQs/thumbnail.webp?time=6&width=900" alt="" />
-          <img decoding="async" class="feature-logo" src="assets/brody-logo.webp" alt="Brody Pennell" />
-          <div class="feature-stat">
-            <span class="big">16.4x</span>
-            <span>Return on new customers</span>
-          </div>
-          <div class="feature-bar"></div>
-        </a>
-        <div class="grid">
-          <a href="#" class="cell span2 rspan2 stat">
-            <img decoding="async" class="logo-tl" src="assets/l-shipley.svg" width="115" height="39" alt="Shipley Energy" />
-            <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4M6 4h10v10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            <div class="stat-txt"><span class="big">40</span><span>Calls Handled Concurrently</span></div>
-          </a>
-          <a href="#" class="cell span2 stat">
-            <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4M6 4h10v10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            <div class="stat-txt"><span class="big">115</span><span>Unsold Estimates Sold<br />In Month One</span></div>
-            <img decoding="async" class="logo-br" src="assets/l-genzryan.svg" width="79" height="30" alt="Genz-Ryan" />
-          </a>
-          <div class="cell"><img decoding="async" src="assets/l-granite.svg" width="108" height="35" alt="Granite Comfort" /></div>
-          <div class="cell"><img decoding="async" src="assets/l-straightaway.svg" width="108" height="50" alt="Straightaway Tire & Auto" /></div>
-          <div class="cell"><img decoding="async" src="assets/l-windownation.svg" width="110" height="39" alt="Window Nation" /></div>
-          <div class="cell"><img decoding="async" src="assets/l-lodi.svg" width="112" height="38" alt="Lodi Garage Doors" /></div>
-          <div class="cell"><img decoding="async" src="assets/l-sila.svg" width="73" height="48" alt="Sila Services" /></div>
-          <a href="#" class="cell span2 stat">
-            <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4M6 4h10v10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            <div class="stat-txt"><span class="big">10</span><span>Team members promoted</span></div>
-            <img decoding="async" class="logo-br" src="assets/l-granite-sm.svg" width="90" height="29" alt="Granite Comfort" />
-          </a>
-          <div class="cell"><img decoding="async" src="assets/l-apex.svg" width="102" height="47" alt="Apex Service Partners" /></div>
-          <div class="cell"><img decoding="async" src="assets/l-omnia.svg" width="127" height="27" alt="Omnia Exterior Solutions" /></div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ============ CUSTOMER STORIES (Sanity customers with Mux video) ============ -->
   <section class="stories bp" data-frame="on" id="stories" aria-label="Customer stories">
@@ -537,7 +502,7 @@
   <script src="nav.js?v=1794969000"></script>
   <script src="variants.js?v=11"></script>
   <script src="era.js?v=4"></script>
-  <script src="lx.js?v=40"></script>
+  <script src="lx.js?v=53"></script>
   <script src="hero.js?v=1794972001"></script>
   <script async id="hlsjs" src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="stories.js?v=26"></script>

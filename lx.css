@@ -177,3 +177,69 @@ body[data-era="new"] .hero { height: 128px; min-height: 0; max-height: none; ove
 .lx-end h2 { margin: 0; padding: clamp(32px, 3.6vw, 64px); max-width: 15em; font-size: clamp(36px, 4.1vw, 76px); line-height: 1.08; font-weight: 500; letter-spacing: -.03em; color: #fff; text-wrap: balance; }
 .lx-end h2 span { opacity: .32; transition: opacity .25s linear; }
 @media (max-width: 760px) { .lx-end { top: 12vh; } }
+
+/* =================== refracted glass planes (replaces the topographic wireframes) =================== */
+.lx-core svg { display: none; }
+.lx-glass { --lit: 0; opacity: 0; visibility: hidden; overflow: hidden; color: var(--lx-ink);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .02) 42%, rgba(127, 188, 240, .05));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), inset 1px 1px 0 rgba(255, 255, 255, .45), inset -1px -1px 0 rgba(127, 188, 240, .28); }
+.lx-refract { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; filter: brightness(.62) contrast(1.08); }
+.no-refract .lx-refract { display: none; }
+.lx-sheen { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent calc(var(--spec, 30%) - 18%), rgba(255, 255, 255, .13) var(--spec, 30%), transparent calc(var(--spec, 30%) + 12%)),
+              radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, .10), transparent 50%); mix-blend-mode: screen; }
+.lx-glass > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lx-glass .ol, .lx-glass .ln { fill: none; stroke: var(--lx-ink); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .55; }
+.lx-glass .ln.faint { opacity: .22; }
+.lx-glass .ln.dash { stroke-dasharray: 3 6; opacity: .5; }
+.lx-glass .ol.sel, .lx-glass .ol.live { stroke: var(--ombre-1); opacity: 1; }
+.lx-glass .sk { fill: var(--lx-ink); opacity: .2; transform-box: fill-box; transform-origin: left center; }
+.lx-glass .fillb { fill: rgba(0, 114, 206, .42); stroke: var(--ombre-1); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.lx-glass .hit { fill: rgba(0, 114, 206, 0); }
+.lx-glass .rip { fill: none; stroke: var(--ombre-1); stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.lx-glass .cur path { fill: var(--lx-ink); }
+.lx-glass .cur { opacity: 0; }
+.lx-glass .trk { fill: rgba(255, 255, 255, .12); }
+.lx-glass .fill, .lx-glass .node { fill: var(--ombre-1); transform-box: fill-box; transform-origin: left center; }
+.lx-glass .lx-tok { opacity: .85; }
+.lx-tok.h { font-size: 4.2vw; line-height: 1.05; letter-spacing: -.02em; font-weight: 500; translate: 0 0; }
+.lx-tok.btn { font-size: 1.35vw; }
+.lx-tok.msg { font-size: 1.45vw; line-height: 1.35; }
+.lx-tok.tag { opacity: .55 !important; }
+.lx-tok.nj-t { font-size: 1.4vw; }
+
+/* animations run only while a plane's chapter is lit (.run); otherwise the plane shows its finished state */
+@keyframes lxGen { 0%, 4% { transform: scaleX(0); } 22%, 100% { transform: scaleX(1); } }
+@keyframes lxFadeUp { 0%, 6% { opacity: 0; transform: translateY(10px); } 22%, 100% { opacity: .85; transform: none; } }
+@keyframes lxCur { 0%, 30% { opacity: 0; transform: translate(560px, 300px); } 36% { opacity: 1; } 54% { transform: translate(0, 0); } 62% { transform: translate(0, 0) scale(.85); } 68%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+@keyframes lxRip { 0%, 60% { opacity: 0; transform: scale(.3); } 63% { opacity: 1; } 78%, 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes lxHit { 0%, 60% { fill: rgba(0, 114, 206, 0); } 64%, 92% { fill: rgba(0, 114, 206, .7); } 100% { fill: rgba(0, 114, 206, 0); } }
+@keyframes lxDrop { 0%, 18% { opacity: 0; transform: translateY(-60px); } 34% { opacity: 1; transform: translateY(4px); } 40%, 100% { opacity: 1; transform: none; } }
+@keyframes lxBar { 0%, 8% { transform: scaleX(0); } 40%, 100% { transform: scaleX(1); } }
+@keyframes lxPulse { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+.run .sk { animation: lxGen 7s var(--ease-out) infinite; animation-delay: calc(var(--i, 0) * 70ms); }
+.run[data-plane="web"] .lx-tok.h { animation: lxFadeUp 7s var(--ease-out) infinite .5s; }
+.run .cur { animation: lxCur 7s var(--ease-io) infinite; }
+.run .rip { animation: lxRip 7s ease-out infinite; }
+.run .hit { animation: lxHit 7s ease infinite; }
+.run .row, .run .bub { animation: lxFadeUp 7s var(--ease-out) infinite; animation-delay: calc(var(--i, 0) * 420ms); }
+.run .nj, .run .nj-t { animation: lxDrop 6s var(--ease-settle) infinite; }
+.run .fill { animation: lxBar 7s var(--ease-out) infinite; animation-delay: calc(var(--i, 0) * 120ms); }
+.run .node { animation: lxPulse 1.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 400ms); }
+.lx-glass .rip, .lx-glass .cur, .lx-glass .hit, .lx-glass .nj, .lx-glass .row, .lx-glass .bub { transform-box: fill-box; }
+.lx-tok.row, .lx-tok.bub, .lx-tok.nj-t { transform-box: border-box; }
+
+/* eyebrow icon */
+.lx-eyebrow svg { width: 14px; height: 14px; color: var(--ombre-1); }
+.lx-eyebrow:has(svg)::before { display: none; }
+@media (prefers-reduced-motion: reduce) { .run * { animation: none !important; } }
+
+/* customer logos inside the blue panel (replaces the old customers grid section) */
+.lx-end { display: flex; flex-direction: column; justify-content: space-between; }
+.lx-logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid rgba(255, 255, 255, .22); }
+.lx-logos li { display: grid; place-items: center; height: clamp(84px, 9vw, 150px); padding: 0 24px; border-right: 1px solid rgba(255, 255, 255, .22);
+  opacity: clamp(0, calc(var(--logos) * 5 - var(--i) * .4), 1); transform: translateY(calc((1 - clamp(0, calc(var(--logos) * 5 - var(--i) * .4), 1)) * 12px)); }
+.lx-logos li:nth-child(5n) { border-right: 0; }
+.lx-logos li:nth-child(n+6) { border-top: 1px solid rgba(255, 255, 255, .22); }
+.lx-logos img { max-width: 100%; max-height: 40px; width: auto; filter: brightness(0) invert(1); }
+@media (max-width: 760px) { .lx-logos { grid-template-columns: repeat(2, 1fr); } .lx-logos li { height: 70px; border-right: 1px solid rgba(255,255,255,.22) !important; border-top: 1px solid rgba(255,255,255,.22); } .lx-logos li:nth-child(2n) { border-right: 0 !important; } .lx-logos img { max-height: 26px; } }
