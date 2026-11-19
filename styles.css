@@ -1627,3 +1627,82 @@ body[data-era="new"] .nav.float:not(.open) .nav-login:hover { border-color: colo
 body[data-era="new"] .nav.float:not(.open) .nav-demo { background: var(--cream); color: var(--navy); border-color: color-mix(in srgb, var(--navy) 15%, transparent); }
 body[data-era="new"] .nav.float .nav-demo:hover, body[data-era="new"] .nav.float .nav-demo:focus-visible { box-shadow: none; background: #fff; }
 body[data-era="new"] .nav.float:not(.open) .nav-burger i { background: var(--cream); }
+
+/* ================= v3 customer wall (replaces the stock mosaic) =================
+   Enterprise customer-wall pattern: every tile is a real customer, one tonal treatment at rest
+   (parchment-toned photo + industry chip), full colour on hover with an inset story card (margins on all sides). */
+.v3-cases {
+  width: min(1448px, calc(var(--fw) - 40px)); margin: 28px auto 0;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 290px; gap: 16px;
+}
+.cs-brody   { grid-column: 1 / 9;  grid-row: 1 / 3; }
+.cs-sila    { grid-column: 9 / 13; grid-row: 1 / 3; }
+.cs-shipley { grid-column: 1 / 5;  grid-row: 3; }
+.cs-viking  { grid-column: 5 / 9;  grid-row: 3; }
+.cs-genz    { grid-column: 9 / 13; grid-row: 3; }
+.cs-lodi    { grid-column: 1 / 6;  grid-row: 4 / 6; }
+.cs-granite { grid-column: 6 / 13; grid-row: 4; }
+.cs-gbi     { grid-column: 6 / 10; grid-row: 5; }
+.cs-all     { grid-column: 10 / 13; grid-row: 5; }
+
+.cs { position: relative; display: block; overflow: hidden; background: var(--cream); color: var(--navy); text-decoration: none; isolation: isolate; }
+.cs:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.cs-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: luminosity; transition: transform 1s var(--ease-out); }
+.cs:hover .cs-img, .cs:focus-visible .cs-img { mix-blend-mode: normal; transform: scale(1.025); }
+.cs-sila .cs-img { object-position: 62% 50%; }
+.cs-lodi .cs-img { object-position: 30% 50%; }
+.cs-viking .cs-img { object-position: 70% 50%; }
+
+/* industry chip: always on */
+.cs-chip { position: absolute; top: 16px; left: 16px; z-index: 2; display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 12px 8px 10px; background: var(--cream-2); color: var(--navy);
+  font-size: 12px; line-height: 1; letter-spacing: .1em; text-transform: uppercase; }
+.cs-ico { width: 16px; height: 16px; flex: none; }
+
+/* story card: inset 16px, rises from below on hover */
+.cs-card { position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 2; display: flex; flex-direction: column; gap: 14px;
+  padding: 20px 22px; background: var(--cream-2); color: var(--navy);
+  transform: translateY(calc(100% + 18px)); transition: transform .6s var(--ease-out); }
+.cs:hover .cs-card, .cs:focus-visible .cs-card { transform: none; }
+.cs-card > * { opacity: 0; transition: opacity .35s ease .12s; }
+.cs:hover .cs-card > *, .cs:focus-visible .cs-card > * { opacity: 1; }
+.key .cs-card { right: auto; width: min(520px, calc(100% - 32px)); padding: 26px 28px; gap: 18px; }
+.cs-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.cs-logo { height: 24px; width: auto; max-width: 130px; object-fit: contain; filter: brightness(0) invert(10%) sepia(40%) saturate(3600%) hue-rotate(213deg) brightness(.85); }
+.cs-brand { font-size: 15px; letter-spacing: -.01em; }
+.cs-read { display: inline-flex; align-items: center; gap: 8px; flex: none; font-size: 13px; color: var(--blue); }
+.cs-arr { width: 10px; height: 10px; }
+.cs-stat { margin: 0; display: flex; align-items: baseline; gap: 14px; }
+.cs-stat b { flex: none; font-family: var(--font-num); font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: -.02em; }
+.key .cs-stat b { font-size: 46px; }
+.cs-stat span, .cs-line { margin: 0; font-size: 14px; line-height: 1.45; color: color-mix(in srgb, var(--navy) 78%, transparent); }
+.cs-quote { margin: 0; padding-left: 14px; border-left: 2px solid var(--navy); font-size: 15px; line-height: 1.5; }
+.cs-quote cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; color: color-mix(in srgb, var(--navy) 65%, transparent); }
+
+/* closing tile: navy, type only */
+.cs-all { display: flex; flex-direction: column; justify-content: space-between; padding: 28px; background: var(--navy); color: var(--cream); transition: background-color .3s ease; }
+.cs-all:hover, .cs-all:focus-visible { background: var(--blue); }
+.cs-all p { margin: 0; }
+.cs-all-k { font-family: var(--font-num); font-size: 64px; line-height: 1; letter-spacing: -.02em; }
+.cs-all-t { font-size: 16px; line-height: 1.5; color: color-mix(in srgb, var(--cream) 85%, transparent); max-width: 300px; }
+.cs-all .cs-read { color: var(--cream); }
+
+/* touch: no hover, so cards show in colour (quotes dropped for room) */
+@media (hover: none) {
+  .cs-img { mix-blend-mode: normal; }
+  .cs-card, .cs-card > * { transform: none; opacity: 1; }
+  .cs-quote { display: none; }
+}
+@media (max-width: 1180px) {
+  .v3-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 320px; }
+  .v3-cases > .cs { grid-column: auto; grid-row: auto; }
+  .v3-cases > .key { grid-column: 1 / -1; grid-row: span 2; }
+}
+@media (max-width: 760px) {
+  .v3-cases { grid-template-columns: 1fr; grid-auto-rows: 360px; gap: 12px; width: calc(100% - 32px); }
+  .v3-cases > .key { grid-row: span 1; }
+  .key .cs-card { width: auto; right: 12px; }
+  .cs-card { left: 12px; right: 12px; bottom: 12px; padding: 16px 18px; }
+  .key .cs-stat b { font-size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .cs-card, .cs-card > *, .cs-img { transition: none; } }
