@@ -99,3 +99,16 @@ body[data-era="new"] .hero { height: 128px; min-height: 0; max-height: none; ove
   .lx-hside p { font-size: 16px; }
   .lx-txt h2 { font-size: 28px; }
 }
+
+/* ---------- opening card: blueprint bounding lines (rails at the content edges, a rule over the copy,
+   a divider between the columns, square markers where they cross) ---------- */
+.lx-hgrid { position: absolute; left: 50%; translate: -50% 0; top: 0; width: min(1488px, calc(100% - 96px)); height: calc(100vh - 152px);
+  border-left: 1px solid rgba(255, 255, 255, .22); border-right: 1px solid rgba(255, 255, 255, .22); pointer-events: none; }
+.lx-hcopy { padding: 0 48px; }
+.lx-hrule { position: absolute; top: -48px; left: calc((100% - 100vw) / 2 + 24px); width: calc(100vw - 48px); height: 1px; background: rgba(255, 255, 255, .22); }
+.lx-hdiv { position: absolute; top: -48px; bottom: -70px; left: calc(100% - 48px - 460px - 48px); width: 1px; background: rgba(255, 255, 255, .22); }
+.lx-hmk { position: absolute; top: -48px; width: 7px; height: 7px; translate: -50% -50%; background: rgba(255, 255, 255, .7); }
+.lx-hmk-div { left: calc(100% - 48px - 460px - 48px + .5px); }
+@media (max-width: 900px) { .lx-hdiv, .lx-hmk-div { display: none; } }
+@media (max-width: 760px) { .lx-hgrid, .lx-hrule, .lx-hmk { display: none; } .lx-hcopy { padding: 0; } }
+.lx-hcopy h1 { max-width: 10.5em; }   /* always "Build A Frontier / Service Business" */
