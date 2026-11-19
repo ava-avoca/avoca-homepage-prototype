@@ -6,9 +6,6 @@
   const A = "assets/";
   const SPEED = Math.max(0.1, parseFloat(new URLSearchParams(location.search).get("speed")) || 1);
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Masthead variant B (A/B test): shorter 3.5s stages, 2-line call, customer-side campaign sequence, team notifications
-  const HB = document.body.dataset.hero === "b";
-  const HC = document.body.dataset.heroV === "c"; // variant C = B, but the team alerts land together (parallel work)
 
   // ---------- icons: Font Awesome 7 Utility ----------
   // Paste Avoca's Font Awesome Pro kit ID here (kit.fontawesome.com/<ID>.js). Until then the
@@ -74,33 +71,24 @@
     [[5, 52, "#fff", "joseph"], [65, 51, GREY, null], [192, 52, "#0B4A9E", "decline"], [252, 51, "#0072CE", "accept"], [252, 51, GREY, null]],
     [[0, 137.7, "#fff", "google"], [141.7, 51.1, GREY, "yelp"], [196.8, 51.1, GREY, "thumbtack"], [251.9, 51.1, GREY, "angi"], [251.9, 51.1, GREY, null]],
     [[0, 137.7, "#fff", "rehash"], [141.7, 51.1, GREY, "stepText"], [196.8, 51.1, GREY, "stepCall"], [251.9, 51.1, GREY, "stepMail"], [251.9, 51.1, GREY, null]],
-    HB ? [[3.8, 112, "#fff", "acme"], [177.9, 51.1, GREY, "av1"], [212.9, 51.1, GREY, "av2"], [247.9, 51.1, GREY, "av3"], [247.9, 51.1, GREY, null]]   // B: three people, matching the three notifications
-       : [[3.8, 112, "#fff", "acme"], [142.9, 51.1, GREY, "av1"], [177.9, 51.1, GREY, "av2"], [212.9, 51.1, GREY, "av3"], [247.9, 51.1, GREY, "av4"]],
+    [[3.8, 112, "#fff", "acme"], [142.9, 51.1, GREY, "av1"], [177.9, 51.1, GREY, "av2"], [212.9, 51.1, GREY, "av3"], [247.9, 51.1, GREY, "av4"]],
   ];
-  // B/C: one glass box size for every scene and a steady phone outline, so only the product content changes
-  const GLASS = HB ? Array(4).fill([174, 93.72, 303, 248.56, 14.38]) : [
+  const GLASS = [
     [174, 93.72, 303, 248.56, 14.38],
     [178, 96, 295, 242, 14],
     [174, 93.72, 303, 248.56, 14.38],
     [178, 96, 295, 221, 14],
   ];
-  const FRAME_OPACITY = HB ? [1, 1, 1, 1] : [1, 1, 0.3, 1];
+  const FRAME_OPACITY = [1, 1, 0.3, 1];
 
   // ---------- scene content ----------
-  const TRANSCRIPT = HB ? [
-    ["a", "Sorry to hear your AC is broken! Would 8 AM tomorrow work?"],
-    ["c", "Yes, that's perfect. Book it."],
-  ] : [
+  const TRANSCRIPT = [
     ["c", "My AC just died. It's 18 years old, so I think it's time for a new one."],
     ["a", "Sorry about that, Joseph! A comfort advisor can come quote a new system. How does 8–10 AM tomorrow work?"],
     ["c", "Tomorrow at 8 is perfect."],
     ["a", "You're booked ✓ Tomorrow, 8–10 AM. We'll text you when we're on the way."],
   ];
-  const SMS = HB ? [
-    ["a", "Hi Mark! Got your propane request. Running low?", 250],
-    ["me", "Yeah.. basically empty.<br>Can someone come today?", 800],
-    ["a", "How’s 8-10am looking for you?", 1650],
-  ] : [
+  const SMS = [
     ["a", "Hi Mark! Got your propane request. Running low?", 300],
     ["me", "Yeah.. basically empty.<br>Would you be able to bring someone over right away?", 1450],
     ["a", "How’s 8-10am looking for you?", 2800],
@@ -147,8 +135,7 @@
 
   // ---------- timing (ms at speed 1) ----------
   // Each stage: header morphs → glass-box animation (MID ms) → job card updates → hold → next.
-  const T = HB ? { ring: 600, firstLine: 500, wordStagger: 30, holdPerWord: 70, holdMin: 700, gap: 120, roll: 900, hold: 3000 }
-              : { ring: 800, firstLine: 900, wordStagger: 30, holdPerWord: 100, holdMin: 850, gap: 160, roll: 1500, hold: 3000 };
+  const T = { ring: 800, firstLine: 900, wordStagger: 30, holdPerWord: 100, holdMin: 850, gap: 160, roll: 1500, hold: 3000 };
   const P0 = (() => {
     let t = T.firstLine;
     const lines = TRANSCRIPT.map(([who, text]) => {
@@ -159,7 +146,7 @@
     });
     return { lines, end: t - T.gap };
   })();
-  const MID = HB ? [P0.end, 1900, 2300, 3000] : [P0.end, 3300, 6900, 4900];
+  const MID = [P0.end, 3300, 6900, 4900];
   // each stage ends 0.75s after its last motion: the job number finishing its roll (stages 1–3),
   // or the "Rehash campaign live" title flip (stage 4, which has no job card roll)
   // pause after each stage's last motion before moving on: 0.5s after the call, 1s after the others
@@ -167,7 +154,7 @@
   // call stage: the job card only flips to Booked (no number roll), so move on right after the last line + that flip
   const lastLine = P0.lines[P0.lines.length - 1];
   const CALL_END = lastLine.at + lastLine.text.split(/\s+/).length * T.wordStagger + 600;
-  const stageLength = HB ? (i) => (i === 1 ? 4000 : HC && i === 3 ? 3800 : 5500) : (i) => (i === 0 ? CALL_END - 250 : i === 3 ? 5100 + 550 : MID[i] + 250 + T.roll + LAST_DIGIT) + END_PAUSE[i];
+  const stageLength = (i) => (i === 0 ? CALL_END - 250 : i === 3 ? 5100 + 550 : MID[i] + 250 + T.roll + LAST_DIGIT) + END_PAUSE[i];
 
   // ---------- build DOM ----------
   const vis = document.getElementById("visual");
@@ -185,23 +172,13 @@
     <div class="sc panel" data-s="1" style="z-index:2;left:178px;top:96px;width:295px;height:242px"><div class="sms-view"><div class="sms" id="sms"></div></div></div>
     <img class="photo sc" data-s="1" src="${A}propane-tech.webp" alt="Propane technician" style="left:170px;top:75px;width:684px;height:504px">
 
-${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;top:93.72px;width:303px;height:248.56px">
+    <div class="sc panel" data-s="2" style="z-index:2;left:174px;top:93.72px;width:303px;height:248.56px">
       <div class="aud-wrap" id="audWrap">
         <div class="aud-head"><span class="aud-day">Day <span class="flip" id="audDay"><span>1</span></span></span><span class="aud-step flip" id="audStep"><span>Outbound Text</span></span></div>
         <div class="aud" id="aud" style="--cols:${AUD.COLS}">${AUD.roles.map((r, i) => `<i class="dot" data-r="${r}" style="--d:${(i % AUD.COLS) * 26 + Math.floor(i / AUD.COLS) * 14}ms"></i>`).join("")}</div>
         <div class="aud-stats"><span><b id="audReached">655</b> reached</span><span><b id="audReplied">0</b>% replied</span><span class="hl"><b id="audBooked">0</b> booked</span></div>
       </div>
-    </div>`}
-    ${HB ? `<div class="sc panel b-seq" data-s="2" style="z-index:2;left:174px;top:93.72px;width:303px;height:248.56px">
-      <div class="b-day"><span class="flip" id="bDay"><span>Day 1</span></span></div>
-      <div class="b-step b-sms"><span class="b-from">Coolpoint HVAC</span><p>Hi Dana, your AC quote is still open. Want $200 off if you book this week?</p></div>
-      <div class="b-step b-call"><span class="b-av">C</span><span class="b-cl"><b>Coolpoint HVAC</b><span>Incoming call…</span></span><span class="b-btn no">${I_HANGUP}</span><span class="b-btn yes">${I_PHONE}</span></div>
-      <div class="b-step b-mail"><div class="b-post">
-        <div class="b-post-img" style="background-image:url(${A}techs.webp)"></div>
-        <div class="b-post-copy"><span class="b-post-brand">COOLPOINT HVAC</span><b>Fall tune-up</b><span class="b-post-price">$89</span><span class="b-post-cta">Book by Oct 31 · coolpointhvac.com</span></div>
-        <div class="b-post-stripes"><i></i><i></i><i></i><i></i></div>
-      </div></div>
-    </div>` : ""}
+    </div>
 
     <div class="sc panel" data-s="3" style="z-index:2;left:178px;top:96px;width:295px;height:221px">
       <div class="chart" id="chart">
@@ -232,7 +209,6 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
       </div>
     </div>
 
-    ${HB ? `<div class="b-notes sc" data-s="3" id="bNotes">${[["Owner", "Next week\u2019s board is thin", "3 days still have open slots. Run a rehash to fill them?", "av1"], ["CSR Manager", "2 CSRs are booking less", "Here\u2019s call feedback to get their booking rates back up.", "av2"], ["Technician", "Your pre-job brief is ready", "Today\u2019s visit has 2 upsell opportunities: filter plan and a smart thermostat.", "av3"]].map(([r, t, d, av]) => `<div class="b-note"><span class="b-av-sm" style="background-image:url(${A}${av}.webp)"></span><span class="b-nt"><em class="b-role">${r}</em><b>${t}</b><span>${d}</span></span></div>`).join("")}</div>` : ""}
     <div class="bk-stack" id="bkStack" style="left:167px;width:323.96px;top:430px"></div>
     <div class="v-head" id="head">${'<div class="chip hidden"></div>'.repeat(5)}</div>
     <div class="v-caller hidden" id="caller"><span class="channel" id="channel">mobile</span><span class="name">Joseph Smith</span></div>
@@ -313,7 +289,6 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
     if (smooth) at(CHIP_FADE, morph); else morph();
   }
   function setGlass(i) {
-    if (HB) glass.classList.toggle("b-off", i === 3); // B/C: no glass box behind the team messages
     const [l, t, w, h, r] = GLASS[i];
     Object.assign(glass.style, { left: l + "px", top: t + "px", width: w + "px", height: h + "px", borderRadius: r + "px" });
     frame.style.opacity = FRAME_OPACITY[i];
@@ -334,12 +309,6 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
   // Odometer: each digit column rolls upward from its old digit to the new one.
   function rollNumber(value, from) {
     const DIG = 35.39;
-    if (HB) { // B: no counting — the total simply appears (fades in) at its final value
-      amountEl.classList.remove("rolling");
-      amountEl.innerHTML = "$" + value.toLocaleString("en-US");
-      amountEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: REDUCED ? 1 : 450 / SPEED });
-      return;
-    }
     if (value === 0) { // campaign starting: just show $0, no roll down
       amountEl.innerHTML = '<span class="sym">$</span><span class="sym">0</span>';
       amountEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: REDUCED ? 1 : 400 / SPEED });
@@ -498,13 +467,11 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
     els.forEach((e) => e.classList.add("resetting"));
     if (i === 0) { $("lines").innerHTML = ""; $("speaker").textContent = ""; $("p0").classList.remove("speaking"); }
     if (i === 1) { $("sms").innerHTML = ""; $("sms").style.transform = ""; $("sms").parentElement.classList.remove("over"); }
-    if (i === 2 && !HB) {
+    if (i === 2) {
       $("aud").className = "aud"; $("aud").querySelectorAll(".dot").forEach((d) => d.classList.remove("off", "bk")); $("audWrap").classList.remove("in");
       $("audReached").textContent = "655"; $("audReplied").textContent = "0"; $("audBooked").textContent = "0";
       $("audDay").innerHTML = "<span>1</span>"; $("audStep").innerHTML = "<span>Outbound Text</span>";
     }
-    if (HB && i === 2) { vis.querySelectorAll(".b-seq .b-step").forEach((e) => e.classList.remove("in", "out", "ring")); $("bDay").innerHTML = "<span>Day 1</span>"; }
-    if (HB && i === 3) $("bNotes").querySelectorAll(".b-note").forEach((e) => e.classList.remove("in"));
     if (i === 3) { $("chart").classList.remove("drawn", "lit", "up"); setOct(83); { const ds = $("chart").querySelectorAll(".dot"); ds[ds.length - 1].style.transitionDelay = "1.35s"; } flipText($("chart").querySelector(".sub"), "Decreasing", true); flipText($("chart").querySelector(".badge"), "LOW", true); vis.querySelectorAll(".jc-ai .r").forEach((r) => r.classList.remove("pick")); $("bkStack").innerHTML = ""; vis.querySelectorAll("[data-n]").forEach((n) => (n.textContent = "0")); }
     void vis.offsetWidth;
     els.forEach((e) => e.classList.remove("resetting"));
@@ -541,16 +508,6 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
     () => {
       SMS.forEach(([who, html, t]) => at(t, () => addBubble(who, html)));
     },
-    // 3B. Campaign, as the customer lives it: one moment at a time (text → call → mailer)
-    HB ? () => {
-      const steps = [...vis.querySelectorAll(".b-seq .b-step")], days = ["Day 1", "Day 2", "Day 7"];
-      [200, 1900, 3600].forEach((t, k) => at(t, () => {
-        steps.forEach((st, j) => { st.classList.toggle("in", j === k); st.classList.toggle("out", j < k); });
-        if (k) flipText($("bDay"), days[k]);
-        chips.slice(1, 4).forEach((c, j) => { c.classList.toggle("lit", j === k); c.classList.toggle("done", j < k); c.style.backgroundColor = GREY; });
-        if (k === 1) at(150, () => steps[1].classList.add("ring"));
-      }));
-    } :
     // 3. Rehash campaign at scale: every touch ripples through the audience; repliers drop out, bookings light up
     () => {
       const aud = $("aud"), STEP = 2000, T0 = 800;
@@ -587,13 +544,6 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
         });
       }));
     },
-    // 4B. Team dashboard dips → Avoca pings three people with what matters to each of them
-    HB ? () => {
-      const chart = $("chart");
-      at(200, () => chart.classList.add("drawn"));
-      at(900, () => chart.classList.add("lit"));
-      [...$("bNotes").children].forEach((n, k) => at(HC ? 450 + k * 120 : 1100 + k * 900, () => n.classList.add("in")));
-    } :
     // 4. Team dashboard: data dips → proactive campaign picked
     () => {
       const chart = $("chart");
@@ -731,11 +681,10 @@ ${HB ? "" : `    <div class="sc panel" data-s="2" style="z-index:2;left:174px;to
       sceneEls(i).forEach((e) => e.classList.add("on"));
     }
     if (D) at(D, SCRIPTS[i]); else SCRIPTS[i]();
-    if (HB) job.classList.toggle("away", i === 3);
     if (i !== 3) {
       exitAI();
       // the card belongs to this stage: it flips to this stage's job (in progress)…
-      at(intro ? 1000 : 300, () => updateJob(i, HB ? undefined : "pre")); // B: the card shows its end state straight away
+      at(intro ? 1000 : 300, () => updateJob(i, "pre"));
       // …and to Job Booked once the glass-box story lands
       at(D + (i === 0 ? CALL_END - 350 : MID[i] + 250), () => updateJob(i));
     }

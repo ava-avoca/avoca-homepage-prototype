@@ -250,15 +250,11 @@
 /* ---------- scene 4, phase 2: proactive suggestions inside the glass ---------- */
 .sugg { position: absolute; left: 18px; top: 18px; width: 259px; color: #fff; opacity: 0; transform: translateY(10px); transition: opacity .4s var(--ease-io), transform .6s var(--ease-out); }
 .chart .ttl, .chart .sub, .chart .badge, .chart .guide, .chart .line, .chart .dot, .chart .vals { transition-property: transform, opacity, stroke-dashoffset; }
-.chart.away > *:not(.sugg) { opacity: 0 !important; transform: translateY(-10px) !important; transition: opacity .35s var(--ease-io), transform .5s var(--ease-out) !important; transition-delay: 0s !important; }
-.chart.away .sugg { opacity: 1; transform: none; transition-delay: .2s; }
+
 .sugg .hd { display: flex; align-items: center; gap: 9px; font: 500 14px/1.3 "Instrument Sans", sans-serif; margin-bottom: 12px; }
 .sugg .hd img { width: 16px; height: 16px; }
 .sugg .r { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 9px; margin: 0 -9px; border-radius: 8px; font: 500 12px/1.3 "Instrument Sans", sans-serif; opacity: 0; transform: translateY(6px); transition: opacity .35s var(--ease-io), transform .5s var(--ease-out), background-color .4s var(--ease-io); }
-.chart.away .sugg .r { opacity: 1; transform: none; }
-.chart.away .sugg .r:nth-child(2) { transition-delay: .35s, .35s, 0s; }
-.chart.away .sugg .r:nth-child(3) { transition-delay: .47s, .47s, 0s; }
-.chart.away .sugg .r:nth-child(4) { transition-delay: .59s, .59s, 0s; }
+
 .sugg .r .l { display: flex; align-items: center; gap: 9px; opacity: .85; white-space: nowrap; }
 .sugg .r .l svg { width: 13px; height: 13px; flex: none; }
 .sugg .r .n { display: flex; align-items: center; gap: 5px; padding: 3px 7px; border-radius: 10px; background: rgba(255,255,255,.16); font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; transition: background-color .3s, color .3s; }
@@ -386,7 +382,7 @@ img.fade-r {
 @keyframes eqLive { 0%, 100% { transform: scaleY(.25); } 50% { transform: scaleY(1); } }
 
 /* ---------- stage 4: the AI insight card replaces the job card ---------- */
-.job-card.show.away { opacity: 0; transform: translateY(18px); pointer-events: none; }
+
 .insight {
   position: absolute; z-index: 5; padding: 2.71px; background: #e9e6e1; color: var(--navy);
   opacity: 0; transform: translateY(24px); pointer-events: none;
@@ -566,61 +562,17 @@ img.fade-r {
 .chip.ringing .face, .chip.ringing .face svg, .chip.ringing .face i, .chip.ringing .face img.sf { animation: none !important; }
 .chart.up .badge { opacity: 0 !important; transform: scale(.6) !important; }
 /* Masthead variant B: job card shows only the total (nothing above the divider) */
-body[data-hero="b"] .job-card .job-status,
-body[data-hero="b"] .job-card .job-details,
-body[data-hero="b"] .job-card .divider { display: none; }
 
 /* ===== Masthead B: campaign as the customer sees it (text → time passes → call → mailer) ===== */
-.b-seq { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 14px 16px; }
-.b-step { opacity: 0; transform: translateY(8px); filter: blur(4px); transition: opacity .4s ease, transform .55s cubic-bezier(.16,1,.3,1), filter .45s ease; }
-.b-step.in { opacity: 1; transform: none; filter: none; }
-.b-sms { background: #fff; color: var(--navy); padding: 8px 11px 9px; border-radius: 14px 14px 14px 4px; max-width: 88%; box-shadow: 0 4px 14px color-mix(in srgb, var(--navy) 12%, transparent); }
-.b-sms .b-from { display: block; font-size: 9.5px; color: #8992ac; margin-bottom: 2px; }
-.b-sms p { margin: 0; font-size: 11.5px; line-height: 1.35; }
-.b-gap { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,.9); font-size: 10.5px; letter-spacing: .04em; }
-.b-gap i { flex: 1; height: 1px; background: rgba(255,255,255,.45); }
-.b-call { display: flex; align-items: center; gap: 9px; background: color-mix(in srgb, var(--navy) 88%, transparent); color: #fff; padding: 8px 10px; border-radius: 12px; }
-.b-av { width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--blue); display: grid; place-items: center; font-size: 13px; }
-.b-cl { flex: 1; display: grid; font-size: 11.5px; line-height: 1.25; } .b-cl span { font-size: 9.5px; opacity: .7; }
-.b-btn { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: #fff; flex: none; }
-.b-btn.no { background: #0B4A9E; } .b-btn.yes { background: #0072CE; }
-.b-btn svg, .b-btn i { width: 13px; height: 13px; font-size: 12px; }
-.b-call.ring .b-btn.yes { animation: bRing .9s ease-in-out 2; }
-@keyframes bRing { 0%,100% { transform: none; } 25% { transform: rotate(-14deg) scale(1.08); } 75% { transform: rotate(14deg) scale(1.08); } }
-.b-mail { display: flex; align-items: center; gap: 10px; background: var(--cream-2); color: var(--navy); padding: 7px; box-shadow: 0 4px 14px color-mix(in srgb, var(--navy) 12%, transparent); }
-.b-mail-art { width: 58px; height: 40px; flex: none; display: flex; flex-direction: column; background: var(--blue); padding: 22px 0 0; }
-.b-mail-art i { flex: 1; } .b-mail-art i:nth-child(1) { background: var(--ombre-1); } .b-mail-art i:nth-child(2) { background: var(--blue); } .b-mail-art i:nth-child(3) { background: var(--ombre-3); } .b-mail-art i:nth-child(4) { background: var(--navy); }
-.b-mail-txt { display: grid; font-size: 11.5px; line-height: 1.3; } .b-mail-txt span { font-size: 9.5px; color: #8992ac; }
 
 /* ===== Masthead B: three team notifications (owner, CSR manager, service manager) ===== */
-.b-notes { position: absolute; z-index: 6; left: 150px; top: 356px; width: 360px; display: grid; gap: 8px; }
-.b-note { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--cream-2); border: 1px solid #e9e6e1; box-shadow: 4px 4px 0 var(--blue);
-  opacity: 0; transform: translateY(10px); filter: blur(4px); transition: opacity .4s ease, transform .55s cubic-bezier(.16,1,.3,1), filter .45s ease; }
-.b-note.in { opacity: 1; transform: none; filter: none; }
-.b-note img { flex: none; filter: invert(30%) sepia(90%) saturate(2400%) hue-rotate(196deg) brightness(.95); }
-.b-nt { flex: 1; font-size: 14px; font-weight: 500; color: var(--navy); letter-spacing: -.01em; }
-.b-role { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #8992ac; white-space: nowrap; }
 
 /* ===== Masthead B layout: phone shifted left, people larger and always on the right of the phone ===== */
-@media (min-width: 761px) {
-  body[data-hero="b"] .visual > :not(.photo) { translate: -70px 0; }
-  body[data-hero="b"] .visual img.photo[data-s="0"] { left: 200px !important; top: 140px !important; width: 666px !important; height: 445px !important; }
-  body[data-hero="b"] .visual img.photo[data-s="1"] { left: 150px !important; top: 0 !important; width: 790px !important; height: 582px !important; }
-  /* tire tech on the right, pushing the wheel rightwards; lift + trucks behind on the left */
-  /* auto shop photo (Figma 3309:1634): one cutout behind the phone, mechanic on the right */
-  body[data-hero="b"] .visual img.photo.behind[data-s="2"] { left: 165px !important; top: 90px !important; width: 396px !important; height: 495px !important; }
-  body[data-hero="b"] .visual img.photo[data-s="3"] { left: 30px !important; top: 92px !important; width: 980px !important; height: 492px !important; }
-}
 
 /* B notifications: flat (no shadow), no Avoca mark */
-body[data-hero="b"] .b-note { box-shadow: none; }
-body[data-hero="b"] .b-note img { display: none; }
+
 /* B campaign v2: one moment at a time under a day label */
-.b-seq { display: block; position: relative; }
-.b-day { position: absolute; left: 18px; top: 16px; font-size: 13px; font-weight: 600; color: #fff; letter-spacing: -.01em; }
-.b-seq .b-step { position: absolute; left: 18px; right: 18px; top: 50%; translate: 0 -40%; }
-.b-seq .b-sms { right: auto; max-width: 250px; }
-.b-seq .b-step.out { opacity: 0; transform: translateY(-10px); filter: blur(4px); }
+
 /* campaign step circles v2: circles stay translucent; active step = filled white icon, others = regular icon (less motion) */
 .chip .step-pill { position: relative; color: #fff; }
 .chip .step-pill .ic-r, .chip .step-pill .ic-f { transition: opacity .35s ease; transform: none !important; }
@@ -629,46 +581,16 @@ body[data-hero="b"] .b-note img { display: none; }
 .chip:not(.lit) .step-pill { opacity: .75; }
 .chip.lit .step-pill { color: #fff; opacity: 1; }
 /* B notifications: a little larger */
-body[data-hero="b"] .b-notes { left: 136px; top: 346px; width: 400px; gap: 9px; }
-body[data-hero="b"] .b-note { padding: 15px 16px; }
-body[data-hero="b"] .b-nt { font-size: 15.5px; }
-body[data-hero="b"] .b-role { font-size: 10.5px; }
+
 /* B: real postcard for the direct-mail moment */
-.b-seq .b-mail { background: none; box-shadow: none; padding: 0; left: 18px; right: 18px; translate: 0 -40%; } /* same inset + centre line as the other moments */
-.b-post { position: relative; display: grid; grid-template-columns: 44% 1fr; height: 136px; background: var(--cream-2); box-shadow: 0 10px 26px color-mix(in srgb, var(--navy) 22%, transparent); rotate: 0deg; overflow: hidden; }
-.b-post-img { background: center / cover no-repeat; }
-.b-post-copy { display: flex; flex-direction: column; justify-content: center; padding: 10px 12px 14px; color: var(--navy); }
-.b-post-brand { font-size: 8px; letter-spacing: .14em; color: var(--blue); font-weight: 600; }
-.b-post-copy b { font-size: 17px; line-height: 1.05; margin-top: 4px; font-weight: 600; letter-spacing: -.01em; }
-.b-post-price { font-family: "Special Gothic Expanded One", sans-serif; font-size: 26px; line-height: 1.1; color: var(--orange); }
-.b-post-cta { font-size: 7.5px; color: #5b6478; margin-top: 3px; }
-.b-post-stripes { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; display: flex; flex-direction: column; }
-.b-post-stripes i { flex: 1; } .b-post-stripes i:nth-child(1) { background: var(--ombre-1); } .b-post-stripes i:nth-child(2) { background: var(--blue); } .b-post-stripes i:nth-child(3) { background: var(--ombre-3); } .b-post-stripes i:nth-child(4) { background: var(--navy); }
+
 /* B notes: thinking squares on the left (fixed width, so the note's centre never shifts) */
-.b-note .b-think { flex: none; opacity: 1; transform: none; width: 18px; height: 18px; }
-.b-note .b-think i { animation: aiPix 1.2s ease-in-out infinite; animation-delay: calc(var(--d) * 90ms); }
-.b-seq .b-mail { display: block; } .b-post { width: 100%; }
+
 /* Variant C: each alert carries its person's face (they arrive together) */
-.b-av-sm { width: 26px; height: 26px; flex: none; border-radius: 50%; background: center / cover no-repeat; box-shadow: 0 0 0 2px #fff; }
-body[data-hero-v="c"] .b-note { gap: 10px; }
+
 /* B/C Activate Your Team v3: chart removed; three persona messages (header + description) fill the phone */
-body[data-hero="b"] .sc.panel[data-s="3"] { display: none !important; }
-body[data-hero="b"] .b-notes { left: 150px; top: 100px; width: 372px; gap: 10px; }
-body[data-hero="b"] .b-note { align-items: flex-start; padding: 14px 16px; }
-body[data-hero="b"] .b-note .b-think, body[data-hero="b"] .b-av-sm { margin-top: 2px; }
-body[data-hero="b"] .b-nt { display: grid; gap: 4px; font-size: 15px; }
-body[data-hero="b"] .b-nt b { font-weight: 500; }
-body[data-hero="b"] .b-nt span { font-size: 12.5px; line-height: 1.4; color: #5b6478; }
-body[data-hero="b"] .b-role { margin-top: 3px; }
+
 /* B/C team messages v4: profile + (role eyebrow, title, description); no glass box behind */
-.v-glass.b-off { opacity: 0 !important; }
-body[data-hero="b"] .b-note { gap: 14px; padding: 16px 18px; }
-body[data-hero="b"] .b-av-sm { width: 34px; height: 34px; margin-top: 0; }
-body[data-hero="b"] .b-nt { gap: 3px; }
-body[data-hero="b"] .b-nt .b-role { font-style: normal; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: #8992ac; margin: 0 0 2px; }
-body[data-hero="b"] .b-notes { left: 196px; top: 172px; }  /* off-centre to the right, vertically centred on the phone */
-body[data-hero="b"] .b-notes { left: 162px; }
-body[data-hero="b"] .b-notes { left: 104px; }  /* hang over the phone's left edge */
 
 /* Masthead A and B/C (desktop): people ~10% smaller (anchored at their feet) and the whole scene nudged right */
 @media (min-width: 1181px) {
@@ -684,15 +606,13 @@ body[data-hero="b"] .b-notes { left: 104px; }  /* hang over the phone's left edg
   body[data-hero] .visual img.photo { scale: .95; }
   body[data-hero] .visual img.photo[src*="techs.webp"] { scale: -.95 .95 !important; }
 }
-@media (min-width: 1601px) { body[data-hero="b"] .visual { translate: 70px 0; } } /* B/C's phone sits 70px further left in its layout; same right-edge alignment */
 /* wide desktops: whole scene 120px further left so the people have room on the right (both variants) */
 @media (min-width: 1601px) {
   body[data-hero] .visual { translate: -120px 0; }
-  body[data-hero="b"] .visual { translate: -50px 0; }
+
 }
 .visual img.photo[src*="auto-shop-illo"] { z-index: 4; } /* in front of the glass box + campaign panel, behind the campaign total card */
 /* auto repair illustration: mirrored, larger, mechanic's head on the phone's right edge (both variants, desktop) */
 @media (min-width: 1181px) {
   body[data-hero] .visual img.photo.behind[data-s="2"][src*="auto-shop-illo"] { left: var(--ar-x, 330px) !important; top: 40px !important; width: 480px !important; height: 595px !important; scale: .95 !important; }
 }
-@media (min-width: 1181px) { body[data-hero="b"] .visual { --ar-x: 260px; } } /* B/C stage sits 70px right of A */

@@ -1081,14 +1081,7 @@ body.lb-open { overflow: hidden; }
 .st-lb-close { color: var(--navy); border-color: color-mix(in srgb, var(--navy) 30%, transparent); }
 .st-lb-close:hover { background: color-mix(in srgb, var(--navy) 6%, transparent); }
 /* ================= Masthead A/B ================= */
-.hero-b { display: none; }
-body[data-hero="b-slot"] .hero-b { display: block; position: absolute; right: -116px; bottom: 0; width: 618px; height: 562px; }
-.hero-b-stage { position: absolute; inset: 40px 40px 0; display: grid; place-content: center; gap: 10px; text-align: center; color: #fff;
-  background: rgba(255,255,255,.08); }
-.hero-b-stage p { margin: 0; font-size: 16px; opacity: .85; }
-.hero-b-tag { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
-@media (min-width: 1181px) and (max-width: 1600px) { body[data-hero="b"] .hero-b { right: auto; left: clamp(580px, calc(847px - (1600px - 100vw) * 1.25), 847px); } }
-@media (max-width: 1180px) { body[data-hero="b"] .hero-b { position: relative; right: auto; margin: 40px auto 0; width: min(618px, 100%); height: 420px; } }
+
 /* toggle */
 .ab-toggle { position: fixed; left: 16px; bottom: 16px; z-index: 300; display: flex; align-items: center; gap: 2px; padding: 4px; background: var(--navy); color: var(--cream);
   font: 500 12px "Instrument Sans", sans-serif; box-shadow: 0 6px 20px color-mix(in srgb, var(--navy) 25%, transparent); }
@@ -1096,7 +1089,7 @@ body[data-hero="b-slot"] .hero-b { display: block; position: absolute; right: -1
 .ab-toggle button { all: unset; cursor: pointer; width: 28px; height: 24px; display: grid; place-items: center; color: var(--cream); }
 .ab-toggle button[aria-pressed="true"] { background: var(--blue); }
 .ab-toggle button:focus-visible { outline: 1px dashed var(--cream); outline-offset: 1px; }
-.hero-b-stage.ph { color: #fff !important; outline-color: rgba(255,255,255,.6); outline-offset: -1px; }
+
 /* rings end state: list of all four ring stories on the left; rings on the right */
 .rg-note { display: none; }
 .rg-list { position: absolute; left: max(48px, calc((100% - var(--fw)) / 2 + 69px)); top: 50%; width: 340px; display: grid; gap: 28px; translate: 0 -20%;
@@ -1206,7 +1199,7 @@ body[data-platform="old"] #avo { display: none; }
 .avo-wheel.formed .avo-node.lbl-c .avo-lbl { left: 50%; top: -24px; }
 .avo-wheel.formed .avo-node.lbl-c[data-i="3"] .avo-lbl { top: auto; bottom: -24px; }
 /* type rule: Instrument Sans Medium only */
-.avo *, .b-day, .b-post-brand, .b-post-copy b { font-weight: 500 !important; }
+.avo * { font-weight: 500 !important; }
 /* avo v3: closer to Planhat — empty centre, crisper ring, mixed dot sizes, copy spans the circle's height */
 .avo-core { display: none; }
 .avo-grid { --R: min(240px, 28vh); align-items: stretch; }
