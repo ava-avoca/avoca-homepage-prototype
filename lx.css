@@ -243,3 +243,10 @@ body[data-era="new"] .hero { height: 128px; min-height: 0; max-height: none; ove
 .lx-logos li:nth-child(n+6) { border-top: 1px solid rgba(255, 255, 255, .22); }
 .lx-logos img { max-width: 100%; max-height: 40px; width: auto; filter: brightness(0) invert(1); }
 @media (max-width: 760px) { .lx-logos { grid-template-columns: repeat(2, 1fr); } .lx-logos li { height: 70px; border-right: 1px solid rgba(255,255,255,.22) !important; border-top: 1px solid rgba(255,255,255,.22); } .lx-logos li:nth-child(2n) { border-right: 0 !important; } .lx-logos img { max-height: 26px; } }
+
+/* aligned stack: every pane keeps its glass + frame; content shows only on the focused one */
+.lx-cnt { position: absolute; inset: 0; opacity: var(--fc, 1); transition: opacity .2s linear; }
+.lx-glass .lx-refract { opacity: calc(.18 + var(--fc, 1) * .34); }
+.lx-glass { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .34), inset 1px 1px 0 rgba(255, 255, 255, .5), inset -1px -1px 0 rgba(127, 188, 240, .3); }
+
+.lx-scene { perspective: 1700px; perspective-origin: 50% 50%; }

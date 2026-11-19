@@ -132,6 +132,13 @@
     tok(el, "Coach your team", 60, 60, "tag");
   })();
 
+  PL.forEach((el, k) => {
+    if (k === VIDEO) return;
+    const w = document.createElement("div"); w.className = "lx-cnt";
+    [...el.children].filter((c) => !c.matches(".lx-refract, .lx-sheen")).forEach((c) => w.append(c));
+    el.append(w);
+  });
+
   /* ---------- connectors: each layer chains to the next ---------- */
   const over = $(".lx-links");
   const CHAIN = [[0, [270, 438], 1, [60, 274]], [1, [1510, 549], 2, [544, 345]], [2, [828, 345], 3, [800, 450]], [3, [800, 450], 4, [60, 185]], [4, [1430, 518], 5, [60, 166]]];
@@ -140,17 +147,17 @@
   const links = [...over.querySelectorAll(".lk")], pulses = [...over.querySelectorAll(".pulse")];
 
   /* ---------- choreography ---------- */
-  let vw, vh, W0, H0, KEYS, END = 12.3, PO, PERSP = 2600, CROP = 0;
+  let vw, vh, W0, H0, KEYS, END = 12.3, PO, PERSP = 1700, CROP = 0;
   const P = (cx, cy, w, rx, ry, rz, gap, spread) => ({ cx, cy, w, rx, ry, rz, gap, spread });
   // camera focus (which plane sits at the centre), by scroll
   const FOCUS = [[0, 3], [.35, 3], [1.2, 1.5], [1.95, 1.5], [2.5, 0], [3.45, 0], [3.9, 1], [4.95, 1], [5.4, 2], [6.45, 2], [6.95, 4], [7.95, 4], [8.4, 5], [9.45, 5], [10.2, 3], [99, 3]];
   function measure() {
     vw = innerWidth; vh = innerHeight; W0 = stack.offsetWidth; H0 = stack.offsetHeight;
-    PO = [vw * .5, vh * .45];
+    PO = [vw * .5, vh * .5];
     const n = vw < 900;
     const A = P(.5, (stack.offsetTop + H0 / 2) / vh, W0 / vw, 0, 0, 0, 0, 0);
-    const B = P(.5, n ? .36 : .46, n ? .66 : .5, 6, -16, 0, .12, 1);
-    const C = P(n ? .5 : .38, n ? .33 : .5, n ? .56 : .4, 5, -22, 0, .16, 1);
+    const B = P(n ? .5 : .42, n ? .36 : .46, n ? .6 : .48, 6, -44, 0, .17, 1);
+    const C = P(n ? .5 : .33, n ? .33 : .5, n ? .5 : .46, 6, -50, 0, .18, 1);   // Scale pose: planes aligned, spaced only in depth, turned ~38°
     const tileH = n ? vh * .3 : Math.min(vh * .5, 560), tileW = tileH * .68;
     CROP = n ? 0 : Math.max(0, (1 - tileW / tileH * H0 / W0) / 2);
     const gut = n ? 12 : 24, s0 = tileH / H0;
@@ -201,7 +208,7 @@
   function render(u) {
     const p = at(u); focus = focusAt(u);
     const s = (p.w * vw) / W0;
-    X = .045 * W0 * p.spread; Y = .2 * H0 * p.spread; G = p.gap * W0;
+    X = 0; Y = 0; G = p.gap * W0;
     const cam = [X * (focus - VIDEO), Y * (focus - VIDEO), G * (VIDEO - focus)];
     const tx = p.cx * vw - vw / 2, ty = p.cy * vh - H0 / 2 - stack.offsetTop;
     const tf = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${s.toFixed(4)}) rotateX(${p.rx.toFixed(2)}deg) rotateY(${p.ry.toFixed(2)}deg) rotateZ(${p.rz.toFixed(2)}deg) translate3d(${(-cam[0]).toFixed(1)}px, ${(-cam[1]).toFixed(1)}px, ${(-cam[2]).toFixed(1)}px)`;
@@ -218,8 +225,9 @@
     PL.forEach((el, k) => {
       const d = k - focus, [ox, oy, oz] = offOf(k);
       const depth = d < 0 ? ss(-1.05, -.35, d) : 1 - .85 * ss(.8, 2.4, d);
-      const em = 1 - chapterness * .72 * clamp(Math.abs(d));
-      op[k] = k === VIDEO ? 1 : appear * depth * em;
+      const fc = lerp(.14, 1 - .9 * clamp(Math.abs(d) * 1.2), chapterness);   // only the focused pane shows its content
+      el.style.setProperty("--fc", fc.toFixed(3));
+      op[k] = k === VIDEO ? 1 : appear * depth;
       el.style.transform = `translate3d(${ox.toFixed(1)}px, ${oy.toFixed(1)}px, ${oz.toFixed(1)}px)`;
       if (k !== VIDEO) { el.style.opacity = op[k].toFixed(3); el.style.visibility = op[k] < .005 ? "hidden" : "visible"; }
       const ci = CH_PLANE.indexOf(k);
