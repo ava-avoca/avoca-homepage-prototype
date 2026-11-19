@@ -201,3 +201,12 @@ body[data-era="new"]:not(.m-open) .hero .nav:not(.float) .nav-burger i { backgro
 .mm-agent { background: var(--blue); border-color: color-mix(in srgb, var(--blue) 60%, #fff); }
 .mx-light .mm-agent { background: var(--blue); border-color: var(--blue); }
 .mm-agent .mm-avoca { position: absolute; right: -4px; bottom: -3px; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: var(--navy); box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
+/* dots back under the card */
+.mx-latest-head { order: 2; margin: 22px 0 0; }
+.mm-agent .mm-badge svg { width: 24px; height: 24px; }
+.mx-light .mx-logo.mx-logo-raw, .mx-logo.mx-logo-raw { filter: none; } /* customer brand colours, untouched */
+.mx-dots, .mx-latest-head { display: none !important; } /* no dots: the card follows the film on its own */
+/* bigger customer logos over the footage */
+.mx-top { height: 48px; }
+.mx-logo { max-height: none; }
+@media (max-width: 760px) { .mx-logo { zoom: .75; } }

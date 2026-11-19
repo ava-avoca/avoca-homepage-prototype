@@ -71,3 +71,4 @@
   .tq-bars { gap: 8px; margin-top: 48px; }
 }
 @media (prefers-reduced-motion: reduce) { .tq-slide.in * { animation: none !important; } .tq-bar.on i::after { animation: none; transform: none; } }
+.ri-logos img[src*="genzryan-white"] { filter: none; opacity: .75; }

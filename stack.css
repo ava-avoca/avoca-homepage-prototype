@@ -142,3 +142,26 @@
 .stk.cube .stk-slab .stk-edge { background: linear-gradient(135deg, #2b3d6b, #0d204f); }
 .stk.cube .stk-slab.below .stk-face { opacity: 1; background: linear-gradient(135deg, #3a4c78, #1a2c5c); border-color: rgba(255,255,255,.25); box-shadow: none; }
 .stk.cube .stk-slab.below .stk-face > * { opacity: 0; }
+
+/* white clay-model city (architectural render look): soft shading only, windows on the lit faces */
+.stk-city .blk { fill: #fdfcfa; } .stk-city .road { fill: #e7e3dc; }
+.bld .bw { background: var(--wc); }
+.bld .bw.b { background: #efede9; }
+.bld .bs { background: #e4e1dc; } .bld .bs.r { background: #f6f5f2; }
+.bld .bt { background: #f3f2ee; box-shadow: inset 0 0 0 calc(var(--cell) * .025) #fff; }
+.bld .rp { background: var(--rc); } .bld .rp.dk { background: color-mix(in srgb, var(--rc) 86%, #8a8478); }
+.bld .rg { background: #e9e6e1; }
+.bld.job .bw.f, .bld.job .bs.r { background: #fff; }
+.bld .bw.f::before, .bld .bs.r::before { content: ""; position: absolute; inset: 22% 12% 16%;
+  background: repeating-linear-gradient(90deg, #d6d9df 0 calc(var(--cell) * .035), transparent calc(var(--cell) * .035) calc(var(--cell) * .075));
+  -webkit-mask-image: repeating-linear-gradient(0deg, #000 0 calc(var(--cell) * .05), transparent calc(var(--cell) * .05) calc(var(--cell) * .1));
+  mask-image: repeating-linear-gradient(0deg, #000 0 calc(var(--cell) * .05), transparent calc(var(--cell) * .05) calc(var(--cell) * .1)); }
+.bld .bs.r::before { background: repeating-linear-gradient(90deg, transparent 0 calc(var(--cell) * .03), #d6d9df calc(var(--cell) * .03) calc(var(--cell) * .065)); }
+.tree i { background: #f4f3ef; box-shadow: inset -3px -3px 6px rgba(0,0,0,.08); } .tree i + i { background: #fbfaf8; }
+.stk-city .rt { stroke: var(--blue); }
+
+/* the hub: a compact cube at the centre of the city rather than a tower over it */
+.stk-cube { left: calc(var(--s) * -.3); top: calc(var(--s) * -.3); width: calc(var(--s) * .6); height: calc(var(--s) * .6); --ch: calc(var(--s) * .42); }
+.stk-cube .f, .stk-cube .b { width: calc(var(--s) * .6); } .stk-cube .f { top: calc(var(--s) * .6); }
+.stk-cube .l, .stk-cube .r { height: calc(var(--s) * .6); } .stk-cube .r { left: calc(var(--s) * .6); }
+.stk.cube.final .stk-scene { transform: translateY(calc(var(--s) * .12)) rotateX(58deg) rotateZ(-40deg) scale(.66); }

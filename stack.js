@@ -34,7 +34,7 @@
   const isJob = (c, r) => JOBS.some(([jc, jr]) => jc === c && jr === r);
   const rnd = (n) => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
   const u = (v) => `calc(var(--cell) * ${(+v).toFixed(3)})`;
-  const WALL = ["#fbfaf7", "#f1efe9", "#e9edf3", "#f6f3ec", "#e2e8f0"], ROOF = ["#0d204f", "#1b3266", "#0b4a9e", "#3a4c78", "#5b6b8c"];
+  const WALL = ["#fbfaf8", "#f8f7f4", "#fdfcfb", "#f6f5f2", "#faf9f7"], ROOF = ["#f1efeb", "#ecebe7", "#f4f3f0", "#e9e7e3", "#efeeea"]; // white clay model
   const face = (cls, st) => `<i class="${cls}" style="${st}"></i>`;
   function box(x, y, w, d, h, wc, roof, rc, rh, k, job) {
     let f = "";
@@ -50,7 +50,7 @@
       f += face("rg", `left:0;top:0;width:${u(rh)};height:${u(d)};transform:translateZ(${u(h)}) rotateY(-90deg)`);
       f += face("rg", `left:${u(w)};top:0;width:${u(rh)};height:${u(d)};transform:translateZ(${u(h)}) rotateY(-90deg)`);
     }
-    return `<div class="bld${job ? " job" : ""}" style="left:${u(x)};top:${u(y)};width:${u(w)};height:${u(d)};--wc:${wc};--rc:${job ? "#0072CE" : rc};--k:${k}">${f}</div>`;
+    return `<div class="bld${job ? " job" : ""}" style="left:${u(x)};top:${u(y)};width:${u(w)};height:${u(d)};--wc:${wc};--rc:${job ? "#cfe3f7" : rc};--k:${k}">${f}</div>`;
   }
   const blds = []; let k = 0;
   for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) {
