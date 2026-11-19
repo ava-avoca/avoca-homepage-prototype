@@ -1401,3 +1401,111 @@ body[data-era="new"] .nav.open .nav-backdrop { box-shadow: none; }
 body[data-era="new"] .nav.open .nav-backdrop::after { content: ""; position: absolute; left: 0; right: 0; top: 680px; height: 1px; background: var(--rule); }
 /* neutral (not navy) softening so white type reads on bright footage */
 body[data-era="new"] .era-media::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 45% at 50% 50%, rgba(0,0,0,.28), rgba(0,0,0,.08) 70%, transparent); }
+
+/* ================= A New Era v3: Legora-style (Figma Noodling 149:4461) =================
+   Full-bleed Mux footage with the nav over it, headline bottom-left, proof line + demo button bottom-right.
+   Then: logo bar → centred intro → features → Every Team. Every Size. (ticker + photo mosaic) → platform. */
+body[data-era="new"] .hero { width: 100%; height: 100vh; height: 100svh; min-height: 0; max-height: none; background: var(--navy); } /* video fills the viewport; logos start at the fold */
+body[data-era="new"] .hero > .banner { display: none; }
+body[data-era="new"] .era-hero { inset: 0; background: var(--navy); }
+body[data-era="new"] .era-media video { filter: none; }
+body[data-era="new"] .era-media::after { display: none; }
+body[data-era="new"] .era-shade { display: block; background:
+  linear-gradient(to bottom, color-mix(in srgb, var(--navy) 45%, transparent) 0%, transparent 18%),
+  linear-gradient(to top, color-mix(in srgb, var(--navy) 72%, transparent) 0%, color-mix(in srgb, var(--navy) 30%, transparent) 30%, transparent 55%); }
+body[data-era="new"] .era-copy {
+  top: auto; bottom: clamp(48px, 11.25%, 126px); translate: none;
+  left: 50%; right: auto; width: var(--fw); transform: translateX(-50%); padding: 0;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 40px;
+  text-align: left; color: var(--cream);
+}
+body[data-era="new"] .era-h1 {
+  font-family: var(--font-sans); font-weight: 500; text-transform: none; text-shadow: none;
+  font-size: 52px; line-height: 1.4; letter-spacing: -1px; color: var(--cream);
+}
+.era-side { width: 454px; flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 21px; }
+.era-side p { margin: 0; font-size: 16px; line-height: 28px; color: color-mix(in srgb, var(--cream) 65%, transparent); }
+body[data-era="new"] .era-side .era-cta {
+  height: auto; gap: 0; padding: 10px 16px; border-radius: 0;
+  background: var(--cream); color: var(--navy); border: 1.5px solid color-mix(in srgb, var(--cream) 15%, transparent);
+  font-size: 16px; line-height: 28px; transition: background-color .2s ease;
+}
+body[data-era="new"] .era-side .era-cta:hover { background: #fff; }
+
+/* nav: cream type straight on the footage, logo + links grouped left (54px / 51px), actions right; mega-menu unchanged */
+@media (min-width: 761px) {
+body[data-era="new"] .hero .hero-inner { width: var(--fw); margin-left: calc(var(--fw) / -2); }
+body[data-era="new"] .hero .nav { top: 8px; }
+body[data-era="new"] .hero .nav-bar { justify-content: flex-start; gap: 51px; }
+body[data-era="new"] .hero .nav .brand { width: 98px; margin-right: 3px; }
+body[data-era="new"] .hero .nav .nav-item { width: auto !important; }
+body[data-era="new"] .hero .nav .nav-item .ind { display: none; }
+body[data-era="new"] .hero .nav-actions { margin-left: auto; }
+}
+body[data-era="new"] .hero .nav:not(.float):not(.open) .nav-bar { color: var(--cream); }
+body[data-era="new"] .hero .nav:not(.float):not(.open) .brand-set img { filter: brightness(0) invert(95%) sepia(6%) saturate(250%) hue-rotate(350deg); }
+body[data-era="new"] .hero .nav:not(.float):not(.open) .nav-login { color: var(--cream); border-color: color-mix(in srgb, var(--cream) 20%, transparent); }
+body[data-era="new"] .hero .nav:not(.float):not(.open) .nav-login:hover { border-color: color-mix(in srgb, var(--cream) 60%, transparent); }
+body[data-era="new"] .hero .nav:not(.float):not(.open) .nav-demo { background: var(--cream); color: var(--navy); border-color: color-mix(in srgb, var(--navy) 15%, transparent); }
+
+/* sections the Figma drops (kept in the page, hidden) */
+body[data-era="new"] .customers, body[data-era="new"] .stories { display: none; }
+body[data-era="new"] .feat .ft-intro { display: none; }
+
+/* logo bar: navy logos drifting under the rails, faded at both edges */
+.v3-logos { background: var(--cream); height: 113px; display: flex; align-items: center; overflow: hidden; }
+.v3-logos .bp-frame .tl, .v3-logos .bp-frame .tr { display: none; }
+.v3-logo-track { display: flex; width: max-content; animation: v3Logos 45s linear infinite;
+  -webkit-mask-image: none; }
+.v3-logos::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(to right, var(--cream) 0, transparent 9%, transparent 91%, var(--cream) 100%); }
+.v3-logo-run { display: flex; align-items: center; gap: 72px; padding-right: 72px; }
+.v3-logo-run img { height: 32px; width: auto; max-width: 110px; object-fit: contain; }
+@keyframes v3Logos { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .v3-logo-track { animation: none; } }
+
+/* centred intro */
+.v3-intro { background: var(--cream); padding: 128px 24px 72px; text-align: center; color: var(--navy); }
+.v3-intro h2 { margin: 0 auto 18px; max-width: 801px; font-size: 42px; line-height: 1.5; font-weight: 500; text-transform: capitalize; letter-spacing: -.01em; }
+.v3-intro p { margin: 0 auto; max-width: 801px; font-size: 18px; line-height: 1.5; letter-spacing: -.18px; }
+
+/* Every Team. Every Size. */
+.v3-team { background: var(--cream); color: var(--navy); padding: 136px 0 120px; }
+.v3-team-head { text-align: center; padding: 0 24px; margin-bottom: 72px; }
+.v3-team-head h2 { margin: 0 0 18px; font-size: 42px; line-height: 1.5; font-weight: 500; letter-spacing: -.01em; }
+.v3-team-head p { margin: 0 auto; max-width: 801px; font-size: 18px; line-height: 1.5; letter-spacing: -.18px; }
+.v3-team .st-ticker { width: var(--fw); margin: 0 auto; height: 55px; border-bottom: 0; }
+/* mosaic: the Figma 1548×1684 board, scaled; photos take the parchment's warmth (luminosity blend) */
+.v3-mosaic { position: relative; width: min(1548px, calc(var(--fw) - 40px)); margin: 20px auto 0; aspect-ratio: 1548 / 1684; background: var(--cream); isolation: isolate; }
+.v3-tile { position: absolute; margin: 0; overflow: hidden; background: var(--cream); outline: 1px solid rgba(0,0,0,.1); outline-offset: -1px; }
+.v3-tile img { width: 100%; height: 100%; object-fit: cover; display: block; mix-blend-mode: luminosity; transition: transform .9s var(--ease-out); }
+.v3-tile:hover img { transform: scale(1.03); }
+.v3-tile.t1 { left: 0;       top: 0;       width: 29.522%; height: 39.252%; }
+.v3-tile.t1 img { object-position: 30% 50%; }
+.v3-tile.t2 { left: 30.814%; top: 0;       width: 29.522%; height: 19.359%; }
+.v3-tile.t3 { left: 61.628%; top: 0;       width: 38.372%; height: 29.216%; }
+.v3-tile.t4 { left: 0;       top: 40.261%; width: 29.522%; height: 19.359%; }
+.v3-tile.t5 { left: 30.814%; top: 20.369%; width: 29.522%; height: 39.252%; }
+.v3-tile.t6 { left: 61.628%; top: 30.404%; width: 38.372%; height: 29.216%; }
+.v3-tile.t7 { left: 0;       top: 60.808%; width: 60.336%; height: 39.192%; }
+.v3-tile.t8 { left: 61.628%; top: 60.808%; width: 38.372%; height: 19.002%; }
+.v3-tile.t8 img { object-position: 50% 100%; }
+.v3-tile.t9 { left: 61.628%; top: 80.998%; width: 38.372%; height: 19.002%; }
+
+@media (min-width: 761px) and (max-width: 1180px) { body[data-era="new"] .hero .hero-inner { width: calc(100% - 48px); margin-left: calc((100% - 48px) / -2); } }
+@media (max-width: 1180px) {
+  body[data-era="new"] .era-copy { width: calc(100% - 48px); flex-direction: column; align-items: flex-start; gap: 28px; }
+  body[data-era="new"] .era-h1 { font-size: clamp(36px, 6vw, 52px); line-height: 1.2; }
+  .era-side { width: min(454px, 100%); }
+  .v3-intro h2, .v3-team-head h2 { font-size: clamp(28px, 4.4vw, 42px); line-height: 1.3; }
+}
+@media (max-width: 760px) {
+  .v3-intro { padding: 88px 20px 48px; }
+  .v3-team { padding: 88px 0 72px; }
+  .v3-mosaic { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: calc(100% - 32px); }
+  .v3-tile { position: relative; inset: auto !important; width: auto !important; height: auto !important; aspect-ratio: 4 / 5; }
+  .v3-tile.t7 { grid-column: span 2; aspect-ratio: 16 / 10; }
+  .v3-tile.t3 { display: none; } /* same photo as the wide tile */
+  .v3-tile.t6 { grid-column: span 2; aspect-ratio: 16 / 10; }
+  body[data-era="new"] .hero .nav-bar::after { background: color-mix(in srgb, var(--cream) 25%, transparent); }
+}
