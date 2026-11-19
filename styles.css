@@ -1,4 +1,4 @@
-@import url("tokens.css?v=4");
+@import url("tokens.css?v=5");
 @import url("visual.css?v=1794972000");
 :root { color-scheme: light; } /* all tokens live in tokens.css */
 
@@ -1537,3 +1537,22 @@ body[data-era="new"] .stripes-ft { display: none; }
 body[data-era="new"] .tl-row { -webkit-mask-image: none; mask-image: none; width: var(--fw); margin-left: auto; margin-right: auto; }
 /* platform list: inactive points stay readable (navy at 60%, not a faint grey) */
 body[data-era="new"] .rg-points.has-act .rg-li:not(.act) { opacity: .6; }
+
+/* ================= v3 product section: enterprise finish =================
+   One ground (no beige card), hairline frame, navy markers, legible inactive titles, brand blue only as an accent. */
+body[data-era="new"] .ft-panel { background: transparent; border: 1px solid var(--rule); }
+body[data-era="new"] .ft-mark { width: 12px; height: 12px; background: var(--cream-2); border: 1px solid color-mix(in srgb, var(--navy) 35%, transparent); }
+body[data-era="new"] .ft-item.on .ft-mark { width: 40px; height: 40px; background: var(--navy); border-color: var(--navy); }
+body[data-era="new"] .ft-title { opacity: .6; }
+body[data-era="new"] .ft-item.on .ft-title, body[data-era="new"] .ft-head:hover .ft-title { opacity: 1; }
+body[data-era="new"] .ft-tags { border-color: color-mix(in srgb, var(--navy) 18%, transparent); }
+body[data-era="new"] .ft-tags span { border-color: color-mix(in srgb, var(--navy) 18%, transparent); }
+
+/* ================= v3 dark sections: deeper navy ground, brand navy surfaces on top ================= */
+body[data-era="new"] .ctrl, body[data-era="new"] .site-ft { background: var(--navy-deep); }
+body[data-era="new"] .ct-card { background: var(--navy); border-color: color-mix(in srgb, var(--cream) 10%, transparent); }
+body[data-era="new"] .gr-q { background: var(--navy-deep); }
+body[data-era="new"] .gr-row { background: color-mix(in srgb, var(--cream) 7%, var(--navy)); }
+body[data-era="new"] .gr-row b { background: var(--navy-deep); }
+body[data-era="new"] .tl-tile { background: var(--navy); border-color: color-mix(in srgb, var(--cream) 8%, transparent); }
+body[data-era="new"] .tl-tile:hover { background: #fff; border-color: #fff; }

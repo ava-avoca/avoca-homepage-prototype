@@ -8,6 +8,7 @@
 :root {
   /* ---------- Color: brand ---------- */
   --navy: #0d204f;          /* all text, dark sections, hard shadows */
+  --navy-deep: #08142f;    /* ground for dark sections, so brand navy cards sit on top */
   --blue: #0072ce;          /* core brand blue: actions, links, active states */
   /* "A New Era": blue ombre replaces the retro amber/orange accents (light blue → brand blue → deep blue → navy) */
   --ombre-1: #7fbcf0;       /* light blue */
