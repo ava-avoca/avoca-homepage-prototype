@@ -50,12 +50,12 @@
       f += face("rg", `left:0;top:0;width:${u(rh)};height:${u(d)};transform:translateZ(${u(h)}) rotateY(-90deg)`);
       f += face("rg", `left:${u(w)};top:0;width:${u(rh)};height:${u(d)};transform:translateZ(${u(h)}) rotateY(-90deg)`);
     }
-    return `<div class="bld${job ? " job" : ""}" style="left:${u(x)};top:${u(y)};width:${u(w)};height:${u(d)};--wc:${wc};--rc:${job ? "#cfe3f7" : rc};--k:${k}">${f}</div>`;
+    return `<div class="bld${job ? " job" : ""}${CTR ? " ctr" : ""}" style="left:${u(x)};top:${u(y)};width:${u(w)};height:${u(d)};--wc:${wc};--rc:${job ? "#cfe3f7" : rc};--k:${k}">${f}</div>`;
   }
-  const blds = []; let k = 0;
+  const blds = []; let k = 0, CTR = false;
   for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) {
-    const dist = Math.hypot(r + .5 - H, c + .5 - H); if (dist < 2.4 || dist > 5.6) continue;
-    const n = r * G + c, t = rnd(n), wc = WALL[Math.floor(rnd(n + 1) * WALL.length)], rc = ROOF[Math.floor(rnd(n + 2) * ROOF.length)];
+    const dist = Math.hypot(r + .5 - H, c + .5 - H); if (dist > 5.6) continue; const ctr = dist < 2.4; // centre blocks only fill in once the stack is gone
+    CTR = ctr; const n = r * G + c, t = rnd(n), wc = WALL[Math.floor(rnd(n + 1) * WALL.length)], rc = ROOF[Math.floor(rnd(n + 2) * ROOF.length)];
     const x = c + .14, y = r + .14, S = .72, job = isJob(c, r);
     if (job || t < .38) { // single house, gable roof, random footprint
       const w = .36 + rnd(n + 3) * .16, d = .3 + rnd(n + 4) * .12; blds.push(box(x + (S - w) / 2, y + (S - d) / 2, w, d, .2 + rnd(n + 5) * .08, wc, "gable", rc, .14, k++, job));
@@ -69,16 +69,29 @@
     } else if (t < .93) { // apartment block
       blds.push(box(x + .12, y + .12, .46, .46, .6 + rnd(n + 6) * .35, wc, "flat", rc, 0, k++));
     } else { // park: a few trees
-      for (let q = 0; q < 3; q++) blds.push(`<div class="tree" style="left:${u(x + .12 + rnd(n + q) * .45)};top:${u(y + .12 + rnd(n + q + 9) * .45)};--k:${k++}"><i></i><i></i></div>`);
+      for (let q = 0; q < 3; q++) blds.push(`<div class="tree${CTR ? " ctr" : ""}" style="left:${u(x + .12 + rnd(n + q) * .45)};top:${u(y + .12 + rnd(n + q + 9) * .45)};--k:${k++}"><i></i><i></i></div>`);
     }
+  }
+  // final scene, three tiers: Avoca (small cube, bottom) → service businesses (middle plate) → the city (top).
+  // Coordinates in units of --s, centred on the stack.
+  const BIZ = [[-.48, -.3], [.38, -.42], [.52, .22], [-.18, .48], [-.56, .22], [.05, -.55]];
+  function tiers() {
+    const ub = (v) => `calc(var(--s) * ${(+v).toFixed(3)})`;
+    const floor = `<svg class="tr-floor" viewBox="-1 -1 2 2" preserveAspectRatio="none">${BIZ.map(([x, y], k) => `<path d="M0 0 L${x} 0 L${x} ${y}" pathLength="1" style="--k:${k}"/><circle cx="${x}" cy="${y}" r=".022"/>`).join("")}</svg>`;
+    const bld = BIZ.map(([x, y], k) => { const w = .2 + rnd(k + 40) * .08, d = .14 + rnd(k + 50) * .05, h = .07 + rnd(k + 60) * .06;
+      return `<div class="biz" style="left:${ub(x + .7 - w / 2)};top:${ub(y + .7 - d / 2)};width:${ub(w)};height:${ub(d)};--h:${ub(h)};--k:${k}">
+        <i class="bw f"></i><i class="bw b"></i><i class="bs l"></i><i class="bs r"></i><i class="bt"></i></div>`; }).join("");
+    const beams = BIZ.map(([x, y], k) => `<i class="beam lo" style="left:${ub(x)};top:${ub(y)};--k:${k}"></i><i class="beam hi" style="left:${ub(x)};top:${ub(y)};--k:${k}"></i>`).join("");
+    return `<div class="stk-tiers">${floor}<div class="stk-biz">${bld}</div>${beams}</div>`;
   }
   const route = ([c, r]) => `M${H} ${H} L${c} ${H} L${c} ${r + .5}`;
   const city = `<div class="stk-city"><svg viewBox="0 0 ${G} ${G}" preserveAspectRatio="none">
       <rect class="road" x="0" y="0" width="${G}" height="${G}"/>
-      ${Array.from({ length: G * G }, (_, n) => [Math.floor(n / G), n % G]).filter(([r, c]) => Math.hypot(r + .5 - H, c + .5 - H) >= 2.4).map(([r, c]) => `<rect class="blk" x="${c + .12}" y="${r + .12}" width=".76" height=".76"/>`).join("")}
+      ${Array.from({ length: G * G }, (_, n) => [Math.floor(n / G), n % G]).map(([r, c]) => `<rect class="blk" x="${c + .12}" y="${r + .12}" width=".76" height=".76"/>`).join("")}
       ${JOBS.map((j, k) => `<path class="rt" d="${route(j)}" style="--k:${k}" pathLength="1"/>`).join("")}
     </svg></div>
     <div class="stk-homes">${blds.join("")}</div>
+    ${tiers()}
     <div class="stk-cube"><i class="cf top"><img src="assets/logo-icon.svg" alt="" /></i><i class="cf f"></i><i class="cf b"></i><i class="cf l"></i><i class="cf r"></i></div>`;
   root.innerHTML = `<div class="stk-scene">${city}<div class="stk-floor"></div>${slabs.map((s, i) => `
     <div class="stk-slab" data-i="${i}" style="--i:${i}">
