@@ -2,7 +2,7 @@
    Layers masthead (v2, Scale-style). Markup: section#layers in index.html; motion: lx.js.
    The hero keeps only the banner + nav; the video card lives in the pinned stage below it.
    ========================================================================== */
-body[data-era="new"] .hero { height: 128px; min-height: 0; max-height: none; overflow: visible; z-index: 20; }
+body[data-era="new"] .hero { height: 128px; min-height: 0; max-height: none; overflow: visible; z-index: 50; } /* above .nav-scrim (40) so the open dropdown panel stays sharp */
 @media (max-width: 760px) { body[data-era="new"] .hero { height: 84px; } }
 
 .lx { position: relative; background: var(--cream-2); color: var(--cream); --dark: 0; }
