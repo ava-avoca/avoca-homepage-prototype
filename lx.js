@@ -12,8 +12,10 @@
   const $ = (s, el = sec) => el.querySelector(s);
   const stack = $(".lx-stack"), core = $(".lx-core"), vid = $(".lx-core video");
   const W = Object.fromEntries(["door", "sys", "mid", "contour", "back"].map((k) => [k, $(`[data-wire="${k}"]`)]));
-  const T = Object.fromEntries(["hero", "intro", "c0", "c1", "c2", "out", "rail"].map((k) => [k, $(`[data-txt="${k}"]`)]));
+  const T = Object.fromEntries(["hero", "intro", "c0", "c1", "c2", "rail"].map((k) => [k, $(`[data-txt="${k}"]`)]));
   const railBars = [...sec.querySelectorAll(".lx-rail i")];
+  const endPanel = $(".lx-end"), endWords = [];
+  { const h = endPanel.querySelector("h2"); h.innerHTML = h.textContent.trim().split(/\s+/).map((w) => `<span>${w}</span>`).join(" "); endWords.push(...h.querySelectorAll("span")); }
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- footage: V1's customer + b-roll loop (Mux). Same video on load and in the stack ---------- */
@@ -158,7 +160,7 @@
   const links = [...over.querySelectorAll(".lk")], pulses = [...over.querySelectorAll(".pulse")];
 
   /* ---------- choreography ---------- */
-  let vw, vh, W0, H0, KEYS, END = 8.4, PO, PERSP = 2600;
+  let vw, vh, W0, H0, KEYS, END = 9.6, PO, PERSP = 2600, CROP = 0;
   const P = (cx, cy, w, rx, ry, rz, gap, spread) => ({ cx, cy, w, rx, ry, rz, gap, spread });
   const PLANE = { door: [2.2, -.1], sys: [1.25, .02], contour: [.35, 0], mid: [-1.1, .06], back: [-2.3, .12] }; // [z × gap, x × W0 × spread]
   function measure() {
@@ -168,8 +170,14 @@
     const A = P(.5, (stack.offsetTop + H0 / 2) / vh, W0 / vw, 0, 0, 0, 0, 0);
     const B = P(.5, n ? .36 : .44, n ? .74 : .6, 4, -9, 0, .05, 1);
     const C = P(n ? .5 : .39, n ? .33 : .5, n ? .56 : .42, 3, -19, 0, .17, .45);   // one pose for every chapter: stack left, copy right
-    const O = P(.5, n ? .34 : .4, n ? .8 : .58, 0, 0, 0, 0, 0);
-    KEYS = [[0, A], [.06, A], [1.15, B], [1.95, B], [2.6, C], [6.7, C], [7.4, O], [END, O]];
+    // ending: the footage settles into a portrait tile bottom-left; the brand-blue panel rises beside it
+    const tileH = n ? vh * .3 : Math.min(vh * .5, 560), tileW = tileH * .68;
+    CROP = n ? 0 : Math.max(0, (1 - tileW / tileH * H0 / W0) / 2);
+    const gut = n ? 12 : 24, s0 = tileH / H0;
+    const O = P((gut + tileW / 2) / vw, (vh - gut - tileH / 2) / vh, s0 * W0 / vw, 0, 0, 0, 0, 0);
+    sec.style.setProperty("--end-left", `${n ? gut : gut * 2 + tileW}px`);
+    sec.style.setProperty("--end-gut", `${gut}px`);
+    KEYS = [[0, A], [.06, A], [1.15, B], [1.95, B], [2.6, C], [6.75, C], [7.6, O], [END, O]];
     sec.style.height = `${(END + 1) * vh}px`;
     over.setAttribute("viewBox", `0 0 ${vw} ${vh}`);
     target = cur = uNow(); render(cur);
@@ -229,7 +237,8 @@
     set("contour", wIn(.7) * .75, 1);
     set("sys", wIn(.75), ss(.75, 1.7, u));
     set("door", wIn(.65), ss(.65, 1.7, u));
-    core.style.setProperty("--dim", (ss(1.0, 1.8, u) * .5 * fold + dark * .1).toFixed(3));
+    core.style.setProperty("--dim", (ss(1.0, 1.8, u) * .5 * fold + dark * .1 * fold).toFixed(3));
+    core.style.setProperty("--crop", (ss(6.9, 7.6, u) * CROP).toFixed(4));
 
     const linkIn = ss(1.2, 1.7, u) * fold;
     over.style.opacity = linkIn.toFixed(3);
@@ -247,7 +256,12 @@
     show(T.hero, 1 - ss(0, .2, u), -12);
     show(T.intro, win(u, 1.2, 1.95));
     show(T.c0, lit[0]); show(T.c1, lit[1]); show(T.c2, lit[2]);
-    show(T.out, ss(7.15, 7.55, u));
+    // ending: panel rises, then the tagline lights up word by word
+    const rise = ease(clamp((u - 7.0) / .8));
+    endPanel.style.transform = `translate3d(0, ${((1 - rise) * 105).toFixed(2)}%, 0)`;
+    endPanel.style.visibility = rise < .001 ? "hidden" : "visible";
+    const lw = clamp((u - 7.75) / 1.25) * (endWords.length + 1);
+    endWords.forEach((el, i) => el.style.opacity = (.32 + .68 * clamp(lw - i)).toFixed(3));
     show(T.rail, win(u, 2.4, 6.85, .25), 8);
     railBars.forEach((b, i) => b.style.transform = `scaleX(${ss([2.4, 4.0, 5.6][i], [3.7, 5.3, 6.9][i], u).toFixed(3)})`);
   }

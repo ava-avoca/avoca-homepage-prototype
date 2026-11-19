@@ -169,3 +169,11 @@ body[data-era="new"] .hero { height: 128px; min-height: 0; max-height: none; ove
 .lx-stat b { font-family: var(--font-num); font-weight: 400; font-size: 26px; color: var(--cream); letter-spacing: -.01em; }
 .lx-stat b { white-space: nowrap; }
 @media (max-width: 760px) { .lx-stat { flex-wrap: wrap; gap: 4px 10px; } .lx-stat b { font-size: 22px; } }
+
+/* ---------- ending (Scale-style): brand-blue panel rises over the stack, tagline lights up word by word ---------- */
+.lx-core { clip-path: inset(0 calc(var(--crop, 0) * 100%)); }
+.lx-end { position: absolute; z-index: 6; left: var(--end-left, 24px); right: var(--end-gut, 24px); bottom: var(--end-gut, 24px); top: 13vh;
+  background: var(--blue); visibility: hidden; transform: translate3d(0, 105%, 0); will-change: transform; }
+.lx-end h2 { margin: 0; padding: clamp(32px, 3.6vw, 64px); max-width: 15em; font-size: clamp(36px, 4.1vw, 76px); line-height: 1.08; font-weight: 500; letter-spacing: -.03em; color: #fff; text-wrap: balance; }
+.lx-end h2 span { opacity: .32; transition: opacity .25s linear; }
+@media (max-width: 760px) { .lx-end { top: 12vh; } }
