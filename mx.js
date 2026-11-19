@@ -15,22 +15,15 @@
   const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>';
   const PHONE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 11.6v2a1.3 1.3 0 0 1-1.4 1.3 13 13 0 0 1-5.7-2 12.8 12.8 0 0 1-3.9-4A13 13 0 0 1 1.5 3.2 1.3 1.3 0 0 1 2.8 1.8h2a1.3 1.3 0 0 1 1.3 1.1c.1.6.2 1.3.5 1.9a1.3 1.3 0 0 1-.3 1.4l-.8.8a10.4 10.4 0 0 0 3.9 3.9l.8-.8a1.3 1.3 0 0 1 1.4-.3c.6.2 1.3.4 1.9.5a1.3 1.3 0 0 1 1.1 1.3z"/></svg>';
   // each customer gets a different product moment (illustrative), matched to what their story credits Avoca with
-  const WAVE = Array.from({ length: 28 }, (_, j) => `<i style="--j:${j}"></i>`).join("");
-  // one quiet product moment per customer (illustrative): scheduler for Sila, AI call for Genz-Ryan, Sarah on the board for Four Seasons
+  const CAL = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>';
+  const MSG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4a1.5 1.5 0 0 1 1.5-1.5h8A1.5 1.5 0 0 1 13.5 4v6a1.5 1.5 0 0 1-1.5 1.5H6l-3.5 2.5z"/></svg>';
+  // one Sierra-style moment per customer: the agent mark, a channel badge, and one line the agent says (illustrative)
+  const say = (badge, line) => `<div class="mm-card"><span class="mm-agent"><img src="assets/logo-icon.svg" width="22" height="22" alt="" /><i>${badge}</i></span>
+      <p class="mm-line">${line.split(" ").map((w, k) => `<span style="--k:${k}">${w}</span>`).join(" ")}</p></div>`;
   const MOMENTS = {
-    scheduler: () => `<div class="mm-card mm-sched">
-        <div class="mm-row"><b>AC repair</b><span class="mm-dim">Tuesday</span></div>
-        <div class="mm-slots">${["8–10", "10–12", "1–3"].map((t, k) => `<span class="${k === 1 ? "pick" : ""}" style="--d:${150 + k * 90}ms">${t}</span>`).join("")}</div>
-        <div class="mm-ok" style="--d:1700ms"><i>${CHECK}</i>Booked</div>
-      </div>`,
-    call: () => `<div class="mm-card mm-call">
-        <div class="mm-row"><span class="mm-ico">${PHONE}</span><b>Furnace repair</b><span class="mm-dim mm-timer">0:42</span></div>
-        <div class="mm-wave" style="--d:150ms">${WAVE}</div>
-        <div class="mm-ok" style="--d:2200ms"><i>${CHECK}</i>Booked · Today 2–4 PM</div>
-      </div>`,
-    board: () => `<div class="mm-card mm-board">
-        ${[["M. Reyes", 44], ["Sarah", 41, 1], ["J. Patel", 37]].map(([n, r, ai], k) => `<div class="mm-rank${ai ? " ai" : ""}" style="--d:${150 + k * 140}ms;--w:${r * 2}%"><b>${n}${ai ? "<em>AI</em>" : ""}</b><i></i><span>${r}%</span></div>`).join("")}
-      </div>`,
+    scheduler: () => say(CAL, "You’re all set for Tuesday, 10 to 12. We’ll text you when your tech is on the way."),
+    call: () => say(PHONE, "Thanks for calling Genz-Ryan. I can get a tech out today between 2 and 4. Does that work?"),
+    board: () => say(MSG, "Hi Maria, it’s Sarah from Four Seasons. Your furnace tune-up is due. Want me to book Thursday morning?"),
   };
   const CUST = [
     { name: "Sila Services", logo: A + "v1/image938.png", w: 69, h: 32, story: "customer.html?slug=sila-services", btn: "Read Sila’s story", moment: "scheduler",
@@ -42,7 +35,7 @@
   ];
   const list = document.getElementById("mxMoment"), dots = document.querySelector(".mx-dots"), stage = document.querySelector(".mx-stage");
   if (!list || !dots || !stage || !v) return;
-  const logo = stage.querySelector(".mx-logo"), stats = [...stage.querySelectorAll(".mx-stat")], more = stage.querySelector(".mx-more");
+  const logo = stage.querySelector(".mx-logo"), stats = [...stage.querySelectorAll(".mx-stat")];
   const brand = document.createElement("span"); brand.className = "mx-logo-text"; logo.after(brand);
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fade = [list, ...stats, logo, brand];
@@ -52,7 +45,6 @@
     stats.forEach((st, k) => { st.querySelector("dt").textContent = c.stats[k][0]; st.querySelector("dd").textContent = c.stats[k][1]; });
     if (c.logo) { logo.hidden = false; brand.hidden = true; logo.src = c.logo; logo.width = c.w; logo.height = c.h; logo.alt = c.name; logo.classList.toggle("mx-logo-white", !!c.white); logo.style.width = c.w + "px"; }
     else { logo.hidden = true; brand.hidden = false; brand.textContent = c.text; }
-    more.textContent = c.btn; more.href = c.story;
   };
   dots.innerHTML = CUST.map((c, k) => `<button type="button" role="tab" aria-label="${c.name}"></button>`).join("");
   const btns = [...dots.children];
