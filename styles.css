@@ -1712,3 +1712,24 @@ body[data-era="new"] .stories { display: block; padding-bottom: 0; }
 body[data-era="new"] .stories > .bp-frame { top: 0; bottom: 64px; }
 body[data-era="new"] .stories .st-wrap { padding-bottom: 120px; }
 body[data-era="new"] .stories .st-ticker { width: 100%; height: 64px; border-top: 1px solid var(--rule); border-bottom: 0; }
+
+/* ================= v3 verticals orbit (Scale-style, sharp squares) ================= */
+.v3-verticals { position: relative; height: min(100vh, 980px); min-height: 680px; background: var(--cream); overflow: hidden; color: var(--navy); }
+.vt-ring { position: absolute; inset: 0; z-index: 1; }
+.vt-tile { position: absolute; left: 0; top: 0; width: 150px; height: 150px; display: block; transform-origin: 50% 50%; will-change: transform; opacity: 0; transition: opacity .8s ease; }
+.vt-ready .vt-tile { opacity: 1; }
+.vt-tile img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; }
+.vt-tile:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.vt-label { position: absolute; left: 0; top: calc(100% + 8px); padding: 7px 10px; background: var(--navy); color: var(--cream);
+  font-size: 13px; line-height: 1; white-space: nowrap; opacity: 0; transform: translateY(-4px); transition: opacity .25s ease, transform .35s var(--ease-out); pointer-events: none; }
+.vt-tile:hover .vt-label, .vt-tile:focus-visible .vt-label { opacity: 1; transform: none; }
+.vt-copy { position: absolute; left: 50%; top: 50%; z-index: 0; transform: translate(-50%, -50%); width: min(760px, calc(100% - 48px));
+  display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; pointer-events: none; }
+.vt-copy h2 { margin: 0; font-size: clamp(36px, 4.2vw, 64px); line-height: 1.12; font-weight: 500; letter-spacing: -.025em; }
+.vt-copy h2 span { color: var(--blue); }
+.vt-cta { pointer-events: auto; display: inline-flex; align-items: center; height: 44px; padding: 0 18px; background: var(--navy); color: var(--cream); font-size: 15px; text-decoration: none; transition: background-color .2s ease; }
+.vt-cta:hover, .vt-cta:focus-visible { background: var(--blue); }
+@media (max-width: 760px) { .v3-verticals { height: 720px; } .vt-copy { gap: 22px; } }
+.v3-verticals > .vt-ring { position: absolute; inset: 0; z-index: 1; }
+.v3-verticals > .vt-copy { position: absolute; z-index: 0; }
+@media (max-width: 760px) { .v3-verticals > .vt-copy { z-index: 2; width: 240px; } .vt-copy h2 { font-size: 30px; } }
