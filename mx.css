@@ -166,3 +166,12 @@ body[data-era="new"]:not(.m-open) .hero .nav:not(.float) .nav-burger i { backgro
 .mx-moment.play .mm-agent { animation: mmIn .6s cubic-bezier(.16,1,.3,1) .1s forwards; }
 @keyframes mmIn { to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .mm-line span, .mm-agent { animation: none !important; opacity: 1; filter: none; transform: none; } }
+/* dots sit centred under the card */
+.mx-latest { display: flex; flex-direction: column; }
+.mx-latest-head { order: 2; justify-content: center; margin: 14px 0 0; }
+/* more breathing room */
+.mx-latest { width: 380px; }
+.mm-card { padding: 32px 36px 34px; gap: 20px; }
+.mm-line { font-size: 15px; line-height: 1.7; }
+.mx-latest-head { margin-top: 22px; }
+@media (max-width: 760px) { .mx-latest { width: 100%; } .mm-card { padding: 26px 24px 28px; gap: 16px; } }
