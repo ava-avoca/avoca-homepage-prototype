@@ -1707,11 +1707,8 @@ body[data-era="new"] .nav.float:not(.open) .nav-burger i { background: var(--cre
 }
 @media (prefers-reduced-motion: reduce) { .cs-card, .cs-card > *, .cs-img { transition: none; } }
 
-/* ================= v3: Customer Stories back, directly under Every Team. Every Size. + ticker =================
-   One block: the team header and industries ticker lead straight into the story player (its own heading row stays as the section's sub-head). */
-body[data-era="new"] .stories { display: block; padding-bottom: 120px; }
-body[data-era="new"] .v3-team { padding-bottom: 0; border-bottom: 0; }
-body[data-era="new"] .v3-team > .bp-frame :is(.bl, .br) { display: none; }
-body[data-era="new"] .stories > .bp-frame { top: 0; }
-body[data-era="new"] .stories > .bp-frame :is(.tl, .tr) { display: none; }
-body[data-era="new"] .stories .st-wrap { padding-top: 72px; }
+/* ================= v3: Customer Stories, industries ticker as the section's bottom edge ================= */
+body[data-era="new"] .stories { display: block; padding-bottom: 0; }
+body[data-era="new"] .stories > .bp-frame { top: 0; bottom: 64px; }
+body[data-era="new"] .stories .st-wrap { padding-bottom: 120px; }
+body[data-era="new"] .stories .st-ticker { width: 100%; height: 64px; border-top: 1px solid var(--rule); border-bottom: 0; }
