@@ -69,88 +69,160 @@
     const el = rowEls[i]; el.classList.remove("ping", "ping-b"); void el.offsetWidth; el.classList.add(booked ? "ping-b" : "ping");
   }, 1100);
 
-  /* ---------- layer art (SVG 1600×900; hairlines stay 1px at any scale) ---------- */
-  const NS = "http://www.w3.org/2000/svg";
-  const art = (el, inner) => { const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 1600 900"); s.setAttribute("preserveAspectRatio", "none"); s.setAttribute("aria-hidden", "true"); s.innerHTML = inner; el.prepend(s); };
-  const tri = (x, y, r = 0) => `<path class="tri" d="M-8 -6.5 L8 0 L-8 6.5Z" transform="translate(${x} ${y}) rotate(${r})"/>`;
+  /* ---------- particle layers (canvas). Each plane is a field of dots, not line work ---------- */
+  const VW = 1600, VH = 900;
+  let seed = 7; const R = () => ((seed = (seed * 16807) % 2147483647) / 2147483647); // deterministic
+  const G = () => (R() + R() + R() - 1.5) / 1.5;                                       // ~gaussian, -1..1
   const label = (el, txt, x, y, cls = "") => el.insertAdjacentHTML("beforeend", `<span class="lx-lbl ${cls}" style="left:${(x / 16).toFixed(2)}%;top:${(y / 9).toFixed(2)}%">${txt}</span>`);
   const tag = (el, n, t) => el.insertAdjacentHTML("beforeend", `<span class="lx-tag"><b>${n}</b>${t}</span>`);
+  const CREAM = [245, 242, 237], SKY = [127, 188, 240], BLUE = [0, 114, 206];
+  const mixc = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
+  const PL = {};   // particle layers by key: { c, ctx, lit, op, draw, paint(ctx, t, s) }
+  function field(key, el, paint) {
+    const c = document.createElement("canvas"); c.setAttribute("aria-hidden", "true"); el.prepend(c);
+    PL[key] = { c, ctx: c.getContext("2d"), lit: 0, op: 0, draw: 0, light: 0, paint };
+  }
+  const dot = (ctx, x, y, a, s = 2.4) => { if (a <= .01) return; ctx.globalAlpha = a > 1 ? 1 : a; ctx.fillRect(x - s / 2, y - s / 2, s, s); };
+  const border = (ctx, a) => { for (let x = 0; x <= VW; x += 9) { dot(ctx, x, 1.5, a, 2); dot(ctx, x, VH - 1.5, a, 2); } for (let y = 0; y <= VH; y += 9) { dot(ctx, 1.5, y, a, 2); dot(ctx, VW - 1.5, y, a, 2); } };
 
-  // 01 Drive leads (front plane): sources on the left, dashed lanes, then splines that weave into the ledger rows
+  // 01 Drive leads: six particle streams pour into one glowing hub (every lead, answered)
   (() => {
-    const el = L.leads, src = ["Google LSA", "Missed call", "Web form", "Angi", "Nextdoor", "Web chat"];
-    const ys = [190, 290, 390, 490, 590, 690], tgt = [[980, 300], [1180, 380], [1040, 470], [1320, 560], [1120, 640], [1400, 720]];
-    let boxes = "", lanes = "", curves = "", marks = "", dots = "";
-    ys.forEach((y, i) => {
-      const [tx, ty] = tgt[i], mx = 520 + i * 18;
-      boxes += `<rect class="box" x="60" y="${y - 18}" width="36" height="36"/>`;
-      lanes += `M110 ${y} H${mx} `;
-      const c = `M${mx} ${y} C ${mx + 240} ${y}, ${tx - 300} ${ty + (i % 2 ? 90 : -90)}, ${tx} ${ty}`;
-      curves += c + " ";
-      marks += tri(mx, y) + tri(tx, ty, i % 2 ? -14 : 14);
-      dots += `<circle r="4.5" class="pk"><animateMotion dur="${2.6 + i * .31}s" begin="${-i * .7}s" repeatCount="indefinite" path="M110 ${y} H${mx} ${c.slice(c.indexOf("C"))}"/></circle>`;
-      label(el, src[i], 120, y - 26, "src");
+    const el = L.leads, hub = [1180, 450], src = ["Google LSA", "Missed call", "Web form", "Angi", "Nextdoor", "Web chat"];
+    const ys = [190, 290, 390, 490, 590, 690];
+    const paths = ys.map((y, i) => {                       // lane, then a bezier into the hub, sampled
+      const mx = 470 + i * 14, pts = [];
+      for (let k = 0; k <= 60; k++) pts.push([110 + (mx - 110) * k / 60, y]);
+      const c1 = [mx + 280, y], c2 = [hub[0] - 340, hub[1] + (y - 450) * .45];
+      for (let k = 1; k <= 140; k++) { const t = k / 140, u = 1 - t; pts.push([u*u*u*mx + 3*u*u*t*c1[0] + 3*u*t*t*c2[0] + t*t*t*hub[0], u*u*u*y + 3*u*u*t*c1[1] + 3*u*t*t*c2[1] + t*t*t*hub[1]]); }
+      return pts;
     });
-    // two free loops, the hand-drawn flourish Scale's connectors have
-    curves += "M1180 380 C 1420 360, 1560 300, 1500 250 C 1450 210, 1380 300, 1520 330 C 1600 345, 1660 340, 1720 330 ";
-    curves += "M1120 640 C 1300 600, 1500 690, 1460 740 C 1420 790, 1350 700, 1560 690 ";
-    art(el, `<rect class="frame" x="0" y="0" width="1600" height="900"/>${boxes}<path class="ln dash" d="${lanes}"/><path class="ln wire" d="${curves}"/>${marks}${dots}`);
+    const flow = []; paths.forEach((_, p) => { for (let k = 0; k < 230; k++) flow.push([p, R(), .045 + R() * .07, G(), R() * 6.28]); });
+    const sphere = []; for (let k = 0; k < 900; k++) { const z = R() * 2 - 1, th = R() * 6.28, r = 62 * Math.pow(R(), .35); sphere.push([Math.sqrt(1 - z * z), z, th, r]); }
+    const halo = []; for (let k = 0; k < 420; k++) { const a = R() * 6.28, r = 70 + Math.abs(G()) * 190; halo.push([a, r, R()]); }
+    const rays = [-.55, .35, 1.9, 3.5].map((a) => a);
+    field("leads", el, (ctx, t, s) => {
+      border(ctx, .32);
+      ys.forEach((y) => { for (let x = 60; x <= 96; x += 6) { dot(ctx, x, y - 18, .55, 2); dot(ctx, x, y + 18, .55, 2); } for (let yy = y - 18; yy <= y + 18; yy += 6) { dot(ctx, 60, yy, .55, 2); dot(ctx, 96, yy, .55, 2); } });
+      for (const [p, t0, sp, off, ph] of flow) {
+        const f = (t0 + t * sp) % 1, P = paths[p], fi = f * (P.length - 1), i = fi | 0, q = P[i], n = P[Math.min(P.length - 1, i + 1)];
+        const dx = n[0] - q[0], dy = n[1] - q[1], len = Math.hypot(dx, dy) || 1;
+        const spread = (3 + 22 * Math.sin(Math.PI * Math.min(1, f * 1.15))) * (1 - f * .8);
+        const w = off * spread + Math.sin(t * 1.3 + ph) * 1.5;
+        dot(ctx, q[0] + (n[0] - q[0]) * (fi - i) - dy / len * w, q[1] + (n[1] - q[1]) * (fi - i) + dx / len * w, .2 + .7 * f * f, 2.3);
+      }
+      for (const [a, r, k] of halo) { const rr = r + Math.sin(t * .8 + k * 9) * 6; dot(ctx, hub[0] + Math.cos(a + t * .05) * rr, hub[1] + Math.sin(a + t * .05) * rr * .92, .45 * (1 - (r - 70) / 260) * (.6 + .4 * Math.sin(t * 2 + k * 20)), 2); }
+      ctx.globalCompositeOperation = "lighter";
+      for (const a of rays) for (let k = 0; k < 70; k++) { const r = 70 + k * 6.5; dot(ctx, hub[0] + Math.cos(a) * r, hub[1] + Math.sin(a) * r, .7 * (1 - k / 70) ** 1.6, 2); }
+      for (const [sx, sz, th, r] of sphere) { const a = th + t * .35, x = Math.cos(a) * sx * r, z = Math.sin(a) * sx; dot(ctx, hub[0] + x, hub[1] + sz * r, .35 + .6 * (z + 1) / 2, 2.6); }
+      ctx.globalCompositeOperation = "source-over";
+    });
+    src.forEach((t, i) => label(el, t, 120, ys[i] - 30, "src"));
     tag(el, "01", "Drive leads");
-    [[700, 170, "00:04"], [1260, 470, "+1 job"], [860, 760, "00:11"]].forEach(([x, y, t]) => label(el, t, x, y, "tok"));
   })();
 
-  // 02 Book jobs: a dispatch board in outline; a few slots fill in brand blue
+  // 02 Book jobs: a dot-matrix board; booked slots fill with particles that settle into place
   (() => {
-    const el = L.book; let g = "", jobs = "";
-    for (let c = 0; c <= 7; c++) g += `M${200 + c * 170} 150 V820 `;
-    for (let r = 0; r <= 6; r++) g += `M200 ${150 + r * 111.7} H1390 `;
-    [[0,1,2,0],[0,4,1,1],[1,0,1,0],[1,2,2,0],[2,3,2,1],[3,1,1,0],[3,4,2,0],[4,0,2,0],[4,3,1,1],[5,2,2,0],[6,1,3,0]].forEach(([c, r, h, on]) => {
-      jobs += `<rect class="job${on ? " on" : ""}" x="${200 + c * 170 + 10}" y="${150 + r * 111.7 + 10}" width="150" height="${h * 111.7 - 20}"/>`;
+    const el = L.book, x0 = 200, y0 = 150, cw = 170, rh = 111.7;
+    const grid = []; for (let c = 0; c <= 7; c++) for (let y = y0; y <= y0 + rh * 6; y += 12) grid.push([x0 + c * cw, y]);
+    for (let r = 0; r <= 6; r++) for (let x = x0; x <= x0 + cw * 7; x += 12) grid.push([x, y0 + r * rh]);
+    const J = [[0,1,2,0],[0,4,1,1],[1,0,1,0],[1,2,2,0],[2,3,2,1],[3,1,1,0],[3,4,2,0],[4,0,2,0],[4,3,1,1],[5,2,2,0],[6,1,3,0]];
+    const jobs = J.map(([c, r, h, on], j) => { const x = x0 + c * cw + 12, y = y0 + r * rh + 12, w = cw - 24, hh = h * rh - 24, n = Math.round(w * hh / (on ? 70 : 150)), p = [];
+      for (let k = 0; k < n; k++) p.push([x + R() * w, y + R() * hh, R() * 6.28]); return { p, on, j }; });
+    field("book", el, (ctx, t, s) => {
+      border(ctx, .32);
+      for (const [x, y] of grid) dot(ctx, x, y, .16 + .06 * Math.sin(t * 1.4 + x * .05 + y * .03), 1.8);
+      for (const { p, on, j } of jobs) {
+        const k = Math.min(1, Math.max(0, s.draw * 1.6 - j * .055)), drop = (1 - (1 - (1 - k) ** 3)) * -70;
+        ctx.fillStyle = on ? mixc(CREAM, SKY, Math.max(s.lit, .35)) : s.color; ctx.globalCompositeOperation = on ? "lighter" : "source-over";
+        for (const [x, y, ph] of p) dot(ctx, x + Math.sin(t * 1.1 + ph) * .8, y + drop * (.6 + .4 * Math.sin(ph)), (on ? .85 : .32) * k, on ? 2.4 : 2);
+        ctx.fillStyle = s.color; ctx.globalCompositeOperation = "source-over";
+      }
     });
-    art(el, `<rect class="frame" x="0" y="0" width="1600" height="900"/><path class="ln grid" d="${g}"/><path class="ln dash" d="M200 486 H1390"/>${tri(1390, 486)}${jobs}`);
     tag(el, "02", "Book jobs");
-    ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].forEach((d, c) => label(el, d, 200 + c * 170 + 14, 126, "day"));
-    label(el, "Now", 1400, 486, "tok");
+    ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].forEach((d, c) => label(el, d, x0 + c * cw + 14, 126, "day"));
   })();
 
-  // 03 Grow: terrain contours (marching squares) with a climbing path
+  // 03 Grow: a particle terrain (heightfield of dots) with a bright trail climbing it
   (() => {
-    const el = L.grow, W = 1600, H = 900, NX = 100, NY = 56, sx = W / NX, sy = H / NY;
-    const peaks = [[420, 520, 250, 1], [1060, 300, 290, .9], [1310, 700, 190, .7], [760, 770, 170, .5]];
-    const f = (x, y) => { let v = .16 * Math.sin(x / 160 + 1.3) * Math.sin(y / 130 + .4) + .08 * Math.sin((x + y) / 95); for (const [px, py, r, a] of peaks) v += a * Math.exp(-((x - px) ** 2 + (y - py) ** 2) / (2 * r * r)); return v; };
-    const F = []; for (let j = 0; j <= NY; j++) { F[j] = []; for (let i = 0; i <= NX; i++) F[j][i] = f(i * sx, j * sy); }
-    let d = "";
-    for (let k = 0; k < 10; k++) {
-      const lv = -.1 + k * .1;
-      for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
-        const a = F[j][i], b = F[j][i + 1], c = F[j + 1][i + 1], e = F[j + 1][i], x = i * sx, y = j * sy, p = [];
-        const t = (u, v) => (lv - u) / (v - u);
-        if ((a > lv) !== (b > lv)) p.push([x + t(a, b) * sx, y]);
-        if ((b > lv) !== (c > lv)) p.push([x + sx, y + t(b, c) * sy]);
-        if ((e > lv) !== (c > lv)) p.push([x + t(e, c) * sx, y + sy]);
-        if ((a > lv) !== (e > lv)) p.push([x, y + t(a, e) * sy]);
-        for (let q = 0; q + 1 < p.length; q += 2) d += `M${p[q][0].toFixed(1)} ${p[q][1].toFixed(1)}L${p[q + 1][0].toFixed(1)} ${p[q + 1][1].toFixed(1)}`;
+    const el = L.grow, NX = 132, NZ = 46;
+    const peaks = [[.27, .45, .16, 1], [.66, .3, .2, .85], [.83, .72, .13, .6], [.47, .8, .12, .45]];
+    const pts = []; for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { const x = i / (NX - 1), z = j / (NZ - 1); let h = 0; for (const [px, pz, r, a] of peaks) h += a * Math.exp(-((x - px) ** 2 + (z - pz) ** 2) / (2 * r * r)); pts.push([x, z, h, R() * 6.28]); }
+    const trail = [[.06, .95], [.2, .82], [.33, .86], [.47, .62], [.58, .66], [.7, .4], [.9, .14]];
+    const proj = (x, z, h) => { const zn = .25 + z * .75; return [800 + (x - .5) * 1500 * (.62 + .38 * zn), 170 + zn * 640 - h * 260 * (.55 + .45 * zn)]; };
+    field("grow", el, (ctx, t, s) => {
+      border(ctx, .32);
+      for (const [x, z, h, ph] of pts) {
+        const hh = h + .05 * Math.sin(x * 14 + t * .7 + z * 6);
+        const [sx, sy] = proj(x, z, hh);
+        dot(ctx, sx, sy, (.1 + .75 * Math.min(1, hh)) * (.45 + .55 * z), 1.4 + 1.6 * z);
+      }
+      for (let k = 0; k < 160; k++) {
+        const f = ((k / 160) + t * .06) % 1, seg = f * (trail.length - 1), i = seg | 0, u = seg - i, a = trail[i], b = trail[Math.min(trail.length - 1, i + 1)];
+        const x = a[0] + (b[0] - a[0]) * u, z = a[1] + (b[1] - a[1]) * u; let h = 0; for (const [px, pz, r, A] of peaks) h += A * Math.exp(-((x - px) ** 2 + (z - pz) ** 2) / (2 * r * r));
+        const [sx, sy] = proj(x, z, h + .04);
+        ctx.fillStyle = mixc(CREAM, SKY, .5 + s.lit * .5); dot(ctx, sx, sy, .25 + .75 * f, 3); ctx.fillStyle = s.color;
+      }
+    });
+    tag(el, "03", "Grow your business");
+    [["Repeat jobs", 330, 640], ["Memberships", 980, 330], ["Reviews", 1300, 560]].forEach(([t, x, y]) => label(el, t, x, y, "tok"));
+  })();
+
+  // back plane: particle dunes, the call as a moving field
+  (() => {
+    const el = L.back, lines = [];
+    for (let k = 0; k < 13; k++) { const zn = k / 12, pts = []; for (let x = -20; x <= 1620; x += 5 + (1 - zn) * 3) pts.push([x, R() * 6.28, R()]); lines.push({ zn, pts }); }
+    field("back", el, (ctx, t, s) => {
+      border(ctx, .22);
+      for (const { zn, pts } of lines) {
+        const base = 330 + zn * zn * 520, amp = 18 + zn * 70;
+        for (const [x, ph, r] of pts) {
+          const y = base + Math.sin(x * .004 + t * .25 + zn * 3) * amp + Math.sin(x * .011 - t * .4 + zn * 7) * amp * .35 + (r - .5) * (4 + zn * 8);
+          dot(ctx, x, y, (.12 + .5 * zn) * (.55 + .45 * Math.sin(x * .02 + t + ph)), 1.6 + zn * 1.4);
+        }
+      }
+    });
+    ["00:00", "00:30", "01:00", "01:30", "02:00"].forEach((t, i) => label(el, t, 80 + i * 360, 860, "tok"));
+  })();
+
+  // stage dust: sparse particles drifting behind everything once the page goes dark
+  const dust = (() => {
+    const c = document.createElement("canvas"); c.className = "lx-dust"; c.setAttribute("aria-hidden", "true");
+    $(".lx-bg").after(c);
+    const p = []; for (let k = 0; k < 340; k++) p.push([R(), R(), .2 + R() * .8, R() * 6.28, .3 + R() * 1.4]);
+    return { c, ctx: c.getContext("2d"), p };
+  })();
+
+  function sizeFields() {
+    const k = Math.min(1.25, Math.max(.75, (devicePixelRatio || 1) * .7));
+    for (const key in PL) { const f = PL[key]; f.c.width = Math.round(W0 * k); f.c.height = Math.round(H0 * k); }
+    dust.c.width = Math.round(vw * Math.min(2, devicePixelRatio || 1)); dust.c.height = Math.round(vh * Math.min(2, devicePixelRatio || 1));
+  }
+  let pt0 = performance.now(), plast = 0, prun = 0, active = false;
+  function pframe(now) {
+    prun = 0;
+    if (!active) return;
+    if (now - plast >= 22 || reduce) {
+      plast = now; const t = reduce ? 4 : (now - pt0) / 1000;
+      for (const key in PL) {
+        const f = PL[key]; if (f.op < .01) continue;
+        const { ctx, c } = f; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, c.width, c.height);
+        ctx.setTransform(c.width / VW, 0, 0, c.height / VH, 0, 0);
+        const base = f.lit ? SKY.map((v, i) => CREAM[i] + (v - CREAM[i]) * f.lit) : CREAM;
+        const color = mixc(base, BLUE, f.light); ctx.fillStyle = color;
+        f.paint(ctx, t, { lit: f.lit, draw: f.draw, color });
+      }
+      const d = dust, ctx = d.ctx, W = d.c.width, H = d.c.height, ds = Math.min(2, devicePixelRatio || 1);
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); ctx.fillStyle = "rgb(245,242,237)";
+      for (const [x, y, z, ph, s] of d.p) {
+        const px = ((x + t * .004 * z) % 1) * W, py = ((y - scrollU * .05 * z + 10) % 1) * H;
+        ctx.globalAlpha = (.12 + .5 * z) * (.5 + .5 * Math.sin(t * s + ph)); ctx.fillRect(px, py, ds * (.8 + z), ds * (.8 + z));
       }
     }
-    const climb = "M120 790 L360 700 L560 720 L780 520 L980 560 L1180 340 L1470 160";
-    art(el, `<rect class="frame" x="0" y="0" width="1600" height="900"/><path class="ln contour" d="${d}"/><path class="ln dash" d="${climb}"/>
-      ${[[360, 700], [780, 520], [1180, 340]].map(([x, y]) => `<rect class="node" x="${x - 6}" y="${y - 6}" width="12" height="12"/>`).join("")}${tri(1470, 160, -32)}`);
-    tag(el, "03", "Grow your business");
-    ["Repeat jobs", "Memberships", "Reviews"].forEach((t, i) => label(el, t, [370, 790, 1190][i], [740, 560, 380][i], "tok"));
-  })();
-
-  // back plane: the call itself, a waveform running under everything
-  (() => {
-    const el = L.back; let w = "M80 450 ";
-    for (let x = 80; x <= 1520; x += 6) {
-      const env = Math.max(0, Math.sin((x - 80) / 1440 * Math.PI * 5.2)) ** .6 * (0.35 + .65 * Math.abs(Math.sin(x / 210)));
-      w += `L${x} ${(450 + Math.sin(x * .9) * 120 * env).toFixed(1)} `;
-    }
-    let ticks = ""; for (let i = 0; i <= 12; i++) { const x = 80 + i * 120; ticks += `M${x} 800 V${i % 3 ? 812 : 822} `; }
-    art(el, `<rect class="frame" x="0" y="0" width="1600" height="900"/><path class="ln wave" d="${w}"/><path class="ln faint" d="M80 800 H1520 ${ticks}"/>`);
-    ["00:00", "00:30", "01:00", "01:30", "02:00"].forEach((t, i) => label(el, t, 80 + i * 360, 850, "tok"));
-    [["Caller", 150], ["Avoca", 260], ["Intent: AC repair", 370], ["Slot held", 480]].forEach(([t, y]) => label(el, t, 1640, y, "tok side"));
-  })();
+    if (!reduce) prun = requestAnimationFrame(pframe);
+  }
+  let scrollU = 0;
+  const kick = () => { if (!prun && active) prun = requestAnimationFrame(pframe); };
+  new IntersectionObserver(([e]) => { active = e.isIntersecting; kick(); }).observe(sec);
 
   /* ---------- choreography ---------- */
   let vw, vh, W0, H0, KEYS, END = 8.4;
@@ -166,7 +238,8 @@
     const O = P(.5, n ? .34 : .4, n ? .64 : .58, 0, 0, 0, 0, 0, 0);
     KEYS = [[0, A], [.06, A], [1.15, B], [1.95, B], [2.6, C], [3.5, C], [4.2, D], [5.1, D], [5.8, C], [6.7, C], [7.4, O], [END, O]];
     sec.style.height = `${(END + 1) * vh}px`;
-    target = cur = uNow(); render(cur);
+    sizeFields();
+    target = cur = uNow(); render(cur); kick();
   }
   const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -193,6 +266,7 @@
     el.style.setProperty("--lit", lit.toFixed(3));
     el.style.visibility = op < .005 ? "hidden" : "visible";
   };
+  const feed = (key, op, draw, lit, light = 0) => { const f = PL[key]; f.op = op; f.draw = draw; f.lit = lit; f.light = light; };
 
   function render(u) {
     const p = at(u), s = (p.w * vw) / W0;
@@ -203,12 +277,17 @@
     sec.style.setProperty("--dark", dark.toFixed(3));
     const fold = 1 - ss(6.85, 7.35, u);                    // everything folds back onto the footage
     const lit = [win(u, 2.5, 3.6), win(u, 4.1, 5.2), win(u, 5.7, 6.8)], any = Math.max(...lit);
-    const dim = (i) => 1 - any * .75 + lit[i] * .75;
+    const dim = (i) => 1 - any * .88 + lit[i] * .88;
     const g = p.gap * W0;
     place(L.leads, p.fx * W0, 3 * g + lit[0] * .04 * W0, ss(.6, 1.15, u) * fold * dim(0), ss(.65, 1.6, u), lit[0]);
+    feed("leads", ss(.6, 1.15, u) * fold, ss(.65, 1.6, u), lit[0], ss(.7, 1.2, u) * fold * (1 - any)); // over the solid ledger the streams turn brand blue
     place(L.book, p.fx * W0 * .5, 2 * g + lit[1] * .04 * W0, ss(3.75, 4.25, u) * fold * dim(1), ss(3.8, 4.6, u), lit[1]);
+    feed("book", ss(3.75, 4.25, u) * fold, ss(3.8, 4.6, u), lit[1]);
     place(L.grow, p.fx * W0 * .2, 1 * g + lit[2] * .04 * W0, ss(5.35, 5.85, u) * fold * dim(2), ss(5.4, 6.2, u), lit[2]);
+    feed("grow", ss(5.35, 5.85, u) * fold, ss(5.4, 6.2, u), lit[2]);
     place(L.back, p.bx * W0, -1.5 * g, ss(.5, 1.1, u) * fold * (1 - any * .85), ss(.55, 1.7, u));
+    feed("back", ss(.5, 1.1, u) * fold, ss(.55, 1.7, u), 0);
+    scrollU = u;
 
     const mix = ss(.7, 1.2, u) * fold;                       // video → ledger → video
     core.style.setProperty("--mix", mix.toFixed(3));
