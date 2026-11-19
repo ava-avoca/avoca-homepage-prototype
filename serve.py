@@ -1,3 +1,4 @@
+import sys
 # Local dev server: every request revalidates (edits show on refresh), unchanged files come back as 304s.
 # POST /__tokens {"--fs-h1": "60px", ...} writes those values into tokens.css (used by the Tweak panel / styles page).
 import http.server, functools, json, re, os, hashlib, urllib.request, urllib.error
@@ -115,4 +116,7 @@ class Server(http.server.ThreadingHTTPServer):
     # and an image (often the nav wordmark) randomly showed as broken
     request_queue_size = 256
     daemon_threads = True
-Server(("127.0.0.1", 5173), functools.partial(H, directory=ROOT)).serve_forever()
+# port: `python3 serve.py 5174` (each worktree/version runs its own server); default 5173
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 5173
+print(f"serving {ROOT} on http://127.0.0.1:{PORT}/", flush=True)
+Server(("127.0.0.1", PORT), functools.partial(H, directory=ROOT)).serve_forever()
