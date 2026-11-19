@@ -249,4 +249,12 @@ body[data-era="new"] .hero { height: 128px; min-height: 0; max-height: none; ove
 .lx-glass .lx-refract { opacity: calc(.18 + var(--fc, 1) * .34); }
 .lx-glass { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .34), inset 1px 1px 0 rgba(255, 255, 255, .5), inset -1px -1px 0 rgba(127, 188, 240, .3); }
 
-.lx-scene { perspective: 1700px; perspective-origin: 50% 50%; }
+.lx-scene { perspective: 3800px; perspective-origin: 50% 50%; }
+
+/* back to Scale's hairline style: no glass, just 1px outlined planes and line work */
+.lx-refract, .lx-sheen { display: none !important; }
+.lx-glass { background: none; box-shadow: none; outline: 1px solid rgba(245, 242, 237, .55); outline-offset: -1px; }
+.lx-glass .fillb { fill: none; stroke: var(--ombre-1); }
+.lx-glass .sk { fill: none; stroke: var(--lx-ink); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .35; }
+.lx-glass .ol { opacity: .6; }
+.lx-cnt { opacity: var(--fc, 1); }

@@ -147,7 +147,7 @@
   const links = [...over.querySelectorAll(".lk")], pulses = [...over.querySelectorAll(".pulse")];
 
   /* ---------- choreography ---------- */
-  let vw, vh, W0, H0, KEYS, END = 12.3, PO, PERSP = 1700, CROP = 0;
+  let vw, vh, W0, H0, KEYS, END = 12.3, PO, PERSP = 3800, CROP = 0;
   const P = (cx, cy, w, rx, ry, rz, gap, spread) => ({ cx, cy, w, rx, ry, rz, gap, spread });
   // camera focus (which plane sits at the centre), by scroll
   const FOCUS = [[0, 3], [.35, 3], [1.2, 1.5], [1.95, 1.5], [2.5, 0], [3.45, 0], [3.9, 1], [4.95, 1], [5.4, 2], [6.45, 2], [6.95, 4], [7.95, 4], [8.4, 5], [9.45, 5], [10.2, 3], [99, 3]];
@@ -156,8 +156,8 @@
     PO = [vw * .5, vh * .5];
     const n = vw < 900;
     const A = P(.5, (stack.offsetTop + H0 / 2) / vh, W0 / vw, 0, 0, 0, 0, 0);
-    const B = P(n ? .5 : .42, n ? .36 : .46, n ? .6 : .48, 6, -44, 0, .17, 1);
-    const C = P(n ? .5 : .33, n ? .33 : .5, n ? .5 : .46, 6, -50, 0, .18, 1);   // Scale pose: planes aligned, spaced only in depth, turned ~38°
+    const B = P(n ? .5 : .44, n ? .36 : .47, n ? .6 : .48, 4, 30, 0, .16, 1);
+    const C = P(n ? .5 : .3, n ? .33 : .5, n ? .5 : .44, 4, 42, 0, .13, 1);   // Scale pose: near edge on the left (bleeds off), stack recedes toward the copy   // Scale pose: planes aligned, spaced only in depth, turned ~38°
     const tileH = n ? vh * .3 : Math.min(vh * .5, 560), tileW = tileH * .68;
     CROP = n ? 0 : Math.max(0, (1 - tileW / tileH * H0 / W0) / 2);
     const gut = n ? 12 : 24, s0 = tileH / H0;
@@ -208,7 +208,7 @@
   function render(u) {
     const p = at(u); focus = focusAt(u);
     const s = (p.w * vw) / W0;
-    X = 0; Y = 0; G = p.gap * W0;
+    X = 0; Y = 0; G = p.gap * W0;   // each plane behind steps right, so its frame clears the one in front
     const cam = [X * (focus - VIDEO), Y * (focus - VIDEO), G * (VIDEO - focus)];
     const tx = p.cx * vw - vw / 2, ty = p.cy * vh - H0 / 2 - stack.offsetTop;
     const tf = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${s.toFixed(4)}) rotateX(${p.rx.toFixed(2)}deg) rotateY(${p.ry.toFixed(2)}deg) rotateZ(${p.rz.toFixed(2)}deg) translate3d(${(-cam[0]).toFixed(1)}px, ${(-cam[1]).toFixed(1)}px, ${(-cam[2]).toFixed(1)}px)`;
@@ -224,8 +224,8 @@
 
     PL.forEach((el, k) => {
       const d = k - focus, [ox, oy, oz] = offOf(k);
-      const depth = d < 0 ? ss(-1.05, -.35, d) : 1 - .85 * ss(.8, 2.4, d);
-      const fc = lerp(.14, 1 - .9 * clamp(Math.abs(d) * 1.2), chapterness);   // only the focused pane shows its content
+      const depth = d < 0 ? .75 * (1 - ss(-3.2, -2.2, d)) + .25 * ss(-1, -.2, d) : 1 - .55 * ss(1, 4, d);   // planes in front stay as frames (Scale: frames cross the video)   // frames behind stay visible, receding
+      const fc = lerp(.1, 1 - clamp(Math.abs(d) * 1.4), chapterness);   // only the focused pane shows its content
       el.style.setProperty("--fc", fc.toFixed(3));
       op[k] = k === VIDEO ? 1 : appear * depth;
       el.style.transform = `translate3d(${ox.toFixed(1)}px, ${oy.toFixed(1)}px, ${oz.toFixed(1)}px)`;
@@ -293,7 +293,6 @@
     cur += (target - cur) * (reduce ? 1 : 1 - Math.exp(-dt / 110));
     if (Math.abs(target - cur) < .0004) cur = target;
     render(cur);
-    if (cur > .4 && cur < 10.2) refract(now);
     pulses.forEach((el, k) => {
       const v = +links[k].style.opacity;
       if (reduce || v < .2 || !links[k].getAttribute("d")) { el.style.opacity = 0; return; }
