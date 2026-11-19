@@ -1,3 +1,6 @@
+/* dropdown spotlight images load the first time someone reaches for the menu (they sit in hidden panels) */
+(() => { const nav = document.getElementById("siteNav"); if (!nav) return; const go = () => nav.querySelectorAll("img[data-src]").forEach((i) => { i.src = i.dataset.src; i.removeAttribute("data-src"); });
+  ["pointerenter", "focusin", "touchstart"].forEach((ev) => nav.addEventListener(ev, go, { once: true, passive: true })); })();
 /* Mega-menu nav (Planhat-style).
  * Hover/focus/click opens; leaving the bar + menu content closes almost immediately;
  * Escape and clicks outside close. Items fade in staggered, top-to-bottom per column.

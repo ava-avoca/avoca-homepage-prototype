@@ -85,7 +85,7 @@
   const ctx = c.getContext("2d", { willReadFrequently: true });
   let light = false, broken = false;
   function sample() {
-    if (broken || v.readyState < 2 || document.hidden) return;
+    if (broken || v.readyState < 2 || document.hidden || v.paused) return;
     try {
       ctx.drawImage(v, 0, 0, 32, 18);
       const d = ctx.getImageData(0, 0, 32, 18).data;

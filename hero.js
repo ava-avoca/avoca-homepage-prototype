@@ -3,6 +3,7 @@
  * ?speed=0.5 slows everything down for timing review.
  */
 (() => {
+  if (document.body.dataset.era !== "retro") return; // the A New Era masthead replaces it; ?era=retro brings it back
   const A = "assets/";
   const SPEED = Math.max(0.1, parseFloat(new URLSearchParams(location.search).get("speed")) || 1);
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;

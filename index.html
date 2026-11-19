@@ -73,7 +73,7 @@
         </div>
       </div>
     </div>
-    <div class="sky" aria-hidden="true"><video src="assets/sky.mp4?v=2" poster="assets/sky-poster.jpg?v=2" autoplay muted loop playsinline preload="auto"></video></div>
+    <div class="sky" aria-hidden="true"><video data-src="assets/sky.mp4?v=2" muted loop playsinline preload="none"></video></div>
     <div class="cardboard grain" aria-hidden="true"></div>
     <img class="blue-overlay" src="assets/blue-overlay.svg" alt="" aria-hidden="true" />
 
@@ -134,7 +134,7 @@
               <span class="np-spot-label">Spotlight <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
               <span class="np-spot-title">How Brody Pennell runs one playbook</span>
               <span class="np-spot-body">Four disconnected tools became one platform, with a 16.4x return on new customers.</span>
-              <span class="np-spot-img"><img src="assets/nav/spot-serve.webp" alt="" /></span>
+              <span class="np-spot-img"><img decoding="async" data-src="assets/nav/spot-serve.webp" alt="" /></span>
             </a>
             <p class="np-about">The AI partner for 1,000+ businesses of every size and trade.</p>
           </div>
@@ -171,17 +171,17 @@
               <a href="https://www.avoca.ai/try-avoca" class="np-spot-item np-talk">
                 <span class="np-spot-label">Try it · Talk to AI <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
                 <span class="np-spot-title">Call our AI and hear it book a job</span>
-                <span class="np-spot-img np-spot-img-short"><img src="assets/nav/spot-techs.webp" alt="" /></span>
+                <span class="np-spot-img np-spot-img-short"><img decoding="async" data-src="assets/nav/spot-techs.webp" alt="" /></span>
               </a>
               <a href="#" class="np-spot-item">
                 <span class="np-spot-label">New · Google LSA <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
                 <span class="np-spot-title">Book jobs straight from Google Local Services</span>
-                <span class="np-spot-img np-spot-img-short"><img src="assets/nav/spot-lsa.webp" alt="Direct booking from Google LSA" /></span>
+                <span class="np-spot-img np-spot-img-short"><img decoding="async" data-src="assets/nav/spot-lsa.webp" alt="Direct booking from Google LSA" /></span>
               </a>
               <a href="#" class="np-spot-item" hidden><!-- parked: Tasks & Inbox spotlight -->
                 <span class="np-spot-label">New · Tasks &amp; Inbox <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
                 <span class="np-spot-title">Know exactly what to do next</span>
-                <span class="np-spot-img np-spot-img-short"><img src="assets/nav/spot-tasks.webp" alt="Tasks and Inbox in the Avoca dashboard" /></span>
+                <span class="np-spot-img np-spot-img-short"><img decoding="async" data-src="assets/nav/spot-tasks.webp" alt="Tasks and Inbox in the Avoca dashboard" /></span>
               </a>
             </div>
             <p class="np-about">Your front office handled from one place. So all you see is blue skies.</p>
@@ -212,7 +212,7 @@
               <span class="np-spot-label">Spotlight <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
               <span class="np-spot-title">Avoca Raised $125M to supercharge growth</span>
               <span class="np-spot-body">The new funding goes into AI that answers, books and grows work for every service business.</span>
-              <span class="np-spot-img"><img src="assets/nav/spot-explore.webp" alt="" /></span>
+              <span class="np-spot-img"><img decoding="async" data-src="assets/nav/spot-explore.webp" alt="" /></span>
             </a>
             <div class="np-about np-mission"><p>Our mission is to bring world-class AI to every service business.</p><p>The trades run the physical economy, yet most shops still work without the tools Fortune 500 companies take for granted. We build AI that answers every call, follows up on every lead and helps teams book more work.</p></div>
           </div>
@@ -566,18 +566,18 @@
     </div>
   </footer>
 
-  <script src="nav.js?v=1794969000"></script>
+  <script src="nav.js?v=1794969001"></script>
   <script src="variants.js?v=11"></script>
-  <script src="mx.js?v=9" defer></script>
-  <script src="era.js?v=6"></script>
-  <script src="hero.js?v=1794972001"></script>
+  <script src="mx.js?v=10" defer></script>
+  <script src="era.js?v=7"></script>
+  <script src="hero.js?v=1794972002"></script>
   <script async id="hlsjs" src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="stories.js?v=26"></script>
   <script src="stack.js?v=5"></script>
   <script src="features.js?v=17"></script>
   <script src="features/rings-lib.js?v=19"></script>
   <script src="rings.js?v=153"></script>
-  <script src="avo.js?v=12"></script>
+  <script src="avo.js?v=13"></script>
   <script src="features/orbit.js"></script>
   <script>window.avocaOrbit = AvocaOrbit.mount(document.getElementById("orbitMount"));</script>
   <script src="cta-form.js"></script>
@@ -585,10 +585,10 @@
   <script src="mobile.js?v=36"></script>
   <script src="pause.js"></script>
   <script src="grid.js?v=5"></script>
-  <script src="devgrid.js?v=5"></script>
-  <script src="tokens-model.js?v=2"></script>
-  <script src="tokens-panel.js?v=5"></script>
-  <script src="layout-editor.js?v=4"></script>
+  <!-- polish tools (grid, Tweak panel, photo editor) load only in edit mode (?edit) -->
+  <script>(() => { let on = false; try { const q = new URLSearchParams(location.search).get("edit"); if (q === "0") localStorage.removeItem("avoca-edit"); else if (q !== null) localStorage.setItem("avoca-edit", "1");
+      on = q !== null ? q !== "0" : localStorage.getItem("avoca-edit") === "1"; } catch (e) {}
+    if (!on) return; ["devgrid.js?v=5", "tokens-model.js?v=2", "tokens-panel.js?v=5", "layout-editor.js?v=4"].forEach((src) => { const sc = document.createElement("script"); sc.src = src; sc.async = false; document.body.appendChild(sc); }); })();</script>
   <script>
     // after the load-in shadow animation finishes, hand off to hover transitions
     (() => { const f = document.querySelector(".email-cta"); if (!f) return;

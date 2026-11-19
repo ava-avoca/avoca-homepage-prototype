@@ -83,8 +83,10 @@
   nodes.forEach((n, i) => n.addEventListener("mouseenter", () => { target = (i * 360) / N; }));
   wheel.addEventListener("mouseenter", () => (paused = true));
   wheel.addEventListener("mouseleave", () => { paused = false; target = null; });
-  new IntersectionObserver(([e]) => (seen = e.isIntersecting)).observe(wheel);
-  (function tick(now) {
+  let running = false;
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !running) { running = true; last = performance.now(); requestAnimationFrame(tick); } }).observe(wheel);
+  function tick(now) {
+    if (!seen) { running = false; return; } // stop the loop while off screen (or hidden)
     if (paused && target != null) {
       if (deg !== target) { deg = target; comet.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: "ease-out" }); } // jump, fade in
     } else if (!paused && seen && !RM) deg = (deg + ((now - last) / LAP) * 360) % 360;
@@ -93,6 +95,6 @@
     const at = Math.floor((deg + 0.5) / (360 / N)) % N;
     if (!paused && at !== state.active) setActive(at);
     requestAnimationFrame(tick);
-  })(last);
+  }
   setActive(0);
 })();
