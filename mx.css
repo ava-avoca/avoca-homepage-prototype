@@ -175,3 +175,5 @@ body[data-era="new"]:not(.m-open) .hero .nav:not(.float) .nav-burger i { backgro
 .mm-line { font-size: 15px; line-height: 1.7; }
 .mx-latest-head { margin-top: 22px; }
 @media (max-width: 760px) { .mx-latest { width: 100%; } .mm-card { padding: 26px 24px 28px; gap: 16px; } }
+/* dots back on top of the card, still centred */
+.mx-latest-head { order: 0; margin: 0 0 22px; }
