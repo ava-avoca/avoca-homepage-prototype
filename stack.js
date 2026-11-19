@@ -82,8 +82,8 @@
     const bld = BIZ.map(([x, y], k) => { const w = .2 + rnd(k + 40) * .08, d = .14 + rnd(k + 50) * .05, h = .07 + rnd(k + 60) * .06;
       return `<div class="biz" style="left:${ub(x + .7 - w / 2)};top:${ub(y + .7 - d / 2)};width:${ub(w)};height:${ub(d)};--h:${ub(h)};--k:${k}">
         <i class="bw f"></i><i class="bw b"></i><i class="bs l"></i><i class="bs r"></i><i class="bt"></i></div>`; }).join("");
-    const beams = BIZ.map(([x, y], k) => `<i class="beam" style="left:${ub(x)};top:${ub(y)};--k:${k}"></i>`).join("");
-    return `<div class="stk-tiers">${floor}${beams}</div>`;
+    const beams = [[-.12, -.12], [.12, -.12], [-.12, .12], [.12, .12], [0, 0]].map(([x, y], k) => `<i class="beam" style="left:${ub(x)};top:${ub(y)};--k:${k}"></i>`).join("");
+    return `<div class="stk-tiers">${beams}</div>`;
   }
   const route = ([c, r]) => `M${H} ${H} L${c} ${H} L${c} ${r + .5}`;
   const city = `<div class="stk-city"><svg viewBox="0 0 ${G} ${G}" preserveAspectRatio="none">
@@ -106,13 +106,12 @@
     if (i === step) return;
     step = i;
     // the last slab lands, then the scene goes straight to the finale: Avoca underneath the city
-    clearTimeout(set._f); root.classList.remove("final");
-    if (i >= N - 1) set._f = setTimeout(() => root.classList.add("final"), REDUCED ? 0 : 1100);
+    clearTimeout(set._f); root.classList.remove("final", "cube");
+    if (i >= N - 1) set._f = setTimeout(() => root.classList.add("cube", "final"), REDUCED ? 0 : 1100);
     i = Math.min(i, N - 1);
     els.forEach((el, k) => { el.classList.toggle("on", k <= i); el.classList.toggle("cur", k === i); el.classList.toggle("below", k < i); });
     root.style.setProperty("--n", i + 1);
     root.classList.toggle("whole", i === N - 1);
-    root.classList.toggle("cube", i === N - 1); // last layer: every slab closes up into one block
   }
   window.AvocaSys = { set, get step() { return step; } };
   set(0);

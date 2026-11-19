@@ -228,3 +228,9 @@
 .stk-cube .top img { width: 42%; }
 .stk.cube.final .stk-scene { transform: translateY(calc(var(--s) * .52)) rotateX(58deg) rotateZ(-40deg) scale(.52); }
 .stk-cube { --ch: calc(var(--s) * .24); } /* reads as equal-sided at this camera angle */
+/* finale v3: lines drop straight from the city into the top of the cube; no ground state in between */
+.stk-tiers { --zc: calc(var(--s) * .24); }
+.beam { height: calc(var(--z2) - var(--zc)); transform: translateZ(var(--zc)) rotateX(90deg) scaleY(0); background: linear-gradient(rgba(0,114,206,.9), rgba(0,114,206,.35)); }
+.stk.final .beam { transform: translateZ(var(--zc)) rotateX(90deg); }
+.stk-city, .stk-homes { transition: opacity .7s ease; }
+.stk.final .stk-slab { transition: opacity .3s ease; }
