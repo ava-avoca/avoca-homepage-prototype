@@ -3,7 +3,7 @@
 .stk { position: absolute; inset: 0; overflow: hidden; container-type: size;
   background: radial-gradient(120% 90% at 50% 30%, #fbfaf7 0%, var(--cream) 55%, #ebe6dd 100%); }
 .stk-scene { position: absolute; left: 50%; top: 47%; width: 0; height: 0; transform-style: preserve-3d;
-  --s: min(70cqw, 58cqh); --gap: calc(var(--s) * .17);
+  --s: min(70cqw, 58cqh); --gap: calc(var(--s) * (.2 - var(--n, 1) * .02)); transition: transform 1s cubic-bezier(.16,1,.3,1);
   transform: translateY(calc(var(--gap) * (var(--n, 1) - 1) * .4)) rotateX(58deg) rotateZ(-40deg); transition: transform 1s cubic-bezier(.16,1,.3,1); }
 .stk-floor { position: absolute; left: calc(var(--s) * -.5); top: calc(var(--s) * -.5); width: var(--s); height: var(--s); border-radius: 22px;
   background: rgba(13, 32, 79, .22); filter: blur(28px); transform: translateZ(-40px) scale(1.04); opacity: .55; }
@@ -88,23 +88,36 @@
 .stk.cube .stk-slab .stk-edge { box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); }
 .stk.cube .stk-slab:first-child .stk-edge { box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 30px 60px rgba(13, 32, 79, .22); }
 
-/* the city grid: appears under the cube on the last layer; routes run from the cube along the streets to booked homes */
+/* the city: solid square blocks in a light-to-dark blue ombre; the cream gaps are the streets */
 .stk-city { position: absolute; left: calc(var(--s) * -1.4); top: calc(var(--s) * -1.4); width: calc(var(--s) * 2.8); height: calc(var(--s) * 2.8);
   transform: translateZ(-26px); opacity: 0; transition: opacity .8s ease;
-  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent); mask-image: radial-gradient(closest-side, #000 55%, transparent);
-  background: repeating-linear-gradient(90deg, rgba(13,32,79,.12) 0 1px, transparent 1px calc(100% / 12)), repeating-linear-gradient(0deg, rgba(13,32,79,.12) 0 1px, transparent 1px calc(100% / 12)); }
+  -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent); mask-image: radial-gradient(closest-side, #000 60%, transparent); }
 .stk-city svg { width: 100%; height: 100%; display: block; overflow: visible; }
-.stk-city .blk { fill: rgba(255, 255, 255, .75); stroke: rgba(13, 32, 79, .1); stroke-width: .02; }
-.stk-city .rt { fill: none; stroke: var(--blue); stroke-width: .07; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.stk-city .pin { fill: var(--blue); stroke: #fff; stroke-width: .06; opacity: 0; transform-box: fill-box; transform-origin: center; }
-.stk-city .ping { fill: none; stroke: var(--blue); stroke-width: .04; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.stk-city .blk { fill: url(#stkOmbre); }
+.stk-city .rt { fill: none; stroke: var(--navy); stroke-width: .08; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .stk.cube .stk-city { opacity: 1; transition-delay: .3s; }
 .stk.cube .stk-city .rt { animation: cityRoute 1.1s cubic-bezier(.65,0,.35,1) calc(.7s + var(--k) * .16s) forwards; }
-.stk.cube .stk-city .pin { animation: cityPin .4s cubic-bezier(.34,1.4,.5,1) calc(1.5s + var(--k) * .16s) forwards; }
-.stk.cube .stk-city .ping { animation: cityPing 2.4s ease-out calc(1.9s + var(--k) * .3s) infinite; }
 @keyframes cityRoute { to { stroke-dashoffset: 0; } }
-@keyframes cityPin { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
-@keyframes cityPing { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(3.2); } }
+
+/* little 3D houses: four walls and a hip roof, popping up at the end of each route */
+.stk-homes { position: absolute; left: calc(var(--s) * -1.4); top: calc(var(--s) * -1.4); width: calc(var(--s) * 2.8); height: calc(var(--s) * 2.8);
+  transform: translateZ(-25px); transform-style: preserve-3d; pointer-events: none; --cell: calc(var(--s) * 2.8 / 12); --w: calc(var(--cell) * .5); --h: calc(var(--cell) * .34); --L: calc(var(--w) * .6403); }
+.hs { position: absolute; left: calc(var(--cell) * (var(--c) + .5) - var(--w) / 2); top: calc(var(--cell) * (var(--r) + .5) - var(--w) / 2);
+  width: var(--w); height: var(--w); transform-style: preserve-3d; transform-origin: 50% 50% 0; transform: scale3d(1, 1, .001); opacity: 0;
+  transition: transform .6s cubic-bezier(.34,1.5,.5,1), opacity .25s ease; }
+.hs i { position: absolute; display: block; backface-visibility: visible; }
+.hs .w { background: #fff; }
+.hs .wf, .hs .wb { left: 0; width: var(--w); height: var(--h); transform-origin: top; transform: rotateX(90deg); }
+.hs .wb { top: 0; background: #e9eef6; } .hs .wf { top: var(--w); background: #f7f9fc; }
+.hs .wl, .hs .wr { top: 0; width: var(--h); height: var(--w); transform-origin: left; transform: rotateY(-90deg); }
+.hs .wl { left: 0; background: #dfe7f2; } .hs .wr { left: var(--w); background: #fff; }
+.hs .rf { background: var(--navy); }
+.hs .rfr { left: 0; top: calc(var(--w) - var(--L)); width: var(--w); height: var(--L); transform-origin: bottom; transform: translateZ(var(--h)) rotateX(-38.66deg); clip-path: polygon(0 100%, 100% 100%, 50% 0); background: #1b3266; }
+.hs .rb { left: 0; top: 0; width: var(--w); height: var(--L); transform-origin: top; transform: translateZ(var(--h)) rotateX(38.66deg); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.hs .rl { left: 0; top: 0; width: var(--L); height: var(--w); transform-origin: left; transform: translateZ(var(--h)) rotateY(-38.66deg); clip-path: polygon(0 0, 0 100%, 100% 50%); background: #0b1a40; }
+.hs .rr { left: calc(var(--w) - var(--L)); top: 0; width: var(--L); height: var(--w); transform-origin: right; transform: translateZ(var(--h)) rotateY(38.66deg); clip-path: polygon(100% 0, 100% 100%, 0 50%); background: #24407a; }
+.stk.cube .hs { transform: scale3d(1, 1, 1); opacity: 1; transition-delay: calc(1.5s + var(--k) * .16s); }
+@media (prefers-reduced-motion: reduce) { .stk.cube .stk-city .rt { animation: none; stroke-dashoffset: 0; } .stk.cube .hs { transition: none; } }
 /* pull back a little so the grid reads around the cube */
 .stk.cube .stk-scene { transform: translateY(calc(var(--gap) * .9)) rotateX(58deg) rotateZ(-40deg) scale(.72); }
 .stk.cube .stk-floor { opacity: .9; }
@@ -112,4 +125,3 @@
 .stk.cube .stk-slab .stk-edge { background: linear-gradient(135deg, #2b3d6b, #0d204f); }
 .stk.cube .stk-slab.below .stk-face { opacity: 1; background: linear-gradient(135deg, #3a4c78, #1a2c5c); border-color: rgba(255,255,255,.25); box-shadow: none; }
 .stk.cube .stk-slab.below .stk-face > * { opacity: 0; }
-.stk-city .pin { r: .15; } .stk-city .ping { r: .15; }
