@@ -9,14 +9,16 @@ body[data-era="new"] { --mx-rail: max(0px, calc(var(--mx-gut) - 50px)); }
 
 /* ---------- logo strip ---------- */
 .mx-logos { position: relative; background: var(--cream); padding: 30px 0 32px; }
-.mx-logos-row { width: min(1572px, calc(100% - 48px)); margin: 0 auto; height: 62px; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); column-gap: clamp(20px, 3.7vw, 64px);
-  align-items: center; justify-items: center;
+.mx-logos-row { width: min(1572px, calc(100% - 48px)); margin: 0 auto; height: 62px; overflow: hidden; display: flex; align-items: center;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 13.3%, #000 86.3%, transparent); mask-image: linear-gradient(90deg, transparent, #000 13.3%, #000 86.3%, transparent); }
-.mx-logos-row img { display: block; max-width: 100%; height: auto; }
+/* smaller logos, looping carousel (the set is duplicated so the loop is seamless) */
+.mx-logos-track { display: flex; align-items: center; gap: 80px; padding-right: 80px; width: max-content; animation: mxLogos 45s linear infinite; }
+.mx-logos-row:hover .mx-logos-track { animation-play-state: paused; }
+.mx-logos-track img { display: block; flex: none; width: auto; } /* heights come from each logo (72% of its Figma size) */
+@keyframes mxLogos { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .mx-logos-track { animation: none; } }
 .mx-logos::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; border-top: 1px solid rgba(0, 0, 0, .1); }
-@media (max-width: 760px) {
-  .mx-logos-row { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 20px; height: auto; -webkit-mask-image: none; mask-image: none; }
-}
+@media (max-width: 760px) { .mx-logos-track { gap: 48px; padding-right: 48px; } .mx-logos-track img { zoom: .85; } }
 
 /* ---------- products: v3 structure (heading + list pinned together on the left, outlined panel on the right) ---------- */
 body[data-era="new"] .feat { background: var(--cream); }

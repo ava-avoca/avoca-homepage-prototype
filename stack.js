@@ -8,10 +8,26 @@
   const N = items.length;
   const slabs = items.map((it, i) => ({ title: it.querySelector(".ft-title").textContent, icon: it.querySelector(".ft-mark").innerHTML }));
 
+  // one real product moment per slab (illustrative data), based on the original feature animations
+  const PHONE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 11.6v2a1.3 1.3 0 0 1-1.4 1.3 13 13 0 0 1-5.7-2 12.8 12.8 0 0 1-3.9-4A13 13 0 0 1 1.5 3.2 1.3 1.3 0 0 1 2.8 1.8h2a1.3 1.3 0 0 1 1.3 1.1c.1.6.2 1.3.5 1.9a1.3 1.3 0 0 1-.3 1.4l-.8.8a10.4 10.4 0 0 0 3.9 3.9l.8-.8a1.3 1.3 0 0 1 1.4-.3c.6.2 1.3.4 1.9.5a1.3 1.3 0 0 1 1.1 1.3z"/></svg>';
+  const MOMENT = {
+    "Drive More Traffic": `<div class="sk-card"><div class="sk-row"><span class="sk-k">Visitors</span><em class="sk-up">+128%</em></div><b class="sk-big">21,340</b>
+        <svg class="sk-spark" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="0,24 14,22 28,23 42,17 56,18 70,11 84,9 100,3"/></svg></div>
+      <div class="sk-chips"><span>AEO</span><span>SEO</span><span>Ads</span></div>`,
+    "Convert Every Lead": `<div class="sk-chips"><span>Google LSA</span><span>Yelp</span><span>Thumbtack</span></div>
+      <p class="sk-bubble">Hi Sharon! Saw your roofing request. Does Thursday at 9 work?</p><span class="sk-k sk-note">Replied in 28s</span>`,
+    "Answer Every Call": `<div class="sk-call"><span class="sk-av">AA</span><span class="sk-who"><b>Alejandro A.</b><span>Mobile call</span></span><span class="sk-btn">${PHONE}</span></div>
+      <div class="sk-card sk-ticket"><div class="sk-row"><b>AC repair</b><em class="sk-up">Booked</em></div><span class="sk-k">Tomorrow 8–10 AM · $640</span></div>`,
+    "Fill the Board": `<div class="sk-card"><div class="sk-row"><span class="sk-k">This week</span><b>96% full</b></div>
+        <div class="sk-week">${Array.from({ length: 20 }, (_, k) => `<i class="${[3, 9, 14].includes(k) ? "new" : k === 18 ? "" : "on"}"></i>`).join("")}</div></div>
+      <div class="sk-chips"><span>Unsold estimates</span><span>Memberships</span></div>`,
+    "Coach Your Team": `<div class="sk-card"><div class="sk-row"><span class="sk-k">Avg call score</span><em class="sk-up">+8%</em></div><b class="sk-big">94</b>
+        <div class="sk-bar"><span>Booking rate</span><i style="--w:68%"></i></div><div class="sk-bar"><span>Unbooked reasons</span><i style="--w:24%"></i></div></div>`,
+  };
   root.innerHTML = `<div class="stk-scene"><div class="stk-floor"></div>${slabs.map((s, i) => `
     <div class="stk-slab" data-i="${i}" style="--i:${i}">
       <div class="stk-edge"></div>
-      <div class="stk-face"><span class="stk-ico">${s.icon}</span><span class="stk-name">${s.title}</span></div>
+      <div class="stk-face"><div class="sk-head"><span class="stk-ico">${s.icon}</span><span class="stk-name">${s.title}</span></div><div class="sk-body">${MOMENT[s.title] || ""}</div></div>
     </div>`).join("")}</div>`;
   const els = [...root.querySelectorAll(".stk-slab")];
   let step = -1;
