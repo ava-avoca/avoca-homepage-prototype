@@ -10,27 +10,45 @@
   });
 
   // The hero loop is 9 sections of 7s: Sila, Genz-Ryan, Four Seasons, three times over. The logo, proof stats and
-  // latest bookings follow whichever customer is on screen. Stats are from each customer's story film; bookings are illustrative.
+  // product moment follow whichever customer is on screen. Stats are from each customer's story; moments are illustrative.
   const A = "assets/";
+  const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg>';
+  const PHONE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 11.6v2a1.3 1.3 0 0 1-1.4 1.3 13 13 0 0 1-5.7-2 12.8 12.8 0 0 1-3.9-4A13 13 0 0 1 1.5 3.2 1.3 1.3 0 0 1 2.8 1.8h2a1.3 1.3 0 0 1 1.3 1.1c.1.6.2 1.3.5 1.9a1.3 1.3 0 0 1-.3 1.4l-.8.8a10.4 10.4 0 0 0 3.9 3.9l.8-.8a1.3 1.3 0 0 1 1.4-.3c.6.2 1.3.4 1.9.5a1.3 1.3 0 0 1 1.1 1.3z"/></svg>';
+  // each customer gets a different product moment (illustrative), matched to what their story credits Avoca with
+  const WAVE = Array.from({ length: 28 }, (_, j) => `<i style="--j:${j}"></i>`).join("");
+  // one quiet product moment per customer (illustrative): scheduler for Sila, AI call for Genz-Ryan, Sarah on the board for Four Seasons
+  const MOMENTS = {
+    scheduler: () => `<div class="mm-card mm-sched">
+        <div class="mm-row"><b>AC repair</b><span class="mm-dim">Tuesday</span></div>
+        <div class="mm-slots">${["8–10", "10–12", "1–3"].map((t, k) => `<span class="${k === 1 ? "pick" : ""}" style="--d:${150 + k * 90}ms">${t}</span>`).join("")}</div>
+        <div class="mm-ok" style="--d:1700ms"><i>${CHECK}</i>Booked</div>
+      </div>`,
+    call: () => `<div class="mm-card mm-call">
+        <div class="mm-row"><span class="mm-ico">${PHONE}</span><b>Furnace repair</b><span class="mm-dim mm-timer">0:42</span></div>
+        <div class="mm-wave" style="--d:150ms">${WAVE}</div>
+        <div class="mm-ok" style="--d:2200ms"><i>${CHECK}</i>Booked · Today 2–4 PM</div>
+      </div>`,
+    board: () => `<div class="mm-card mm-board">
+        ${[["M. Reyes", 44], ["Sarah", 41, 1], ["J. Patel", 37]].map(([n, r, ai], k) => `<div class="mm-rank${ai ? " ai" : ""}" style="--d:${150 + k * 140}ms;--w:${r * 2}%"><b>${n}${ai ? "<em>AI</em>" : ""}</b><i></i><span>${r}%</span></div>`).join("")}
+      </div>`,
+  };
   const CUST = [
-    { name: "Sila Services", logo: A + "v1/image938.png", w: 69, h: 32, story: "customer.html?slug=sila-services", btn: "Read Sila’s story",
-      stats: [["$100M+", "Revenue: $100M+ booked through Avoca (Jan. to Oct. ‘26)"], ["100,000+", "Jobs booked: 100,000+ by Avoca (Jan. to Oct. ‘26)"]],
-      rows: [["AC repair", "$640", "Booked 2 min ago · King of Prussia, PA"], ["Water heater install", "$2,450", "Booked 4 min ago · Cherry Hill, NJ"], ["Panel upgrade", "$3,200", "Booked 7 min ago · Wilmington, DE"]] },
-    { name: "Genz-Ryan", logo: A + "customers/genzryan-logo.svg", w: 96, h: 32, white: true, story: "customer.html?slug=genz-ryan-outbound", btn: "Read Genz-Ryan’s story",
-      stats: [["+25%", "Conversion rate since turning on the Avoca AI CSR"], ["100%", "Of incoming calls answered by Avoca AI"]],
-      rows: [["Furnace repair", "$480", "Booked 1 min ago · Burnsville, MN"], ["Drain cleaning", "$325", "Booked 3 min ago · Eagan, MN"], ["AC replacement", "$9,800", "Booked 6 min ago · Lakeville, MN"]] },
-    { name: "Four Seasons", text: "Four Seasons", story: "customers.html", btn: "See all customer stories",
-      stats: [["150,000+", "Talk minutes handled by Avoca"], ["50%", "Of inbound calls handled by Avoca AI"]],
-      rows: [["Furnace tune-up", "$189", "Booked 2 min ago · Naperville, IL"], ["Sump pump repair", "$640", "Booked 5 min ago · Oak Lawn, IL"], ["Heat pump estimate", "$14,500", "Booked 8 min ago · Schaumburg, IL"]] },
+    { name: "Sila Services", logo: A + "v1/image938.png", w: 69, h: 32, story: "customer.html?slug=sila-services", btn: "Read Sila’s story", moment: "scheduler",
+      stats: [["$100M+", "Revenue: $100M+ booked through Avoca (Jan. to Oct. ‘26)"], ["100,000+", "Jobs booked: 100,000+ by Avoca (Jan. to Oct. ‘26)"]] },
+    { name: "Genz-Ryan", logo: A + "customers/genzryan-logo.svg", w: 96, h: 32, white: true, story: "customer.html?slug=genz-ryan-outbound", btn: "Read Genz-Ryan’s story", moment: "call",
+      stats: [["+25%", "Conversion rate since turning on the Avoca AI CSR"], ["100%", "Of incoming calls answered by Avoca AI"]] },
+    { name: "Four Seasons", text: "Four Seasons", story: "customers.html", btn: "See all customer stories", moment: "board",
+      stats: [["150,000+", "Talk minutes handled by Avoca"], ["50%", "Of inbound calls handled by Avoca AI"]] },
   ];
-  const list = document.getElementById("mxList"), dots = document.querySelector(".mx-dots"), stage = document.querySelector(".mx-stage");
+  const list = document.getElementById("mxMoment"), dots = document.querySelector(".mx-dots"), stage = document.querySelector(".mx-stage");
   if (!list || !dots || !stage || !v) return;
   const logo = stage.querySelector(".mx-logo"), stats = [...stage.querySelectorAll(".mx-stat")], more = stage.querySelector(".mx-more");
   const brand = document.createElement("span"); brand.className = "mx-logo-text"; logo.after(brand);
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fade = [list, ...stats, logo, brand];
   const render = (c) => {
-    list.innerHTML = c.rows.map(([t, val, sub]) => `<li><div class="mx-row"><b>${t}</b><span>${val}</span></div><small>${sub}</small></li>`).join("");
+    list.innerHTML = MOMENTS[c.moment]();
+    list.classList.remove("play"); void list.offsetWidth; requestAnimationFrame(() => list.classList.add("play"));
     stats.forEach((st, k) => { st.querySelector("dt").textContent = c.stats[k][0]; st.querySelector("dd").textContent = c.stats[k][1]; });
     if (c.logo) { logo.hidden = false; brand.hidden = true; logo.src = c.logo; logo.width = c.w; logo.height = c.h; logo.alt = c.name; logo.classList.toggle("mx-logo-white", !!c.white); logo.style.width = c.w + "px"; }
     else { logo.hidden = true; brand.hidden = false; brand.textContent = c.text; }

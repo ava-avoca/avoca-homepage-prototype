@@ -12,7 +12,7 @@
   if (!v) return;
   startMux(); // v1: Avoca's "Home Hero" cut (Sila footage) on Mux
   function startMux() {
-  const src = "https://stream.mux.com/3yc3sJt01zvU3fjuxkWrO4lT1Guec1LGyCm01hWv00eikk.m3u8"; // customer loop: Sila, Genz-Ryan, Four Seasons (9 x 7s)
+  const src = "https://stream.mux.com/8001VQjDLB01dnWHFLSFy1j021LB5i01FVkfSAD9PFhYsSc.m3u8"; // customer loop: Sila, Genz-Ryan, Four Seasons (9 x 7s)
   const attach = () => {
     if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); h.attachMedia(v); h.loadSource(src); }
     else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src;
