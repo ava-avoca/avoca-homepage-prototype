@@ -42,19 +42,20 @@
 
   const word = sec.querySelector(".vt-word");
   const names = tiles.map((el) => el.querySelector(".vt-label").textContent);
-  let wi = 0, held = false;
+  let wi = 0, held = false, target = "Every Trade.", swapT = 0;
   function show(text) {
-    if (word.textContent === text + ".") return;
+    target = text + ".";
+    if (word.textContent === target) return;
     word.classList.add("out");
-    setTimeout(() => { word.textContent = text + "."; word.classList.remove("out"); }, 180);
+    clearTimeout(swapT);
+    swapT = setTimeout(() => { word.textContent = target; word.classList.remove("out"); }, 160);
   }
-  setInterval(() => { if (held || !running || reduce) return; wi = (wi + 1) % names.length; show(names[wi]); }, 1600);
 
   tiles.forEach((el, i) => {
     el.addEventListener("pointerenter", () => { held = true; wi = i; show(names[i]); });
     el.addEventListener("focus", () => { held = true; wi = i; show(names[i]); });
-    el.addEventListener("pointerleave", () => { held = false; });
-    el.addEventListener("blur", () => { held = false; });
+    el.addEventListener("pointerleave", () => { held = false; setTimeout(() => { if (!held) show("Every Trade"); }, 120); });
+    el.addEventListener("blur", () => { held = false; setTimeout(() => { if (!held) show("Every Trade"); }, 120); });
     const stop = () => { if (paused) return; paused = true; offset += (performance.now() - t0) / 1000 / PERIOD * Math.PI * 2; t0 = performance.now(); };
     const go = () => { paused = false; t0 = performance.now(); };
     el.addEventListener("pointerenter", stop); el.addEventListener("pointerleave", go);
