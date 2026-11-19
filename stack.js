@@ -6,6 +6,7 @@
   if (!root) return;
   const items = [...document.querySelectorAll("#features .ft-item")];
   const N = items.length;
+  const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const slabs = items.map((it, i) => ({ title: it.querySelector(".ft-title").textContent, icon: it.querySelector(".ft-mark").innerHTML }));
 
   // one real product moment per slab (illustrative data), based on the original feature animations
@@ -81,8 +82,8 @@
     const bld = BIZ.map(([x, y], k) => { const w = .2 + rnd(k + 40) * .08, d = .14 + rnd(k + 50) * .05, h = .07 + rnd(k + 60) * .06;
       return `<div class="biz" style="left:${ub(x + .7 - w / 2)};top:${ub(y + .7 - d / 2)};width:${ub(w)};height:${ub(d)};--h:${ub(h)};--k:${k}">
         <i class="bw f"></i><i class="bw b"></i><i class="bs l"></i><i class="bs r"></i><i class="bt"></i></div>`; }).join("");
-    const beams = BIZ.map(([x, y], k) => `<i class="beam lo" style="left:${ub(x)};top:${ub(y)};--k:${k}"></i><i class="beam hi" style="left:${ub(x)};top:${ub(y)};--k:${k}"></i>`).join("");
-    return `<div class="stk-tiers">${floor}<div class="stk-biz">${bld}</div>${beams}</div>`;
+    const beams = BIZ.map(([x, y], k) => `<i class="beam" style="left:${ub(x)};top:${ub(y)};--k:${k}"></i>`).join("");
+    return `<div class="stk-tiers">${floor}${beams}</div>`;
   }
   const route = ([c, r]) => `M${H} ${H} L${c} ${H} L${c} ${r + .5}`;
   const city = `<div class="stk-city"><svg viewBox="0 0 ${G} ${G}" preserveAspectRatio="none">
@@ -104,7 +105,9 @@
   function set(i) {
     if (i === step) return;
     step = i;
-    root.classList.toggle("final", i >= N); // one scroll past the last product: the stack becomes a solid cube
+    // the last slab lands, then the scene goes straight to the finale: Avoca underneath the city
+    clearTimeout(set._f); root.classList.remove("final");
+    if (i >= N - 1) set._f = setTimeout(() => root.classList.add("final"), REDUCED ? 0 : 1100);
     i = Math.min(i, N - 1);
     els.forEach((el, k) => { el.classList.toggle("on", k <= i); el.classList.toggle("cur", k === i); el.classList.toggle("below", k < i); });
     root.style.setProperty("--n", i + 1);

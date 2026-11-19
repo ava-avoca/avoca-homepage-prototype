@@ -34,8 +34,8 @@
     const r = scroller.getBoundingClientRect();
     const total = scroller.offsetHeight - innerHeight;
     const p = Math.min(1, Math.max(0, -r.top / total));
-    const stage = Math.min(N, Math.floor(p * (N + 1))); // N + 1 stages: each product, then the stack closes into the cube
-    activate(Math.min(N - 1, stage));
+    const stage = Math.min(N - 1, Math.floor(p * N));
+    activate(stage);
     window.AvocaSys && window.AvocaSys.set(stage);
   }
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -45,7 +45,7 @@
     if (mobile.matches) return;
     const top = scroller.getBoundingClientRect().top + scrollY;
     const total = scroller.offsetHeight - innerHeight;
-    scrollTo({ top: top + total * ((i + .5) / (N + 1)), behavior: "smooth" });
+    scrollTo({ top: top + total * ((i + .5) / N), behavior: "smooth" });
   }));
 
   // phones: everything open; the diagram steps through the layers on its own while it's on screen

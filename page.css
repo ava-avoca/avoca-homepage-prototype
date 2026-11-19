@@ -57,5 +57,5 @@ body[data-era="new"] .ft-replay { display: none; }
 }
 
 /* products: 6 layers plus the closing cube stage */
-body[data-era="new"] .feat .ft-scroll { height: calc(100vh + 7 * 70vh) !important; }
+body[data-era="new"] .feat .ft-scroll { height: calc(100vh + 6 * 75vh) !important; }
 @media (max-width: 760px) { body[data-era="new"] .feat .ft-scroll { height: auto !important; } }

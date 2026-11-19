@@ -208,3 +208,23 @@
 .stk.final .stk-city { transform: translateZ(calc(var(--s) * 1.2)); }
 .stk.final .stk-homes { transform: translateZ(calc(var(--s) * 1.2 + 1px)); }
 .stk.cube.final .stk-scene { transform: translateY(calc(var(--s) * .72)) rotateX(58deg) rotateZ(-40deg) scale(.47); }
+
+/* ===== finale v2: two layers. A glass Avoca cube underneath, the city above; lines rise from Avoca into the city ===== */
+.stk-tiers { --z2: calc(var(--s) * .95); }
+.beam { height: var(--z2); transform: rotateX(90deg) scaleY(0); }
+.stk.final .beam { transform: rotateX(90deg); transition-delay: calc(1s + var(--k) * .08s); }
+.stk.final .stk-city { transform: translateZ(calc(var(--s) * .95)); }
+.stk.final .stk-homes { transform: translateZ(calc(var(--s) * .95 + 1px)); }
+.stk.final .stk-homes .ctr { display: block; }
+/* a true cube: equal sides, glassy brand blue fading to navy at the base */
+.stk-cube { left: calc(var(--s) * -.19); top: calc(var(--s) * -.19); width: calc(var(--s) * .38); height: calc(var(--s) * .38); --ch: calc(var(--s) * .38); }
+.stk-cube .f, .stk-cube .b { width: calc(var(--s) * .38); } .stk-cube .f { top: calc(var(--s) * .38); }
+.stk-cube .l, .stk-cube .r { height: calc(var(--s) * .38); } .stk-cube .r { left: calc(var(--s) * .38); }
+.stk-cube .f, .stk-cube .b { background: linear-gradient(to bottom, rgba(13, 32, 79, .92), rgba(0, 114, 206, .78)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
+.stk-cube .l, .stk-cube .r { background: linear-gradient(to right, rgba(13, 32, 79, .95), rgba(0, 114, 206, .82)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+.stk-cube .r { background: linear-gradient(to right, rgba(11, 40, 96, .92), rgba(40, 140, 225, .8)); }
+.stk-cube .f::after, .stk-cube .r::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .22) 46%, transparent 60%); }
+.stk-cube .top { background: linear-gradient(135deg, rgba(127, 188, 240, .95), rgba(0, 114, 206, .92) 55%, rgba(11, 74, 158, .95)); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55), inset 0 0 calc(var(--s) * .06) rgba(255, 255, 255, .35); }
+.stk-cube .top img { width: 42%; }
+.stk.cube.final .stk-scene { transform: translateY(calc(var(--s) * .52)) rotateX(58deg) rotateZ(-40deg) scale(.52); }
+.stk-cube { --ch: calc(var(--s) * .24); } /* reads as equal-sided at this camera angle */
