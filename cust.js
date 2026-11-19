@@ -1,0 +1,53 @@
+/* v1 customer sections (Harvey-style).
+ * Real Impact: a horizontal rail of story films; the card nearest the centre plays its Mux loop, the rest show stills.
+ * Testimonials: auto-advancing quotes with progress bars (click a bar to jump). */
+(() => {
+  const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- Real Impact rail ----------
+  const rail = document.getElementById("riRail");
+  if (rail) {
+    const cards = [...rail.children];
+    let live = null;
+    const play = (card) => {
+      if (live === card) return;
+      if (live) { live.classList.remove("live"); const ov = live.querySelector("video"); if (ov) ov.pause(); }
+      live = card; card.classList.add("live");
+      if (REDUCED) return;
+      let v = card.querySelector("video");
+      if (!v) {
+        v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("aria-hidden", "true");
+        const src = `https://stream.mux.com/${card.dataset.mux}.m3u8`;
+        if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true, maxBufferLength: 8 }); h.loadSource(src); h.attachMedia(v); }
+        else v.src = src;
+        card.prepend(v);
+      }
+      v.play().catch(() => {});
+    };
+    const pick = () => { const mid = rail.scrollLeft + rail.clientWidth / 2; let best = cards[0], d = 1e9;
+      cards.forEach((c) => { const cd = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (cd < d) { d = cd; best = c; } }); play(best); };
+    let t; rail.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(pick, 120); }, { passive: true });
+    // play only while the section is on screen
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) pick(); else if (live) { const v = live.querySelector("video"); if (v) v.pause(); } }, { threshold: .35 }).observe(rail);
+    // start with the second card centred so there's a peek on both sides
+    requestAnimationFrame(() => { const c = cards[1]; if (c) rail.scrollLeft = c.offsetLeft - (rail.clientWidth - c.offsetWidth) / 2; });
+  }
+
+  // ---------- Testimonials ----------
+  const tq = document.querySelector(".tq");
+  if (tq) {
+    const slides = [...tq.querySelectorAll(".tq-slide")], bars = [...tq.querySelectorAll(".tq-bar")];
+    const DUR = 8000;
+    let cur = 0, timer = 0, onScreen = false;
+    function show(k) {
+      cur = (k + slides.length) % slides.length;
+      slides.forEach((s, j) => { s.hidden = j !== cur; s.classList.toggle("in", j === cur); });
+      bars.forEach((b, j) => { b.classList.toggle("done", j < cur); b.classList.remove("on"); b.setAttribute("aria-selected", String(j === cur)); });
+      void bars[cur].offsetWidth; if (onScreen) bars[cur].classList.add("on");
+      clearTimeout(timer); if (onScreen && !REDUCED) timer = setTimeout(() => show(cur + 1), DUR);
+    }
+    bars.forEach((b, j) => b.addEventListener("click", () => show(j)));
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) show(cur); else { clearTimeout(timer); bars[cur].classList.remove("on"); } }, { threshold: .4 }).observe(tq);
+    tq.style.setProperty("--tq-dur", DUR + "ms");
+  }
+})();

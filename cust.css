@@ -1,0 +1,73 @@
+/* v1 customer sections, Harvey structure in Avoca's style: navy instead of black, Instrument Sans, sharp corners,
+   blues only, hairline rules. */
+.ri, .rs { background: var(--navy); color: var(--cream); }
+.ri { padding: 128px 0 96px; overflow: hidden; }
+.ri-head, .rs-in, .tq-in { width: min(1488px, calc(100% - 48px)); margin: 0 auto; }
+.ri-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 72px; }
+.ri-head h2, .rs h2 { margin: 0; font-size: 42px; line-height: 1.2; font-weight: 500; letter-spacing: -.01em; }
+.ri-more { flex: none; padding: 8px 14px; font-size: 14px; color: var(--cream); text-decoration: none; border: 1px solid rgba(245, 242, 237, .5); transition: background-color .2s ease, border-color .2s ease; }
+.ri-more:hover { background: rgba(245, 242, 237, .08); border-color: var(--cream); }
+
+/* rail of story films: the centred card plays, neighbours peek in */
+.ri-rail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 max(24px, calc((100% - 970px) / 2)); }
+.ri-rail::-webkit-scrollbar { display: none; }
+.ri-card { position: relative; flex: 0 0 min(970px, 82vw); aspect-ratio: 970 / 545; scroll-snap-align: center; overflow: hidden; background: #0a1838; color: #fff; text-decoration: none; }
+.ri-card img, .ri-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ri-card video { z-index: 1; opacity: 0; transition: opacity .6s ease; } .ri-card.live video { opacity: 1; }
+.ri-card::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, rgba(13, 32, 79, .72), rgba(13, 32, 79, .25) 65%, rgba(13, 32, 79, .1)); transition: background-color .5s ease; }
+.ri-card:not(.live)::after { background-color: rgba(13, 32, 79, .45); }
+.ri-copy { position: absolute; z-index: 3; left: 18.5%; top: 50%; translate: 0 -50%; display: grid; gap: 40px; justify-items: start; max-width: 50%; }
+.ri-t { font-size: clamp(24px, 2.4vw, 36px); line-height: 1.15; font-weight: 500; letter-spacing: -.01em; }
+.ri-play { width: 72px; height: 72px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .45);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .25s ease; }
+.ri-play svg { width: 18px; height: 18px; margin-left: 3px; }
+.ri-card:hover .ri-play { background: var(--blue); border-color: var(--blue); }
+.ri-logos { width: min(1100px, calc(100% - 48px)); margin: 80px auto 0; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; row-gap: 20px; }
+.ri-logos img { height: 26px; width: auto; padding: 0 32px; filter: brightness(0) invert(1); opacity: .6; }
+.ri-logos img + img { border-left: 1px solid rgba(245, 242, 237, .25); }
+
+/* testimonials */
+.tq { background: var(--cream); color: var(--navy); padding: 144px 0 120px; }
+.tq-in { position: relative; }
+.tq-slide { margin: 0; display: grid; grid-template-columns: minmax(0, 477px) minmax(0, 600px); justify-content: space-between; gap: 64px; align-items: start; }
+.tq-slide[hidden] { display: none; }
+.tq-photo { aspect-ratio: 1; overflow: hidden; background: #ddd8cf; }
+.tq-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tq-body { display: grid; justify-items: start; }
+.tq blockquote { margin: 0 0 56px; font-size: clamp(26px, 2.3vw, 36px); line-height: 1.22; font-weight: 500; letter-spacing: -.015em; text-indent: -.42em; }
+.tq figcaption { display: grid; gap: 4px; margin-bottom: 64px; }
+.tq figcaption b { font-size: 18px; font-weight: 500; } .tq figcaption span { font-size: 15px; color: var(--text-muted); }
+.tq-link { font-size: 18px; color: var(--navy); text-decoration: none; } .tq-link span { display: inline-block; transition: transform .25s ease; } .tq-link:hover span { transform: translateX(4px); }
+.tq-slide.in .tq-photo img, .tq-slide.in .tq-body > * { animation: tqIn .7s cubic-bezier(.16,1,.3,1) both; }
+.tq-slide.in .tq-body > :nth-child(2) { animation-delay: .08s; } .tq-slide.in .tq-body > :nth-child(3) { animation-delay: .14s; }
+@keyframes tqIn { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } }
+.tq-bars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 72px; }
+.tq-bar { all: unset; cursor: pointer; height: 14px; display: flex; align-items: center; }
+.tq-bar i { position: relative; display: block; width: 100%; height: 2px; background: rgba(13, 32, 79, .15); overflow: hidden; }
+.tq-bar i::after { content: ""; position: absolute; inset: 0; background: var(--navy); transform-origin: left; transform: scaleX(0); }
+.tq-bar.done i::after { transform: none; }
+.tq-bar.on i::after { animation: tqBar var(--tq-dur, 8s) linear forwards; }
+.tq-bar:focus-visible i { outline: 1px dashed var(--blue); outline-offset: 4px; }
+@keyframes tqBar { to { transform: none; } }
+
+/* results */
+.rs { padding: 128px 0 140px; }
+.rs h2 { margin-bottom: 140px; }
+.rs-list { border-top: 1px solid rgba(245, 242, 237, .18); }
+.rs-row { display: grid; grid-template-columns: 1fr 1fr; align-items: start; padding: 56px 0 44px; border-bottom: 1px solid rgba(245, 242, 237, .18); }
+.rs-row span { font-size: 18px; color: rgba(245, 242, 237, .85); padding-top: 4px; }
+.rs-row b { font-family: var(--font-num); font-weight: 400; font-size: clamp(52px, 5.4vw, 84px); line-height: .9; letter-spacing: -.02em; color: #fff; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+  .tq-slide { grid-template-columns: 1fr; gap: 40px; } .tq-photo { max-width: 420px; }
+  .rs-row { grid-template-columns: 1fr; gap: 16px; }
+  .ri-copy { left: 8%; max-width: 80%; gap: 24px; } .ri-play { width: 56px; height: 56px; }
+}
+@media (max-width: 760px) {
+  .ri, .tq, .rs { padding: 88px 0 72px; }
+  .ri-head { flex-direction: column; align-items: flex-start; margin-bottom: 40px; }
+  .ri-head h2, .rs h2 { font-size: 30px; } .rs h2 { margin-bottom: 64px; }
+  .ri-logos img { padding: 0 16px; height: 20px; }
+  .tq-bars { gap: 8px; margin-top: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .tq-slide.in * { animation: none !important; } .tq-bar.on i::after { animation: none; transform: none; } }
