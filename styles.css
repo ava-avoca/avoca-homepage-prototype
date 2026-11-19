@@ -1450,7 +1450,7 @@ body[data-era="new"] .hero .nav:not(.float):not(.open) .nav-demo { background: v
 
 /* sections the Figma drops (kept in the page, hidden) */
 body[data-era="new"] .customers, body[data-era="new"] .stories { display: none; }
-body[data-era="new"] .feat .ft-intro { display: none; }
+/* .ft-intro stays inside the pinned left column (scroll-jacked together with the list) */
 
 /* logo bar: navy logos drifting under the rails, faded at both edges */
 .v3-logos { background: var(--cream); height: 113px; display: flex; align-items: center; overflow: hidden; }
