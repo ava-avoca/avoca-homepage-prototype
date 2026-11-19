@@ -1478,10 +1478,9 @@ body[data-era="new"] .feat .ft-intro { display: none; }
 /* mosaic: the Figma 1548×1684 board, scaled; photos take the parchment's warmth (luminosity blend) */
 .v3-mosaic { position: relative; width: min(1548px, calc(var(--fw) - 40px)); margin: 20px auto 0; aspect-ratio: 1548 / 1684; background: var(--cream); isolation: isolate; }
 .v3-tile { position: absolute; margin: 0; overflow: hidden; background: var(--cream); outline: 1px solid rgba(0,0,0,.1); outline-offset: -1px; }
-.v3-tile img { width: 100%; height: 100%; object-fit: cover; display: block; mix-blend-mode: luminosity; transition: transform .9s var(--ease-out); }
-.v3-tile:hover img { transform: scale(1.03); }
+.v3-tile > img { width: 100%; height: 100%; object-fit: cover; display: block; mix-blend-mode: luminosity; transition: transform .9s var(--ease-out); }
 .v3-tile.t1 { left: 0;       top: 0;       width: 29.522%; height: 39.252%; }
-.v3-tile.t1 img { object-position: 30% 50%; }
+.v3-tile.t1 > img { object-position: 30% 50%; }
 .v3-tile.t2 { left: 30.814%; top: 0;       width: 29.522%; height: 19.359%; }
 .v3-tile.t3 { left: 61.628%; top: 0;       width: 38.372%; height: 29.216%; }
 .v3-tile.t4 { left: 0;       top: 40.261%; width: 29.522%; height: 19.359%; }
@@ -1489,7 +1488,7 @@ body[data-era="new"] .feat .ft-intro { display: none; }
 .v3-tile.t6 { left: 61.628%; top: 30.404%; width: 38.372%; height: 29.216%; }
 .v3-tile.t7 { left: 0;       top: 60.808%; width: 60.336%; height: 39.192%; }
 .v3-tile.t8 { left: 61.628%; top: 60.808%; width: 38.372%; height: 19.002%; }
-.v3-tile.t8 img { object-position: 50% 100%; }
+.v3-tile.t8 > img { object-position: 50% 100%; }
 .v3-tile.t9 { left: 61.628%; top: 80.998%; width: 38.372%; height: 19.002%; }
 
 @media (min-width: 761px) and (max-width: 1180px) { body[data-era="new"] .hero .hero-inner { width: calc(100% - 48px); margin-left: calc((100% - 48px) / -2); } }
@@ -1506,8 +1505,6 @@ body[data-era="new"] .feat .ft-intro { display: none; }
   .v3-mosaic { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: calc(100% - 32px); }
   .v3-tile { position: relative; inset: auto !important; width: auto !important; height: auto !important; aspect-ratio: 4 / 5; }
   .v3-tile.t7 { grid-column: span 2; aspect-ratio: 16 / 10; }
-  .v3-tile.t3 { display: none; } /* same photo as the wide tile */
-  .v3-tile.t6 { grid-column: span 2; aspect-ratio: 16 / 10; }
   body[data-era="new"] .hero .nav-bar::after { background: color-mix(in srgb, var(--cream) 25%, transparent); }
 }
 
@@ -1556,3 +1553,61 @@ body[data-era="new"] .gr-row { background: color-mix(in srgb, var(--cream) 7%, v
 body[data-era="new"] .gr-row b { background: var(--navy-deep); }
 body[data-era="new"] .tl-tile { background: var(--navy); border-color: color-mix(in srgb, var(--cream) 8%, transparent); }
 body[data-era="new"] .tl-tile:hover { background: #fff; border-color: #fff; }
+
+/* ================= v3 industry mosaic: hover lights the photo up and pulls out a case study =================
+   At rest: parchment-toned photos (luminosity blend). Hover/focus: full colour + a parchment panel slides up from
+   the bottom edge. Big tiles (.key) carry ROI + logo + quote; medium tiles a logo/name + one line; small tiles the trade. */
+.v3-tile { display: block; color: var(--navy); text-decoration: none; }
+.v3-tile > img { transition: transform .9s var(--ease-out), filter .5s ease; }
+.v3-tile:hover > img, .v3-tile:focus-visible > img { mix-blend-mode: normal; transform: scale(1.02); }
+.v3-tile:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+.v3-case {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  display: flex; flex-direction: column; gap: 14px; padding: 20px 22px 18px;
+  background: var(--cream-2); border-top: 1px solid var(--rule);
+  transform: translateY(101%); transition: transform .55s var(--ease-out);
+}
+.v3-tile:hover .v3-case, .v3-tile:focus-visible .v3-case { transform: none; }
+.v3-case > * { opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .5s var(--ease-out); }
+.v3-tile:hover .v3-case > *, .v3-tile:focus-visible .v3-case > * { opacity: 1; transform: none; }
+.v3-tile:hover .v3-case > :nth-child(2) { transition-delay: .06s; } .v3-tile:hover .v3-case > :nth-child(3) { transition-delay: .12s; } .v3-tile:hover .v3-case > :nth-child(4) { transition-delay: .18s; }
+.v3-case-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.v3-ind { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); }
+.v3-logo { flex: none; height: 26px; width: auto; max-width: 120px; object-fit: contain; filter: brightness(0) invert(10%) sepia(40%) saturate(3600%) hue-rotate(213deg) brightness(.85); }
+.v3-name { font-size: 14px; color: var(--navy); }
+.v3-stat { margin: 0; display: flex; align-items: baseline; gap: 14px; }
+.v3-stat b { flex: none; font-family: var(--font-num); font-weight: 400; font-size: 40px; line-height: 1; letter-spacing: -.02em; color: var(--navy); }
+.v3-stat span { font-size: 14px; line-height: 1.4; color: color-mix(in srgb, var(--navy) 75%, transparent); }
+.v3-quote { margin: 0; padding-left: 14px; border-left: 2px solid var(--navy); font-size: 15px; line-height: 1.5; color: var(--navy); }
+.v3-quote cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; color: color-mix(in srgb, var(--navy) 65%, transparent); }
+.v3-line { margin: 0; font-size: 14px; line-height: 1.45; color: color-mix(in srgb, var(--navy) 80%, transparent); }
+.v3-more { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--blue); }
+.v3-arr { width: 10px; height: 10px; }
+/* type-only tile (no photo): navy, always shows its stat; hover turns it brand blue */
+.v3-tile.type { background: var(--navy); outline-color: var(--navy); color: var(--cream); transition: background-color .3s ease; }
+.v3-tile.type .v3-case { inset: 0; transform: none; background: transparent; border: 0; justify-content: space-between; padding: 22px; }
+.v3-tile.type .v3-case > * { opacity: 1; transform: none; }
+.v3-tile.type .v3-ind, .v3-tile.type .v3-stat b { color: var(--cream); }
+.v3-tile.type .v3-stat { flex-direction: column; gap: 10px; }
+.v3-tile.type .v3-stat b { font-size: 56px; }
+.v3-tile.type .v3-stat span { color: color-mix(in srgb, var(--cream) 80%, transparent); max-width: 300px; }
+.v3-tile.type .v3-logo { filter: brightness(0) invert(1); }
+.v3-tile.type .v3-more { color: var(--cream); }
+.v3-tile.type:hover, .v3-tile.type:focus-visible { background: var(--blue); }
+/* industries ticker: items light up on hover */
+body[data-era="new"] .v3-team .tk-item { transition: opacity .25s ease; }
+body[data-era="new"] .v3-team .tk-item:hover { opacity: 1; }
+/* touch screens: no hover, so every tile shows its panel in colour (quotes dropped for room) */
+@media (hover: none) {
+  .v3-tile > img { mix-blend-mode: normal; }
+  .v3-case, .v3-case > * { transform: none; opacity: 1; }
+  .v3-case { padding: 12px 14px; gap: 8px; }
+  .v3-quote, .v3-more, .v3-line { display: none; }
+  .v3-stat b { font-size: 26px; } .v3-stat span { font-size: 12px; }
+}
+@media (max-width: 760px) {
+  .v3-tile.t5, .v3-tile.t6, .v3-tile.t7 { grid-column: span 2; aspect-ratio: 16 / 10; }
+  .v3-tile.type .v3-stat b { font-size: 40px; }
+  .v3-ind { font-size: 10px; } .v3-logo { height: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .v3-case, .v3-case > *, .v3-tile > img { transition: none; } }
