@@ -1706,3 +1706,12 @@ body[data-era="new"] .nav.float:not(.open) .nav-burger i { background: var(--cre
   .key .cs-stat b { font-size: 34px; }
 }
 @media (prefers-reduced-motion: reduce) { .cs-card, .cs-card > *, .cs-img { transition: none; } }
+
+/* ================= v3: Customer Stories back, directly under Every Team. Every Size. + ticker =================
+   One block: the team header and industries ticker lead straight into the story player (its own heading row stays as the section's sub-head). */
+body[data-era="new"] .stories { display: block; padding-bottom: 120px; }
+body[data-era="new"] .v3-team { padding-bottom: 0; border-bottom: 0; }
+body[data-era="new"] .v3-team > .bp-frame :is(.bl, .br) { display: none; }
+body[data-era="new"] .stories > .bp-frame { top: 0; }
+body[data-era="new"] .stories > .bp-frame :is(.tl, .tr) { display: none; }
+body[data-era="new"] .stories .st-wrap { padding-top: 72px; }
