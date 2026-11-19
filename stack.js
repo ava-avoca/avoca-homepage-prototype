@@ -99,6 +99,10 @@
       <div class="stk-edge"></div>
       <div class="stk-face"><div class="sk-head"><span class="stk-ico">${s.icon}</span><span class="stk-name">${s.title}</span></div><div class="sk-body">${MOMENT[s.title] || ""}</div></div>
     </div>`).join("")}</div>`;
+  // the finale is pre-rendered (assets/v1/finale.mp4, stepped frame by frame from this same scene) so it plays smoothly
+  const vid = document.createElement("video");
+  Object.assign(vid, { muted: true, playsInline: true, preload: "auto", src: "assets/v1/finale.mp4" });
+  vid.className = "stk-vid"; vid.setAttribute("aria-hidden", "true"); root.appendChild(vid);
   const els = [...root.querySelectorAll(".stk-slab")];
   let step = -1;
 
@@ -107,7 +111,12 @@
     step = i;
     // the last slab lands, then the scene goes straight to the finale: Avoca underneath the city
     clearTimeout(set._f); root.classList.remove("final", "cube");
-    if (i >= N - 1) set._f = setTimeout(() => root.classList.add("cube", "final"), REDUCED ? 0 : 1100);
+    if (i >= N - 1 && !window.__noFinale) set._f = setTimeout(() => {
+      root.classList.add("cube", "final");
+      if (REDUCED || !vid) return;
+      vid.currentTime = 0; vid.play().then(() => root.classList.add("vid-on")).catch(() => {});
+    }, REDUCED ? 0 : 1100);
+    if (i < N - 1 && vid) { root.classList.remove("vid-on"); vid.pause(); }
     i = Math.min(i, N - 1);
     els.forEach((el, k) => { el.classList.toggle("on", k <= i); el.classList.toggle("cur", k === i); el.classList.toggle("below", k < i); });
     root.style.setProperty("--n", i + 1);

@@ -242,3 +242,11 @@
   box-shadow: inset 0 0 0 1px rgba(13,32,79,.1), 0 30px 60px rgba(13,32,79,.12);
   background-image: linear-gradient(rgba(13,32,79,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(13,32,79,.07) 1px, transparent 1px), linear-gradient(135deg, #fdfcfa, #ece8e1);
   background-size: calc(var(--s) * .1) calc(var(--s) * .1), calc(var(--s) * .1) calc(var(--s) * .1), 100% 100%; }
+/* finale v5: city sits closer above the cube */
+.stk.final .stk-city { transform: translateZ(calc(var(--s) * .74)); }
+.stk.final .stk-homes { transform: translateZ(calc(var(--s) * .74 + 1px)); }
+.stk.cube.final .stk-scene { transform: translateY(calc(var(--s) * .44)) rotateX(58deg) rotateZ(-40deg) scale(.52); }
+.stk-homes, .stk-homes .ctr { display: block !important; } /* always laid out so the rise transitions run */
+/* pre-rendered finale sits over the live scene once it starts playing */
+.stk-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; z-index: 5; }
+.stk.vid-on .stk-vid { opacity: 1; }
