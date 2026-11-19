@@ -9,15 +9,15 @@
   const N = tiles.length;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // per-tile radius jitter so the ring reads as a loose cloud, not a perfect ellipse
-  const jitter = [1, .9, 1.06, .94, 1.04, .88, 1.02, .96, 1.08, .92, 1, .9, 1.05, .95];
+  const jitter = [1];
   const FRONT = Math.PI * .78;           // the angle (screen space, y down) that sits nearest the viewer: lower-left
-  const PERIOD = 140;                    // seconds per revolution
+  const PERIOD = 55;                    // seconds per revolution
   let W = 0, H = 0, rx = 0, ry = 0, base = 150, t0 = performance.now(), offset = 0, paused = false, running = false, raf = 0;
 
   function measure() {
     W = ring.clientWidth; H = ring.clientHeight;
     const phone = W < 760;
-    rx = W * (phone ? .40 : .38); ry = H * (phone ? .45 : .37);
+    rx = W * (phone ? .40 : .40); ry = H * (phone ? .45 : .40);
     base = phone ? 76 : Math.min(160, Math.max(110, W / 10));
   }
   function place(time) {
@@ -28,9 +28,8 @@
       const x = W / 2 + Math.cos(th) * rx * j;
       const y = H / 2 + Math.sin(th) * ry * j;
       const depth = (1 + Math.cos(th - FRONT)) / 2;        // 0 = back, 1 = front
-      const s = .38 + .62 * depth;
-      const el = tiles[i];
-      el.style.transform = `translate3d(${(x - base / 2).toFixed(1)}px, ${(y - base / 2).toFixed(1)}px, 0) scale(${s.toFixed(3)})`;
+            const el = tiles[i];
+      el.style.transform = `translate3d(${(x - base / 2).toFixed(1)}px, ${(y - base / 2).toFixed(1)}px, 0)`;
       el.style.zIndex = String(Math.round(depth * 100));
     }
   }
@@ -41,7 +40,21 @@
   }
   function setBase() { tiles.forEach((el) => { el.style.width = el.style.height = base + "px"; }); }
 
-  tiles.forEach((el) => {
+  const word = sec.querySelector(".vt-word");
+  const names = tiles.map((el) => el.querySelector(".vt-label").textContent);
+  let wi = 0, held = false;
+  function show(text) {
+    if (word.textContent === text + ".") return;
+    word.classList.add("out");
+    setTimeout(() => { word.textContent = text + "."; word.classList.remove("out"); }, 180);
+  }
+  setInterval(() => { if (held || !running || reduce) return; wi = (wi + 1) % names.length; show(names[wi]); }, 1600);
+
+  tiles.forEach((el, i) => {
+    el.addEventListener("pointerenter", () => { held = true; wi = i; show(names[i]); });
+    el.addEventListener("focus", () => { held = true; wi = i; show(names[i]); });
+    el.addEventListener("pointerleave", () => { held = false; });
+    el.addEventListener("blur", () => { held = false; });
     const stop = () => { if (paused) return; paused = true; offset += (performance.now() - t0) / 1000 / PERIOD * Math.PI * 2; t0 = performance.now(); };
     const go = () => { paused = false; t0 = performance.now(); };
     el.addEventListener("pointerenter", stop); el.addEventListener("pointerleave", go);
