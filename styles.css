@@ -1401,3 +1401,14 @@ body[data-era="new"] .nav.open .nav-backdrop { box-shadow: none; }
 body[data-era="new"] .nav.open .nav-backdrop::after { content: ""; position: absolute; left: 0; right: 0; top: 680px; height: 1px; background: var(--rule); }
 /* neutral (not navy) softening so white type reads on bright footage */
 body[data-era="new"] .era-media::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 45% at 50% 50%, rgba(0,0,0,.28), rgba(0,0,0,.08) 70%, transparent); }
+
+/* Story tiles (v1): inactive = the plain thumbnail (no logo, no tint, no gradient);
+   active = solid navy with only the customer's logo, centred and shown in white (the source logos sit on white boxes) */
+.st-tile:has(.st-photo) .st-photo { filter: none; opacity: 1; }
+.st-tile:has(.st-photo)::after { display: none; }
+.st-tile:has(.st-photo) .st-lbox { left: 50%; top: 50%; right: auto; bottom: auto; transform: translate(-50%, -50%); width: 46%; height: 34%; display: grid; place-items: center; opacity: 0; transition: opacity .4s ease; }
+.st-tile:has(.st-photo) .st-lbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; opacity: 1 !important; grid-area: 1 / 1; }
+.st-tile.on:has(.st-photo) { background: var(--navy); }
+.st-tile.on:has(.st-photo) .st-photo { opacity: 0; transform: none; }
+.st-tile.on:has(.st-photo) .st-lbox { opacity: 1; transform: translate(-50%, -50%); }
+.st-tile:has(.st-photo) .st-lg-white { opacity: 1; filter: none !important; }
