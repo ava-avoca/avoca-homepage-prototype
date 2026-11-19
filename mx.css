@@ -177,3 +177,21 @@ body[data-era="new"]:not(.m-open) .hero .nav:not(.float) .nav-burger i { backgro
 @media (max-width: 760px) { .mx-latest { width: 100%; } .mm-card { padding: 26px 24px 28px; gap: 16px; } }
 /* dots back on top of the card, still centred */
 .mx-latest-head { order: 0; margin: 0 0 22px; }
+/* persistent card: only the product label, badge and words change */
+.mm-prod { font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: -6px 0 -4px; }
+.mm-agent { opacity: 1; transform: none; }
+.mx-moment.play .mm-agent { animation: none; }
+.mm-badge { transition: transform .4s cubic-bezier(.16,1,.3,1); }
+.mx-moment.play .mm-badge { animation: mmBadge .5s cubic-bezier(.16,1,.3,1); }
+@keyframes mmBadge { from { transform: scale(.4); opacity: 0; } }
+.mx-moment.play .mm-prod { animation: mmWord .5s ease both; }
+
+/* blueprint lines draw themselves in on load: rail and column rule grow down, the cross rule sweeps across */
+.mx-rules { background: none !important; }
+.mx-rules i { position: absolute; background: rgba(0, 0, 0, .1); }
+.mx-rules .r1 { left: calc(var(--mx-gut) - 50px); top: 0; bottom: 0; width: 1px; transform-origin: top; animation: mxRuleY 1.4s cubic-bezier(.65,0,.35,1) .15s both; }
+.mx-rules .r2 { left: calc(66.667% - 40px); top: 0; height: calc(100% - var(--mx-stage-h)); width: 1px; transform-origin: top; animation: mxRuleY 1.1s cubic-bezier(.65,0,.35,1) .45s both; }
+.mx-rules .r3 { left: 0; right: 0; bottom: calc(var(--mx-stage-h) + 38px); height: 1px; transform-origin: left; animation: mxRuleX 1.5s cubic-bezier(.65,0,.35,1) .3s both; }
+@keyframes mxRuleY { from { transform: scaleY(0); } }
+@keyframes mxRuleX { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .mx-rules i { animation: none; } }

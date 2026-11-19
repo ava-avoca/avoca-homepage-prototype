@@ -18,19 +18,18 @@
   const CAL = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg>';
   const MSG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4a1.5 1.5 0 0 1 1.5-1.5h8A1.5 1.5 0 0 1 13.5 4v6a1.5 1.5 0 0 1-1.5 1.5H6l-3.5 2.5z"/></svg>';
   // one Sierra-style moment per customer: the agent mark, a channel badge, and one line the agent says (illustrative)
-  const say = (badge, line) => `<div class="mm-card"><span class="mm-agent"><img src="assets/logo-icon.svg" width="22" height="22" alt="" /><i>${badge}</i></span>
-      <p class="mm-line">${line.split(" ").map((w, k) => `<span style="--k:${k}">${w}</span>`).join(" ")}</p></div>`;
+  // three customers, three products: one persistent glass card; only the product, badge and line change (illustrative lines)
   const MOMENTS = {
-    scheduler: () => say(CAL, "You’re all set for Tuesday, 10 to 12. We’ll text you when your tech is on the way."),
-    call: () => say(PHONE, "Thanks for calling Genz-Ryan. I can get a tech out today between 2 and 4. Does that work?"),
-    board: () => say(MSG, "Hi Maria, it’s Sarah from Four Seasons. Your furnace tune-up is due. Want me to book Thursday morning?"),
+    scheduler: { badge: CAL, product: "Web Scheduler", line: "You’re booked for Tuesday, 10 to 12. We’ll text you when your tech is on the way." },
+    outbound: { badge: MSG, product: "Outbound", line: "Hi Dana, your AC tune-up is due. Want me to book you in for Thursday morning?" },
+    csr: { badge: PHONE, product: "AI CSR", line: "Thanks for calling Four Seasons, this is Sarah. I can get a tech out today between 2 and 4." },
   };
   const CUST = [
     { name: "Sila Services", logo: A + "v1/image938.png", w: 69, h: 32, story: "customer.html?slug=sila-services", btn: "Read Sila’s story", moment: "scheduler",
       stats: [["$100M+", "Revenue: $100M+ booked through Avoca (Jan. to Oct. ‘26)"], ["100,000+", "Jobs booked: 100,000+ by Avoca (Jan. to Oct. ‘26)"]] },
-    { name: "Genz-Ryan", logo: A + "customers/genzryan-logo.svg", w: 96, h: 32, white: true, story: "customer.html?slug=genz-ryan-outbound", btn: "Read Genz-Ryan’s story", moment: "call",
+    { name: "Genz-Ryan", logo: A + "customers/genzryan-logo.svg", w: 96, h: 32, white: true, story: "customer.html?slug=genz-ryan-outbound", btn: "Read Genz-Ryan’s story", moment: "outbound",
       stats: [["+25%", "Conversion rate since turning on the Avoca AI CSR"], ["100%", "Of incoming calls answered by Avoca AI"]] },
-    { name: "Four Seasons", text: "Four Seasons", story: "customers.html", btn: "See all customer stories", moment: "board",
+    { name: "Four Seasons", text: "Four Seasons", story: "customers.html", btn: "See all customer stories", moment: "csr",
       stats: [["150,000+", "Talk minutes handled by Avoca"], ["50%", "Of inbound calls handled by Avoca AI"]] },
   ];
   const list = document.getElementById("mxMoment"), dots = document.querySelector(".mx-dots"), stage = document.querySelector(".mx-stage");
@@ -38,10 +37,17 @@
   const logo = stage.querySelector(".mx-logo"), stats = [...stage.querySelectorAll(".mx-stat")];
   const brand = document.createElement("span"); brand.className = "mx-logo-text"; logo.after(brand);
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const fade = [list, ...stats, logo, brand];
+  const fade = [...stats, logo, brand];
+  // the card is built once and stays put; switching customers only swaps its contents
+  list.innerHTML = `<div class="mm-card"><span class="mm-agent"><img src="assets/logo-icon.svg" width="22" height="22" alt="" /><i class="mm-badge"></i></span><span class="mm-prod"></span><p class="mm-line"></p></div>`;
+  const badge = list.querySelector(".mm-badge"), prod = list.querySelector(".mm-prod"), line = list.querySelector(".mm-line");
+  function setMoment(m) {
+    badge.innerHTML = m.badge; prod.textContent = m.product;
+    line.innerHTML = m.line.split(" ").map((w, k) => `<span style="--k:${k}">${w}</span>`).join(" ");
+    list.classList.remove("play"); void list.offsetWidth; list.classList.add("play");
+  }
   const render = (c) => {
-    list.innerHTML = MOMENTS[c.moment]();
-    list.classList.remove("play"); void list.offsetWidth; requestAnimationFrame(() => list.classList.add("play"));
+    setMoment(MOMENTS[c.moment]);
     stats.forEach((st, k) => { st.querySelector("dt").textContent = c.stats[k][0]; st.querySelector("dd").textContent = c.stats[k][1]; });
     if (c.logo) { logo.hidden = false; brand.hidden = true; logo.src = c.logo; logo.width = c.w; logo.height = c.h; logo.alt = c.name; logo.classList.toggle("mx-logo-white", !!c.white); logo.style.width = c.w + "px"; }
     else { logo.hidden = true; brand.hidden = false; brand.textContent = c.text; }

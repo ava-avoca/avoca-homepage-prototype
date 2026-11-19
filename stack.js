@@ -21,6 +21,8 @@
     "Fill the Board": `<div class="sk-card"><div class="sk-row"><span class="sk-k">This week</span><b>96% full</b></div>
         <div class="sk-week">${Array.from({ length: 20 }, (_, k) => `<i class="${[3, 9, 14].includes(k) ? "new" : k === 18 ? "" : "on"}"></i>`).join("")}</div></div>
       <div class="sk-chips"><span>Unsold estimates</span><span>Memberships</span></div>`,
+    "See It All": `<div class="sk-row"><span class="sk-k">Revenue booked · this month</span><em class="sk-up">+31%</em></div><b class="sk-big">$1.24M</b>
+      <div class="sk-split">${[["Calls", 46], ["Leads", 27], ["Outbound", 18], ["Web", 9]].map(([n, v]) => `<span style="--w:${v}%"><i></i><em>${n}</em></span>`).join("")}</div>`,
     "Coach Your Team": `<div class="sk-card"><div class="sk-row"><span class="sk-k">Avg call score</span><em class="sk-up">+8%</em></div><b class="sk-big">94</b>
         <div class="sk-bar"><span>Booking rate</span><i style="--w:68%"></i></div><div class="sk-bar"><span>Unbooked reasons</span><i style="--w:24%"></i></div></div>`,
   };
@@ -38,6 +40,7 @@
     els.forEach((el, k) => { el.classList.toggle("on", k <= i); el.classList.toggle("cur", k === i); el.classList.toggle("below", k < i); });
     root.style.setProperty("--n", i + 1);
     root.classList.toggle("whole", i === N - 1);
+    root.classList.toggle("cube", i === N - 1); // last layer: every slab closes up into one block
   }
   window.AvocaSys = { set, get step() { return step; } };
   set(0);

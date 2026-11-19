@@ -66,3 +66,24 @@
 .sk-bar { display: grid; grid-template-columns: 1fr 34cqw; align-items: center; gap: 3cqw; font-size: 3.2cqw; color: rgba(13, 32, 79, .7); }
 .sk-bar i { height: 1.4cqw; background: rgba(13, 32, 79, .1); position: relative; }
 .sk-bar i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--blue); }
+
+/* each slab: title top-left, one large white box in the centre with that product's moment */
+.stk-face { padding: 6.5cqw; gap: 4.5cqw; }
+.sk-body { flex: 1; justify-content: center; gap: 4cqw; margin: 0 2cqw 2cqw; padding: 7cqw; background: #fff; border: 1px solid rgba(13, 32, 79, .08); border-radius: 2.2cqw;
+  box-shadow: 0 1px 2px rgba(13, 32, 79, .06), 0 2.5cqw 6cqw -2cqw rgba(13, 32, 79, .18); }
+.sk-body .sk-card { background: none; border: 0; box-shadow: none; padding: 0; }
+.sk-big { font-size: 13cqw; }
+/* analytics: revenue split by channel */
+.sk-split { display: flex; height: 7cqw; gap: .8cqw; }
+.sk-split span { position: relative; flex: 0 0 var(--w); }
+.sk-split i { position: absolute; inset: 0 0 2.6cqw; background: var(--blue); }
+.sk-split span:nth-child(2) i { background: var(--ombre-1); } .sk-split span:nth-child(3) i { background: var(--ombre-3); } .sk-split span:nth-child(4) i { background: var(--navy); }
+.sk-split em { position: absolute; left: 0; bottom: -1cqw; font-style: normal; font-size: 2.6cqw; color: rgba(13, 32, 79, .6); white-space: nowrap; }
+
+/* the cube: on the last layer every slab closes up so the stack reads as one solid block */
+.stk.cube .stk-slab.on { transform: translateZ(calc(var(--i) * 22px)); }
+.stk.cube .stk-slab.cur { transform: translateZ(calc(var(--i) * 22px + 8px)); }
+.stk.cube .stk-scene { transform: translateY(calc(var(--gap) * .9)) rotateX(58deg) rotateZ(-40deg); }
+.stk.cube .stk-slab.below .stk-face { opacity: 0; }
+.stk.cube .stk-slab .stk-edge { box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); }
+.stk.cube .stk-slab:first-child .stk-edge { box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 30px 60px rgba(13, 32, 79, .22); }
