@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="40" height="28" viewBox="0 0 40 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Slide indicators">
+<circle id="Slide 1" cx="4" cy="14" r="4" fill="white" fill-opacity="0.4"/>
+<circle id="Slide 2" cx="20" cy="14" r="4" fill="white" fill-opacity="0.4"/>
+<circle id="Current slide" cx="36" cy="14" r="4" fill="white"/>
+</g>
+</svg>

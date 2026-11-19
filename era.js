@@ -10,14 +10,9 @@
 
   const v = document.getElementById("eraVideo");
   if (!v) return;
-  // local placeholder (reference footage, kept out of git + deploys); falls back to Avoca's own Mux footage
-  const PLACEHOLDER = "assets/hero-placeholder.mp4";
-  fetch(PLACEHOLDER, { method: "HEAD" }).then((r) => {
-    if (!r.ok) return startMux();
-    v.removeAttribute("poster"); v.src = PLACEHOLDER; v.play().catch(() => {});
-  }).catch(() => startMux());
+  startMux(); // v1: Avoca's "Home Hero" cut (Sila footage) on Mux
   function startMux() {
-  const src = "https://stream.mux.com/mB02QvuewYlR26fkzu780202R01WQq556fxH016ucXi17gQs.m3u8"; // Brody Pennell b-roll (Avoca's own footage)
+  const src = "https://stream.mux.com/nkEWg8sPvAhX7eK5iMjEYecLSuq02i1hiXOfTCnuabIY.m3u8"; // Home Hero.mp4 (Sila Services)
   const attach = () => {
     if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); h.attachMedia(v); h.loadSource(src); }
     else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src;
