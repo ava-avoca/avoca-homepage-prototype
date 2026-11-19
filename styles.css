@@ -1,4 +1,4 @@
-@import url("tokens.css?v=5");
+@import url("tokens.css?v=6");
 @import url("visual.css?v=1794972000");
 :root { color-scheme: light; } /* all tokens live in tokens.css */
 
@@ -1738,3 +1738,11 @@ body[data-era="new"] .stories .st-ticker { width: 100%; height: 64px; border-top
 .vt-word { display: inline-block; transition: opacity .18s ease, transform .3s var(--ease-out); }
 .vt-word.out { opacity: 0; transform: translateY(6px); }
 .vt-label { display: none; }
+/* verticals headline: Scale-style punch — big, tight, regular weight; the changing word takes an earthy tone */
+.vt-copy { gap: 40px; width: min(900px, calc(100% - 48px)); }
+.vt-copy h2 { font-size: clamp(44px, 5.4vw, 84px); line-height: 1.04; font-weight: 400; letter-spacing: -.045em; color: var(--navy); }
+.vt-copy h2 .vt-word { color: var(--earth-taupe); transition: opacity .14s ease, transform .3s var(--ease-out), color .2s ease; }
+.vt-tile:hover img, .vt-tile:focus-visible img { outline: 3px solid var(--c, var(--earth-taupe)); outline-offset: -3px; }
+.vt-cta { background: var(--earth-espresso); }
+.vt-cta:hover, .vt-cta:focus-visible { background: var(--navy); }
+@media (max-width: 760px) { .vt-copy h2 { font-size: 34px; } }

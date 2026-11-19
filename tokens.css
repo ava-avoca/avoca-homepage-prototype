@@ -18,6 +18,13 @@
   --cta-blue: #007aff;      /* hero/CTA button blue */
   --link-blue: #006ee5;
 
+  /* ---------- Color: earth (Noodling palette 125:852) — accents for industry/real-world moments ---------- */
+  --earth-espresso: #37241b;
+  --earth-oxblood: #5f301f;
+  --earth-rust: #ae6022;
+  --earth-ochre: #cb9211;
+  --earth-taupe: #a2937e;
+
   /* ---------- Color: grounds ---------- */
   --cream: #f5f2ed;         /* light text on navy, cards */
   --cream-2: #f8f6f2;       /* page ground */

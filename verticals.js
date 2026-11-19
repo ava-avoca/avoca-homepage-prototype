@@ -42,20 +42,21 @@
 
   const word = sec.querySelector(".vt-word");
   const names = tiles.map((el) => el.querySelector(".vt-label").textContent);
-  let wi = 0, held = false, target = "Every Trade.", swapT = 0;
-  function show(text) {
-    target = text + ".";
+  let wi = 0, held = false, target = "Work", swapT = 0, nextColor = "";
+  function show(text, color) {
+    target = text;
+    nextColor = color;
     if (word.textContent === target) return;
     word.classList.add("out");
     clearTimeout(swapT);
-    swapT = setTimeout(() => { word.textContent = target; word.classList.remove("out"); }, 160);
+    swapT = setTimeout(() => { word.textContent = target; word.style.color = nextColor; word.classList.remove("out"); }, 140);
   }
 
   tiles.forEach((el, i) => {
-    el.addEventListener("pointerenter", () => { held = true; wi = i; show(names[i]); });
-    el.addEventListener("focus", () => { held = true; wi = i; show(names[i]); });
-    el.addEventListener("pointerleave", () => { held = false; setTimeout(() => { if (!held) show("Every Trade"); }, 120); });
-    el.addEventListener("blur", () => { held = false; setTimeout(() => { if (!held) show("Every Trade"); }, 120); });
+    el.addEventListener("pointerenter", () => { held = true; wi = i; show(names[i], getComputedStyle(el).getPropertyValue("--c")); });
+    el.addEventListener("focus", () => { held = true; wi = i; show(names[i], getComputedStyle(el).getPropertyValue("--c")); });
+    el.addEventListener("pointerleave", () => { held = false; setTimeout(() => { if (!held) show("Work", "var(--earth-taupe)"); }, 120); });
+    el.addEventListener("blur", () => { held = false; setTimeout(() => { if (!held) show("Work", "var(--earth-taupe)"); }, 120); });
     const stop = () => { if (paused) return; paused = true; offset += (performance.now() - t0) / 1000 / PERIOD * Math.PI * 2; t0 = performance.now(); };
     const go = () => { paused = false; t0 = performance.now(); };
     el.addEventListener("pointerenter", stop); el.addEventListener("pointerleave", go);
