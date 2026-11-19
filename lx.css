@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Layers masthead (v2, Scale-style). Markup: section#layers in index.html; motion: lx.js.
+   The hero keeps only the banner + nav; the video card lives in the pinned stage below it.
+   ========================================================================== */
+body[data-era="new"] .hero { height: 128px; min-height: 0; max-height: none; overflow: visible; z-index: 20; }
+@media (max-width: 760px) { body[data-era="new"] .hero { height: 84px; } }
+
+.lx { position: relative; background: var(--cream-2); color: var(--cream); --dark: 0; }
+.lx-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.lx-bg { position: absolute; inset: 0; background: var(--navy); opacity: 0; pointer-events: none; }
+.lx-scene { position: absolute; inset: 0; perspective: 2400px; perspective-origin: 50% 46%; pointer-events: none; }
+
+/* the stack starts exactly where the inset card sits (24px margins, under the 128px banner + nav) */
+.lx-stack { position: absolute; left: 24px; right: 24px; top: 0; height: calc(100vh - 152px); transform-style: preserve-3d; transform-origin: 50% 50%; will-change: transform; }
+@media (max-width: 760px) { .lx-stack { left: 12px; right: 12px; height: calc(100vh - 96px); } }
+.lx-plane { position: absolute; inset: 0; }
+
+/* video plane = the outcome */
+.lx-video { background: var(--navy); overflow: hidden; --dim: 0; --edge: 0; }
+.lx-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) brightness(calc(1 - var(--dim))); }
+.lx-video::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(13, 32, 79, .62), rgba(13, 32, 79, 0) 42%); opacity: calc(1 - var(--dark)); }
+.lx-video::after { content: ""; position: absolute; inset: 0; z-index: 2; border: 2px solid var(--ombre-1); opacity: calc(var(--edge) * .7); }
+
+/* opening copy (Figma 149:4420): headline bottom-left, line + button bottom-right, inside the card */
+.lx-hcopy { position: absolute; z-index: 3; left: 50%; bottom: 70px; translate: -50% 0; width: min(1488px, calc(100% - 96px)); display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; color: #fff; }
+.lx-hcopy h1 { margin: 0; max-width: 520px; font-family: var(--font-sans); font-weight: 500; font-size: clamp(40px, 3.3vw, 58px); line-height: 1.22; letter-spacing: -.02em; }
+.lx-hside { width: 460px; display: grid; gap: 21px; justify-items: start; }
+.lx-hside p { margin: 0; font-size: 18px; line-height: 1.55; color: rgba(255, 255, 255, .82); }
+.lx-btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; font-size: 16px; font-weight: 500; white-space: nowrap; transition: background-color .2s ease, color .2s ease; }
+.lx-btn svg { width: 14px; height: 14px; transition: transform .3s var(--ease-out); }
+.lx-btn:hover svg { transform: translateX(3px); }
+.lx-btn.light { background: #fff; color: var(--navy); }
+.lx-btn.light:hover { background: var(--cream); }
+.lx-btn.blue { background: var(--blue); color: #fff; }
+.lx-btn.blue:hover { background: color-mix(in srgb, var(--blue) 82%, #fff); }
+
+/* product layers: hairline wireframes in light blue */
+.lx-layer { background: color-mix(in srgb, var(--ombre-1) calc(3% + var(--lit, 0) * 7%), transparent); opacity: 0; --lit: 0; }
+.lx-layer svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lx-layer .ln { fill: none; stroke: var(--ombre-1); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .85; }
+.lx-layer .ln.faint { opacity: .42; }
+.lx-layer .frame { fill: none; stroke: var(--ombre-1); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: calc(.5 + var(--lit) * .5); }
+.lx-layer .ln.dash { stroke-dasharray: 4 6; opacity: .7; }
+.lx-layer .tri { fill: none; stroke: var(--ombre-1); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.lx-layer .node { fill: var(--blue); stroke: var(--ombre-1); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.lx-layer .node.sm { fill: var(--ombre-1); }
+.lx-layer .dot { fill: var(--ombre-1); }
+.lx-layer .job { fill: color-mix(in srgb, var(--ombre-1) 10%, transparent); stroke: var(--ombre-1); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .7; }
+.lx-layer .job.on { fill: color-mix(in srgb, var(--blue) 60%, transparent); opacity: .9; }
+.lx-tag { position: absolute; left: 2.2%; top: 3.4%; display: flex; align-items: center; gap: .7vw; font-size: 1.55vw; letter-spacing: .14em; text-transform: uppercase; color: var(--ombre-1); white-space: nowrap; }
+.lx-tag b { font-weight: 500; opacity: .6; }
+.lx-chips { position: absolute; left: 2.2%; bottom: 4%; display: flex; gap: .6vw; }
+.lx-chips span { padding: .45vw .8vw; border: 2px solid color-mix(in srgb, var(--ombre-1) 55%, transparent); font-size: 1.4vw; color: var(--cream); white-space: nowrap; }
+.lx-lbl { position: absolute; translate: 0 -50%; font-size: 1.35vw; color: color-mix(in srgb, var(--cream) 80%, transparent); white-space: nowrap; }
+.lx-ticks { position: absolute; right: 2%; top: 8%; bottom: 8%; display: flex; flex-direction: column; justify-content: space-between; font-size: 1.1vw; letter-spacing: .1em; color: color-mix(in srgb, var(--ombre-1) 70%, transparent); text-align: right; }
+
+/* copy blocks over the stage */
+.lx-txt { position: absolute; z-index: 4; opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.lx-txt[data-txt="hero"] { inset: 0; pointer-events: none; }
+.lx-txt[data-txt="hero"] .lx-hcopy { pointer-events: auto; bottom: auto; top: calc(100vh - 152px - 70px); translate: -50% -100%; }
+.lx-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 26px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--ombre-1); }
+.lx-eyebrow i { width: 8px; height: 8px; background: var(--ombre-1); }
+.lx-txt h2 { margin: 0 0 20px; font-size: clamp(32px, 2.7vw, 46px); line-height: 1.12; font-weight: 500; letter-spacing: -.02em; color: var(--cream); }
+.lx-txt p { margin: 0 0 32px; font-size: 17px; line-height: 1.6; color: color-mix(in srgb, var(--cream) 72%, transparent); }
+.lx-intro { left: 50%; bottom: 7vh; width: min(640px, calc(100% - 48px)); margin-left: max(-320px, calc(-50% + 24px)); text-align: center; }
+.lx-intro p { margin: 0; }
+.lx-ch { top: 50%; margin-top: -150px; width: 420px; }
+.lx-ch.l { left: calc((100vw - var(--fw)) / 2 + 69px); }
+.lx-ch.r { right: calc((100vw - var(--fw)) / 2 + 69px); }
+.lx-out { left: 50%; bottom: 8vh; width: min(760px, calc(100% - 48px)); margin-left: max(-380px, calc(-50% + 24px)); text-align: center; }
+.lx-out .lx-eyebrow { justify-content: center; }
+.lx-out p { max-width: 560px; margin-left: auto; margin-right: auto; }
+
+@media (max-width: 900px) {
+  .lx-ch, .lx-ch.l, .lx-ch.r { left: 24px; right: 24px; width: auto; top: auto; bottom: 6vh; margin-top: 0; }
+  .lx-hcopy { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .lx-hside { width: auto; }
+  .lx-tag, .lx-lbl, .lx-ticks, .lx-chips { display: none; }
+}
+@media (max-width: 760px) {
+  .lx-txt[data-txt="hero"] .lx-hcopy { top: calc(100vh - 96px - 32px); width: calc(100% - 64px); }
+  .lx-hcopy h1 { font-size: 36px; }
+  .lx-hside p { font-size: 16px; }
+}
+/* each layer's tag gets its own corner so they never collide in the stack */
+.lx-layer[data-layer="book"] .lx-tag { top: auto; bottom: 3.4%; }
+.lx-layer[data-layer="grow"] .lx-tag { left: auto; right: 2.2%; }
+.lx-layer[data-layer="grow"] .lx-ticks { top: 14%; }
+.lx-layer .lx-tag { opacity: calc(.55 + var(--lit) * .45); }

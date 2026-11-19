@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="styles.css?v=1794973101" />
   <link rel="stylesheet" href="nav.css?v=1794972000" />
   <link rel="stylesheet" href="mobile.css?v=40" />
+  <link rel="stylesheet" href="lx.css?v=3" />
   <link rel="stylesheet" href="layout.css" />
 </head>
 <body>
@@ -40,15 +41,6 @@
       <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
     </div>
 
-    <!-- A New Era masthead (Legora-style): full-bleed footage, nav over it, statement + CTA low and centred -->
-    <div class="era-hero" aria-hidden="false">
-      <div class="era-media" aria-hidden="true"><video id="eraVideo" muted playsinline loop autoplay preload="auto" poster="https://image.mux.com/mB02QvuewYlR26fkzu780202R01WQq556fxH016ucXi17gQs/thumbnail.webp?time=2&width=1920"></video></div>
-      <div class="era-shade" aria-hidden="true"></div>
-      <div class="era-copy">
-        <h1 class="era-h1">Growth lives in every call.</h1>
-        <div class="era-sub"><p>The AI front office for service businesses</p><a class="era-cta" href="#demo">Book a demo <span aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
-      </div>
-    </div>
     <div class="sky" aria-hidden="true"><video src="assets/sky.mp4?v=2" poster="assets/sky-poster.jpg?v=2" autoplay muted loop playsinline preload="auto"></video></div>
     <div class="cardboard grain" aria-hidden="true"></div>
     <img class="blue-overlay" src="assets/blue-overlay.svg" alt="" aria-hidden="true" />
@@ -243,6 +235,64 @@
     <div class="m-actions"><a href="#" class="m-login">Log in</a><a href="#" class="m-demo">Book a Demo</a></div>
   </div>
 
+
+  <!-- ============ LAYERS MASTHEAD (v2, Scale-style; lx.css + lx.js) ============ -->
+  <section class="lx" id="layers" aria-label="Avoca, layer by layer">
+    <div class="lx-stage">
+      <div class="lx-bg" aria-hidden="true"></div>
+      <div class="lx-scene" aria-hidden="true">
+        <div class="lx-stack">
+          <div class="lx-plane lx-video"><video muted playsinline loop autoplay preload="auto" poster="https://image.mux.com/y6i7zoryusYRIUq00o3n2lfUXuP012GEC583OOOJw3Mm4/thumbnail.webp?time=2&amp;width=1920"></video></div>
+          <div class="lx-plane lx-layer" data-layer="grow">
+            <span class="lx-tag"><b>03</b> Grow your business</span>
+            <div class="lx-ticks"><span>+31%</span><span>+22%</span><span>+14%</span><span>+6%</span></div>
+          </div>
+          <div class="lx-plane lx-layer" data-layer="book">
+            <span class="lx-tag"><b>02</b> Book jobs</span>
+            <span class="lx-lbl" style="left:16.88%;top:9.6%;translate:-50% -50%">Mon</span><span class="lx-lbl" style="left:28.12%;top:9.6%;translate:-50% -50%">Tue</span><span class="lx-lbl" style="left:39.38%;top:9.6%;translate:-50% -50%">Wed</span><span class="lx-lbl" style="left:50.62%;top:9.6%;translate:-50% -50%">Thu</span><span class="lx-lbl" style="left:61.88%;top:9.6%;translate:-50% -50%">Fri</span><span class="lx-lbl" style="left:73.12%;top:9.6%;translate:-50% -50%">Sat</span><span class="lx-lbl" style="left:84.38%;top:9.6%;translate:-50% -50%">Sun</span>
+          </div>
+          <div class="lx-plane lx-layer" data-layer="leads">
+            <span class="lx-tag"><b>01</b> Drive leads</span>
+            <span class="lx-lbl" style="left:2.2%;top:14.4%">Google LSA</span><span class="lx-lbl" style="left:2.2%;top:28.9%">Missed call</span><span class="lx-lbl" style="left:2.2%;top:43.3%">Web form</span><span class="lx-lbl" style="left:2.2%;top:57.8%">Angi</span><span class="lx-lbl" style="left:2.2%;top:72.2%">Facebook</span><span class="lx-lbl" style="left:2.2%;top:86.7%">Web chat</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lx-txt" data-txt="hero">
+        <div class="lx-hcopy">
+          <h1>Build A Frontier Service Business</h1>
+          <div class="lx-hside"><p>The world’s top service businesses trust Avoca to be their front office, open 24/7</p><a class="lx-btn light" href="#demo">Request a Demo</a></div>
+        </div>
+      </div>
+      <div class="lx-txt lx-intro" data-txt="intro">
+        <h2>Every layer of the front office, working as one.</h2>
+        <p>Avoca wins the lead, books the job and grows the account, so homeowners stay comfortable and your team stays on the work.</p>
+      </div>
+      <div class="lx-txt lx-ch l" data-txt="c0">
+        <p class="lx-eyebrow"><i></i>Drive leads</p>
+        <h2>Every lead, answered first.</h2>
+        <p>Speed to Lead, Web Chat and Analytics catch every call, form and LSA lead the second it lands.</p>
+        <a class="lx-btn blue" href="#">Explore Speed to Lead <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+      </div>
+      <div class="lx-txt lx-ch r" data-txt="c1">
+        <p class="lx-eyebrow"><i></i>Book jobs</p>
+        <h2>Every call, booked.</h2>
+        <p>AI CSR, Simple Scheduler and Outbound turn conversations into jobs on the board, day and night.</p>
+        <a class="lx-btn blue" href="#">Explore AI CSR <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+      </div>
+      <div class="lx-txt lx-ch l" data-txt="c2">
+        <p class="lx-eyebrow"><i></i>Grow your business</p>
+        <h2>Every customer, coming back.</h2>
+        <p>Avo, Coach and Attract sharpen your team and bring past customers back for the next job.</p>
+        <a class="lx-btn blue" href="#">Explore Avo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+      </div>
+      <div class="lx-txt lx-out" data-txt="out">
+        <p class="lx-eyebrow"><i></i>The outcome</p>
+        <h2>Comfortable homes. A front office that runs itself.</h2>
+        <a class="lx-btn blue" href="#demo">Book a Demo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ CUSTOMERS ============ -->
   <!-- data-frame="on|off" toggles the bounding lines for a section -->
@@ -485,6 +535,7 @@
   <script src="nav.js?v=1794969000"></script>
   <script src="variants.js?v=11"></script>
   <script src="era.js?v=4"></script>
+  <script src="lx.js?v=3"></script>
   <script src="hero.js?v=1794972001"></script>
   <script async id="hlsjs" src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="stories.js?v=26"></script>
