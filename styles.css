@@ -1405,7 +1405,7 @@ body[data-era="new"] .era-media::after { content: ""; position: absolute; inset:
 /* ================= A New Era v3: Legora-style (Figma Noodling 149:4461) =================
    Full-bleed Mux footage with the nav over it, headline bottom-left, proof line + demo button bottom-right.
    Then: logo bar → centred intro → features → Every Team. Every Size. (ticker + photo mosaic) → platform. */
-body[data-era="new"] .hero { width: 100%; height: 100vh; height: 100svh; min-height: 0; max-height: none; background: var(--navy); } /* video fills the viewport; logos start at the fold */
+body[data-era="new"] .hero { height: 100svh; min-height: 680px; max-height: 1120px; background: var(--navy); } /* capped: on tall, narrow windows the logo bar shows under the hero */
 body[data-era="new"] .hero > .banner { display: none; }
 body[data-era="new"] .era-hero { inset: 0; background: var(--navy); }
 body[data-era="new"] .era-media video { filter: none; }
@@ -1500,6 +1500,7 @@ body[data-era="new"] .feat .ft-intro { display: none; }
   .v3-intro h2, .v3-team-head h2 { font-size: clamp(28px, 4.4vw, 42px); line-height: 1.3; }
 }
 @media (max-width: 760px) {
+  body[data-era="new"] .hero { height: 92svh; min-height: 600px; }
   .v3-intro { padding: 88px 20px 48px; }
   .v3-team { padding: 88px 0 72px; }
   .v3-mosaic { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: calc(100% - 32px); }
