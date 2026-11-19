@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="styles.css?v=1794973101" />
   <link rel="stylesheet" href="nav.css?v=1794972000" />
   <link rel="stylesheet" href="mobile.css?v=40" />
-  <link rel="stylesheet" href="lx.css?v=4" />
+  <link rel="stylesheet" href="lx.css?v=7" />
   <link rel="stylesheet" href="layout.css" />
 </head>
 <body>
@@ -237,24 +237,20 @@
 
 
   <!-- ============ LAYERS MASTHEAD (v2, Scale-style; lx.css + lx.js) ============ -->
-  <section class="lx" id="layers" aria-label="Avoca, layer by layer">
+  <!-- the opening video card turns into the live Avoca ledger (the foundation); product layers build on top of it -->
+  <section class="lx" id="layers" aria-label="Avoca, the foundation under every front office">
     <div class="lx-stage">
       <div class="lx-bg" aria-hidden="true"></div>
       <div class="lx-scene" aria-hidden="true">
         <div class="lx-stack">
-          <div class="lx-plane lx-video"><video muted playsinline loop autoplay preload="auto" poster="https://image.mux.com/y6i7zoryusYRIUq00o3n2lfUXuP012GEC583OOOJw3Mm4/thumbnail.webp?time=2&amp;width=1920"></video></div>
-          <div class="lx-plane lx-layer" data-layer="grow">
-            <span class="lx-tag"><b>03</b> Grow your business</span>
-            <div class="lx-ticks"><span>+31%</span><span>+22%</span><span>+14%</span><span>+6%</span></div>
+          <div class="lx-plane lx-back" data-layer="back"></div>
+          <div class="lx-plane lx-core">
+            <div class="lx-ui"></div>
+            <video muted playsinline loop autoplay preload="auto" poster="https://image.mux.com/y6i7zoryusYRIUq00o3n2lfUXuP012GEC583OOOJw3Mm4/thumbnail.webp?time=2&amp;width=1920"></video>
           </div>
-          <div class="lx-plane lx-layer" data-layer="book">
-            <span class="lx-tag"><b>02</b> Book jobs</span>
-            <span class="lx-lbl" style="left:16.88%;top:9.6%;translate:-50% -50%">Mon</span><span class="lx-lbl" style="left:28.12%;top:9.6%;translate:-50% -50%">Tue</span><span class="lx-lbl" style="left:39.38%;top:9.6%;translate:-50% -50%">Wed</span><span class="lx-lbl" style="left:50.62%;top:9.6%;translate:-50% -50%">Thu</span><span class="lx-lbl" style="left:61.88%;top:9.6%;translate:-50% -50%">Fri</span><span class="lx-lbl" style="left:73.12%;top:9.6%;translate:-50% -50%">Sat</span><span class="lx-lbl" style="left:84.38%;top:9.6%;translate:-50% -50%">Sun</span>
-          </div>
-          <div class="lx-plane lx-layer" data-layer="leads">
-            <span class="lx-tag"><b>01</b> Drive leads</span>
-            <span class="lx-lbl" style="left:2.2%;top:14.4%">Google LSA</span><span class="lx-lbl" style="left:2.2%;top:28.9%">Missed call</span><span class="lx-lbl" style="left:2.2%;top:43.3%">Web form</span><span class="lx-lbl" style="left:2.2%;top:57.8%">Angi</span><span class="lx-lbl" style="left:2.2%;top:72.2%">Facebook</span><span class="lx-lbl" style="left:2.2%;top:86.7%">Web chat</span>
-          </div>
+          <div class="lx-plane lx-layer" data-layer="grow"></div>
+          <div class="lx-plane lx-layer" data-layer="book"></div>
+          <div class="lx-plane lx-layer" data-layer="leads"></div>
         </div>
       </div>
 
@@ -265,31 +261,34 @@
         </div>
       </div>
       <div class="lx-txt lx-intro" data-txt="intro">
-        <h2>Every layer of the front office, working as one.</h2>
-        <p>Avoca wins the lead, books the job and grows the account, so homeowners stay comfortable and your team stays on the work.</p>
+        <h2>The foundation under every front office.</h2>
+        <p>Over 1,000 service businesses run their calls, bookings and growth on Avoca. Every ring lands on the same platform.</p>
       </div>
       <div class="lx-txt lx-ch l" data-txt="c0">
-        <p class="lx-eyebrow"><i></i>Drive leads</p>
+        <p class="lx-eyebrow"><span>01</span>Drive leads</p>
         <h2>Every lead, answered first.</h2>
         <p>Speed to Lead, Web Chat and Analytics catch every call, form and LSA lead the second it lands.</p>
         <a class="lx-btn blue" href="#">Explore Speed to Lead <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
       </div>
       <div class="lx-txt lx-ch r" data-txt="c1">
-        <p class="lx-eyebrow"><i></i>Book jobs</p>
+        <p class="lx-eyebrow"><span>02</span>Book jobs</p>
         <h2>Every call, booked.</h2>
         <p>AI CSR, Simple Scheduler and Outbound turn conversations into jobs on the board, day and night.</p>
         <a class="lx-btn blue" href="#">Explore AI CSR <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
       </div>
       <div class="lx-txt lx-ch l" data-txt="c2">
-        <p class="lx-eyebrow"><i></i>Grow your business</p>
+        <p class="lx-eyebrow"><span>03</span>Grow your business</p>
         <h2>Every customer, coming back.</h2>
         <p>Avo, Coach and Attract sharpen your team and bring past customers back for the next job.</p>
         <a class="lx-btn blue" href="#">Explore Avo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
       </div>
       <div class="lx-txt lx-out" data-txt="out">
-        <p class="lx-eyebrow"><i></i>The outcome</p>
+        <p class="lx-eyebrow"><span>The outcome</span></p>
         <h2>Comfortable homes. A front office that runs itself.</h2>
         <a class="lx-btn blue" href="#demo">Book a Demo <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></a>
+      </div>
+      <div class="lx-txt lx-rail" data-txt="rail" aria-hidden="true">
+        <div>01 Drive leads<b><i></i></b></div><div>02 Book jobs<b><i></i></b></div><div>03 Grow<b><i></i></b></div>
       </div>
     </div>
   </section>
@@ -535,7 +534,7 @@
   <script src="nav.js?v=1794969000"></script>
   <script src="variants.js?v=11"></script>
   <script src="era.js?v=4"></script>
-  <script src="lx.js?v=3"></script>
+  <script src="lx.js?v=8"></script>
   <script src="hero.js?v=1794972001"></script>
   <script async id="hlsjs" src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="stories.js?v=26"></script>
