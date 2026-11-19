@@ -39,7 +39,7 @@
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fade = [...stats, logo, brand];
   // the card is built once and stays put; switching customers only swaps its contents
-  list.innerHTML = `<div class="mm-card"><span class="mm-agent"><img src="assets/logo-icon.svg" width="22" height="22" alt="" /><i class="mm-badge"></i></span><span class="mm-prod"></span><p class="mm-line"></p></div>`;
+  list.innerHTML = `<div class="mm-card"><span class="mm-agent"><span class="mm-badge"></span><i class="mm-avoca"><img src="assets/logo-icon.svg" width="11" height="11" alt="" /></i></span><span class="mm-prod"></span><p class="mm-line"></p></div>`;
   const badge = list.querySelector(".mm-badge"), prod = list.querySelector(".mm-prod"), line = list.querySelector(".mm-line");
   function setMoment(m) {
     badge.innerHTML = m.badge; prod.textContent = m.product;

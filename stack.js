@@ -26,7 +26,16 @@
     "Coach Your Team": `<div class="sk-card"><div class="sk-row"><span class="sk-k">Avg call score</span><em class="sk-up">+8%</em></div><b class="sk-big">94</b>
         <div class="sk-bar"><span>Booking rate</span><i style="--w:68%"></i></div><div class="sk-bar"><span>Unbooked reasons</span><i style="--w:24%"></i></div></div>`,
   };
-  root.innerHTML = `<div class="stk-scene"><div class="stk-floor"></div>${slabs.map((s, i) => `
+  // the city: a street grid under the stack; on the last layer the cube plugs into it and routes jobs out to homes
+  const G = 12, JOBS = [[2, 3], [9, 2], [3, 9], [10, 8], [7, 11], [1, 6], [11, 5], [5, 1]];
+  const blocks = []; for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) if ((r * 7 + c * 3) % 5 && Math.abs(r - 5.5) + Math.abs(c - 5.5) > 2.5) blocks.push([r, c]);
+  const H = G / 2, route = ([c, r]) => `M${H} ${H} L${c + .5} ${H} L${c + .5} ${r + .5}`;
+  const city = `<div class="stk-city"><svg viewBox="0 0 ${G} ${G}" preserveAspectRatio="none">
+      ${blocks.map(([r, c]) => `<rect class="blk" x="${c + .14}" y="${r + .14}" width=".72" height=".72" rx=".06"/>`).join("")}
+      ${JOBS.map((j, k) => `<path class="rt" d="${route(j)}" style="--k:${k}" pathLength="1"/>`).join("")}
+      ${JOBS.map(([c, r], k) => `<circle class="pin" cx="${c + .5}" cy="${r + .5}" r=".2" style="--k:${k}"/><circle class="ping" cx="${c + .5}" cy="${r + .5}" r=".2" style="--k:${k}"/>`).join("")}
+    </svg></div>`;
+  root.innerHTML = `<div class="stk-scene">${city}<div class="stk-floor"></div>${slabs.map((s, i) => `
     <div class="stk-slab" data-i="${i}" style="--i:${i}">
       <div class="stk-edge"></div>
       <div class="stk-face"><div class="sk-head"><span class="stk-ico">${s.icon}</span><span class="stk-name">${s.title}</span></div><div class="sk-body">${MOMENT[s.title] || ""}</div></div>
