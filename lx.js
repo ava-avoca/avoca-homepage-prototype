@@ -129,10 +129,9 @@
     const n = vw < 900;
     const A = P(.5, (stack.offsetTop + H0 / 2) / vh, W0 / vw, 0, 0, 0, 0, 0);
     const B = P(.5, n ? .36 : .44, n ? .74 : .6, 4, -9, 0, .05, 1);
-    const C = P(n ? .5 : .42, n ? .33 : .5, n ? .56 : .37, 5, -34, 0, .26, .5);   // stack left: front plane leads on the left, the board fans out right
-    const D = P(n ? .5 : .58, n ? .33 : .5, n ? .56 : .37, 5, n ? -34 : 34, 0, .26, .5);
+    const C = P(n ? .5 : .4, n ? .33 : .5, n ? .56 : .38, 4, -30, 0, .2, .45);   // one pose for every chapter: stack left, copy right; only the emphasis moves
     const O = P(.5, n ? .34 : .4, n ? .8 : .58, 0, 0, 0, 0, 0);
-    KEYS = [[0, A], [.06, A], [1.15, B], [1.95, B], [2.6, C], [3.5, C], [4.2, D], [5.1, D], [5.8, C], [6.7, C], [7.4, O], [END, O]];
+    KEYS = [[0, A], [.06, A], [1.15, B], [1.95, B], [2.6, C], [6.7, C], [7.4, O], [END, O]];
     sec.style.height = `${(END + 1) * vh}px`;
     over.setAttribute("viewBox", `0 0 ${vw} ${vh}`);
     target = cur = uNow(); render(cur);
