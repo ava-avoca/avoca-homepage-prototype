@@ -84,11 +84,11 @@
     const el = PL[1], src = [["Google LSA", "now"], ["Web form", "now"], ["Angi", "1m"], ["Inbound call", "3m"], ["Web chat", "6m"]];
     svg(el, `${src.map((_, i) => box(60, 110 + i * 116, 620, 96, i === 1 ? "ol sel row" : "ol row", i) + bar(90, 166 + i * 116, 220, i)).join("")}
       ${box(740, 110, 800, 676, "ol")}<path class="ln faint" d="M740 176 H1540"/>
-      ${box(770, 206, 520, 70, "ol bub", 0)}${box(990, 300, 520, 96, "fillb bub", 1)}${box(770, 420, 330, 70, "ol bub", 2)}${box(1110, 514, 400, 70, "fillb bub", 3)}`);
+      `);
     src.forEach(([s, t], i) => { tok(el, s, 90, 142 + i * 116, i === 1 ? "k blue row" : "k row", `--i:${i}`); tok(el, t, 650, 142 + i * 116, "s r row", `--i:${i}`); });
     tok(el, "Web form · Plumbing", 770, 143, "k"); tok(el, "Answered · 00:05", 1510, 143, "s r blue");
     [["Hi, my water heater is leaking.", 790, 241], ["We can send a tech out Thursday,<br>9 am or 2 pm?", 1010, 348], ["Thursday 9 works.", 790, 455], ["You’re booked for Thursday.", 1130, 549]]
-      .forEach(([t, x, y], i) => tok(el, t, x, y, "msg bub", `--i:${i}`));
+      .forEach(([t, x, y], i) => tok(el, t, x - 20, y, i % 2 ? "lmsg bub bx out" : "lmsg bub bx", `--i:${i}`));
     tok(el, "Convert every lead", 60, 60, "tag solid");
   })();
 
@@ -138,13 +138,13 @@
     svg(el, `${[110, 290, 470].map((y, i) => box(60, y, 500, 150, i ? "ol" : "ol live", i) + bar(90, y + 82, 260, i) + bar(90, y + 110, 180, i + 1)).join("")}
       <path class="ln dash" d="M700 190 V590"/>${[190, 390, 590].map((y, i) => `<rect class="node" x="692" y="${y - 8}" width="16" height="16" style="--i:${i}"/>`).join("")}
       ${box(1020, 90, 520, 720, "ol")}
-      ${box(1050, 150, 460, 96, "fillb bub", 0)}${box(1050, 270, 300, 70, "ol bub", 1)}${box(1150, 364, 360, 70, "fillb bub", 2)}${box(1050, 470, 380, 96, "fillb bub", 3)}${box(1050, 590, 280, 70, "ol bub", 4)}`);
+      `);
     [["Unsold estimates", "Live"], ["Membership renewals", "Scheduled"], ["Declined services", "Draft"]]
       .forEach(([t, s], i) => { tok(el, t, 90, [110, 290, 470][i] + 40, "k"); tok(el, s, 530, [110, 290, 470][i] + 40, i ? "s r" : "s r blue"); });
     [["Day 1 · Text", 190], ["Day 3 · AI call", 390], ["Day 10 · Mail", 590]].forEach(([t, y]) => tok(el, t, 728, y, "src"));
     [["Hi Dana, still thinking about that<br>AC quote? Thursday is open.", 1070, 198], ["Yes, Thursday works.", 1070, 305], ["Booked: Thu 9–11 AM.", 1170, 399],
      ["Your tune-up is due. Want us to<br>hold a slot next week?", 1070, 518], ["Tuesday please.", 1070, 625]]
-      .forEach(([t, x, y], i) => tok(el, t, x, y, "msg bub", `--i:${i}`));
+      .forEach(([t, x, y], i) => tok(el, t, x - 20, y, i % 2 ? "lmsg bub bx out" : "lmsg bub bx", `--i:${i}`));
     tok(el, "Fill the board", 60, 60, "tag solid"); tok(el, "Campaigns", 1540, 60, "k r");
   })();
 
@@ -159,7 +159,7 @@
     reps.forEach(([n, v], i) => { tok(el, n, 90, 166 + i * 112, "src"); tok(el, String(v), 650, 166 + i * 112, "s r"); });
     tok(el, "Jackie · this week", 770, 155, "k"); tok(el, "Every call scored", 1510, 155, "s r");
     mets.forEach(([n, v], i) => { tok(el, n, 770, 240 + i * 70, "src"); tok(el, v + "%", 1040, 240 + i * 70, "s r"); });
-    tok(el, "“Yeah, the unit is pretty old.”", 800, 650, "msg"); tok(el, "Upsell opportunity · 0:32", 800, 705, "s blue");
+    tok(el, "“Yeah, the unit is pretty old.”", 800, 650, "lmsg"); tok(el, "Upsell opportunity · 0:32", 800, 705, "s blue");
     tok(el, "Coach your team", 60, 60, "tag solid");
   })();
 

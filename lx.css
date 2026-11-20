@@ -204,7 +204,7 @@ body[data-era="new"] .hero { height: 128px; min-height: 0; max-height: none; ove
 .lx-glass .lx-tok { opacity: .85; }
 .lx-tok.h { font-size: 4.2vw; line-height: 1.05; letter-spacing: -.02em; font-weight: 500; translate: 0 0; }
 .lx-tok.btn { font-size: 1.35vw; }
-.lx-tok.msg { font-size: 1.45vw; line-height: 1.35; }
+.lx-tok.lmsg { font-size: 1.45vw; line-height: 1.35; }
 .lx-tok.tag { opacity: .55 !important; }
 .lx-tok.nj-t { font-size: 1.4vw; }
 
@@ -310,3 +310,10 @@ body[data-era="new"] .hero { height: 128px; min-height: 0; max-height: none; ove
 .run .lx-vars i { animation: lxFadeUp 7s var(--ease-out) infinite; animation-delay: calc(var(--i) * 120ms); }
 .lx-jb { outline: 0 !important; }
 .lx-jb .bar-name { display: none; }
+
+/* message bubbles: box + text are one element, so they can never drift apart */
+.lx-tok.bx { padding: .7vw 1.1vw; border: 2px solid rgba(245, 242, 237, .42); background: rgba(3, 8, 23, .55); white-space: nowrap; }
+.lx-tok.bx.out { border-color: var(--ombre-1); }
+/* text inside the 3D stack: scale glyphs linearly so rendered text matches its layout box */
+.lx-stack { text-rendering: geometricPrecision; font-kerning: normal; }
+.lx-tok.bx { padding-right: 1.6vw; }
