@@ -364,3 +364,6 @@ body[data-era="new"] .hero > .banner { background: var(--navy); }
   .lx-hdiv { bottom: -56px; }
   .lx-hcopy { top: calc(100vh - 152px - 56px); }
 }
+/* nav Book a Demo: navy, brightens to brand blue on hover */
+body[data-era="new"] .hero .nav:not(.float) .nav-demo { background: var(--navy); color: #fff; border-color: var(--navy); transition: background-color .25s var(--ease-io), border-color .25s var(--ease-io); }
+body[data-era="new"] .hero .nav:not(.float) .nav-demo:hover, body[data-era="new"] .hero .nav:not(.float) .nav-demo:focus-visible { background: var(--blue); border-color: var(--blue); }
