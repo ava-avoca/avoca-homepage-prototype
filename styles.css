@@ -1957,3 +1957,8 @@ body[data-era="new"] .rs + .ctrl .gr-q, body[data-era="new"] .rs + .ctrl .gr-row
 /* brand moment sits inside the dark footer, between the link columns and the bottom line */
 .site-ft .bm { background: transparent; padding: clamp(48px, 6vw, 96px) 0; }
 .site-ft .bm-svg { width: 100%; }
+/* rings list: an icon per statement instead of 01–04 */
+.rg-points .rg-li-head { align-items: flex-start; gap: 14px; }
+.rg-ico { flex: none; width: 22px; height: 22px; margin-top: 1px; color: var(--blue); }
+.rg-ico svg { width: 22px; height: 22px; display: block; }
+.rg-box-in { padding-left: 36px; }

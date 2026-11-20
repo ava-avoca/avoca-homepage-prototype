@@ -85,7 +85,7 @@
   const list = document.createElement("aside");
   list.className = "rg-list rg-points";
   list.innerHTML = POINTS.map(([t, rows], i) =>
-    `<div class="rg-li" data-i="${i}" tabindex="0"><div class="rg-li-head"><b>${String(i + 1).padStart(2, "0")}</b><h3>${t}</h3></div>` +
+    `<div class="rg-li" data-i="${i}" tabindex="0"><div class="rg-li-head"><span class="rg-ico">${PH(IC[rows[0][0]])}</span><h3>${t}</h3></div>` +
     `<div class="rg-box"><div><div class="rg-box-in"><p class="rg-desc">${DESC[i]}</p></div></div></div></div>`).join("");
   let act = null;
   const RING_OF = ["gold", "blue", "orange", "navy"]; // statements follow the rings outer → inner; 01 = blue
