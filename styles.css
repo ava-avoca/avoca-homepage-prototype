@@ -1811,3 +1811,11 @@ body[data-era="new"] .nav-scrim.open { background: color-mix(in srgb, var(--crea
 @media (min-width: 761px) {
   body[data-era="new"] .hero .hero-inner { width: min(1280px, calc(100% - 280px)); margin-left: calc(min(1280px, calc(100% - 280px)) / -2); }
 }
+/* hero rails share the page rails (--fw); copy inset 69px like every section's content */
+@media (min-width: 761px) {
+  body[data-era="new"] .era-grid { width: var(--fw); }
+  body[data-era="new"] .era-copy { width: var(--fw); padding: 0 69px; }
+  body[data-era="new"] .hero .hero-inner { width: calc(var(--fw) - 138px); margin-left: calc((var(--fw) - 138px) / -2); }
+  .era-div { left: calc(100% - 69px - 454px - 56px); }
+  .era-mk-div { left: calc(100% - 69px - 454px - 56px + .5px); }
+}
