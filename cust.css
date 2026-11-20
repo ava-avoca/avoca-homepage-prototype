@@ -173,3 +173,8 @@ body[data-era="new"] .rg-box-in svg, body[data-era="new"] .rg-box-in img { filte
 @media (max-width: 900px) { .tq-slide { grid-template-columns: 1fr; gap: 40px; } .tq-logo { margin-bottom: 32px; } }
 /* deeper navy for results + rings so the numbers and blues pop */
 .rs, body[data-era="new"] .rings { background: #071230; }
+/* end CTA stays navy; footer goes black */
+.ec { padding: 88px 0; }
+.ec-in { padding-bottom: 0; border-bottom: 0; }
+body[data-era="new"] .site-ft { background: #0a0b0f; }
+.ec + .site-ft, .ec ~ .site-ft { padding-top: 96px !important; }
