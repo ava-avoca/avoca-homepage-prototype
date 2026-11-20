@@ -250,3 +250,10 @@
 /* pre-rendered finale sits over the live scene once it starts playing */
 .stk-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; z-index: 5; }
 .stk.vid-on .stk-vid { opacity: 1; }
+/* buildings go up in random order and extrude from the ground (no fade, no bounce) */
+.bld, .tree { opacity: 1; transform: scale3d(1, 1, .001); transition: transform .9s cubic-bezier(.22,.8,.3,1); }
+.stk:not(.cube) .bld, .stk:not(.cube) .tree { visibility: hidden; }
+.stk.cube .bld, .stk.cube .tree { transform: scale3d(1, 1, 1); transition-delay: calc(.9s + var(--rd) * 1.6s); }
+.stk:not(.cube) .bld, .stk:not(.cube) .tree { visibility: visible; }
+.bld, .tree { opacity: 0; transition: transform .9s cubic-bezier(.22,.8,.3,1), opacity .12s linear; }
+.stk.cube .bld, .stk.cube .tree { opacity: 1; }

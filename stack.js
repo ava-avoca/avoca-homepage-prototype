@@ -51,7 +51,7 @@
       f += face("rg", `left:0;top:0;width:${u(rh)};height:${u(d)};transform:translateZ(${u(h)}) rotateY(-90deg)`);
       f += face("rg", `left:${u(w)};top:0;width:${u(rh)};height:${u(d)};transform:translateZ(${u(h)}) rotateY(-90deg)`);
     }
-    return `<div class="bld${job ? " job" : ""}${CTR ? " ctr" : ""}" style="left:${u(x)};top:${u(y)};width:${u(w)};height:${u(d)};--wc:${wc};--rc:${job ? "#cfe3f7" : rc};--k:${k}">${f}</div>`;
+    return `<div class="bld${job ? " job" : ""}${CTR ? " ctr" : ""}" style="left:${u(x)};top:${u(y)};width:${u(w)};height:${u(d)};--wc:${wc};--rc:${job ? "#cfe3f7" : rc};--k:${k};--rd:${rnd(k * 7.31 + 3).toFixed(3)}">${f}</div>`;
   }
   const blds = []; let k = 0, CTR = false;
   for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) {
@@ -70,7 +70,7 @@
     } else if (t < .93) { // apartment block
       blds.push(box(x + .12, y + .12, .46, .46, .6 + rnd(n + 6) * .35, wc, "flat", rc, 0, k++));
     } else { // park: a few trees
-      for (let q = 0; q < 3; q++) blds.push(`<div class="tree${CTR ? " ctr" : ""}" style="left:${u(x + .12 + rnd(n + q) * .45)};top:${u(y + .12 + rnd(n + q + 9) * .45)};--k:${k++}"><i></i><i></i></div>`);
+      for (let q = 0; q < 3; q++) blds.push(`<div class="tree${CTR ? " ctr" : ""}" style="left:${u(x + .12 + rnd(n + q) * .45)};top:${u(y + .12 + rnd(n + q + 9) * .45)};--rd:${rnd(k * 7.31 + 3).toFixed(3)};--k:${k++}"><i></i><i></i></div>`);
     }
   }
   // final scene, three tiers: Avoca (small cube, bottom) → service businesses (middle plate) → the city (top).
