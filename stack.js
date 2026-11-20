@@ -18,7 +18,7 @@
         <div class="gx-site"><i class="gx-l w1"></i><i class="gx-l w2"></i><i class="gx-l w3"></i></div>
         <div class="gx-btn"><span class="gx-px">${Array.from({ length: 110 }, (_, n) => { const c = n % 22, r = Math.floor(n / 22); const d = Math.hypot((c - 10.5) / 2.2, r - 2.0); return `<i style="--d:${(d * 55 + rnd(n) * 60).toFixed(0)}ms"></i>`; }).join("")}</span><b>Book online</b></div>
         <div class="gx-done"><i></i>New booking · AC repair</div>
-        <svg class="gx-cur" viewBox="0 0 16 20" aria-hidden="true"><path d="M1 1v15l4-3.6 2.6 6 2.6-1.1-2.6-6H13z" fill="#0D204F" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        
       </div>`,
     "Convert Every Lead": `<div class="sk-chips"><span>Google LSA</span><span>Yelp</span><span>Thumbtack</span></div>
       <p class="sk-bubble">Hi Sharon! Saw your roofing request. Does Thursday at 9 work?</p><span class="sk-k sk-note">Replied in 28s</span>`,
@@ -123,10 +123,35 @@
     if (i < N - 1 && vid) { root.classList.remove("vid-on"); vid.pause(); }
     i = Math.min(i, N - 1);
     els.forEach((el, k) => { el.classList.toggle("on", k <= i); el.classList.toggle("cur", k === i); el.classList.toggle("below", k < i); });
+    if (typeof runCursor === "function") { if (i === 0 && root.classList.contains("seen")) runCursor(); else hideCursor(); }
     root.style.setProperty("--n", i + 1);
     root.classList.toggle("whole", i === N - 1);
   }
-  new IntersectionObserver(([e]) => root.classList.toggle("seen", e.isIntersecting), { threshold: .35 }).observe(root);
+  // glass cursor: drawn flat above the 3D scene so it stays upright and crisp; it glides to the button's real on-screen spot
+  const cur = document.createElement("img"); cur.src = "assets/v1/cursor-glass.png"; cur.alt = ""; cur.className = "stk-cursor"; root.appendChild(cur);
+  let curAnim = null;
+  function runCursor() {
+    if (curAnim) curAnim.cancel();
+    const btn = els[0] && els[0].querySelector(".gx-btn"); if (!btn || REDUCED) return;
+    const R = root.getBoundingClientRect();
+    // the slab is still dropping at the start, so aim at where the button settles (measure after the fall)
+    setTimeout(() => {
+      const b = btn.getBoundingClientRect(); if (!b.width) return;
+      const tx = b.left + b.width * .52 - R.left, ty = b.top + b.height * .55 - R.top;
+      const sx = R.width * .9, sy = R.height * .95;
+      curAnim = cur.animate([
+        { transform: `translate(${sx}px, ${sy}px) rotate(-6deg) scale(.9)`, opacity: 0, offset: 0 },
+        { opacity: 1, offset: .12 },
+        { transform: `translate(${tx + 30}px, ${ty + 22}px) rotate(-2deg) scale(1)`, opacity: 1, offset: .78, easing: "cubic-bezier(.3,0,.2,1)" },
+        { transform: `translate(${tx}px, ${ty}px) rotate(0deg) scale(1)`, opacity: 1, offset: .9 },
+        { transform: `translate(${tx}px, ${ty}px) rotate(0deg) scale(.86)`, opacity: 1, offset: .95 },
+        { transform: `translate(${tx}px, ${ty}px) rotate(0deg) scale(1)`, opacity: 1, offset: 1 },
+      ], { duration: 2100, delay: 0, fill: "forwards", easing: "cubic-bezier(.45,0,.25,1)" });
+    }, 450);
+  }
+  function hideCursor() { if (curAnim) curAnim.cancel(); curAnim = null; }
+  let seen = false;
+  new IntersectionObserver(([e]) => { root.classList.toggle("seen", e.isIntersecting); if (e.isIntersecting && !seen && step === 0) runCursor(); seen = e.isIntersecting; if (!seen) hideCursor(); }, { threshold: .35 }).observe(root);
   window.AvocaSys = { set, get step() { return step; } };
   set(0);
 })();

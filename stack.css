@@ -289,3 +289,26 @@
 @keyframes gxCur { from { opacity: 0; left: 86%; top: 96%; } 20% { opacity: 1; } to { opacity: 1; left: 31%; top: calc(9cqw + 34%); } }
 /* the first slab falls in when the section comes into view, so its button builds while it drops */
 .stk:not(.seen) .stk-slab.on { opacity: 0; transform: translateZ(calc(var(--i) * var(--gap) + 220px)); }
+
+/* glass cursor (AI-rendered still): stands up facing the camera and glides in; the page and button build as it approaches */
+.stk-face, .sk-body, .gx { transform-style: preserve-3d; }
+.gx-cur { position: absolute; left: 92%; top: 92%; width: 9cqw; height: 0; opacity: 0; transform-style: preserve-3d; filter: none; }
+.gx-cur img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; transform-origin: 0 0; transform: rotateZ(40deg) rotateX(-58deg) translateY(-100%) translateZ(2cqw);
+  filter: drop-shadow(0 1.4cqw 1.4cqw rgba(13, 32, 79, .28)); }
+.gx-site .gx-l { opacity: 0; transform: scaleX(.2); transform-origin: left; }
+.stk.seen .stk-slab.cur .gx-site .gx-l { animation: gxLine .6s cubic-bezier(.16,1,.3,1) forwards; }
+.stk.seen .stk-slab.cur .gx-site .w1 { animation-delay: .6s; } .stk.seen .stk-slab.cur .gx-site .w2 { animation-delay: .75s; } .stk.seen .stk-slab.cur .gx-site .w3 { animation-delay: .9s; }
+.stk-slab:not(.cur) .gx-site .gx-l { opacity: 1; transform: none; }
+@keyframes gxLine { to { opacity: 1; transform: none; } }
+/* timeline: cursor glides 0.5–2.3s; button pixels ripple 1.0–1.9s and resolve at 2.0s; click 2.4s; booked 2.7s */
+.stk.seen .stk-slab.cur .gx-cur { animation: gxCur2 1.8s cubic-bezier(.45,0,.2,1) .5s forwards, gxClick2 .32s ease 2.4s; }
+.stk.seen .stk-slab.cur .gx-px i { animation: gxPx .45s cubic-bezier(.34,1.4,.5,1) calc(1s + var(--d) * .8) forwards, gxPxOut .3s ease 2.05s forwards; }
+.stk.seen .stk-slab.cur .gx-btn b { animation: gxBtn .3s ease 1.95s forwards; }
+.stk.seen .stk-slab.cur .gx-btn { animation: gxPress .3s ease 2.42s; }
+.stk.seen .stk-slab.cur .gx-done { animation: gxDone .5s cubic-bezier(.16,1,.3,1) 2.7s forwards; }
+@keyframes gxCur2 { from { opacity: 0; left: 92%; top: 92%; } 15% { opacity: 1; } to { opacity: 1; left: 33%; top: calc(9cqw + 36%); } }
+@keyframes gxClick2 { 50% { transform: translateZ(-1.2cqw) scale(.9); } }
+/* flat glass cursor overlay (stack.js moves it); its tip is the image's top-left */
+.stk-cursor { position: absolute; left: 0; top: 0; width: clamp(34px, 6.4cqw, 58px); height: auto; z-index: 6; pointer-events: none; opacity: 0;
+  transform-origin: 6% 4%; filter: drop-shadow(0 10px 14px rgba(13, 32, 79, .22)); will-change: transform; }
+.gx-cur { display: none; }
