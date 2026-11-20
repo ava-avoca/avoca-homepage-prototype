@@ -171,3 +171,5 @@ body[data-era="new"] .rg-box-in svg, body[data-era="new"] .rg-box-in img { filte
 .tq-arrow:focus-visible { outline-offset: 2px; }
 .tq-slide.in .tq-body > :nth-child(4) { animation-delay: .2s; } .tq-slide.in .tq-body > :nth-child(5) { animation-delay: .26s; }
 @media (max-width: 900px) { .tq-slide { grid-template-columns: 1fr; gap: 40px; } .tq-logo { margin-bottom: 32px; } }
+/* deeper navy for results + rings so the numbers and blues pop */
+.rs, body[data-era="new"] .rings { background: #071230; }
