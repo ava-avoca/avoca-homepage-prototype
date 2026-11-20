@@ -343,3 +343,5 @@ body[data-era="new"] .hero { height: 128px; min-height: 0; max-height: none; ove
 .lx-vars strong, .lx-vars em { display: none; }
 .lx-vars i { gap: 1vw; padding: 1.4vw 1.6vw 1.6vw; }
 .lx-vars svg { height: 6vw; margin-top: 0; }
+/* stories frame under the blue panel: keep the rails, drop the corner markers */
+.stories .bp-frame i { display: none; }

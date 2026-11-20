@@ -19,6 +19,8 @@
   const railBars = [];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const CH_PLANE = [0, 1, 2, 4, 5];                       // chapter → plane
+  const CH_A = [2.5, 3.95, 5.45, 6.95, 8.45], CH_B = [3.45, 4.95, 6.45, 7.95, 9.45];   // chapter start / end (screens)
+  let RISE = 300;
 
   const endPanel = $(".lx-end"), endWords = [];
   { const h = endPanel.querySelector("h2"); h.innerHTML = h.textContent.trim().split(/\s+/).map((w) => `<span>${w}</span>`).join(" "); endWords.push(...h.querySelectorAll("span")); }
@@ -186,6 +188,7 @@
   const FOCUS = [[0, 3], [1.95, 3], [2.5, 2], [9.45, 2], [10.2, 3], [99, 3]];   // one camera position for every chapter   // camera holds at the Book Every Call position for the last two chapters
   function measure() {
     vw = innerWidth; vh = innerHeight; W0 = stack.offsetWidth; H0 = stack.offsetHeight;
+    RISE = H0 * .45;
     PO = [vw * .5, vh * .5];
     const n = vw < 900;
     const A = P(.5, (stack.offsetTop + H0 / 2) / vh, W0 / vw, 0, 0, 0, 0, 0);
@@ -270,17 +273,22 @@
     if (u > 2.15) {
       PL.forEach((el, k) => {
         if (k === VIDEO) return;
-        const c = CH_PLANE.indexOf(k), w = c < 0 ? 0 : clamp(lit[c] * 1.6);
+        const c = CH_PLANE.indexOf(k), w = c < 0 ? 0 : ss(CH_A[c] - .5, CH_A[c] - .1, u) * (1 - ss(CH_B[c] + .1, CH_B[c] + .5, u));   // overlapping hand-offs: one layer is always rising through
         op[k] = appear * w * ss(2.15, 2.55, u);
-        el.style.transform = `translate3d(0, 0, ${G.toFixed(1)}px)`;
+        // layers rise: come in from below, leave upward
+        const y = c < 0 ? 0 : (1 - ss(CH_A[c] - .45, CH_A[c], u)) * RISE - ss(CH_B[c], CH_B[c] + .45, u) * RISE;
+        el.style.transform = `translate3d(0, ${y.toFixed(1)}px, ${G.toFixed(1)}px)`;
         el.style.opacity = op[k].toFixed(3); el.style.visibility = op[k] < .005 ? "hidden" : "visible";
         el.style.setProperty("--fc", lit[c] != null ? lit[c].toFixed(3) : "0");
       });
     }
+    // empty frames ride the same upward motion during each hand-off, recycling from below while invisible
+    let tr = 0; for (let i = 0; i < 4; i++) { const t = clamp((u - CH_B[i]) / (CH_A[i + 1] - CH_B[i])); if (t > 0 && t < 1) tr = t; }
+    const gy = tr < .5 ? -tr * RISE * .9 : (1 - tr) * RISE * .9, gFade = 1 - Math.sin(Math.PI * tr) * .7;
     const gOp = appear * ss(2.15, 2.55, u);
-    GH[0].style.transform = `translate3d(0, 0, ${(.5 * G).toFixed(1)}px)`;
-    GH[1].style.transform = `translate3d(0, 0, ${(-G).toFixed(1)}px)`;
-    GH.forEach((el) => { el.style.opacity = gOp.toFixed(3); el.style.visibility = gOp < .005 ? "hidden" : "visible"; });
+    GH[0].style.transform = `translate3d(0, ${gy.toFixed(1)}px, ${(.5 * G).toFixed(1)}px)`;
+    GH[1].style.transform = `translate3d(0, ${gy.toFixed(1)}px, ${(-G).toFixed(1)}px)`;
+    GH.forEach((el) => { el.style.opacity = (gOp * gFade).toFixed(3); el.style.visibility = gOp < .005 ? "hidden" : "visible"; });
     // intro layer: the job board sits just in front of the footage, then hands over to the full stack
     const jbOp = appear * (1 - ss(2.15, 2.5, u));
     JB.style.transform = `translate3d(0, 0, ${(1.1 * G).toFixed(1)}px)`;
