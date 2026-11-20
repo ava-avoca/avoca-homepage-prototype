@@ -330,3 +330,11 @@ body[data-era="new"] .hero { height: 128px; min-height: 0; max-height: none; ove
 .lx-tok.bx { background: #fff; color: var(--navy); border: 0; opacity: 1 !important; font-weight: 500; letter-spacing: .01em; padding: .8vw 1.4vw; }
 .lx-tok.bx.out { background: var(--blue); color: #fff; }
 .lx-tok.det { font-size: 1.3vw; letter-spacing: .01em; opacity: .7 !important; }
+
+/* industries ticker now closes the blue panel, under the logos */
+.lx-end .lx-ticker { flex: none; height: 64px; border-top: 1px solid rgba(255, 255, 255, .22); border-bottom: 0; background: transparent; }
+.lx-end .lx-ticker .tk-item { color: #fff; opacity: .85; border-right-color: rgba(255, 255, 255, .22); }
+.lx-end .lx-ticker .tk-ico, .lx-end .lx-ticker svg { color: #fff; }
+.stories .bp-frame { top: 0; }
+.lx-end { justify-content: flex-start; }
+.lx-end .lx-logos { margin-top: auto; }

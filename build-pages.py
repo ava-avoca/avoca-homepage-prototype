@@ -14,7 +14,7 @@ head += '  <link rel="stylesheet" href="customers.css?v={V}" />\n</head>'
 nav = block(r'<nav class="nav" id="siteNav"', r"^      </nav>")
 nav = nav.replace('<a class="brand" href="#"', '<a class="brand" href="index.html"').replace('class="nav-link nav-item nav-customers">', 'class="nav-link nav-item nav-customers" href="customers.html">').replace('href="#" class="nav-link nav-item nav-customers"', 'class="nav-link nav-item nav-customers" href="customers.html"')
 mmenu = block(r'<div class="m-menu" id="mMenu"', r"^  </div>")
-ticker = block(r'<div class="ticker st-ticker"', r"^    </div>")
+ticker = block(r'<div class="ticker st-ticker', r"^    </div>").replace(' lx-ticker', '').lstrip()
 cta = block(r'<section class="cta"', r"^  </section>")
 footer = block(r'<footer class="site-ft">', r"</footer>")
 top = f'''<body class="cms">
