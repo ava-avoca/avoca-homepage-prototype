@@ -70,3 +70,5 @@ body[data-era="new"] .feat .ft-top h2 { margin: 0 0 22px; font-size: clamp(34px,
 body[data-era="new"] .feat .ft-top p { margin: 0; font-size: 18px; line-height: 1.6; max-width: 620px; }
 @media (max-width: 760px) { body[data-era="new"] .feat .ft-top { margin: 0 20px; padding: 80px 0 8px 44px; } body[data-era="new"] .feat .ft-top h2 { font-size: 30px; } }
 body[data-era="new"] .feat .ft-top { display: block !important; width: auto !important; grid-template-columns: none !important; }
+body[data-era="new"] .feat .ft-top { text-align: center; padding-left: 0; padding-right: 0; }
+body[data-era="new"] .feat .ft-top h2, body[data-era="new"] .feat .ft-top p { margin-left: auto; margin-right: auto; }
