@@ -20,13 +20,15 @@
         <div class="gx-done"><i></i>New booking · AC repair</div>
         
       </div>`,
-    "Convert Every Lead": `<div class="sk-chips"><span>Google LSA</span><span>Yelp</span><span>Thumbtack</span></div>
-      <p class="sk-bubble">Hi Sharon! Saw your roofing request. Does Thursday at 9 work?</p><span class="sk-k sk-note">Replied in 28s</span>`,
+    "Convert Every Lead": `<div class="mf">
+        <p class="mf-m in" style="--t:0">Hi, is anyone available for a roof leak this week?</p>
+        <p class="mf-m out" style="--t:1">Hi Sharon! We can come out Thursday at 9. Does that work?</p>
+        <p class="mf-m in" style="--t:2">Perfect, see you then.</p>
+        <p class="mf-m out" style="--t:3">You’re booked ✓</p>
+      </div>`,
     "Answer Every Call": `<div class="sk-call"><span class="sk-av">AA</span><span class="sk-who"><b>Alejandro A.</b><span>Mobile call</span></span><span class="sk-btn">${PHONE}</span></div>
       <div class="sk-card sk-ticket"><div class="sk-row"><b>AC repair</b><em class="sk-up">Booked</em></div><span class="sk-k">Tomorrow 8–10 AM · $640</span></div>`,
-    "Fill the Board": `<div class="sk-card"><div class="sk-row"><span class="sk-k">This week</span><b>96% full</b></div>
-        <div class="sk-week">${Array.from({ length: 20 }, (_, k) => `<i class="${[3, 9, 14].includes(k) ? "new" : k === 18 ? "" : "on"}"></i>`).join("")}</div></div>
-      <div class="sk-chips"><span>Unsold estimates</span><span>Memberships</span></div>`,
+    "Fill the Board": `<div class="fb">${Array.from({ length: 20 }, (_, k) => { const o = [1,4,6,9,11,13,16,18].indexOf(k); return `<i class="${o >= 0 ? "open" : ""}" style="--o:${o}"></i>`; }).join("")}</div>`,
     "See It All": `<div class="sk-row"><span class="sk-k">Revenue booked · this month</span><em class="sk-up">+31%</em></div><b class="sk-big">$1.24M</b>
       <div class="sk-split">${[["Calls", 46], ["Leads", 27], ["Outbound", 18], ["Web", 9]].map(([n, v]) => `<span style="--w:${v}%"><i></i><em>${n}</em></span>`).join("")}</div>`,
     "Coach Your Team": `<div class="sk-card"><div class="sk-row"><span class="sk-k">Avg call score</span><em class="sk-up">+8%</em></div><b class="sk-big">94</b>
@@ -101,7 +103,7 @@
   root.innerHTML = `<div class="stk-scene">${city}<div class="stk-floor"></div>${slabs.map((s, i) => `
     <div class="stk-slab" data-i="${i}" style="--i:${i}">
       <div class="stk-edge"></div>
-      <div class="stk-face"><div class="sk-head"><span class="stk-ico">${s.icon}</span><span class="stk-name">${s.title}</span></div><div class="sk-body">${MOMENT[s.title] || ""}</div></div>
+      <div class="stk-face"><div class="sk-body">${MOMENT[s.title] || ""}</div></div>
     </div>`).join("")}</div>`;
   // the finale is pre-rendered (assets/v1/finale.mp4, stepped frame by frame from this same scene) so it plays smoothly
   const vid = document.createElement("video");
@@ -128,11 +130,11 @@
     root.classList.toggle("whole", i === N - 1);
   }
   // glass cursor: drawn flat above the 3D scene so it stays upright and crisp; it glides to the button's real on-screen spot
-  const cur = document.createElement("img"); cur.src = "assets/v1/cursor-glass.png"; cur.alt = ""; cur.className = "stk-cursor"; root.appendChild(cur);
+  const cur = document.createElement("span");
   let curAnim = null;
   function runCursor() {
     if (curAnim) curAnim.cancel();
-    const btn = els[0] && els[0].querySelector(".gx-btn"); if (!btn || REDUCED) return;
+    return; // cursor removed
     const R = root.getBoundingClientRect();
     // the slab is still dropping at the start, so aim at where the button settles (measure after the fall)
     setTimeout(() => {
