@@ -322,3 +322,11 @@ body[data-era="new"] .hero { height: 128px; min-height: 0; max-height: none; ove
 .lx-jb .nj .fillb { fill: #fff; stroke: #fff; }
 .lx-jb .lx-tok.nj-t { color: var(--navy); opacity: 1 !important; font-weight: 600; }
 .lx-jb .lx-tok.nj-t.blue { color: var(--blue); }
+
+/* real-product surfaces: solid panels, readable bubbles */
+.lx-glass .ol.panel { fill: rgba(4, 10, 28, .93); }
+.lx-glass .ol.card { fill: rgba(245, 242, 237, .04); }
+.lx-glass .ol.sel.card { fill: rgba(0, 114, 206, .16); }
+.lx-tok.bx { background: #fff; color: var(--navy); border: 0; opacity: 1 !important; font-weight: 500; letter-spacing: .01em; padding: .8vw 1.4vw; }
+.lx-tok.bx.out { background: var(--blue); color: #fff; }
+.lx-tok.det { font-size: 1.3vw; letter-spacing: .01em; opacity: .7 !important; }
