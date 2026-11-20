@@ -338,3 +338,8 @@ body[data-era="new"] .hero { height: 128px; min-height: 0; max-height: none; ove
 .stories .bp-frame { top: 0; }
 .lx-end { justify-content: flex-start; }
 .lx-end .lx-logos { margin-top: auto; }
+
+/* stats strip: graphs only (no figures) */
+.lx-vars strong, .lx-vars em { display: none; }
+.lx-vars i { gap: 1vw; padding: 1.4vw 1.6vw 1.6vw; }
+.lx-vars svg { height: 6vw; margin-top: 0; }
