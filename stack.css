@@ -337,3 +337,9 @@
 @keyframes fbFill { to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .mf-m, .fb i.open::after { animation: none !important; opacity: 1 !important; transform: none !important; } }
 .fb { gap: 2.4cqw; } .fb i { aspect-ratio: 1.45; }
+/* small product header at the top of each card */
+.sk-body { position: relative; }
+.sk-label { position: absolute; left: 8cqw; top: 6.5cqw; display: inline-flex; align-items: center; gap: 1.6cqw; font-size: 3.4cqw; font-weight: 500; letter-spacing: .01em; color: var(--navy); opacity: .75; }
+.sk-label::before { content: ""; width: 1.6cqw; height: 1.6cqw; background: var(--blue); }
+.stk-slab.below .sk-label { opacity: .2; }
+.sk-label { font-size: 4.4cqw; top: 7cqw; opacity: .85; gap: 2cqw; } .sk-label::before { width: 2cqw; height: 2cqw; } .sk-body { padding-top: 16cqw; }

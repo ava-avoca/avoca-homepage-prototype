@@ -19,7 +19,7 @@
   let chaos = null;
   const R = AvocaRings.mount(document.getElementById("ringsMount"), {
     intro: window.AVOCA_INTRO, transparent: true, autoplay: false, ringX: -300, order: "ombre", // outer → inner: light blue, brand blue, deep blue, navy
-    onTick: (t, total) => { setHead(t >= FLIP ? 1 : 0); if (t >= total - 1300 && step === 1 && !settled) { settled = true; mount.classList.remove("rg-building"); anchor(); setAct(REST); list.classList.add("in"); logo.classList.add("in"); setHot("blue"); } },
+    onTick: (t, total) => { setHead(t >= FLIP ? 1 : 0); if (t >= total - 1300 && step === 1 && !settled) { settled = true; mount.classList.remove("rg-building"); anchor(); setAct(REST); list.classList.add("in"); logo.classList.add("in"); setHot("gold"); } },
   });
   // soft card shadow on each UI piece
   (() => {
@@ -88,7 +88,7 @@
     `<div class="rg-box"><div><div class="rg-box-in">${rows.map(([ic, l]) => `<div class="rg-ab"><span class="ic">${PH(IC[ic])}</span><span>${l}</span></div>`).join("")}</div></div></div></div>`).join("");
   let act = null;
   const RING_OF = ["gold", "blue", "orange", "navy"]; // statements follow the rings outer → inner; 01 = blue
-  const REST = String(RING_OF.indexOf("blue")); // the animation ends on blue, so 01 is open by default
+  const REST = String(RING_OF.indexOf("gold")); // v1: rest on the outer ring // the animation ends on blue, so 01 is open by default
   // centre the list on the rings at its open height (one box is always open once settled). Measured from the closed
   // height + one box, so switching between statements never shifts the list under the cursor.
   const anchor = () => {
@@ -125,7 +125,7 @@
   }
   // rest state is blue + statement 01; hovering a ring or a statement lights the pair
   let touched = false;
-  const rest = () => "blue";
+  const rest = () => "gold";
   mount.addEventListener("mousemove", (e) => {
     if (step !== 1 || R.isPlaying() || !settled || e.target.closest(".rg-list")) return; // the list drives its own ring
     const r = R.ringAt(e.clientX, e.clientY);

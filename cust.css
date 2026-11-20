@@ -193,3 +193,6 @@ body[data-era="new"] .ctrl { background: #071230 !important; }
 .tq-slide.in .tq-photo { overflow: hidden; }
 @keyframes tqSlide { from { opacity: 0; transform: translateX(calc(var(--tq-dir, 1) * 48px)); filter: blur(3px); } }
 .tq { touch-action: pan-y; }
+/* rings centre mark: solid white on the dark section */
+body[data-era="new"] .rg-logo { filter: brightness(0) invert(1); }
+body[data-era="new"] .rg-logo.in { opacity: 1; }

@@ -12,6 +12,9 @@
   const rnd = (n) => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
   // one real product moment per slab (illustrative data), based on the original feature animations
   const PHONE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 11.6v2a1.3 1.3 0 0 1-1.4 1.3 13 13 0 0 1-5.7-2 12.8 12.8 0 0 1-3.9-4A13 13 0 0 1 1.5 3.2 1.3 1.3 0 0 1 2.8 1.8h2a1.3 1.3 0 0 1 1.3 1.1c.1.6.2 1.3.5 1.9a1.3 1.3 0 0 1-.3 1.4l-.8.8a10.4 10.4 0 0 0 3.9 3.9l.8-.8a1.3 1.3 0 0 1 1.4-.3c.6.2 1.3.4 1.9.5a1.3 1.3 0 0 1 1.1 1.3z"/></svg>';
+  // small product header on each card
+  const LABEL = { "Drive More Traffic": "Websites & SEO", "Convert Every Lead": "Speed to Lead", "Answer Every Call": "Responder",
+    "Fill the Board": "Web Scheduler", "Coach Your Team": "Coach", "See It All": "Analytics" };
   const MOMENT = {
     // Drive More Traffic: a site's "Book online" button is generated through a ripple of pixels, then a cursor clicks it
     "Drive More Traffic": `<div class="gx">
@@ -103,7 +106,7 @@
   root.innerHTML = `<div class="stk-scene">${city}<div class="stk-floor"></div>${slabs.map((s, i) => `
     <div class="stk-slab" data-i="${i}" style="--i:${i}">
       <div class="stk-edge"></div>
-      <div class="stk-face"><div class="sk-body">${MOMENT[s.title] || ""}</div></div>
+      <div class="stk-face"><div class="sk-body"><span class="sk-label">${LABEL[s.title] || ""}</span>${MOMENT[s.title] || ""}</div></div>
     </div>`).join("")}</div>`;
   // the finale is pre-rendered (assets/v1/finale.mp4, stepped frame by frame from this same scene) so it plays smoothly
   const vid = document.createElement("video");
