@@ -43,8 +43,8 @@ box-shadow: 0 8px 10px rgba(41,46,36,.07); padding: 22px 14px; opacity: 0; will-
 .rowc .amt { margin-left: auto; font-size: 18px; font-weight: 600; color: #0D204F; font-variant-numeric: tabular-nums; }
 #stripes { left: 346px; top: 238px; width: 40px; height: 434px; z-index: 2; }
 .ln { position: absolute; top: 0; width: 10px; height: 434px; transform-origin: 50% 100%; transform: scaleY(0); }
-#l0 { left: 0; background: #0B4A9E; } #l1 { left: 10px; background: #0B4A9E; }
-#l2 { left: 20px; background: #0D204F; } #l3 { left: 30px; background: #0072CE; }
+#l0 { left: 0; background: #7FBCF0; } #l1 { left: 10px; background: #0072CE; }
+#l2 { left: 20px; background: #0B4A9E; } #l3 { left: 30px; background: #0D204F; }
 #cards { position: absolute; inset: 0; perspective: 900px; perspective-origin: 365.5px 500px; z-index: 3; }
 .card { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: flex; align-items: center; gap: 12.5px;
 background: #fff; border: .78px solid var(--card-line); padding: 3.9px 15.6px 3.9px 3.9px; opacity: 0;
@@ -108,7 +108,7 @@ html,body{margin:0!important;padding:0!important;width:100%!important;height:100
 <button id="bPlay" type="button" aria-pressed="true">Playing</button>
 <button id="bSlow" type="button" aria-pressed="false">Slow-mo</button>
 <button id="bLoop" type="button" aria-pressed="true">Loop</button>
-<input id="scrub" type="range" min="0" max="10.1" step="0.01" value="0" aria-label="Timeline">
+<input id="scrub" type="range" min="0" max="5" step="0.01" value="0" aria-label="Timeline">
 <output id="clock">0.00s</output>
 </div>
 <p class="note">0–1.7s a field of opportunities fades in at different depths, far to near, as the camera pushes in. 1.2–2.2s the cards fly forward and sort into three stacks. 1.85–2.75s the stripes rise to the board. 2.35–7.55s one tag rides up the pipeline and morphs: 126 Unsold Estimates → 292 Text Campaigns → Following up → Booking, holding about 1.2s at each stop while its icon plays a 1s moment. 7.65–8.7s booked jobs drop into the board as it grows and the counter climbs, then hold. Everything is a function of time, so Replay never flashes the end state.</p>
@@ -144,18 +144,18 @@ droplet:  svg('<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.
 bug:      svg('<path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M9 7.13v-1a3 3 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6 13H2"/><path d="M22 13h-4"/>'),
 };
 // ---- timeline (seconds) ----
-const END = 9.8;
+const END = 4.6;
 const T = {
-board: [0, .3],
-glide: [0, 1.7],
-lineStart: 1.85, lineStagger: .1, lineDur: .6,
-titleA: [1.85, 2.1], titleB: [1.95, 2.2],
-tagIn: [2.35, 2.65],
-moves: [3.6, 5.3, 7.0], moveDur: .55,
-iconMoment: 1.0,   // the ~1s icon animation each time the tag lands
-rows: [7.65, 7.95, 8.25], rowGrow: .4,
-count: [7.6, 8.7],
-fade: [9.8, 10.1],
+board: [0, .25],
+glide: [0, 1.0],
+lineStart: 1.0, lineStagger: .05, lineDur: .4,
+titleA: [1.0, 1.2], titleB: [1.05, 1.25],
+tagIn: [1.3, 1.5],
+moves: [1.85, 2.45, 3.05], moveDur: .38,
+iconMoment: .5,    // the icon animation each time the tag lands
+rows: [3.5, 3.65, 3.8], rowGrow: .3,
+count: [3.45, 4.1],
+fade: [4.6, 4.9],
 };
 // ---- job board rows (invented, believable jobs) ----
 const JOBS = [
@@ -418,7 +418,7 @@ const frame = $('frame'), stage = $('stage');
 const fit = () => { const W=731,H=800,fw=frame.clientWidth,fh=frame.clientHeight,k=Math.min(fw/W,fh/H); stage.style.transform = `translate(${(fw-W*k)/2}px,${(fh-H*k)/2}px) scale(${k})`; };
 new ResizeObserver(fit).observe(frame); fit();
 window.__seek = t => { st.playing = false; show(t); };
-show(reduce ? 9.2 : 0); syncBtns();
+show(reduce ? END : 0); syncBtns();
 requestAnimationFrame(t => { st.last = t; requestAnimationFrame(tick); });
 addEventListener("message", (e) => { if (e.data && "avocaPause" in e.data) { if (e.data.avocaPause) { st.held = st.playing; st.playing = false; } else if (st.held) { st.playing = true; st.held = false; st.last = performance.now(); } } });
 })();
