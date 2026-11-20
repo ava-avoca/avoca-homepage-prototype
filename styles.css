@@ -1949,3 +1949,8 @@ body[data-era="new"] .site-ft.bf, body .site-ft.bf { background: var(--cream-2);
 .rs { padding-bottom: 140px; }
 body[data-era="new"] .rs + .ctrl { padding-top: 140px; background: #040b1d; }
 body[data-era="new"] .rs + .ctrl .gr-q, body[data-era="new"] .rs + .ctrl .gr-row b { background: #040b1d; }
+
+/* ================= v3 brand moment under the dark footer: a full-width AVOCA wordmark, pale fill,
+   a hairline outline that catches the light on the left and fades out to the right ================= */
+.bm { background: #fff; padding: clamp(40px, 5vw, 80px) 0 clamp(28px, 3vw, 48px); overflow: hidden; }
+.bm-svg { display: block; width: min(1488px, calc(100% - 48px)); height: auto; margin: 0 auto; overflow: visible; }
