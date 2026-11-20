@@ -17,7 +17,7 @@
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
 
-  var COLORS = { gold: '#7FBCF0', orange: '#0B4A9E', navy: '#0D204F', blue: '#0072CE' }; // A New Era ombre: gold = light blue, orange = deep blue
+  var COLORS = Object.assign({ gold: '#7FBCF0', orange: '#0B4A9E', navy: '#0D204F', blue: '#0072CE' }, window.AVOCA_RING_COLORS || {}); // A New Era ombre: gold = light blue, orange = deep blue
   var TINT = 0.4; // tint = 40% opacity of the main colour
   var BORDER = '#F8F6F2'; // node border = the page background colour
   // Label icons (24px line icons, drawn in white on a blue tile).

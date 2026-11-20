@@ -8,11 +8,15 @@
   const rail = document.getElementById("riRail");
   if (rail) {
     const cards = [...rail.children];
+    const logos = [...document.querySelectorAll("#riLogos button")];
+    const centre = (c, smooth) => rail.scrollTo({ left: c.offsetLeft - (rail.clientWidth - c.offsetWidth) / 2, behavior: smooth ? "smooth" : "auto" });
+    logos.forEach((l, j) => l.addEventListener("click", () => centre(cards[j], true)));
     let live = null;
     const play = (card) => {
       if (live === card) return;
       if (live) { live.classList.remove("live"); const ov = live.querySelector("video"); if (ov) ov.pause(); }
       live = card; card.classList.add("live");
+      logos.forEach((l, j) => l.classList.toggle("on", j === cards.indexOf(card)));
       if (REDUCED) return;
       let v = card.querySelector("video");
       if (!v) {
@@ -47,7 +51,26 @@
       clearTimeout(timer); if (onScreen && !REDUCED) timer = setTimeout(() => show(cur + 1), DUR);
     }
     bars.forEach((b, j) => b.addEventListener("click", () => show(j)));
+    tq.querySelectorAll(".tq-arrow").forEach((a) => a.addEventListener("click", () => show(cur + +a.dataset.dir)));
     new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) show(cur); else { clearTimeout(timer); bars[cur].classList.remove("on"); } }, { threshold: .4 }).observe(tq);
     tq.style.setProperty("--tq-dur", DUR + "ms");
+  }
+
+  // ---------- Results: rows reveal and numbers count up when the section scrolls into view ----------
+  const rs = document.querySelector(".rs");
+  if (rs) {
+    const nums = [...rs.querySelectorAll(".rs-row b")];
+    const tpls = nums.map((b) => b.textContent);
+    const fmt = (n, tpl) => { const d = tpl.match(/[\d,.]+/)[0], dec = (d.split(".")[1] || "").length;
+      let v = dec ? n.toFixed(dec) : Math.round(n).toString(); if (d.includes(",")) v = Number(v).toLocaleString("en-US"); return tpl.replace(d, v); };
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return; io.disconnect(); rs.classList.add("in");
+      if (REDUCED) return;
+      nums.forEach((b, k) => { const tpl = tpls[k], to = parseFloat(tpl.replace(/[^\d.]/g, "")); if (!isFinite(to)) return;
+        b.textContent = fmt(0, tpl); const t0 = performance.now() + 250 + k * 120, D = 1700;
+        const tick = (now) => { const x = Math.max(0, Math.min(1, (now - t0) / D)); b.textContent = fmt(to * (1 - Math.pow(1 - x, 4)), tpl); if (x < 1) requestAnimationFrame(tick); };
+        requestAnimationFrame(tick); });
+    }, { threshold: .25 });
+    io.observe(rs);
   }
 })();
