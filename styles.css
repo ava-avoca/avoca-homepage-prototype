@@ -1924,3 +1924,28 @@ body[data-era="new"] .stories { border-bottom: 1px solid var(--rule); }
 /* results → Control & Security: tighter hand-off */
 .rs { padding-bottom: 32px; }
 body[data-era="new"] .rs + .ctrl { padding-top: 96px; }
+
+/* ================= v3 brand footer (Legora pattern): link columns, a full-width wordmark, one bottom line ================= */
+.site-ft.bf { background: var(--cream-2); color: var(--navy); padding: 56px 0 28px; border-top: 1px solid var(--rule); }
+.bf-cols, .bf-bot { width: min(1488px, calc(100% - 48px)); margin: 0 auto; }
+.bf-cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; }
+.bf-col h4 { margin: 0 0 22px; font-size: 17px; font-weight: 500; }
+.bf-col a { display: block; width: fit-content; font-size: 17px; line-height: 1.76; color: var(--navy); text-decoration: none; }
+.bf-col a:hover, .bf-bot a:hover { color: var(--blue); }
+.bf-mark { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 1.8vw, 28px); width: fit-content; margin: clamp(64px, 7vw, 110px) auto clamp(64px, 7vw, 100px); }
+.bf-mark img { display: block; height: auto; filter: brightness(0) invert(10%) sepia(40%) saturate(3600%) hue-rotate(213deg) brightness(.85); }
+.bf-mark img:first-child { width: clamp(80px, 9.5vw, 170px); }
+.bf-mark img:last-child { width: clamp(220px, 26vw, 460px); }
+.bf-bot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; font-size: 16px; }
+.bf-bot nav { display: flex; gap: 18px; flex-wrap: wrap; }
+.bf-bot a { color: var(--navy); text-decoration: none; }
+.bf-bot span { justify-self: end; }
+@media (max-width: 900px) {
+  .bf-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+  .bf-bot { grid-template-columns: 1fr; } .bf-bot span { justify-self: start; }
+}
+body[data-era="new"] .site-ft.bf, body .site-ft.bf { background: var(--cream-2); color: var(--navy); }
+/* results → security: more room, and security sits on a darker navy so the two read as separate blocks */
+.rs { padding-bottom: 140px; }
+body[data-era="new"] .rs + .ctrl { padding-top: 140px; background: #040b1d; }
+body[data-era="new"] .rs + .ctrl .gr-q, body[data-era="new"] .rs + .ctrl .gr-row b { background: #040b1d; }

@@ -16,7 +16,7 @@ nav = nav.replace('<a class="brand" href="#"', '<a class="brand" href="index.htm
 mmenu = block(r'<div class="m-menu" id="mMenu"', r"^  </div>")
 ticker = block(r'<div class="ticker st-ticker"', r"^    </div>")
 cta = block(r'<section class="cta"', r"^  </section>")
-footer = block(r'<footer class="site-ft">', r"</footer>")
+footer = block(r'<footer class="site-ft[^"]*">', r"</footer>")
 top = f'''<body class="cms">
   <section class="hero hero-slim" aria-label="Avoca">
     <div class="banner banner-blue">
