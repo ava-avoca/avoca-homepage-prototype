@@ -1838,3 +1838,7 @@ body[data-era="new"] .cta { display: none; }
   body[data-era="new"] .ft-sticky .ft-panel { height: min(762px, calc(100vh - 300px)) !important; max-height: none; width: auto; }
   body[data-era="new"] .ft-grid { width: min(1350px, calc(var(--fw) - 138px)); }
 }
+@media (min-width: 1181px) {
+  body[data-era="new"] .ft-sticky { gap: clamp(56px, 8vh, 96px); }
+  body[data-era="new"] .ft-sticky .ft-panel { height: min(720px, calc(100vh - 360px)) !important; }
+}
