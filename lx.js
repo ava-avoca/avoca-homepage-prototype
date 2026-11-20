@@ -235,9 +235,9 @@
     PL.forEach((el, k) => {
       const d = k - focus, [ox, oy, oz] = offOf(k);
       const depth = d < 0 ? .75 * (1 - ss(-3.2, -2.2, d)) + .25 * ss(-1, -.2, d) : 1 - .55 * ss(1, 4, d);   // planes in front stay as frames (Scale: frames cross the video)   // frames behind stay visible, receding
-      const fc = lerp(.1, 1 - clamp(Math.abs(d) * 1.4), chapterness);   // only the focused pane shows its content
+      const fc = chapterness * (1 - clamp(Math.abs(d) * 1.4));   // intro: every layer is an empty frame; content fills in per chapter   // only the focused pane shows its content
       el.style.setProperty("--fc", fc.toFixed(3));
-      op[k] = k === VIDEO ? 1 : appear * depth;
+      op[k] = k === VIDEO ? 1 : appear * lerp(.9, depth, chapterness);   // intro shows the whole stack
       el.style.transform = `translate3d(${ox.toFixed(1)}px, ${oy.toFixed(1)}px, ${oz.toFixed(1)}px)`;
       if (k !== VIDEO) { el.style.opacity = op[k].toFixed(3); el.style.visibility = op[k] < .005 ? "hidden" : "visible"; }
       const ci = CH_PLANE.indexOf(k);
