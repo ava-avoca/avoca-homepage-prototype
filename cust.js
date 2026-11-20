@@ -11,6 +11,26 @@
     const logos = [...document.querySelectorAll("#riLogos button")];
     const centre = (c, smooth) => rail.scrollTo({ left: c.offsetLeft - (rail.clientWidth - c.offsetWidth) / 2, behavior: smooth ? "smooth" : "auto" });
     logos.forEach((l, j) => l.addEventListener("click", () => centre(cards[j], true)));
+    // clicking the centred film opens the full story in a lightbox; clicking a side film brings it to the centre
+    const lb = document.createElement("div"); lb.className = "st-lightbox"; lb.hidden = true;
+    lb.innerHTML = `<div class="st-lb-frame"></div><button type="button" class="st-lb-close" aria-label="Close video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>`;
+    document.body.appendChild(lb);
+    const frame = lb.querySelector(".st-lb-frame"); let lbHls = null;
+    function openFull(card) {
+      const lv = card.querySelector("video"); if (lv) lv.pause();
+      if (card.dataset.yt) frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${card.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Customer story" allow="autoplay; encrypted-media; fullscreen" allowfullscreen frameborder="0"></iframe>`;
+      else { frame.innerHTML = `<video controls autoplay playsinline></video>`; const v = frame.firstChild, src = `https://stream.mux.com/${card.dataset.full}.m3u8`;
+        if (window.Hls && Hls.isSupported()) { lbHls = new Hls(); lbHls.attachMedia(v); lbHls.loadSource(src); } else v.src = src; v.play().catch(() => {}); }
+      lb.hidden = false; requestAnimationFrame(() => lb.classList.add("on")); document.body.classList.add("lb-open");
+    }
+    function closeFull() {
+      lb.classList.remove("on"); document.body.classList.remove("lb-open");
+      setTimeout(() => { lb.hidden = true; if (lbHls) { lbHls.destroy(); lbHls = null; } frame.innerHTML = ""; if (live) { const v = live.querySelector("video"); if (v) v.play().catch(() => {}); } }, 300);
+    }
+    lb.querySelector(".st-lb-close").addEventListener("click", closeFull);
+    lb.addEventListener("click", (e) => { if (!e.target.closest(".st-lb-frame")) closeFull(); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !lb.hidden) closeFull(); });
+    cards.forEach((c) => c.addEventListener("click", () => { if (c === live) openFull(c); else centre(c, true); }));
     let live = null;
     const play = (card) => {
       if (live === card) return;
