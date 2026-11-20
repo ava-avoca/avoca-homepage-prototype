@@ -1963,3 +1963,21 @@ body[data-era="new"] .rs + .ctrl .gr-q, body[data-era="new"] .rs + .ctrl .gr-row
 .rg-ico svg { width: 22px; height: 22px; display: block; }
 .rg-box-in { padding-left: 36px; }
 .rg-points .rg-box-in { padding-left: 0; }
+
+/* ================= v3 scaling pass ================= */
+/* features: the text column never runs under the graphic */
+@media (min-width: 1181px) {
+  body[data-era="new"] .feat .ft-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 4vw, 72px); }
+  body[data-era="new"] .feat .ft-left { min-width: 0; }
+  body[data-era="new"] .feat .ft-panel { width: 100%; height: auto !important; aspect-ratio: 1 / 1; max-height: calc(100vh - 140px); justify-self: end; }
+  body[data-era="new"] .feat .ft-tags { max-width: 100%; }
+}
+/* nav between tablet and wide desktop: tighter spacing so the logo never touches the links */
+@media (min-width: 761px) and (max-width: 1280px) {
+  body[data-era="new"] .nav .nav-bar { gap: 28px; }
+  body[data-era="new"] .nav .brand { margin-right: 8px; flex: none; }
+  body[data-era="new"] .nav .nav-item { font-size: 15px; }
+}
+@media (min-width: 761px) and (max-width: 1040px) { body[data-era="new"] .nav .nav-login { display: none; } }
+/* stories info row grows with its content below desktop (no spill into the next section) */
+@media (max-width: 1180px) { body[data-era="new"] .stories .st-info { height: auto; } }
