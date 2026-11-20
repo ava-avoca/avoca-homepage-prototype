@@ -63,15 +63,24 @@
     const slides = [...tq.querySelectorAll(".tq-slide")], bars = [...tq.querySelectorAll(".tq-bar")];
     const DUR = 8000;
     let cur = 0, timer = 0, onScreen = false;
+    let dir = 1;
     function show(k) {
-      cur = (k + slides.length) % slides.length;
-      slides.forEach((s, j) => { s.hidden = j !== cur; s.classList.toggle("in", j === cur); });
+      const next = (k + slides.length) % slides.length;
+      dir = k > cur || (cur === slides.length - 1 && next === 0 && k !== cur - 1) ? 1 : -1;
+      tq.style.setProperty("--tq-dir", dir);
+      cur = next;
+      slides.forEach((s, j) => { s.hidden = j !== cur; s.classList.remove("in"); });
+      void slides[cur].offsetWidth; slides[cur].classList.add("in");
       bars.forEach((b, j) => { b.classList.toggle("done", j < cur); b.classList.remove("on"); b.setAttribute("aria-selected", String(j === cur)); });
       void bars[cur].offsetWidth; if (onScreen) bars[cur].classList.add("on");
       clearTimeout(timer); if (onScreen && !REDUCED) timer = setTimeout(() => show(cur + 1), DUR);
     }
     bars.forEach((b, j) => b.addEventListener("click", () => show(j)));
     tq.querySelectorAll(".tq-arrow").forEach((a) => a.addEventListener("click", () => show(cur + +a.dataset.dir)));
+    // swipe left / right on touch and trackpad drag
+    let x0 = null;
+    tq.addEventListener("pointerdown", (e) => { x0 = e.clientX; }, { passive: true });
+    tq.addEventListener("pointerup", (e) => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); }, { passive: true });
     new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; if (onScreen) show(cur); else { clearTimeout(timer); bars[cur].classList.remove("on"); } }, { threshold: .4 }).observe(tq);
     tq.style.setProperty("--tq-dur", DUR + "ms");
   }

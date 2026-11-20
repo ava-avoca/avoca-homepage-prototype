@@ -188,3 +188,8 @@ body[data-era="new"] .ctrl { background: #071230 !important; }
   -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); display: grid; place-items: center; }
 .ri-play svg { margin: 0; }
 .ri-card:hover .ri-play { background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .5); }
+/* testimonials slide in from the side they're coming from */
+.tq-slide.in .tq-photo img, .tq-slide.in .tq-body > * { animation: tqSlide .7s cubic-bezier(.16,1,.3,1) both; }
+.tq-slide.in .tq-photo { overflow: hidden; }
+@keyframes tqSlide { from { opacity: 0; transform: translateX(calc(var(--tq-dir, 1) * 48px)); filter: blur(3px); } }
+.tq { touch-action: pan-y; }
