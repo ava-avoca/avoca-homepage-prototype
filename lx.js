@@ -119,6 +119,7 @@
 
   /* ---------- intro: ServiceTitan job board, the one layer shown with the footage ---------- */
   const JB = $('[data-plane="jb"]');
+  const GH = [...sec.querySelectorAll(".lx-ghost")];
   (() => {
     const el = JB, x0 = 260, cw = 142, techs = 5;
     let g = "";
@@ -182,7 +183,7 @@
   let vw, vh, W0, H0, KEYS, END = 12.3, PO, PERSP = 3800, CROP = 0;
   const P = (cx, cy, w, rx, ry, rz, gap, spread) => ({ cx, cy, w, rx, ry, rz, gap, spread });
   // camera focus (which plane sits at the centre), by scroll
-  const FOCUS = [[0, 3], [1.95, 3], [2.5, 0], [3.45, 0], [3.9, 1], [4.95, 1], [5.4, 2], [6.45, 2], [6.95, 4], [7.95, 4], [8.4, 5], [9.45, 5], [10.2, 3], [99, 3]];
+  const FOCUS = [[0, 3], [1.95, 3], [2.5, 2], [9.45, 2], [10.2, 3], [99, 3]];   // one camera position for every chapter   // camera holds at the Book Every Call position for the last two chapters
   function measure() {
     vw = innerWidth; vh = innerHeight; W0 = stack.offsetWidth; H0 = stack.offsetHeight;
     PO = [vw * .5, vh * .5];
@@ -265,6 +266,21 @@
       const ci = CH_PLANE.indexOf(k);
       el.classList.toggle("run", ci >= 0 && lit[ci] > .5);
     });
+    // every chapter: the active layer in the front slot, one empty frame between it and the footage, one empty frame behind
+    if (u > 2.15) {
+      PL.forEach((el, k) => {
+        if (k === VIDEO) return;
+        const c = CH_PLANE.indexOf(k), w = c < 0 ? 0 : clamp(lit[c] * 1.6);
+        op[k] = appear * w * ss(2.15, 2.55, u);
+        el.style.transform = `translate3d(0, 0, ${G.toFixed(1)}px)`;
+        el.style.opacity = op[k].toFixed(3); el.style.visibility = op[k] < .005 ? "hidden" : "visible";
+        el.style.setProperty("--fc", lit[c] != null ? lit[c].toFixed(3) : "0");
+      });
+    }
+    const gOp = appear * ss(2.15, 2.55, u);
+    GH[0].style.transform = `translate3d(0, 0, ${(.5 * G).toFixed(1)}px)`;
+    GH[1].style.transform = `translate3d(0, 0, ${(-G).toFixed(1)}px)`;
+    GH.forEach((el) => { el.style.opacity = gOp.toFixed(3); el.style.visibility = gOp < .005 ? "hidden" : "visible"; });
     // intro layer: the job board sits just in front of the footage, then hands over to the full stack
     const jbOp = appear * (1 - ss(2.15, 2.5, u));
     JB.style.transform = `translate3d(0, 0, ${(1.1 * G).toFixed(1)}px)`;
