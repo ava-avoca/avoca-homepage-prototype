@@ -16,7 +16,7 @@
   const KEYS_P = ["web", "leads", "board", "core", "camp", "coach"], VIDEO = 3;
   const PL = KEYS_P.map((k) => $(`[data-plane="${k}"]`));
   const T = Object.fromEntries(["hero", "intro", "c0", "c1", "c2", "c3", "c4", "rail"].map((k) => [k, $(`[data-txt="${k}"]`)]));
-  const railBars = [...sec.querySelectorAll(".lx-rail i")];
+  const railBars = [];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const CH_PLANE = [0, 1, 2, 4, 5];                       // chapter → plane
 
@@ -156,8 +156,8 @@
     PO = [vw * .5, vh * .5];
     const n = vw < 900;
     const A = P(.5, (stack.offsetTop + H0 / 2) / vh, W0 / vw, 0, 0, 0, 0, 0);
-    const B = P(n ? .5 : .44, n ? .36 : .47, n ? .6 : .48, 4, 30, 0, .16, 1);
-    const C = P(n ? .5 : .3, n ? .33 : .5, n ? .5 : .44, 4, 42, 0, .13, 1);   // Scale pose: near edge on the left (bleeds off), stack recedes toward the copy   // Scale pose: planes aligned, spaced only in depth, turned ~38°
+    const B = P(n ? .5 : .44, n ? .36 : .47, n ? .6 : .48, 4, -30, 0, .16, 1);
+    const C = P(n ? .5 : .36, n ? .33 : .5, n ? .5 : .44, 4, -42, 0, .13, 1);   // flipped: near edge on the right   // Scale pose: near edge on the left (bleeds off), stack recedes toward the copy   // Scale pose: planes aligned, spaced only in depth, turned ~38°
     const tileH = n ? vh * .3 : Math.min(vh * .5, 560), tileW = tileH * .68;
     CROP = n ? 0 : Math.max(0, (1 - tileW / tileH * H0 / W0) / 2);
     const gut = n ? 12 : 24, s0 = tileH / H0;
