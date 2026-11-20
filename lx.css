@@ -258,3 +258,10 @@ body[data-era="new"] .hero { height: 128px; min-height: 0; max-height: none; ove
 .lx-glass .sk { fill: none; stroke: var(--lx-ink); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .35; }
 .lx-glass .ol { opacity: .6; }
 .lx-cnt { opacity: var(--fc, 1); }
+
+/* no connector lines; heavier but softer plane edges */
+.lx-links { display: none !important; }
+.lx-glass { outline: 2px solid rgba(245, 242, 237, .3); outline-offset: -2px; }
+.lx-glass .ol, .lx-glass .ln, .lx-glass .sk, .lx-glass .fillb { stroke-width: 1.6; }
+.lx-glass .ol { opacity: .42; }
+.lx-glass .ln.faint { opacity: .18; }
