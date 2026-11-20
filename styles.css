@@ -1819,3 +1819,5 @@ body[data-era="new"] .nav-scrim.open { background: color-mix(in srgb, var(--crea
   .era-div { left: calc(100% - 69px - 454px - 56px); }
   .era-mk-div { left: calc(100% - 69px - 454px - 56px + .5px); }
 }
+/* hero bounding lines switch: <div class="era-hero" data-lines="off"> hides rails, rule, divider and markers (copy load-in stays) */
+.era-hero[data-lines="off"] :is(.era-grid, .era-rule, .era-div, .era-mk) { display: none !important; }
