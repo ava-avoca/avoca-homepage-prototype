@@ -241,3 +241,11 @@ body[data-era="new"]:not(.m-open) .hero .nav:not(.float) .nav-burger i { backgro
 @media (max-width: 1180px) { .mx-head { align-items: flex-start; } }
 @media (max-width: 760px) { .mx-head { margin-top: 32px; } .mx-desc { font-size: 16px; } .mx-ctas { flex-wrap: wrap; } .mx-stage { margin-top: 40px; } }
 @media (prefers-reduced-motion: reduce) { .mx-live { animation: none; } }
+/* 12-column grid: title spans cols 1–7, description + buttons sit in cols 9–12; bottoms share one baseline */
+.mx-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
+.mx-h1 { grid-column: 1 / span 7; }
+.mx-side { grid-column: 9 / span 4; width: auto; display: grid; gap: 28px; justify-items: start; }
+.mx-side .mx-desc { margin: 0; max-width: none; font-size: 18px; line-height: 1.55; opacity: .7; }
+.mx-ctas { display: flex; gap: 10px; }
+@media (max-width: 1180px) { .mx-h1 { grid-column: 1 / -1; } .mx-side { grid-column: 1 / span 8; margin-top: 28px; } }
+@media (max-width: 760px) { .mx-head { display: block; } .mx-side { margin-top: 20px; } }
