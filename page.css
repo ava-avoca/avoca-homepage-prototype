@@ -59,3 +59,8 @@ body[data-era="new"] .ft-replay { display: none; }
 /* products: 6 layers plus the closing cube stage */
 body[data-era="new"] .feat .ft-scroll { height: calc(100vh + 6 * 75vh) !important; }
 @media (max-width: 760px) { body[data-era="new"] .feat .ft-scroll { height: auto !important; } }
+/* bigger logos in the carousel (each keeps its own proportions) */
+.mx-logos-row { height: 92px; }
+.mx-logos-track { gap: 104px; padding-right: 104px; }
+.mx-logos-track img { zoom: 1.45; }
+@media (max-width: 760px) { .mx-logos-track img { zoom: 1.15; } .mx-logos-track { gap: 64px; padding-right: 64px; } }
