@@ -116,6 +116,22 @@
     tok(el, "Book every call", 1540, 850, "tag r solid");
   })();
 
+  /* ---------- intro: ServiceTitan job board, the one layer shown with the footage ---------- */
+  const JB = $('[data-plane="jb"]');
+  (() => {
+    const el = JB, x0 = 260, cw = 142, techs = 5;
+    let g = "";
+    for (let c = 0; c <= 9; c++) g += `M${x0 + c * cw} 130 V${150 + techs * 130}`;
+    const jobs = [[0, 0, 2], [0, 4, 3], [1, 5, 2], [2, 1, 2], [2, 6, 2], [3, 0, 3], [3, 4, 2], [4, 2, 2], [4, 6, 3]];
+    svg(el, `<rect class="ol" x="0" y="0" width="1600" height="900"/><path class="ln faint" d="${g}"/>${[...Array(techs)].map((_, r) => `<circle class="ol" cx="84" cy="${205 + r * 130}" r="18"/><path class="ln faint" d="M60 ${150 + (r + 1) * 130} H1540"/>`).join("")}
+      ${jobs.map(([r, c, w], i) => box(x0 + c * cw + 8, 160 + r * 130, w * cw - 16, 110, "ol", i)).join("")}
+      <g class="nj">${box(x0 + 2 * cw + 8, 290, 2 * cw - 16, 110, "fillb")}</g>`);
+    ["Mike R.", "Dana L.", "Chris P.", "Ana G.", "Tom B."].forEach((n, r) => tok(el, n, 116, 205 + r * 130, "src"));
+    ["8a", "9a", "10a", "11a", "12p", "1p", "2p", "3p", "4p"].forEach((h, c) => tok(el, h, x0 + c * cw + 12, 112, "s"));
+    tok(el, "Job board · ServiceTitan", 60, 60, "k"); tok(el, "Thursday", 1540, 60, "s r");
+    tok(el, "AC repair · Thu 9–11", x0 + 2 * cw + 26, 326, "nj-t"); tok(el, "New · booked by AI", x0 + 2 * cw + 26, 362, "s nj-t blue");
+  })();
+
   /* ---------- 04 campaigns: fill the board ---------- */
   (() => {
     const el = PL[4];
@@ -165,7 +181,7 @@
   let vw, vh, W0, H0, KEYS, END = 12.3, PO, PERSP = 3800, CROP = 0;
   const P = (cx, cy, w, rx, ry, rz, gap, spread) => ({ cx, cy, w, rx, ry, rz, gap, spread });
   // camera focus (which plane sits at the centre), by scroll
-  const FOCUS = [[0, 3], [.35, 3], [1.2, 1.5], [1.95, 1.5], [2.5, 0], [3.45, 0], [3.9, 1], [4.95, 1], [5.4, 2], [6.45, 2], [6.95, 4], [7.95, 4], [8.4, 5], [9.45, 5], [10.2, 3], [99, 3]];
+  const FOCUS = [[0, 3], [1.95, 3], [2.5, 0], [3.45, 0], [3.9, 1], [4.95, 1], [5.4, 2], [6.45, 2], [6.95, 4], [7.95, 4], [8.4, 5], [9.45, 5], [10.2, 3], [99, 3]];
   function measure() {
     vw = innerWidth; vh = innerHeight; W0 = stack.offsetWidth; H0 = stack.offsetHeight;
     PO = [vw * .5, vh * .5];
@@ -242,12 +258,17 @@
       const depth = d < 0 ? .75 * (1 - ss(-3.2, -2.2, d)) + .25 * ss(-1, -.2, d) : 1 - .55 * ss(1, 4, d);   // planes in front stay as frames (Scale: frames cross the video)   // frames behind stay visible, receding
       const fc = chapterness * (1 - clamp(Math.abs(d) * 1.4));   // intro: every layer is an empty frame; content fills in per chapter   // only the focused pane shows its content
       el.style.setProperty("--fc", fc.toFixed(3));
-      op[k] = k === VIDEO ? 1 : appear * lerp(.9, depth, chapterness);   // intro shows the whole stack
+      op[k] = k === VIDEO ? 1 : appear * lerp(.9, depth, chapterness) * ss(2.15, 2.55, u);   // intro: only the job board + video; the rest arrive next
       el.style.transform = `translate3d(${ox.toFixed(1)}px, ${oy.toFixed(1)}px, ${oz.toFixed(1)}px)`;
       if (k !== VIDEO) { el.style.opacity = op[k].toFixed(3); el.style.visibility = op[k] < .005 ? "hidden" : "visible"; }
       const ci = CH_PLANE.indexOf(k);
       el.classList.toggle("run", ci >= 0 && lit[ci] > .5);
     });
+    // intro layer: the job board sits just in front of the footage, then hands over to the full stack
+    const jbOp = appear * (1 - ss(2.15, 2.5, u));
+    JB.style.transform = `translate3d(0, 0, ${(.55 * G).toFixed(1)}px)`;
+    JB.style.opacity = jbOp.toFixed(3); JB.style.visibility = jbOp < .005 ? "hidden" : "visible";
+    JB.classList.toggle("run", jbOp > .5);
     // footage: dims while it's behind the glass; fades as the camera passes in front of it
     const dv = VIDEO - focus;
     core.style.setProperty("--dim", (ss(1.0, 1.8, u) * fold * (.35 + .3 * clamp(Math.abs(dv)))).toFixed(3));
