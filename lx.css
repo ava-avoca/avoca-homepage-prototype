@@ -279,3 +279,21 @@ body[data-era="new"] .hero { height: 128px; min-height: 0; max-height: none; ove
 .lx-vars b { height: 6px; background: rgba(245, 242, 237, .16); }
 .lx-vars b + b { width: 60%; }
 .run .lx-vars i { animation: lxFadeUp 7s var(--ease-out) infinite; animation-delay: calc(var(--i) * 45ms); }
+
+/* capacity plane */
+.lx-glass .ol.dim { opacity: .2; }
+.lx-glass .slot { fill: rgba(245, 242, 237, .1); }
+.lx-glass .slot.on { fill: rgba(245, 242, 237, .55); }
+.lx-glass .slot.nw { fill: rgba(245, 242, 237, .1); }
+.run .slot.nw { animation: lxSlot 6s var(--ease-out) infinite; }
+@keyframes lxSlot { 0%, 30% { fill: rgba(245, 242, 237, .1); } 40%, 100% { fill: var(--ombre-1); } }
+.lx-tok.q2 { font-size: 1.9vw; letter-spacing: -.01em; }
+.cnt-a, .cnt-b { display: inline-block; }
+.cnt-b { display: none; }
+.run .cnt-a { animation: lxCntA 6s steps(1) infinite; }
+.run .cnt-b { display: inline-block; animation: lxCntB 6s steps(1) infinite; }
+@keyframes lxCntA { 0%, 38% { display: inline-block; } 40%, 100% { display: none; } }
+@keyframes lxCntB { 0%, 38% { display: none; } 40%, 100% { display: inline-block; } }
+
+/* plane tags: solid parchment, high contrast */
+.lx-tok.tag.solid { opacity: 1 !important; background: var(--cream); color: var(--navy); padding: .45vw .8vw; font-weight: 600; letter-spacing: .16em; }

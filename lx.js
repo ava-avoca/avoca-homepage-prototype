@@ -68,7 +68,7 @@
     tok(el, "northlineplumbing.com", 800, 28, "s c");
     tok(el, "Same-day plumbing,<br>done right.", 60, 236, "h");
     tok(el, "Book online", 165, 438, "btn c"); tok(el, "Call now", 375, 438, "btn c");
-    tok(el, "Drive more traffic", 1540, 800, "tag r");
+    tok(el, "Drive more traffic", 1540, 800, "tag r solid");
     const vars = document.createElement("div"); vars.className = "lx-vars";
     vars.innerHTML = Array.from({ length: 24 }, (_, i) => `<i style="--i:${i}"${i === 0 ? ' class="on"' : ""}><b></b><b></b></i>`).join("");
     el.append(vars);
@@ -84,22 +84,31 @@
     tok(el, "Web form · Plumbing", 770, 143, "k"); tok(el, "Answered · 00:05", 1510, 143, "s r blue");
     [["Hi, my water heater is leaking.", 790, 241], ["We can send a tech out Thursday,<br>9 am or 2 pm?", 1010, 348], ["Thursday 9 works.", 790, 455], ["You’re booked for Thursday.", 1130, 549]]
       .forEach(([t, x, y], i) => tok(el, t, x, y, "msg bub", `--i:${i}`));
-    tok(el, "Convert every lead", 60, 60, "tag");
+    tok(el, "Convert every lead", 60, 60, "tag solid");
   })();
 
-  /* ---------- 03 board: the job lands on ServiceTitan ---------- */
+  /* ---------- 03 capacity: Avoca books only into slots the board can take ---------- */
   (() => {
-    const el = PL[2], x0 = 260, cw = 142, techs = 5;
-    let g = "";
-    for (let c = 0; c <= 9; c++) g += `M${x0 + c * cw} 130 V${150 + techs * 130}`;
-    const jobs = [[0, 0, 2], [0, 4, 3], [1, 5, 2], [2, 1, 2], [2, 6, 2], [3, 0, 3], [3, 4, 2], [4, 2, 2], [4, 6, 3]];
-    svg(el, `<path class="ln faint" d="${g}"/>${[...Array(techs)].map((_, r) => `<circle class="ol" cx="84" cy="${205 + r * 130}" r="18"/>${bar(116, 199 + r * 130, 100, r)}<path class="ln faint" d="M60 ${150 + (r + 1) * 130} H1540"/>`).join("")}
-      ${jobs.map(([r, c, w], i) => box(x0 + c * cw + 8, 160 + r * 130, w * cw - 16, 110, "ol", i)).join("")}
-      <g class="nj">${box(x0 + 2 * cw + 8, 290, 2 * cw - 16, 110, "fillb")}</g>`);
-    ["8a", "9a", "10a", "11a", "12p", "1p", "2p", "3p", "4p"].forEach((h, c) => tok(el, h, x0 + c * cw + 12, 112, "s"));
-    tok(el, "Job board · ServiceTitan", 60, 60, "k"); tok(el, "Thursday", 1540, 60, "s r");
-    tok(el, "AC repair · Thu 9–11", x0 + 2 * cw + 26, 326, "nj-t"); tok(el, "New · booked by AI", x0 + 2 * cw + 26, 362, "s nj-t blue");
-    tok(el, "Answer every call", 1540, 850, "tag r");
+    const el = PL[2], x0 = 330, cw = 238, rh = 150, y0 = 210;
+    const days = ["Mon", "Tue", "Wed", "Thu", "Fri"], rows = [["Repair", "8–12"], ["Repair", "12–4"], ["Maintenance", "All day"], ["Install", "All day"]];
+    // [used, cap] per cell; Thu repair 8–12 is the one being booked (2 → 3 of 4)
+    const cap = [[[4, 4], [3, 4], [4, 4], [2, 4], [1, 4]], [[3, 4], [4, 4], [2, 4], [3, 4], [2, 4]], [[6, 6], [5, 6], [3, 6], [4, 6], [2, 6]], [[1, 1], [1, 1], [0, 1], [1, 1], [0, 1]]];
+    let art = "";
+    rows.forEach((_, r) => days.forEach((_, c) => {
+      const [u, k] = cap[r][c], x = x0 + c * cw + 14, y = y0 + r * rh + 14, w = cw - 28, h = rh - 28, full = u >= k, live = r === 0 && c === 3;
+      art += box(x, y, w, h, full ? "ol dim" : live ? "ol live" : "ol", r * 5 + c);
+      const sw = (w - 32 - (k - 1) * 6) / k;
+      for (let i = 0; i < k; i++) art += `<rect class="${i < u ? "slot on" : live && i === u ? "slot nw" : "slot"}" x="${(x + 16 + i * (sw + 6)).toFixed(1)}" y="${y + h - 34}" width="${sw.toFixed(1)}" height="16"/>`;
+    }));
+    svg(el, `<path class="ln faint" d="M60 ${y0 - 10} H1540"/>${art}`);
+    tok(el, "Capacity · next 5 days", 60, 60, "k"); tok(el, "Synced with ServiceTitan", 1540, 60, "s r blue");
+    days.forEach((d, c) => tok(el, d, x0 + c * cw + 14, 170, "k"));
+    rows.forEach(([t, w], r) => { tok(el, t, 60, y0 + r * rh + 54, "v2"); tok(el, w, 60, y0 + r * rh + 100, "src"); });
+    rows.forEach((_, r) => days.forEach((_, c) => {
+      const [u, k] = cap[r][c], live = r === 0 && c === 3;
+      tok(el, u >= k ? "Full" : live ? `<span class="cnt-a">${u}</span><span class="cnt-b">${u + 1}</span> / ${k}` : `${u} / ${k}`, x0 + c * cw + 36, y0 + r * rh + 56, u >= k ? "s" : live ? "q2 blue" : "q2");
+    }));
+    tok(el, "Book every call", 1540, 850, "tag r solid");
   })();
 
   /* ---------- 04 campaigns: fill the board ---------- */
@@ -115,7 +124,7 @@
     [["Hi Dana, still thinking about that<br>AC quote? Thursday is open.", 1070, 198], ["Yes, Thursday works.", 1070, 305], ["Booked: Thu 9–11 AM.", 1170, 399],
      ["Your tune-up is due. Want us to<br>hold a slot next week?", 1070, 518], ["Tuesday please.", 1070, 625]]
       .forEach(([t, x, y], i) => tok(el, t, x, y, "msg bub", `--i:${i}`));
-    tok(el, "Fill the board", 60, 60, "tag"); tok(el, "Campaigns", 1540, 60, "k r");
+    tok(el, "Fill the board", 60, 60, "tag solid"); tok(el, "Campaigns", 1540, 60, "k r");
   })();
 
   /* ---------- 05 coach: every call scored, metrics per rep ---------- */
@@ -130,7 +139,7 @@
     tok(el, "Jackie · this week", 770, 155, "k"); tok(el, "Every call scored", 1510, 155, "s r");
     mets.forEach(([n, v], i) => { tok(el, n, 770, 240 + i * 70, "src"); tok(el, v + "%", 1040, 240 + i * 70, "s r"); });
     tok(el, "“Yeah, the unit is pretty old.”", 800, 650, "msg"); tok(el, "Upsell opportunity · 0:32", 800, 705, "s blue");
-    tok(el, "Coach your team", 60, 60, "tag");
+    tok(el, "Coach your team", 60, 60, "tag solid");
   })();
 
   PL.forEach((el, k) => {
