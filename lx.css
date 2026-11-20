@@ -317,3 +317,8 @@ body[data-era="new"] .hero { height: 128px; min-height: 0; max-height: none; ove
 /* text inside the 3D stack: scale glyphs linearly so rendered text matches its layout box */
 .lx-stack { text-rendering: geometricPrecision; font-kerning: normal; }
 .lx-tok.bx { padding-right: 1.6vw; }
+
+/* booked job on the intro job board: solid white card, navy text */
+.lx-jb .nj .fillb { fill: #fff; stroke: #fff; }
+.lx-jb .lx-tok.nj-t { color: var(--navy); opacity: 1 !important; font-weight: 600; }
+.lx-jb .lx-tok.nj-t.blue { color: var(--blue); }

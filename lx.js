@@ -266,7 +266,7 @@
     });
     // intro layer: the job board sits just in front of the footage, then hands over to the full stack
     const jbOp = appear * (1 - ss(2.15, 2.5, u));
-    JB.style.transform = `translate3d(0, 0, ${(.55 * G).toFixed(1)}px)`;
+    JB.style.transform = `translate3d(0, 0, ${(1.1 * G).toFixed(1)}px)`;
     JB.style.opacity = jbOp.toFixed(3); JB.style.visibility = jbOp < .005 ? "hidden" : "visible";
     JB.classList.toggle("run", jbOp > .5);
     // footage: dims while it's behind the glass; fades as the camera passes in front of it
