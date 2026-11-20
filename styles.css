@@ -1821,3 +1821,9 @@ body[data-era="new"] .nav-scrim.open { background: color-mix(in srgb, var(--crea
 }
 /* hero bounding lines switch: <div class="era-hero" data-lines="off"> hides rails, rule, divider and markers (copy load-in stays) */
 .era-hero[data-lines="off"] :is(.era-grid, .era-rule, .era-div, .era-mk) { display: none !important; }
+/* story play button: bigger, and only on hover / keyboard focus */
+.st-play { width: 104px; height: 104px; opacity: 0; transform: translate(-50%, -50%) scale(.9); }
+.st-play svg { width: 30px; height: 30px; margin-left: 4px; }
+@media (hover: hover) and (min-width: 761px) {
+  .stories.has-full .st-player:hover .st-play, .st-play:focus-visible { opacity: 1; transform: translate(-50%, -50%); }
+}
