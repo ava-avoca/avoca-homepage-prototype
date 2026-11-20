@@ -18,8 +18,8 @@
   var NS = 'http://www.w3.org/2000/svg';
 
   var COLORS = Object.assign({ gold: '#7FBCF0', orange: '#0B4A9E', navy: '#0D204F', blue: '#0072CE' }, window.AVOCA_RING_COLORS || {}); // A New Era ombre: gold = light blue, orange = deep blue
-  var TINT = 0.4; // tint = 40% opacity of the main colour
-  var BORDER = '#F8F6F2'; // node border = the page background colour
+  var TINT = window.AVOCA_RING_DARK ? 0.55 : 0.4; // tint = 40% opacity of the main colour
+  var BORDER = window.AVOCA_RING_DARK ? '#071230' : '#F8F6F2'; // node border = the page background colour
   // Label icons (24px line icons, drawn in white on a blue tile).
   var ICONS = {
     phone: '<path d="M16 2v6h6"/><path d="m22 2-6 6"/><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
@@ -262,7 +262,7 @@
     svg.appendChild(gBands); svg.appendChild(gSquares);
     var gLogo = null;
     if (intro && intro.finale) {
-      gLogo = svgEl('g', { opacity: 0, fill: '#0D214F' });
+      gLogo = svgEl('g', { opacity: 0, fill: window.AVOCA_RING_DARK ? '#F5F2ED' : '#0D214F' });
       gLogo.innerHTML = LOGO_MARK;
       svg.appendChild(gLogo);
     }
@@ -285,7 +285,8 @@
         var so = typeof sqIc === 'object';
         n.ico = svgEl('svg', { viewBox: so ? sqIc.vb : '0 0 24 24', width: 20, height: 20, x: -10, y: -10, overflow: 'visible' });
         n.ico.setAttribute('class', 'ar-sq-ico' + (so ? ' is-fill' : ''));
-        n.ico.style.color = n.tint ? color : '#F8F6F2';
+        var lightTile = window.AVOCA_RING_DARK && !n.tint && (function (h) { var r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16); return (0.2126 * r + 0.7152 * g + 0.0722 * b) > 150; })(color);
+        n.ico.style.color = lightTile ? '#0D204F' : (n.tint && !window.AVOCA_RING_DARK) ? color : '#F8F6F2';
         if (so && sqIc.stroke) n.ico.style.strokeWidth = sqIc.stroke;
         n.ico.innerHTML = so ? sqIc.body : sqIc;
         n.sq.appendChild(n.ico);

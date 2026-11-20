@@ -178,3 +178,8 @@ body[data-era="new"] .rg-box-in svg, body[data-era="new"] .rg-box-in img { filte
 .ec-in { padding-bottom: 0; border-bottom: 0; }
 body[data-era="new"] .site-ft { background: #0a0b0f; }
 .ec + .site-ft, .ec ~ .site-ft { padding-top: 96px !important; }
+/* rings on dark: legible labels, icons and dot captions */
+body[data-era="new"] #rings { --ar-label: rgba(245, 242, 237, .72); --ar-dot-label: #F5F2ED; --ar-icon-color: #F5F2ED; --ar-icon-opacity: .85; }
+body[data-era="new"] #rings .ar-dot-label, body[data-era="new"] #rings .ar-label { text-shadow: 0 1px 10px rgba(7, 18, 48, .8); }
+/* control & security on the deeper navy too */
+body[data-era="new"] .ctrl { background: #071230 !important; }
