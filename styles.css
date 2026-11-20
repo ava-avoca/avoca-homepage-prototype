@@ -1755,3 +1755,8 @@ body[data-era="new"] .stories .st-ticker { width: 100%; height: 64px; border-top
 body[data-era="new"] .v3-logos > .bp-frame { display: none; }
 body[data-era="new"] .v3-logos .v3-logo-track { clip-path: none; }
 body[data-era="new"] .v3-logos { border-bottom: 1px solid var(--rule); }
+body[data-era="new"] .era-copy { bottom: clamp(36px, 6%, 72px); }
+/* hero scrim: black gradients top (nav) and bottom (copy), clear in the middle; replaces the flat dim */
+body[data-era="new"] .era-shade { background:
+  linear-gradient(to bottom, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 22%),
+  linear-gradient(to top, rgba(0,0,0,.7) 0%, rgba(0,0,0,.35) 22%, rgba(0,0,0,0) 45%); }
