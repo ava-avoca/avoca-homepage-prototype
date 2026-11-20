@@ -183,3 +183,8 @@ body[data-era="new"] #rings { --ar-label: rgba(245, 242, 237, .72); --ar-dot-lab
 body[data-era="new"] #rings .ar-dot-label, body[data-era="new"] #rings .ar-label { text-shadow: 0 1px 10px rgba(7, 18, 48, .8); }
 /* control & security on the deeper navy too */
 body[data-era="new"] .ctrl { background: #071230 !important; }
+/* play: white glyph on a 10% white glass disc, glyph centred */
+.ri-play { background: rgba(255, 255, 255, .1); color: #fff; border: 1px solid rgba(255, 255, 255, .35); box-shadow: none;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); display: grid; place-items: center; }
+.ri-play svg { margin: 0; }
+.ri-card:hover .ri-play { background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .5); }
