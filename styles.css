@@ -1962,3 +1962,4 @@ body[data-era="new"] .rs + .ctrl .gr-q, body[data-era="new"] .rs + .ctrl .gr-row
 .rg-ico { flex: none; width: 22px; height: 22px; margin-top: 1px; color: var(--blue); }
 .rg-ico svg { width: 22px; height: 22px; display: block; }
 .rg-box-in { padding-left: 36px; }
+.rg-points .rg-box-in { padding-left: 0; }
