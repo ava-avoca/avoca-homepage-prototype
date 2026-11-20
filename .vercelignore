@@ -1,6 +1,3 @@
-!assets/logo-icon.svg
-!assets/og.jpg
-!assets/sky-poster.jpg
 *.jpg
 *.png
 assets/hero-placeholder.mp4
@@ -8,3 +5,7 @@ assets/integrations/src
 features/rings-lib.orig.js
 features/rings.html
 serve.py
+# keep these (exceptions must come after the patterns they override)
+!assets/og.jpg
+!assets/sky-poster.jpg
+!assets/logo-icon.svg
