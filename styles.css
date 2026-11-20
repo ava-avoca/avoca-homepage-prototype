@@ -1827,3 +1827,5 @@ body[data-era="new"] .nav-scrim.open { background: color-mix(in srgb, var(--crea
 @media (hover: hover) and (min-width: 761px) {
   .stories.has-full .st-player:hover .st-play, .st-play:focus-visible { opacity: 1; transform: translate(-50%, -50%); }
 }
+/* closing CTA hidden for now (markup kept) */
+body[data-era="new"] .cta { display: none; }
