@@ -1910,3 +1910,10 @@ body[data-era="new"] .ft-replay { display: none; }
 @media (prefers-reduced-motion: reduce) { .rs * { transition: none !important; } }
 /* tools rows: fade out at both ends */
 body[data-era="new"] .tl-row { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+/* industries ticker now closes the carousel section (not Customer Stories) */
+body[data-era="new"] .stories > .bp-frame { bottom: 0; }
+body[data-era="new"] .stories { border-bottom: 1px solid var(--rule); }
+.v3-ind { padding-bottom: 0; }
+.v3-ind .ic-view { margin-bottom: 120px; }
+.v3-ind .st-ticker { width: 100%; height: 64px; border-top: 1px solid var(--rule); border-bottom: 0; }
+@media (max-width: 760px) { .v3-ind .ic-view { margin-bottom: 80px; } }
