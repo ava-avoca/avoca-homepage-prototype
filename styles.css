@@ -1954,3 +1954,6 @@ body[data-era="new"] .rs + .ctrl .gr-q, body[data-era="new"] .rs + .ctrl .gr-row
    a hairline outline that catches the light on the left and fades out to the right ================= */
 .bm { background: #fff; padding: clamp(40px, 5vw, 80px) 0 clamp(28px, 3vw, 48px); overflow: hidden; }
 .bm-svg { display: block; width: min(1488px, calc(100% - 48px)); height: auto; margin: 0 auto; overflow: visible; }
+/* brand moment sits inside the dark footer, between the link columns and the bottom line */
+.site-ft .bm { background: transparent; padding: clamp(48px, 6vw, 96px) 0; }
+.site-ft .bm-svg { width: 100%; }
