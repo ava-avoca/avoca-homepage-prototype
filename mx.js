@@ -79,17 +79,15 @@
   (function intro() {
     if (REDUCED) return;
     const stage = document.querySelector(".mx-stage"); stage.classList.add("mx-intro");
-    const fmt = (n, tpl) => { const d = tpl.match(/[\d,.]+/)[0], dec = (d.split(".")[1] || "").length;
-      let v = dec ? n.toFixed(dec) : Math.round(n).toString(); if (d.includes(",")) v = Number(v).toLocaleString("en-US"); return tpl.replace(d, v); };
+    // each digit rolls up a few places into its final value (an odometer settling), with a fade; no full count
     stats.forEach((st, k) => {
-      const dt = st.querySelector("dt"), tpl = dt.textContent, to = parseFloat(tpl.replace(/[^\d.]/g, ""));
-      if (!isFinite(to)) return;
-      dt.textContent = fmt(0, tpl);
-      const t0 = performance.now() + 450 + k * 180, D = 1600;
-      const tick = (now) => { const x = Math.max(0, Math.min(1, (now - t0) / D)), e = 1 - Math.pow(1 - x, 4);
-        if (dt.textContent.replace(/[\d,.]/g, "") === tpl.replace(/[\d,.]/g, "")) dt.textContent = fmt(to * e, tpl);
-        if (x < 1) requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
+      const dt = st.querySelector("dt"), txt = dt.textContent;
+      dt.setAttribute("aria-label", txt);
+      dt.innerHTML = [...txt].map((ch, j) => {
+        if (!/\d/.test(ch)) return `<span class="od-c" aria-hidden="true">${ch}</span>`;
+        const d = +ch, run = [3, 2, 1, 0].map((o) => (d - o + 10) % 10);
+        return `<span class="od-d" aria-hidden="true" style="--j:${j};--k:${k}"><span>${run.join("<br>")}</span></span>`;
+      }).join("");
     });
     setTimeout(() => stage.classList.remove("mx-intro"), 2600);
   })();
