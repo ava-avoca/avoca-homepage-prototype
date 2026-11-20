@@ -26,9 +26,9 @@ body { margin: 0; background: var(--ground); color: var(--ink); font-family: 'In
 #content { position: absolute; inset: 0; }
 .abs { position: absolute; }
 .stripe { top: 246px; width: 10px; height: 172px; transform-origin: 50% 100%; transform: scaleY(0); }
-#s0 { left: 345px; background: #0D204F; }
-#s1 { left: 355px; background: #0D204F; }
-#s2 { left: 365px; background: #0D204F; }
+#s0 { left: 345px; background: #7FBCF0; }
+#s1 { left: 355px; background: #0072CE; }
+#s2 { left: 365px; background: #0B4A9E; }
 #s3 { left: 375px; background: #0D204F; }
 #stem { left: 360px; top: 421px; width: 10px; height: 153px; background: #0072CE; transform-origin: 50% 100%; transform: scaleY(0); }
 #core { inset: 0; transform-origin: 365px 421px; opacity: 0; }
@@ -152,7 +152,7 @@ html,body{margin:0!important;padding:0!important;width:100%!important;height:100
 <button id="bPlay" type="button" aria-pressed="true">Playing</button>
 <button id="bSlow" type="button" aria-pressed="false">Slow-mo</button>
 <button id="bLoop" type="button" aria-pressed="true">Loop</button>
-<input id="scrub" type="range" min="0" max="5.4" step="0.01" value="0" aria-label="Timeline">
+<input id="scrub" type="range" min="0" max="2.4" step="0.01" value="0" aria-label="Timeline">
 <output id="clock">0.00s</output>
 </div>
 <p class="note">3.5s build: call connects 0–0.8s and Avoca answers, data lines rise 0.85–1.75s, the ticket builds 1.35–2.55s (the JOB TICKET panel lands as one piece at 2.3s), then the Human in the Loop blob extends out of the circle 2.75–3.5s as the closing beat. Then a 1.3s hold and a soft reset. Everything is a function of time, so Replay never flashes the end state.</p>
@@ -174,7 +174,7 @@ return ((ay * u + by) * u + cy) * u;
 };
 const ease = bezier(.25, .1, .25, 1);      // 0.25s reveals
 const easeBlob = bezier(.16, 1, .3, 1);    // entrances, no overshoot
-const IN = .25, BLUR = 8;
+const IN = .22, BLUR = 0;
 const reveal = (el, p, dy, sc) => {
 el.style.opacity = p.toFixed(3);
 el.style.filter = p < 1 ? `blur(${((1 - p) * BLUR).toFixed(2)}px)` : 'none';
@@ -228,9 +228,9 @@ const stripes = [0, 1, 2, 3].map(i => $('s' + i));
 const badge = $('badge'), hIcon = $('hitlIcon'), hText = $('hitlText'), card = $('card'), grid = $('grid');
 const content = $('content'), ctPrice = $('ctPrice'), panel = $('panel');
 // ---- timeline (seconds) ----
-const END = 4.8, FADE_OUT = [4.8, 5.2];
-const STRIPE_START = .85, STRIPE_STAGGER = .1, STRIPE_DUR = .6;
-const HITL = 2.75; // human in the loop comes in last, once the ticket is built
+const END = 2.0, FADE_OUT = [2.0, 2.4];
+const STRIPE_START = .42, STRIPE_STAGGER = .05, STRIPE_DUR = .38;
+const HITL = 1.25; // human in the loop comes in last, once the ticket is built
 const pieces = [
 { sk: ['skIcon'],         ct: 'ctIcon',  draw: 1.50, wipe: 1.95 },
 { sk: ['skTitle'],        ct: 'ctTitle', draw: 1.55, wipe: 2.03 },
@@ -240,14 +240,14 @@ const pieces = [
 function render(lt) {
 // call connects
 reveal(island, ease(prog(lt, 0, IN)), 6, .94);
-reveal(avA, ease(prog(lt, .1, .1 + IN)), 6, .94);
-reveal(avB, ease(prog(lt, .2, .2 + IN)), 6, .94);
-stem.style.transform = `scaleY(${outQuart(prog(lt, .25, .8)).toFixed(4)})`;
+reveal(avA, ease(prog(lt, .05, .05 + IN)), 6, .94);
+reveal(avB, ease(prog(lt, .1, .1 + IN)), 6, .94);
+stem.style.transform = `scaleY(${outQuart(prog(lt, .1, .45)).toFixed(4)})`;
 // Avoca answers
-reveal(core, ease(prog(lt, .5, .5 + IN)), 4, .94);
+reveal(core, ease(prog(lt, .3, .3 + IN)), 4, .94);
 // last beat: the human-in-the-loop blob extends out of the circle
 // icon and label land together with the blob, nothing trails after it
-blobPath.setAttribute('d', blobD(easeBlob(prog(lt, HITL, HITL + .5))));
+blobPath.setAttribute('d', blobD(easeBlob(prog(lt, HITL, HITL + .4))));
 reveal(hIcon, ease(prog(lt, HITL + .1, HITL + .1 + IN)), 4, .94);
 reveal(hText, ease(prog(lt, HITL + .15, HITL + .15 + IN)), 6, .98);
 // data lines waterfall up to the ticket
@@ -255,26 +255,22 @@ stripes.forEach((el, i) => {
 const s = STRIPE_START + i * STRIPE_STAGGER;
 el.style.transform = `scaleY(${outQuart(prog(lt, s, s + STRIPE_DUR)).toFixed(4)})`;
 });
-const bp = ioCubic(prog(lt, 1.1, 1.4));
+const bp = ioCubic(prog(lt, .6, .8));
 badge.style.clipPath = `inset(0 ${((1 - bp) * 100).toFixed(2)}% 0 0)`;
 badge.style.transform = `translateY(${((1 - bp) * 4).toFixed(2)}px)`;
 // ticket shell, skeletons, then content
-reveal(card, ease(prog(lt, 1.35, 1.35 + IN)), 8, .94);
-grid.style.opacity = (ioCubic(prog(lt, 1.45, 1.75)) * (1 - ioCubic(prog(lt, 2.35, 2.85)))).toFixed(3);
+reveal(card, ease(prog(lt, .72, .72 + IN)), 8, .94);
+grid.style.opacity = '0';
+// ticket content lands with the card (no skeleton draw/wipe)
 pieces.forEach(p => {
-const w = ioCubic(prog(lt, p.wipe, p.wipe + .35));
-p.sk.forEach((s, i) => {
-const d = ioCubic(prog(lt, p.draw + i * .05, p.draw + i * .05 + .3));
-s.style.transformOrigin = w > 0 ? '100% 50%' : '0 50%';
-s.style.transform = `scaleX(${(w > 0 ? 1 - w : d).toFixed(4)})`;
-});
-p.ct.style.opacity = w > 0 ? 1 : 0;
-p.ct.style.clipPath = `inset(-6px ${((1 - w) * 100).toFixed(2)}% -6px -6px)`;
-p.ct.style.transform = `translateY(${((1 - w) * 4).toFixed(2)}px)`;
+const c = ease(prog(lt, .8, .8 + IN));
+p.sk.forEach(sk => { sk.style.transform = 'scaleX(0)'; });
+p.ct.style.opacity = c.toFixed(3); p.ct.style.clipPath = 'none';
+p.ct.style.transform = `translateY(${((1 - c) * 4).toFixed(2)}px)`;
 });
 // JOB TICKET panel lands as one piece, no skeleton
-reveal(panel, ease(prog(lt, 2.3, 2.3 + IN)), 6, .94);
-const pv = Math.round(12230 * ioCubic(prog(lt, 2.17, 2.7)));
+reveal(panel, ease(prog(lt, .88, .88 + IN)), 6, .94);
+const pv = Math.round(12230 * ioCubic(prog(lt, .8, 1.3)));
 ctPrice.textContent = '$' + pv.toLocaleString('en-US');
 content.style.opacity = (1 - ioCubic(prog(lt, FADE_OUT[0], FADE_OUT[1]))).toFixed(3);
 }
@@ -307,7 +303,7 @@ const frame = $('frame'), stage = $('stage');
 const fit = () => { const W=731,H=762,fw=frame.clientWidth,fh=frame.clientHeight,k=Math.min(fw/W,fh/H); stage.style.transform = `translate(${(fw-W*k)/2}px,${(fh-H*k)/2}px) scale(${k})`; };
 new ResizeObserver(fit).observe(frame); fit();
 window.__seek = t => { st.playing = false; show(t); };
-show(reduce ? 4.2 : 0); syncBtns();
+show(reduce ? END : 0); syncBtns();
 requestAnimationFrame(t => { st.last = t; requestAnimationFrame(tick); });
 addEventListener("message", (e) => { if (e.data && "avocaPause" in e.data) { if (e.data.avocaPause) { st.held = st.playing; st.playing = false; } else if (st.held) { st.playing = true; st.held = false; st.last = performance.now(); } } });
 })();
