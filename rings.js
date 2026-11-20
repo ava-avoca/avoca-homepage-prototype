@@ -81,11 +81,12 @@
     ["A single source of truth.", [["record", "One customer record across channels"], ["sync", "Synced both ways with your CRM"], ["view", "Jobs, calls and campaigns in one view"]]],
     ["A platform that grows with your business.", [["locations", "Add locations as you expand"], ["grow", "New products switch on in a click"], ["connect", "Plugs into the tools you already run"]]],
   ];
+  const DESC = ["Your whole team works from one inbox, with calls, texts and leads side by side and full context on every handoff.", "See booking rate by CSR and lead source, revenue tied to every call and coach scores on every conversation.", "One customer record across every channel, synced both ways with your CRM.", "Add locations and switch on new products as you grow, connected to the tools you already run."];
   const list = document.createElement("aside");
   list.className = "rg-list rg-points";
   list.innerHTML = POINTS.map(([t, rows], i) =>
     `<div class="rg-li" data-i="${i}" tabindex="0"><div class="rg-li-head"><b>${String(i + 1).padStart(2, "0")}</b><h3>${t}</h3></div>` +
-    `<div class="rg-box"><div><div class="rg-box-in">${rows.map(([ic, l]) => `<div class="rg-ab"><span class="ic">${PH(IC[ic])}</span><span>${l}</span></div>`).join("")}</div></div></div></div>`).join("");
+    `<div class="rg-box"><div><div class="rg-box-in"><p class="rg-desc">${DESC[i]}</p></div></div></div></div>`).join("");
   let act = null;
   const RING_OF = ["gold", "blue", "orange", "navy"]; // statements follow the rings outer → inner; 01 = blue
   const REST = String(RING_OF.indexOf("blue")); // the animation ends on blue, so 01 is open by default
@@ -93,7 +94,7 @@
   // height + one box, so switching between statements never shifts the list under the cursor.
   const anchor = () => {
     const box = list.querySelector(".rg-box-in"); if (!list.offsetHeight || !box) return;
-    const closed = [...list.children].reduce((h, li) => h + li.querySelector(".rg-li-head").offsetHeight, 0) + 22 * (list.children.length - 1);
+    const closed = [...list.children].reduce((h, li) => h + li.querySelector(".rg-li-head").offsetHeight, 0) + 30 * (list.children.length - 1);
     const open = closed + box.offsetHeight + parseFloat(getComputedStyle(box).marginTop);
     list.style.translate = `0 ${-open / 2}px`;
   };
