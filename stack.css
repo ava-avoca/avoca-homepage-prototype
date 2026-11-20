@@ -1,0 +1,345 @@
+/* v1 products: glass slabs stacking into one platform (stack.js). Isometric CSS 3D, frosted parchment glass,
+   brand blue only on the active slab. */
+.stk { position: absolute; inset: 0; overflow: hidden; container-type: size;
+  background: radial-gradient(120% 90% at 50% 30%, #fbfaf7 0%, var(--cream) 55%, #ebe6dd 100%); }
+.stk-scene { position: absolute; left: 50%; top: 47%; width: 0; height: 0; transform-style: preserve-3d;
+  --s: min(70cqw, 58cqh); --gap: calc(var(--s) * (.2 - var(--n, 1) * .02)); transition: transform 1s cubic-bezier(.16,1,.3,1);
+  transform: translateY(calc(var(--gap) * (var(--n, 1) - 1) * .4)) rotateX(58deg) rotateZ(-40deg); transition: transform 1s cubic-bezier(.16,1,.3,1); }
+.stk-floor { position: absolute; left: calc(var(--s) * -.5); top: calc(var(--s) * -.5); width: var(--s); height: var(--s); border-radius: 22px;
+  background: rgba(13, 32, 79, .22); filter: blur(28px); transform: translateZ(-40px) scale(1.04); opacity: .55; }
+
+.stk-slab { position: absolute; left: calc(var(--s) * -.5); top: calc(var(--s) * -.5); width: var(--s); height: var(--s); transform-style: preserve-3d;
+  transform: translateZ(calc(var(--i) * var(--gap) + 220px)); opacity: 0;
+  transition: transform .9s cubic-bezier(.16,1,.3,1), opacity .5s ease; }
+.stk-slab.on { opacity: 1; transform: translateZ(calc(var(--i) * var(--gap))); }
+.stk-slab.cur { transform: translateZ(calc(var(--i) * var(--gap) + var(--gap) * .45)); }
+
+/* glass: a frosted top face plus a darker plate underneath for thickness */
+.stk-face, .stk-edge { position: absolute; inset: 0; border-radius: 22px; }
+.stk-edge { transform: translateZ(-13px); background: linear-gradient(135deg, rgba(13, 32, 79, .3), rgba(13, 32, 79, .1));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 18px 40px rgba(13, 32, 79, .18); }
+.stk-face { container-type: size; display: flex; flex-direction: column; padding: 7cqw; box-sizing: border-box; gap: 5cqw;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .92) 0%, rgba(246, 243, 237, .78) 45%, rgba(228, 223, 214, .7) 100%);
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow: inset 0 0 0 1px rgba(13, 32, 79, .06), inset 6px 6px 18px rgba(255, 255, 255, .9), inset -10px -10px 24px rgba(13, 32, 79, .06);
+  transition: background .6s ease, box-shadow .6s ease; }
+.stk-name { font-size: 4.6cqw; font-weight: 500; letter-spacing: -.01em; color: var(--navy); white-space: nowrap; transition: opacity .5s ease, color .5s ease; }
+.stk-ico { width: 7.5cqw; height: 7.5cqw; flex: none; display: grid; place-items: center; color: var(--navy); border: 1px solid rgba(13, 32, 79, .18); transition: background-color .5s ease, color .5s ease, border-color .5s ease; }
+.stk-ico svg { width: 50%; height: 50%; }
+
+/* the slab you're on: brand blue edge, crisp label; slabs underneath go quiet, like Legora's ghosted labels */
+.stk-slab.cur .stk-face { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--blue) 70%, transparent), inset 6px 6px 18px rgba(255, 255, 255, .9), 0 0 0 6px color-mix(in srgb, var(--blue) 10%, transparent); }
+.stk-slab.cur .stk-ico { background: var(--blue); border-color: var(--blue); color: #fff; }
+.stk-slab.below .stk-name, .stk-slab.below .stk-ico { opacity: .32; }
+
+/* last product: the whole stack reads as one platform */
+.stk.whole .stk-slab.below .stk-name, .stk.whole .stk-slab.below .stk-ico { opacity: .55; }
+
+@media (prefers-reduced-motion: reduce) { .stk-scene, .stk-slab { transition: none; } }
+
+/* product moment on each slab's surface */
+.sk-head { display: flex; align-items: center; gap: 3cqw; }
+.sk-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 3.5cqw; transition: opacity .5s ease; }
+.stk-slab.below .sk-body { opacity: .22; }
+.stk.whole .stk-slab.below .sk-body { opacity: .3; }
+.sk-card { background: #fff; border: 1px solid rgba(13, 32, 79, .1); padding: 4.5cqw 5cqw; box-shadow: 0 1px 2px rgba(13, 32, 79, .05); display: grid; gap: 2.4cqw; }
+.sk-row { display: flex; align-items: center; justify-content: space-between; gap: 3cqw; font-size: 4cqw; color: var(--navy); }
+.sk-row b { font-weight: 500; }
+.sk-k { font-size: 3.2cqw; color: rgba(13, 32, 79, .6); }
+.sk-up { font-style: normal; font-size: 3cqw; font-weight: 600; color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, #fff); padding: .6cqw 1.8cqw; }
+.sk-big { font-size: 11cqw; font-weight: 500; letter-spacing: -.03em; line-height: 1; color: var(--navy); font-variant-numeric: tabular-nums; }
+.sk-spark { width: 100%; height: 9cqw; } .sk-spark polyline { fill: none; stroke: var(--blue); stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.sk-chips { display: flex; flex-wrap: wrap; gap: 2cqw; }
+.sk-chips span { font-size: 3.2cqw; color: var(--navy); background: rgba(255, 255, 255, .7); border: 1px solid rgba(13, 32, 79, .12); padding: 1.4cqw 2.6cqw; }
+.sk-bubble { margin: 0; align-self: flex-start; max-width: 82%; padding: 3.2cqw 4cqw; font-size: 3.8cqw; line-height: 1.4; color: #fff; background: var(--blue); border-radius: 4cqw 4cqw 4cqw 1cqw; }
+.sk-note { align-self: flex-start; }
+.sk-call { display: flex; align-items: center; gap: 3cqw; padding: 2.6cqw 3cqw; background: var(--navy); color: #fff; border-radius: 99px; }
+.sk-av { width: 8cqw; height: 8cqw; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--ombre-1); color: var(--navy); font-size: 3cqw; font-weight: 600; }
+.sk-who { display: grid; font-size: 3.8cqw; line-height: 1.2; } .sk-who b { font-weight: 500; } .sk-who span { font-size: 3cqw; opacity: .65; }
+.sk-btn { margin-left: auto; width: 8cqw; height: 8cqw; display: grid; place-items: center; border-radius: 50%; background: var(--blue); }
+.sk-btn svg { width: 45%; height: 45%; }
+.sk-ticket .sk-row { font-size: 4.4cqw; }
+.sk-week { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.4cqw; }
+.sk-week i { height: 5cqw; background: rgba(13, 32, 79, .07); border: 1px dashed rgba(13, 32, 79, .18); }
+.sk-week i.on { background: color-mix(in srgb, var(--blue) 22%, #fff); border: 0; }
+.sk-week i.new { background: var(--blue); border: 0; }
+.sk-bar { display: grid; grid-template-columns: 1fr 34cqw; align-items: center; gap: 3cqw; font-size: 3.2cqw; color: rgba(13, 32, 79, .7); }
+.sk-bar i { height: 1.4cqw; background: rgba(13, 32, 79, .1); position: relative; }
+.sk-bar i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--blue); }
+
+/* each slab: title top-left, one large white box in the centre with that product's moment */
+.stk-face { padding: 6.5cqw; gap: 4.5cqw; }
+.sk-body { flex: 1; justify-content: center; gap: 4cqw; margin: 0 2cqw 2cqw; padding: 7cqw; background: #fff; border: 1px solid rgba(13, 32, 79, .08); border-radius: 2.2cqw;
+  box-shadow: 0 1px 2px rgba(13, 32, 79, .06), 0 2.5cqw 6cqw -2cqw rgba(13, 32, 79, .18); }
+.sk-body .sk-card { background: none; border: 0; box-shadow: none; padding: 0; }
+.sk-big { font-size: 13cqw; }
+/* analytics: revenue split by channel */
+.sk-split { display: flex; height: 7cqw; gap: .8cqw; }
+.sk-split span { position: relative; flex: 0 0 var(--w); }
+.sk-split i { position: absolute; inset: 0 0 2.6cqw; background: var(--blue); }
+.sk-split span:nth-child(2) i { background: var(--ombre-1); } .sk-split span:nth-child(3) i { background: var(--ombre-3); } .sk-split span:nth-child(4) i { background: var(--navy); }
+.sk-split em { position: absolute; left: 0; bottom: -1cqw; font-style: normal; font-size: 2.6cqw; color: rgba(13, 32, 79, .6); white-space: nowrap; }
+
+/* the cube: on the last layer every slab closes up so the stack reads as one solid block */
+.stk.cube .stk-slab.on { transform: translateZ(calc(var(--i) * 22px)); }
+.stk.cube .stk-slab.cur { transform: translateZ(calc(var(--i) * 22px + 8px)); }
+.stk.cube .stk-scene { transform: translateY(calc(var(--gap) * .9)) rotateX(58deg) rotateZ(-40deg); }
+.stk.cube .stk-slab.below .stk-face { opacity: 0; }
+.stk.cube .stk-slab .stk-edge { box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); }
+.stk.cube .stk-slab:first-child .stk-edge { box-shadow: 0 0 0 1px rgba(255, 255, 255, .5), 0 30px 60px rgba(13, 32, 79, .22); }
+
+/* the city: off-white square blocks, warm grey streets between them */
+.stk-city { position: absolute; left: calc(var(--s) * -1.4); top: calc(var(--s) * -1.4); width: calc(var(--s) * 2.8); height: calc(var(--s) * 2.8);
+  transform: translateZ(-26px); opacity: 0; transition: opacity .8s ease;
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent); mask-image: radial-gradient(closest-side, #000 62%, transparent); }
+.stk-city svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.stk-city .road { fill: #ded8cd; }
+.stk-city .blk { fill: #f8f6f1; }
+.stk-city .rt { fill: none; stroke: var(--blue); stroke-width: .07; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.stk.cube .stk-city { opacity: 1; transition-delay: .3s; }
+.stk.cube .stk-city .rt { animation: cityRoute 1.1s cubic-bezier(.65,0,.35,1) calc(.7s + var(--k) * .16s) forwards; }
+@keyframes cityRoute { to { stroke-dashoffset: 0; } }
+
+/* buildings (stack.js generates footprints, heights and roofs); they rise up on the last layer */
+.stk-homes { position: absolute; left: calc(var(--s) * -1.4); top: calc(var(--s) * -1.4); width: calc(var(--s) * 2.8); height: calc(var(--s) * 2.8);
+  transform: translateZ(-25px); transform-style: preserve-3d; pointer-events: none; --cell: calc(var(--s) * 2.8 / 12); display: none; }
+.stk.cube .stk-homes { display: block; }
+.bld, .tree { position: absolute; transform-style: preserve-3d; transform-origin: 50% 50% 0; transform: scale3d(1, 1, .001); opacity: 0;
+  transition: transform .7s cubic-bezier(.34,1.4,.5,1), opacity .3s ease; }
+.stk.cube .bld, .stk.cube .tree { transform: scale3d(1, 1, 1); opacity: 1; transition-delay: calc(1.1s + var(--k) * 12ms); }
+.bld i { position: absolute; display: block; backface-visibility: visible; }
+.bld .bw { transform-origin: top; transform: rotateX(90deg); background: var(--wc); }
+.bld .bw.b { background: color-mix(in srgb, var(--wc) 88%, #0d204f); }
+.bld .bs { transform-origin: left; transform: rotateY(-90deg); background: color-mix(in srgb, var(--wc) 80%, #0d204f); }
+.bld .bs.r { background: var(--wc); }
+.bld .bt { background: color-mix(in srgb, var(--wc) 70%, var(--rc)); }
+.bld .rp { background: var(--rc); } .bld .rp.dk { background: color-mix(in srgb, var(--rc) 75%, #000); }
+.bld .rg { transform-origin: left; background: color-mix(in srgb, var(--wc) 85%, #0d204f); clip-path: polygon(0 0, 0 100%, 100% 50%); }
+.bld.job .bw.f, .bld.job .bs.r { background: #fff; }
+.tree { width: calc(var(--cell) * .14); height: calc(var(--cell) * .14); }
+.tree i { position: absolute; inset: 0; border-radius: 50%; transform: translateZ(calc(var(--cell) * .12)); background: #7fbcf0; }
+.tree i + i { transform: translateZ(calc(var(--cell) * .2)) scale(.7); background: #a9d1f5; }
+
+/* the final cube: one more scroll and the stack closes into a solid block with the Avoca mark */
+.stk-cube { position: absolute; left: calc(var(--s) * -.5); top: calc(var(--s) * -.5); width: var(--s); height: var(--s); transform-style: preserve-3d;
+  --ch: calc(var(--s) * .72); transform: scale3d(1, 1, .2); opacity: 0; transition: transform .9s cubic-bezier(.16,1,.3,1), opacity .4s ease; pointer-events: none; }
+.stk-cube .cf { position: absolute; display: grid; place-items: center; }
+.stk-cube .top { inset: 0; transform: translateZ(var(--ch)); background: linear-gradient(135deg, #1b3266, #0d204f); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
+.stk-cube .top img { width: 30%; height: auto; filter: brightness(0) invert(1); }
+.stk-cube .f, .stk-cube .b { left: 0; width: var(--s); height: var(--ch); transform-origin: top; transform: rotateX(90deg); }
+.stk-cube .f { top: var(--s); background: linear-gradient(#0b4a9e, #0d204f); } .stk-cube .b { top: 0; background: #0d204f; }
+.stk-cube .l, .stk-cube .r { top: 0; width: var(--ch); height: var(--s); transform-origin: left; transform: rotateY(-90deg); }
+.stk-cube .l { left: 0; background: #0a1838; } .stk-cube .r { left: var(--s); background: linear-gradient(90deg, #0d204f, #0072ce); }
+.stk.final .stk-cube { transform: none; opacity: 1; }
+.stk.final .stk-slab { opacity: 0; transition: opacity .35s ease; }
+.stk.cube.final .stk-scene { transform: translateY(calc(var(--s) * .3)) rotateX(58deg) rotateZ(-40deg) scale(.58); }
+
+@media (prefers-reduced-motion: reduce) { .stk.cube .stk-city .rt { animation: none; stroke-dashoffset: 0; } .bld, .tree, .stk-cube { transition: none; } }
+/* pull back a little so the grid reads around the cube */
+.stk.cube .stk-scene { transform: translateY(calc(var(--gap) * .9)) rotateX(58deg) rotateZ(-40deg) scale(.72); }
+.stk.cube .stk-floor { opacity: .9; }
+@media (prefers-reduced-motion: reduce) { .stk.cube .stk-city .rt { animation: none; stroke-dashoffset: 0; } .stk.cube .stk-city .pin { animation: none; opacity: 1; } .stk-city .ping { display: none; } }
+.stk.cube .stk-slab .stk-edge { background: linear-gradient(135deg, #2b3d6b, #0d204f); }
+.stk.cube .stk-slab.below .stk-face { opacity: 1; background: linear-gradient(135deg, #3a4c78, #1a2c5c); border-color: rgba(255,255,255,.25); box-shadow: none; }
+.stk.cube .stk-slab.below .stk-face > * { opacity: 0; }
+
+/* white clay-model city (architectural render look): soft shading only, windows on the lit faces */
+.stk-city .blk { fill: #fdfcfa; } .stk-city .road { fill: #e7e3dc; }
+.bld .bw { background: var(--wc); }
+.bld .bw.b { background: #efede9; }
+.bld .bs { background: #e4e1dc; } .bld .bs.r { background: #f6f5f2; }
+.bld .bt { background: #f3f2ee; box-shadow: inset 0 0 0 calc(var(--cell) * .025) #fff; }
+.bld .rp { background: var(--rc); } .bld .rp.dk { background: color-mix(in srgb, var(--rc) 86%, #8a8478); }
+.bld .rg { background: #e9e6e1; }
+.bld.job .bw.f, .bld.job .bs.r { background: #fff; }
+.bld .bw.f::before, .bld .bs.r::before { content: ""; position: absolute; inset: 22% 12% 16%;
+  background: repeating-linear-gradient(90deg, #d6d9df 0 calc(var(--cell) * .035), transparent calc(var(--cell) * .035) calc(var(--cell) * .075));
+  -webkit-mask-image: repeating-linear-gradient(0deg, #000 0 calc(var(--cell) * .05), transparent calc(var(--cell) * .05) calc(var(--cell) * .1));
+  mask-image: repeating-linear-gradient(0deg, #000 0 calc(var(--cell) * .05), transparent calc(var(--cell) * .05) calc(var(--cell) * .1)); }
+.bld .bs.r::before { background: repeating-linear-gradient(90deg, transparent 0 calc(var(--cell) * .03), #d6d9df calc(var(--cell) * .03) calc(var(--cell) * .065)); }
+.tree i { background: #f4f3ef; box-shadow: inset -3px -3px 6px rgba(0,0,0,.08); } .tree i + i { background: #fbfaf8; }
+.stk-city .rt { stroke: var(--blue); }
+
+/* the hub: a compact cube at the centre of the city rather than a tower over it */
+.stk-cube { left: calc(var(--s) * -.3); top: calc(var(--s) * -.3); width: calc(var(--s) * .6); height: calc(var(--s) * .6); --ch: calc(var(--s) * .42); }
+.stk-cube .f, .stk-cube .b { width: calc(var(--s) * .6); } .stk-cube .f { top: calc(var(--s) * .6); }
+.stk-cube .l, .stk-cube .r { height: calc(var(--s) * .6); } .stk-cube .r { left: calc(var(--s) * .6); }
+.stk.cube.final .stk-scene { transform: translateY(calc(var(--s) * .12)) rotateX(58deg) rotateZ(-40deg) scale(.66); }
+
+/* ===== final scene: Avoca (small, bottom) → service businesses (middle) → city (top) ===== */
+.stk-tiers { position: absolute; left: 0; top: 0; transform-style: preserve-3d; pointer-events: none; opacity: 0; transition: opacity .6s ease; --z1: calc(var(--s) * .5); --z2: calc(var(--s) * 1.02); }
+.stk.final .stk-tiers { opacity: 1; transition-delay: .3s; }
+/* floor routes: Avoca out to each business */
+.tr-floor { position: absolute; left: calc(var(--s) * -1); top: calc(var(--s) * -1); width: calc(var(--s) * 2); height: calc(var(--s) * 2); overflow: visible; }
+.tr-floor path { fill: none; stroke: var(--blue); stroke-width: .012; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.tr-floor circle { fill: var(--blue); }
+.stk.final .tr-floor path { animation: cityRoute 1s cubic-bezier(.65,0,.35,1) calc(.5s + var(--k) * .1s) forwards; }
+/* the service-business tier: a frosted plate with each business on it */
+.stk-biz { position: absolute; left: calc(var(--s) * -.75); top: calc(var(--s) * -.75); width: calc(var(--s) * 1.5); height: calc(var(--s) * 1.5); transform: translateZ(var(--z1)); transform-style: preserve-3d;
+  background: rgba(255, 255, 255, .55); box-shadow: inset 0 0 0 1.5px rgba(0, 114, 206, .35), 0 30px 60px rgba(13, 32, 79, .12); }
+.biz { position: absolute; transform-style: preserve-3d; }
+.biz i { position: absolute; display: block; }
+.biz .bw { left: 0; width: 100%; height: var(--h); transform-origin: top; transform: rotateX(90deg); background: #fff; }
+.biz .bw.f { top: 100%; } .biz .bw.b { top: 0; background: #eef1f6; }
+.biz .bs { top: 0; width: var(--h); height: 100%; transform-origin: left; transform: rotateY(-90deg); background: #dfe5ee; }
+.biz .bs.l { left: 0; } .biz .bs.r { left: 100%; background: #f6f8fb; }
+.biz .bt { inset: 0; transform: translateZ(var(--h)); background: var(--blue); box-shadow: inset 0 0 0 2px rgba(255,255,255,.5); }
+.biz .bw.f::before { content: ""; position: absolute; left: 12%; right: 12%; top: 22%; height: 34%; background: repeating-linear-gradient(90deg, #cfd9e6 0 6px, transparent 6px 11px); }
+/* beams: cube → businesses (lo), businesses → city (hi) */
+.beam { position: absolute; width: 2px; margin-left: -1px; transform-origin: top; background: linear-gradient(var(--blue), rgba(0, 114, 206, .25)); transform: rotateX(90deg) scaleY(0); transition: transform .8s cubic-bezier(.16,1,.3,1); }
+.beam.lo { height: var(--z1); }
+.beam.hi { height: calc(var(--z2) - var(--z1)); transform: translateZ(var(--z1)) rotateX(90deg) scaleY(0); }
+.stk.final .beam.lo { transform: rotateX(90deg); transition-delay: calc(1s + var(--k) * .08s); }
+.stk.final .beam.hi { transform: translateZ(var(--z1)) rotateX(90deg); transition-delay: calc(1.5s + var(--k) * .08s); }
+/* city lifts to the top tier; Avoca shrinks to a small foundation cube */
+.stk-city, .stk-homes { transition: opacity .8s ease, transform 1.1s cubic-bezier(.16,1,.3,1); }
+.stk.final .stk-city { transform: translateZ(calc(var(--s) * 1.02)); }
+.stk.final .stk-homes { transform: translateZ(calc(var(--s) * 1.02 + 1px)); }
+.stk-cube { left: calc(var(--s) * -.17); top: calc(var(--s) * -.17); width: calc(var(--s) * .34); height: calc(var(--s) * .34); --ch: calc(var(--s) * .26); }
+.stk-cube .f, .stk-cube .b { width: calc(var(--s) * .34); } .stk-cube .f { top: calc(var(--s) * .34); }
+.stk-cube .l, .stk-cube .r { height: calc(var(--s) * .34); } .stk-cube .r { left: calc(var(--s) * .34); }
+.stk-cube .top img { width: 46%; }
+.stk.cube.final .stk-scene { transform: translateY(calc(var(--s) * .62)) rotateX(58deg) rotateZ(-40deg) scale(.5); }
+.stk.final .stk-floor { opacity: .4; }
+
+.stk-homes .ctr { display: none; } .stk.final .stk-homes .ctr { display: block; }
+.stk-tiers { --z1: calc(var(--s) * .58); --z2: calc(var(--s) * 1.2); }
+.stk-biz { left: calc(var(--s) * -.7); top: calc(var(--s) * -.7); width: calc(var(--s) * 1.4); height: calc(var(--s) * 1.4); background: rgba(255, 255, 255, .7); }
+.stk.final .stk-city { transform: translateZ(calc(var(--s) * 1.2)); }
+.stk.final .stk-homes { transform: translateZ(calc(var(--s) * 1.2 + 1px)); }
+.stk.cube.final .stk-scene { transform: translateY(calc(var(--s) * .72)) rotateX(58deg) rotateZ(-40deg) scale(.47); }
+
+/* ===== finale v2: two layers. A glass Avoca cube underneath, the city above; lines rise from Avoca into the city ===== */
+.stk-tiers { --z2: calc(var(--s) * .95); }
+.beam { height: var(--z2); transform: rotateX(90deg) scaleY(0); }
+.stk.final .beam { transform: rotateX(90deg); transition-delay: calc(1s + var(--k) * .08s); }
+.stk.final .stk-city { transform: translateZ(calc(var(--s) * .95)); }
+.stk.final .stk-homes { transform: translateZ(calc(var(--s) * .95 + 1px)); }
+.stk.final .stk-homes .ctr { display: block; }
+/* a true cube: equal sides, glassy brand blue fading to navy at the base */
+.stk-cube { left: calc(var(--s) * -.19); top: calc(var(--s) * -.19); width: calc(var(--s) * .38); height: calc(var(--s) * .38); --ch: calc(var(--s) * .38); }
+.stk-cube .f, .stk-cube .b { width: calc(var(--s) * .38); } .stk-cube .f { top: calc(var(--s) * .38); }
+.stk-cube .l, .stk-cube .r { height: calc(var(--s) * .38); } .stk-cube .r { left: calc(var(--s) * .38); }
+.stk-cube .f, .stk-cube .b { background: linear-gradient(to bottom, rgba(13, 32, 79, .92), rgba(0, 114, 206, .78)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
+.stk-cube .l, .stk-cube .r { background: linear-gradient(to right, rgba(13, 32, 79, .95), rgba(0, 114, 206, .82)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+.stk-cube .r { background: linear-gradient(to right, rgba(11, 40, 96, .92), rgba(40, 140, 225, .8)); }
+.stk-cube .f::after, .stk-cube .r::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .22) 46%, transparent 60%); }
+.stk-cube .top { background: linear-gradient(135deg, rgba(127, 188, 240, .95), rgba(0, 114, 206, .92) 55%, rgba(11, 74, 158, .95)); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55), inset 0 0 calc(var(--s) * .06) rgba(255, 255, 255, .35); }
+.stk-cube .top img { width: 42%; }
+.stk.cube.final .stk-scene { transform: translateY(calc(var(--s) * .52)) rotateX(58deg) rotateZ(-40deg) scale(.52); }
+.stk-cube { --ch: calc(var(--s) * .24); } /* reads as equal-sided at this camera angle */
+/* finale v3: lines drop straight from the city into the top of the cube; no ground state in between */
+.stk-tiers { --zc: calc(var(--s) * .24); }
+.beam { height: calc(var(--z2) - var(--zc)); transform: translateZ(var(--zc)) rotateX(90deg) scaleY(0); background: linear-gradient(rgba(0,114,206,.9), rgba(0,114,206,.35)); }
+.stk.final .beam { transform: translateZ(var(--zc)) rotateX(90deg); }
+.stk-city, .stk-homes { transition: opacity .7s ease; }
+.stk.final .stk-slab { transition: opacity .3s ease; }
+/* finale v4: no connecting lines; shorter cube standing on a plane field */
+.stk-tiers .beam { display: none; }
+.stk-cube { --ch: calc(var(--s) * .17); }
+.stk-cube::before { content: ""; position: absolute; left: calc(var(--s) * -.31); top: calc(var(--s) * -.31); width: calc(var(--s) * 1); height: calc(var(--s) * 1); transform: translateZ(-1px);
+  background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(236,232,225,.9));
+  box-shadow: inset 0 0 0 1px rgba(13,32,79,.1), 0 30px 60px rgba(13,32,79,.12);
+  background-image: linear-gradient(rgba(13,32,79,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(13,32,79,.07) 1px, transparent 1px), linear-gradient(135deg, #fdfcfa, #ece8e1);
+  background-size: calc(var(--s) * .1) calc(var(--s) * .1), calc(var(--s) * .1) calc(var(--s) * .1), 100% 100%; }
+/* finale v5: city sits closer above the cube */
+.stk.final .stk-city { transform: translateZ(calc(var(--s) * .74)); }
+.stk.final .stk-homes { transform: translateZ(calc(var(--s) * .74 + 1px)); }
+.stk.cube.final .stk-scene { transform: translateY(calc(var(--s) * .44)) rotateX(58deg) rotateZ(-40deg) scale(.52); }
+.stk-homes, .stk-homes .ctr { display: block !important; } /* always laid out so the rise transitions run */
+/* pre-rendered finale sits over the live scene once it starts playing */
+.stk-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; z-index: 5; }
+.stk.vid-on .stk-vid { opacity: 1; }
+/* buildings go up in random order and extrude from the ground (no fade, no bounce) */
+.bld, .tree { opacity: 1; transform: scale3d(1, 1, .001); transition: transform .9s cubic-bezier(.22,.8,.3,1); }
+.stk:not(.cube) .bld, .stk:not(.cube) .tree { visibility: hidden; }
+.stk.cube .bld, .stk.cube .tree { transform: scale3d(1, 1, 1); transition-delay: calc(.9s + var(--rd) * 1.6s); }
+.stk:not(.cube) .bld, .stk:not(.cube) .tree { visibility: visible; }
+.bld, .tree { opacity: 0; transition: transform .9s cubic-bezier(.22,.8,.3,1), opacity .12s linear; }
+.stk.cube .bld, .stk.cube .tree { opacity: 1; }
+
+/* Drive More Traffic: pixels ripple out to build a booking button on a site, then a cursor clicks it */
+.gx { position: relative; flex: 1; display: grid; align-content: center; gap: 5cqw; }
+.gx-site { display: grid; gap: 2.2cqw; }
+.gx-l { display: block; height: 2.4cqw; border-radius: 1cqw; background: rgba(13, 32, 79, .1); }
+.gx-l.w1 { width: 64%; height: 3.6cqw; background: rgba(13, 32, 79, .2); } .gx-l.w2 { width: 86%; } .gx-l.w3 { width: 52%; }
+.gx-btn { position: relative; width: 56%; aspect-ratio: 22 / 5; }
+.gx-px { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(22, 1fr); gap: .35cqw; }
+.gx-px i { background: var(--blue); opacity: 0; transform: scale(.2); border-radius: .3cqw; }
+.gx-btn b { position: absolute; inset: 0; display: grid; place-items: center; background: var(--blue); color: #fff; font-size: 4.4cqw; font-weight: 500; letter-spacing: -.01em; opacity: 0; }
+.gx-done { display: flex; align-items: center; gap: 2cqw; font-size: 3.4cqw; color: var(--navy); opacity: 0; transform: translateY(1cqw); }
+.gx-done i { width: 3.6cqw; height: 3.6cqw; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 1cqw color-mix(in srgb, var(--blue) 18%, transparent); }
+.gx-cur { position: absolute; width: 5.4cqw; height: auto; left: 86%; top: 96%; opacity: 0; filter: drop-shadow(0 .6cqw .8cqw rgba(13,32,79,.25)); }
+/* sequence: pixels ripple in (0–1.1s) → resolve into the button → cursor glides in and clicks → booking confirmed */
+.stk.seen .stk-slab.cur .gx-px i { animation: gxPx .45s cubic-bezier(.34,1.4,.5,1) calc(.5s + var(--d)) forwards, gxPxOut .3s ease 1.75s forwards; }
+.stk.seen .stk-slab.cur .gx-btn b { animation: gxBtn .35s ease 1.55s forwards; }
+.stk.seen .stk-slab.cur .gx-btn { animation: gxPress .3s ease 2.75s; }
+.stk.seen .stk-slab.cur .gx-cur { animation: gxCur 1.1s cubic-bezier(.65,0,.35,1) 1.8s forwards, gxClick .3s ease 2.75s; }
+.stk.seen .stk-slab.cur .gx-done { animation: gxDone .5s cubic-bezier(.16,1,.3,1) 3s forwards; }
+.stk-slab:not(.cur) .gx-px i, .stk-slab:not(.cur) .gx-cur { opacity: 0; }
+.stk-slab:not(.cur) .gx-btn b, .stk-slab:not(.cur) .gx-done { opacity: 1; transform: none; } /* settled state once it's a lower layer */
+@keyframes gxPx { to { opacity: 1; transform: none; } }
+@keyframes gxPxOut { to { opacity: 0; } }
+@keyframes gxBtn { to { opacity: 1; } }
+@keyframes gxPress { 50% { transform: scale(.95); } }
+@keyframes gxCur { from { opacity: 0; left: 86%; top: 96%; } 20% { opacity: 1; } to { opacity: 1; left: 30%; top: calc(5cqw + 34%); } }
+@keyframes gxClick { 50% { transform: scale(.82); } }
+@keyframes gxDone { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .gx * { animation: none !important; } .gx-btn b, .gx-done { opacity: 1; transform: none; } }
+@keyframes gxCur { from { opacity: 0; left: 86%; top: 96%; } 20% { opacity: 1; } to { opacity: 1; left: 31%; top: calc(9cqw + 34%); } }
+/* the first slab falls in when the section comes into view, so its button builds while it drops */
+.stk:not(.seen) .stk-slab.on { opacity: 0; transform: translateZ(calc(var(--i) * var(--gap) + 220px)); }
+
+/* glass cursor (AI-rendered still): stands up facing the camera and glides in; the page and button build as it approaches */
+.stk-face, .sk-body, .gx { transform-style: preserve-3d; }
+.gx-cur { position: absolute; left: 92%; top: 92%; width: 9cqw; height: 0; opacity: 0; transform-style: preserve-3d; filter: none; }
+.gx-cur img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; transform-origin: 0 0; transform: rotateZ(40deg) rotateX(-58deg) translateY(-100%) translateZ(2cqw);
+  filter: drop-shadow(0 1.4cqw 1.4cqw rgba(13, 32, 79, .28)); }
+.gx-site .gx-l { opacity: 0; transform: scaleX(.2); transform-origin: left; }
+.stk.seen .stk-slab.cur .gx-site .gx-l { animation: gxLine .6s cubic-bezier(.16,1,.3,1) forwards; }
+.stk.seen .stk-slab.cur .gx-site .w1 { animation-delay: .6s; } .stk.seen .stk-slab.cur .gx-site .w2 { animation-delay: .75s; } .stk.seen .stk-slab.cur .gx-site .w3 { animation-delay: .9s; }
+.stk-slab:not(.cur) .gx-site .gx-l { opacity: 1; transform: none; }
+@keyframes gxLine { to { opacity: 1; transform: none; } }
+/* timeline: cursor glides 0.5–2.3s; button pixels ripple 1.0–1.9s and resolve at 2.0s; click 2.4s; booked 2.7s */
+.stk.seen .stk-slab.cur .gx-cur { animation: gxCur2 1.8s cubic-bezier(.45,0,.2,1) .5s forwards, gxClick2 .32s ease 2.4s; }
+.stk.seen .stk-slab.cur .gx-px i { animation: gxPx .45s cubic-bezier(.34,1.4,.5,1) calc(1s + var(--d) * .8) forwards, gxPxOut .3s ease 2.05s forwards; }
+.stk.seen .stk-slab.cur .gx-btn b { animation: gxBtn .3s ease 1.95s forwards; }
+.stk.seen .stk-slab.cur .gx-btn { animation: gxPress .3s ease 2.42s; }
+.stk.seen .stk-slab.cur .gx-done { animation: gxDone .5s cubic-bezier(.16,1,.3,1) 2.7s forwards; }
+@keyframes gxCur2 { from { opacity: 0; left: 92%; top: 92%; } 15% { opacity: 1; } to { opacity: 1; left: 33%; top: calc(9cqw + 36%); } }
+@keyframes gxClick2 { 50% { transform: translateZ(-1.2cqw) scale(.9); } }
+/* flat glass cursor overlay (stack.js moves it); its tip is the image's top-left */
+.stk-cursor { position: absolute; left: 0; top: 0; width: clamp(34px, 6.4cqw, 58px); height: auto; z-index: 6; pointer-events: none; opacity: 0;
+  transform-origin: 6% 4%; filter: drop-shadow(0 10px 14px rgba(13, 32, 79, .22)); will-change: transform; }
+.gx-cur { display: none; }
+
+/* slabs: no header label, no white box — the moment sits straight on the glass */
+.stk-face .sk-head { display: none; }
+.sk-body { background: none; border: 0; box-shadow: none; padding: 8cqw; margin: 0; }
+.stk-cursor, .gx-cur { display: none !important; }
+
+/* Convert Every Lead: messages come through one after another */
+.mf { display: grid; gap: 2.6cqw; align-content: center; height: 100%; }
+.mf-m { margin: 0; max-width: 78%; padding: 3cqw 4cqw; font-size: 3.8cqw; line-height: 1.35; border-radius: 3.4cqw; opacity: 0; transform: translateY(2cqw) scale(.96); }
+.mf-m.in { justify-self: start; background: #fff; color: var(--navy); border-bottom-left-radius: .8cqw; box-shadow: 0 1px 2px rgba(13,32,79,.08); }
+.mf-m.out { justify-self: end; background: var(--blue); color: #fff; border-bottom-right-radius: .8cqw; }
+.stk.seen .stk-slab.cur .mf-m { animation: mfIn .5s cubic-bezier(.16,1,.3,1) calc(.5s + var(--t) * .75s) forwards; }
+.stk-slab:not(.cur) .mf-m { opacity: 1; transform: none; }
+@keyframes mfIn { to { opacity: 1; transform: none; } }
+
+/* Fill the Board: open slots fill in until the week is full */
+.fb { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.8cqw; align-content: center; height: 100%; }
+.fb i { aspect-ratio: 2.2; background: color-mix(in srgb, var(--blue) 28%, #fff); border-radius: .6cqw; }
+.fb i.open { background: transparent; box-shadow: inset 0 0 0 1px rgba(13,32,79,.22); position: relative; overflow: hidden; }
+.fb i.open::after { content: ""; position: absolute; inset: 0; background: var(--blue); transform: scale(.3); opacity: 0; }
+.stk.seen .stk-slab.cur .fb i.open::after { animation: fbFill .55s cubic-bezier(.34,1.3,.5,1) calc(.5s + var(--o) * .28s) forwards; }
+.stk-slab:not(.cur) .fb i.open::after { opacity: 1; transform: none; }
+@keyframes fbFill { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mf-m, .fb i.open::after { animation: none !important; opacity: 1 !important; transform: none !important; } }
+.fb { gap: 2.4cqw; } .fb i { aspect-ratio: 1.45; }
+/* small product header at the top of each card */
+.sk-body { position: relative; }
+.sk-label { position: absolute; left: 8cqw; top: 6.5cqw; display: inline-flex; align-items: center; gap: 1.6cqw; font-size: 3.4cqw; font-weight: 500; letter-spacing: .01em; color: var(--navy); opacity: .75; }
+.sk-label::before { content: ""; width: 1.6cqw; height: 1.6cqw; background: var(--blue); }
+.stk-slab.below .sk-label { opacity: .2; }
+.sk-label { font-size: 4.4cqw; top: 7cqw; opacity: .85; gap: 2cqw; } .sk-label::before { width: 2cqw; height: 2cqw; } .sk-body { padding-top: 16cqw; }
