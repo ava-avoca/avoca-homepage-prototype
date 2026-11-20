@@ -74,6 +74,25 @@
     v.currentTime = (n % SECTIONS) * L + 0.05; show(k);
   }));
   show(0);
+
+  // on page load: proof stats count up and the product card rises in (once)
+  (function intro() {
+    if (REDUCED) return;
+    const stage = document.querySelector(".mx-stage"); stage.classList.add("mx-intro");
+    const fmt = (n, tpl) => { const d = tpl.match(/[\d,.]+/)[0], dec = (d.split(".")[1] || "").length;
+      let v = dec ? n.toFixed(dec) : Math.round(n).toString(); if (d.includes(",")) v = Number(v).toLocaleString("en-US"); return tpl.replace(d, v); };
+    stats.forEach((st, k) => {
+      const dt = st.querySelector("dt"), tpl = dt.textContent, to = parseFloat(tpl.replace(/[^\d.]/g, ""));
+      if (!isFinite(to)) return;
+      dt.textContent = fmt(0, tpl);
+      const t0 = performance.now() + 450 + k * 180, D = 1600;
+      const tick = (now) => { const x = Math.max(0, Math.min(1, (now - t0) / D)), e = 1 - Math.pow(1 - x, 4);
+        if (dt.textContent.replace(/[\d,.]/g, "") === tpl.replace(/[\d,.]/g, "")) dt.textContent = fmt(to * e, tpl);
+        if (x < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+    setTimeout(() => stage.classList.remove("mx-intro"), 2600);
+  })();
 })();
 
 /* Legibility: much of the Home Hero cut is bright UI footage, so the overlay ink follows the frame.
