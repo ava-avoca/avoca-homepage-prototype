@@ -63,14 +63,15 @@
       <rect class="hit" x="60" y="410" width="210" height="56"/>${box(60, 410, 210, 56, "ol")}${box(290, 410, 170, 56, "ol")}
       ${box(860, 150, 680, 400, "ol")}<path class="ln faint" d="M860 150 L1540 550 M1540 150 L860 550"/>
       ${[60, 560, 1060].map((x, i) => box(x, 590, 480, 120, "ol") + bar(x + 24, 624, 200, 9 + i) + bar(x + 24, 656, 320, 10 + i)).join("")}
-      <path class="ln faint" d="M0 750 H1600"/>
-      ${[220, 400, 580].map((x, i) => box(x, 772, 150, 96, i ? "ol" : "ol live") + bar(x + 16, 792, 90, 13 + i, 8) + bar(x + 16, 812, 118, 14 + i, 8)).join("")}
+
       <g transform="translate(165 438)"><circle class="rip" r="34"/><g class="cur"><path d="M0 0 L0 30 L8 22 L14 36 L20 33 L14 20 L25 20 Z"/></g></g>`);
     tok(el, "northlineplumbing.com", 800, 28, "s c");
     tok(el, "Same-day plumbing,<br>done right.", 60, 236, "h");
     tok(el, "Book online", 165, 438, "btn c"); tok(el, "Call now", 375, 438, "btn c");
-    tok(el, "Variants", 60, 800, "k"); ["A · Live", "B", "C"].forEach((t, i) => tok(el, t, 220 + i * 180 + 16, 852, i ? "s" : "s blue"));
     tok(el, "Drive more traffic", 1540, 800, "tag r");
+    const vars = document.createElement("div"); vars.className = "lx-vars";
+    vars.innerHTML = Array.from({ length: 24 }, (_, i) => `<i style="--i:${i}"${i === 0 ? ' class="on"' : ""}><b></b><b></b></i>`).join("");
+    el.append(vars);
   })();
 
   /* ---------- 02 leads: every source lands in one inbox; the AI answers and books ---------- */
@@ -157,7 +158,7 @@
     const n = vw < 900;
     const A = P(.5, (stack.offsetTop + H0 / 2) / vh, W0 / vw, 0, 0, 0, 0, 0);
     const B = P(n ? .5 : .44, n ? .36 : .47, n ? .6 : .48, 4, -30, 0, .16, 1);
-    const C = P(n ? .5 : .36, n ? .33 : .5, n ? .5 : .44, 4, -42, 0, .13, 1);   // flipped: near edge on the right   // Scale pose: near edge on the left (bleeds off), stack recedes toward the copy   // Scale pose: planes aligned, spaced only in depth, turned ~38°
+    const C = P(n ? .5 : .29, n ? .33 : .47, n ? .5 : .42, 4, -42, 0, .13, 1);   // flipped: near edge on the right   // Scale pose: near edge on the left (bleeds off), stack recedes toward the copy   // Scale pose: planes aligned, spaced only in depth, turned ~38°
     const tileH = n ? vh * .3 : Math.min(vh * .5, 560), tileW = tileH * .68;
     CROP = n ? 0 : Math.max(0, (1 - tileW / tileH * H0 / W0) / 2);
     const gut = n ? 12 : 24, s0 = tileH / H0;
