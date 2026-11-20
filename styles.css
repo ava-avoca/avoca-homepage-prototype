@@ -1773,3 +1773,41 @@ body[data-era="new"] .nav.open .nav-backdrop { height: 2400px; border-bottom: 0;
   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 body[data-era="new"] .nav.open .nav-backdrop::after { content: ""; display: block; position: absolute; left: 0; right: 0; top: 680px; height: 1px; background: var(--rule); }
 body[data-era="new"] .nav-scrim.open { background: color-mix(in srgb, var(--cream-2) 60%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+
+/* ================= v3 hero: blueprint bounding lines + load-in (ported from v2) =================
+   Rails at the copy column's edges, a rule across the hero over the copy, a divider between the columns,
+   square markers where they cross. On load: rails grow down, rule draws across, divider drops, markers pop, copy rises. */
+.era-grid { display: none; }
+@media (min-width: 761px) {
+  body[data-era="new"] .era-grid { display: block; position: absolute; z-index: 2; top: 0; bottom: 0; left: 50%; translate: -50% 0; width: min(1280px, calc(100% - 280px)); pointer-events: none; }
+  .era-grid::before, .era-grid::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.22); transform-origin: top; }
+  .era-grid::before { left: 0; } .era-grid::after { right: 0; }
+  body[data-era="new"] .era-copy { width: min(1280px, calc(100% - 280px)); padding: 0 48px; bottom: clamp(48px, 7%, 80px); }
+  .era-rule { position: absolute; top: -56px; left: calc((100% - 100vw) / 2); width: 100vw; height: 1px; background: rgba(255,255,255,.22); transform-origin: left; }
+  .era-div { position: absolute; top: -56px; bottom: calc(-1 * clamp(48px, 7%, 80px) - 200px); left: calc(100% - 48px - 454px - 48px); width: 1px; background: rgba(255,255,255,.22); transform-origin: top; }
+  .era-mk { position: absolute; top: -56px; width: 7px; height: 7px; translate: -50% -50%; background: rgba(255,255,255,.7); }
+  .era-mk-div { left: calc(100% - 48px - 454px - 48px + .5px); }
+  body[data-era="new"] .era-hero { overflow: hidden; }
+
+  @keyframes eraGrowY { from { transform: scaleY(0); } }
+  @keyframes eraGrowX { from { transform: scaleX(0); } }
+  @keyframes eraPop { 0% { transform: scale(0); opacity: 0; } 60% { opacity: 1; } }
+  @keyframes eraRise { from { opacity: 0; transform: translateY(14px); } }
+  .era-grid::before { animation: eraGrowY 1.5s cubic-bezier(.65,0,.35,1) .15s both; }
+  .era-grid::after { animation: eraGrowY 1.5s cubic-bezier(.65,0,.35,1) .3s both; }
+  .era-rule { animation: eraGrowX 1.4s cubic-bezier(.65,0,.35,1) .55s both; }
+  .era-div { animation: eraGrowY 1s cubic-bezier(.65,0,.35,1) 1.15s both; }
+  .era-mk { animation: eraPop .6s cubic-bezier(.34,1.25,.42,1) .85s both; }
+  .era-mk-div { animation-delay: 1.15s; }
+  .era-mk:nth-of-type(4) { animation-delay: 1.55s; }
+  body[data-era="new"] .era-h1 { animation: eraRise 1s cubic-bezier(.16,1,.3,1) .9s both; }
+  .era-side > * { animation: eraRise 1s cubic-bezier(.16,1,.3,1) both; }
+  .era-side > :nth-child(1) { animation-delay: 1.25s; }
+  .era-side > :nth-child(2) { animation-delay: 1.4s; }
+}
+@media (max-width: 900px) { .era-div, .era-mk-div { display: none; } }
+@media (max-width: 760px) { .era-rule, .era-div, .era-mk { display: none; } }
+@media (prefers-reduced-motion: reduce) { .era-grid::before, .era-grid::after, .era-rule, .era-div, .era-mk, .era-h1, .era-side > * { animation: none !important; } }
+@media (min-width: 761px) {
+  body[data-era="new"] .hero .hero-inner { width: min(1280px, calc(100% - 280px)); margin-left: calc(min(1280px, calc(100% - 280px)) / -2); }
+}
