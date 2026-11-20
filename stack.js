@@ -9,12 +9,17 @@
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const slabs = items.map((it, i) => ({ title: it.querySelector(".ft-title").textContent, icon: it.querySelector(".ft-mark").innerHTML }));
 
+  const rnd = (n) => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
   // one real product moment per slab (illustrative data), based on the original feature animations
   const PHONE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 11.6v2a1.3 1.3 0 0 1-1.4 1.3 13 13 0 0 1-5.7-2 12.8 12.8 0 0 1-3.9-4A13 13 0 0 1 1.5 3.2 1.3 1.3 0 0 1 2.8 1.8h2a1.3 1.3 0 0 1 1.3 1.1c.1.6.2 1.3.5 1.9a1.3 1.3 0 0 1-.3 1.4l-.8.8a10.4 10.4 0 0 0 3.9 3.9l.8-.8a1.3 1.3 0 0 1 1.4-.3c.6.2 1.3.4 1.9.5a1.3 1.3 0 0 1 1.1 1.3z"/></svg>';
   const MOMENT = {
-    "Drive More Traffic": `<div class="sk-card"><div class="sk-row"><span class="sk-k">Visitors</span><em class="sk-up">+128%</em></div><b class="sk-big">21,340</b>
-        <svg class="sk-spark" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline points="0,24 14,22 28,23 42,17 56,18 70,11 84,9 100,3"/></svg></div>
-      <div class="sk-chips"><span>AEO</span><span>SEO</span><span>Ads</span></div>`,
+    // Drive More Traffic: a site's "Book online" button is generated through a ripple of pixels, then a cursor clicks it
+    "Drive More Traffic": `<div class="gx">
+        <div class="gx-site"><i class="gx-l w1"></i><i class="gx-l w2"></i><i class="gx-l w3"></i></div>
+        <div class="gx-btn"><span class="gx-px">${Array.from({ length: 110 }, (_, n) => { const c = n % 22, r = Math.floor(n / 22); const d = Math.hypot((c - 10.5) / 2.2, r - 2.0); return `<i style="--d:${(d * 55 + rnd(n) * 60).toFixed(0)}ms"></i>`; }).join("")}</span><b>Book online</b></div>
+        <div class="gx-done"><i></i>New booking · AC repair</div>
+        <svg class="gx-cur" viewBox="0 0 16 20" aria-hidden="true"><path d="M1 1v15l4-3.6 2.6 6 2.6-1.1-2.6-6H13z" fill="#0D204F" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      </div>`,
     "Convert Every Lead": `<div class="sk-chips"><span>Google LSA</span><span>Yelp</span><span>Thumbtack</span></div>
       <p class="sk-bubble">Hi Sharon! Saw your roofing request. Does Thursday at 9 work?</p><span class="sk-k sk-note">Replied in 28s</span>`,
     "Answer Every Call": `<div class="sk-call"><span class="sk-av">AA</span><span class="sk-who"><b>Alejandro A.</b><span>Mobile call</span></span><span class="sk-btn">${PHONE}</span></div>
@@ -33,7 +38,6 @@
   const G = 12, H = G / 2;
   const JOBS = [[2, 3], [9, 2], [3, 9], [9, 8], [7, 10], [1, 6], [10, 5], [5, 1]];
   const isJob = (c, r) => JOBS.some(([jc, jr]) => jc === c && jr === r);
-  const rnd = (n) => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
   const u = (v) => `calc(var(--cell) * ${(+v).toFixed(3)})`;
   const WALL = ["#fbfaf8", "#f8f7f4", "#fdfcfb", "#f6f5f2", "#faf9f7"], ROOF = ["#f1efeb", "#ecebe7", "#f4f3f0", "#e9e7e3", "#efeeea"]; // white clay model
   const face = (cls, st) => `<i class="${cls}" style="${st}"></i>`;
@@ -122,6 +126,7 @@
     root.style.setProperty("--n", i + 1);
     root.classList.toggle("whole", i === N - 1);
   }
+  new IntersectionObserver(([e]) => root.classList.toggle("seen", e.isIntersecting), { threshold: .35 }).observe(root);
   window.AvocaSys = { set, get step() { return step; } };
   set(0);
 })();
