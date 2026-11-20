@@ -69,8 +69,13 @@
     tok(el, "Same-day plumbing,<br>done right.", 60, 236, "h");
     tok(el, "Book online", 165, 438, "btn c"); tok(el, "Call now", 375, 438, "btn c");
     tok(el, "Drive more traffic", 1540, 800, "tag r solid");
+    // transparency: the site's live numbers sit right under it
+    const spark = (pts) => `<svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M${pts.map((v, i) => `${(i * 100 / (pts.length - 1)).toFixed(1)} ${(30 - v * 28).toFixed(1)}`).join(" L")}"/></svg>`;
+    const STATS = [["Visitors", "12,480", "+18%", [.3, .35, .32, .45, .42, .55, .6, .58, .72, .8]], ["Calls from site", "642", "+24%", [.2, .28, .3, .26, .4, .45, .5, .62, .6, .74]],
+      ["Jobs booked", "384", "+21%", [.25, .3, .28, .38, .41, .4, .52, .58, .66, .7]], ["Conversion", "6.2%", "+0.9 pts", [.4, .42, .38, .45, .5, .48, .55, .58, .6, .64]],
+      ["Top source", "google.com", "48%", [.5, .55, .5, .6, .58, .62, .6, .64, .66, .68]]];
     const vars = document.createElement("div"); vars.className = "lx-vars";
-    vars.innerHTML = Array.from({ length: 24 }, (_, i) => `<i style="--i:${i}"${i === 0 ? ' class="on"' : ""}><b></b><b></b></i>`).join("");
+    vars.innerHTML = STATS.map(([k, v, d, p], i) => `<i style="--i:${i}"><small>${k}</small><strong>${v}</strong><em>${d}</em>${spark(p)}</i>`).join("");
     el.append(vars);
   })();
 
