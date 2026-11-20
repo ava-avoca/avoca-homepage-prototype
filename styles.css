@@ -1829,3 +1829,12 @@ body[data-era="new"] .nav-scrim.open { background: color-mix(in srgb, var(--crea
 }
 /* closing CTA hidden for now (markup kept) */
 body[data-era="new"] .cta { display: none; }
+/* features: heading centred above the list + graphic, inside the pinned block */
+@media (min-width: 1181px) {
+  body[data-era="new"] .ft-sticky { flex-direction: column; justify-content: center; gap: clamp(24px, 4vh, 48px); }
+  body[data-era="new"] .ft-sticky > .ft-intro { padding: 0; max-width: 820px; margin: 0 auto; text-align: center; }
+  body[data-era="new"] .ft-sticky > .ft-intro h2 { white-space: normal; font-size: clamp(30px, 2.4vw, 42px); }
+  body[data-era="new"] .ft-sticky > .ft-intro p { margin: 0 auto; max-width: 620px; }
+  body[data-era="new"] .ft-sticky .ft-panel { height: min(762px, calc(100vh - 300px)) !important; max-height: none; width: auto; }
+  body[data-era="new"] .ft-grid { width: min(1350px, calc(var(--fw) - 138px)); }
+}
