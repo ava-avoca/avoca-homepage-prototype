@@ -25,7 +25,7 @@
   <link rel="icon" href="assets/logo-icon.svg" />
   <script src="tokens-live.js?v=1"></script>
   <link rel="stylesheet" href="features/rings-lib.css?v=16" />
-  <link rel="stylesheet" href="styles.css?v=1794973241" />
+  <link rel="stylesheet" href="styles.css?v=1794973243" />
   <link rel="stylesheet" href="stack.css?v=1" />
   <link rel="stylesheet" href="nav.css?v=1794972000" />
   <link rel="stylesheet" href="mobile.css?v=40" />
@@ -381,8 +381,37 @@
     </div>
   </section>
 
+  <!-- ============ v3: Industries carousel (Legora "Every team" pattern, sharp edges) ============ -->
+  <section class="v3-ind" id="industries" aria-label="Industries" aria-roledescription="carousel">
+    <header class="ic-head">
+      <h2>Every team.<br>Every trade.</h2>
+      <p>Avoca runs the front office for service businesses of every size, from the first call to the booked job.</p>
+    </header>
+    <div class="ic-ctrl">
+      <button type="button" class="ic-arrow prev" aria-label="Previous industry"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>
+      <div class="ic-dots"><button type="button" class="ic-dot" data-i="0" aria-label="HVAC"></button><button type="button" class="ic-dot" data-i="1" aria-label="Plumbing"></button><button type="button" class="ic-dot" data-i="2" aria-label="Electrical"></button><button type="button" class="ic-dot" data-i="3" aria-label="Roofing"></button><button type="button" class="ic-dot" data-i="4" aria-label="Pest Control"></button><button type="button" class="ic-dot" data-i="5" aria-label="Garage Door"></button><button type="button" class="ic-dot" data-i="6" aria-label="Energy &amp; Fuel"></button><button type="button" class="ic-dot" data-i="7" aria-label="Pools"></button><button type="button" class="ic-dot" data-i="8" aria-label="Auto Repair"></button><button type="button" class="ic-dot" data-i="9" aria-label="Movers"></button><button type="button" class="ic-dot" data-i="10" aria-label="Lawn Care"></button><button type="button" class="ic-dot" data-i="11" aria-label="Restoration"></button><button type="button" class="ic-dot" data-i="12" aria-label="Cleaning"></button><button type="button" class="ic-dot" data-i="13" aria-label="Home Services"></button></div>
+      <button type="button" class="ic-arrow next" aria-label="Next industry"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>
+    </div>
+    <div class="ic-view"><div class="ic-track">
+        <a class="ic-card" href="customers.html" data-i="0"><img src="assets/industries-lg/hvac.webp" alt="" loading="lazy" decoding="async" /><span>HVAC</span></a>
+        <a class="ic-card" href="customers.html" data-i="1"><img src="assets/industries-lg/plumbing.webp" alt="" loading="lazy" decoding="async" /><span>Plumbing</span></a>
+        <a class="ic-card" href="customers.html" data-i="2"><img src="assets/industries-lg/electrical.webp" alt="" loading="lazy" decoding="async" /><span>Electrical</span></a>
+        <a class="ic-card" href="customers.html" data-i="3"><img src="assets/industries-lg/roofing.webp" alt="" loading="lazy" decoding="async" /><span>Roofing</span></a>
+        <a class="ic-card" href="customers.html" data-i="4"><img src="assets/industries-lg/pest-control.webp" alt="" loading="lazy" decoding="async" /><span>Pest Control</span></a>
+        <a class="ic-card" href="customers.html" data-i="5"><img src="assets/industries-lg/garage-door.webp" alt="" loading="lazy" decoding="async" /><span>Garage Door</span></a>
+        <a class="ic-card" href="customers.html" data-i="6"><img src="assets/industries-lg/energy.webp" alt="" loading="lazy" decoding="async" /><span>Energy &amp; Fuel</span></a>
+        <a class="ic-card" href="customers.html" data-i="7"><img src="assets/industries-lg/pools.webp" alt="" loading="lazy" decoding="async" /><span>Pools</span></a>
+        <a class="ic-card" href="customers.html" data-i="8"><img src="assets/industries-lg/auto.webp" alt="" loading="lazy" decoding="async" /><span>Auto Repair</span></a>
+        <a class="ic-card" href="customers.html" data-i="9"><img src="assets/industries-lg/movers.webp" alt="" loading="lazy" decoding="async" /><span>Movers</span></a>
+        <a class="ic-card" href="customers.html" data-i="10"><img src="assets/industries-lg/lawn.webp" alt="" loading="lazy" decoding="async" /><span>Lawn Care</span></a>
+        <a class="ic-card" href="customers.html" data-i="11"><img src="assets/industries-lg/restoration.webp" alt="" loading="lazy" decoding="async" /><span>Restoration</span></a>
+        <a class="ic-card" href="customers.html" data-i="12"><img src="assets/industries-lg/cleaning.webp" alt="" loading="lazy" decoding="async" /><span>Cleaning</span></a>
+        <a class="ic-card" href="customers.html" data-i="13"><img src="assets/industries-lg/home-services.webp" alt="" loading="lazy" decoding="async" /><span>Home Services</span></a>
+    </div></div>
+  </section>
+
   <!-- ============ v3: Verticals orbit (Scale-style; square photos, one per vertical) ============ -->
-  <section class="v3-verticals bp" data-frame="on" id="verticals" aria-label="Industries we serve">
+  <section class="v3-verticals bp" data-frame="on" data-show="off" id="verticals" aria-label="Industries we serve">
     <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
     <div class="vt-ring">
         <a class="vt-tile" style="--c: var(--earth-rust)" href="customers.html"><img src="assets/industries/hvac.webp" alt="" loading="lazy" decoding="async" /><span class="vt-label" data-role="HVAC Techs">HVAC</span></a>
@@ -532,6 +561,7 @@
   <script src="hero.js?v=1794972001"></script>
   <script async id="hlsjs" src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="stories.js?v=26"></script>
+  <script src="industries.js?v=2"></script>
   <script src="verticals.js?v=9"></script>
   <script src="stack.js?v=1"></script>
   <script src="features.js?v=20"></script>
