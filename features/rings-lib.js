@@ -56,7 +56,7 @@
   var ORDERS = { // outer → inner
     brand:  ['gold', 'orange', 'navy', 'blue'],
     frames: ['blue', 'navy', 'orange', 'gold'],
-    ombre:  ['gold', 'blue', 'orange', 'navy']  // outer → inner: light blue, brand blue, deep blue, navy
+    ombre:  ['blue', 'orange', 'navy', 'gold']  // outer → inner: brand blue, deep blue, navy, rust (earth accent innermost)
   };
   var DEFAULT_LABELS = ['AI CSR', 'Outbound Campaigns', 'AI CSR Coaching', 'Speed to Lead',
     'AI CSR Coaching', 'Direct Mail', 'Outbound Messaging', 'Web Chat'];
