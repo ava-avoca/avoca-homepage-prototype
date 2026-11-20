@@ -210,3 +210,9 @@ body[data-era="new"]:not(.m-open) .hero .nav:not(.float) .nav-burger i { backgro
 .mx-top { height: 48px; }
 .mx-logo { max-height: none; }
 @media (max-width: 760px) { .mx-logo { zoom: .75; } }
+/* no blueprint lines on the hero; tighter spacing */
+.mx-rules { display: none !important; }
+.mx-head { margin-top: 56px; }
+.mx-h1 { line-height: 1.15; }
+.mx-stage { margin-top: 56px; }
+@media (max-width: 760px) { .mx-head { margin-top: 24px; } .mx-stage { margin-top: 32px; } }
