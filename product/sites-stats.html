@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI sites → live stats (product A)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#d9d6d0; --page-ink:#3a3a38; --ctl-bg:#ffffffcc; --ctl-ink:#2b2b2b; --ctl-line:#cfcbc4;
+  --stage:#e9e6e1;
+  --dash-font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --ease-out:cubic-bezier(.16,1,.3,1); --ease-io:cubic-bezier(.65,0,.35,1);
+  --fb:#0072CE;                                   /* Framer-style frame blue */
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ color-scheme:dark; --page:#1c1c1b; --page-ink:#d8d6d2; --ctl-bg:#2a2a29cc; --ctl-ink:#eceae6; --ctl-line:#444; }
+}
+:root[data-theme="dark"]{ color-scheme:dark; --page:#1c1c1b; --page-ink:#d8d6d2; --ctl-bg:#2a2a29cc; --ctl-ink:#eceae6; --ctl-line:#444; }
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--page-ink);font-family:var(--dash-font);overflow-x:hidden}
+
+.controls{display:flex;gap:8px;align-items:center;justify-content:center;padding:14px 12px 0;flex-wrap:wrap}
+.controls button{font:500 13px/1 var(--dash-font);color:var(--ctl-ink);background:var(--ctl-bg);border:1px solid var(--ctl-line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.controls button[aria-pressed="true"]{background:var(--ctl-ink);color:var(--page)}
+.controls button:focus-visible{outline:2px solid #6a9bd1;outline-offset:2px}
+.hint{font-size:12px;opacity:.7;width:100%;text-align:center}
+
+.frame{position:relative;margin:12px auto 24px;overflow:hidden;border-radius:8px}
+.stage{position:absolute;top:0;left:0;width:1010px;height:980px;background:var(--stage);transform-origin:0 0;overflow:hidden}
+
+/* ---------- site stack ---------- */
+.stack{position:absolute;inset:0;
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 62%,transparent 90%);
+          mask-image:linear-gradient(180deg,#000 0,#000 62%,transparent 90%)}
+.slot{position:absolute;top:96px;left:0;width:440px;height:300px;opacity:0;will-change:transform}
+.card{position:relative;width:440px;height:300px;transform:skewY(27deg);transform-origin:0 0;cursor:pointer;outline:none;
+  transition:filter .35s var(--ease-out);border-radius:3px;
+  box-shadow:0 14px 30px -20px rgba(40,40,40,.35)}
+/* calm stack: once built, every frame rests in grey; only the hovered one is in color */
+.ready .card{transition:filter .55s var(--ease-out),transform .6s cubic-bezier(.34,1.25,.42,1)}
+.slot.active .card{transform:translateY(-26px) skewY(27deg)}
+.ready .slot:not(.active) .card{filter:grayscale(1) contrast(.85) brightness(1.08)}
+
+/* Framer-style frame chrome: label bar + tracing border */
+.chrome{position:absolute;left:0;right:0;top:-25px;height:19px;display:flex;align-items:center;gap:6px;padding:0 4px 0 6px;
+  font:600 8px/1 var(--dash-font);color:#2d64c8;background:rgba(0,114,206,.08);border:1px solid rgba(0,114,206,.32);border-radius:4px;
+  opacity:0;transform:translateY(5px);transition:opacity .4s var(--ease-out),transform .5s var(--ease-out),background .3s,color .3s}
+.chrome .grip{width:9px;height:9px;background:radial-gradient(circle,#4c86e8 1px,transparent 1.3px) 0 0/3px 3px}
+.chrome .size{color:#7d9bd2;font-weight:500}
+.chrome .plus{margin-left:auto;width:13px;height:13px;border-radius:3px;background:rgba(0,114,206,.16);display:grid;place-items:center;font-size:10px;line-height:1}
+.card.trace .chrome{opacity:1;transform:none}
+.ready .slot:not(.active) .chrome{opacity:0;transform:translateY(5px)}
+.slot.active .chrome{background:var(--fb);color:#fff;border-color:var(--fb)}
+.slot.active .chrome .size{color:#cfe0ff}
+.slot.active .chrome .grip{background-image:radial-gradient(circle,#fff 1px,transparent 1.3px)}
+
+.edges{position:absolute;inset:-1px;pointer-events:none;z-index:20;transition:opacity .7s var(--ease-io)}
+.edges i{position:absolute;background:var(--fb);box-shadow:none;
+  transition:transform .32s var(--ease-io)}
+.edges .t{top:0;left:0;right:0;height:1.5px;transform:scaleX(0);transform-origin:left}
+.edges .r{top:0;right:0;bottom:0;width:1.5px;transform:scaleY(0);transform-origin:top;transition-delay:.26s}
+.edges .b{bottom:0;left:0;right:0;height:1.5px;transform:scaleX(0);transform-origin:right;transition-delay:.52s}
+.edges .l{top:0;left:0;bottom:0;width:1.5px;transform:scaleY(0);transform-origin:bottom;transition-delay:.78s}
+.card.trace .edges i{transform:none}
+.ready .edges{opacity:0}
+.ready .slot.active .edges{opacity:1}
+.card:focus-visible .edges{opacity:1}
+
+/* build: blueprint canvas → skeleton blocks draw in → wipe to content */
+.site{position:relative;width:100%;height:100%;overflow:hidden;border-radius:3px;background:var(--bg);color:var(--ink);font-family:"Archivo",Arial,sans-serif;display:flex;flex-direction:column}
+.skin{position:absolute;inset:0;z-index:5;pointer-events:none;transition:opacity .7s var(--ease-io);
+  background:
+    repeating-linear-gradient(0deg,rgba(0,114,206,.07) 0 1px,transparent 1px 20px),
+    repeating-linear-gradient(90deg,rgba(0,114,206,.07) 0 1px,transparent 1px 20px),
+    #eef2fb}
+.site.painted .skin{opacity:0}
+.sk{position:relative}
+.sk::after{content:"";position:absolute;inset:0;border-radius:3px;z-index:6;
+  background:linear-gradient(90deg,#d5ddef 0%,#e7ecf8 45%,#d5ddef 90%);background-size:220% 100%;
+  animation:shimmer 1.4s linear infinite;
+  transform:scaleX(0);transform-origin:left center;opacity:0;
+  transition:transform .6s var(--ease-out), opacity .3s ease}
+.sk.lay::after{transform:scaleX(1);opacity:1}
+.sk.on::after{transform:scaleX(0);transform-origin:right center;opacity:0;
+  transition:transform .7s var(--ease-io), opacity .45s ease .25s}
+.sk.on > *{animation:settle .8s var(--ease-out) both}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-100% 0}}
+@keyframes settle{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* shared pieces */
+.logo{font-weight:800;font-size:11px;letter-spacing:-.01em;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.logo i{width:12px;height:12px;border-radius:3px;background:var(--accent);display:inline-block}
+.links{display:flex;gap:9px;color:var(--muted);font-size:8px}
+.navcta,.cta{background:var(--accent);color:var(--accent-ink);font-size:8px;font-weight:600;padding:5px 9px;border-radius:var(--r);white-space:nowrap}
+.ghost{font-size:8px;font-weight:600;padding:5px 9px;border-radius:var(--r);border:1px solid currentColor}
+.btns{display:flex;gap:6px}
+.photo,.ph{position:relative;overflow:hidden;background:#cfd3d6}
+.photo .img,.ph .img{position:absolute;inset:0;background:var(--ov,linear-gradient(transparent,transparent)),var(--img) center/cover no-repeat;transform:scale(1.08);transition:transform 1.6s var(--ease-out)}
+.site.painted .photo .img,.site.painted .ph .img{transform:scale(1)}
+h3{margin:0;letter-spacing:-.02em}
+
+/* 1 · Northline: classic full-bleed hero + service tiles */
+.util{font-size:7.5px;font-weight:600;background:var(--accent);color:var(--accent-ink);padding:4px 14px;display:flex;justify-content:space-between}
+.n-nav{display:flex;align-items:center;gap:10px;padding:8px 14px}
+.n-nav .links{margin-left:auto}
+.n-hero{position:relative;height:150px;flex:none}
+.n-hero .photo{position:absolute;inset:0;--ov:linear-gradient(90deg,rgba(10,18,26,.74),rgba(10,18,26,.3) 60%,rgba(10,18,26,0))}
+.n-copy{position:relative;padding:16px 14px;color:#fff;max-width:62%}
+.n-copy h3{font-size:20px;line-height:1.05;font-weight:800;margin-bottom:6px}
+.n-copy p{margin:0 0 9px;font-size:8px;line-height:1.4;opacity:.85}
+.n-copy .ghost{color:#fff}
+.stars{font-size:7.5px;margin-top:8px;opacity:.9}.stars b{color:#7FBCF0;letter-spacing:1px}
+.n-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 14px;flex:1}
+.n-tile{border-radius:4px;background:var(--tile);overflow:hidden;font-size:8px;font-weight:600;display:flex;flex-direction:column}
+.n-tile .ph{flex:1}.n-tile > span{padding:5px 7px}
+
+/* 2 · Brightwire: centered logo, split hero with rounded photo, trust strip */
+.b-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:12px 16px 6px}
+.b-nav .navcta{justify-self:end}
+.b-hero{display:grid;grid-template-columns:1fr 1.1fr;gap:12px;padding:8px 16px;align-items:center}
+.badge{display:inline-block;font-size:7px;font-weight:700;background:var(--tile);padding:3px 7px;border-radius:999px;margin-bottom:8px}
+.b-hero h3{font-size:28px;line-height:.95;font-weight:800;margin-bottom:7px}
+.b-hero p{margin:0 0 10px;font-size:8px;line-height:1.4;color:var(--muted)}
+.b-photo{height:168px;border-radius:16px}
+.b-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:auto 16px 12px;padding-top:10px;border-top:1px solid #E3EEFA;font-size:7.5px;font-weight:600}
+.b-strip > span{background:var(--tile);border-radius:999px;padding:6px 8px;text-align:center}
+
+/* 3 · Summit: dark band nav, editorial headline, photo + estimate form */
+.m-nav{display:flex;align-items:center;gap:12px;padding:9px 14px;background:var(--accent);color:var(--accent-ink)}
+.m-nav .links{color:#c9d6cc;margin-left:auto}
+.m-nav .phone{font-size:8px;font-weight:700}
+.m-head{padding:12px 14px 10px}
+.m-head h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:25px;line-height:1.02;max-width:85%}
+.m-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:10px;padding:0 14px 14px;flex:1}
+.m-grid > .photo{order:2}
+.m-form{background:#fff;border:1px solid #ddd3c2;padding:10px;display:flex;flex-direction:column;gap:6px;font-size:7.5px}
+.m-form b{font-size:9.5px;font-family:"Fraunces",Georgia,serif}
+.field{border:1px solid #d9d1c3;padding:5px 6px;color:#9a9a92;background:#faf8f4}
+.m-form .cta{text-align:center;margin-top:auto;border-radius:0}
+
+/* 4 · Coolpoint: photo-backed header with floating booking widget, price cards */
+.c-top{position:relative;height:170px;flex:none}
+.c-top > .photo{position:absolute;inset:0;--ov:linear-gradient(180deg,rgba(8,30,48,.55),rgba(8,30,48,.15) 45%,rgba(8,30,48,.6))}
+.c-nav{position:relative;display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff}
+.c-nav .links{color:#dfeaf2;margin-left:auto}
+.c-nav .navcta{border-radius:999px}
+.c-copy{position:relative;padding:18px 14px 0;color:#fff;max-width:52%}
+.c-copy h3{font-size:24px;line-height:1;font-weight:800;margin-bottom:6px}
+.c-copy p{margin:0;font-size:8px;opacity:.9}
+.c-book{position:absolute;right:14px;top:44px;width:150px;background:#fff;color:var(--ink);border-radius:12px;padding:10px;font-size:7.5px;box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}
+.c-book b{display:block;font-size:9px;margin-bottom:6px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:7px}
+.chips span{border:1px solid #cfe0ec;border-radius:6px;padding:4px 0;text-align:center;font-weight:600}
+.chips span.pick{background:var(--ink);color:#fff;border-color:var(--ink)}
+.c-book .cta{display:block;text-align:center;border-radius:6px}
+.c-row{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:8px;padding:12px 14px;flex:1}
+.c-card{background:var(--tile);border-radius:10px;padding:8px;font-size:7.5px;color:var(--muted)}
+.c-card b{display:block;font-size:14px;color:var(--ink);font-weight:800}
+.c-card.dark{background:var(--ink);color:#bcd3e3}.c-card.dark b{color:#fff}
+
+/* 5 · Greenshield: centered hero with ZIP lookup, photo band + review */
+.g-nav{display:flex;justify-content:space-between;align-items:center;padding:11px 16px}
+.g-hero{text-align:center;padding:4px 40px 0;display:flex;flex-direction:column;align-items:center}
+.g-hero h3{font-size:24px;font-weight:800;line-height:1.02;margin-bottom:6px}
+.g-hero p{font-size:8px;color:var(--muted);margin:0 0 9px}
+.zip{display:inline-flex;background:#fff;border:1px solid #d5e2cc;border-radius:999px;padding:3px 3px 3px 10px;gap:14px;align-items:center;font-size:8px;color:#97a393}
+.g-band{margin:12px 16px 0;flex:1;border-radius:14px 14px 0 0}
+.g-review{position:absolute;right:10px;top:10px;width:122px;background:#fff;color:var(--ink);border-radius:8px;padding:7px 8px;font-size:7px;line-height:1.35;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
+.g-review b{color:#0B4A9E;letter-spacing:1px;display:block;margin-bottom:2px}
+
+/* 6 · Liftright: dark split, photo left, big offer right */
+.l-wrap{display:grid;grid-template-columns:1fr 42%;height:100%}
+.l-wrap > .photo{order:2}
+.l-main{padding:12px 14px;display:flex;flex-direction:column;gap:9px}
+.l-top{display:flex;align-items:center;justify-content:space-between}
+.l-main h3{font-size:21px;line-height:1;font-weight:800;text-transform:uppercase}
+.offer{background:var(--accent);color:#17181a;padding:10px 12px;border-radius:4px;display:flex;align-items:center;gap:10px}
+.offer b{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.offer span{font-size:8px;font-weight:600;line-height:1.3}
+.l-trust{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:7.5px;color:var(--muted);margin-top:auto}
+.l-trust > span{border:1px solid #34363a;border-radius:4px;padding:6px}
+.l-main .ghost{color:var(--ink);align-self:flex-start}
+
+/* 7 · Brookside: sidebar nav, appliance grid + service-area map */
+.k-wrap{display:grid;grid-template-columns:104px 1fr;height:100%}
+.k-side{background:var(--accent);color:#fff;padding:14px 10px;display:flex;flex-direction:column;gap:8px;font-size:8px}
+.k-side .logo i{background:#fff}
+.k-side .nav{display:flex;flex-direction:column;gap:6px;color:#d9d3fb;margin-top:6px}
+.k-side .phone{margin-top:auto;font-weight:700}
+.k-main{padding:14px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:10px}
+.k-main h3{font-size:19px;line-height:1.05;font-weight:800;margin-bottom:6px}
+.k-main p{font-size:8px;color:var(--muted);margin:0 0 8px;line-height:1.4}
+.k-photo{border-radius:8px;min-height:100px}
+.k-apps{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.k-apps > span{background:var(--tile);border-radius:6px;padding:8px 7px;font-size:7.5px;font-weight:600;display:flex;align-items:flex-end}
+.k-map{border-radius:8px;border:1px solid #e3e0ef;font-size:7.5px;font-weight:600;padding:7px;
+  background:radial-gradient(circle at 58% 55%,rgba(90,70,201,.22) 0 30%,transparent 31%),
+    repeating-linear-gradient(30deg,#ece9f6 0 1px,transparent 1px 12px),repeating-linear-gradient(-60deg,#ece9f6 0 1px,transparent 1px 16px),#faf9fd}
+.k-map i{position:absolute;left:56%;top:50%;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px #fff}
+
+/* 8 · Evergreen: thin nav, headline row, photo-heavy gallery grid */
+.v-nav{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #e6ece6}
+.v-nav .links{margin-left:auto}
+.v-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:11px 14px 9px}
+.v-head h3{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:22px;line-height:1.02}
+.v-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:0 14px 14px;flex:1}
+.v-grid .ph:first-child{grid-row:span 2}
+
+/* palettes + placeholder photo tones (swap for real photos in IMAGES) */
+.s-north{--bg:#fff;--ink:#14324a;--muted:#5d7182;--accent:#1f6fb2;--accent-ink:#fff;--tile:#eef3f8;--r:4px;--img:linear-gradient(120deg,#6d8597,#b9c7d1 60%,#d9e1e6)}
+.s-bright{--bg:#fffdf6;--ink:#1d1d1b;--muted:#6b6a64;--accent:#7FBCF0;--accent-ink:#1d1d1b;--tile:#f6f1df;--r:999px;--img:linear-gradient(140deg,#5b5547,#a99b7c 60%,#d8cdb2)}
+.s-summit{--bg:#f5f1ea;--ink:#263428;--muted:#5d6a5e;--accent:#2f5d46;--accent-ink:#f2efe7;--tile:#e7e0d2;--r:0;--img:linear-gradient(160deg,#5d6b74,#9fb0b8 55%,#c9d3d6)}
+.s-cool{--bg:#fff;--ink:#0e3a5a;--muted:#4b6f88;--accent:#0B4A9E;--accent-ink:#fff;--tile:#e8f3fa;--r:6px;--img:linear-gradient(120deg,#56738a,#a8c3d4 60%,#dbe8f0)}
+.s-shield{--bg:#f4f8ef;--ink:#1f3a1d;--muted:#5f735b;--accent:#0072CE;--accent-ink:#fff;--tile:#e6efdc;--r:999px;--img:linear-gradient(150deg,#56704f,#9db58f 55%,#d5e2c8)}
+.s-lift{--bg:#17181a;--ink:#f4f1ea;--muted:#a7a39b;--accent:#0B4A9E;--accent-ink:#17181a;--tile:#232427;--r:3px;--img:linear-gradient(160deg,#2c2a27,#6a6157 60%,#a39684)}
+.s-brook{--bg:#fbfaf7;--ink:#262330;--muted:#6e6a78;--accent:#5a46c9;--accent-ink:#fff;--tile:#efedf8;--r:6px;--img:linear-gradient(140deg,#6c6a78,#b5b1c4 60%,#dedbe8)}
+.s-green{--bg:#fff;--ink:#1d3324;--muted:#5f7365;--accent:#0D204F;--accent-ink:#fff;--tile:#eef3ee;--r:2px;--img:linear-gradient(150deg,#3f5f3f,#86a678 60%,#c9d9b9)}
+.ph{--img:linear-gradient(#cfd3d6,#cfd3d6)}
+.v-grid .ph{--img:linear-gradient(150deg,#4b6b44,#93b083)}
+.v-grid .ph:nth-child(2){--img:linear-gradient(150deg,#6f7f5a,#b9c59c)}
+.v-grid .ph:nth-child(3){--img:linear-gradient(150deg,#56704f,#a8bf98)}
+.v-grid .ph:nth-child(4){--img:linear-gradient(150deg,#7c8a63,#c8cfaa)}
+.v-grid .ph:nth-child(5){--img:linear-gradient(150deg,#425c40,#86a07a)}
+
+/* ---------- dashboard: oversized, bleeding past the frame ---------- */
+.dash{position:absolute;left:145px;top:634px;width:720px;background:#fff;padding:14px;border-radius:3px;
+  box-shadow:0 -1px 0 rgba(0,0,0,.04),0 30px 60px -30px rgba(0,0,0,.2);
+  font-family:var(--dash-font);color:#2a2a2a;opacity:0;transform:translateY(130px)}
+.dash.show{opacity:1;transform:none;transition:transform .9s var(--ease-out),opacity .45s ease}
+.panel{background:#f6f6f6;border:1px solid #e3e3e3;padding:14px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.metric{min-width:0;background:#fafafa;border:1px solid #e2e2e2;padding:18px 18px 16px;position:relative}
+.metric.sel::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:3px;background:#0072ce}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.metric h4{margin:0;white-space:nowrap;font-size:14px;font-weight:500;color:#555}
+.num{font-size:44px;line-height:1;font-weight:700;letter-spacing:-.03em;color:#2a2a2a;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{background:#e2f2e2;color:#0072CE;font-size:11px;font-weight:600;padding:4px 7px;border-radius:2px;font-variant-numeric:tabular-nums}
+.lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.list{background:#fff;border:1px solid #e6e6e6}
+.tabs{display:flex;align-items:center;gap:14px;padding:0 14px;white-space:nowrap;overflow:hidden;border-bottom:1px solid #ececec;font-size:12px;color:#666;height:48px}
+.tabs span{height:100%;display:flex;align-items:center}
+.tabs .on{color:#222;box-shadow:inset 0 -2px 0 #444}
+.tabs .col{display:none;margin-left:auto;padding-left:8px;font-size:11px;letter-spacing:.02em}
+.rows{padding:12px 12px 14px}
+.row{position:relative;display:flex;justify-content:space-between;align-items:center;height:38px;margin-bottom:8px;font-size:14px}
+.bar{position:absolute;left:0;top:0;bottom:0;background:#f3f3f3;border-radius:2px;transition:width .5s var(--ease-out)}
+.lbl,.val{position:relative;padding:0 12px;display:flex;align-items:center;gap:8px;transition:opacity .18s;white-space:nowrap}
+.val{font-weight:600}
+.fav{width:13px;height:13px;border-radius:3px;display:inline-grid;place-items:center;font-size:8px;font-weight:700;color:#fff}
+.swap .lbl,.swap .val{opacity:0}
+.sitename{position:absolute;top:-30px;left:0;font-size:13px;color:#77736c}
+
+.resetting *,.resetting *::before,.resetting *::after{transition:none !important;animation:none !important}
+
+@media (prefers-reduced-motion: reduce){
+  .sk::after{animation:none}
+  .sk.on > *{animation:none}
+  .dash.show,.bar,.photo .img,.ph .img,.edges i,.chrome{transition:none}
+}
+</style>
+<style id="framer-embed">
+:root{color-scheme:light!important}
+.bar,.note,.controls,h1{display:none!important}
+html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important;background:transparent!important}
+.wrap{max-width:none!important;padding:0!important;margin:0!important;width:100%!important;height:100%!important}
+.frame{width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;background:transparent!important}
+#stage,.stage{background:transparent!important}
+</style>
+</head>
+<body>
+<div class="controls" role="group" aria-label="Animation controls">
+  <button id="replay" type="button">Replay</button>
+  <button class="spd" data-k="1" aria-pressed="true" type="button">Normal</button>
+  <button class="spd" data-k="2.5" aria-pressed="false" type="button">Slow-mo</button>
+  <div class="hint">Hover (or tap) a site to load its stats</div>
+</div>
+
+<div class="frame" id="frame">
+  <div class="stage" id="stage">
+    <div class="stack" id="stack"></div>
+    <div class="dash" id="dash" aria-live="polite">
+      <div class="panel metrics">
+        <div class="metric sel"><div class="mhead"><h4>Visitors</h4><span class="pill" id="d0">+0%</span></div><span class="num" id="m0">0</span></div>
+        <div class="metric"><div class="mhead"><h4>Page Views</h4><span class="pill" id="d1">+0%</span></div><span class="num" id="m1">0</span></div>
+        <div class="metric"><div class="mhead"><h4>Conversion Rate</h4><span class="pill" id="d2">+0%</span></div><span class="num" id="m2">0%</span></div>
+      </div>
+      <div class="panel lists">
+        <div class="list"><div class="tabs"><span class="on">Pages</span><span>Routes</span><span>Hostnames</span><span class="col">VISITORS</span></div><div class="rows" id="pages"></div></div>
+        <div class="list"><div class="tabs"><span class="on">Referrers</span><span>UTM Parameters</span><span class="col">VISITORS</span></div><div class="rows" id="refs"></div></div>
+        <div class="list"><div class="tabs"><span class="on">Devices</span><span>Browsers</span><span>OS</span><span class="col">VISITORS</span></div><div class="rows" id="devs"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Drop real photos here as data: URIs. Empty = placeholder tone. */
+const IMAGES = {
+  north:{hero:"https://framerusercontent.com/images/r0DwNwawDdCCamaWq2T2mLU2Q.jpg",tiles:["https://framerusercontent.com/images/YlKscs2weRxljDGRoO3zFKrDCYY.jpg","https://framerusercontent.com/images/5eA2KwdeBo8WcOaG76v36QehRE8.jpg","https://framerusercontent.com/images/0h2zkLNYyUrw68ZsjzQZOoa3yKs.jpg"]},
+  bright:{hero:"https://framerusercontent.com/images/a1wOHribih4vd96WFxf75nH4.jpg",tiles:[]},
+  summit:{hero:"https://framerusercontent.com/images/QOkqJsbuLfylrCayEmfPcNSdI.jpg",tiles:[]},
+  cool:{hero:"https://framerusercontent.com/images/GWuNy9S0ERfNZa6dWVGZOeWoOo8.jpg",tiles:[]},
+  shield:{hero:"https://framerusercontent.com/images/wqi7NpnA4UJ0nj5sD7A1N8gbaZw.jpg",tiles:[]},
+  lift:{hero:"https://framerusercontent.com/images/fsQxsJ7inXu53iAWMsoqU0Lfl3g.jpg",tiles:[]},
+  brook:{hero:"https://framerusercontent.com/images/XI0gQMoA3HDLemTXPkDG1gR6ZM.jpg",tiles:[]},
+  green:{hero:"https://framerusercontent.com/images/HFa5G0GHrxnYQu0fd5tDwROJhM.jpg",tiles:["https://framerusercontent.com/images/MiB4K33NU1gbTUwtlzKgvVsCkI0.jpg","https://framerusercontent.com/images/tcsMKcz5gCwO5FbJv8l4Ye9Xmw.jpg","https://framerusercontent.com/images/08naF8x5XfIlo6ma4sNjbXnT9k.jpg","https://framerusercontent.com/images/cYz2MSHK2GnIWApc5FGTn7B6474.jpg"]}
+};
+
+const REF = {
+  "google.com":["G","#4285f4"],"facebook.com":["f","#1877f2"],"m.facebook.com":["f","#1877f2"],
+  "instagram.com":["I","#0B4A9E"],"linkedin.com":["in","#0a66c2"],"nextdoor.com":["N","#0072CE"],
+  "yelp.com":["Y","#0B4A9E"],"bing.com":["B","#00809d"],"angi.com":["A","#0B4A9E"],"youtube.com":["▶","#e00"],
+  "pinterest.com":["P","#0B4A9E"]
+};
+// order = left → right in the stack. m: visitors, page views, conversion %. d: deltas for the 4 metrics. mob: mobile share.
+const EMBED = true; // product A: five sites, waits for {play} from the page
+const SITES = [
+  { key:"north", cls:"s-north", name:"Northline Plumbing", url:"northlineplumbing.com",
+    m:[15050,24923,7.7], d:[102,23,33,41], mob:.68,
+    pages:[["/plumbing",6300],["/",4800],["/summer-sale",3000],["/book-an-appointment",430],["/account",370]],
+    refs:[["google.com",3500],["facebook.com",1700],["instagram.com",1600],["linkedin.com",1500],["m.facebook.com",675]] },
+  { key:"bright", cls:"s-bright", name:"Brightwire Electric", url:"brightwire.co",
+    m:[9812,16207,5.9], d:[64,18,21,29], mob:.61,
+    pages:[["/panel-upgrades",3100],["/",2900],["/ev-chargers",2200],["/book-an-appointment",610],["/financing",290]],
+    refs:[["google.com",2800],["nextdoor.com",1100],["yelp.com",940],["facebook.com",720],["bing.com",310]] },
+  { key:"summit", cls:"s-summit", name:"Summit Roofing", url:"summitroofingco.com",
+    m:[6430,11980,4.3], d:[41,12,9,14], mob:.57,
+    pages:[["/roof-replacement",2600],["/",1900],["/storm-damage",1400],["/free-inspection",520],["/gallery",410]],
+    refs:[["google.com",2400],["angi.com",980],["facebook.com",760],["youtube.com",430],["nextdoor.com",300]] },
+  { key:"cool", cls:"s-cool", name:"Coolpoint HVAC", url:"coolpointair.com",
+    m:[21340,33615,9.2], d:[128,37,41,56], mob:.72,
+    pages:[["/ac-repair",7900],["/",5200],["/maintenance-plan",3400],["/book-an-appointment",1100],["/account",640]],
+    refs:[["google.com",6100],["facebook.com",2300],["instagram.com",1900],["yelp.com",1200],["m.facebook.com",820]] },
+  { key:"shield", cls:"s-shield", name:"Greenshield Pest Control", url:"greenshieldpest.com",
+    m:[7240,12110,6.4], d:[52,15,18,24], mob:.66,
+    pages:[["/termites",2100],["/",1800],["/mosquito-control",1300],["/book-an-appointment",480],["/plans",260]],
+    refs:[["google.com",2200],["nextdoor.com",860],["facebook.com",610],["yelp.com",400],["bing.com",180]] },
+  { key:"lift", cls:"s-lift", name:"Liftright Garage Doors", url:"liftrightdoors.com",
+    m:[5120,7940,8.8], d:[38,11,27,33], mob:.74,
+    pages:[["/spring-repair",1900],["/",1400],["/new-doors",980],["/book-an-appointment",520],["/openers",310]],
+    refs:[["google.com",2000],["yelp.com",720],["facebook.com",380],["angi.com",260],["bing.com",140]] },
+  { key:"brook", cls:"s-brook", name:"Brookside Appliance Repair", url:"brooksiderepair.com",
+    m:[4380,8210,6.1], d:[29,14,12,18], mob:.55,
+    pages:[["/washer-repair",1500],["/",1200],["/refrigerator-repair",1100],["/book-an-appointment",390],["/service-area",240]],
+    refs:[["google.com",1700],["yelp.com",610],["nextdoor.com",420],["facebook.com",300],["bing.com",160]] },
+  { key:"green", cls:"s-green", name:"Evergreen Lawn & Landscape", url:"evergreenlawn.co",
+    m:[8960,18430,3.9], d:[71,26,16,22], mob:.63,
+    pages:[["/gallery",2800],["/",2400],["/lawn-care",1900],["/free-estimate",450],["/maintenance",330]],
+    refs:[["google.com",2600],["instagram.com",1800],["facebook.com",1100],["pinterest.com",640],["nextdoor.com",380]] }
+];
+SITES.splice(0, SITES.length, ...["north","bright","cool","summit","shield"].map(k => SITES.find(s => s.key === k)));
+SITES.forEach(s => {
+  s.m[3] = Math.round(s.m[0] * s.m[2] / 100);
+  const mob = Math.round(s.m[0]*s.mob), tab = Math.round(s.m[0]*.04);
+  s.devs = [["Mobile",mob],["Desktop",s.m[0]-mob-tab],["Tablet",tab]];
+});
+
+const ALL = (() => {
+  const v = SITES.reduce((a,s)=>a+s.m[0],0), pv = SITES.reduce((a,s)=>a+s.m[1],0), jobs = SITES.reduce((a,s)=>a+s.m[3],0);
+  const wd = k => Math.round(SITES.reduce((a,s)=>a+s.m[0]*s.d[k],0)/v);
+  const merge = key => { const t={}; SITES.forEach(s=>s[key].forEach(([n,c])=>t[n]=(t[n]||0)+c));
+    return Object.entries(t).sort((a,b)=>b[1]-a[1]).slice(0,5); };
+  return { name:"All sites", m:[v,pv,+(jobs/v*100).toFixed(1),jobs], d:[0,1,2,3].map(wd), pages:merge("pages"), refs:merge("refs"), devs:merge("devs") };
+})();
+
+/* Each site gets its own structure. Every .sk wraps its content in a child so it can settle in. */
+const I = u => `<div class="img"${u ? ` style="--img:url('${u}')"` : ""}></div>`;
+const L = arr => arr.map(t=>`<span class="sk"><span>${t}</span></span>`).join("");
+const LAYOUTS = {
+  north: (s, img) => `
+    <div class="util sk"><span>Licensed & insured</span><span>Call (555) 201-4410</span></div>
+    <nav class="n-nav"><div class="logo sk"><span><i></i> Northline Plumbing</span></div>
+      <div class="links">${L(["Services","Areas","Reviews"])}</div><div class="navcta sk"><span>Book online</span></div></nav>
+    <div class="n-hero"><div class="photo sk">${I(img.hero)}</div>
+      <div class="n-copy"><h3 class="sk"><span>Same-day plumbing, done right.</span></h3>
+        <p class="sk"><span>Upfront pricing before any work starts.</span></p>
+        <div class="btns"><span class="cta sk"><span>Book online</span></span><span class="ghost sk"><span>Call now</span></span></div>
+        <div class="stars sk"><span><b>★★★★★</b> 4.9 from 1,200 Google reviews</span></div></div></div>
+    <div class="n-tiles">${["Drain cleaning","Water heaters","Leak repair"].map((t,j)=>`<div class="n-tile sk"><div class="ph">${I(img.tiles[j])}</div><span>${t}</span></div>`).join("")}</div>`,
+
+  bright: (s, img) => `
+    <nav class="b-nav"><div class="links">${L(["Panels","EV","Lighting"])}</div>
+      <div class="logo sk"><span><i></i> Brightwire</span></div><div class="navcta sk"><span>Get a quote</span></div></nav>
+    <div class="b-hero">
+      <div><span class="badge sk"><span>⚡ Same-day service</span></span>
+        <h3 class="sk"><span>Power, upgraded.</span></h3>
+        <p class="sk"><span>Panel swaps, EV chargers and rewiring by master electricians.</span></p>
+        <div class="btns"><span class="cta sk"><span>Schedule a visit</span></span><span class="ghost sk"><span>See pricing</span></span></div></div>
+      <div class="b-photo photo sk">${I(img.hero)}</div></div>
+    <div class="b-strip">${L(["Licensed & bonded","10-yr warranty","0% financing","4.9★ Google"])}</div>`,
+
+  summit: (s, img) => `
+    <nav class="m-nav"><div class="logo sk"><span><i style="background:#c9d6cc"></i> Summit Roofing Co.</span></div>
+      <div class="links">${L(["Roofs","Storm","Gallery"])}</div><div class="phone sk"><span>(555) 774-2310</span></div></nav>
+    <div class="m-head"><h3 class="sk"><span>Roofs that outlast the storm.</span></h3></div>
+    <div class="m-grid"><div class="photo sk">${I(img.hero)}</div>
+      <div class="m-form sk"><b>Free roof estimate</b><span class="field">Full name</span><span class="field">Street address</span><span class="field">Phone</span><span class="cta">Book an inspection</span></div></div>`,
+
+  cool: (s, img) => `
+    <div class="c-top"><div class="photo sk">${I(img.hero)}</div>
+      <nav class="c-nav"><div class="logo sk"><span><i></i> Coolpoint</span></div>
+        <div class="links">${L(["AC repair","Heating","Plans"])}</div><div class="navcta sk"><span>Call us</span></div></nav>
+      <div class="c-copy"><h3 class="sk"><span>Cool by 5pm. Guaranteed.</span></h3><p class="sk"><span>Same-day AC repair, open 7 days.</span></p></div>
+      <div class="c-book sk"><b>Next available</b><div class="chips"><span>1:00</span><span class="pick">2:30</span><span>4:00</span></div><span class="cta">Book a tech</span></div></div>
+    <div class="c-row"><div class="c-card sk"><span><b>$89</b>AC tune-up</span></div><div class="c-card sk"><span><b>$19/mo</b>Comfort plan</span></div><div class="c-card dark sk"><span><b>2,400+</b>Homes cooled this year</span></div></div>`,
+
+  shield: (s, img) => `
+    <nav class="g-nav"><div class="logo sk"><span><i></i> Greenshield</span></div><div class="links">${L(["Termites","Mosquitoes","Plans"])}</div><div class="navcta sk"><span>Free quote</span></div></nav>
+    <div class="g-hero"><h3 class="sk"><span>Bugs out. Guaranteed.</span></h3>
+      <p class="sk"><span>Pet-safe treatments, re-service free if they come back.</span></p>
+      <div class="zip sk"><span>Enter your ZIP</span><span class="cta">Check availability</span></div></div>
+    <div class="g-band photo sk">${I(img.hero)}<div class="g-review"><b>★★★★★</b>"Tech was on time and explained everything." — Dana R.</div></div>`,
+
+  lift: (s, img) => `
+    <div class="l-wrap"><div class="photo sk">${I(img.hero)}</div>
+      <div class="l-main">
+        <div class="l-top"><div class="logo sk"><span><i></i> Liftright</span></div><div class="links">${L(["Repair","New doors"])}</div></div>
+        <h3 class="sk"><span>Stuck door? We're 60 min away.</span></h3>
+        <div class="offer sk"><b>$99</b><span>Spring repair,<br>same day</span></div>
+        <div class="btns"><span class="cta sk"><span>Book now</span></span><span class="ghost sk"><span>(555) 902-3377</span></span></div>
+        <div class="l-trust">${L(["Lifetime springs","Open 24/7"])}</div>
+      </div></div>`,
+
+  brook: (s, img) => `
+    <div class="k-wrap">
+      <aside class="k-side"><div class="logo sk"><span><i></i> Brookside</span></div>
+        <div class="nav">${L(["Washers","Dryers","Fridges","Ovens","Pricing"])}</div>
+        <div class="phone sk"><span>(555) 418-6620</span></div></aside>
+      <div class="k-main">
+        <div><h3 class="sk"><span>Fixed today, not next week.</span></h3><p class="sk"><span>Factory-trained techs for every major brand.</span></p><span class="cta sk"><span>Book a repair</span></span></div>
+        <div class="k-photo photo sk">${I(img.hero)}</div>
+        <div class="k-apps">${L(["Washer","Dryer","Fridge","Dishwasher"])}</div>
+        <div class="k-map sk"><span>Serving 14 towns</span><i></i></div>
+      </div></div>`,
+
+  green: (s, img) => `
+    <nav class="v-nav"><div class="logo sk"><span><i></i> Evergreen</span></div><div class="links">${L(["Lawn care","Design","Gallery"])}</div><div class="navcta sk"><span>Free estimate</span></div></nav>
+    <div class="v-head"><h3 class="sk"><span>Yards worth coming home to.</span></h3><span class="ghost sk"><span>See our work →</span></span></div>
+    <div class="v-grid">${[img.hero,...img.tiles].map(u=>`<div class="ph sk">${I(u)}</div>`).join("")}</div>`
+};
+
+/* stack geometry: 8 frames, bleeding past both edges of the stage */
+const STEP = 118, FINAL = SITES.map((_,i) => 49 + i*STEP);
+const CENTER = (FINAL[0] + FINAL[FINAL.length-1]) / 2, SPREAD = 1.32;
+const EXP = FINAL.map(x => CENTER + (x - CENTER) * SPREAD);
+let K = 1, timers = [], ready = false, current = null;
+const DEF = 2;                                    // Coolpoint HVAC is the site pulled out by default
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const stack = document.getElementById("stack");
+SITES.forEach((s,i) => {
+  const slot = document.createElement("div");
+  slot.className = "slot";
+  slot.style.zIndex = SITES.length - i;            // left frames sit in front; hover never changes this
+  slot.innerHTML = `<div class="card" tabindex="0" role="button" aria-label="${s.name}: show stats">
+      <div class="chrome"><span class="grip"></span><span>${s.url}</span><span class="size">1440</span><span class="plus">+</span></div>
+      <div class="site ${s.cls}"><div class="skin"></div>${LAYOUTS[s.key](s, IMAGES[s.key])}</div>
+      <div class="edges"><i class="t"></i><i class="r"></i><i class="b"></i><i class="l"></i></div>
+    </div>`;
+  stack.appendChild(slot);
+  const card = slot.querySelector(".card");
+  const go = () => ready && setActive(i);
+  card.addEventListener("mouseenter", go);
+  card.addEventListener("focus", go);
+  card.addEventListener("click", e => { e.stopPropagation(); go(); });
+  card.addEventListener("blur", () => ready && setActive(DEF));
+});
+const slots = [...stack.children];
+stack.addEventListener("mouseleave", () => ready && setActive(DEF));
+document.addEventListener("click", () => ready && current !== DEF && setActive(DEF));
+
+/* ---- scale stage to viewport ---- */
+const frame = document.getElementById("frame"), stage = document.getElementById("stage");
+function fit(){
+  const fw=document.documentElement.clientWidth, fh=document.documentElement.clientHeight, k=Math.min(fw/1010, fh/980);
+  stage.style.transform = `translate(${(fw-1010*k)/2}px,${(fh-980*k)/2}px) scale(${k})`;
+  frame.style.width = fw + "px"; frame.style.height = fh + "px";
+}
+addEventListener("resize", fit); fit();
+
+/* ---- dashboard ---- */
+const fmtK = n => n >= 1000 ? (n/1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/,"") + "K" : String(n);
+const fmtInt = n => Math.round(n).toLocaleString("en-US");
+let tweenId = 0, shown = [0,0,0,0];
+function tweenMetrics(from, to, dur){
+  const id = ++tweenId, t0 = performance.now();
+  const els = [0,1,2].map(i => document.getElementById("m"+i));
+  const step = now => {
+    if (id !== tweenId) return;
+    const p = dur ? Math.min(1,(now - t0)/dur) : 1, e = 1 - Math.pow(1-p,4);
+    const v = k => from[k] + (to[k]-from[k])*e;
+    els[0].textContent = fmtInt(v(0)); els[1].textContent = fmtInt(v(1));
+    els[2].textContent = v(2).toFixed(1) + "%";
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function renderList(el, rows, isRef){
+  const max = rows[0][1];
+  if (el.children.length !== rows.length) el.innerHTML = rows.map(() => `<div class="row"><span class="bar"></span><span class="lbl"></span><span class="val"></span></div>`).join("");
+  [...el.children].forEach((row, j) => {
+    const [label, v] = rows[j];
+    row.querySelector(".bar").style.width = Math.max(v/max*100, 28) + "%";
+    row.classList.add("swap");
+    setTimeout(() => {
+      const f = REF[label];
+      row.querySelector(".lbl").innerHTML = (isRef && f ? `<span class="fav" style="background:${f[1]}">${f[0]}</span>` : "") + label;
+      row.querySelector(".val").textContent = fmtK(v);
+      row.classList.remove("swap");
+    }, reduce ? 0 : 140);
+  });
+}
+function show(data){
+  [0,1,2].forEach(k => document.getElementById("d"+k).textContent = "+" + data.d[k] + "%");
+  tweenMetrics(shown, data.m, reduce ? 0 : 550); shown = data.m.slice();
+  renderList(document.getElementById("pages"), data.pages, false);
+  renderList(document.getElementById("refs"), data.refs, true);
+  renderList(document.getElementById("devs"), data.devs, false);
+}
+function setActive(i){
+  if (i === current) return;
+  current = i;
+  document.body.classList.toggle("hovering", i !== null);
+  slots.forEach((s,j) => s.classList.toggle("active", j === i));
+  show(i === null ? ALL : SITES[i]);
+}
+
+/* ---- timeline (ms at normal speed) ----
+   0–1100     frames appear spread out; label bars + glowing borders trace in
+   500–1150   skeleton blocks draw in on a blueprint grid
+   1050–2300  pages paint, blocks wipe to real content
+   2050–2700  frames ease together and hug; glow fades
+   2650       stats rise, oversized and bleeding past the frame         */
+const T = { trace:0, lay:[500,1150], fill:[1050,2300], hug:[2050,650], stats:2950, stagger:55 };
+function at(ms, fn){ timers.push(setTimeout(fn, ms)); }
+function play(){
+  timers.forEach(clearTimeout); timers = []; ready = false; tweenId++; current = null;
+  document.body.classList.add("resetting");
+  document.body.classList.remove("hovering","ready");
+  const dash = document.getElementById("dash"); dash.classList.remove("show");
+  shown = [0,0,0,0]; [0,1,2].forEach(k => document.getElementById("m"+k).textContent = k===2 ? "0%" : "0");
+  slots.forEach(s => { s.getAnimations().forEach(a => a.cancel()); s.classList.remove("active"); s.firstElementChild.classList.remove("trace"); });
+  document.querySelectorAll(".sk").forEach(e => e.classList.remove("on","lay"));
+  document.querySelectorAll(".site").forEach(e => e.classList.remove("painted"));
+  slots.forEach(s => { s.style.opacity = "0"; });
+  void document.body.offsetWidth;                   // commit the skeleton state before anything animates
+  document.body.classList.remove("resetting");
+
+  if (reduce){
+    slots.forEach((s,i) => { s.style.opacity = 1; s.style.transform = `translateX(${FINAL[i]}px)`; s.firstElementChild.classList.add("trace"); });
+    document.querySelectorAll(".sk").forEach(e => e.classList.add("lay","on"));
+    document.querySelectorAll(".site").forEach(e => e.classList.add("painted"));
+    dash.classList.add("show"); ready = true; document.body.classList.add("ready"); setActive(DEF); return;
+  }
+
+  const ms = x => x * K;
+  slots.forEach((slot, i) => {
+    slot.style.transform = "";
+    const d = i * T.stagger;
+    const open = `translate(${EXP[i]}px,-18px) scale(.94)`, shut = `translate(${FINAL[i]}px,0) scale(1)`;
+    slot.animate([{opacity:0, transform:`translate(${EXP[i]}px,8px) scale(.92)`},{opacity:1, transform:open}],
+      {duration:ms(600), delay:ms(d), fill:"both", easing:"cubic-bezier(.16,1,.3,1)"});
+    slot.animate([{transform:open},{transform:shut}],
+      {duration:ms(T.hug[1]), delay:ms(T.hug[0] + i*20), fill:"forwards", easing:"cubic-bezier(.34,1.25,.42,1)"});
+    at(ms(T.trace + d + 60), () => slot.firstElementChild.classList.add("trace"));
+
+    const site = slot.querySelector(".site");
+    const blocks = [...slot.querySelectorAll(".sk")], n = blocks.length;
+    blocks.forEach((b, j) => {
+      at(ms(T.lay[0] + d + (j/n) * (T.lay[1] - T.lay[0] - 120)), () => b.classList.add("lay"));
+      const p = j/n, eased = p*p*(3-2*p);
+      at(ms(T.fill[0] + 120 + d + eased * (T.fill[1] - T.fill[0] - 500)), () => b.classList.add("on"));
+    });
+    at(ms(T.fill[0] + d), () => site.classList.add("painted"));
+  });
+  at(ms(T.hug[0] + T.hug[1]), () => document.body.classList.add("ready"));
+  at(ms(T.stats), () => { dash.classList.add("show"); ready = true; setActive(DEF); });
+  at(ms(T.stats) + 1200, () => parent.postMessage({ avocaAnimDone: true }, "*"));
+}
+// edge-trace transitions scale with slow-mo too
+function syncSpeed(){ document.querySelectorAll(".edges i").forEach((e,i) => {
+  e.style.transitionDuration = (.32*K)+"s"; e.style.transitionDelay = ((i%4)*.26*K)+"s"; }); }
+
+document.getElementById("replay").addEventListener("click", e => { e.stopPropagation(); play(); });
+document.querySelectorAll(".spd").forEach(b => b.addEventListener("click", e => {
+  e.stopPropagation(); K = parseFloat(b.dataset.k); syncSpeed();
+  document.querySelectorAll(".spd").forEach(x => x.setAttribute("aria-pressed", x === b));
+  play();
+}));
+syncSpeed();
+// ?hold → build up to the skeleton frame, freeze there, and continue when the page sends {avocaPlay:true}
+(() => {
+  const hold = /[?&]hold\b/.test(location.search);
+  const _st = window.setTimeout.bind(window), _ct = window.clearTimeout.bind(window);
+  const jobs = new Map(); let nid = 1, paused = false;
+  window.setTimeout = (fn, ms = 0) => { const i = nid++, j = { fn, due: performance.now() + ms };
+    j.h = paused ? null : _st(() => { jobs.delete(i); fn(); }, ms); jobs.set(i, j); return i; };
+  window.clearTimeout = (i) => { const j = jobs.get(i); if (j) { _ct(j.h); jobs.delete(i); } };
+  const freeze = () => { paused = true; const now = performance.now();
+    jobs.forEach((j) => { _ct(j.h); j.rem = Math.max(0, j.due - now); }); document.getAnimations().forEach((a) => a.pause()); };
+  const thaw = () => { if (!paused) return; paused = false; const now = performance.now();
+    jobs.forEach((j, i) => { j.due = now + j.rem; j.h = _st(() => { jobs.delete(i); j.fn(); }, j.rem); }); document.getAnimations().forEach((a) => a.play()); };
+  addEventListener("message", (e) => { if (e.data && e.data.avocaPlay) thaw(); });
+  // product A: stay blank until the page's dots have opened into frames, then build; {reset} blanks it again
+  function blank(){ timers.forEach(clearTimeout); timers = []; ready = false; tweenId++; current = null;
+    document.body.classList.add("resetting"); document.body.classList.remove("hovering","ready");
+    document.getElementById("dash").classList.remove("show");
+    slots.forEach(s => { s.getAnimations().forEach(a => a.cancel()); s.classList.remove("active"); s.style.opacity = "0"; s.firstElementChild.classList.remove("trace"); });
+    document.querySelectorAll(".sk").forEach(e => e.classList.remove("on","lay")); document.querySelectorAll(".site").forEach(e => e.classList.remove("painted"));
+    void document.body.offsetWidth; document.body.classList.remove("resetting"); }
+  blank();
+  addEventListener("message", (e) => { if (!e.data) return; if (e.data.play) play(); if (e.data.reset) blank(); });
+  parent.postMessage({ statsReady: true }, "*");
+})();
+</script>
+</body>
+</html>

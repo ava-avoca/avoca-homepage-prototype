@@ -173,47 +173,26 @@ body[data-prod="a"] #sys, body[data-prod="b"] #sys, body[data-prod="c"] #sys { v
 .c-hud.r i { width: 6px; height: 6px; background: var(--blue); }
 .pd-city.on .c-hud { opacity: 1; transform: none; }
 
-/* ---------- A: one product (opening: dots → five real sites → Analytics box) ---------- */
+/* ---------- A: one product (opening: dots → frames → the retro "AI sites → live stats" build) ---------- */
 body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA { position: absolute; inset: 0; --grey: #d9d7d2; }
-/* the box forms around the sites once the dots have opened into them; the Analytics panel sits inside its lower half */
-.pdA .deck { position: absolute; inset: 0; overflow: hidden; isolation: isolate; border: 1px solid transparent; background: rgba(235, 232, 226, 0);
+/* the grey box forms around everything once the dots have opened into frames */
+.pdA .deck { position: absolute; inset: 0; overflow: hidden; isolation: isolate; border: 1px solid transparent; background: rgba(233, 230, 225, 0);
   transition: background .5s ease, border-color .5s ease; }
-.pdA.live .deck { background: #ebe8e2; border-color: rgba(13, 32, 79, .12); transition: background .8s ease 1.5s, border-color .8s ease 1.5s; }
-.pdA .ana { position: absolute; left: 32px; top: 404px; width: 656px; height: 316px; background: #f8f6f2; opacity: 0; transform: translateY(16px); transition: opacity .4s ease, transform .5s var(--e); }
-.pdA.live .ana { opacity: 1; transform: none; transition: opacity .7s ease 1.8s, transform 1s var(--e) 1.8s; }
-.pdA .dw { position: absolute; width: 0; height: 0; will-change: transform; outline: none; }
-/* each frame: a dot until live, then it slants (skewY, like the original Framer stack) and opens into a 440×300 site */
-.pdA .site { position: absolute; left: 0; top: 0; width: 16px; height: 16px; background: var(--grey); overflow: hidden; cursor: pointer;
+.pdA.live .deck { background: #e9e6e1; border-color: rgba(13, 32, 79, .12); transition: background .8s ease .9s, border-color .8s ease .9s; }
+.pdA .dw { position: absolute; width: 0; height: 0; will-change: transform; }
+/* a dot until live, then it slants (skewY 27°, same as the frames it hands off to) and opens to the frame's size */
+.pdA .site { position: absolute; left: 0; top: 0; width: 16px; height: 16px; background: var(--grey);
   transform: translate(-50%, -50%) skewY(0deg);
-  transition: transform .5s var(--io) calc(var(--i) * 40ms), width .9s var(--e) calc(var(--i) * 40ms), height .9s var(--e) calc(var(--i) * 40ms), background .5s ease, filter .5s var(--e); }
-.pdA.live .site { width: calc(440px * var(--s)); height: calc(300px * var(--s)); background: #eef2fb; box-shadow: 0 0 0 1px rgba(13, 32, 79, .12), 0 24px 40px -28px rgba(13, 32, 79, .45);
+  transition: transform .5s var(--io) calc(var(--i) * 40ms), width .8s var(--e) calc(var(--i) * 40ms), height .8s var(--e) calc(var(--i) * 40ms), background .4s ease, opacity .3s ease; }
+.pdA.live .site { width: 295px; height: 201px; background: #eef2fb; box-shadow: 0 14px 30px -20px rgba(40, 40, 40, .35);
   transform: translate(-50%, -50%) skewY(27deg);
-  transition: transform .6s var(--io) calc(var(--i) * 70ms), width 1s var(--e) calc(.35s + var(--i) * 70ms), height 1s var(--e) calc(.35s + var(--i) * 70ms), background .6s ease calc(1s + var(--i) * 70ms), filter .5s var(--e); }
-.pdA iframe { position: absolute; left: 0; top: 0; width: 440px; height: 300px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; background: transparent; opacity: 0; transition: opacity .3s ease; }
-.pdA.live iframe { opacity: 1; transition-delay: calc(1.05s + var(--i) * 70ms); }
-/* hover: the site turns toward you and lifts; the rest go grey */
-.pdA.live .dw.act .site { transform: translate(-50%, calc(-50% - 26px)) skewY(27deg); box-shadow: 0 0 0 3px rgba(0, 114, 206, .45), 0 30px 50px -30px rgba(13, 32, 79, .5); transition: transform .6s cubic-bezier(.34, 1.25, .42, 1), filter .5s var(--e), width 1s var(--e) calc(.35s + var(--i) * 70ms), height 1s var(--e) calc(.35s + var(--i) * 70ms); }
-.pdA.live .dw:not(.act) .site { filter: grayscale(1) contrast(.9) brightness(1.06); }
-.pdA .dw:focus-visible .site { outline: 2px solid var(--blue); outline-offset: 3px; }
-/* the constant: product chip + Analytics box */
-.pdA .chip { position: absolute; left: 24px; top: 24px; height: 38px; display: inline-flex; align-items: center; gap: 8px; padding: 0 13px; background: #eee8de; font-size: 18px; font-weight: 500; color: var(--navy); }
-.pdA .chip i { width: 18px; height: 18px; display: grid; } .pdA .chip svg { width: 18px; height: 18px; }
-.pdA .box { position: absolute; left: 24px; top: 80px; width: 608px; height: 212px; border: 1px solid rgba(13, 32, 79, .28); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr; }
-.pdA .bh { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 0; font-size: 13px; font-weight: 500; }
-.pdA .bh .url { animation: pd-up .5s var(--e) both; }
-.pdA .m { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 18px 16px; }
-.pdA .m + .m { border-left: 1px solid rgba(13, 32, 79, .12); }
-.pdA .m b { font-weight: 400; font-size: 34px; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
-.pdA .m em { font-style: normal; font-size: 12px; color: var(--blue); opacity: 0; }
-.pdA.live .m em { opacity: 1; animation: pd-up .5s var(--e) both; animation-delay: var(--emd, 0s); }
-.po { display: inline-flex; -webkit-mask-image: linear-gradient(transparent 0, #000 18%, #000 82%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 18%, #000 82%, transparent 100%); padding: .2em 0; margin: -.2em 0; }
-.po-d { display: inline-block; height: 1.2em; clip-path: inset(0 -.3em); line-height: 1.2; }
-.po-s { display: block; translate: 0 calc(var(--to) * -1.2em); }
-.po-s > span { display: block; height: 1.2em; }
-.po-c { line-height: 1.2; }
-.pdA.live .po-s { animation: po-roll 1.25s cubic-bezier(.22, 1, .36, 1) both; animation-delay: var(--dl); }
-@keyframes po-roll { from { translate: 0 calc(var(--from) * -1.2em); } }
+  transition: transform .5s var(--io) calc(var(--i) * 55ms), width .8s var(--e) calc(.3s + var(--i) * 55ms), height .8s var(--e) calc(.3s + var(--i) * 55ms), background .5s ease .5s; }
+.pdA.hand .site { opacity: 0; transition: opacity .5s ease .25s; }
+/* the real build lives in this frame; it is blank until handed the {play} */
+.pdA .stats { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; visibility: hidden; }
+.pdA.hand .stats { visibility: visible; z-index: 20; }
+.pdA.hand .dw { pointer-events: none; }
 
 /* ---------- B: Layers ---------- */
 .pdB { isolation: isolate; }

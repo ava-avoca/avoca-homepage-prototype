@@ -185,65 +185,30 @@
 
   /* ---------------- A: one product, opening animation ----------------
    * Scrolling in: five dots rise with parallax (centre leads, edges lag) and land on one line.
-   * Pinned on "Drive More Traffic": the dots tilt into five real customer sites (product/site.html, the old
-   * "AI sites" mockups with photos), each skeleton-loads, and the Analytics box (the constant for every
-   * later pillar) rolls up its numbers. Hover a site to pull it forward and load its own metrics. */
-  const LINE = 228; // the horizontal line the dots land on (canvas px)
-  // order = left → right; left frames sit in front. m: visitors, page views, conversion %. d: deltas.
-  const SITES = [
-    { k: "north", url: "northlineplumbing.com", x: 110, s: .5, m: [15050, 24923, 7.7], d: [102, 23, 33] },
-    { k: "bright", url: "brightwire.co", x: 235, s: .5, m: [9812, 16207, 5.9], d: [64, 18, 21] },
-    { k: "cool", url: "coolpointair.com", x: 360, s: .5, m: [21340, 33615, 9.2], d: [128, 37, 41] },
-    { k: "summit", url: "summitroofingco.com", x: 485, s: .5, m: [6430, 11980, 4.3], d: [41, 12, 9] },
-    { k: "shield", url: "greenshieldpest.com", x: 610, s: .5, m: [7240, 12110, 6.4], d: [52, 15, 18] },
-  ];
-  const DEF = 2; // Coolpoint (centre) is pulled forward by default
+   * Pinned on "Drive More Traffic": the dots slant open into five frames exactly where the retro "AI sites → live stats"
+   * animation (product/sites-stats.html, from features/tab1) first shows its frames, then hand off to it: frames trace
+   * in, skeleton → real sites, the stack hugs together, the stats panel rises, hover a site to load its stats.
+   * The grey box forms around it all once the frames are open. */
+  // frame centres = sites-stats.html's spread-out positions (stage 1010×980 fit into the 720×752 box, k = .713)
+  const LINE = 264;
+  const SITES = [138, 249, 360, 471, 583].map((x) => ({ x }));
   const DOT_FROM = [520, 470, 420, 470, 520]; // how far below the line each dot starts
   const DOT_POW = [1, 1.35, 1.8, 1.35, 1];    // parallax: higher = arrives sooner
-
-  function Odo({ text, delay }) { // slot-machine roll, same feel as the results section; never starts from 0
-    let k = 0;
-    return html`<span class="po" aria-label=${text} style=${{ "--dl": delay + "ms" }}>${[...text].map((ch) => {
-      if (!/\d/.test(ch)) return html`<span class="po-c">${ch}</span>`;
-      const dg = +ch, to = dg + 10, from = to - (2 + ((k++ * 3 + dg) % 4));
-      return html`<span class="po-d"><span class="po-s" style=${{ "--from": from, "--to": to }}>${[...Array(20)].map((_, n) => html`<span>${n % 10}</span>`)}</span></span>`;
-    })}</span>`;
-  }
-  const BOLT = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg>';
-  const fmt = (n) => Math.round(n).toLocaleString("en-US");
+  const HANDOFF = 1000;                        // ms after pinning: the real frames take over
 
   function VSites({ live }) {
-    const [act, setAct] = useState(DEF);
-    const [rolls, setRolls] = useState(0); // bumps on hover so the numbers re-roll
-    const frames = useRef([]), ready = useRef(new Set()), liveRef = useRef(live);
+    const frame = useRef(null), liveRef = useRef(live), [hand, setHand] = useState(false);
     liveRef.current = live;
-    const send = (i, msg) => { const f = frames.current[i]; f && f.contentWindow && f.contentWindow.postMessage(msg, "*"); };
+    const send = (msg) => { const f = frame.current; f && f.contentWindow && f.contentWindow.postMessage(msg, "*"); };
     useEffect(() => {
-      SITES.forEach((_, i) => send(i, live ? { build: true, delay: 1150 + i * 90 } : { reset: true }));
-      if (!live) { setAct(DEF); setRolls(0); }
+      if (!live) { setHand(false); send({ reset: true }); return; }
+      const t = setTimeout(() => { send({ play: true }); setHand(true); }, HANDOFF);
+      return () => clearTimeout(t);
     }, [live]);
-    useEffect(() => { // a frame that loads after we went live builds straight away
-      const on = (e) => { if (!e.data || !e.data.siteReady) return; const i = SITES.findIndex((s) => s.k === e.data.siteReady);
-        if (i >= 0 && liveRef.current) send(i, { build: true, delay: 300 }); };
-      addEventListener("message", on); return () => removeEventListener("message", on);
-    }, []);
-    const pick = (i) => { if (!live || i === act) return; setAct(i); setRolls((r) => r + 1); };
-    const S = SITES[act], delay = rolls ? 0 : 2700;
-    return html`<div class=${"pdA" + (live ? " live" : "")} onMouseLeave=${() => pick(DEF)}>
-      <div class="deck" aria-label="Customer sites">
-      ${SITES.map((s, i) => html`<div class=${"dw" + (live && i === act ? " act" : "")} data-i=${i} style=${{ left: s.x + "px", top: LINE + "px", zIndex: live && i === act ? 20 : 10 - i }}
-          onMouseEnter=${() => pick(i)} onFocus=${() => pick(i)} tabIndex=${live ? 0 : -1} aria-label=${s.url + ": show stats"}>
-        <div class="site" style=${{ "--i": i, "--s": s.s }}>
-          <iframe ref=${(el) => (frames.current[i] = el)} src=${"product/site.html?k=" + s.k} title=${s.url} tabIndex="-1" loading="eager" aria-hidden="true"></iframe>
-        </div></div>`)}
-      </div>
-      <div class="ana">
-      <span class="chip"><i dangerouslySetInnerHTML=${{ __html: BOLT }}></i>Analytics</span>
-      <div class="box">
-        <div class="bh"><span class="url" key=${"u" + rolls}>${S.url}</span><span class="pd-lab">Last 30 days</span></div>
-        ${[["Visitors", fmt(S.m[0]), S.d[0]], ["Page views", fmt(S.m[1]), S.d[1]], ["Conversion", S.m[2].toFixed(1) + "%", S.d[2]]].map(([l, v, dl], k) => html`<div class="m" key=${l + rolls}>
-          <span class="pd-lab">${l}</span><b><${Odo} text=${v} delay=${delay + k * 60} /></b><em style=${{ "--emd": (rolls ? .9 : 3.6) + "s" }}>+${dl}%</em></div>`)}
-      </div>
+    return html`<div class=${"pdA" + (live ? " live" : "") + (hand ? " hand" : "")}>
+      <div class="deck">
+        ${SITES.map((s, i) => html`<div class="dw" data-i=${i} style=${{ left: s.x + "px", top: LINE + "px", zIndex: 10 - i }}><div class="site" style=${{ "--i": i }}></div></div>`)}
+        <iframe class="stats" ref=${frame} src="product/sites-stats.html" title="Customer sites and their live stats" loading="eager"></iframe>
       </div>
     </div>`;
   }
