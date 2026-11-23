@@ -9,8 +9,13 @@
   /* sits inside the blueprint rails, same content width as the stories/footer sections (rails minus 69px a side) */
   --ib-w: min(1350px, calc(min(1488px, 100vw - 48px) - 138px));
   --ib-unit: calc((var(--ib-w) - (var(--ib-cols) - 1) * var(--ib-gap)) / var(--ib-cols));
-  background: var(--cream); color: var(--navy); padding: 144px 0 160px; }
-.v3-bento .ic-head { margin-bottom: 72px; }
+  background: var(--cream); color: var(--navy); padding: 144px 0 160px; border-bottom: 1px solid var(--rule); }
+.v3-bento .ic-head { margin-bottom: 56px; }
+/* industries ticker above the photos: grid width, no rules, soft fade at both ends */
+#industriesB .ib-ticker { position: relative; top: auto; left: auto; transform: none; width: var(--ib-w); height: 56px; margin: 0 auto 32px; border: 0; background: transparent;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%);
+          mask-image: linear-gradient(to right, transparent 0, #000 18%, #000 82%, transparent 100%); }
+@media (max-width: 640px) { .v3-bento .ic-head { margin-bottom: 40px; } .v3-bento .ib-ticker { height: 48px; margin-bottom: 20px; } }
 /* same as the other section H2s (.st-head h2 / .cta h2): 48px token, medium, -.02em; one line */
 .v3-bento .ic-head h2 { margin: 0 0 24px; font-size: min(var(--fs-h2), 7.4vw); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
 
