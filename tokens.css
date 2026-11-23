@@ -26,7 +26,7 @@
   --earth-taupe: #a2937e;
 
   /* ---------- Color: grounds ---------- */
-  --cream: #f5f2ed;         /* light text on navy, cards */
+  --cream: #f8f6f2;         /* page ground (was #f5f2ed until 2026-11-23); also light text on navy, cards */
   --cream-2: #f8f6f2;       /* page ground */
   --tile: #efe8dc;          /* parchment tiles / muted panels */
   --white: #ffffff;
