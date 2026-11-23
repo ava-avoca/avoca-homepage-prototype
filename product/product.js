@@ -197,7 +197,7 @@
     open: [138, 249, 360, 471, 583].map((x) => [x, LINE]),          // sites-stats.html's spread-out frames
     hug: [192, 276, 360, 444, 528].map((x) => [x, 308]),            // …and where they end up hugged together
     leads: [[168, 120], [312, 120], [408, 120], [504, 120], [600, 120]],
-    call: [[360, 120], [178, 120], [474, 120], [546, 120], [600, 120]],
+    call: [[360, 140], [178, 140], [474, 140], [546, 140], [600, 140]],
   };
   const SITES = P.open.map(([x]) => ({ x }));
   const DOT_FROM = [520, 470, 420, 470, 520]; // how far below the line each dot starts
@@ -221,12 +221,12 @@
     { cls: "gone", html: "" },
   ];
   const PEOPLE = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg>';
-  const LOG = [ // caller, reason, duration, outcome [label, kind]
-    ["Alejandro A.", "AC not cooling", "2:14", ["Booked · $640", "ok"]],
-    ["Marcus T.", "Water heater leak", "3:02", ["Booked · $1,180", "ok"]],
-    ["Priya S.", "Warranty question", "1:12", ["Answered", "mut"]],
-    ["Tom B.", "Billing dispute", "4:40", ["To Mike · human", "hu"]],
-    ["Lena O.", "Maintenance plan", "2:51", ["Booked · $189", "ok"]],
+  const LOG = [ // high level: who, and what happened
+    ["Alejandro A.", ["Booked", "ok"]],
+    ["Marcus T.", ["Booked", "ok"]],
+    ["Priya S.", ["Answered", "mut"]],
+    ["Tom B.", ["Human", "hu"]],
+    ["Lena O.", ["Booked", "ok"]],
   ];
   const BOLT = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg>';
 
@@ -266,8 +266,8 @@
         <path d="M360 304 V346" pathLength="1" style=${{ "--d": "1500ms" }} />
       </svg>
       <span class="oc"><i dangerouslySetInnerHTML=${{ __html: BOLT }}></i>30s outreach</span>
-      <div class="who2"><b>Alejandro A.</b><small><i></i>On call · Avoca answering</small></div>
-      <svg class="wires2" viewBox="0 0 720 752" aria-hidden="true"><path d="M360 170 V182" pathLength="1" style=${{ "--d": "700ms" }} /><path d="M360 288 V346" pathLength="1" style=${{ "--d": "1250ms" }} /></svg>
+      <div class="who2"><b>Alejandro A.</b><small><i></i>On call</small></div>
+      <svg class="wires2" viewBox="0 0 720 752" aria-hidden="true"><path d="M360 190 V216" pathLength="1" style=${{ "--d": "700ms" }} /><path d="M360 330 V400" pathLength="1" style=${{ "--d": "1250ms" }} /></svg>
       <div class="core">
         <div class="blob"><svg viewBox="0 0 206 116"><path d="M58 0 C80 0 96 12 108 20 L168 20 A38 38 0 0 1 168 96 L108 96 C96 104 80 116 58 116 A58 58 0 0 1 58 0 Z" /></svg><i dangerouslySetInnerHTML=${{ __html: PEOPLE }}></i></div>
         <span class="orb"><img src="assets/logo-icon.svg" alt="" /></span>
@@ -281,9 +281,9 @@
           <p class="bub in" style=${{ "--d": "3600ms" }}>You’re booked for Thursday at 9 AM ✓</p>
         </div>
         <div class="lg">
-          <div class="lh"><b>Call log</b><span>Today · 128 calls answered</span></div>
-          ${LOG.map(([n, r, t, [o, k]], j) => html`<div class=${"lr" + (j === 0 ? " now" : "")} style=${{ "--d": 1500 + j * 110 + "ms" }}>
-            <span class="lav">${n.split(" ").map((w) => w[0]).join("")}</span><span class="lnm"><b>${n}</b><small>${r}</small></span><span class="ldu">${t}</span>
+          <div class="lh"><b>Call log</b></div>
+          ${LOG.map(([n, [o, k]], j) => html`<div class=${"lr" + (j === 0 ? " now" : "")} style=${{ "--d": 1500 + j * 110 + "ms" }}>
+            <span class="lav">${n.split(" ").map((w) => w[0]).join("")}</span><span class="lnm"><b>${n}</b></span>
             <span class=${"lo " + k}>${j === 0 ? html`<em class="lv"><i></i>Live</em>` : null}${k === "hu" ? html`<i class="hi" dangerouslySetInnerHTML=${{ __html: PEOPLE }}></i>` : null}<em class="lf">${o}</em></span></div>`)}
         </div>
       </div>

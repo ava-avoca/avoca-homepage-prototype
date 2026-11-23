@@ -254,7 +254,7 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA .site.cl.bt.end { background: #e5484d; color: #fff; }
 .pdA .site.cl.gone { opacity: 0; width: 16px; height: 16px; }
 .pdA .site.cl > * { animation: pd-pop .45s var(--e) both; animation-delay: .65s; }
-.pdA .who2 { position: absolute; left: 232px; top: 98px; display: flex; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s ease, transform .3s ease; }
+.pdA .who2 { position: absolute; left: 232px; top: 118px; display: flex; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s ease, transform .3s ease; }
 .pdA .who2 b { font-size: 19px; font-weight: 500; letter-spacing: -.01em; }
 .pdA .who2 small { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(13, 32, 79, .6); }
 .pdA .who2 small i { width: 7px; height: 7px; border-radius: 50%; background: #34c759; animation: pd-blink 1.4s steps(1) infinite; }
@@ -263,7 +263,7 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA .wires2 path { fill: none; stroke: rgba(13, 32, 79, .3); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s ease; }
 .pdA.s2 .wires2 path { animation: pd-route .4s var(--e) forwards; animation-delay: var(--d); }
 /* the Avoca core, with the Human in the Loop blob growing out of it */
-.pdA .core { position: absolute; left: 302px; top: 177px; width: 206px; height: 116px; opacity: 0; transform: scale(.6); transform-origin: 58px 58px; pointer-events: none; transition: opacity .25s ease, transform .35s ease; }
+.pdA .core { position: absolute; left: 302px; top: 214px; width: 206px; height: 116px; opacity: 0; transform: scale(.6); transform-origin: 58px 58px; pointer-events: none; transition: opacity .25s ease, transform .35s ease; }
 .pdA.s2 .core { opacity: 1; transform: none; transition: opacity .35s ease .95s, transform .7s cubic-bezier(.34, 1.4, .5, 1) .95s; }
 .pdA .blob { position: absolute; left: 0; top: 0; width: 206px; height: 116px; clip-path: inset(0 90px 0 0 round 58px); transition: clip-path .3s ease; } /* a clean circle until the blob grows */
 .pdA.s2 .blob { clip-path: inset(0 0 0 0 round 58px); transition: clip-path .6s cubic-bezier(.34, 1.2, .5, 1) 2s; }
@@ -275,24 +275,24 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA .orb img { width: 44px; height: 44px; filter: brightness(0) invert(1); }
 .pdA.s2 .orb img { animation: pa-spin 6s linear infinite; }
 @keyframes pa-spin { to { transform: rotate(360deg); } }
-.pdA .hitl { position: absolute; left: 524px; top: 212px; display: flex; flex-direction: column; gap: 3px; opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s ease, transform .3s ease; }
+.pdA .hitl { position: absolute; left: 524px; top: 249px; display: flex; flex-direction: column; gap: 3px; opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s ease, transform .3s ease; }
 .pdA .hitl b { font-size: 19px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; }
 .pdA .hitl small { font-size: 14px; color: rgba(13, 32, 79, .6); white-space: nowrap; }
 .pdA.s2 .hitl { opacity: 1; transform: none; transition: opacity .5s ease 2.35s, transform .6s var(--e) 2.35s; }
 /* the output panel becomes the call log */
-.pdA.s2 .msgs { opacity: 1; top: 346px; height: 406px; }
+.pdA.s2 .msgs { opacity: 1; top: 400px; height: 352px; } /* call log sits lower than the messages panel: more room for the call + core above */
 .pdA .lg { position: absolute; left: 14px; right: 14px; top: 14px; bottom: 0; background: #f6f6f6; border: 1px solid #e3e3e3; border-bottom: 0; opacity: 0; font-family: var(--font-sans); transition: opacity .25s ease; }
 .pdA.s2 .lg { opacity: 1; transition: opacity .4s ease .3s; }
 .pdA .lh { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 20px; border-bottom: 1px solid #e6e6e6; }
 .pdA .lh b { font-size: 17px; font-weight: 500; } .pdA .lh span { font-size: 13px; color: rgba(13, 32, 79, .55); }
-.pdA .lr { position: relative; display: grid; grid-template-columns: 40px 1fr 56px 150px; align-items: center; column-gap: 12px; height: 66px; padding: 0 20px; border-bottom: 1px solid #ececec; opacity: 0; }
+.pdA .lr { position: relative; display: grid; grid-template-columns: 40px 1fr 120px; align-items: center; column-gap: 12px; height: 66px; padding: 0 20px; border-bottom: 1px solid #ececec; opacity: 0; }
 .pdA.s2 .lr { animation: pd-up .5s var(--e) both; animation-delay: var(--d); opacity: 1; }
 .pdA .lr.now { background: #fff; box-shadow: inset 3px 0 0 var(--blue); }
 .pdA .lav { width: 36px; height: 36px; border-radius: 50%; background: #e2e0dc; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: rgba(13, 32, 79, .7); }
 .pdA .lr.now .lav { background: #d8d4cc url(../assets/av3.webp) center / 112% no-repeat; color: transparent; }
 .pdA .lnm { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .pdA .lnm b { font-size: 16px; font-weight: 500; } .pdA .lnm small { font-size: 13px; color: rgba(13, 32, 79, .55); }
 .pdA .ldu { font-size: 14px; color: rgba(13, 32, 79, .6); font-variant-numeric: tabular-nums; }
-.pdA .lo { position: relative; justify-self: end; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; font-size: 13px; font-weight: 600; border-radius: 2px; white-space: nowrap; }
+.pdA .lo { position: relative; justify-self: end; min-width: 96px; justify-content: center; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; font-size: 13px; font-weight: 600; border-radius: 2px; white-space: nowrap; }
 .pdA .lo em { font-style: normal; }
 .pdA .lo.ok { background: #e2f2e2; color: #1a7f37; } .pdA .lo.mut { background: #ebebeb; color: #555; } .pdA .lo.hu { background: #e4e9f4; color: var(--navy); }
 .pdA .lo .hi, .pdA .lo .hi svg { width: 15px; height: 15px; display: block; }
