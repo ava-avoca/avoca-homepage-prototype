@@ -266,8 +266,8 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 /* the Avoca core, with the Human in the Loop blob growing out of it */
 .pdA .core { position: absolute; left: 302px; top: 177px; width: 206px; height: 116px; opacity: 0; transform: scale(.6); transform-origin: 58px 58px; pointer-events: none; }
 .pdA.s2 .core { opacity: 1; transform: none; transition: opacity .35s ease .95s, transform .7s cubic-bezier(.34, 1.4, .5, 1) .95s; }
-.pdA .blob { position: absolute; left: 0; top: 0; width: 116px; height: 116px; overflow: hidden; }
-.pdA.s2 .blob { width: 206px; transition: width .6s cubic-bezier(.34, 1.25, .5, 1) 2s; }
+.pdA .blob { position: absolute; left: 0; top: 0; width: 206px; height: 116px; clip-path: inset(0 90px 0 0 round 58px); } /* a clean circle until the blob grows */
+.pdA.s2 .blob { clip-path: inset(0 0 0 0 round 58px); transition: clip-path .6s cubic-bezier(.34, 1.2, .5, 1) 2s; }
 .pdA .blob > svg { width: 206px; height: 116px; display: block; } .pdA .blob > svg path { fill: #13204a; }
 .pdA .blob i { position: absolute; left: 154px; top: 42px; width: 32px; height: 32px; color: #fff; opacity: 0; }
 .pdA .blob i svg { width: 32px; height: 32px; }
