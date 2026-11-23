@@ -1,6 +1,6 @@
 /* Results: once the block is on screen the rows draw their rules and each figure rolls into place like a slot machine.
  * Every digit is a column of 0–9 that starts a few steps short of its value (not from 0) and rolls up to it in 1.25s, ease-out,
- * faded at the top and bottom. Rows go one after another; the top stat's row turns brand blue as it rolls and stays blue. */
+ * faded at the top and bottom. Each row is invisible until it scrolls in, then fades up as it rolls; the top stat's row turns brand blue and stays blue. */
 (() => {
   const rs = document.querySelector(".rs");
   if (!rs) return;
@@ -19,11 +19,15 @@
       return `<span class="od" aria-hidden="true"><span class="od-s" style="--from:${from};--to:${to}">${strip}</span></span>`;
     }).join("");
   });
-  if (reduce) rs.classList.add("odo-go");
-  new IntersectionObserver(([e], io) => {
-    if (!e.isIntersecting) return;
-    io.disconnect(); rs.classList.add("in");
-    if (reduce) { rows[0]?.classList.add("hot"); return; }
-    rows.forEach((r, k) => setTimeout(() => { r.classList.add("go"); if (k === 0) r.classList.add("hot"); }, 450 + k * 160));
-  }, { threshold: .25 }).observe(rs);
+  if (reduce) { rs.classList.add("odo-go", "in"); rows.forEach((r) => r.classList.add("go")); rows[0]?.classList.add("hot"); return; }
+  // heading + rules draw once the section arrives
+  new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); rs.classList.add("in"); } }, { threshold: .15 }).observe(rs);
+  // each row: invisible until it scrolls in, then fades up as its digits roll (rows arriving together stagger)
+  const io = new IntersectionObserver((es) => {
+    es.filter((e) => e.isIntersecting).forEach((e, k) => {
+      const r = e.target; io.unobserve(r);
+      setTimeout(() => { r.classList.add("go"); if (r === rows[0]) r.classList.add("hot"); }, k * 140);
+    });
+  }, { threshold: .5 });
+  rows.forEach((r) => io.observe(r));
 })();
