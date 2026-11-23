@@ -230,14 +230,16 @@
   ];
   const BOLT = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg>';
 
-  // phase for this step: dots → open → hand (step 0); hug → leads (step 1); → call (step 2+)
+  // phase for this step: dots → open → hand (step 0); hug → leads (step 1); → call (step 2+).
+  // Any step can be reached from any other: the five dots always morph directly from wherever they are; leaving the live
+  // sites (hand) first snaps placeholders onto the hugged frames (hug) so the morph starts from what's on screen.
   function usePhase(live, step) {
     const [ph, setPh] = useState("dots");
     useEffect(() => {
       const ts = [], at = (ms, p) => ts.push(setTimeout(() => setPh(p), ms));
       if (!live) setPh("dots");
       else if (step === 0) { setPh("open"); at(HANDOFF, "hand"); }
-      else if (step === 1) { setPh((cur) => (cur === "leads" ? "leads" : "hug")); at(60, "leads"); } // one continuous morph: hugged sites → lead bubbles
+      else if (step === 1) { setPh((cur) => (cur === "leads" || cur === "call" ? cur : "hug")); at(60, "leads"); } // sites (or the call) morph straight into the lead bubbles
       else { setPh((cur) => (cur === "call" ? "call" : cur === "hand" || cur === "open" ? "hug" : cur)); at(60, "call"); } // lead bubbles → the call
       return () => ts.forEach(clearTimeout);
     }, [live, Math.min(step, 2)]);

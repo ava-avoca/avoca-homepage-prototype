@@ -211,15 +211,15 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA.ph-hand .dw { pointer-events: none; }
 /* wires: sources → bus → 30s outreach → messages */
 .pdA .wires { position: absolute; inset: 0; width: 720px; height: 752px; pointer-events: none; }
-.pdA .wires path { fill: none; stroke: rgba(13, 32, 79, .3); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.pdA .wires path { fill: none; stroke: rgba(13, 32, 79, .3); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s ease; }
 .pdA.s1 .wires path { animation: pd-route .5s var(--e) forwards; animation-delay: var(--d); }
 .pdA .oc { position: absolute; left: 360px; top: 254px; height: 50px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 0 18px; background: #0073ea;
-  font-size: 22px; font-weight: 500; letter-spacing: -.01em; color: #fff; white-space: nowrap; opacity: 0; }
+  font-size: 22px; font-weight: 500; letter-spacing: -.01em; color: #fff; white-space: nowrap; opacity: 0; transition: opacity .25s ease; }
 .pdA .oc i, .pdA .oc svg { width: 22px; height: 22px; display: block; }
 .pdA.s1 .oc { animation: pa-oc .5s var(--e) 1.3s both; }
 @keyframes pa-oc { from { opacity: 0; transform: translateX(-50%) scale(.9); } to { opacity: 1; transform: translateX(-50%); } }
 /* output panel: the stats panel turns into the messages panel, same place on the box floor, a little taller */
-.pdA .msgs { position: absolute; left: 61px; top: 346px; width: 599px; height: 406px; padding: 14px 14px 0; background: #fff; box-shadow: 0 -1px 0 rgba(0,0,0,.04), 0 30px 60px -30px rgba(0,0,0,.2); opacity: 0; pointer-events: none; }
+.pdA .msgs { position: absolute; left: 61px; top: 346px; width: 599px; height: 406px; padding: 14px 14px 0; background: #fff; box-shadow: 0 -1px 0 rgba(0,0,0,.04), 0 30px 60px -30px rgba(0,0,0,.2); opacity: 0; pointer-events: none; transition: opacity .3s ease, top .8s var(--io), height .8s var(--io); }
 .pdA.s1 .msgs { opacity: 1; animation: pa-msgs 1s var(--io) both; }
 @keyframes pa-msgs { 0% { opacity: 0; top: 505px; height: 247px; } 25% { opacity: 1; top: 505px; height: 247px; } }
 .pdA .mi { height: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding: 24px 26px; background: #f6f6f6; border: 1px solid #e3e3e3; border-bottom: 0; }
@@ -228,7 +228,7 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA .bub.in::after { content: ""; position: absolute; left: 6px; bottom: -5px; width: 14px; height: 12px; background: inherit; clip-path: polygon(0 100%, 30% 0, 100% 0); }
 .pdA .bub.out { align-self: flex-end; background: #34c759; color: #fff; } /* SMS green */
 .pdA .bub.out::after { content: ""; position: absolute; right: 6px; bottom: -5px; width: 14px; height: 12px; background: inherit; clip-path: polygon(100% 100%, 70% 0, 0 0); }
-.pdA .who, .pdA .bub { opacity: 0; }
+.pdA .who, .pdA .bub { opacity: 0; transition: opacity .25s ease; }
 .pdA.s1 .who, .pdA.s1 .bub { animation: pd-up .5s var(--e) both; animation-delay: var(--d); opacity: 1; }
 .pdA .bub.ty { display: inline-flex; gap: 5px; padding: 16px 18px; }
 .pdA .bub.ty i { width: 9px; height: 9px; border-radius: 50%; background: rgba(29, 29, 27, .4); animation: pa-dot 1s ease-in-out infinite; }
@@ -244,7 +244,6 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 @keyframes pa-out { to { opacity: 0; } }
 .pdA.s2 .wires path { stroke-dashoffset: 0; animation: pa-out .3s ease forwards; }
 .pdA.s2 .oc { opacity: 1; transform: translateX(-50%); animation: pa-out .3s ease forwards; }
-.pdA.s2 .who, .pdA.s2 .bub { opacity: 1; }
 .pdA.s2 .mi { opacity: 0; transition: opacity .3s ease; }
 /* the sources become the call */
 .pdA .site.cl { transition: transform .9s var(--io) calc(var(--i) * 35ms), width .9s var(--io) calc(var(--i) * 35ms), height .9s var(--io) calc(var(--i) * 35ms), border-radius .9s var(--io) calc(var(--i) * 35ms), background .6s ease .15s, opacity .3s ease, box-shadow .5s ease; }
@@ -255,18 +254,18 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA .site.cl.bt.end { background: #e5484d; color: #fff; }
 .pdA .site.cl.gone { opacity: 0; width: 16px; height: 16px; }
 .pdA .site.cl > * { animation: pd-pop .45s var(--e) both; animation-delay: .65s; }
-.pdA .who2 { position: absolute; left: 232px; top: 98px; display: flex; flex-direction: column; gap: 4px; opacity: 0; pointer-events: none; }
+.pdA .who2 { position: absolute; left: 232px; top: 98px; display: flex; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s ease, transform .3s ease; }
 .pdA .who2 b { font-size: 19px; font-weight: 500; letter-spacing: -.01em; }
 .pdA .who2 small { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(13, 32, 79, .6); }
 .pdA .who2 small i { width: 7px; height: 7px; border-radius: 50%; background: #34c759; animation: pd-blink 1.4s steps(1) infinite; }
-.pdA.s2 .who2 { animation: pd-up .5s var(--e) .75s both; opacity: 1; }
+.pdA.s2 .who2 { opacity: 1; transform: none; transition: opacity .5s ease .75s, transform .6s var(--e) .75s; }
 .pdA .wires2 { position: absolute; inset: 0; width: 720px; height: 752px; pointer-events: none; }
-.pdA .wires2 path { fill: none; stroke: rgba(13, 32, 79, .3); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.pdA .wires2 path { fill: none; stroke: rgba(13, 32, 79, .3); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s ease; }
 .pdA.s2 .wires2 path { animation: pd-route .4s var(--e) forwards; animation-delay: var(--d); }
 /* the Avoca core, with the Human in the Loop blob growing out of it */
-.pdA .core { position: absolute; left: 302px; top: 177px; width: 206px; height: 116px; opacity: 0; transform: scale(.6); transform-origin: 58px 58px; pointer-events: none; }
+.pdA .core { position: absolute; left: 302px; top: 177px; width: 206px; height: 116px; opacity: 0; transform: scale(.6); transform-origin: 58px 58px; pointer-events: none; transition: opacity .25s ease, transform .35s ease; }
 .pdA.s2 .core { opacity: 1; transform: none; transition: opacity .35s ease .95s, transform .7s cubic-bezier(.34, 1.4, .5, 1) .95s; }
-.pdA .blob { position: absolute; left: 0; top: 0; width: 206px; height: 116px; clip-path: inset(0 90px 0 0 round 58px); } /* a clean circle until the blob grows */
+.pdA .blob { position: absolute; left: 0; top: 0; width: 206px; height: 116px; clip-path: inset(0 90px 0 0 round 58px); transition: clip-path .3s ease; } /* a clean circle until the blob grows */
 .pdA.s2 .blob { clip-path: inset(0 0 0 0 round 58px); transition: clip-path .6s cubic-bezier(.34, 1.2, .5, 1) 2s; }
 .pdA .blob > svg { width: 206px; height: 116px; display: block; } .pdA .blob > svg path { fill: #13204a; }
 .pdA .blob i { position: absolute; left: 154px; top: 42px; width: 32px; height: 32px; color: #fff; opacity: 0; }
@@ -276,13 +275,13 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA .orb img { width: 44px; height: 44px; filter: brightness(0) invert(1); }
 .pdA.s2 .orb img { animation: pa-spin 6s linear infinite; }
 @keyframes pa-spin { to { transform: rotate(360deg); } }
-.pdA .hitl { position: absolute; left: 524px; top: 212px; display: flex; flex-direction: column; gap: 3px; opacity: 0; pointer-events: none; }
+.pdA .hitl { position: absolute; left: 524px; top: 212px; display: flex; flex-direction: column; gap: 3px; opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s ease, transform .3s ease; }
 .pdA .hitl b { font-size: 19px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; }
 .pdA .hitl small { font-size: 14px; color: rgba(13, 32, 79, .6); white-space: nowrap; }
-.pdA.s2 .hitl { animation: pd-up .5s var(--e) 2.35s both; opacity: 1; }
+.pdA.s2 .hitl { opacity: 1; transform: none; transition: opacity .5s ease 2.35s, transform .6s var(--e) 2.35s; }
 /* the output panel becomes the call log */
-.pdA.s2 .msgs { opacity: 1; top: 346px; height: 406px; transition: top .8s var(--io), height .8s var(--io); }
-.pdA .lg { position: absolute; left: 14px; right: 14px; top: 14px; bottom: 0; background: #f6f6f6; border: 1px solid #e3e3e3; border-bottom: 0; opacity: 0; font-family: var(--font-sans); }
+.pdA.s2 .msgs { opacity: 1; top: 346px; height: 406px; }
+.pdA .lg { position: absolute; left: 14px; right: 14px; top: 14px; bottom: 0; background: #f6f6f6; border: 1px solid #e3e3e3; border-bottom: 0; opacity: 0; font-family: var(--font-sans); transition: opacity .25s ease; }
 .pdA.s2 .lg { opacity: 1; transition: opacity .4s ease .3s; }
 .pdA .lh { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 20px; border-bottom: 1px solid #e6e6e6; }
 .pdA .lh b { font-size: 17px; font-weight: 500; } .pdA .lh span { font-size: 13px; color: rgba(13, 32, 79, .55); }
