@@ -1910,7 +1910,7 @@ body[data-era="new"] .ft-replay { display: none; }
   -webkit-mask-image: linear-gradient(transparent 0, #000 18%, #000 82%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 18%, #000 82%, transparent 100%); }
 .rs-row .od-s { display: block; translate: 0 calc(var(--from) * -1.4em); }
 .rs-row .od-s > span { display: block; height: 1.4em; }
-.rs-row.go .od-s, .rs.odo-go .od-s { translate: 0 calc(var(--to) * -1.4em); transition: translate .75s cubic-bezier(.22, 1, .36, 1); }
+.rs-row.go .od-s, .rs.odo-go .od-s { translate: 0 calc(var(--to) * -1.4em); transition: translate 1.25s cubic-bezier(.22, 1, .36, 1); }
 /* the top stat turns brand blue while it counts up */
 .rs-row.hot { background-color: var(--blue); }
 .rs-row.hot > span { color: #fff; }
