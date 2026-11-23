@@ -5,7 +5,7 @@
    Tiles are placed by grid-template-areas per breakpoint (12 → 6 → 2 cols),
    so the mosaic never leaves holes. Tiles fade into place as they scroll in.
    ========================================================================== */
-.v3-bento { --ib-gap: clamp(8px, .9vw, 14px); --ib-cols: 12;
+.v3-bento { --ib-gap: 4px; --ib-cols: 12;
   /* sits inside the blueprint rails, same content width as the stories/footer sections (rails minus 69px a side) */
   --ib-w: min(1350px, calc(min(1488px, 100vw - 48px) - 138px));
   --ib-unit: calc((var(--ib-w) - (var(--ib-cols) - 1) * var(--ib-gap)) / var(--ib-cols));
