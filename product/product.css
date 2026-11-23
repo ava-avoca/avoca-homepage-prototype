@@ -193,7 +193,8 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA.ph-hug .site { width: 314px; height: 214px; background: #fff; transform: translate(-50%, -50%) skewY(27deg); opacity: 0; }
 .pdA.ph-fold .site { opacity: 1; transition: opacity .2s ease, transform .55s var(--io) calc(var(--i) * 30ms), width .55s var(--io) calc(var(--i) * 30ms), height .55s var(--io) calc(var(--i) * 30ms), background .4s ease; }
 .pdA .site.ld { transition: transform .5s var(--io), width .7s var(--e) .5s, height .7s var(--e) .5s, background .4s ease .5s, border-radius .7s var(--e) .5s, opacity .3s ease 1.2s; }
-.pdA .site.ld.c { width: 84px; height: 84px; border-radius: 50%; background: #fff; }
+.pdA .site.ld.c { width: 84px; height: 84px; border-radius: 50%; background: #dedbd5; color: rgba(13, 32, 79, .42); } /* inactive sources; Google (white) is the one this lead came from */
+.pdA .site.ld.c .mk { background: rgba(13, 32, 79, .42) !important; }
 .pdA .site.ld.g { width: 180px; height: 84px; border-radius: 42px; background: #fff; display: flex; gap: 8px; justify-content: center; box-shadow: 0 1px 0 rgba(13, 32, 79, .04); }
 .pdA .site.ld.ghost { opacity: 0; }
 .pdA .site.ld > * { animation: pd-pop .5s var(--e) both; animation-delay: 1s; }
@@ -212,13 +213,13 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA .wires { position: absolute; inset: 0; width: 720px; height: 752px; pointer-events: none; }
 .pdA .wires path { fill: none; stroke: rgba(13, 32, 79, .3); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .pdA.s1 .wires path { animation: pd-route .5s var(--e) forwards; animation-delay: var(--d); }
-.pdA .oc { position: absolute; left: 360px; top: 300px; height: 50px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 0 18px; background: #eee8de;
-  font-size: 22px; font-weight: 500; letter-spacing: -.01em; color: var(--navy); white-space: nowrap; opacity: 0; }
+.pdA .oc { position: absolute; left: 360px; top: 254px; height: 50px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 0 18px; background: #0073ea;
+  font-size: 22px; font-weight: 500; letter-spacing: -.01em; color: #fff; white-space: nowrap; opacity: 0; }
 .pdA .oc i, .pdA .oc svg { width: 22px; height: 22px; display: block; }
 .pdA.s1 .oc { animation: pa-oc .6s var(--e) 2.05s both; }
 @keyframes pa-oc { from { opacity: 0; transform: translateX(-50%) scale(.9); } to { opacity: 1; transform: translateX(-50%); } }
 /* output panel: the stats panel turns into the messages panel, same place on the box floor, a little taller */
-.pdA .msgs { position: absolute; left: 61px; top: 430px; width: 599px; height: 322px; padding: 14px 14px 0; background: #fff; box-shadow: 0 -1px 0 rgba(0,0,0,.04), 0 30px 60px -30px rgba(0,0,0,.2); opacity: 0; pointer-events: none; }
+.pdA .msgs { position: absolute; left: 61px; top: 346px; width: 599px; height: 406px; padding: 14px 14px 0; background: #fff; box-shadow: 0 -1px 0 rgba(0,0,0,.04), 0 30px 60px -30px rgba(0,0,0,.2); opacity: 0; pointer-events: none; }
 .pdA.s1 .msgs { opacity: 1; animation: pa-msgs 1.2s var(--io) both; }
 @keyframes pa-msgs { 0% { opacity: 0; top: 505px; height: 247px; } 25% { opacity: 1; top: 505px; height: 247px; } }
 .pdA .mi { height: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 22px 26px; background: #f6f6f6; border: 1px solid #e3e3e3; border-bottom: 0; }

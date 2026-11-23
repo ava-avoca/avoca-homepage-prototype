@@ -194,7 +194,7 @@
   const P = {                                   // dot/frame centres per phase (canvas px)
     open: [138, 249, 360, 471, 583].map((x) => [x, LINE]),          // sites-stats.html's spread-out frames
     hug: [192, 276, 360, 444, 528].map((x) => [x, 308]),            // …and where they end up hugged together
-    leads: [[168, 150], [312, 150], [408, 150], [504, 150], [600, 150]],
+    leads: [[168, 120], [312, 120], [408, 120], [504, 120], [600, 120]],
   };
   const SITES = P.open.map(([x]) => ({ x }));
   const DOT_FROM = [520, 470, 420, 470, 520]; // how far below the line each dot starts
@@ -238,10 +238,10 @@
         <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=2" title="Customer sites and their live stats" loading="eager"></iframe>
       </div>
       <svg class="wires" viewBox="0 0 720 752" aria-hidden="true">
-        ${[168, 312, 408, 504, 600].map((x, k) => html`<path d=${`M${x} 192 V246`} pathLength="1" style=${{ "--d": 1500 + k * 60 + "ms" }} />`)}
-        <path d="M168 246 H600" pathLength="1" style=${{ "--d": "1750ms" }} />
-        <path d="M360 246 V300" pathLength="1" style=${{ "--d": "1950ms" }} />
-        <path d="M360 350 V430" pathLength="1" style=${{ "--d": "2350ms" }} />
+        ${[168, 312, 408, 504, 600].map((x, k) => html`<path d=${`M${x} 162 V214`} pathLength="1" style=${{ "--d": 1500 + k * 60 + "ms" }} />`)}
+        <path d="M168 214 H600" pathLength="1" style=${{ "--d": "1750ms" }} />
+        <path d="M360 214 V254" pathLength="1" style=${{ "--d": "1950ms" }} />
+        <path d="M360 304 V346" pathLength="1" style=${{ "--d": "2350ms" }} />
       </svg>
       <span class="oc"><i dangerouslySetInnerHTML=${{ __html: BOLT }}></i>30s outreach</span>
       <div class="msgs">
