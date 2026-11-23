@@ -9,6 +9,8 @@
   --ib-unit: calc((min(100vw - 2 * var(--ib-pad), var(--ib-max)) - (var(--ib-cols) - 1) * var(--ib-gap)) / var(--ib-cols));
   background: var(--cream); color: var(--navy); padding: 120px 0 140px; border-bottom: 1px solid var(--rule); }
 .v3-bento .ic-head { margin-bottom: 72px; }
+/* same as the other section H2s (.st-head h2 / .cta h2): 48px token, medium, -.02em; one line */
+.v3-bento .ic-head h2 { margin: 0 0 24px; font-size: min(var(--fs-h2), 7.4vw); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
 
 .ib-grid { display: grid; gap: var(--ib-gap); max-width: var(--ib-max); margin: 0 auto; padding: 0 var(--ib-pad); box-sizing: content-box;
   grid-template-columns: repeat(var(--ib-cols), minmax(0, 1fr)); grid-auto-rows: var(--ib-unit);
@@ -63,16 +65,17 @@
   min-width: min(230px, calc(100% - 28px)); max-width: calc(100% - 28px); box-sizing: border-box; padding: 14px 16px; background: var(--cream);
   opacity: 0; translate: 0 12px; transition: opacity .3s ease, translate .45s var(--ease-out); pointer-events: none; }
 .ib-card b { font: 500 16px/1.2 var(--font-sans); color: var(--navy); }
-.ib-card small { grid-column: 1; margin-top: 4px; font: 500 13px/1.2 var(--font-sans); color: var(--text-muted); }
-.ib-card svg { grid-column: 2; grid-row: 1 / span 2; width: 14px; height: 14px; color: var(--blue); transition: translate .3s var(--ease-out); }
+.ib-card small { grid-column: 1; display: flex; align-items: center; gap: 6px; margin-top: 4px; font: 500 13px/1.2 var(--font-sans); color: var(--text-muted); }
+.ib-card .ib-ico { width: 15px; height: 15px; flex: none; color: var(--blue); }
+.ib-card > svg { grid-column: 2; grid-row: 1 / span 2; width: 14px; height: 14px; color: var(--blue); transition: translate .3s var(--ease-out); }
 .ib-tile:hover .ib-card, .ib-tile:focus-visible .ib-card,
 .ib-tile:hover .ib-tag, .ib-tile:focus-visible .ib-tag { opacity: 1; translate: 0 0; }
 .ib-tile:hover::after, .ib-tile:focus-visible::after { opacity: 1; }
-.ib-tile:hover .ib-card svg { translate: 3px 0; }
+.ib-tile:hover .ib-card > svg { translate: 3px 0; }
 .ib-tile img { transition: scale 1.2s var(--ease-out); }
 .ib-tile:hover img { scale: 1.03; }
 /* touch: no hover; info only shows while a tile is pressed */
-@media (hover: none) { .ib-card { padding: 10px 12px; min-width: 0; } .ib-card svg { display: none; }
+@media (hover: none) { .ib-card { padding: 10px 12px; min-width: 0; } .ib-card > svg { display: none; }
   .ib-tile:active .ib-card, .ib-tile:active .ib-tag { opacity: 1; translate: 0 0; } .ib-tile:active::after { opacity: 1; } }
 @media (max-width: 640px) { .ib-tag { top: 10px; left: 10px; font-size: 11px; } .ib-card { left: 10px; bottom: 10px; max-width: calc(100% - 20px); } .ib-card b { font-size: 14px; } .ib-card small { font-size: 12px; } }
 
@@ -90,4 +93,4 @@ html.js .ib-tile.in:hover > img { scale: 1.03; transition-delay: 0ms; }
 body:not([data-ind="a"]) #industries { display: none; }
 body[data-ind="a"] #industriesB { display: none; }
 .ab-ind { bottom: 88px !important; }
-.v3-bento, .v3-bento * { text-transform: none; } .v3-bento .ic-head h2 { letter-spacing: -.03em; }
+.v3-bento, .v3-bento * { text-transform: none; }
