@@ -183,16 +183,42 @@
     return ph;
   }
 
-  /* ---------------- A: Window ---------------- */
-  function VWindow({ step }) {
-    const ph = useFinale(step, [2600]);
-    const city = ph >= 1;
-    return html`<div class=${"pdA" + (city ? " city" : "")}>
-      <${City} on=${city} />
-      <div class="win">
-        <div class="bar"><img src="assets/logo-icon.svg" alt="" /><span class="crumb">Avoca <i>/</i> <span class="roll"><span style=${{ "--s": step }}>${LABELS.map((l) => html`<em>${l}</em>`)}</span></span></span><span class="live"><i></i>Live</span></div>
-        <div class="rail">${ICONS.map((ic, k) => html`<span class=${k === step ? "on" : k < step ? "past" : ""} dangerouslySetInnerHTML=${{ __html: ic }}></span>`)}</div>
-        <div class="body">${SCENES.map((_, k) => html`<${Scene} k=${k} on=${k === step} />`)}</div>
+  /* ---------------- A: one product, opening animation ----------------
+   * Scrolling in: five dots rise with parallax (centre leads, edges lag) and land on one line.
+   * Pinned on "Drive More Traffic": the dots tilt into five website frames, the skeleton loads and paints,
+   * and the Analytics box (the constant for every later pillar) rolls up its numbers. */
+  const LINE = 213; // the horizontal line the dots land on (canvas px)
+  // x centre, frame w/h before the tilt, and the skeleton layout of each site
+  const SITES = [
+    { x: 169, w: 120, h: 224, rows: ["nav", "hero", "l2", "l1", "cta", "tiles"] },
+    { x: 263, w: 150, h: 283, rows: ["nav", "photo", "l2", "l1", "l1", "cta", "tiles"] },
+    { x: 344, w: 120, h: 224, rows: ["nav", "l2", "l1", "photo", "cta", "l1"] },
+    { x: 433, w: 84, h: 171, rows: ["nav", "hero", "l1", "cta", "tiles"] },
+    { x: 493, w: 84, h: 171, rows: ["nav", "l2", "photo", "l1", "cta"] },
+  ];
+  const DOT_FROM = [520, 470, 420, 470, 520]; // how far below the line each dot starts
+  const DOT_POW = [1, 1.35, 1.8, 1.35, 1];    // parallax: higher = arrives sooner
+
+  function Odo({ text }) { // slot-machine roll, same feel as the results section; never starts from 0
+    let k = 0;
+    return html`<span class="po" aria-label=${text}>${[...text].map((ch) => {
+      if (!/\d/.test(ch)) return html`<span class="po-c">${ch}</span>`;
+      const dg = +ch, to = dg + 10, from = to - (2 + ((k++ * 3 + dg) % 4));
+      return html`<span class="po-d"><span class="po-s" style=${{ "--from": from, "--to": to }}>${[...Array(20)].map((_, n) => html`<span>${n % 10}</span>`)}</span></span>`;
+    })}</span>`;
+  }
+  const BOLT = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg>';
+
+  function VSites({ live }) {
+    return html`<div class=${"pdA" + (live ? " live" : "")}>
+      ${SITES.map((s, i) => html`<div class="dw" data-i=${i} style=${{ left: s.x + "px", top: LINE + "px" }}>
+        <div class="site" style=${{ "--i": i, "--w": s.w + "px", "--h": s.h + "px" }}>
+          <div class="sk">${s.rows.map((r, j) => html`<i class=${"b b-" + r} style=${{ "--j": j }}></i>`)}</div>
+        </div></div>`)}
+      <span class="chip"><i dangerouslySetInnerHTML=${{ __html: BOLT }}></i>Analytics</span>
+      <div class="box">
+        ${[["Visitors", "48,210", "+18%"], ["Calls from site", "1,284", "+32%"], ["Conversion", "6.4%", "+2.1 pts"]].map(([l, v, dlt]) => html`<div class="m">
+          <span class="pd-lab">${l}</span><b><${Odo} text=${v} /></b><em>${dlt}</em></div>`)}
       </div>
     </div>`;
   }
@@ -241,16 +267,16 @@
   }
 
   /* ---------------- stage + scaling + wiring ---------------- */
-  const V = { a: VWindow, b: VLayers, c: VCanvas };
-  function ProductStage({ variant, step }) {
+  const V = { a: VSites, b: VLayers, c: VCanvas };
+  function ProductStage({ variant, step, live }) {
     const ref = useRef(null), [k, setK] = useState(1);
     useLayoutEffect(() => {
       const el = ref.current.parentElement;
       const fit = () => setK(Math.min(el.clientWidth / W, el.clientHeight / H) || 1);
       fit(); const ro = new ResizeObserver(fit); ro.observe(el); return () => ro.disconnect();
     }, []);
-    const C = V[variant] || VWindow;
-    return html`<div class="pd-fit" ref=${ref}><div class="pd-cv" style=${{ transform: `translate(-50%, -50%) scale(${k})` }}><${C} step=${step} /></div></div>`;
+    const C = V[variant] || VSites;
+    return html`<div class="pd-fit" ref=${ref}><div class="pd-cv" style=${{ transform: `translate(-50%, -50%) scale(${k})` }}><${C} step=${step} live=${live} /></div></div>`;
   }
 
   // toggle: Current (the v1 glass stack) | A | B | C. ?prod=stack|a|b|c, else last choice, else A.
@@ -259,7 +285,8 @@
   let variant = OK.includes(Q) ? Q : (() => { try { return OK.includes(localStorage.getItem(KEY)) ? localStorage.getItem(KEY) : "a"; } catch (e) { return "a"; } })();
   let step = (window.AvocaSys && window.AvocaSys.step >= 0) ? window.AvocaSys.step : 0;
   const root = ReactDOM.createRoot(mount);
-  const render = () => root.render(html`<${ProductStage} variant=${variant} step=${step} />`);
+  let live = false;
+  const render = () => root.render(html`<${ProductStage} variant=${variant} step=${step} live=${live} />`);
 
   const ui = document.createElement("div");
   ui.className = "ab-toggle ab-prod"; ui.setAttribute("role", "group"); ui.setAttribute("aria-label", "Product section");
@@ -269,11 +296,34 @@
     variant = v; document.body.dataset.prod = v;
     ui.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === v)));
     try { localStorage.setItem(KEY, v); } catch (e) {}
-    render();
+    render(); requestAnimationFrame(() => tick && tick());
   }
   ui.addEventListener("click", (e) => { const x = e.target.closest("button"); if (x) apply(x.dataset.v); });
 
   const sys = window.AvocaSys;
   window.AvocaSys = { set(i) { sys && sys.set(i); if (i !== step) { step = i; render(); } }, get step() { return step; } };
+  // A's opening: scroll progress from "section enters" to "pinned on Drive More Traffic" lifts the dots;
+  // once pinned (phones: once the panel is mostly on screen) the frames load.
+  const scroller = document.querySelector("#features .ft-scroll"), panel = document.querySelector("#features .ft-panel");
+  const phone = matchMedia("(max-width: 760px)");
+  let panelSeen = false;
+  new IntersectionObserver(([e]) => { panelSeen = e.intersectionRatio > .6; tick(); }, { threshold: [0, .6, 1] }).observe(panel);
+  let raf = 0;
+  function tick() {
+    raf = 0;
+    if (variant !== "a") return;
+    const r = scroller.getBoundingClientRect();
+    const p = phone.matches ? (panelSeen ? 1 : Math.min(1, Math.max(0, (innerHeight - panel.getBoundingClientRect().top) / (innerHeight * .8))))
+      : Math.min(1, Math.max(0, 1 - r.top / innerHeight));
+    mount.querySelectorAll(".dw").forEach((el) => {
+      const i = +el.dataset.i, e = 1 - Math.pow(1 - p, 2.2 * DOT_POW[i]);
+      el.style.transform = `translateY(${((1 - e) * DOT_FROM[i]).toFixed(1)}px)`;
+    });
+    const now = phone.matches ? panelSeen : (r.top <= 1 || step > 0);
+    if (now !== live) { live = now; render(); }
+  }
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  addEventListener("resize", () => { if (!raf) raf = requestAnimationFrame(tick); });
   apply(variant);
+  requestAnimationFrame(tick);
 })();
