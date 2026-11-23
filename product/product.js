@@ -188,14 +188,14 @@
    * Pinned on "Drive More Traffic": the dots tilt into five real customer sites (product/site.html, the old
    * "AI sites" mockups with photos), each skeleton-loads, and the Analytics box (the constant for every
    * later pillar) rolls up its numbers. Hover a site to pull it forward and load its own metrics. */
-  const LINE = 214; // the horizontal line the dots land on (canvas px)
+  const LINE = 228; // the horizontal line the dots land on (canvas px)
   // order = left → right; left frames sit in front. m: visitors, page views, conversion %. d: deltas.
   const SITES = [
-    { k: "north", url: "northlineplumbing.com", x: 180, s: .66, m: [15050, 24923, 7.7], d: [102, 23, 33] },
-    { k: "bright", url: "brightwire.co", x: 250, s: .66, m: [9812, 16207, 5.9], d: [64, 18, 21] },
-    { k: "cool", url: "coolpointair.com", x: 320, s: .66, m: [21340, 33615, 9.2], d: [128, 37, 41] },
-    { k: "summit", url: "summitroofingco.com", x: 390, s: .66, m: [6430, 11980, 4.3], d: [41, 12, 9] },
-    { k: "shield", url: "greenshieldpest.com", x: 460, s: .66, m: [7240, 12110, 6.4], d: [52, 15, 18] },
+    { k: "north", url: "northlineplumbing.com", x: 110, s: .5, m: [15050, 24923, 7.7], d: [102, 23, 33] },
+    { k: "bright", url: "brightwire.co", x: 235, s: .5, m: [9812, 16207, 5.9], d: [64, 18, 21] },
+    { k: "cool", url: "coolpointair.com", x: 360, s: .5, m: [21340, 33615, 9.2], d: [128, 37, 41] },
+    { k: "summit", url: "summitroofingco.com", x: 485, s: .5, m: [6430, 11980, 4.3], d: [41, 12, 9] },
+    { k: "shield", url: "greenshieldpest.com", x: 610, s: .5, m: [7240, 12110, 6.4], d: [52, 15, 18] },
   ];
   const DEF = 2; // Coolpoint (centre) is pulled forward by default
   const DOT_FROM = [520, 470, 420, 470, 520]; // how far below the line each dot starts
@@ -237,11 +237,13 @@
           <iframe ref=${(el) => (frames.current[i] = el)} src=${"product/site.html?k=" + s.k} title=${s.url} tabIndex="-1" loading="eager" aria-hidden="true"></iframe>
         </div></div>`)}
       </div>
+      <div class="ana">
       <span class="chip"><i dangerouslySetInnerHTML=${{ __html: BOLT }}></i>Analytics</span>
       <div class="box">
         <div class="bh"><span class="url" key=${"u" + rolls}>${S.url}</span><span class="pd-lab">Last 30 days</span></div>
         ${[["Visitors", fmt(S.m[0]), S.d[0]], ["Page views", fmt(S.m[1]), S.d[1]], ["Conversion", S.m[2].toFixed(1) + "%", S.d[2]]].map(([l, v, dl], k) => html`<div class="m" key=${l + rolls}>
           <span class="pd-lab">${l}</span><b><${Odo} text=${v} delay=${delay + k * 60} /></b><em style=${{ "--emd": (rolls ? .9 : 3.6) + "s" }}>+${dl}%</em></div>`)}
+      </div>
       </div>
     </div>`;
   }

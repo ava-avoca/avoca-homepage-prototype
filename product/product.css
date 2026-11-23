@@ -176,8 +176,12 @@ body[data-prod="a"] #sys, body[data-prod="b"] #sys, body[data-prod="c"] #sys { v
 /* ---------- A: one product (opening: dots → five real sites → Analytics box) ---------- */
 body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA { position: absolute; inset: 0; --grey: #d9d7d2; }
-/* the sites live in a box, like the original tab animations; dots rise up from below its floor */
-.pdA .deck { position: absolute; left: 40px; top: 24px; width: 640px; height: 420px; overflow: hidden; border: 1px solid rgba(13, 32, 79, .14); background: #f1eee8; isolation: isolate; }
+/* the box forms around the sites once the dots have opened into them; the Analytics panel sits inside its lower half */
+.pdA .deck { position: absolute; inset: 0; overflow: hidden; isolation: isolate; border: 1px solid transparent; background: rgba(235, 232, 226, 0);
+  transition: background .5s ease, border-color .5s ease; }
+.pdA.live .deck { background: #ebe8e2; border-color: rgba(13, 32, 79, .12); transition: background .8s ease 1.5s, border-color .8s ease 1.5s; }
+.pdA .ana { position: absolute; left: 32px; top: 404px; width: 656px; height: 316px; background: #f8f6f2; opacity: 0; transform: translateY(16px); transition: opacity .4s ease, transform .5s var(--e); }
+.pdA.live .ana { opacity: 1; transform: none; transition: opacity .7s ease 1.8s, transform 1s var(--e) 1.8s; }
 .pdA .dw { position: absolute; width: 0; height: 0; will-change: transform; outline: none; }
 /* each frame: a dot until live, then it slants (skewY, like the original Framer stack) and opens into a 440×300 site */
 .pdA .site { position: absolute; left: 0; top: 0; width: 16px; height: 16px; background: var(--grey); overflow: hidden; cursor: pointer;
@@ -193,12 +197,9 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA.live .dw:not(.act) .site { filter: grayscale(1) contrast(.9) brightness(1.06); }
 .pdA .dw:focus-visible .site { outline: 2px solid var(--blue); outline-offset: 3px; }
 /* the constant: product chip + Analytics box */
-.pdA .chip { position: absolute; left: 40px; top: 466px; height: 38px; display: inline-flex; align-items: center; gap: 8px; padding: 0 13px; background: #eee8de; font-size: 18px; font-weight: 500; color: var(--navy); }
+.pdA .chip { position: absolute; left: 24px; top: 24px; height: 38px; display: inline-flex; align-items: center; gap: 8px; padding: 0 13px; background: #eee8de; font-size: 18px; font-weight: 500; color: var(--navy); }
 .pdA .chip i { width: 18px; height: 18px; display: grid; } .pdA .chip svg { width: 18px; height: 18px; }
-.pdA .box { position: absolute; left: 40px; top: 518px; width: 640px; height: 196px; border: 1px solid rgba(13, 32, 79, .28); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr; }
-.pdA .chip, .pdA .box { opacity: 0; transform: translateY(12px); transition: opacity .4s ease, transform .5s var(--e); }
-.pdA.live .chip, .pdA.live .box { opacity: 1; transform: none; transition: opacity .6s ease .7s, transform .9s var(--e) .7s; }
-.pdA.live .box { transition-delay: .82s; }
+.pdA .box { position: absolute; left: 24px; top: 80px; width: 608px; height: 212px; border: 1px solid rgba(13, 32, 79, .28); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr; }
 .pdA .bh { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 0; font-size: 13px; font-weight: 500; }
 .pdA .bh .url { animation: pd-up .5s var(--e) both; }
 .pdA .m { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 18px 16px; }
