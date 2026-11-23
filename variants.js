@@ -49,7 +49,7 @@
   let ind = IQ === "a" || IQ === "b" ? IQ : (() => { try { return localStorage.getItem(IKEY) || "b"; } catch (e) { return "b"; } })();
   const iui = document.createElement("div");
   iui.className = "ab-toggle ab-ind"; iui.setAttribute("role", "group"); iui.setAttribute("aria-label", "Industries section");
-  iui.innerHTML = '<span class="ab-label">Industries</span><button type="button" data-i="a">A</button><button type="button" data-i="b">B</button>';
+  iui.innerHTML = '<span class="ab-label">Industries</span><button type="button" data-i="a">Carousel</button><button type="button" data-i="b">Bento</button>';
   document.body.appendChild(iui);
   function applyInd(i) {
     ind = i; document.body.dataset.ind = i;

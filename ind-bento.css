@@ -94,5 +94,7 @@ html.js .ib-tile.in:hover > img { scale: 1.03; transition-delay: 0ms; }
 /* A/B: only one industries section shows */
 body:not([data-ind="a"]) #industries { display: none; }
 body[data-ind="a"] #industriesB { display: none; }
-.ab-ind { bottom: 88px !important; }
+/* Industries toggle: the one A/B switch still shown in the new era (the others are hidden by styles.css) */
+body .ab-toggle.ab-ind { display: flex !important; bottom: 16px !important; }
+.ab-ind button { width: auto !important; padding: 0 10px; }
 .v3-bento, .v3-bento * { text-transform: none; }
