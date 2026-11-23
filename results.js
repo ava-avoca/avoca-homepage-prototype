@@ -1,5 +1,5 @@
 /* Results: once the block is on screen the rows draw their rules and each figure rolls into place like a slot machine.
- * Every digit is a column of 0–9 that starts a few steps short of its value (not from 0) and rolls up to it in .25s, ease-out,
+ * Every digit is a column of 0–9 that starts a few steps short of its value (not from 0) and rolls up to it in .75s, ease-out,
  * faded at the top and bottom. Rows go one after another; the top stat's row turns brand blue as it rolls and stays blue. */
 (() => {
   const rs = document.querySelector(".rs");
