@@ -183,32 +183,73 @@
     return ph;
   }
 
-  /* ---------------- A: one product, opening animation ----------------
-   * Scrolling in: five dots rise with parallax (centre leads, edges lag) and land on one line.
-   * Pinned on "Drive More Traffic": the dots slant open into five frames exactly where the retro "AI sites → live stats"
-   * animation (product/sites-stats.html, from features/tab1) first shows its frames, then hand off to it: frames trace
-   * in, skeleton → real sites, the stack hugs together, the stats panel rises, hover a site to load its stats.
-   * The grey box forms around it all once the frames are open. */
-  // frame centres = sites-stats.html's spread-out positions (stage 1010×980 fit into the 720×752 box, k = .713)
+  /* ---------------- A: one product ----------------
+   * 0 Drive More Traffic — scrolling in: five dots rise with parallax (centre leads, edges lag) and land on one line.
+   *   Pinned: the dots slant open into frames exactly where the retro "AI sites → live stats" animation
+   *   (product/sites-stats.html, from features/tab1) first shows its frames, then hand off to it. The grey box forms around it.
+   * 1 Convert Every Lead — the sites fold back into dots, the dots fly up and become the lead sources (two merge into the
+   *   Google Guaranteed pill), lines run down into "30s outreach", and the stats panel opens into the message container. */
   const LINE = 290;
-  const SITES = [138, 249, 360, 471, 583].map((x) => ({ x }));
+  const P = {                                   // dot/frame centres per phase (canvas px)
+    open: [138, 249, 360, 471, 583].map((x) => [x, LINE]),          // sites-stats.html's spread-out frames
+    hug: [192, 276, 360, 444, 528].map((x) => [x, 308]),            // …and where they end up hugged together
+    leads: [[252, 147], [252, 147], [360, 147], [430, 147], [501, 147]],
+  };
+  const SITES = P.open.map(([x]) => ({ x }));
   const DOT_FROM = [520, 470, 420, 470, 520]; // how far below the line each dot starts
-  const DOT_POW = [1, 1.35, 1.8, 1.35, 1];    // parallax: higher = arrives sooner
+  const DOT_POW = [.75, 1.15, 1.7, 1.15, .75];    // parallax: higher = arrives sooner
   const HANDOFF = 1000;                        // ms after pinning: the real frames take over
+  const tagIcon = (name) => { const t = [...document.querySelectorAll('#features .ft-item[data-i="1"] .ft-tags span')].find((x) => x.textContent.trim() === name); return t ? t.firstElementChild.outerHTML : ""; };
+  const SHIELD = '<svg viewBox="0 0 24 24"><path d="M12 2 3.5 5.2v6.1c0 5.2 3.6 9.6 8.5 10.7 4.9-1.1 8.5-5.5 8.5-10.7V5.2Z" fill="#4caf72"/><path d="m8 12.2 2.8 2.8L16.4 9.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const LEADS = [
+    { cls: "g", html: `<span class="gw"><b style="color:#4285f4">G</b><b style="color:#ea4335">o</b><b style="color:#fbbc05">o</b><b style="color:#4285f4">g</b><b style="color:#34a853">l</b><b style="color:#ea4335">e</b></span>${SHIELD}` },
+    { cls: "g ghost", html: "" },
+    { cls: "c", html: tagIcon("Yelp") },
+    { cls: "c", html: '<i class="mk" style="-webkit-mask-image:url(assets/src-2.svg);mask-image:url(assets/src-2.svg)"></i>' },
+    { cls: "c", html: '<i class="mk" style="-webkit-mask-image:url(assets/src-3.svg);mask-image:url(assets/src-3.svg)"></i>' },
+  ];
+  const BOLT = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg>';
 
-  function VSites({ live }) {
-    const frame = useRef(null), liveRef = useRef(live), [hand, setHand] = useState(false);
-    liveRef.current = live;
-    const send = (msg) => { const f = frame.current; f && f.contentWindow && f.contentWindow.postMessage(msg, "*"); };
+  // phase for this step: dots → open → hand (step 0); hug → fold → leads (step 1)
+  function usePhase(live, step) {
+    const [ph, setPh] = useState("dots");
     useEffect(() => {
-      if (!live) { setHand(false); send({ reset: true }); return; }
-      const t = setTimeout(() => { send({ play: true }); setHand(true); }, HANDOFF);
-      return () => clearTimeout(t);
-    }, [live]);
-    return html`<div class=${"pdA" + (live ? " live" : "") + (hand ? " hand" : "")}>
+      const ts = [], at = (ms, p) => ts.push(setTimeout(() => setPh(p), ms));
+      if (!live) setPh("dots");
+      else if (step === 0) { setPh("open"); at(HANDOFF, "hand"); }
+      else { setPh((cur) => (cur === "hand" ? "hug" : cur === "leads" ? "leads" : "fold")); at(60, "fold"); at(700, "leads"); }
+      return () => ts.forEach(clearTimeout);
+    }, [live, step >= 1]);
+    return ph;
+  }
+
+  function VSites({ live, step }) {
+    const frame = useRef(null), ph = usePhase(live, step);
+    const send = (msg) => { const f = frame.current; f && f.contentWindow && f.contentWindow.postMessage(msg, "*"); };
+    useEffect(() => { if (ph === "hand") send({ play: true }); else if (ph === "dots" || ph === "open") send({ reset: true }); }, [ph]);
+    const pos = ph === "leads" ? P.leads : ph === "hug" || ph === "fold" ? P.hug : P.open;
+    const lead = step >= 1 && ph !== "dots";
+    return html`<div class=${"pdA ph-" + ph + (live ? " live" : "") + (lead ? " s1" : "")}>
       <div class="deck">
-        ${SITES.map((s, i) => html`<div class="dw" data-i=${i} style=${{ left: s.x + "px", top: LINE + "px", zIndex: 10 - i }}><div class="site" style=${{ "--i": i }}></div></div>`)}
+        ${SITES.map((s, i) => html`<div class="dw" data-i=${i} style=${{ left: pos[i][0] + "px", top: pos[i][1] + "px", zIndex: 10 - i }}>
+          <div class=${"site " + (ph === "leads" ? "ld " + LEADS[i].cls : "")} style=${{ "--i": i }} dangerouslySetInnerHTML=${{ __html: ph === "leads" ? LEADS[i].html : "" }}></div></div>`)}
         <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=2" title="Customer sites and their live stats" loading="eager"></iframe>
+      </div>
+      <svg class="wires" viewBox="0 0 720 752" aria-hidden="true">
+        ${[252, 360, 430, 501].map((x, k) => html`<path d=${`M${x} 192 V234`} pathLength="1" style=${{ "--d": 1500 + k * 60 + "ms" }} />`)}
+        <path d="M252 234 H501" pathLength="1" style=${{ "--d": "1750ms" }} />
+        <path d="M360 234 V274" pathLength="1" style=${{ "--d": "1950ms" }} />
+        <path d="M360 324 V372" pathLength="1" style=${{ "--d": "2350ms" }} />
+      </svg>
+      <span class="oc"><i dangerouslySetInnerHTML=${{ __html: BOLT }}></i>30s outreach</span>
+      <div class="msgs">
+        <div class="mi">
+          <span class="who" style=${{ "--d": "2700ms" }}>Manager</span>
+          <p class="bub in ty" style=${{ "--d": "2700ms" }}><i></i><i></i><i></i></p>
+          <p class="bub in" style=${{ "--d": "3500ms" }}>Hey Sharon! Saw the request on Google for the roofing estimate.</p>
+          <p class="bub out" style=${{ "--d": "4700ms" }}>Yes! Can someone come look at it this week?</p>
+          <p class="bub in" style=${{ "--d": "5800ms" }}>You’re booked for Thursday at 9 AM ✓</p>
+        </div>
       </div>
     </div>`;
   }
@@ -306,7 +347,7 @@
     const p = phone.matches ? (panelSeen ? 1 : Math.min(1, Math.max(0, (innerHeight - panel.getBoundingClientRect().top) / (innerHeight * .8))))
       : Math.min(1, Math.max(0, 1 - r.top / innerHeight));
     mount.querySelectorAll(".dw").forEach((el) => {
-      const i = +el.dataset.i, e = 1 - Math.pow(1 - p, 2.2 * DOT_POW[i]);
+      const i = +el.dataset.i, q = Math.max(0, (p - .12) / .88), e = 1 - Math.pow(1 - q, 1.8 * DOT_POW[i]);
       el.style.transform = `translateY(${((1 - e) * DOT_FROM[i]).toFixed(1)}px)`;
     });
     const now = phone.matches ? panelSeen : (r.top <= 1 || step > 0);

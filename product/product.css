@@ -173,26 +173,70 @@ body[data-prod="a"] #sys, body[data-prod="b"] #sys, body[data-prod="c"] #sys { v
 .c-hud.r i { width: 6px; height: 6px; background: var(--blue); }
 .pd-city.on .c-hud { opacity: 1; transform: none; }
 
-/* ---------- A: one product (opening: dots → frames → the retro "AI sites → live stats" build) ---------- */
+/* ---------- A: one product (0 sites → retro build; 1 dots → lead sources → messages) ---------- */
 body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA { position: absolute; inset: 0; --grey: #d9d7d2; }
-/* the grey box forms around everything once the dots have opened into frames */
+/* the grey box forms around step 0; it melts away for step 1 */
 .pdA .deck { position: absolute; inset: 0; overflow: hidden; isolation: isolate; border: 1px solid transparent; background: rgba(233, 230, 225, 0);
   transition: background .5s ease, border-color .5s ease; }
-.pdA.live .deck { background: #e9e6e1; border-color: rgba(13, 32, 79, .12); transition: background .8s ease .9s, border-color .8s ease .9s; }
-.pdA .dw { position: absolute; width: 0; height: 0; will-change: transform; }
-/* a dot until live, then it slants (skewY 27°, same as the frames it hands off to) and opens to the frame's size */
-.pdA .site { position: absolute; left: 0; top: 0; width: 16px; height: 16px; background: var(--grey);
-  transform: translate(-50%, -50%) skewY(0deg);
-  transition: transform .5s var(--io) calc(var(--i) * 40ms), width .8s var(--e) calc(var(--i) * 40ms), height .8s var(--e) calc(var(--i) * 40ms), background .4s ease, opacity .3s ease; }
-.pdA.live .site { width: 295px; height: 201px; background: #eef2fb; box-shadow: 0 14px 30px -20px rgba(40, 40, 40, .35);
-  transform: translate(-50%, -50%) skewY(27deg);
+.pdA.live:not(.s1) .deck { background: #e9e6e1; border-color: rgba(13, 32, 79, .12); transition: background .8s ease .9s, border-color .8s ease .9s; }
+.pdA .dw { position: absolute; width: 0; height: 0; will-change: transform; transition: left .85s var(--io), top .85s var(--io); }
+/* frame / dot / lead source: one element per dot */
+.pdA .site { position: absolute; left: 0; top: 0; width: 16px; height: 16px; background: var(--grey); display: grid; place-items: center; overflow: hidden; color: var(--navy);
+  transform: translate(-50%, -50%) skewY(0deg); border-radius: 0;
+  transition: transform .5s var(--io) calc(var(--i) * 40ms), width .7s var(--e) calc(var(--i) * 40ms), height .7s var(--e) calc(var(--i) * 40ms), background .4s ease, opacity .3s ease, border-radius .6s var(--e); }
+.pdA.ph-open .site { width: 295px; height: 201px; background: #eef2fb; box-shadow: 0 14px 30px -20px rgba(40, 40, 40, .35); transform: translate(-50%, -50%) skewY(27deg);
   transition: transform .5s var(--io) calc(var(--i) * 55ms), width .8s var(--e) calc(.3s + var(--i) * 55ms), height .8s var(--e) calc(.3s + var(--i) * 55ms), background .5s ease .5s; }
-.pdA.hand .site { opacity: 0; transition: opacity .5s ease .25s; }
-/* the real build lives in this frame; it is blank until handed the {play} */
+.pdA.ph-hand .site { width: 295px; height: 201px; transform: translate(-50%, -50%) skewY(27deg); opacity: 0; transition: opacity .5s ease .25s; }
+/* step 1: snap onto the hugged sites, fold them back to dots, fly up into the lead sources */
+.pdA.ph-hug .dw, .pdA.ph-hug .site { transition: none !important; }
+.pdA.ph-hug .site { width: 314px; height: 214px; background: #fff; transform: translate(-50%, -50%) skewY(27deg); opacity: 0; }
+.pdA.ph-fold .site { opacity: 1; transition: opacity .2s ease, transform .55s var(--io) calc(var(--i) * 30ms), width .55s var(--io) calc(var(--i) * 30ms), height .55s var(--io) calc(var(--i) * 30ms), background .4s ease; }
+.pdA .site.ld { transition: transform .5s var(--io), width .7s var(--e) .5s, height .7s var(--e) .5s, background .4s ease .5s, border-radius .7s var(--e) .5s, opacity .3s ease 1.2s; }
+.pdA .site.ld.c { width: 64px; height: 64px; border-radius: 50%; background: #dcdad6; }
+.pdA .site.ld.g { width: 136px; height: 64px; border-radius: 32px; background: #fff; display: flex; gap: 8px; justify-content: center; box-shadow: 0 1px 0 rgba(13, 32, 79, .04); }
+.pdA .site.ld.ghost { opacity: 0; }
+.pdA .site.ld > * { animation: pd-pop .5s var(--e) both; animation-delay: 1s; }
+.pdA .site.ld svg { width: 28px; height: 28px; }
+.pdA .site.ld .mk { display: block; width: 28px; height: 28px; background: var(--navy); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; }
+.pdA .site.ld .gw { font: 500 22px/1 var(--font-sans); letter-spacing: -.02em; }
+.pdA .site.ld .gw b { font-weight: 500; }
+.pdA .site.ld.g svg { width: 24px; height: 24px; }
+/* the retro build lives in this frame; it is blank until handed the {play} */
 .pdA .stats { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; visibility: hidden; }
-.pdA.hand .stats { visibility: visible; z-index: 20; }
-.pdA.hand .dw { pointer-events: none; }
+.pdA.ph-hand .stats, .pdA.ph-hug .stats { visibility: visible; z-index: 20; }
+/* step 1 starts: the real sites fade out over the folding frames */
+.pdA.ph-fold .stats { visibility: visible; z-index: 20; opacity: 0; transition: opacity .35s ease, visibility 0s .35s; }
+.pdA.ph-hand .dw { pointer-events: none; }
+/* wires: sources → bus → 30s outreach → messages */
+.pdA .wires { position: absolute; inset: 0; width: 720px; height: 752px; pointer-events: none; }
+.pdA .wires path { fill: none; stroke: rgba(13, 32, 79, .3); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.pdA.s1 .wires path { animation: pd-route .5s var(--e) forwards; animation-delay: var(--d); }
+.pdA .oc { position: absolute; left: 360px; top: 274px; height: 50px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 0 18px; background: #eee8de;
+  font-size: 22px; font-weight: 500; letter-spacing: -.01em; color: var(--navy); white-space: nowrap; opacity: 0; }
+.pdA .oc i, .pdA .oc svg { width: 22px; height: 22px; display: block; }
+.pdA.s1 .oc { animation: pa-oc .6s var(--e) 2.05s both; }
+@keyframes pa-oc { from { opacity: 0; transform: translateX(-50%) scale(.9); } to { opacity: 1; transform: translateX(-50%); } }
+/* the stats panel opens up into the message container */
+.pdA .msgs { position: absolute; left: 40px; top: 372px; width: 640px; height: 340px; border: 1px solid rgba(13, 32, 79, .25); background: transparent; opacity: 0; pointer-events: none; }
+.pdA.s1 .msgs { opacity: 1; animation: pa-msgs 1.45s var(--io) both; }
+@keyframes pa-msgs { 0% { opacity: 0; left: 61px; top: 505px; width: 599px; height: 247px; background: #fff; border-color: transparent; }
+  25% { opacity: 1; left: 61px; top: 505px; width: 599px; height: 247px; background: #fff; border-color: transparent; } }
+.pdA .mi { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 40px 44px; }
+.pdA .who { margin: 0 0 -4px 18px; font-size: 13px; letter-spacing: .02em; color: rgba(13, 32, 79, .55); }
+.pdA .bub { position: relative; margin: 0; max-width: 74%; padding: 13px 19px; border-radius: 22px; background: #e3e2df; font-size: 17px; line-height: 1.3; color: #1d1d1b; }
+.pdA .bub.in::after { content: ""; position: absolute; left: 6px; bottom: -5px; width: 14px; height: 12px; background: inherit; clip-path: polygon(0 100%, 30% 0, 100% 0); }
+.pdA .bub.out { align-self: flex-end; background: var(--blue); color: #fff; }
+.pdA .bub.out::after { content: ""; position: absolute; right: 6px; bottom: -5px; width: 14px; height: 12px; background: inherit; clip-path: polygon(100% 100%, 70% 0, 0 0); }
+.pdA .who, .pdA .bub { opacity: 0; }
+.pdA.s1 .who, .pdA.s1 .bub { animation: pd-up .5s var(--e) both; animation-delay: var(--d); opacity: 1; }
+.pdA .bub.ty { display: inline-flex; gap: 5px; padding: 16px 18px; }
+.pdA .bub.ty i { width: 7px; height: 7px; border-radius: 50%; background: rgba(29, 29, 27, .4); animation: pa-dot 1s ease-in-out infinite; }
+.pdA .bub.ty i:nth-child(2) { animation-delay: .15s; } .pdA .bub.ty i:nth-child(3) { animation-delay: .3s; }
+@keyframes pa-dot { 50% { transform: translateY(-3px); opacity: .5; } }
+.pdA .bub.ty { max-height: 60px; overflow: hidden; }
+.pdA.s1 .bub.ty { animation: pd-up .4s var(--e) both, pa-gone .3s ease forwards; animation-delay: var(--d), calc(var(--d) + 800ms); }
+@keyframes pa-gone { to { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0; margin-bottom: -10px; } }
 
 /* ---------- B: Layers ---------- */
 .pdB { isolation: isolate; }
