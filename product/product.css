@@ -192,12 +192,12 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA.ph-hug .dw, .pdA.ph-hug .site { transition: none !important; }
 .pdA.ph-hug .site { width: 314px; height: 214px; background: #fff; transform: translate(-50%, -50%) skewY(27deg); opacity: 0; }
 .pdA.ph-fold .site { opacity: 1; transition: opacity .2s ease, transform .55s var(--io) calc(var(--i) * 30ms), width .55s var(--io) calc(var(--i) * 30ms), height .55s var(--io) calc(var(--i) * 30ms), background .4s ease; }
-.pdA .site.ld { transition: transform .5s var(--io), width .7s var(--e) .5s, height .7s var(--e) .5s, background .4s ease .5s, border-radius .7s var(--e) .5s, opacity .3s ease 1.2s; }
+.pdA .site.ld { transition: transform .9s var(--io) calc(var(--i) * 35ms), width .9s var(--io) calc(var(--i) * 35ms), height .9s var(--io) calc(var(--i) * 35ms), border-radius .9s var(--io) calc(var(--i) * 35ms), background .6s ease .15s, opacity .2s ease, box-shadow .5s ease; }
 .pdA .site.ld.c { width: 84px; height: 84px; border-radius: 50%; background: #dedbd5; color: rgba(13, 32, 79, .42); } /* inactive sources; Google (white) is the one this lead came from */
 .pdA .site.ld.c .mk { background: rgba(13, 32, 79, .42) !important; }
 .pdA .site.ld.g { width: 180px; height: 84px; border-radius: 42px; background: #fff; display: flex; gap: 8px; justify-content: center; box-shadow: 0 1px 0 rgba(13, 32, 79, .04); }
 .pdA .site.ld.ghost { opacity: 0; }
-.pdA .site.ld > * { animation: pd-pop .5s var(--e) both; animation-delay: 1s; }
+.pdA .site.ld > * { animation: pd-pop .5s var(--e) both; animation-delay: .7s; }
 .pdA .site.ld svg { width: 36px; height: 36px; }
 .pdA .site.ld .mk { display: block; width: 48px; height: 48px; background: var(--navy); -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; }
 .pdA .site.ld .gw { font: 500 29px/1 var(--font-sans); letter-spacing: -.02em; }
@@ -207,7 +207,7 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA .stats { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; visibility: hidden; }
 .pdA.ph-hand .stats, .pdA.ph-hug .stats { visibility: visible; z-index: 20; }
 /* step 1 starts: the real sites fade out over the folding frames */
-.pdA.ph-fold .stats { visibility: visible; z-index: 20; opacity: 0; transition: opacity .35s ease, visibility 0s .35s; }
+.pdA.ph-leads.s1 .stats, .pdA.ph-fold .stats { visibility: visible; z-index: 20; opacity: 0; transition: opacity .35s ease, visibility 0s .35s; }
 .pdA.ph-hand .dw { pointer-events: none; }
 /* wires: sources → bus → 30s outreach → messages */
 .pdA .wires { position: absolute; inset: 0; width: 720px; height: 752px; pointer-events: none; }

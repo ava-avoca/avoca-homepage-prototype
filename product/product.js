@@ -219,7 +219,7 @@
       const ts = [], at = (ms, p) => ts.push(setTimeout(() => setPh(p), ms));
       if (!live) setPh("dots");
       else if (step === 0) { setPh("open"); at(HANDOFF, "hand"); }
-      else { setPh((cur) => (cur === "hand" ? "hug" : cur === "leads" ? "leads" : "fold")); at(60, "fold"); at(700, "leads"); }
+      else { setPh((cur) => (cur === "leads" ? "leads" : "hug")); at(60, "leads"); } // one continuous morph: hugged sites → lead bubbles
       return () => ts.forEach(clearTimeout);
     }, [live, step >= 1]);
     return ph;
