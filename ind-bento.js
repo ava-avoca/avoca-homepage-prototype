@@ -30,7 +30,7 @@
       ? `<img src="https://image.mux.com/${t.mux}/thumbnail.webp?time=2&width=1200" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" aria-hidden="true" data-mux="${t.mux}"></video>`
       : `<img src="${t.img}" alt="" loading="lazy" decoding="async">`;
     return `<a class="ib-tile${t.mux ? " is-video" : ""}" style="grid-area:${t.a}" href="customers.html" aria-label="${esc(t.co)}, ${esc(t.ind)}">
-      ${media}<span class="ib-tag">${esc(t.ind)}</span>
+      ${media}
       <span class="ib-card"><b${t.ph ? ' class="ph"' : ""}>${esc(t.co)}</b><small><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}</small>${arrow}</span></a>`;
   }).join("");
   const tiles = [...grid.children];
