@@ -181,6 +181,7 @@
 
   function mount(el, opts) {
     opts = opts || {};
+    var SPEED = opts.speed || 1; // playback rate: 1.4 = the whole build runs 1.4x faster
     var order = ORDERS[opts.order] ? opts.order : 'frames';
     var intro = opts.intro && opts.intro.items && opts.intro.items.length ? opts.intro : null;
     var labels = opts.labels || (intro && intro.labels) || DEFAULT_LABELS;
@@ -490,7 +491,7 @@
     }
 
     function tick(now) {
-      var t = now - t0;
+      var t = (now - t0) * SPEED;
       if (t >= total) { playing = false; raf = 0; render(total); return; }
       render(t);
       raf = requestAnimationFrame(tick);
@@ -500,7 +501,7 @@
       pause();
       if (reduce) { render(total); return; }
       var start = from == null ? (cur >= total ? 0 : cur) : from;
-      t0 = performance.now() - start;
+      t0 = performance.now() - start / SPEED;
       playing = true;
       raf = requestAnimationFrame(tick);
     }
