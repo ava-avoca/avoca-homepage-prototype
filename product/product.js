@@ -199,7 +199,7 @@
   const SITES = P.open.map(([x]) => ({ x }));
   const DOT_FROM = [520, 470, 420, 470, 520]; // how far below the line each dot starts
   const DOT_POW = [.75, 1.15, 1.7, 1.15, .75];    // parallax: higher = arrives sooner
-  const HANDOFF = 1000;                        // ms after pinning: the real frames take over
+  const HANDOFF = 700;                        // ms after pinning: the real frames take over
   const tagIcon = (name) => { const t = [...document.querySelectorAll('#features .ft-item[data-i="1"] .ft-tags span')].find((x) => x.textContent.trim() === name); return t ? t.firstElementChild.outerHTML : ""; };
   const SHIELD = '<svg viewBox="0 0 24 24"><path d="M12 2 3.5 5.2v6.1c0 5.2 3.6 9.6 8.5 10.7 4.9-1.1 8.5-5.5 8.5-10.7V5.2Z" fill="#4caf72"/><path d="m8 12.2 2.8 2.8L16.4 9.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const FB = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6H17V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5v3.3h2.8V22Z"/></svg>';
@@ -235,22 +235,21 @@
       <div class="deck">
         ${SITES.map((s, i) => html`<div class="dw" data-i=${i} style=${{ left: pos[i][0] + "px", top: pos[i][1] + "px", zIndex: 10 - i }}>
           <div class=${"site " + (ph === "leads" ? "ld " + LEADS[i].cls : "")} style=${{ "--i": i }} dangerouslySetInnerHTML=${{ __html: ph === "leads" ? LEADS[i].html : "" }}></div></div>`)}
-        <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=2" title="Customer sites and their live stats" loading="eager"></iframe>
+        <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=3" title="Customer sites and their live stats" loading="eager"></iframe>
       </div>
       <svg class="wires" viewBox="0 0 720 752" aria-hidden="true">
-        ${[168, 312, 408, 504, 600].map((x, k) => html`<path d=${`M${x} 162 V214`} pathLength="1" style=${{ "--d": 1500 + k * 60 + "ms" }} />`)}
-        <path d="M168 214 H600" pathLength="1" style=${{ "--d": "1750ms" }} />
-        <path d="M360 214 V254" pathLength="1" style=${{ "--d": "1950ms" }} />
-        <path d="M360 304 V346" pathLength="1" style=${{ "--d": "2350ms" }} />
+        ${[168, 312, 408, 504, 600].map((x, k) => html`<path d=${`M${x} 162 V214`} pathLength="1" style=${{ "--d": 800 + k * 50 + "ms" }} />`)}
+        <path d="M168 214 H600" pathLength="1" style=${{ "--d": "1020ms" }} />
+        <path d="M360 214 V254" pathLength="1" style=${{ "--d": "1200ms" }} />
+        <path d="M360 304 V346" pathLength="1" style=${{ "--d": "1500ms" }} />
       </svg>
       <span class="oc"><i dangerouslySetInnerHTML=${{ __html: BOLT }}></i>30s outreach</span>
       <div class="msgs">
         <div class="mi">
-          <span class="who" style=${{ "--d": "2700ms" }}>Manager</span>
-          <p class="bub in ty" style=${{ "--d": "2700ms" }}><i></i><i></i><i></i></p>
-          <p class="bub in" style=${{ "--d": "3500ms" }}>Hey Sharon! Saw the request on Google for the roofing estimate.</p>
-          <p class="bub out" style=${{ "--d": "4700ms" }}>Yes! Can someone come look at it this week?</p>
-          <p class="bub in" style=${{ "--d": "5800ms" }}>You’re booked for Thursday at 9 AM ✓</p>
+          <span class="who" style=${{ "--d": "1750ms" }}>Manager</span>
+          <p class="bub in" style=${{ "--d": "1750ms" }}>Hey Sharon! Saw the request on Google for the roofing estimate.</p>
+          <p class="bub out" style=${{ "--d": "2700ms" }}>Yes! Can someone come look at it this week?</p>
+          <p class="bub in" style=${{ "--d": "3600ms" }}>You’re booked for Thursday at 9 AM ✓</p>
         </div>
       </div>
     </div>`;

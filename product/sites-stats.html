@@ -271,6 +271,7 @@ html,body{margin:0!important;padding:0!important;width:100%!important;height:100
 .wrap{max-width:none!important;padding:0!important;margin:0!important;width:100%!important;height:100%!important}
 .frame{width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;background:transparent!important}
 #stage,.stage{background:transparent!important}
+.card.notrace .edges{opacity:0!important}.ready .slot.active .card .edges{opacity:1!important}
 /* product A: stats panel wider, running into the floor of the box */
 .dash{left:85px!important;width:840px!important;padding-bottom:40px!important}
 </style>
@@ -539,7 +540,7 @@ function setActive(i){
    1050–2300  pages paint, blocks wipe to real content
    2050–2700  frames ease together and hug; glow fades
    2650       stats rise, oversized and bleeding past the frame         */
-const T = { trace:0, lay:[500,1150], fill:[1050,2300], hug:[2050,650], stats:2950, stagger:55 };
+const T = { trace:0, lay:[150,600], fill:[500,1350], hug:[1150,550], stats:1550, stagger:40 }; // product A: tightened (was lay 500–1150, fill 1050–2300, hug 2050, stats 2950)
 function at(ms, fn){ timers.push(setTimeout(fn, ms)); }
 function play(){
   timers.forEach(clearTimeout); timers = []; ready = false; tweenId++; current = null;
@@ -570,7 +571,7 @@ function play(){
       {duration:ms(600), delay:ms(d), fill:"both", easing:"cubic-bezier(.16,1,.3,1)"});
     slot.animate([{transform:open},{transform:shut}],
       {duration:ms(T.hug[1]), delay:ms(T.hug[0] + i*20), fill:"forwards", easing:"cubic-bezier(.34,1.25,.42,1)"});
-    at(ms(T.trace + d + 60), () => slot.firstElementChild.classList.add("trace"));
+    at(ms(T.trace + d + 60), () => slot.firstElementChild.classList.add("trace","notrace"));
 
     const site = slot.querySelector(".site");
     const blocks = [...slot.querySelectorAll(".sk")], n = blocks.length;
