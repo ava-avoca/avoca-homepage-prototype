@@ -238,6 +238,70 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA.s1 .bub.ty { animation: pd-up .4s var(--e) both, pa-gone .3s ease forwards; animation-delay: var(--d), calc(var(--d) + 800ms); }
 @keyframes pa-gone { to { opacity: 0; max-height: 0; padding-top: 0; padding-bottom: 0; margin-bottom: -10px; } }
 
+/* ---- step 2: Answer Every Call ---- */
+.pdA.ph-call .stats { visibility: hidden; }
+/* step-1 pieces bow out */
+@keyframes pa-out { to { opacity: 0; } }
+.pdA.s2 .wires path { stroke-dashoffset: 0; animation: pa-out .3s ease forwards; }
+.pdA.s2 .oc { opacity: 1; transform: translateX(-50%); animation: pa-out .3s ease forwards; }
+.pdA.s2 .who, .pdA.s2 .bub { opacity: 1; }
+.pdA.s2 .mi { opacity: 0; transition: opacity .3s ease; }
+/* the sources become the call */
+.pdA .site.cl { transition: transform .9s var(--io) calc(var(--i) * 35ms), width .9s var(--io) calc(var(--i) * 35ms), height .9s var(--io) calc(var(--i) * 35ms), border-radius .9s var(--io) calc(var(--i) * 35ms), background .6s ease .15s, opacity .3s ease, box-shadow .5s ease; }
+.pdA .site.cl.pill { width: 464px; height: 100px; border-radius: 50px; background: rgba(255, 255, 255, .5); box-shadow: inset 0 0 0 1px rgba(13, 32, 79, .26); }
+.pdA .site.cl.av { width: 78px; height: 78px; border-radius: 50%; background: #d8d4cc url(../assets/av3.webp) center / 112% no-repeat; }
+.pdA .site.cl.bt { width: 60px; height: 60px; border-radius: 50%; background: #dcd9d3; color: rgba(13, 32, 79, .6); }
+.pdA .site.cl.bt svg { width: 24px; height: 24px; }
+.pdA .site.cl.bt.end { background: #e5484d; color: #fff; }
+.pdA .site.cl.gone { opacity: 0; width: 16px; height: 16px; }
+.pdA .site.cl > * { animation: pd-pop .45s var(--e) both; animation-delay: .65s; }
+.pdA .who2 { position: absolute; left: 232px; top: 98px; display: flex; flex-direction: column; gap: 4px; opacity: 0; pointer-events: none; }
+.pdA .who2 b { font-size: 19px; font-weight: 500; letter-spacing: -.01em; }
+.pdA .who2 small { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: rgba(13, 32, 79, .6); }
+.pdA .who2 small i { width: 7px; height: 7px; border-radius: 50%; background: #34c759; animation: pd-blink 1.4s steps(1) infinite; }
+.pdA.s2 .who2 { animation: pd-up .5s var(--e) .75s both; opacity: 1; }
+.pdA .wires2 { position: absolute; inset: 0; width: 720px; height: 752px; pointer-events: none; }
+.pdA .wires2 path { fill: none; stroke: rgba(13, 32, 79, .3); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.pdA.s2 .wires2 path { animation: pd-route .4s var(--e) forwards; animation-delay: var(--d); }
+/* the Avoca core, with the Human in the Loop blob growing out of it */
+.pdA .core { position: absolute; left: 302px; top: 177px; width: 162px; height: 116px; opacity: 0; transform: scale(.6); transform-origin: 58px 58px; pointer-events: none; }
+.pdA.s2 .core { opacity: 1; transform: none; transition: opacity .35s ease .95s, transform .7s cubic-bezier(.34, 1.4, .5, 1) .95s; }
+.pdA .blob { position: absolute; left: 0; top: 0; width: 116px; height: 116px; overflow: hidden; }
+.pdA.s2 .blob { width: 162px; transition: width .6s cubic-bezier(.34, 1.25, .5, 1) 2s; }
+.pdA .blob > svg { width: 162px; height: 116px; display: block; } .pdA .blob > svg path { fill: #13204a; }
+.pdA .blob i { position: absolute; left: 110px; top: 42px; width: 32px; height: 32px; color: #fff; opacity: 0; }
+.pdA .blob i svg { width: 32px; height: 32px; }
+.pdA.s2 .blob i { opacity: 1; transition: opacity .3s ease 2.4s; }
+.pdA .orb { position: absolute; left: 9px; top: 9px; width: 98px; height: 98px; border-radius: 50%; background: #3272c9; display: grid; place-items: center; }
+.pdA .orb img { width: 44px; height: 44px; filter: brightness(0) invert(1); }
+.pdA.s2 .orb img { animation: pa-spin 6s linear infinite; }
+@keyframes pa-spin { to { transform: rotate(360deg); } }
+.pdA .hitl { position: absolute; left: 480px; top: 212px; display: flex; flex-direction: column; gap: 3px; opacity: 0; pointer-events: none; }
+.pdA .hitl b { font-size: 19px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; }
+.pdA .hitl small { font-size: 14px; color: rgba(13, 32, 79, .6); white-space: nowrap; }
+.pdA.s2 .hitl { animation: pd-up .5s var(--e) 2.35s both; opacity: 1; }
+/* the output panel becomes the call log */
+.pdA.s2 .msgs { opacity: 1; top: 310px; height: 442px; transition: top .8s var(--io), height .8s var(--io); }
+.pdA .lg { position: absolute; left: 14px; right: 14px; top: 14px; bottom: 0; background: #f6f6f6; border: 1px solid #e3e3e3; border-bottom: 0; opacity: 0; font-family: var(--font-sans); }
+.pdA.s2 .lg { opacity: 1; transition: opacity .4s ease .3s; }
+.pdA .lh { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 20px; border-bottom: 1px solid #e6e6e6; }
+.pdA .lh b { font-size: 17px; font-weight: 500; } .pdA .lh span { font-size: 13px; color: rgba(13, 32, 79, .55); }
+.pdA .lr { position: relative; display: grid; grid-template-columns: 40px 1fr 56px 150px; align-items: center; column-gap: 12px; height: 66px; padding: 0 20px; border-bottom: 1px solid #ececec; opacity: 0; }
+.pdA.s2 .lr { animation: pd-up .5s var(--e) both; animation-delay: var(--d); opacity: 1; }
+.pdA .lr.now { background: #fff; box-shadow: inset 3px 0 0 var(--blue); }
+.pdA .lav { width: 36px; height: 36px; border-radius: 50%; background: #e2e0dc; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: rgba(13, 32, 79, .7); }
+.pdA .lr.now .lav { background: #d8d4cc url(../assets/av3.webp) center / 112% no-repeat; color: transparent; }
+.pdA .lnm { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .pdA .lnm b { font-size: 16px; font-weight: 500; } .pdA .lnm small { font-size: 13px; color: rgba(13, 32, 79, .55); }
+.pdA .ldu { font-size: 14px; color: rgba(13, 32, 79, .6); font-variant-numeric: tabular-nums; }
+.pdA .lo { position: relative; justify-self: end; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; font-size: 13px; font-weight: 600; border-radius: 2px; white-space: nowrap; }
+.pdA .lo em { font-style: normal; }
+.pdA .lo.ok { background: #e2f2e2; color: #1a7f37; } .pdA .lo.mut { background: #ebebeb; color: #555; } .pdA .lo.hu { background: #e4e9f4; color: var(--navy); }
+.pdA .lo .hi, .pdA .lo .hi svg { width: 15px; height: 15px; display: block; }
+/* the call happening now: Live, then Booked */
+.pdA .lv { position: absolute; inset: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: var(--blue); color: #fff; border-radius: 2px; }
+.pdA .lv i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: pd-blink 1s steps(1) infinite; }
+.pdA.s2 .lr.now .lv { animation: pa-out .3s ease 3s forwards; }
+
 /* ---------- B: Layers ---------- */
 .pdB { isolation: isolate; }
 .pdB .iso { position: absolute; left: 50%; top: 628px; width: 230px; height: 230px; margin: -115px 0 0 -115px; transform-style: preserve-3d;

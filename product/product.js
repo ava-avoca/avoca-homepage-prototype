@@ -189,12 +189,15 @@
    *   (product/sites-stats.html, from features/tab1) first shows its frames, then hand off to it. The grey box forms around it.
    * 1 Convert Every Lead — the sites fold back into dots, the dots fly up and become the lead sources (Google Guaranteed, Yelp,
    *   Thumbtack, Angi, Facebook), lines run down into "30s outreach", and the stats panel becomes the messages panel.
+   * 2 Answer Every Call — the sources become the call: one pill holds the caller, avatar and two call buttons; a line drops
+   *   into the spinning Avoca core, the Human in the Loop blob extends out of it, and the panel becomes the call log.
    * The grey box is the constant: once formed it stays, and only its inputs (top) and output panel (bottom) change. */
   const LINE = 290;
   const P = {                                   // dot/frame centres per phase (canvas px)
     open: [138, 249, 360, 471, 583].map((x) => [x, LINE]),          // sites-stats.html's spread-out frames
     hug: [192, 276, 360, 444, 528].map((x) => [x, 308]),            // …and where they end up hugged together
     leads: [[168, 120], [312, 120], [408, 120], [504, 120], [600, 120]],
+    call: [[360, 120], [178, 120], [474, 120], [546, 120], [600, 120]],
   };
   const SITES = P.open.map(([x]) => ({ x }));
   const DOT_FROM = [520, 470, 420, 470, 520]; // how far below the line each dot starts
@@ -210,18 +213,34 @@
     { cls: "c", html: '<i class="mk" style="-webkit-mask-image:url(assets/src-3.svg);mask-image:url(assets/src-3.svg)"></i>' },
     { cls: "c", html: FB },
   ];
+  const CALL = [
+    { cls: "pill", html: "" },
+    { cls: "av", html: "" },
+    { cls: "bt", html: '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V232a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z"/></svg>' },
+    { cls: "bt end", html: '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M231.59,90.13C203.31,61.85,166.43,48,128,48S52.69,61.85,24.41,90.13c-13.2,13.2-14.33,33.57-2.68,48.08l20.19,25.15a16,16,0,0,0,19.19,4.75l35.92-16.2.36-.17A16,16,0,0,0,107,140.84l4.06-24.37a87.32,87.32,0,0,1,33.88,0L149,140.84a16,16,0,0,0,9.6,12.08l.36.17,35.92,16.2a16,16,0,0,0,19.19-4.75l20.19-25.15C245.92,123.7,244.79,103.33,231.59,90.13Z"/></svg>' },
+    { cls: "gone", html: "" },
+  ];
+  const PEOPLE = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg>';
+  const LOG = [ // caller, reason, duration, outcome [label, kind]
+    ["Alejandro A.", "AC not cooling", "2:14", ["Booked · $640", "ok"]],
+    ["Marcus T.", "Water heater leak", "3:02", ["Booked · $1,180", "ok"]],
+    ["Priya S.", "Warranty question", "1:12", ["Answered", "mut"]],
+    ["Tom B.", "Billing dispute", "4:40", ["To Mike · human", "hu"]],
+    ["Lena O.", "Maintenance plan", "2:51", ["Booked · $189", "ok"]],
+  ];
   const BOLT = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg>';
 
-  // phase for this step: dots → open → hand (step 0); hug → fold → leads (step 1)
+  // phase for this step: dots → open → hand (step 0); hug → leads (step 1); → call (step 2+)
   function usePhase(live, step) {
     const [ph, setPh] = useState("dots");
     useEffect(() => {
       const ts = [], at = (ms, p) => ts.push(setTimeout(() => setPh(p), ms));
       if (!live) setPh("dots");
       else if (step === 0) { setPh("open"); at(HANDOFF, "hand"); }
-      else { setPh((cur) => (cur === "leads" ? "leads" : "hug")); at(60, "leads"); } // one continuous morph: hugged sites → lead bubbles
+      else if (step === 1) { setPh((cur) => (cur === "leads" ? "leads" : "hug")); at(60, "leads"); } // one continuous morph: hugged sites → lead bubbles
+      else { setPh((cur) => (cur === "call" ? "call" : cur === "hand" || cur === "open" ? "hug" : cur)); at(60, "call"); } // lead bubbles → the call
       return () => ts.forEach(clearTimeout);
-    }, [live, step >= 1]);
+    }, [live, Math.min(step, 2)]);
     return ph;
   }
 
@@ -229,12 +248,13 @@
     const frame = useRef(null), ph = usePhase(live, step);
     const send = (msg) => { const f = frame.current; f && f.contentWindow && f.contentWindow.postMessage(msg, "*"); };
     useEffect(() => { if (ph === "hand") send({ play: true }); else if (ph === "dots" || ph === "open") send({ reset: true }); }, [ph]);
-    const pos = ph === "leads" ? P.leads : ph === "hug" || ph === "fold" ? P.hug : P.open;
-    const lead = step >= 1 && ph !== "dots";
-    return html`<div class=${"pdA ph-" + ph + (live ? " live" : "") + (lead ? " s1" : "")}>
+    const pos = P[ph] || (ph === "fold" ? P.hug : P.open);
+    const sc = ph === "dots" ? "" : step === 1 ? " s1" : step >= 2 ? " s2" : "";
+    const look = (i) => ph === "leads" ? ["ld " + LEADS[i].cls, LEADS[i].html] : ph === "call" ? ["cl " + CALL[i].cls, CALL[i].html] : ["", ""];
+    return html`<div class=${"pdA ph-" + ph + (live ? " live" : "") + sc}>
       <div class="deck">
-        ${SITES.map((s, i) => html`<div class="dw" data-i=${i} style=${{ left: pos[i][0] + "px", top: pos[i][1] + "px", zIndex: 10 - i }}>
-          <div class=${"site " + (ph === "leads" ? "ld " + LEADS[i].cls : "")} style=${{ "--i": i }} dangerouslySetInnerHTML=${{ __html: ph === "leads" ? LEADS[i].html : "" }}></div></div>`)}
+        ${SITES.map((s, i) => html`<div class="dw" data-i=${i} style=${{ left: pos[i][0] + "px", top: pos[i][1] + "px", zIndex: ph === "call" ? i + 1 : 10 - i }}>
+          <div class=${"site " + look(i)[0]} style=${{ "--i": i }} dangerouslySetInnerHTML=${{ __html: look(i)[1] }}></div></div>`)}
         <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=3" title="Customer sites and their live stats" loading="eager"></iframe>
       </div>
       <svg class="wires" viewBox="0 0 720 752" aria-hidden="true">
@@ -244,12 +264,25 @@
         <path d="M360 304 V346" pathLength="1" style=${{ "--d": "1500ms" }} />
       </svg>
       <span class="oc"><i dangerouslySetInnerHTML=${{ __html: BOLT }}></i>30s outreach</span>
+      <div class="who2"><b>Alejandro A.</b><small><i></i>On call · Avoca answering</small></div>
+      <svg class="wires2" viewBox="0 0 720 752" aria-hidden="true"><path d="M360 170 V182" pathLength="1" style=${{ "--d": "700ms" }} /><path d="M360 288 V310" pathLength="1" style=${{ "--d": "1250ms" }} /></svg>
+      <div class="core">
+        <div class="blob"><svg viewBox="0 0 162 116"><path d="M58 0 C80 0 96 12 108 20 L124 20 A38 38 0 0 1 124 96 L108 96 C96 104 80 116 58 116 A58 58 0 0 1 58 0 Z" /></svg><i dangerouslySetInnerHTML=${{ __html: PEOPLE }}></i></div>
+        <span class="orb"><img src="assets/logo-icon.svg" alt="" /></span>
+      </div>
+      <div class="hitl"><b>Human in the Loop</b><small>Fallback for complex calls</small></div>
       <div class="msgs">
         <div class="mi">
           <span class="who" style=${{ "--d": "1750ms" }}>Manager</span>
           <p class="bub in" style=${{ "--d": "1750ms" }}>Hey Sharon! Saw the request on Google for the roofing estimate.</p>
           <p class="bub out" style=${{ "--d": "2700ms" }}>Yes! Can someone come look at it this week?</p>
           <p class="bub in" style=${{ "--d": "3600ms" }}>You’re booked for Thursday at 9 AM ✓</p>
+        </div>
+        <div class="lg">
+          <div class="lh"><b>Call log</b><span>Today · 128 calls answered</span></div>
+          ${LOG.map(([n, r, t, [o, k]], j) => html`<div class=${"lr" + (j === 0 ? " now" : "")} style=${{ "--d": 1500 + j * 110 + "ms" }}>
+            <span class="lav">${n.split(" ").map((w) => w[0]).join("")}</span><span class="lnm"><b>${n}</b><small>${r}</small></span><span class="ldu">${t}</span>
+            <span class=${"lo " + k}>${j === 0 ? html`<em class="lv"><i></i>Live</em>` : null}${k === "hu" ? html`<i class="hi" dangerouslySetInnerHTML=${{ __html: PEOPLE }}></i>` : null}<em class="lf">${o}</em></span></div>`)}
         </div>
       </div>
     </div>`;
