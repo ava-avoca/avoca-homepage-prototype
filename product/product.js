@@ -188,14 +188,14 @@
    * Pinned on "Drive More Traffic": the dots tilt into five real customer sites (product/site.html, the old
    * "AI sites" mockups with photos), each skeleton-loads, and the Analytics box (the constant for every
    * later pillar) rolls up its numbers. Hover a site to pull it forward and load its own metrics. */
-  const LINE = 246; // the horizontal line the dots land on (canvas px)
+  const LINE = 214; // the horizontal line the dots land on (canvas px)
   // order = left → right; left frames sit in front. m: visitors, page views, conversion %. d: deltas.
   const SITES = [
-    { k: "north", url: "northlineplumbing.com", x: 100, s: .82, m: [15050, 24923, 7.7], d: [102, 23, 33] },
-    { k: "bright", url: "brightwire.co", x: 242, s: .82, m: [9812, 16207, 5.9], d: [64, 18, 21] },
-    { k: "cool", url: "coolpointair.com", x: 384, s: .82, m: [21340, 33615, 9.2], d: [128, 37, 41] },
-    { k: "summit", url: "summitroofingco.com", x: 526, s: .82, m: [6430, 11980, 4.3], d: [41, 12, 9] },
-    { k: "shield", url: "greenshieldpest.com", x: 668, s: .82, m: [7240, 12110, 6.4], d: [52, 15, 18] },
+    { k: "north", url: "northlineplumbing.com", x: 180, s: .66, m: [15050, 24923, 7.7], d: [102, 23, 33] },
+    { k: "bright", url: "brightwire.co", x: 250, s: .66, m: [9812, 16207, 5.9], d: [64, 18, 21] },
+    { k: "cool", url: "coolpointair.com", x: 320, s: .66, m: [21340, 33615, 9.2], d: [128, 37, 41] },
+    { k: "summit", url: "summitroofingco.com", x: 390, s: .66, m: [6430, 11980, 4.3], d: [41, 12, 9] },
+    { k: "shield", url: "greenshieldpest.com", x: 460, s: .66, m: [7240, 12110, 6.4], d: [52, 15, 18] },
   ];
   const DEF = 2; // Coolpoint (centre) is pulled forward by default
   const DOT_FROM = [520, 470, 420, 470, 520]; // how far below the line each dot starts
@@ -230,7 +230,7 @@
     const pick = (i) => { if (!live || i === act) return; setAct(i); setRolls((r) => r + 1); };
     const S = SITES[act], delay = rolls ? 0 : 2700;
     return html`<div class=${"pdA" + (live ? " live" : "")} onMouseLeave=${() => pick(DEF)}>
-      <div class="deck">
+      <div class="deck" aria-label="Customer sites">
       ${SITES.map((s, i) => html`<div class=${"dw" + (live && i === act ? " act" : "")} data-i=${i} style=${{ left: s.x + "px", top: LINE + "px", zIndex: live && i === act ? 20 : 10 - i }}
           onMouseEnter=${() => pick(i)} onFocus=${() => pick(i)} tabIndex=${live ? 0 : -1} aria-label=${s.url + ": show stats"}>
         <div class="site" style=${{ "--i": i, "--s": s.s }}>
