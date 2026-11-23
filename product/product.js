@@ -190,7 +190,7 @@
    * in, skeleton → real sites, the stack hugs together, the stats panel rises, hover a site to load its stats.
    * The grey box forms around it all once the frames are open. */
   // frame centres = sites-stats.html's spread-out positions (stage 1010×980 fit into the 720×752 box, k = .713)
-  const LINE = 264;
+  const LINE = 290;
   const SITES = [138, 249, 360, 471, 583].map((x) => ({ x }));
   const DOT_FROM = [520, 470, 420, 470, 520]; // how far below the line each dot starts
   const DOT_POW = [1, 1.35, 1.8, 1.35, 1];    // parallax: higher = arrives sooner
@@ -208,7 +208,7 @@
     return html`<div class=${"pdA" + (live ? " live" : "") + (hand ? " hand" : "")}>
       <div class="deck">
         ${SITES.map((s, i) => html`<div class="dw" data-i=${i} style=${{ left: s.x + "px", top: LINE + "px", zIndex: 10 - i }}><div class="site" style=${{ "--i": i }}></div></div>`)}
-        <iframe class="stats" ref=${frame} src="product/sites-stats.html" title="Customer sites and their live stats" loading="eager"></iframe>
+        <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=2" title="Customer sites and their live stats" loading="eager"></iframe>
       </div>
     </div>`;
   }

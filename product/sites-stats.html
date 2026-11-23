@@ -271,6 +271,8 @@ html,body{margin:0!important;padding:0!important;width:100%!important;height:100
 .wrap{max-width:none!important;padding:0!important;margin:0!important;width:100%!important;height:100%!important}
 .frame{width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;background:transparent!important}
 #stage,.stage{background:transparent!important}
+/* product A: stats panel wider, running into the floor of the box */
+.dash{left:85px!important;width:840px!important;padding-bottom:40px!important}
 </style>
 </head>
 <body>
@@ -479,7 +481,7 @@ document.addEventListener("click", () => ready && current !== DEF && setActive(D
 const frame = document.getElementById("frame"), stage = document.getElementById("stage");
 function fit(){
   const fw=document.documentElement.clientWidth, fh=document.documentElement.clientHeight, k=Math.min(fw/1010, fh/980);
-  stage.style.transform = `translate(${(fw-1010*k)/2}px,${(fh-980*k)/2}px) scale(${k})`;
+  stage.style.transform = `translate(${(fw-1010*k)/2}px,${fh-980*k}px) scale(${k})`; // product A: stage sits on the box floor
   frame.style.width = fw + "px"; frame.style.height = fh + "px";
 }
 addEventListener("resize", fit); fit();
