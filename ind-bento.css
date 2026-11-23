@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Industries, variant B: bento grid (#industriesB).
+   12-column grid with square row units (row height = column width), so every
+   tile's ratio is just its span: 6×4 = 3:2, 3×2 = 3:2, 6×2 = 3:1, 4×4 = 1:1.
+   Tiles are placed by grid-template-areas per breakpoint (12 → 6 → 2 cols),
+   so the mosaic never leaves holes. Tiles fade into place as they scroll in.
+   ========================================================================== */
+.v3-bento { --ib-pad: clamp(16px, 3.4vw, 56px); --ib-max: 1440px; --ib-gap: clamp(8px, .9vw, 14px); --ib-cols: 12;
+  --ib-unit: calc((min(100vw - 2 * var(--ib-pad), var(--ib-max)) - (var(--ib-cols) - 1) * var(--ib-gap)) / var(--ib-cols));
+  background: var(--cream); color: var(--navy); padding: 120px 0 140px; border-bottom: 1px solid var(--rule); }
+.v3-bento .ic-head { margin-bottom: 72px; }
+
+.ib-grid { display: grid; gap: var(--ib-gap); max-width: var(--ib-max); margin: 0 auto; padding: 0 var(--ib-pad); box-sizing: content-box;
+  grid-template-columns: repeat(var(--ib-cols), minmax(0, 1fr)); grid-auto-rows: var(--ib-unit);
+  grid-template-areas:
+    "a a a a a a b b b c c c"
+    "a a a a a a b b b c c c"
+    "a a a a a a d d d d d d"
+    "a a a a a a d d d d d d"
+    "e e e e f f f f h h h h"
+    "e e e e f f f f h h h h"
+    "e e e e g g g g h h h h"
+    "e e e e g g g g h h h h"
+    "k k k m m m m m m i i i"
+    "k k k m m m m m m i i i"
+    "k k k m m m m m m j j j"
+    "k k k m m m m m m j j j"; }
+@media (max-width: 1024px) {
+  .v3-bento { --ib-cols: 6; }
+  .ib-grid { grid-template-areas:
+    "a a a a a a" "a a a a a a" "a a a a a a"
+    "b b b c c c" "b b b c c c"
+    "d d d d d d" "d d d d d d"
+    "e e e h h h" "e e e h h h" "e e e h h h"
+    "f f f g g g" "f f f g g g"
+    "m m m m m m" "m m m m m m" "m m m m m m"
+    "k k i i j j" "k k i i j j"; }
+}
+@media (max-width: 640px) {
+  .v3-bento { --ib-cols: 2; padding: 88px 0 96px; }
+  .v3-bento .ic-head { margin-bottom: 48px; }
+  .ib-grid { grid-template-areas:
+    "a a" "a a" "b c" "d d" "e f" "h h" "h h" "g k" "m m" "m m" "i j"; }
+}
+
+/* ---------- tile ---------- */
+.ib-tile { position: relative; overflow: hidden; display: block; background: var(--navy); color: var(--navy); text-decoration: none; isolation: isolate; }
+.ib-tile img, .ib-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ib-tile video { opacity: 0; transition: opacity .6s ease; }
+.ib-tile video.live { opacity: 1; }
+/* black scrim (never navy on footage): light at the top for the tag, heavier at the foot under the card */
+.ib-tile::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(rgba(0,0,0,.28), transparent 22%, transparent 62%, rgba(0,0,0,.32)); }
+.ib-tile:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* industry tag, top-left */
+.ib-tag { position: absolute; z-index: 2; top: 14px; left: 14px; padding: 6px 10px 5px; background: var(--cream); color: var(--navy);
+  font: 500 12px/1 var(--font-sans); letter-spacing: .02em; }
+.ib-tile.is-video .ib-tag::before { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 7px 1px 0; vertical-align: middle; background: var(--blue); }
+
+/* hover card: company + industry, rises from the bottom-left */
+.ib-card { position: absolute; z-index: 2; left: 14px; bottom: 14px; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 18px;
+  min-width: min(230px, calc(100% - 28px)); max-width: calc(100% - 28px); box-sizing: border-box; padding: 14px 16px; background: var(--cream);
+  opacity: 0; translate: 0 12px; transition: opacity .3s ease, translate .45s var(--ease-out); pointer-events: none; }
+.ib-card b { font: 500 16px/1.2 var(--font-sans); color: var(--navy); }
+.ib-card small { grid-column: 1; margin-top: 4px; font: 500 13px/1.2 var(--font-sans); color: var(--text-muted); }
+.ib-card svg { grid-column: 2; grid-row: 1 / span 2; width: 14px; height: 14px; color: var(--blue); transition: translate .3s var(--ease-out); }
+.ib-tile:hover .ib-card, .ib-tile:focus-visible .ib-card { opacity: 1; translate: 0 0; }
+.ib-tile:hover .ib-card svg { translate: 3px 0; }
+.ib-tile img { transition: scale 1.2s var(--ease-out); }
+.ib-tile:hover img { scale: 1.03; }
+/* touch: no hover, so the card sits there quietly */
+@media (hover: none) { .ib-card { opacity: 1; translate: 0 0; padding: 10px 12px; min-width: 0; } .ib-card svg { display: none; } }
+@media (max-width: 640px) { .ib-tag { top: 10px; left: 10px; font-size: 11px; } .ib-card { left: 10px; bottom: 10px; max-width: calc(100% - 20px); } .ib-card b { font-size: 14px; } .ib-card small { font-size: 12px; } }
+
+/* ---------- scroll-in: each tile fades up into place, the photo settles from a slight zoom ---------- */
+html.js .ib-tile { opacity: 0; translate: 0 36px; transition: opacity .9s ease, translate 1.1s var(--ease-out); transition-delay: var(--ib-d, 0ms); }
+html.js .ib-tile > img, html.js .ib-tile > video { scale: 1.08; transition: scale 1.6s var(--ease-out), opacity .6s ease; transition-delay: var(--ib-d, 0ms); }
+html.js .ib-tile.in { opacity: 1; translate: 0 0; }
+html.js .ib-tile.in > img, html.js .ib-tile.in > video { scale: 1; }
+html.js .ib-tile.in:hover > img { scale: 1.03; transition-delay: 0ms; }
+@media (prefers-reduced-motion: reduce) {
+  html.js .ib-tile, html.js .ib-tile > img, html.js .ib-tile > video { translate: none; scale: none; transition: opacity .4s ease; }
+}
+
+/* A/B: only one industries section shows */
+body:not([data-ind="a"]) #industries { display: none; }
+body[data-ind="a"] #industriesB { display: none; }
+.ab-ind { bottom: 88px !important; }
+.v3-bento, .v3-bento * { text-transform: none; } .v3-bento .ic-head h2 { letter-spacing: -.03em; }

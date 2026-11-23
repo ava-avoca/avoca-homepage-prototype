@@ -42,4 +42,21 @@
   }
   bui.addEventListener("click", (e) => { const x = e.target.closest("button"); if (x) applyBg(x.dataset.b); });
   applyBg(bg);
+
+  // Industries: A = carousel (#industries), B = bento grid (#industriesB). ?ind=a|b, else the last choice, else B.
+  const IKEY = "avoca-industries";
+  const IQ = new URLSearchParams(location.search).get("ind");
+  let ind = IQ === "a" || IQ === "b" ? IQ : (() => { try { return localStorage.getItem(IKEY) || "b"; } catch (e) { return "b"; } })();
+  const iui = document.createElement("div");
+  iui.className = "ab-toggle ab-ind"; iui.setAttribute("role", "group"); iui.setAttribute("aria-label", "Industries section");
+  iui.innerHTML = '<span class="ab-label">Industries</span><button type="button" data-i="a">A</button><button type="button" data-i="b">B</button>';
+  document.body.appendChild(iui);
+  function applyInd(i) {
+    ind = i; document.body.dataset.ind = i;
+    iui.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.i === i)));
+    try { localStorage.setItem(IKEY, i); } catch (e) {}
+    dispatchEvent(new Event("resize"));
+  }
+  iui.addEventListener("click", (e) => { const x = e.target.closest("button"); if (x) applyInd(x.dataset.i); });
+  applyInd(ind);
 })();
