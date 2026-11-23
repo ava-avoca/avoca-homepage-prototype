@@ -185,40 +185,61 @@
 
   /* ---------------- A: one product, opening animation ----------------
    * Scrolling in: five dots rise with parallax (centre leads, edges lag) and land on one line.
-   * Pinned on "Drive More Traffic": the dots tilt into five website frames, the skeleton loads and paints,
-   * and the Analytics box (the constant for every later pillar) rolls up its numbers. */
-  const LINE = 213; // the horizontal line the dots land on (canvas px)
-  // x centre, frame w/h before the tilt, and the skeleton layout of each site
+   * Pinned on "Drive More Traffic": the dots tilt into five real customer sites (product/site.html, the old
+   * "AI sites" mockups with photos), each skeleton-loads, and the Analytics box (the constant for every
+   * later pillar) rolls up its numbers. Hover a site to pull it forward and load its own metrics. */
+  const LINE = 236; // the horizontal line the dots land on (canvas px)
+  // order = left → right; left frames sit in front. m: visitors, page views, conversion %. d: deltas.
   const SITES = [
-    { x: 169, w: 120, h: 224, rows: ["nav", "hero", "l2", "l1", "cta", "tiles"] },
-    { x: 263, w: 150, h: 283, rows: ["nav", "photo", "l2", "l1", "l1", "cta", "tiles"] },
-    { x: 344, w: 120, h: 224, rows: ["nav", "l2", "l1", "photo", "cta", "l1"] },
-    { x: 433, w: 84, h: 171, rows: ["nav", "hero", "l1", "cta", "tiles"] },
-    { x: 493, w: 84, h: 171, rows: ["nav", "l2", "photo", "l1", "cta"] },
+    { k: "north", url: "northlineplumbing.com", x: 170, s: 1, m: [15050, 24923, 7.7], d: [102, 23, 33] },
+    { k: "cool", url: "coolpointair.com", x: 265, s: 1, m: [21340, 33615, 9.2], d: [128, 37, 41] },
+    { k: "bright", url: "brightwire.co", x: 360, s: 1, m: [9812, 16207, 5.9], d: [64, 18, 21] },
+    { k: "summit", url: "summitroofingco.com", x: 455, s: 1, m: [6430, 11980, 4.3], d: [41, 12, 9] },
+    { k: "shield", url: "greenshieldpest.com", x: 550, s: 1, m: [7240, 12110, 6.4], d: [52, 15, 18] },
   ];
+  const DEF = 1; // Coolpoint is pulled forward by default
   const DOT_FROM = [520, 470, 420, 470, 520]; // how far below the line each dot starts
   const DOT_POW = [1, 1.35, 1.8, 1.35, 1];    // parallax: higher = arrives sooner
 
-  function Odo({ text }) { // slot-machine roll, same feel as the results section; never starts from 0
+  function Odo({ text, delay }) { // slot-machine roll, same feel as the results section; never starts from 0
     let k = 0;
-    return html`<span class="po" aria-label=${text}>${[...text].map((ch) => {
+    return html`<span class="po" aria-label=${text} style=${{ "--dl": delay + "ms" }}>${[...text].map((ch) => {
       if (!/\d/.test(ch)) return html`<span class="po-c">${ch}</span>`;
       const dg = +ch, to = dg + 10, from = to - (2 + ((k++ * 3 + dg) % 4));
       return html`<span class="po-d"><span class="po-s" style=${{ "--from": from, "--to": to }}>${[...Array(20)].map((_, n) => html`<span>${n % 10}</span>`)}</span></span>`;
     })}</span>`;
   }
   const BOLT = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg>';
+  const fmt = (n) => Math.round(n).toLocaleString("en-US");
 
   function VSites({ live }) {
-    return html`<div class=${"pdA" + (live ? " live" : "")}>
-      ${SITES.map((s, i) => html`<div class="dw" data-i=${i} style=${{ left: s.x + "px", top: LINE + "px" }}>
-        <div class="site" style=${{ "--i": i, "--w": s.w + "px", "--h": s.h + "px" }}>
-          <div class="sk">${s.rows.map((r, j) => html`<i class=${"b b-" + r} style=${{ "--j": j }}></i>`)}</div>
+    const [act, setAct] = useState(DEF);
+    const [rolls, setRolls] = useState(0); // bumps on hover so the numbers re-roll
+    const frames = useRef([]), ready = useRef(new Set()), liveRef = useRef(live);
+    liveRef.current = live;
+    const send = (i, msg) => { const f = frames.current[i]; f && f.contentWindow && f.contentWindow.postMessage(msg, "*"); };
+    useEffect(() => {
+      SITES.forEach((_, i) => send(i, live ? { build: true, delay: 1150 + i * 90 } : { reset: true }));
+      if (!live) { setAct(DEF); setRolls(0); }
+    }, [live]);
+    useEffect(() => { // a frame that loads after we went live builds straight away
+      const on = (e) => { if (!e.data || !e.data.siteReady) return; const i = SITES.findIndex((s) => s.k === e.data.siteReady);
+        if (i >= 0 && liveRef.current) send(i, { build: true, delay: 300 }); };
+      addEventListener("message", on); return () => removeEventListener("message", on);
+    }, []);
+    const pick = (i) => { if (!live || i === act) return; setAct(i); setRolls((r) => r + 1); };
+    const S = SITES[act], delay = rolls ? 0 : 2700;
+    return html`<div class=${"pdA" + (live ? " live" : "")} onMouseLeave=${() => pick(DEF)}>
+      ${SITES.map((s, i) => html`<div class=${"dw" + (live && i === act ? " act" : "")} data-i=${i} style=${{ left: s.x + "px", top: LINE + "px", zIndex: 10 - i }}
+          onMouseEnter=${() => pick(i)} onFocus=${() => pick(i)} tabIndex=${live ? 0 : -1} aria-label=${s.url + ": show stats"}>
+        <div class="site" style=${{ "--i": i, "--s": s.s }}>
+          <iframe ref=${(el) => (frames.current[i] = el)} src=${"product/site.html?k=" + s.k} title=${s.url} tabIndex="-1" loading="eager" aria-hidden="true"></iframe>
         </div></div>`)}
       <span class="chip"><i dangerouslySetInnerHTML=${{ __html: BOLT }}></i>Analytics</span>
       <div class="box">
-        ${[["Visitors", "48,210", "+18%"], ["Calls from site", "1,284", "+32%"], ["Conversion", "6.4%", "+2.1 pts"]].map(([l, v, dlt]) => html`<div class="m">
-          <span class="pd-lab">${l}</span><b><${Odo} text=${v} /></b><em>${dlt}</em></div>`)}
+        <div class="bh"><span class="url" key=${"u" + rolls}>${S.url}</span><span class="pd-lab">Last 30 days</span></div>
+        ${[["Visitors", fmt(S.m[0]), S.d[0]], ["Page views", fmt(S.m[1]), S.d[1]], ["Conversion", S.m[2].toFixed(1) + "%", S.d[2]]].map(([l, v, dl], k) => html`<div class="m" key=${l + rolls}>
+          <span class="pd-lab">${l}</span><b><${Odo} text=${v} delay=${delay + k * 60} /></b><em style=${{ "--emd": (rolls ? .9 : 3.6) + "s" }}>+${dl}%</em></div>`)}
       </div>
     </div>`;
   }

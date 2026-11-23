@@ -173,53 +173,44 @@ body[data-prod="a"] #sys, body[data-prod="b"] #sys, body[data-prod="c"] #sys { v
 .c-hud.r i { width: 6px; height: 6px; background: var(--blue); }
 .pd-city.on .c-hud { opacity: 1; transform: none; }
 
-/* ---------- A: one product (opening: dots → five sites → Analytics box) ---------- */
+/* ---------- A: one product (opening: dots → five real sites → Analytics box) ---------- */
 body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA { position: absolute; inset: 0; --grey: #d9d7d2; }
-.pdA .dw { position: absolute; width: 0; height: 0; will-change: transform; }
-/* each frame: a dot until live, then it tilts away (right edge recedes) and grows into a site */
-.pdA .site { position: absolute; left: 0; top: 0; width: 16px; height: 16px; background: var(--grey); overflow: hidden;
-  transform: translate(-50%, -50%) perspective(392px) rotateY(0deg);
-  transition: transform .5s var(--io) calc(var(--i) * 40ms), width .9s var(--e) calc(var(--i) * 40ms), height .9s var(--e) calc(var(--i) * 40ms), background .5s ease; }
-.pdA.live .site { width: var(--w); height: var(--h); transform: translate(-50%, -50%) perspective(392px) rotateY(70deg);
-  transition: transform .6s var(--io) calc(var(--i) * 70ms), width 1s var(--e) calc(.35s + var(--i) * 70ms), height 1s var(--e) calc(.35s + var(--i) * 70ms), background .6s ease calc(1.1s + var(--i) * 70ms);
-  background: #f6f7fa; box-shadow: inset 0 0 0 1px rgba(13, 32, 79, .14); }
-/* skeleton: blueprint grid, blocks lay in with a shimmer, then paint */
-.pdA .sk { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 6%; padding: 8% 9%; opacity: 0; transition: opacity .3s ease;
-  background: repeating-linear-gradient(0deg, rgba(0,114,206,.09) 0 1px, transparent 1px 14px), repeating-linear-gradient(90deg, rgba(0,114,206,.09) 0 1px, transparent 1px 14px); }
-.pdA.live .sk { opacity: 1; transition-delay: calc(1.15s + var(--i) * 70ms); }
-.pdA .b { position: relative; display: block; flex: none; height: 5%; width: 70%; background: linear-gradient(90deg, #d5ddef 0%, #e9eef9 45%, #d5ddef 90%); background-size: 220% 100%; transform: scaleX(0); transform-origin: left; }
-.pdA .b::after { content: ""; position: absolute; inset: 0; background: var(--fc, #c9cfdb); opacity: 0; }
-.pdA .b-nav { height: 4%; width: 100%; --fc: #d3dae6; }
-.pdA .b-hero { height: 22%; width: 100%; --fc: #b9c9de; }
-.pdA .b-photo { height: 24%; width: 100%; --fc: #c8d5e6; }
-.pdA .b-l2 { height: 7%; width: 88%; --fc: #0d204f; }
-.pdA .b-l1 { height: 3.5%; width: 64%; --fc: #cdd3de; }
-.pdA .b-cta { height: 6%; width: 46%; --fc: var(--blue); }
-.pdA .b-tiles { flex: 1; width: 100%; --fc: #e3e8f0; }
-.pdA.live .b { animation: pa-lay .6s var(--e) both, pa-shim 1.4s linear infinite; animation-delay: calc(1.35s + var(--i) * 70ms + var(--j) * 80ms), 0s; }
-.pdA.live .b::after { animation: pa-paint .5s ease both; animation-delay: calc(2.5s + var(--i) * 90ms + var(--j) * 40ms); }
-@keyframes pa-lay { to { transform: none; } }
-@keyframes pa-shim { from { background-position: 120% 0; } to { background-position: -100% 0; } }
-@keyframes pa-paint { to { opacity: 1; } }
+.pdA .dw { position: absolute; width: 0; height: 0; will-change: transform; outline: none; }
+/* each frame: a dot until live, then it tilts away (right edge recedes) and opens into a 440×300 site */
+.pdA .site { position: absolute; left: 0; top: 0; width: 16px; height: 16px; background: var(--grey); overflow: hidden; cursor: pointer;
+  transform: translate(-50%, -50%) perspective(1300px) rotateY(0deg);
+  transition: transform .5s var(--io) calc(var(--i) * 40ms), width .9s var(--e) calc(var(--i) * 40ms), height .9s var(--e) calc(var(--i) * 40ms), background .5s ease, filter .5s var(--e); }
+.pdA.live .site { width: calc(440px * var(--s)); height: calc(300px * var(--s)); background: #eef2fb; box-shadow: 0 0 0 1px rgba(13, 32, 79, .12), 0 24px 40px -28px rgba(13, 32, 79, .45);
+  transform: translate(-50%, -50%) perspective(1300px) rotateY(62deg);
+  transition: transform .6s var(--io) calc(var(--i) * 70ms), width 1s var(--e) calc(.35s + var(--i) * 70ms), height 1s var(--e) calc(.35s + var(--i) * 70ms), background .6s ease calc(1s + var(--i) * 70ms), filter .5s var(--e); }
+.pdA iframe { position: absolute; left: 0; top: 0; width: 440px; height: 300px; border: 0; transform: scale(var(--s)); transform-origin: 0 0; pointer-events: none; background: transparent; opacity: 0; transition: opacity .3s ease; }
+.pdA.live iframe { opacity: 1; transition-delay: calc(1.05s + var(--i) * 70ms); }
+/* hover: the site turns toward you and lifts; the rest go grey */
+.pdA.live .dw.act .site { transform: translate(-50%, calc(-50% - 22px)) perspective(1300px) rotateY(62deg); transition: transform .6s cubic-bezier(.34, 1.25, .42, 1), filter .5s var(--e), width 1s var(--e) calc(.35s + var(--i) * 70ms), height 1s var(--e) calc(.35s + var(--i) * 70ms); }
+.pdA.live .dw:not(.act) .site { filter: grayscale(1) contrast(.9) brightness(1.06); }
+.pdA .dw:focus-visible .site { outline: 2px solid var(--blue); outline-offset: 3px; }
 /* the constant: product chip + Analytics box */
-.pdA .chip { position: absolute; left: 143px; top: 448px; height: 38px; display: inline-flex; align-items: center; gap: 8px; padding: 0 13px; background: #eee8de; font-size: 18px; font-weight: 500; color: var(--navy); }
+.pdA .chip { position: absolute; left: 143px; top: 458px; height: 38px; display: inline-flex; align-items: center; gap: 8px; padding: 0 13px; background: #eee8de; font-size: 18px; font-weight: 500; color: var(--navy); }
 .pdA .chip i { width: 18px; height: 18px; display: grid; } .pdA .chip svg { width: 18px; height: 18px; }
-.pdA .box { position: absolute; left: 143px; top: 503px; width: 434px; height: 210px; border: 1px solid rgba(13, 32, 79, .28); display: grid; grid-template-columns: repeat(3, 1fr); }
+.pdA .box { position: absolute; left: 143px; top: 510px; width: 434px; height: 204px; border: 1px solid rgba(13, 32, 79, .28); display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr; }
 .pdA .chip, .pdA .box { opacity: 0; transform: translateY(12px); transition: opacity .4s ease, transform .5s var(--e); }
 .pdA.live .chip, .pdA.live .box { opacity: 1; transform: none; transition: opacity .6s ease .7s, transform .9s var(--e) .7s; }
 .pdA.live .box { transition-delay: .82s; }
+.pdA .bh { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 0; font-size: 13px; font-weight: 500; }
+.pdA .bh .url { animation: pd-up .5s var(--e) both; }
 .pdA .m { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 18px 16px; }
 .pdA .m + .m { border-left: 1px solid rgba(13, 32, 79, .12); }
 .pdA .m b { font-weight: 400; font-size: 34px; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
-.pdA .m em { font-style: normal; font-size: 12px; color: var(--blue); opacity: 0; transition: opacity .4s ease; }
-.pdA.live .m em { opacity: 1; transition-delay: 3.4s; }
+.pdA .m em { font-style: normal; font-size: 12px; color: var(--blue); opacity: 0; }
+.pdA.live .m em { opacity: 1; animation: pd-up .5s var(--e) both; animation-delay: var(--emd, 0s); }
 .po { display: inline-flex; -webkit-mask-image: linear-gradient(transparent 0, #000 18%, #000 82%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 18%, #000 82%, transparent 100%); padding: .2em 0; margin: -.2em 0; }
 .po-d { display: inline-block; height: 1.2em; clip-path: inset(0 -.3em); line-height: 1.2; }
-.po-s { display: block; translate: 0 calc(var(--from) * -1.2em); transition: translate .4s ease; }
+.po-s { display: block; translate: 0 calc(var(--to) * -1.2em); }
 .po-s > span { display: block; height: 1.2em; }
 .po-c { line-height: 1.2; }
-.pdA.live .po-s { translate: 0 calc(var(--to) * -1.2em); transition: translate 1.25s cubic-bezier(.22, 1, .36, 1) 2.8s; }
+.pdA.live .po-s { animation: po-roll 1.25s cubic-bezier(.22, 1, .36, 1) both; animation-delay: var(--dl); }
+@keyframes po-roll { from { translate: 0 calc(var(--from) * -1.2em); } }
 
 /* ---------- B: Layers ---------- */
 .pdB { isolation: isolate; }
