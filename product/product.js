@@ -188,12 +188,13 @@
    *   Pinned: the dots slant open into frames exactly where the retro "AI sites → live stats" animation
    *   (product/sites-stats.html, from features/tab1) first shows its frames, then hand off to it. The grey box forms around it.
    * 1 Convert Every Lead — the sites fold back into dots, the dots fly up and become the lead sources (two merge into the
-   *   Google Guaranteed pill), lines run down into "30s outreach", and the stats panel opens into the message container. */
+   *   Google Guaranteed pill), lines run down into "30s outreach", and the stats panel becomes the messages panel.
+   * The grey box is the constant: once formed it stays, and only its inputs (top) and output panel (bottom) change. */
   const LINE = 290;
   const P = {                                   // dot/frame centres per phase (canvas px)
     open: [138, 249, 360, 471, 583].map((x) => [x, LINE]),          // sites-stats.html's spread-out frames
     hug: [192, 276, 360, 444, 528].map((x) => [x, 308]),            // …and where they end up hugged together
-    leads: [[252, 147], [252, 147], [360, 147], [430, 147], [501, 147]],
+    leads: [[252, 150], [252, 150], [360, 150], [430, 150], [501, 150]],
   };
   const SITES = P.open.map(([x]) => ({ x }));
   const DOT_FROM = [520, 470, 420, 470, 520]; // how far below the line each dot starts
@@ -236,10 +237,10 @@
         <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=2" title="Customer sites and their live stats" loading="eager"></iframe>
       </div>
       <svg class="wires" viewBox="0 0 720 752" aria-hidden="true">
-        ${[252, 360, 430, 501].map((x, k) => html`<path d=${`M${x} 192 V234`} pathLength="1" style=${{ "--d": 1500 + k * 60 + "ms" }} />`)}
-        <path d="M252 234 H501" pathLength="1" style=${{ "--d": "1750ms" }} />
-        <path d="M360 234 V274" pathLength="1" style=${{ "--d": "1950ms" }} />
-        <path d="M360 324 V372" pathLength="1" style=${{ "--d": "2350ms" }} />
+        ${[252, 360, 430, 501].map((x, k) => html`<path d=${`M${x} 186 V240`} pathLength="1" style=${{ "--d": 1500 + k * 60 + "ms" }} />`)}
+        <path d="M252 240 H501" pathLength="1" style=${{ "--d": "1750ms" }} />
+        <path d="M360 240 V300" pathLength="1" style=${{ "--d": "1950ms" }} />
+        <path d="M360 350 V430" pathLength="1" style=${{ "--d": "2350ms" }} />
       </svg>
       <span class="oc"><i dangerouslySetInnerHTML=${{ __html: BOLT }}></i>30s outreach</span>
       <div class="msgs">
