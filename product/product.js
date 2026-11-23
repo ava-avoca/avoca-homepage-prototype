@@ -187,14 +187,14 @@
    * 0 Drive More Traffic — scrolling in: five dots rise with parallax (centre leads, edges lag) and land on one line.
    *   Pinned: the dots slant open into frames exactly where the retro "AI sites → live stats" animation
    *   (product/sites-stats.html, from features/tab1) first shows its frames, then hand off to it. The grey box forms around it.
-   * 1 Convert Every Lead — the sites fold back into dots, the dots fly up and become the lead sources (two merge into the
-   *   Google Guaranteed pill), lines run down into "30s outreach", and the stats panel becomes the messages panel.
+   * 1 Convert Every Lead — the sites fold back into dots, the dots fly up and become the lead sources (Google Guaranteed, Yelp,
+   *   Thumbtack, Angi, Facebook), lines run down into "30s outreach", and the stats panel becomes the messages panel.
    * The grey box is the constant: once formed it stays, and only its inputs (top) and output panel (bottom) change. */
   const LINE = 290;
   const P = {                                   // dot/frame centres per phase (canvas px)
     open: [138, 249, 360, 471, 583].map((x) => [x, LINE]),          // sites-stats.html's spread-out frames
     hug: [192, 276, 360, 444, 528].map((x) => [x, 308]),            // …and where they end up hugged together
-    leads: [[252, 150], [252, 150], [360, 150], [430, 150], [501, 150]],
+    leads: [[168, 150], [312, 150], [408, 150], [504, 150], [600, 150]],
   };
   const SITES = P.open.map(([x]) => ({ x }));
   const DOT_FROM = [520, 470, 420, 470, 520]; // how far below the line each dot starts
@@ -202,12 +202,13 @@
   const HANDOFF = 1000;                        // ms after pinning: the real frames take over
   const tagIcon = (name) => { const t = [...document.querySelectorAll('#features .ft-item[data-i="1"] .ft-tags span')].find((x) => x.textContent.trim() === name); return t ? t.firstElementChild.outerHTML : ""; };
   const SHIELD = '<svg viewBox="0 0 24 24"><path d="M12 2 3.5 5.2v6.1c0 5.2 3.6 9.6 8.5 10.7 4.9-1.1 8.5-5.5 8.5-10.7V5.2Z" fill="#4caf72"/><path d="m8 12.2 2.8 2.8L16.4 9.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const FB = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6H17V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5v3.3h2.8V22Z"/></svg>';
   const LEADS = [
     { cls: "g", html: `<span class="gw"><b style="color:#4285f4">G</b><b style="color:#ea4335">o</b><b style="color:#fbbc05">o</b><b style="color:#4285f4">g</b><b style="color:#34a853">l</b><b style="color:#ea4335">e</b></span>${SHIELD}` },
-    { cls: "g ghost", html: "" },
     { cls: "c", html: tagIcon("Yelp") },
     { cls: "c", html: '<i class="mk" style="-webkit-mask-image:url(assets/src-2.svg);mask-image:url(assets/src-2.svg)"></i>' },
     { cls: "c", html: '<i class="mk" style="-webkit-mask-image:url(assets/src-3.svg);mask-image:url(assets/src-3.svg)"></i>' },
+    { cls: "c", html: FB },
   ];
   const BOLT = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg>';
 
@@ -237,9 +238,9 @@
         <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=2" title="Customer sites and their live stats" loading="eager"></iframe>
       </div>
       <svg class="wires" viewBox="0 0 720 752" aria-hidden="true">
-        ${[252, 360, 430, 501].map((x, k) => html`<path d=${`M${x} 186 V240`} pathLength="1" style=${{ "--d": 1500 + k * 60 + "ms" }} />`)}
-        <path d="M252 240 H501" pathLength="1" style=${{ "--d": "1750ms" }} />
-        <path d="M360 240 V300" pathLength="1" style=${{ "--d": "1950ms" }} />
+        ${[168, 312, 408, 504, 600].map((x, k) => html`<path d=${`M${x} 192 V246`} pathLength="1" style=${{ "--d": 1500 + k * 60 + "ms" }} />`)}
+        <path d="M168 246 H600" pathLength="1" style=${{ "--d": "1750ms" }} />
+        <path d="M360 246 V300" pathLength="1" style=${{ "--d": "1950ms" }} />
         <path d="M360 350 V430" pathLength="1" style=${{ "--d": "2350ms" }} />
       </svg>
       <span class="oc"><i dangerouslySetInnerHTML=${{ __html: BOLT }}></i>30s outreach</span>
