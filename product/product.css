@@ -188,6 +188,10 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA.ph-open .site { width: 295px; height: 201px; background: #eef2fb; box-shadow: 0 14px 30px -20px rgba(40, 40, 40, .35); transform: translate(-50%, -50%) skewY(27deg);
   transition: transform .5s var(--io) calc(var(--i) * 55ms), width .8s var(--e) calc(.3s + var(--i) * 55ms), height .8s var(--e) calc(.3s + var(--i) * 55ms), background .5s ease .5s; }
 .pdA.ph-hand .site { width: 295px; height: 201px; transform: translate(-50%, -50%) skewY(27deg); opacity: 0; transition: opacity .5s ease .25s; }
+/* the rising dots: brand blue, solid at the peak and fading toward the edges (100 / 75 / 50%) */
+.pdA.ph-dots .site { background: color-mix(in srgb, var(--blue) var(--dot-a, 100%), transparent); }
+.pdA.ph-dots .dw[data-i="1"] .site, .pdA.ph-dots .dw[data-i="3"] .site { --dot-a: 75%; }
+.pdA.ph-dots .dw[data-i="0"] .site, .pdA.ph-dots .dw[data-i="4"] .site { --dot-a: 50%; }
 /* step 1: snap onto the hugged sites, fold them back to dots, fly up into the lead sources */
 .pdA.ph-hug .dw, .pdA.ph-hug .site { transition: none !important; }
 .pdA.ph-hug .site { width: 314px; height: 214px; background: #fff; transform: translate(-50%, -50%) skewY(27deg); opacity: 0; }
