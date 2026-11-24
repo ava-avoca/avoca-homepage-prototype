@@ -463,12 +463,28 @@ body .ab-toggle.ab-prod { display: flex !important; bottom: 52px !important; }
 /* no box on the finale: the city floats on the page */
 .pdA.s5 .deck { background: rgba(233, 230, 225, 0); border-color: transparent; transition: background .6s ease, border-color .6s ease; }
 /* the five dots fly out to points across the city, then dissolve into the houses that rise around them */
-.pdA.s5 .site.os { opacity: 0; transition: transform .8s var(--io) calc(var(--i) * 50ms), width .8s var(--io), height .8s var(--io), border-radius .5s ease, background .4s ease, opacity .18s ease calc(.62s + var(--i) * 50ms); } /* gone the moment it lands: the house takes its place */
-.pdA .osc.on .c-rt { animation-delay: calc(1.3s + var(--k) * 90ms); }
+/* the five dots fly to five booked houses and morph into them: circle -> cube silhouette (clip-path), faces fade in, then the real house takes over */
+.pdA .site.os .cube { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.pdA .site.os .cube polygon { stroke: rgba(13, 32, 79, .42); stroke-width: .6; stroke-linejoin: round; }
+.pdA .site.os .cube .t { fill: var(--blue); } .pdA .site.os .cube .l { fill: #cfe0f2; } .pdA .site.os .cube .r { fill: #a9c9ea; }
+.pdA.s5 .site.os { border-radius: 0; clip-path: var(--cp0); opacity: 1; overflow: visible;
+  transition: transform .8s var(--io) calc(var(--i) * 50ms), width .8s var(--io), height .8s var(--io), background .4s ease, opacity .05s linear calc(1.12s + var(--i) * 50ms);
+  animation: pa-cube .32s var(--io) calc(.74s + var(--i) * 50ms) forwards; }
+.pdA.s5 .site.os .cube { animation: pa-show .2s ease calc(.86s + var(--i) * 50ms) forwards; }
+.pdA.s5.ph-os .site.os { opacity: 0; }
+@keyframes pa-cube { from { clip-path: var(--cp0); width: 16px; height: 16px; } to { clip-path: var(--cp1); width: var(--cw); height: var(--ch); } }
+@keyframes pa-show { to { opacity: 1; } }
+/* the five houses the dots became: no rise, they just take over from the dot */
+.pdA .osc.on .c-b.job:not(.lead) { animation-delay: calc(var(--d) + 250ms); }
+/* the street routes leave from the hub, the hub tile lights blue when the beam from Avo reaches it */
+.pdA .osc .c-hubg { fill: var(--blue); stroke: var(--blue); opacity: 0; transition: opacity .2s ease; }
+.pdA .osc.on .c-hubg { opacity: 1; transition: opacity .25s ease 1.75s; }
+.pdA .osc.on .beam { transition: stroke-dashoffset .55s var(--io) 1.2s; }
+.pdA .osc.on .c-rt { animation-delay: calc(1.95s + var(--k) * 80ms); }
 .pdA .osc.on .c-b.job polygon { transition: none; }
 .pdA .osc.on .c-b { animation-duration: .6s; } .pdA .osc.on .c-b.job { animation-duration: .7s; }
-.pdA .osc.on .c-pin { transition-delay: calc(2.2s + var(--k) * 90ms); }
-.pdA .osc.on .beam { transition: stroke-dashoffset .9s var(--io) 1.5s; }
+.pdA .osc.on .c-b.job.lead { opacity: 0; animation: pa-show .01s linear both; animation-delay: calc(1.06s + var(--k) * 50ms); } /* the house the dot became: swaps in instantly */
+.pdA .osc.on .c-pin { transition-delay: calc(2.7s + var(--k) * 80ms); }
 /* Avo, the assistant, at the floor of the beam: what it noticed, and what it can do about it */
 .pdA .avo { position: absolute; left: 120px; top: 508px; width: 480px; font-family: var(--font-sans); background: #e8e6e1; border: 5px solid #e8e6e1; box-shadow: 14px 14px 0 #13204a;
   opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .25s ease, transform .3s ease; }

@@ -120,13 +120,13 @@
     const mid = (G * P - .5) / 2;
     const iso = (x, y, z = 0) => [cx + (x - mid - (y - mid)) * .866 * S, cy + (x - mid + (y - mid)) * .5 * S - z * S];
     const pts = (a) => a.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ");
-    const ground = [], blds = [], jobs = [];
+    const ground = [], blds = [], jobs = []; let hubGr = "";
     const JOB = [[2, 3], [8, 2], [3, 8], [9, 8], [7, 9], [1, 6], [9, 5], [5, 1], [4, 9], [6, 3]];
     for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) {
       const x0 = c * P, y0 = r * P, n = r * G + c, dist = Math.hypot(c - hub, r - hub);
       if (dist > 6.1) continue;
       ground.push(pts([iso(x0, y0), iso(x0 + 1, y0), iso(x0 + 1, y0 + 1), iso(x0, y0 + 1)]));
-      if (c === hub && r === hub) continue;
+      if (c === hub && r === hub) { hubGr = ground[ground.length - 1]; continue; }
       const isJob = JOB.some(([jc, jr]) => jc === c && jr === r), t = rnd(n);
       const tall = Math.max(.3, 2.6 - dist * .42);
       const list = isJob || t < .35 ? [[.2, .25, .6, .5, .35 + rnd(n + 1) * .15]]
@@ -152,10 +152,33 @@
     });
     const hubTop = iso(hubC, hubC, 0);
     const edge = pts([iso(-.5, -.5), iso(G * P, -.5), iso(G * P, G * P), iso(-.5, G * P)]);
-    return { ground, blds, jobs, hubTop, edge };
+    return { ground, blds, jobs, hubTop, edge, hubGr };
   })();
   // finale city sits in the box at translate(18 -121) scale(.95); CITY_AT maps a city point into box px
   const CITY_AT = ([x, y]) => [18 + x * .95, -121 + y * .95];
+  // the five dots land on booked houses 0–4 and morph into them: per house, its box in canvas px, a 12-point circle and the
+  // matching 12-point silhouette (clip-path morph), and the three faces drawn inside so the dot becomes the actual cube
+  const CUBE = [0, 1, 2, 3, 4].map((k) => {
+    const b = CITY.blds.find((q) => q.job === k), P3 = (str) => str.split(" ").map((q) => CITY_AT(q.split(",").map(Number)));
+    const all = [...P3(b.top), ...P3(b.left), ...P3(b.right)];
+    const x0 = Math.min(...all.map((q) => q[0])), x1 = Math.max(...all.map((q) => q[0])), y0 = Math.min(...all.map((q) => q[1])), y1 = Math.max(...all.map((q) => q[1]));
+    const w = x1 - x0, h = y1 - y0, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    // convex hull (monotone chain), clockwise on screen
+    const pts = all.map(([x, y]) => [x, y]).sort((a, c) => a[0] - c[0] || a[1] - c[1]), cr = (o, a, c) => (a[0] - o[0]) * (c[1] - o[1]) - (a[1] - o[1]) * (c[0] - o[0]);
+    const lo = [], hi = [];
+    for (const q of pts) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= .01) lo.pop(); lo.push(q); }
+    for (const q of pts.slice().reverse()) { while (hi.length > 1 && cr(hi[hi.length - 2], hi[hi.length - 1], q) <= .01) hi.pop(); hi.push(q); }
+    let hull = lo.slice(0, -1).concat(hi.slice(0, -1));
+    while (hull.length < 6) hull.push(hull[hull.length - 1]);
+    hull = hull.slice(0, 6);
+    const ang = hull.map(([x, y]) => Math.atan2(y - cy, x - cx));
+    const pc = (x, y) => (((x - x0) / w) * 100).toFixed(1) + "% " + (((y - y0) / h) * 100).toFixed(1) + "%";
+    const cp1 = "polygon(" + hull.flatMap(([x, y]) => [pc(x, y), pc(x, y)]).join(",") + ")";
+    const cp0 = "polygon(" + ang.flatMap((a) => [a - .2, a + .2]).map((a) => (50 + 50 * Math.cos(a)).toFixed(1) + "% " + (50 + 50 * Math.sin(a)).toFixed(1) + "%").join(",") + ")";
+    const rel = (str) => P3(str).map(([x, y]) => (x - x0).toFixed(1) + "," + (y - y0).toFixed(1)).join(" ");
+    const svg = `<svg class="cube" viewBox="0 0 ${w.toFixed(1)} ${h.toFixed(1)}"><polygon class="l" points="${rel(b.left)}"/><polygon class="r" points="${rel(b.right)}"/><polygon class="t" points="${rel(b.top)}"/></svg>`;
+    return { pos: [cx, cy], w, h, cp0, cp1, svg };
+  });
   // each house rises once the nearest of the five dots reaches it, so the dots read as splitting into the city
   const OS_D = CITY.blds.map((b) => {
     const v = b.top.split(" ").map((q) => q.split(",").map(Number)), c = [v.reduce((a, q) => a + q[0], 0) / v.length, v.reduce((a, q) => a + q[1], 0) / v.length];
@@ -215,7 +238,7 @@
     call: [[75, 91], [122, 49], [178, 140], [474, 140], [546, 140]], // waiting callers, caller, mic, end: left-to-right, so they line up with the outbound circles next
     ob: [144, 252, 360, 468, 576].map((x) => [x, 128]),
     co: [144, 252, 360, 468, 576].map((x) => [x, 128]),
-    os: [0, 1, 2, 3, 4].map((k) => CITY_AT(CITY.jobs[k].end)),          // the five dots fly out across the city, then split into its houses
+    os: [0, 1, 2, 3, 4].map((k) => CUBE[k].pos),          // the five dots fly out across the city, then split into its houses
     soon: [312, 336, 360, 384, 408].map((x) => [x, 352]),           // steps 4–5 for now: the circles gather in the middle
   };
   const SITES = P.open.map(([x]) => ({ x }));
@@ -358,13 +381,13 @@
     useEffect(() => { if (!ring || hold || act >= 4) return; const t = setTimeout(() => setAct((a) => a + 1), TOUCH_MS); return () => clearTimeout(t); }, [ph, hold, act]);
     const look = (i) => ph === "leads" ? ["ld " + LEADS[i].cls, LEADS[i].html] : ph === "call" ? ["cl " + CALL[i].cls, CALL[i].html]
       : ph === "ob" ? ["ob" + (i === act ? " on" : ""), IC[DRIP[i].k]]
-      : ph === "co" ? ["ob co" + (i === act ? " on" : ""), `<b>${COACH[i].sc}</b>`] : ph === "os" ? ["os", ""] : ph === "soon" ? ["sn", ""] : ["", ""];
+      : ph === "co" ? ["ob co" + (i === act ? " on" : ""), `<b>${COACH[i].sc}</b>`] : ph === "os" ? ["os", CUBE[i].svg] : ph === "soon" ? ["sn", ""] : ["", ""];
     const pick = (i) => { if (ring) { setAct(i); setHold(true); } };
     const unpick = () => ring && setHold(false);
     return html`<div class=${"pdA ph-" + ph + (live ? " live" : "") + sc}>
       <div class="deck">
         ${SITES.map((s, i) => html`<div class="dw" data-i=${i} style=${{ left: pos[i][0] + "px", top: pos[i][1] + "px", zIndex: ph === "call" ? i + 1 : 10 - i }}>
-          <div class=${"site " + look(i)[0]} style=${{ "--i": i }} dangerouslySetInnerHTML=${{ __html: look(i)[1] }}
+          <div class=${"site " + look(i)[0]} style=${ph === "os" ? { "--i": i, "--cp0": CUBE[i].cp0, "--cp1": CUBE[i].cp1, "--cw": CUBE[i].w + "px", "--ch": CUBE[i].h + "px" } : { "--i": i }} dangerouslySetInnerHTML=${{ __html: look(i)[1] }}
             onMouseEnter=${() => pick(i)} onMouseLeave=${unpick} onClick=${() => pick(i)} onFocus=${() => pick(i)} onBlur=${unpick} tabIndex=${ring ? 0 : -1}
             role=${ring ? "button" : null} aria-label=${ring ? (D[i].name + (D[i].lab ? " · " + D[i].lab : "")) : null} aria-pressed=${ring ? String(i === act) : null}></div></div>`)}
         <span class="cpbg" aria-hidden="true"></span>
@@ -386,12 +409,13 @@
       </div>
       <div class="hitl"><b>Human in the Loop</b><small>Fallback for complex calls</small></div>
       <div class=${"pd-city osc" + (ph === "os" ? " on" : "")} aria-hidden="true">
-        <svg viewBox="0 0 720 752"><path class="beam" d="M360 508 V270" pathLength="1" />
+        <svg viewBox="0 0 720 752"><path class="beam" d=${"M360 508 V" + CITY_AT(CITY.hubTop)[1].toFixed(1)} pathLength="1" />
           <g transform="translate(18 -121) scale(.95)">
             <polygon class="c-edge" points=${CITY.edge} />
             ${CITY.ground.map((pt) => html`<polygon class="c-gr" points=${pt} />`)}
+            <polygon class="c-hubg" points=${CITY.hubGr} />
             ${CITY.jobs.map((j) => html`<path class="c-rt" d=${j.d} pathLength="1" style=${{ "--k": j.k }} />`)}
-            ${CITY.blds.map((b, n) => html`<g class=${"c-b" + (b.job >= 0 ? " job" : "")} style=${{ "--d": OS_D[n] + "ms", "--k": b.job }}><polygon class="l" points=${b.left} /><polygon class="r" points=${b.right} /><polygon class="t" points=${b.top} /></g>`)}
+            ${CITY.blds.map((b, n) => html`<g class=${"c-b" + (b.job >= 0 ? " job" : "") + (b.job >= 0 && b.job < 5 ? " lead" : "")} style=${{ "--d": OS_D[n] + "ms", "--k": b.job }}><polygon class="l" points=${b.left} /><polygon class="r" points=${b.right} /><polygon class="t" points=${b.top} /></g>`)}
             ${CITY.jobs.map((j) => html`<circle class="c-pin" cx=${j.end[0]} cy=${j.end[1]} r="3" style=${{ "--k": j.k }} />`)}
           </g></svg>
       </div>
