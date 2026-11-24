@@ -2171,4 +2171,5 @@ body[data-era="new"] .era-side .era-cta:hover, body[data-era="new"] .era-side .e
 
 /* Headers: semibold across sections (the display-font hero h1 keeps its own weight) */
 main h2, main h3, section h2, section h3, .ft-title { font-weight: 600 !important; }
-.hero-copy h1, .era-h1 { font-weight: 400 !important; }
+.hero-copy h1 { font-weight: 400 !important; }
+.era-h1 { font-weight: 600 !important; }
