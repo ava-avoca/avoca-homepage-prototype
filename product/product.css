@@ -432,7 +432,7 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA .osc.on .c-b.job.lead { opacity: 0; animation: pa-show .01s linear both; animation-delay: calc(1.06s + var(--k) * 50ms); } /* the house the dot became: swaps in instantly */
 .pdA .osc.on .c-pin { transition-delay: calc(2.7s + var(--k) * 80ms); }
 /* Avo, the assistant, at the floor of the beam: what it noticed, and what it can do about it */
-.pdA .avo { position: absolute; left: 120px; top: 508px; width: 480px; font-family: var(--font-sans); background: #e8e6e1; border: 5px solid #e8e6e1; box-shadow: 5px 5px 0 #13204a; /* ≈4px once the stage is scaled, same as the site-wide --shadow-offset */
+.pdA .avo { position: absolute; left: 120px; top: 508px; width: 480px; font-family: var(--font-sans); background: #e8e6e1; border: 5px solid #e8e6e1; box-shadow: 10px 10px 0 #13204a; /* ≈8px once the stage is scaled, same as the site-wide --shadow-offset */
   opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .25s ease, transform .3s ease; }
 .pdA.s5 .avo { opacity: 1; transform: none; transition: opacity .4s ease 1.1s, transform .7s cubic-bezier(.34, 1.3, .5, 1) 1.1s; }
 .pdA .avo-h { display: flex; align-items: center; gap: 16px; height: 68px; padding: 0 22px; background: #f6f5f1; }

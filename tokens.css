@@ -74,7 +74,7 @@
 
   /* ---------- Shape + depth ---------- */
   --radius: 0px;            /* square corners everywhere except the phone */
-  --shadow-offset: 4px;     /* the one shadow: hard, no blur; offset shared by every colored shadow (hover lifts add 2px) */
+  --shadow-offset: 8px;     /* the one shadow: hard, no blur; offset shared by every colored shadow (hover lifts add 2px) */
   --shadow-hard: var(--shadow-offset) var(--shadow-offset) 0 var(--navy); /* shorthand, not a separate style */
   --stripe: 8px;            /* one band of the brand stripes; matches the ring thickness */
   --stripes: linear-gradient(to bottom, var(--ombre-1) 0 25%, var(--blue) 25% 50%, var(--ombre-3) 50% 75%, var(--navy) 75%);
