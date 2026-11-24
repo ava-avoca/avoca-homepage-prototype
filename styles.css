@@ -2012,3 +2012,12 @@ body[data-era="new"] .rs + .ctrl .gr-q, body[data-era="new"] .rs + .ctrl .gr-row
 .ft-kpi small { font-size: 14px; line-height: 1.3; color: rgba(13, 32, 79, .62); }
 .ft-blk .ft-tags { border-top: 0; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 760px) { .ft-blk { display: block; } .ft-kpi b { font-size: 32px; } .ft-blk .ft-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Control & Security: same navy ground as Results above, cards as 10% white panels, and the blueprint rails back */
+body[data-era="new"] .rs + .ctrl { background: var(--navy-deep); }
+body[data-era="new"] .rs + .ctrl .gr-q, body[data-era="new"] .rs + .ctrl .gr-row b { background: var(--navy-deep); }
+body[data-era="new"] .ctrl .ct-card { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .12); }
+.ctrl > :not(.ctrl-frame) { position: relative; z-index: 1; }
+.ctrl-frame { border-color: rgba(248, 246, 242, .12); }
+.ctrl-frame i { background: var(--navy-deep); }
+.ctrl-frame i::after { background: rgba(248, 246, 242, .22); }
+.ctrl-frame .tl, .ctrl-frame .tr { top: 0; }
