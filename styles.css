@@ -2080,3 +2080,5 @@ body[data-era="new"] .ctrl .tl-tile:hover { background: #fff; border-color: #fff
 .rs > .ctrl-frame, .ctrl > .ctrl-frame { z-index: 0; }
 .rs-rule { z-index: 3; }
 .rs-rule:not(.rs-rule-end) { margin-bottom: 36px; } /* divider → first stat = the 37px side inset of the blue row */
+.rg-scroll { height: 150vh; } /* shorter pin: the rings build on a timer once triggered, so less scroll is needed */
+@media (max-width: 760px) { .rg-scroll { height: 140vh; } }

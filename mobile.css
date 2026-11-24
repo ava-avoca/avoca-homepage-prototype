@@ -107,7 +107,7 @@
   .ft-replay { right: 10px; bottom: 10px; }
 
   /* rings */
-  .rg-scroll { height: 200vh; }
+  .rg-scroll { height: 140vh; }
   .rg-sticky { padding-top: 12vh; }
   .rg-copy h2 { font-size: 26px; } .rg-copy p { font-size: 15px; padding: 0 8px; }
   #ringsMount { width: 166vw; justify-self: start; margin-left: calc(50vw - 166vw * .3); } /* rings sit at 30% of the stage (desktop ringX); centre them on phones */
