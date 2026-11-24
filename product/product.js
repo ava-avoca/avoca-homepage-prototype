@@ -208,6 +208,7 @@
     ob: [144, 252, 360, 468, 576].map((x) => [x, 128]),
     co: [144, 252, 360, 468, 576].map((x) => [x, 128]),
     os: [[360, 650], [360, 650], [360, 650], [360, 650], [360, 650]], // everything drops into Avoca, under the city
+    soon: [312, 336, 360, 384, 408].map((x) => [x, 352]),           // steps 4–5 for now: the circles gather in the middle
   };
   const SITES = P.open.map(([x]) => ({ x }));
   const DOT_FROM = [520, 470, 420, 470, 520]; // how far below the line each dot starts
@@ -313,7 +314,7 @@
       if (!live) setPh("dots");
       else if (step === 0) { setPh("open"); at(HANDOFF, "hand"); }
       else if (step === 1) { setPh((cur) => (cur === "leads" || cur === "call" ? cur : "hug")); at(60, "leads"); } // sites (or the call) morph straight into the lead bubbles
-      else { const to = step === 2 ? "call" : step === 3 ? "ob" : step === 4 ? "co" : "os"; setPh((cur) => (cur === "hand" || cur === "open" ? "hug" : cur)); at(60, to); } // straight from whatever is on screen
+      else { const to = step === 2 ? "call" : step === 3 ? "ob" : "soon"; /* Coach + AI OS parked for now ("co" / "os" kept below) */ setPh((cur) => (cur === "hand" || cur === "open" ? "hug" : cur)); at(60, to); } // straight from whatever is on screen
       return () => ts.forEach(clearTimeout);
     }, [live, Math.min(step, 5)]);
     return ph;
@@ -324,7 +325,7 @@
     const send = (msg) => { const f = frame.current; f && f.contentWindow && f.contentWindow.postMessage(msg, "*"); };
     useEffect(() => { if (ph === "hand") send({ play: true }); else if (ph === "dots" || ph === "open") send({ reset: true }); }, [ph]);
     const pos = P[ph] || (ph === "fold" ? P.hug : P.open);
-    const sc = ph === "dots" ? "" : step === 1 ? " s1" : step === 2 ? " s2" : step === 3 ? " s3" : step === 4 ? " s3 s4" : step >= 5 ? " s5" : "";
+    const sc = ph === "dots" ? "" : step === 1 ? " s1" : step === 2 ? " s2" : step === 3 ? " s3" : ph === "soon" ? " s6" : step === 4 ? " s3 s4" : step >= 5 ? " s5" : "";
     const ring = ph === "ob" || ph === "co";                     // the five circles you can hover
     const D = ph === "co" ? COACH : DRIP;
     // live transcript: lines arrive one by one and stack; the box scrolls to the newest once it runs out of room
@@ -337,7 +338,7 @@
     useEffect(() => { if (!ring || hold || act >= 4) return; const t = setTimeout(() => setAct((a) => a + 1), TOUCH_MS); return () => clearTimeout(t); }, [ph, hold, act]);
     const look = (i) => ph === "leads" ? ["ld " + LEADS[i].cls, LEADS[i].html] : ph === "call" ? ["cl " + CALL[i].cls, CALL[i].html]
       : ph === "ob" ? ["ob" + (i === act ? " on" : ""), IC[DRIP[i].k]]
-      : ph === "co" ? ["ob co" + (i === act ? " on" : ""), `<b>${COACH[i].sc}</b>`] : ph === "os" ? ["os", ""] : ["", ""];
+      : ph === "co" ? ["ob co" + (i === act ? " on" : ""), `<b>${COACH[i].sc}</b>`] : ph === "os" ? ["os", ""] : ph === "soon" ? ["sn", ""] : ["", ""];
     const pick = (i) => { if (ring) { setAct(i); setHold(true); } };
     const unpick = () => ring && setHold(false);
     return html`<div class=${"pdA ph-" + ph + (live ? " live" : "") + sc}>
@@ -347,6 +348,7 @@
             onMouseEnter=${() => pick(i)} onMouseLeave=${unpick} onClick=${() => pick(i)} onFocus=${() => pick(i)} onBlur=${unpick} tabIndex=${ring ? 0 : -1}
             role=${ring ? "button" : null} aria-label=${ring ? (D[i].name + (D[i].lab ? " · " + D[i].lab : "")) : null} aria-pressed=${ring ? String(i === act) : null}></div></div>`)}
         <span class="cpbg" aria-hidden="true"></span>
+        <span class="soon">Coming soon</span>
         <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=3" title="Customer sites and their live stats" loading="eager"></iframe>
       </div>
       <svg class="wires" viewBox="0 0 720 752" aria-hidden="true">

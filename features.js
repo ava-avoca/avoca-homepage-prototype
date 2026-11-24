@@ -34,9 +34,19 @@
     const r = scroller.getBoundingClientRect();
     const total = scroller.offsetHeight - innerHeight;
     const p = Math.min(1, Math.max(0, -r.top / total));
-    const stage = Math.min(N - 1, Math.floor(p * N));
-    activate(stage);
-    window.AvocaSys && window.AvocaSys.set(stage);
+    want = Math.min(N - 1, Math.floor(p * N));
+    step();
+  }
+  // scroll easing: a fast flick never skips animations. The shown step walks toward the scrolled-to one a single step
+  // at a time and holds each for DWELL ms, so every morph gets to play (list + diagram stay in sync).
+  const DWELL = 1100;
+  let want = 0, shown = -1, hold = 0;
+  function step() {
+    if (hold || want === shown) return;
+    shown = shown < 0 ? want : shown + Math.sign(want - shown);
+    activate(shown);
+    window.AvocaSys && window.AvocaSys.set(shown);
+    hold = setTimeout(() => { hold = 0; step(); }, DWELL);
   }
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener("resize", () => { sizePanel(); onScroll(); });
