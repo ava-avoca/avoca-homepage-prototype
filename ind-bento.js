@@ -13,17 +13,17 @@
   // Numbers are the safe, sourced ones (8.4 s median first contact, 35% booking lift, Aire Serv 55 → 90%, Lodi 70% close rate);
   // the rest are product moments, not stats.
   const TILES = [
-    { ind: "HVAC", img: I + "hvac.webp", at: [1, 4, 1, 4], m: { t: "Booking Rate", bars: [["Before Avoca", 55], ["With Avoca", 90]], d: "Source: Aire Serv" } },
+    { ind: "HVAC", img: I + "hvac.webp", at: [1, 4, 1, 4], m: { q: "The best decision I've ever made for the business.", who: "Bryan Enders, President, HL Bowman", logo: "assets/customers/hlbowman-logo.svg", co: "HL Bowman" } },
     { ind: "Plumbing", img: I + "plumbing.webp", at: [5, 4, 1, 2] },
     { ind: "Pools", img: I + "pools.webp", at: [5, 2, 3, 2] },
     { ind: "Electrical", img: I + "electrical-2.webp", at: [7, 2, 3, 2] },
-    { ind: "Auto Repair", img: I + "auto.webp", at: [9, 4, 1, 4], m: { t: "Speed to Lead", n: "8.4s", d: "Median time to first contact" } },
+    { ind: "Auto Repair", img: I + "auto.webp", at: [9, 4, 1, 4], m: { t: "Speed to Lead", n: "8.4s", d: "Median time to first contact", logo: "assets/l-straightaway.svg", co: "Straightaway Tire & Auto" } },
     { ind: "Electrical", img: I + "electrical.webp", at: [13, 2, 1, 4] },
     { ind: "Garage Door", img: I + "garage-door.webp", at: [15, 3, 1, 2] },
     { ind: "Cleaning", img: I + "cleaning.webp", at: [15, 3, 3, 2] },
-    { ind: "Energy & Fuel", img: I + "energy.webp", at: [18, 4, 1, 4], m: { t: "Call Capacity", n: "40", d: "Calls Shipley Energy handles at once" } },
+    { ind: "Energy & Fuel", img: I + "energy.webp", at: [18, 4, 1, 4], m: { t: "Call Capacity", n: "40", d: "Calls Shipley Energy handles at once", logo: "assets/l-shipley.svg", co: "Shipley Energy" } },
     { ind: "Movers", img: I + "movers.webp", at: [22, 3, 1, 4] },
-    { ind: "Roofing", img: I + "roofing.webp", at: [25, 4, 1, 4], m: { t: "Booking Lift", n: "35%", d: "More jobs booked with Avoca" } },
+    { ind: "Roofing", img: I + "roofing.webp", at: [25, 4, 1, 4], m: { t: "Booking Lift", n: "35%", d: "More jobs booked with Avoca", logo: "assets/l-omnia.svg", co: "Omnia Exterior Solutions" } },
     { ind: "Home Services", img: I + "home-services.webp", at: [29, 4, 1, 2] },
     { ind: "Plumbing", img: I + "plumbing-2.webp", at: [29, 2, 3, 2] },
     { ind: "HVAC", img: I + "hvac-2.webp", at: [31, 2, 3, 2] },
@@ -34,6 +34,7 @@
   const PASS = 35;
   const moment = (m) => {
     if (!m) return "";
+    if (m.q) return `<q class="ib-q">${esc(m.q)}</q><small class="ib-md">${esc(m.who)}</small>`; // customer quote
     const head = `<b class="ib-mt">${esc(m.t)}</b>`;
     if (m.bars) return head + m.bars.map(([k, v], j) => `<span class="ib-bar"><span><em>${esc(k)}</em><i>${v}%</i></span><s><u style="width:${v}%;--j:${j}"></u></s></span>`).join("") + (m.d ? `<small class="ib-md">${esc(m.d)}</small>` : "");
     if (m.n) return head + `<span class="ib-num"><strong>${esc(m.n)}</strong><small>${esc(m.d)}</small></span>`;
@@ -46,7 +47,7 @@
     const [c, cs, r, rs] = t.at, big = cs === 4 && rs === 4, /* product moments only on the big callout squares; the rest get an industry tag */ place = `grid-column:${c + pass * PASS} / span ${cs};grid-row:${r} / span ${rs}`;
     return `<a class="ib-tile" style="${place}" href="customers.html" ${pass ? 'aria-hidden="true" tabindex="-1"' : `aria-label="${esc(t.ind)}"`}>
       <img src="${t.img}" alt="" loading="lazy" decoding="async">
-      ${big ? `<span class="ib-card mo"><span class="ib-eb"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}</span>${moment(t.m)}</span>`
+      ${big ? `<span class="ib-card mo${t.m.logo ? " has-logo" : ""}"><span class="ib-mo-main"><span class="ib-eb"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}</span>${moment(t.m)}</span>${t.m.logo ? `<span class="ib-logo"><img src="${t.m.logo}" alt="${esc(t.m.co || "")}" loading="lazy"></span>` : ""}</span>`
         : `<span class="ib-card tag"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}</span>`}</a>`;
   }).join("")).join("");
   grid.style.setProperty("--ib-pass", PASS);
