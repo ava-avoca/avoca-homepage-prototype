@@ -76,3 +76,8 @@ body[data-ind="a"] #industriesB { display: none; }
 body .ab-toggle.ab-ind { display: flex !important; bottom: 16px !important; }
 .ab-ind button { width: auto !important; padding: 0 10px; }
 .v3-bento, .v3-bento * { text-transform: none; }
+/* condensed: smaller cells so more of the grid shows at once (more volume); 28-column pass (ind-bento.js) */
+.v3-bento { --ib-u: clamp(80px, 7.2vw, 112px); }
+@media (max-width: 640px) { .v3-bento { --ib-u: 64px; } }
+.ib-card b { display: inline-flex; align-items: center; gap: 8px; }
+.ib-card { min-width: 0; }
