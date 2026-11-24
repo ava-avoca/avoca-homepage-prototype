@@ -2039,3 +2039,6 @@ body[data-era="new"] .ctrl .ct-card { background: rgba(255, 255, 255, .1); borde
   body[data-era="new"] .nav.float { --nav-w: min(1350px, calc(var(--fw) - 138px)); left: calc((100vw - var(--nav-w)) / 2); right: calc((100vw - var(--nav-w)) / 2); height: 90px; }
   body[data-era="new"] .nav.float .nav-bar { height: 90px; }
 }
+/* products list: more air between each description and its stats/tags */
+.ft-inner p { margin-bottom: 40px; }
+@media (max-width: 760px) { .ft-inner p { margin-bottom: 28px; } }
