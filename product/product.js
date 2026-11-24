@@ -109,7 +109,7 @@
    *   through its touches on a day timeline while the totals count up; hovering a circle pauses it there to explore.
    * 4 Coach Your Team — the circles become locations (each showing its team's score); the panel shows that location's top
    *   scored call. Plays through the locations on its own; hover a circle to pause there.
-   * 5 See It All — the five circles drop into the Avoca core at the floor of the box; the city rises above it and
+   * 5 See It First — the five circles drop into the Avoca core at the floor of the box; the city rises above it and
    *   Avoca lights routes up through it to the homes it books (the v1 finale, in the current fine-line style).
    * The grey box is the constant: once formed it stays, and only its inputs (top) and output panel (bottom) change. */
   const LINE = 290;
@@ -356,7 +356,7 @@
     ["Let it ring. We’ve got it", "#inbound"],                 // Answer Every Call → Inbound
     ["Turn slow days into booked ones", "#outbound"],          // Fill the Board → Outbound
     ["Clone your best rep’s calls", "#analytics-coach"],       // Coach Your Team → Analytics & Coach
-    ["Ask Avo what changed", "#avo"],                          // See It All → Avo
+    ["Ask Avo what changed", "#avo"],                          // See It First → Avo
   ];
   const cta = document.querySelector("#features .ft-cta"), ctaT = cta && cta.querySelector("span");
   let ctaAt = 0, ctaTimer = 0;
