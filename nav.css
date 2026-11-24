@@ -402,3 +402,8 @@
 .np-cust-about p { margin: 0; }
 .np-all { font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
 .np-card-logo.keep { filter: none; opacity: 1; } /* badge logo: monochrome would flatten it to a dot */
+/* Nav CTA hover: the button stays put; a bright-blue hard shadow appears 4px right and down */
+body .nav .nav-demo { transform: none !important; }
+body .nav .nav-demo:hover, body .nav .nav-demo:focus-visible,
+body .nav.open .nav-demo:hover, body .nav.open .nav-demo:focus-visible,
+body[data-era="new"] .nav.float .nav-demo:hover, body[data-era="new"] .nav.float .nav-demo:focus-visible { box-shadow: 4px 4px 0 var(--cta-blue); transform: none; }
