@@ -23,7 +23,7 @@
     { ind: "Movers", img: I + "movers.webp", at: [14, 3, 1, 4], m: { t: "Quote Call", l: "Move booked", d: "Saturday, 2-bedroom" } },
     { ind: "Cleaning", img: I + "cleaning.webp", at: [17, 3, 1, 2], m: { t: "Recurring Clean", l: "Rebooked", d: "Every other Friday" } },
     { ind: "Home Services", img: I + "home-services.webp", at: [17, 3, 3, 2], m: { t: "Booking Lift", n: "35%", d: "More jobs booked" } },
-    { ind: "HVAC", img: I + "hvac-2.webp", at: [20, 4, 1, 4], m: { t: "Booking Rate", bars: [["Before Avoca", 55], ["With Avoca", 90]], d: "Aire Serv" } },
+    { ind: "HVAC", img: I + "hvac-2.webp", at: [20, 4, 1, 4], m: { t: "Booking Rate", bars: [["Before Avoca", 55], ["With Avoca", 90]], d: "Source: Aire Serv" } },
     { ind: "Electrical", img: I + "electrical-2.webp", at: [24, 2, 1, 2], m: { t: "Emergency", l: "Tech dispatched", d: "Panel outage" } },
     { ind: "Plumbing", img: I + "plumbing-2.webp", at: [24, 2, 3, 2], m: { t: "Leak Call", l: "Booked by 8 AM", d: "Called at 6:52 AM" } },
     { ind: "Cleaning", img: I + "cleaning-2.webp", at: [26, 3, 1, 4], m: { t: "Commercial", l: "Quote sent", d: "Windows, 12 floors" } },
@@ -42,10 +42,11 @@
   const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>';
   // two passes side by side; the strip slides one pass width and loops (the second pass is decorative)
   grid.innerHTML = [0, 1].map((pass) => TILES.map((t) => {
-    const [c, cs, r, rs] = t.at, place = `grid-column:${c + pass * PASS} / span ${cs};grid-row:${r} / span ${rs}`;
+    const [c, cs, r, rs] = t.at, big = cs === 4 && rs === 4, /* product moments only on the big callout squares; the rest get an industry tag */ place = `grid-column:${c + pass * PASS} / span ${cs};grid-row:${r} / span ${rs}`;
     return `<a class="ib-tile" style="${place}" href="customers.html" ${pass ? 'aria-hidden="true" tabindex="-1"' : `aria-label="${esc(t.ind)}"`}>
       <img src="${t.img}" alt="" loading="lazy" decoding="async">
-      <span class="ib-card"><span class="ib-eb"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}</span>${moment(t.m)}</span></a>`;
+      ${big ? `<span class="ib-card mo"><span class="ib-eb"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}</span>${moment(t.m)}</span>`
+        : `<span class="ib-card tag"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}</span>`}</a>`;
   }).join("")).join("");
   grid.style.setProperty("--ib-pass", PASS);
   const tiles = [...grid.children];

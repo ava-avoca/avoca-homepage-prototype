@@ -102,3 +102,24 @@ body .ab-toggle.ab-ind { display: flex !important; bottom: 16px !important; }
 .ib-tile:hover .ib-bar u, .ib-tile:focus-visible .ib-bar u { transform: none; transition-delay: calc(.15s + var(--j) * .1s); }
 .ib-md { color: rgba(13, 32, 79, .6); }
 @media (max-width: 640px) { .ib-card { left: 6px; right: 6px; bottom: 6px; padding: 8px 10px; } .ib-num strong { font-size: 24px; } .ib-line strong { font-size: 14px; } }
+/* ---- UI pass: big callout = product moment card; every other tile = a compact industry tag ---- */
+.ib-card.tag { left: 10px; right: auto; bottom: 10px; flex-direction: row; align-items: center; gap: 7px; padding: 7px 10px 7px 9px;
+  font: 500 13px/1 var(--font-sans); color: var(--navy); white-space: nowrap; }
+.ib-card.tag .ib-ico { width: 14px; height: 14px; color: var(--blue); }
+.ib-card.mo { left: 12px; right: auto; bottom: 12px; width: min(300px, calc(100% - 24px)); gap: 0; padding: 14px 16px 14px; }
+.ib-card.mo .ib-eb { font-size: 12px; color: rgba(13, 32, 79, .55); margin-bottom: 10px; }
+.ib-card.mo .ib-mt { font-size: 16px; line-height: 1.2; margin-bottom: 12px; }
+.ib-card.mo .ib-bar { gap: 6px; }
+.ib-card.mo .ib-bar + .ib-bar { margin-top: 10px; }
+.ib-card.mo .ib-bar > span { font-size: 12px; color: rgba(13, 32, 79, .7); }
+.ib-card.mo .ib-bar i { color: var(--navy); font-variant-numeric: tabular-nums; }
+.ib-card.mo .ib-bar s { height: 4px; background: rgba(13, 32, 79, .08); }
+.ib-card.mo .ib-bar u { background: rgba(13, 32, 79, .35); }
+.ib-card.mo .ib-bar + .ib-bar u { background: var(--blue); }
+.ib-card.mo .ib-bar + .ib-bar i { color: var(--blue); }
+.ib-card.mo .ib-md { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(13, 32, 79, .08); font-size: 12px; color: rgba(13, 32, 79, .55); }
+.ib-card.mo .ib-num { flex-direction: column; align-items: flex-start; gap: 6px; }
+.ib-card.mo .ib-num strong { font-size: 40px; color: var(--blue); }
+.ib-card.mo .ib-num small { font-size: 13px; color: rgba(13, 32, 79, .7); }
+.ib-card.mo .ib-mt:has(+ .ib-num) { margin-bottom: 8px; }
+.ib-card.tag > svg.ib-ico { display: block; }
