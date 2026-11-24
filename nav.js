@@ -113,6 +113,9 @@
   });
 
 
+  // Customers link (no dropdown for now): hovering it while a menu is open closes the menu.
+  nav.querySelector(".nav-customers:not(.nav-trigger)")?.addEventListener("mouseenter", () => current && scheduleClose());
+
   // Leaving the bar + menu content (including onto the dark overlay) closes.
   [bar, zone].forEach((el) => {
     el.addEventListener("mouseenter", () => clearTimeout(closeTimer));
