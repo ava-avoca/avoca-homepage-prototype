@@ -414,7 +414,7 @@
         </div>
         <div class="obx">${ph === "ob" ? html`<${Touch} i=${act} key=${"t" + act} />` : ph === "co" ? html`<${CoachCall} i=${act} key=${"c" + act} />` : null}</div>
         <div class="lg">
-          <div class="lh"><b>Live transcript</b></div>
+          <div class="lh"><b>Live transcript</b><span class="crm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7ZM12 17v5"/></svg>Synced to CRM</span></div>
           <div class="tsc" ref=${tsc}>${SAY.slice(0, said).map(([who, t, tag, ic], j) => html`<p key=${j} class=${"tl one" + (who === "Avoca" ? " av" : "")}><span>${who}</span>${t}${tag ? html`<em class="ttag" dangerouslySetInnerHTML=${{ __html: (ic === "hu" ? PEOPLE : SCAN) + tag }}></em>` : null}</p>`)}</div>
         </div>
       </div>

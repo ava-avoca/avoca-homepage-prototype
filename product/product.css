@@ -496,3 +496,7 @@ body .ab-toggle.ab-prod { display: flex !important; bottom: 52px !important; }
 .pdA .cav.ini { display: grid; place-items: center; background: #dfe7f3; color: var(--navy); font-size: 15px; font-weight: 600; letter-spacing: .02em; }
 .pdA .okp.hand { gap: 8px; background: rgba(0, 114, 206, .1); color: var(--blue); }
 .pdA .okp.hand svg { width: 16px; height: 16px; }
+/* call transcript header: synced-to-CRM status on the right */
+.pdA .lh .crm { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; color: var(--blue); opacity: 0; }
+.pdA .lh .crm svg { width: 16px; height: 16px; }
+.pdA.s2 .lh .crm { animation: pd-pop .4s var(--e) 1.8s both; opacity: 1; }
