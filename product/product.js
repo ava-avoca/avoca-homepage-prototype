@@ -260,12 +260,14 @@
   };
   // the drip: one touch per dot. stats: contacted, jobs booked, revenue booked
   // the drip: one touch per dot, on a timeline. tot = campaign totals once this touch has gone out (contacted, jobs, revenue)
+  // outbound quote campaign (Comfort Air, people, times + numbers in the copy are made up; step types and how people move through them are real).
+  // tot = running Contacted / Jobs Booked / Revenue Booked: ends at 12,403 / 54 (0.44%, our real quote-campaign rate) / $1,970 a job
   const DRIP = [
-    { k: "text", name: "Text Campaign", day: "Day 1", tot: [2480, 9, 7140] },
-    { k: "call", name: "Call Campaign", day: "Day 3", tot: [4960, 21, 16820] },
-    { k: "mail", name: "Direct Mail Campaign", day: "Day 7", tot: [9920, 36, 28650] },
-    { k: "text", name: "Follow-up Text", day: "Day 10", tot: [11160, 45, 35910] },
-    { k: "call", name: "Follow-up Call", day: "Day 14", tot: [12403, 54, 43022] },
+    { k: "text", name: "Check-in Text", day: "Day 1", tot: [2480, 9, 17730] },
+    { k: "call", name: "Quote Call", day: "Day 3", tot: [4960, 21, 41370] },
+    { k: "mail", name: "Reminder Postcard", day: "Day 7", tot: [9920, 36, 70920] },
+    { k: "text", name: "Cold-Snap Text", day: "Day 10", tot: [11160, 45, 88650] },
+    { k: "call", name: "Follow-up Call", day: "Day 14", tot: [12403, 54, 106380] },
   ];
   const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
   // coaching: one location per dot. sc = team score in the circle; r = the call's scorecard; tot = calls scored, avg score, booking rate %
@@ -299,21 +301,25 @@
   // what each touch looks like in the panel
   function Touch({ i }) {
     const b = (t, cls, ms) => html`<p class=${"bub " + cls} style=${{ "--d": ms + "ms" }}>${t}</p>`;
-    if (i === 0) return html`<div class="tv">${b("Hi Dana, it’s Granite Comfort. Still want that AC tune-up from your estimate?", "in", 150)}${b("Yes! Is Thursday open?", "out", 1000)}${b("Booked for Thursday at 9 AM ✓", "in", 1800)}</div>`;
-    if (i === 3) return html`<div class="tv">${b("Last call, Dana: your $49 tune-up price ends Friday.", "in", 150)}${b("Book me in for Saturday", "out", 1000)}${b("Done. See you Saturday ✓", "in", 1800)}</div>`;
+    // Day 1: Marcus books a visit to compare the two systems on his quote
+    if (i === 0) return html`<div class="tv">${b("Hi Marcus, it’s Comfort Air. Still deciding between the two systems we quoted?", "in", 150)}${b("Yeah. Can someone walk me through both?", "out", 1000)}${b("Booked: Thursday at 10 AM to compare them ✓", "in", 1800)}</div>`;
+    // Day 10: Priya asks for a discount, so Avo hands her to a person (Dana)
+    if (i === 3) return html`<div class="tv">${b("Hi Priya, a cold snap hits this weekend. Want your furnace in before it does?", "in", 150)}${b("Only if you can do better on the price.", "out", 1000)}${b("Let me bring in Dana, she handles pricing.", "in", 1800)}<span class="okp hand" style=${{ "--d": "2500ms" }} dangerouslySetInnerHTML=${{ __html: PEOPLE + "Handed to Dana" }}></span></div>`;
     if (i === 1 || i === 4) {
-      const who = i === 1 ? ["Ray M.", "av1"] : ["Nina P.", "av4"];
-      const lines = i === 1 ? [["Avoca", "Hi Ray, following up on your water heater estimate."], [who[0].split(" ")[0], "Good timing, let’s get it scheduled."]]
-        : [["Avoca", "Hi Nina, checking in on the furnace quote we sent."], [who[0].split(" ")[0], "Yes, let’s do it next week."]];
+      // Day 3: Linda balks at the price, then books a financing walkthrough. Day 14: Nina got the postcard and books her install
+      const who = i === 1 ? ["Linda R.", null, "LR"] : ["Nina P.", "av4"];
+      const lines = i === 1 ? [["Avoca", "Hi Linda, following up on your AC replacement quote."], ["Linda", "Honestly, it’s more than I expected."], ["Avoca", "We offer financing. Want a quick walkthrough?"]]
+        : [["Avoca", "Hi Nina, checking in on the furnace quote we sent."], ["Nina", "I got your postcard! Let’s book the install."]];
       return html`<div class="tv cv">
-        <div class="cpill" style=${{ "--d": "100ms" }}><span class="cav" style=${{ backgroundImage: `url(assets/${who[1]}.webp)` }}></span><b>${who[0]}</b><span class="ring"><i></i><i></i><i></i></span></div>
+        <div class="cpill" style=${{ "--d": "100ms" }}><span class=${"cav" + (who[1] ? "" : " ini")} style=${who[1] ? { backgroundImage: `url(assets/${who[1]}.webp)` } : null}>${who[2] || ""}</span><b>${who[0]}</b><span class="ring"><i></i><i></i><i></i></span></div>
         ${lines.map(([w, t], j) => html`<p class=${"tl" + (w === "Avoca" ? " av" : "")} style=${{ "--d": 900 + j * 700 + "ms" }}><span>${w}</span>${t}</p>`)}
-        <span class="okp" style=${{ "--d": "2400ms" }}>✓ Booked</span></div>`;
+        <span class="okp" style=${{ "--d": 900 + lines.length * 700 + 100 + "ms" }}>${i === 1 ? "✓ Financing walkthrough booked" : "✓ Install booked"}</span></div>`;
     }
+    // Day 7: the reminder postcard Nina gets
     return html`<div class="tv pv"><div class="pc">
       <div class="pc-ph"><i class="sk" style=${{ "--j": 0 }}></i></div>
       <div class="pc-tx"><i class="sk s1" style=${{ "--j": 1 }}></i><i class="sk s2" style=${{ "--j": 2 }}></i><i class="sk s3" style=${{ "--j": 3 }}></i><i class="sk s4" style=${{ "--j": 4 }}></i>
-        <span class="pc-b">Granite Comfort</span><b class="pc-h">$49 AC Tune-Up</b><span class="pc-s">Book by Friday. We’ll be there this week.</span><span class="pc-c">Book now</span></div>
+        <span class="pc-b">Comfort Air</span><b class="pc-h">Still thinking it over, Nina?</b><span class="pc-s">Your furnace quote is saved. Lock in this year’s price before the first cold snap. Call <span style=${{ whiteSpace: "nowrap" }}>(512) 555-0142</span>.</span><span class="pc-c">Book your install</span></div>
     </div></div>`;
   }
   const BOLT = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg>';

@@ -492,3 +492,7 @@ body .ab-toggle.ab-prod { display: flex !important; bottom: 52px !important; }
 .pdA .dw[data-i="0"] .site.sn, .pdA .dw[data-i="4"] .site.sn { --dot-a: 50%; }
 .pdA .soon { position: absolute; left: 0; right: 0; top: 384px; text-align: center; font: 500 15px/1 var(--font-sans); letter-spacing: .02em; color: rgba(13, 32, 79, .5); opacity: 0; transform: translateY(6px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
 .pdA.s6 .soon { opacity: 1; transform: none; transition: opacity .5s ease .8s, transform .6s var(--e) .8s; }
+/* outbound: initials avatar when there's no photo; the hand-off chip on the cold-snap text */
+.pdA .cav.ini { display: grid; place-items: center; background: #dfe7f3; color: var(--navy); font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+.pdA .okp.hand { gap: 8px; background: rgba(0, 114, 206, .1); color: var(--blue); }
+.pdA .okp.hand svg { width: 16px; height: 16px; }
