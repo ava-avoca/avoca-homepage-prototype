@@ -116,7 +116,7 @@
   const P = {                                   // dot/frame centres per phase (canvas px)
     open: [138, 249, 360, 471, 583].map((x) => [x, LINE]),          // sites-stats.html's spread-out frames
     hug: [192, 276, 360, 444, 528].map((x) => [x, 308]),            // …and where they end up hugged together
-    leads: [[168, 120], [312, 120], [408, 120], [504, 120], [600, 120]],
+    leads: [[192, 120], [318, 120], [402, 120], [486, 120], [570, 120]],
     call: [[75, 91], [122, 49], [178, 140], [474, 140], [546, 140]], // waiting callers, caller, mic, end: left-to-right, so they line up with the outbound circles next
     ob: [136, 248, 360, 472, 584].map((x) => [x, 128]),
     co: [144, 252, 360, 468, 576].map((x) => [x, 128]),
@@ -277,8 +277,8 @@
         <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=4" title="Customer sites and their live stats" loading="eager"></iframe>
       </div>
       <svg class="wires" viewBox="0 0 720 752" aria-hidden="true">
-        ${[168, 312, 408, 504, 600].map((x, k) => html`<path d=${`M${x} 156 V214`} pathLength="1" style=${{ "--d": 800 + k * 50 + "ms" }} />`)}
-        <path d="M168 214 H600" pathLength="1" style=${{ "--d": "1020ms" }} />
+        ${[192, 318, 402, 486, 570].map((x, k) => html`<path d=${`M${x} 156 V214`} pathLength="1" style=${{ "--d": 800 + k * 50 + "ms" }} />`)}
+        <path d="M192 214 H570" pathLength="1" style=${{ "--d": "1020ms" }} />
         <path d="M360 214 V254" pathLength="1" style=${{ "--d": "1200ms" }} />
         <path d="M360 304 V346" pathLength="1" style=${{ "--d": "1500ms" }} />
       </svg>
