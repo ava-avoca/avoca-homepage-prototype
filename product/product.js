@@ -313,7 +313,7 @@
       <svg class="wires2" viewBox="0 0 720 752" aria-hidden="true"><path d="M360 190 V237" pathLength="1" style=${{ "--d": "700ms" }} /><path d="M360 353 V400" pathLength="1" style=${{ "--d": "1250ms" }} /></svg>
       <div class="core">
         <div class="blob"><svg viewBox="0 0 172 116"><path d="M95.3 13.6 C104 20.5 110 20 120 20 L134 20 A38 38 0 0 1 134 96 L120 96 C110 96 104 95.5 95.3 102.4 A58 58 0 1 1 95.3 13.6 Z" /></svg><i dangerouslySetInnerHTML=${{ __html: PEOPLE }}></i></div>
-        <span class="orb"><img src="assets/logo-icon.svg" alt="" /></span>
+        <span class="orb"><img src="assets/avoca-spin.svg" alt="" /></span>
       </div>
       <div class="hitl"><b>Human in the Loop</b><small>Fallback for complex calls</small></div>
       <div class="ocamp">

@@ -279,7 +279,7 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA .blob i svg { width: 30px; height: 30px; }
 .pdA.s2 .blob i { opacity: 1; transition: opacity .3s ease 4.95s; }
 .pdA .orb { position: absolute; left: 9px; top: 9px; width: 98px; height: 98px; border-radius: 50%; background: #3272c9; display: grid; place-items: center; }
-.pdA .orb img { width: 44px; height: 44px; filter: brightness(0) invert(1); }
+.pdA .orb img { width: 62px; height: 62px; filter: brightness(0) invert(1); } /* centred spin mark (same as the Rehash pill) so it turns on its own centre */
 .pdA.s2 .orb img { animation: pa-spin 6s linear infinite; }
 @keyframes pa-spin { to { transform: rotate(360deg); } }
 .pdA .hitl { position: absolute; left: 492px; top: 272px; display: flex; flex-direction: column; gap: 3px; opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s ease, transform .3s ease; }
