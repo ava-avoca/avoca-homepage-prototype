@@ -331,7 +331,11 @@
     const ref = useRef(null), [k, setK] = useState(1);
     useLayoutEffect(() => {
       const el = ref.current.parentElement;
-      const fit = () => setK(Math.min(el.clientWidth / W, el.clientHeight / H) || 1);
+      const fit = () => {
+        const k = Math.min(el.clientWidth / W, el.clientHeight / H) || 1; setK(k);
+        // keep the link under the box flush with the box's right edge (the scaled box is centred in the panel)
+        const c = document.querySelector("#features .ft-cta"); if (c) c.style.right = Math.max(0, (el.clientWidth - W * k) / 2) + "px";
+      };
       fit(); const ro = new ResizeObserver(fit); ro.observe(el); return () => ro.disconnect();
     }, []);
     return html`<div class="pd-fit" ref=${ref}><div class="pd-cv" style=${{ transform: `translate(-50%, -50%) scale(${k})` }}><${VSites} step=${step} live=${live} /></div></div>`;
@@ -345,8 +349,25 @@
   let live = false;
   const render = () => root.render(html`<${ProductStage} variant=${variant} step=${step} live=${live} />`);
 
+  // the link under the box: one witty line per product, pointing at that product's page (hrefs are placeholders until the pages exist)
+  const CTA = [
+    ["Be the answer, not a search result", "#website"],      // Drive More Traffic → Website / AEO
+    ["Beat everyone to the reply", "#speed-to-lead"],          // Convert Every Lead → Speed to Lead
+    ["Let it ring. We’ve got it", "#inbound"],                 // Answer Every Call → Inbound
+    ["Turn slow days into booked ones", "#outbound"],          // Fill the Board → Outbound
+    ["Clone your best rep’s calls", "#analytics-coach"],       // Coach Your Team → Analytics & Coach
+    ["Ask Avo what changed", "#avo"],                          // See It All → Avo
+  ];
+  const cta = document.querySelector("#features .ft-cta"), ctaT = cta && cta.querySelector("span");
+  let ctaAt = 0, ctaTimer = 0;
+  function setCta(i) {
+    if (!cta || !CTA[i] || i === ctaAt) return; ctaAt = i;
+    cta.classList.add("swap"); clearTimeout(ctaTimer);
+    ctaTimer = setTimeout(() => { ctaT.textContent = CTA[i][0]; cta.href = CTA[i][1]; cta.classList.remove("swap"); }, 180);
+  }
+  if (cta) cta.href = CTA[0][1];
   const sys = window.AvocaSys;
-  window.AvocaSys = { set(i) { sys && sys.set(i); if (i !== step) { step = i; render(); } }, get step() { return step; } };
+  window.AvocaSys = { set(i) { sys && sys.set(i); setCta(i); if (i !== step) { step = i; render(); } }, get step() { return step; } };
   // A's opening: scroll progress from "section enters" to "pinned on Drive More Traffic" lifts the dots;
   // once pinned (phones: once the panel is mostly on screen) the frames load.
   const scroller = document.querySelector("#features .ft-scroll"), panel = document.querySelector("#features .ft-panel");
