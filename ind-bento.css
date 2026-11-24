@@ -7,15 +7,15 @@
   /* sits inside the blueprint rails, same content width as the stories/footer sections (rails minus 69px a side) */
   --ib-w: min(1350px, calc(min(1488px, 100vw - 48px) - 138px));
   --ib-unit: calc((var(--ib-w) - (var(--ib-cols) - 1) * var(--ib-gap)) / var(--ib-cols));
-  background: var(--cream); color: var(--navy); padding: 144px 0 160px; border-bottom: 1px solid var(--rule); }
-.v3-bento .ic-head { margin-bottom: 56px; }
+  background: var(--cream); color: var(--navy); padding: 184px 0 160px; border-bottom: 1px solid var(--rule); }
+.v3-bento .ic-head { margin-bottom: 104px; }
 /* industries ticker above the photos: grid width, no rules, soft fade at both ends */
 /* industries ticker under the strip: full width, no fade, ruled top (the section's own bottom rule closes it), so it
    doubles as the divider into the next section */
 #industriesB .ib-ticker { position: relative; top: auto; left: auto; transform: none; width: 100%; height: 64px; margin: 96px 0 0; border: 0;
   border-top: 1px solid var(--rule); background: transparent; -webkit-mask-image: none; mask-image: none; }
-.v3-bento { padding-bottom: 0 !important; }
-@media (max-width: 640px) { .v3-bento .ic-head { margin-bottom: 40px; } .v3-bento .ib-ticker { height: 52px; margin-top: 56px; } }
+.v3-bento { padding-bottom: 8px !important; } /* the strip sits 8px above the section rule */
+@media (max-width: 640px) { .v3-bento .ic-head { margin-bottom: 64px; } .v3-bento .ib-ticker { height: 52px; margin-top: 56px; } }
 /* same as the other section H2s (.st-head h2 / .cta h2): 48px token, medium, -.02em; one line */
 .v3-bento .ic-head h2 { margin: 0 0 24px; font-size: min(var(--fs-h2), 7.4vw); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
 
@@ -27,7 +27,7 @@
   animation: ib-slide 90s linear infinite; will-change: transform; }
 .ib-strip:hover .ib-grid, .ib-strip:focus-within .ib-grid { animation-play-state: paused; }
 @keyframes ib-slide { to { transform: translateX(calc(var(--ib-pass, 27) * -1 * (var(--ib-u) + var(--ib-gap)))); } }
-@media (max-width: 640px) { .v3-bento { --ib-u: 72px; padding: 88px 0 96px; } .v3-bento .ic-head { margin-bottom: 40px; } .ib-grid { animation-duration: 70s; } }
+@media (max-width: 640px) { .v3-bento { --ib-u: 72px; padding: 88px 0 96px; } .v3-bento .ic-head { margin-bottom: 64px; } .ib-grid { animation-duration: 70s; } }
 @media (prefers-reduced-motion: reduce) { .ib-grid { animation: none; } .ib-strip { overflow-x: auto; } }
 
 /* ---------- tile ---------- */
