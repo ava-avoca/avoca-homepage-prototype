@@ -154,6 +154,14 @@
     const edge = pts([iso(-.5, -.5), iso(G * P, -.5), iso(G * P, G * P), iso(-.5, G * P)]);
     return { ground, blds, jobs, hubTop, edge };
   })();
+  // finale city sits in the box at translate(18 -121) scale(.95); CITY_AT maps a city point into box px
+  const CITY_AT = ([x, y]) => [18 + x * .95, -121 + y * .95];
+  // each house rises once the nearest of the five dots reaches it, so the dots read as splitting into the city
+  const OS_D = CITY.blds.map((b) => {
+    const v = b.top.split(" ").map((q) => q.split(",").map(Number)), c = [v.reduce((a, q) => a + q[0], 0) / v.length, v.reduce((a, q) => a + q[1], 0) / v.length];
+    const d = Math.min(...[0, 1, 2, 3, 4].map((k) => Math.hypot(c[0] - CITY.jobs[k].end[0], c[1] - CITY.jobs[k].end[1])));
+    return Math.round(850 + d * 4.5);
+  });
   function City({ on }) {
     const [n, setN] = useState(1184);
     useEffect(() => { if (!on) { setN(1184); return; } const t = setInterval(() => setN((v) => v + 1 + Math.floor(Math.random() * 3)), 900); return () => clearInterval(t); }, [on]);
@@ -207,7 +215,7 @@
     call: [[75, 91], [178, 140], [474, 140], [546, 140], [122, 49]], // waiting caller, caller, mic, end, waiting caller
     ob: [144, 252, 360, 468, 576].map((x) => [x, 128]),
     co: [144, 252, 360, 468, 576].map((x) => [x, 128]),
-    os: [[360, 650], [360, 650], [360, 650], [360, 650], [360, 650]], // everything drops into Avoca, under the city
+    os: [0, 1, 2, 3, 4].map((k) => CITY_AT(CITY.jobs[k].end)),          // the five dots fly out across the city, then split into its houses
     soon: [312, 336, 360, 384, 408].map((x) => [x, 352]),           // steps 4–5 for now: the circles gather in the middle
   };
   const SITES = P.open.map(([x]) => ({ x }));
@@ -314,7 +322,7 @@
       if (!live) setPh("dots");
       else if (step === 0) { setPh("open"); at(HANDOFF, "hand"); }
       else if (step === 1) { setPh((cur) => (cur === "leads" || cur === "call" ? cur : "hug")); at(60, "leads"); } // sites (or the call) morph straight into the lead bubbles
-      else { const to = step === 2 ? "call" : step === 3 ? "ob" : "soon"; /* Coach + AI OS parked for now ("co" / "os" kept below) */ setPh((cur) => (cur === "hand" || cur === "open" ? "hug" : cur)); at(60, to); } // straight from whatever is on screen
+      else { const to = step === 2 ? "call" : step === 3 ? "ob" : step === 4 ? "soon" : "os"; /* Coach + AI OS parked for now ("co" / "os" kept below) */ setPh((cur) => (cur === "hand" || cur === "open" ? "hug" : cur)); at(60, to); } // straight from whatever is on screen
       return () => ts.forEach(clearTimeout);
     }, [live, Math.min(step, 5)]);
     return ph;
@@ -366,16 +374,16 @@
       </div>
       <div class="hitl"><b>Human in the Loop</b><small>Fallback for complex calls</small></div>
       <div class=${"pd-city osc" + (ph === "os" ? " on" : "")} aria-hidden="true">
-        <svg viewBox="0 0 720 752"><path class="beam" d="M360 592 V270" pathLength="1" />
+        <svg viewBox="0 0 720 752"><path class="beam" d="M360 646 V270" pathLength="1" />
           <g transform="translate(18 -121) scale(.95)">
             <polygon class="c-edge" points=${CITY.edge} />
             ${CITY.ground.map((pt) => html`<polygon class="c-gr" points=${pt} />`)}
             ${CITY.jobs.map((j) => html`<path class="c-rt" d=${j.d} pathLength="1" style=${{ "--k": j.k }} />`)}
-            ${CITY.blds.map((b) => html`<g class=${"c-b" + (b.job >= 0 ? " job" : "")} style=${{ "--d": b.delay + "ms", "--k": b.job }}><polygon class="l" points=${b.left} /><polygon class="r" points=${b.right} /><polygon class="t" points=${b.top} /></g>`)}
+            ${CITY.blds.map((b, n) => html`<g class=${"c-b" + (b.job >= 0 ? " job" : "")} style=${{ "--d": OS_D[n] + "ms", "--k": b.job }}><polygon class="l" points=${b.left} /><polygon class="r" points=${b.right} /><polygon class="t" points=${b.top} /></g>`)}
             ${CITY.jobs.map((j) => html`<circle class="c-pin" cx=${j.end[0]} cy=${j.end[1]} r="3" style=${{ "--k": j.k }} />`)}
           </g></svg>
       </div>
-      <div class="oscore"><span class="orb"><img src="assets/avoca-spin.svg" alt="" /></span><div class="osl"><b>Avoca</b><small>The AI operating system underneath</small></div></div>
+      <div class="avo"><span class="avo-n">Avo</span><span class="avo-q"><i class="caret"></i>Ask Avo anything</span></div>
       <div class="days">${[0, 1, 2, 3].map((i) => html`<i class=${"lk" + (i < act ? " on" : "")} style=${{ left: P.ob[i][0] + 46 + "px", width: P.ob[i + 1][0] - P.ob[i][0] - 92 + "px", top: P.ob[i][1] + "px", "--i": i }} key=${"lk" + i}></i>`)}${D.map((d, i) => html`<span class=${i === act ? "on" : ""} style=${{ left: P.ob[i][0] + "px", "--i": i }} key=${ph + i}>${d.day || d.lab}</span>`)}</div>
       <div class="ocamp">
         <div class="cl1"><span class="pd-lab">${ph === "co" ? "Team Coaching" : "Outbound Campaign"}</span><b key=${ph + "n" + act}><i dangerouslySetInnerHTML=${{ __html: ph === "co" ? PIN : IC[DRIP[act].k] }}></i>${ph === "co" ? COACH[act].lab : DRIP[act].name}</b></div>
