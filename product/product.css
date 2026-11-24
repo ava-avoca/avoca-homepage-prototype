@@ -408,15 +408,22 @@ body .ab-toggle.ab-prod { display: flex !important; bottom: 52px !important; }
 
 @keyframes pa-shim { from { background-position: 120% 0; } to { background-position: -100% 0; } }
 /* Answer Every Call transcript: one big line at a time, each replacing the last */
-.pdA .tl.one { position: absolute; left: 0; right: 0; top: 56px; display: flex; flex-direction: column; gap: 10px; padding: 34px 32px; font-size: 27px; line-height: 1.25; letter-spacing: -.01em; }
+/* transcript log: big lines stack and the box scrolls to the newest when it fills */
+.pdA .tsc { position: absolute; left: 0; right: 0; top: 57px; bottom: 0; overflow-y: auto; scrollbar-width: none; padding: 8px 0 40px;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 28px); mask-image: linear-gradient(transparent 0, #000 28px); }
+.pdA .tsc::-webkit-scrollbar { display: none; }
+.pdA .tl.one { display: flex; flex-direction: column; gap: 8px; padding: 22px 32px 0; font-size: 27px; line-height: 1.25; letter-spacing: -.01em; }
 .pdA .tl.one span { font-size: 15px; }
-.pdA.s2 .tl.one { animation: pd-up .5s var(--e) both, pa-out .3s ease forwards; animation-delay: var(--d), calc(var(--d) + 1.2s); }
-.pdA.s2 .tl.one.last { animation: pd-up .5s var(--e) both; animation-delay: var(--d); }
+.pdA.s2 .tl.one { animation: pd-up .5s var(--e) both; }
 
 /* campaign timeline under the drip circles */
 .pdA .days span { position: absolute; top: 186px; transform: translateX(-50%); font-size: 13px; font-weight: 500; letter-spacing: .02em; color: rgba(13, 32, 79, .45); white-space: nowrap; opacity: 0; transition: opacity .25s ease, color .3s ease; pointer-events: none; }
 .pdA.s3 .days span { opacity: 1; transition: opacity .4s ease calc(.7s + var(--i) * 60ms), color .3s ease; }
 .pdA .days span.on { color: var(--blue); }
+/* outbound timeline: a line links each touch to the next, filling blue as the campaign moves along */
+.pdA .days .lk { position: absolute; height: 2px; margin-top: -1px; background: rgba(13, 32, 79, .28); transform: scaleX(0); transform-origin: left; transition: transform .2s ease, background-color .4s ease; pointer-events: none; }
+.pdA.s3:not(.s4) .days .lk { transform: scaleX(1); transition: transform .35s var(--e) calc(.75s + var(--i) * 90ms), background-color .4s ease; }
+.pdA .days .lk.on { background: var(--blue); }
 /* ---- step 4: Coach Your Team — locations as circles (team score inside), the top call per location ---- */
 .pdA .site.ob.co b { font-size: 26px; font-weight: 400; letter-spacing: -.03em; animation: pd-pop .45s var(--e) .6s both; }
 .pdA .tv.cov { gap: 18px; padding: 26px 28px; }

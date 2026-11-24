@@ -326,6 +326,10 @@
     const sc = ph === "dots" ? "" : step === 1 ? " s1" : step === 2 ? " s2" : step === 3 ? " s3" : step === 4 ? " s3 s4" : step >= 5 ? " s5" : "";
     const ring = ph === "ob" || ph === "co";                     // the five circles you can hover
     const D = ph === "co" ? COACH : DRIP;
+    // live transcript: lines arrive one by one and stack; the box scrolls to the newest once it runs out of room
+    const [said, setSaid] = useState(0), tsc = useRef(null);
+    useEffect(() => { setSaid(0); if (ph !== "call") return; const ts = SAY.map((_, j) => setTimeout(() => setSaid(j + 1), 1300 + j * 1400)); return () => ts.forEach(clearTimeout); }, [ph]);
+    useEffect(() => { const el = tsc.current; if (el && said) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" }); }, [said]);
     const [act, setAct] = useState(0), [hold, setHold] = useState(false);
     useEffect(() => { setAct(0); setHold(false); }, [ph]);
     // plays through on its own; hovering a circle pauses it there
@@ -369,7 +373,7 @@
           </g></svg>
       </div>
       <div class="oscore"><span class="orb"><img src="assets/avoca-spin.svg" alt="" /></span><div class="osl"><b>Avoca</b><small>The AI operating system underneath</small></div></div>
-      <div class="days">${D.map((d, i) => html`<span class=${i === act ? "on" : ""} style=${{ left: P.ob[i][0] + "px", "--i": i }} key=${ph + i}>${d.day || d.lab}</span>`)}</div>
+      <div class="days">${[0, 1, 2, 3].map((i) => html`<i class=${"lk" + (i < act ? " on" : "")} style=${{ left: P.ob[i][0] + 46 + "px", width: P.ob[i + 1][0] - P.ob[i][0] - 92 + "px", top: P.ob[i][1] + "px", "--i": i }} key=${"lk" + i}></i>`)}${D.map((d, i) => html`<span class=${i === act ? "on" : ""} style=${{ left: P.ob[i][0] + "px", "--i": i }} key=${ph + i}>${d.day || d.lab}</span>`)}</div>
       <div class="ocamp">
         <div class="cl1"><span class="pd-lab">${ph === "co" ? "Team Coaching" : "Outbound Campaign"}</span><b key=${ph + "n" + act}><i dangerouslySetInnerHTML=${{ __html: ph === "co" ? PIN : IC[DRIP[act].k] }}></i>${ph === "co" ? COACH[act].lab : DRIP[act].name}</b></div>
         <div class="cst">${(ph === "co" ? ["Calls Scored", "Avg. Score", "Booking Rate"] : ["Contacted", "Jobs Booked", "Revenue Booked"]).map((l, k) => html`<span><${Count} to=${ring ? D[act].tot[k] : 0} pre=${ph === "ob" && k === 2 ? "$" : ""} suf=${ph === "co" && k === 2 ? "%" : ""} />${l}</span>`)}</div>
@@ -385,7 +389,7 @@
         <div class="obx">${ph === "ob" ? html`<${Touch} i=${act} key=${"t" + act} />` : ph === "co" ? html`<${CoachCall} i=${act} key=${"c" + act} />` : null}</div>
         <div class="lg">
           <div class="lh"><b>Live transcript</b></div>
-          ${SAY.map(([who, t], j) => html`<p class=${"tl one" + (who === "Avoca" ? " av" : "") + (j === SAY.length - 1 ? " last" : "")} style=${{ "--d": 1300 + j * 1400 + "ms" }}><span>${who}</span>${t}</p>`)}
+          <div class="tsc" ref=${tsc}>${SAY.slice(0, said).map(([who, t], j) => html`<p key=${j} class=${"tl one" + (who === "Avoca" ? " av" : "")}><span>${who}</span>${t}</p>`)}</div>
         </div>
       </div>
     </div>`;
