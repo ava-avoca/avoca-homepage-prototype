@@ -252,7 +252,12 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA .site.cl.bt { width: 60px; height: 60px; border-radius: 50%; background: #dcd9d3; color: rgba(13, 32, 79, .6); }
 .pdA .site.cl.bt svg { width: 24px; height: 24px; }
 .pdA .site.cl.bt.end { background: #e5484d; color: #fff; }
-.pdA .site.cl.gone { opacity: 0; width: 16px; height: 16px; }
+.pdA .site.cl.q { width: 58px; height: 58px; border-radius: 50%; background: #dcd9d3 url(../assets/av1.webp) center / 112% no-repeat; filter: grayscale(1); opacity: .55; }
+/* other calls waiting: the fifth dot becomes the big one, the small one pops in beside it; both float a little */
+.pdA .q2 { position: absolute; left: 105px; top: 32px; width: 34px; height: 34px; border-radius: 50%; background: #dcd9d3 url(../assets/av4.webp) center / 112% no-repeat; filter: grayscale(1); opacity: 0; transform: scale(.4); transition: opacity .25s ease, transform .3s ease; }
+.pdA.ph-call .q2 { opacity: .5; transform: none; transition: opacity .4s ease .7s, transform .6s cubic-bezier(.34, 1.4, .5, 1) .7s; animation: pa-float 3.2s ease-in-out 1.4s infinite; }
+.pdA.ph-call .site.cl.q { animation: pa-float 3.6s ease-in-out 1.2s infinite; }
+@keyframes pa-float { 50% { translate: 0 -5px; } }
 .pdA .site.cl > * { animation: pd-pop .45s var(--e) both; animation-delay: .65s; }
 .pdA .who2 { position: absolute; left: 232px; top: 118px; display: flex; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s ease, transform .3s ease; }
 .pdA .who2 b { font-size: 19px; font-weight: 500; letter-spacing: -.01em; }

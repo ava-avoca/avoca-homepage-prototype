@@ -189,7 +189,8 @@
    *   (product/sites-stats.html, from features/tab1) first shows its frames, then hand off to it. The grey box forms around it.
    * 1 Convert Every Lead — the sites fold back into dots, the dots fly up and become the lead sources (Google Guaranteed, Yelp,
    *   Thumbtack, Angi, Facebook), lines run down into "30s outreach", and the stats panel becomes the messages panel.
-   * 2 Answer Every Call — the sources become the call: one pill holds the caller, avatar and two call buttons; a line drops
+   * 2 Answer Every Call — the sources become the call: one pill holds the caller, avatar and two call buttons, with two more calls
+   *   waiting beside it; a line drops
    *   into the spinning Avoca core, the Human in the Loop blob extends out of it, and the panel becomes the call log.
    * The grey box is the constant: once formed it stays, and only its inputs (top) and output panel (bottom) change. */
   const LINE = 290;
@@ -197,7 +198,7 @@
     open: [138, 249, 360, 471, 583].map((x) => [x, LINE]),          // sites-stats.html's spread-out frames
     hug: [192, 276, 360, 444, 528].map((x) => [x, 308]),            // …and where they end up hugged together
     leads: [[168, 120], [312, 120], [408, 120], [504, 120], [600, 120]],
-    call: [[360, 140], [178, 140], [474, 140], [546, 140], [600, 140]],
+    call: [[360, 140], [178, 140], [474, 140], [546, 140], [75, 91]],
   };
   const SITES = P.open.map(([x]) => ({ x }));
   const DOT_FROM = [520, 470, 420, 470, 520]; // how far below the line each dot starts
@@ -218,7 +219,7 @@
     { cls: "av", html: "" },
     { cls: "bt", html: '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,176a48.05,48.05,0,0,0,48-48V64a48,48,0,0,0-96,0v64A48.05,48.05,0,0,0,128,176ZM96,64a32,32,0,0,1,64,0v64a32,32,0,0,1-64,0Zm40,143.6V232a8,8,0,0,1-16,0V207.6A80.11,80.11,0,0,1,48,128a8,8,0,0,1,16,0,64,64,0,0,0,128,0,8,8,0,0,1,16,0A80.11,80.11,0,0,1,136,207.6Z"/></svg>' },
     { cls: "bt end", html: '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M231.59,90.13C203.31,61.85,166.43,48,128,48S52.69,61.85,24.41,90.13c-13.2,13.2-14.33,33.57-2.68,48.08l20.19,25.15a16,16,0,0,0,19.19,4.75l35.92-16.2.36-.17A16,16,0,0,0,107,140.84l4.06-24.37a87.32,87.32,0,0,1,33.88,0L149,140.84a16,16,0,0,0,9.6,12.08l.36.17,35.92,16.2a16,16,0,0,0,19.19-4.75l20.19-25.15C245.92,123.7,244.79,103.33,231.59,90.13Z"/></svg>' },
-    { cls: "gone", html: "" },
+    { cls: "q", html: "" },   // another call waiting
   ];
   const PEOPLE = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg>';
   const LOG = [ // high level: who, and what happened
@@ -257,6 +258,7 @@
       <div class="deck">
         ${SITES.map((s, i) => html`<div class="dw" data-i=${i} style=${{ left: pos[i][0] + "px", top: pos[i][1] + "px", zIndex: ph === "call" ? i + 1 : 10 - i }}>
           <div class=${"site " + look(i)[0]} style=${{ "--i": i }} dangerouslySetInnerHTML=${{ __html: look(i)[1] }}></div></div>`)}
+        <span class="q2" aria-hidden="true"></span>
         <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=3" title="Customer sites and their live stats" loading="eager"></iframe>
       </div>
       <svg class="wires" viewBox="0 0 720 752" aria-hidden="true">
