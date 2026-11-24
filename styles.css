@@ -2027,3 +2027,9 @@ body[data-era="new"] .ctrl .ct-card { background: rgba(255, 255, 255, .1); borde
 .rs > :not(.ctrl-frame) { position: relative; z-index: 1; }
 /* rails run on from Results into Control: no corner markers at the join */
 .rs + .ctrl > .ctrl-frame :is(.tl, .tr) { display: none; }
+/* Rings head: more air above, between title and copy, and before the rings; copy wraps evenly */
+.rg-sticky { padding-top: 14vh; }
+.rg-copy h2 { margin-bottom: 24px; }
+.rg-copy p { max-width: 640px; text-wrap: balance; }
+.rg-stage { padding: 6vh 0 4vh; }
+#ringsMount { width: min(var(--fw), calc((100vh - 14vh - 6vh - 190px) * 1500 / 840) * .82); }
