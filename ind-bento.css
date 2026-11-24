@@ -123,13 +123,17 @@ body .ab-toggle.ab-ind { display: flex !important; bottom: 16px !important; }
 .ib-card.mo .ib-num small { font-size: 13px; color: rgba(13, 32, 79, .7); }
 .ib-card.mo .ib-mt:has(+ .ib-num) { margin-bottom: 8px; }
 .ib-card.tag > svg.ib-ico { display: block; }
-/* product moment + customer logo panel on the right */
-.ib-card.mo.has-logo { flex-direction: row; align-items: stretch; width: min(388px, calc(100% - 24px)); padding: 0; }
+/* product moment + customer logo panel on the left (brand colour, white logo) */
+.ib-card.mo.has-logo { flex-direction: row; align-items: stretch; left: 12px; right: 12px; width: auto; padding: 0; }
 .ib-card.mo .ib-mo-main { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 14px 16px; }
 .ib-card.mo:not(.has-logo) .ib-mo-main { padding: 0; }
-.ib-logo { flex: none; width: 104px; display: grid; place-items: center; padding: 14px; background: #fff; border-left: 1px solid rgba(13, 32, 79, .08); }
-.ib-logo img { max-width: 100%; max-height: 44px; width: auto; height: auto; object-fit: contain; }
-@media (max-width: 640px) { .ib-logo { width: 64px; padding: 8px; } .ib-logo img { max-height: 28px; } }
+.ib-logo { flex: none; aspect-ratio: 1 / 1; width: auto; display: grid; place-items: center; padding: 14px; background: var(--navy); }
+.ib-logo img { max-width: 100%; max-height: 44px; width: auto; height: auto; object-fit: contain; filter: brightness(0) invert(1); }
+@media (max-width: 640px) { .ib-logo { padding: 8px; } .ib-logo img { max-height: 28px; } }
 .ib-logo img { position: static; inset: auto; display: block; scale: 1 !important; opacity: 1 !important; translate: none; transition: none; }
 .ib-card.mo .ib-q { font: 500 16px/1.35 var(--font-sans); color: var(--navy); quotes: "“" "”"; }
 .ib-card.mo .ib-q + .ib-md { margin-top: 12px; }
+
+/* big tiles: the industry chip sits top-left on hover (it used to be the card's eyebrow) */
+.ib-card.tag.top { top: 12px; left: 12px; bottom: auto; translate: 0 -12px; }
+.ib-tile:hover .ib-card.tag.top, .ib-tile:focus-visible .ib-card.tag.top, .ib-tile:active .ib-card.tag.top { translate: 0 0; }

@@ -47,7 +47,7 @@
     const [c, cs, r, rs] = t.at, big = cs === 4 && rs === 4, /* product moments only on the big callout squares; the rest get an industry tag */ place = `grid-column:${c + pass * PASS} / span ${cs};grid-row:${r} / span ${rs}`;
     return `<a class="ib-tile" style="${place}" href="customers.html" ${pass ? 'aria-hidden="true" tabindex="-1"' : `aria-label="${esc(t.ind)}"`}>
       <img src="${t.img}" alt="" loading="lazy" decoding="async">
-      ${big ? `<span class="ib-card mo${t.m.logo ? " has-logo" : ""}"><span class="ib-mo-main"><span class="ib-eb"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}</span>${moment(t.m)}</span>${t.m.logo ? `<span class="ib-logo"><img src="${t.m.logo}" alt="${esc(t.m.co || "")}" loading="lazy"></span>` : ""}</span>`
+      ${big ? `<span class="ib-card mo${t.m.logo ? " has-logo" : ""}">${t.m.logo ? `<span class="ib-logo"><img src="${t.m.logo}" alt="${esc(t.m.co || "")}" loading="lazy"></span>` : ""}<span class="ib-mo-main">${moment(t.m)}</span></span><span class="ib-card tag top"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}</span>`
         : `<span class="ib-card tag"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}</span>`}</a>`;
   }).join("")).join("");
   grid.style.setProperty("--ib-pass", PASS);
