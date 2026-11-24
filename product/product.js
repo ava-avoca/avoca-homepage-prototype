@@ -191,7 +191,7 @@
    *   Thumbtack, Angi, Facebook), lines run down into "30s outreach", and the stats panel becomes the messages panel.
    * 2 Answer Every Call — the sources become the call: one pill holds the caller, avatar and two call buttons, with two more calls
    *   waiting beside it; a line drops
-   *   into the spinning Avoca core, the Human in the Loop blob extends out of it, and the panel becomes the call log.
+   *   into the spinning Avoca core, the Human in the Loop blob extends out of it, and the panel becomes the call transcript.
    * The grey box is the constant: once formed it stays, and only its inputs (top) and output panel (bottom) change. */
   const LINE = 290;
   const P = {                                   // dot/frame centres per phase (canvas px)
@@ -222,12 +222,11 @@
     { cls: "q", html: "" },   // another call waiting
   ];
   const PEOPLE = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg>';
-  const LOG = [ // high level: who, and what happened
-    ["Alejandro A.", ["Booked", "ok"]],
-    ["Marcus T.", ["Booked", "ok"]],
-    ["Priya S.", ["Answered", "mut"]],
-    ["Tom B.", ["Human", "hu"]],
-    ["Lena O.", ["Booked", "ok"]],
+  const SAY = [ // the call, kept short
+    ["Alejandro", "My AC stopped blowing cold air this morning."],
+    ["Avoca", "I can get a tech out tomorrow between 8 and 10."],
+    ["Alejandro", "Perfect, thank you."],
+    ["Avoca", "You’re booked. See you tomorrow!"],
   ];
   const BOLT = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg>';
 
@@ -268,8 +267,8 @@
         <path d="M360 304 V346" pathLength="1" style=${{ "--d": "1500ms" }} />
       </svg>
       <span class="oc"><i dangerouslySetInnerHTML=${{ __html: BOLT }}></i>30s outreach</span>
-      <div class="who2"><b>Alejandro A.</b><small><i></i>On call</small></div>
-      <svg class="wires2" viewBox="0 0 720 752" aria-hidden="true"><path d="M360 190 V216" pathLength="1" style=${{ "--d": "700ms" }} /><path d="M360 330 V400" pathLength="1" style=${{ "--d": "1250ms" }} /></svg>
+      <div class="who2"><b>Alejandro A.</b></div>
+      <svg class="wires2" viewBox="0 0 720 752" aria-hidden="true"><path d="M360 190 V237" pathLength="1" style=${{ "--d": "700ms" }} /><path d="M360 353 V400" pathLength="1" style=${{ "--d": "1250ms" }} /></svg>
       <div class="core">
         <div class="blob"><svg viewBox="0 0 172 116"><path d="M95.3 13.6 C104 20.5 110 20 120 20 L134 20 A38 38 0 0 1 134 96 L120 96 C110 96 104 95.5 95.3 102.4 A58 58 0 1 1 95.3 13.6 Z" /></svg><i dangerouslySetInnerHTML=${{ __html: PEOPLE }}></i></div>
         <span class="orb"><img src="assets/logo-icon.svg" alt="" /></span>
@@ -283,10 +282,8 @@
           <p class="bub in" style=${{ "--d": "3600ms" }}>You’re booked for Thursday at 9 AM ✓</p>
         </div>
         <div class="lg">
-          <div class="lh"><b>Call log</b></div>
-          ${LOG.map(([n, [o, k]], j) => html`<div class=${"lr" + (j === 0 ? " now" : "")} style=${{ "--d": 1500 + j * 110 + "ms" }}>
-            <span class="lav">${n.split(" ").map((w) => w[0]).join("")}</span><span class="lnm"><b>${n}</b></span>
-            <span class=${"lo " + k}>${j === 0 ? html`<em class="lv"><i></i>Live</em>` : null}${k === "hu" ? html`<i class="hi" dangerouslySetInnerHTML=${{ __html: PEOPLE }}></i>` : null}<em class="lf">${o}</em></span></div>`)}
+          <div class="lh"><b>Call transcript</b></div>
+          ${SAY.map(([who, t], j) => html`<p class=${"tl" + (who === "Avoca" ? " av" : "")} style=${{ "--d": 1400 + j * 600 + "ms" }}><span>${who}</span>${t}</p>`)}
         </div>
       </div>
     </div>`;
