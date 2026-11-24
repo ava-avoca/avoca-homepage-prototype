@@ -2033,3 +2033,9 @@ body[data-era="new"] .ctrl .ct-card { background: rgba(255, 255, 255, .1); borde
 .rg-copy p { max-width: 640px; text-wrap: balance; }
 .rg-stage { padding: 6vh 0 4vh; }
 #ringsMount { width: min(var(--fw), calc((100vh - 14vh - 6vh - 190px) * 1500 / 840) * .82); }
+/* scroll-up nav = the hero nav, same dimensions: same content width (logo / links / buttons in the same x positions)
+   and the same 90px bar height */
+@media (min-width: 761px) {
+  body[data-era="new"] .nav.float { --nav-w: min(1350px, calc(var(--fw) - 138px)); left: calc((100vw - var(--nav-w)) / 2); right: calc((100vw - var(--nav-w)) / 2); height: 90px; }
+  body[data-era="new"] .nav.float .nav-bar { height: 90px; }
+}
