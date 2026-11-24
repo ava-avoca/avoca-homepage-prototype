@@ -421,3 +421,9 @@ body .nav.open .nav-login:hover { background-color: rgba(13, 32, 79, .06); borde
 .np-link.np-ri { display: inline-flex; align-items: center; gap: 10px; }
 .np-rico { width: 17px; height: 17px; flex: none; opacity: .6; transition: opacity .2s ease, color .2s ease; }
 .np-link.np-ri:hover .np-rico, .np-link.np-ri:focus-visible .np-rico { opacity: 1; color: var(--blue); }
+/* Nav CTA: parchment button, white hard shadow on hover (4px right/down); nav buttons semibold */
+body .nav .nav-demo { background: var(--cream) !important; }
+body .nav .nav-demo:hover, body .nav .nav-demo:focus-visible,
+body .nav.open .nav-demo:hover, body .nav.open .nav-demo:focus-visible,
+body[data-era="new"] .nav.float .nav-demo:hover, body[data-era="new"] .nav.float .nav-demo:focus-visible { box-shadow: 4px 4px 0 #fff; background: var(--cream) !important; }
+body .nav .nav-login, body .nav .nav-demo { font-weight: 600; }
