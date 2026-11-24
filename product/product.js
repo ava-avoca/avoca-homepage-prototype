@@ -160,7 +160,7 @@
   const OS_D = CITY.blds.map((b) => {
     const v = b.top.split(" ").map((q) => q.split(",").map(Number)), c = [v.reduce((a, q) => a + q[0], 0) / v.length, v.reduce((a, q) => a + q[1], 0) / v.length];
     const d = Math.min(...[0, 1, 2, 3, 4].map((k) => Math.hypot(c[0] - CITY.jobs[k].end[0], c[1] - CITY.jobs[k].end[1])));
-    return b.job >= 0 ? Math.round(820 + d * 1.5) : Math.round(1250 + d * 2.2); // blue (booked) houses form from the dots first, the rest fill in fast after
+    return b.job >= 0 ? Math.round(620 + d * 1.2) : Math.round(800 + d * 2); // blue (booked) houses form from the dots first, the rest fill in fast after
   });
   function City({ on }) {
     const [n, setN] = useState(1184);

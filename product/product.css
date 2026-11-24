@@ -463,10 +463,10 @@ body .ab-toggle.ab-prod { display: flex !important; bottom: 52px !important; }
 /* no box on the finale: the city floats on the page */
 .pdA.s5 .deck { background: rgba(233, 230, 225, 0); border-color: transparent; transition: background .6s ease, border-color .6s ease; }
 /* the five dots fly out to points across the city, then dissolve into the houses that rise around them */
-.pdA.s5 .site.os { opacity: 0; transition: transform .8s var(--io) calc(var(--i) * 50ms), width .8s var(--io), height .8s var(--io), border-radius .5s ease, background .4s ease, opacity .35s ease calc(.85s + var(--i) * 50ms); }
-.pdA .osc.on .c-rt { animation-delay: calc(1.55s + var(--k) * 90ms); }
+.pdA.s5 .site.os { opacity: 0; transition: transform .8s var(--io) calc(var(--i) * 50ms), width .8s var(--io), height .8s var(--io), border-radius .5s ease, background .4s ease, opacity .18s ease calc(.62s + var(--i) * 50ms); } /* gone the moment it lands: the house takes its place */
+.pdA .osc.on .c-rt { animation-delay: calc(1.3s + var(--k) * 90ms); }
 .pdA .osc.on .c-b.job polygon { transition: none; }
-.pdA .osc.on .c-b { animation-duration: .6s; } .pdA .osc.on .c-b.job { animation-duration: .8s; }
+.pdA .osc.on .c-b { animation-duration: .6s; } .pdA .osc.on .c-b.job { animation-duration: .7s; }
 .pdA .osc.on .c-pin { transition-delay: calc(2.2s + var(--k) * 90ms); }
 .pdA .osc.on .beam { transition: stroke-dashoffset .9s var(--io) 1.5s; }
 /* Avo, the assistant, at the floor of the beam: what it noticed, and what it can do about it */
