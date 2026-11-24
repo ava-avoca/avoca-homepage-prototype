@@ -2021,3 +2021,4 @@ body[data-era="new"] .ctrl .ct-card { background: rgba(255, 255, 255, .1); borde
 .ctrl-frame i { background: var(--navy-deep); }
 .ctrl-frame i::after { background: rgba(248, 246, 242, .22); }
 .ctrl-frame .tl, .ctrl-frame .tr { top: 0; }
+#rings > .bp-frame { display: none; } /* "Now they book jobs": no blueprint rails */
