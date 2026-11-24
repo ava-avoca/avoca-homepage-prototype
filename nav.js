@@ -28,6 +28,8 @@
       [...list.children].forEach((a, k) => mark(a, k + 1)));
     p.querySelectorAll(".np-grid").forEach((grid) =>
       [...grid.children].forEach((a, k) => mark(a, Math.floor(k / 2) + 1 + (k % 2) * 0.5)));
+    p.querySelectorAll(".np-cards").forEach((row) => [...row.children].forEach((a, k) => mark(a, 1 + k * 0.6)));
+    p.querySelectorAll(".np-all").forEach((e) => mark(e, 1));
     p.querySelectorAll(".np-spot-label, .np-spot-title").forEach((e) => mark(e, 0));
     p.querySelectorAll(".np-spot-body").forEach((e) => mark(e, 0.5));
     p.querySelectorAll(".np-spot-img").forEach((e) => mark(e, 1));
@@ -101,6 +103,8 @@
     t.addEventListener("mouseenter", () => open(key));
     t.addEventListener("focus", () => open(key));
     t.addEventListener("click", (e) => {
+      // Customers is a real link: once its menu is showing, a click goes to the page
+      if (t.tagName === "A" && current === key) return;
       e.preventDefault();
       // Hover/focus already opened it; a deliberate click on the open trigger closes it.
       if (current === key && performance.now() - openedAt > 400) close();
@@ -108,8 +112,6 @@
     });
   });
 
-  // Customers link: hovering it while a menu is open closes the menu (no dropdown there).
-  nav.querySelector(".nav-customers")?.addEventListener("mouseenter", () => current && scheduleClose());
 
   // Leaving the bar + menu content (including onto the dark overlay) closes.
   [bar, zone].forEach((el) => {
