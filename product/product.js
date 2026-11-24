@@ -240,6 +240,12 @@
     { cls: "bt end", html: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 8.6c-3.9 0-7.4 1.2-9.3 3.1-.8.8-.9 2-.3 2.9l1 1.5c.5.7 1.4 1 2.2.7l2.6-.9c.7-.3 1.2-.9 1.2-1.7v-1.9c1.7-.5 3.5-.5 5.2 0v1.9c0 .8.5 1.4 1.2 1.7l2.6.9c.8.3 1.7 0 2.2-.7l1-1.5c.6-.9.5-2.1-.3-2.9-1.9-1.9-5.4-3.1-9.3-3.1z"/></svg>' },   // iOS-style end call
   ];
   const PEOPLE = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg>';
+  // Avo (the assistant) under the city: what it noticed + what it can do about it
+  const AVO = [
+    ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8.7"/><path d="M20 3.5v5.2h-5.2"/></svg>', "Rehash campaign"],
+    ['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L18 19V5L7.5 9.5H4Z"/><path d="M7.5 14.5 9 20h2.6l-1.1-4.6"/></svg>', "Upsell opportunities"],
+    ["mail", "Build a direct mail campaign"],
+  ];
   const SCAN = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>';
   const SAY = [ // one line at a time; the caller asks for a person, and that's when Human in the Loop appears
     ["Alejandro", "My AC stopped blowing cold air this morning.", "Issue Identified", "id"],
@@ -374,7 +380,7 @@
       </div>
       <div class="hitl"><b>Human in the Loop</b><small>Fallback for complex calls</small></div>
       <div class=${"pd-city osc" + (ph === "os" ? " on" : "")} aria-hidden="true">
-        <svg viewBox="0 0 720 752"><path class="beam" d="M360 646 V270" pathLength="1" />
+        <svg viewBox="0 0 720 752"><path class="beam" d="M360 508 V270" pathLength="1" />
           <g transform="translate(18 -121) scale(.95)">
             <polygon class="c-edge" points=${CITY.edge} />
             ${CITY.ground.map((pt) => html`<polygon class="c-gr" points=${pt} />`)}
@@ -383,7 +389,10 @@
             ${CITY.jobs.map((j) => html`<circle class="c-pin" cx=${j.end[0]} cy=${j.end[1]} r="3" style=${{ "--k": j.k }} />`)}
           </g></svg>
       </div>
-      <div class="avo"><span class="avo-n">Avo</span><span class="avo-q"><i class="caret"></i>Ask Avo anything</span></div>
+      <div class="avo">
+        <div class="avo-h"><i class="avo-mk"></i><b>Your board looks thin next week</b><i class="caret"></i></div>
+        <ul class="avo-l">${AVO.map(([ic, t], j) => html`<li style=${{ "--j": j }}><span dangerouslySetInnerHTML=${{ __html: IC[ic] || ic }}></span>${t}</li>`)}</ul>
+      </div>
       <div class="days">${[0, 1, 2, 3].map((i) => html`<i class=${"lk" + (i < act ? " on" : "")} style=${{ left: P.ob[i][0] + 46 + "px", width: P.ob[i + 1][0] - P.ob[i][0] - 92 + "px", top: P.ob[i][1] + "px", "--i": i }} key=${"lk" + i}></i>`)}${D.map((d, i) => html`<span class=${i === act ? "on" : ""} style=${{ left: P.ob[i][0] + "px", "--i": i }} key=${ph + i}>${d.day || d.lab}</span>`)}</div>
       <div class="ocamp">
         <div class="cl1"><span class="pd-lab">${ph === "co" ? "Team Coaching" : "Outbound Campaign"}</span><b key=${ph + "n" + act}><i dangerouslySetInnerHTML=${{ __html: ph === "co" ? PIN : IC[DRIP[act].k] }}></i>${ph === "co" ? COACH[act].lab : DRIP[act].name}</b></div>
