@@ -56,7 +56,7 @@
   function onScroll() {
     ticking = false;
     if (mobile.matches) return;
-    if (lockY !== null) { if (Math.abs(scrollY - lockY) > 1) scrollTo({ top: lockY, behavior: "instant" }); release(); return; }
+    if (lockY !== null) return;                       // held: wheel input is swallowed below, so nothing fights the scroll
     const want = stageNow();
     if (shown === null || jumping) { if (want !== shown) show(want); return; }
     if (want === shown) return;
@@ -70,6 +70,10 @@
     release();
   }
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  // while a step is held, eat wheel / trackpad momentum (instead of scrolling back, which jitters); each event restarts the quiet timer
+  const swallow = (e) => { if (lockY !== null && !mobile.matches) { e.preventDefault(); release(); } };
+  addEventListener("wheel", swallow, { passive: false });
+  addEventListener("touchmove", swallow, { passive: false });
   addEventListener("resize", () => { sizePanel(); onScroll(); });
 
   // clicking a product goes straight to it (one transition, no walking through the steps in between)
