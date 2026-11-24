@@ -153,6 +153,12 @@
 (() => {
   const nav = document.querySelector(".nav");
   if (!nav) return;
+  // .inking: set for the ~0.45s colour swap whenever a menu opens or closes (nav.css snaps bar colours only then)
+  let wasOpenNow = nav.classList.contains("open"), inkT = 0;
+  new MutationObserver(() => {
+    const o = nav.classList.contains("open");
+    if (o !== wasOpenNow) { wasOpenNow = o; nav.classList.add("inking"); clearTimeout(inkT); inkT = setTimeout(() => nav.classList.remove("inking"), 450); }
+  }).observe(nav, { attributes: true, attributeFilter: ["class"] });
   new MutationObserver(() => { if (nav.classList.contains("open") && !nav.classList.contains("was-open")) nav.classList.add("was-open"); })
     .observe(nav, { attributes: true, attributeFilter: ["class"] });
 })();
