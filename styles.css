@@ -2067,3 +2067,8 @@ body[data-era="new"] .rs { padding-bottom: 0; }
 /* integration tiles: same 10% white panel as the Control & Security cards */
 body[data-era="new"] .ctrl .tl-tile { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .12); }
 body[data-era="new"] .ctrl .tl-tile:hover { background: #fff; border-color: #fff; }
+/* Results: the big figures on the right (label left), set narrower/lighter: Instrument Sans at 75% width, weight 400 */
+.rs-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.rs-row > span { order: 1; }
+.rs-row b { order: 2; justify-self: end; font-stretch: 75%; font-variation-settings: "wdth" 75; font-weight: 400; letter-spacing: -.03em; }
+@media (max-width: 900px) { .rs-row b { justify-self: start; order: 0; } }
