@@ -274,7 +274,7 @@
             role=${ring ? "button" : null} aria-label=${ring ? (D[i].name + (D[i].lab ? " · " + D[i].lab : "")) : null} aria-pressed=${ring ? String(i === act) : null}></div></div>`)}
         <span class="cpbg" aria-hidden="true"></span>
         <span class="soon">Coming soon</span>
-        <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=3" title="Customer sites and their live stats" loading="eager"></iframe>
+        <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=4" title="Customer sites and their live stats" loading="eager"></iframe>
       </div>
       <svg class="wires" viewBox="0 0 720 752" aria-hidden="true">
         ${[168, 312, 408, 504, 600].map((x, k) => html`<path d=${`M${x} 162 V214`} pathLength="1" style=${{ "--d": 800 + k * 50 + "ms" }} />`)}
