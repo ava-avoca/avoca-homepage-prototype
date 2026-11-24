@@ -1,1 +1,1 @@
-{ "cleanUrls": true, "headers": [ { "source": "/(.*)\\.(mp4|png|jpg|webp|avif|svg)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=3600" } ] } ] }
+{ "cleanUrls": true, "headers": [ { "source": "/(.*)\\.(mp4|png|jpg|webp|avif|svg|woff2)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" } ] } ] }

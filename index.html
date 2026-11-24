@@ -59,7 +59,7 @@
         </div>
       </div>
     </div>
-    <div class="sky" aria-hidden="true"><video src="assets/sky.mp4?v=2" poster="assets/sky-poster.jpg?v=2" autoplay muted loop playsinline preload="auto"></video></div>
+    <div class="sky" aria-hidden="true"><video data-src="assets/sky.mp4?v=2" muted loop playsinline preload="none"></video></div>
     <div class="cardboard grain" aria-hidden="true"></div>
     <img class="blue-overlay" src="assets/blue-overlay.svg" alt="" aria-hidden="true" />
 
@@ -624,10 +624,17 @@
   <script src="verticals.js?v=9"></script>
   <script src="stack.js?v=5"></script>
   <script src="features.js?v=24"></script>
-  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin></script>
-  <script src="https://unpkg.com/htm@3.1.1/dist/htm.umd.js" crossorigin></script>
-  <script src="product/product.js?v=68"></script>
+  <script>
+    // product stack (React + htm + product.js, ~150KB) loads shortly before the Features section scrolls in
+    (() => {
+      const host = document.getElementById("features"); if (!host) return;
+      const srcs = ["https://unpkg.com/react@18.3.1/umd/react.production.min.js", "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js", "https://unpkg.com/htm@3.1.1/dist/htm.umd.js", "product/product.js?v=68"];
+      let done = false;
+      const go = () => { if (done) return; done = true; io.disconnect(); srcs.forEach((src) => { const s = document.createElement("script"); s.src = src; s.async = false; if (src.startsWith("http")) s.crossOrigin = ""; document.body.appendChild(s); }); };
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) go(); }, { rootMargin: "1800px 0px" });
+      io.observe(host);
+    })();
+  </script>
   <script src="features/rings-lib.js?v=23"></script>
   <script src="rings.js?v=157"></script>
   <script src="avo.js?v=12"></script>
@@ -638,15 +645,20 @@
   <script src="mobile.js?v=36"></script>
   <script src="pause.js"></script>
   <script src="grid.js?v=5"></script>
-  <script src="devgrid.js?v=5"></script>
-  <script src="tokens-model.js?v=2"></script>
-  <script src="tokens-panel.js?v=5"></script>
-  <script src="layout-editor.js?v=4"></script>
   <script>
     // after the load-in shadow animation finishes, hand off to hover transitions
     (() => { const f = document.querySelector(".email-cta"); if (!f) return;
       const done = () => f.classList.add("ready");
       f.addEventListener("animationend", done, { once: true }); setTimeout(done, 2000); })();
+  </script>
+  <script>
+    // polish tools (grid overlay, token panel, photo editor) only download in edit mode: ?edit (remembered), ?edit=0 to leave
+    (() => {
+      const q = new URLSearchParams(location.search); let on = q.has("edit") && q.get("edit") !== "0";
+      try { on = on || (!q.has("edit") && localStorage.getItem("avoca-edit") === "1"); } catch (e) {}
+      if (!on) return;
+      ["devgrid.js?v=5", "tokens-model.js?v=2", "tokens-panel.js?v=5", "layout-editor.js?v=4"].forEach((src) => { const s = document.createElement("script"); s.src = src; s.async = false; document.body.appendChild(s); });
+    })();
   </script>
   <script src="footer-mark.js?v=2"></script>
   <script src="h2-reveal.js"></script>

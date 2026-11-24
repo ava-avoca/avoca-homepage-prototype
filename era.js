@@ -3,7 +3,7 @@
 (() => {
   const retro = new URLSearchParams(location.search).get("era") === "retro";
   document.body.dataset.era = retro ? "retro" : "new";
-  if (retro) return;
+  if (retro) { const sv = document.querySelector(".hero .sky video"); if (sv && sv.dataset.src) { sv.src = sv.dataset.src; sv.play().catch(() => {}); } return; }
   // freeze the old carousel's timeline while it's hidden
   dispatchEvent(new CustomEvent("avoca:hero-pause", { detail: true }));
   addEventListener("load", () => dispatchEvent(new CustomEvent("avoca:hero-pause", { detail: true })));
