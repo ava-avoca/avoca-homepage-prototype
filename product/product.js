@@ -109,7 +109,7 @@
    *   through its touches on a day timeline while the totals count up; hovering a circle pauses it there to explore.
    * 4 Coach Your Team — the circles become locations (each showing its team's score); the panel shows that location's top
    *   scored call. Plays through the locations on its own; hover a circle to pause there.
-   * 5 Be Proactive — the five circles drop into the Avoca core at the floor of the box; the city rises above it and
+   * 5 See It All — the five circles drop into the Avoca core at the floor of the box; the city rises above it and
    *   Avoca lights routes up through it to the homes it books (the v1 finale, in the current fine-line style).
    * The grey box is the constant: once formed it stays, and only its inputs (top) and output panel (bottom) change. */
   const LINE = 290;
