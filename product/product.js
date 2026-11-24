@@ -25,95 +25,6 @@
   const Lab = ({ children, s }) => html`<span class="pd-lab" style=${s}>${children}</span>`;
   const Draw = ({ dd, delay = 0, cls = "", w = 1.25 }) => html`<path class=${"pdraw " + cls} d=${dd} pathLength="1" style=${{ ...d(delay), strokeWidth: w }} />`;
 
-  /* ---------------- the six scenes (440 × 400) ---------------- */
-  function S0() { // Drive More Traffic: a search, an AI answer that cites you, a booking button, visits climbing
-    return html`<div class="psc sc0">
-      <div class="sc-search pa" style=${d(0)}><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span class="ptype">ac repair near me</span><i class="caret"></i></div>
-      <div class="sc-card pa" style=${d(900)}>
-        <${Lab}>✦ AI Overview<//>
-        <i class="ln pgrow" style=${{ "--w": "94%", ...d(1100) }}></i><i class="ln pgrow" style=${{ "--w": "82%", ...d(1200) }}></i><i class="ln pgrow" style=${{ "--w": "58%", ...d(1300) }}></i>
-        <div class="cite pa" style=${d(1550)}><span class="lg">GC</span><span><b>Granite Comfort</b><small>4.9 ★ · Open now · 12 min away</small></span><span class="btn pa pop" style=${d(1900)}>Book online</span></div>
-      </div>
-      <div class="sc-card sc-chart pa" style=${d(1300)}>
-        <div class="row"><${Lab}>Site visits · 30 days<//><b class="up">+42%</b></div>
-        <svg viewBox="0 0 400 96" preserveAspectRatio="none">${[24, 48, 72].map((y) => html`<line class="gl" x1="0" x2="400" y1=${y} y2=${y} />`)}
-          <${Draw} dd="M0 84 L40 80 L80 82 L120 72 L160 74 L200 60 L240 62 L280 44 L320 40 L360 24 L400 14" delay=${1500} />
-          <circle class="pa pop" cx="400" cy="14" r="3.5" style=${d(2500)} /></svg>
-      </div>
-    </div>`;
-  }
-  function S1() { // Convert Every Lead: every lead source into one thread, answered in 28 seconds
-    const src = ["Thumbtack", "Yelp", "Google LSA", "Angi", "Web form"];
-    return html`<div class="psc sc1">
-      <div class="srcs">${src.map((s, k) => html`<span class=${"src pa" + (k === 0 ? " hit" : "")} style=${d(k * 90)}><i>${s[0]}</i>${s}</span>`)}</div>
-      <div class="sc-card thread pa" style=${d(500)}>
-        <div class="row th-h"><span class="av">SK</span><span><b>Sharon K.</b><small>via Thumbtack · Roof leak</small></span><span class="tmr"><svg viewBox="0 0 20 20"><circle class="trk" cx="10" cy="10" r="8"/><circle class="pdraw ring" cx="10" cy="10" r="8" pathLength="1" style=${d(700)}/></svg>0:28</span></div>
-        <p class="pmsg in pa" style=${d(800)}>Hi, is anyone available for a roof leak this week?</p>
-        <p class="pmsg out pa" style=${d(1500)}>Hi Sharon! We can come out Thursday at 9. Does that work?</p>
-        <p class="pmsg in pa" style=${d(2200)}>Perfect, see you then.</p>
-        <div class="row foot pa" style=${d(2700)}><span class="pill blue">✓ Booked · Thu 9:00 AM</span><${Lab}>Replied in 28s<//></div>
-      </div>
-    </div>`;
-  }
-  function S2() { // Answer Every Call: live call, transcript, a job ticket builds itself
-    const bars = Array.from({ length: 34 }, (_, k) => 4 + Math.round(rnd(k + 3) * 18));
-    const rows = [["Service", "AC repair"], ["Window", "Tue · 8–10 AM"], ["Address", "4120 Oak Ln"], ["Est. value", "$640"]];
-    return html`<div class="psc sc2">
-      <div class="sc-card call pa" style=${d(0)}>
-        <span class="av">AA</span><span><b>Alejandro A.</b><small>Mobile call · 0:42</small></span>
-        <span class="wave">${bars.map((h, k) => html`<i style=${{ "--h": h + "px", "--k": k }}></i>`)}</span>
-      </div>
-      <div class="tx">
-        <p class="pa" style=${d(400)}><${Lab}>Caller<//>My AC stopped blowing cold air this morning.</p>
-        <p class="pa" style=${d(1000)}><${Lab} s=${{ color: "var(--blue)" }}>Avoca<//>I can get a tech out tomorrow between 8 and 10.</p>
-      </div>
-      <div class="sc-card ticket pa" style=${d(1400)}>
-        <div class="row"><${Lab}>Job ticket<//><small class="mut">Creating from call</small></div>
-        ${rows.map(([k, v], i) => html`<div class="tr pa" style=${d(1650 + i * 180)}><span>${k}</span><b>${v}</b></div>`)}
-        <div class="row pa" style=${d(2500)}><span class="pill blue">✓ Booked</span><small class="mut">Synced to CRM</small></div>
-      </div>
-    </div>`;
-  }
-  function S3() { // Fill the Board: open slots fill from estimates, maintenance, memberships
-    const days = ["Mon", "Tue", "Wed", "Thu", "Fri"], open = [1, 4, 7, 8, 13, 16, 19, 22, 23, 27];
-    const kind = ["Est", "Maint", "Mbr"];
-    return html`<div class="psc sc3">
-      <div class="row"><span><${Lab}>Web Scheduler · Week of Nov 24<//></span><span class="cap"><${Lab}>Capacity<//><b class="flip"><span>62%</span><span>94%</span></b></span></div>
-      <div class="cal">${days.map((x) => html`<span class="dh">${x}</span>`)}
-        ${Array.from({ length: 30 }, (_, k) => { const o = open.indexOf(k); return html`<i class=${o >= 0 ? "op" : "bk"} style=${o >= 0 ? d(500 + o * 170) : null}>${o >= 0 ? html`<em>${kind[o % 3]}</em>` : null}</i>`; })}
-      </div>
-      <div class="legend">${[["Unsold estimates", 14], ["Maintenance jobs", 22], ["Memberships", 9]].map(([n, v], k) => html`<span class="pa" style=${d(2200 + k * 120)}><i class=${"k" + k}></i>${n}<b>+${v}</b></span>`)}</div>
-    </div>`;
-  }
-  function S4() { // Coach Your Team: every call scored, every rep compared
-    const rub = [["Objection handling", 92], ["Process adherence", 98], ["Empathetic response", 95], ["Clear pricing", 88], ["Upsell opportunity", 81]];
-    const reps = [["Carey", 88], ["Ellie", 94], ["Jackie", 79], ["Sonya", 91], ["Steven", 84]];
-    return html`<div class="psc sc4">
-      <div class="row"><span><${Lab}>Call score<//><b class="pbig">94</b></span><span class="who pa" style=${d(200)}><span class="av">ER</span><span><b>Ellie R.</b><small>CSR · Austin</small></span></span></div>
-      <div class="rub">${rub.map(([n, v], k) => html`<div class="rr pa" style=${d(400 + k * 110)}><span>${n}</span><i><s class="pgrow" style=${{ "--w": v + "%", ...d(500 + k * 110) }}></s></i><b>${v}</b></div>`)}</div>
-      <div class="sc-card reps pa" style=${d(1300)}><${Lab}>Team · booking rate<//>
-        <div class="rp">${reps.map(([n, v], k) => html`<span class=${k === 1 ? "me" : ""}><i class="pgrowy" style=${{ "--h": (v - 60) * 2.2 + "px", ...d(1500 + k * 120) }}></i><em>${n}</em></span>`)}</div>
-      </div>
-    </div>`;
-  }
-  function S5() { // See It All: revenue by channel, one view
-    const ch = [["Calls", 46], ["Leads", 27], ["Outbound", 18], ["Web", 9]];
-    return html`<div class="psc sc5">
-      <div class="row"><${Lab}>Revenue booked · this month<//><span class="pill">+31%</span></div>
-      <b class="pbig pa" style=${d(100)}>$1.24M</b>
-      <div class="split">${ch.map(([n, v], k) => html`<i class=${"pgrow c" + k} style=${{ "--w": v + "%", flexBasis: v + "%", ...d(400 + k * 140) }}></i>`)}</div>
-      <div class="chl">${ch.map(([n, v], k) => html`<span class="pa" style=${d(700 + k * 100)}><i class=${"c" + k}></i>${n}<b>${v}%</b></span>`)}</div>
-      <div class="sc-card sc-chart pa" style=${d(900)}>
-        <div class="row"><${Lab}>Booked vs. missed<//><small class="mut">Oct – Dec</small></div>
-        <svg viewBox="0 0 400 110" preserveAspectRatio="none">${[28, 56, 84].map((y) => html`<line class="gl" x1="0" x2="400" y1=${y} y2=${y} />`)}
-          <${Draw} dd="M0 70 L50 66 L100 60 L150 62 L200 48 L250 40 L300 34 L350 22 L400 14" delay=${1100} />
-          <${Draw} dd="M0 52 L50 58 L100 62 L150 70 L200 76 L250 84 L300 88 L350 94 L400 98" delay=${1250} cls="dash" w=${1} /></svg>
-      </div>
-    </div>`;
-  }
-  const SCENES = [S0, S1, S2, S3, S4, S5];
-  const Scene = ({ k, on }) => { const C = SCENES[k]; return html`<div class=${"pd-scene" + (on ? " on" : "")} aria-hidden=${!on}><${C} /></div>`; };
-
   /* ---------------- the city: fine-line isometric, Avoca at the hub ---------------- */
   const CITY = (() => {
     const G = 11, P = 1.5, S = 24, cx = W / 2, cy = 412, hub = 5;
@@ -185,35 +96,6 @@
     const d = Math.min(...[0, 1, 2, 3, 4].map((k) => Math.hypot(c[0] - CITY.jobs[k].end[0], c[1] - CITY.jobs[k].end[1])));
     return b.job >= 0 ? Math.round(620 + d * 1.2) : Math.round(800 + d * 2); // blue (booked) houses form from the dots first, the rest fill in fast after
   });
-  function City({ on }) {
-    const [n, setN] = useState(1184);
-    useEffect(() => { if (!on) { setN(1184); return; } const t = setInterval(() => setN((v) => v + 1 + Math.floor(Math.random() * 3)), 900); return () => clearInterval(t); }, [on]);
-    return html`<div class=${"pd-city" + (on ? " on" : "")} aria-hidden=${!on}>
-      <svg viewBox=${`0 0 ${W} ${H}`}>
-        <polygon class="c-edge" points=${CITY.edge} />
-        ${CITY.ground.map((p) => html`<polygon class="c-gr" points=${p} />`)}
-        ${CITY.jobs.map((j) => html`<path class="c-rt" d=${j.d} pathLength="1" style=${{ "--k": j.k }} />`)}
-        ${CITY.blds.map((b) => html`<g class=${"c-b" + (b.job >= 0 ? " job" : "")} style=${{ "--d": b.delay + "ms", "--k": b.job }}><polygon class="l" points=${b.left} /><polygon class="r" points=${b.right} /><polygon class="t" points=${b.top} /></g>`)}
-        ${CITY.jobs.map((j) => html`<circle class="c-pin" cx=${j.end[0]} cy=${j.end[1]} r="3" style=${{ "--k": j.k }} />`)}
-      </svg>
-      <div class="c-hub" style=${{ left: CITY.hubTop[0] + "px", top: CITY.hubTop[1] + "px" }}><img src="assets/logo-icon.svg" alt="" /></div>
-      <div class="c-hud"><${Lab}>Austin Metro · Live<//><b>${n.toLocaleString()}</b><small>jobs booked today, one system</small></div>
-      <div class="c-hud r">${["Search", "Leads", "Calls", "Board", "Coach"].map((x, k) => html`<span style=${{ "--k": k }}><i></i>${x}</span>`)}</div>
-    </div>`;
-  }
-
-  /* finale timing: the dashboard lands, then (C: the whole board shows) then the city */
-  function useFinale(step, phases) {
-    const [ph, setPh] = useState(0);
-    useEffect(() => {
-      setPh(0); if (step !== N - 1) return;
-      const ts = []; let acc = 0;
-      phases.forEach((ms, i) => { acc += ms; ts.push(setTimeout(() => setPh(i + 1), acc)); });
-      return () => ts.forEach(clearTimeout);
-    }, [step]);
-    return ph;
-  }
-
   /* ---------------- A: one product ----------------
    * 0 Drive More Traffic — scrolling in: five dots rise with parallax (centre leads, edges lag) and land on one line.
    *   Pinned: the dots slant open into frames exactly where the retro "AI sites → live stats" animation
@@ -444,51 +326,7 @@
     </div>`;
   }
 
-  /* ---------------- B: Layers ---------------- */
-  function VLayers({ step }) {
-    const ph = useFinale(step, [2600]);
-    const city = ph >= 1;
-    return html`<div class=${"pdB" + (city ? " city" : "")} style=${{ "--n": step }}>
-      <${City} on=${city} />
-      <div class="iso">${LABELS.map((l, k) => html`<div class=${"ppl" + (k === step ? " cur" : k < step ? " below" : " above")} style=${{ "--i": k }}>
-          <i class="pg"></i><span class="tag"><i dangerouslySetInnerHTML=${{ __html: ICONS[k] }}></i>${l}</span></div>`)}</div>
-      <i class="lead"></i>
-      <div class="card"><div class="ch"><span class="ic" dangerouslySetInnerHTML=${{ __html: ICONS[step] }}></span><b>${LABELS[step]}</b><${Lab}>${String(step + 1).padStart(2, "0")} / 06<//></div>
-        <div class="cb">${SCENES.map((_, k) => html`<${Scene} k=${k} on=${k === step} />`)}</div></div>
-    </div>`;
-  }
-
-  /* ---------------- C: Canvas ---------------- */
-  const NODES = [[80, 140], [620, 140], [1160, 140], [1160, 820], [620, 820], [80, 820]];
-  const BW = 1680, BH = 1360, NW = 440, NH = 400;
-  function VCanvas({ step }) {
-    const ph = useFinale(step, [2400, 1700]);
-    const [x, y] = NODES[step];
-    let s = 1.34, tx = W / 2 - s * (x + NW / 2), ty = H / 2 + 18 - s * (y + NH / 2);
-    if (ph === 1) { s = .4; tx = W / 2 - s * BW / 2; ty = H / 2 - s * BH / 2; }
-    if (ph === 2) { s = .05; tx = CITY.hubTop[0] - s * BW / 2; ty = CITY.hubTop[1] - 6 - s * BH / 2; }
-    const edges = NODES.slice(0, -1).map(([ax, ay], k) => {
-      const [bx, by] = NODES[k + 1];
-      return ay === by ? `M${Math.min(ax, bx) + NW} ${ay + NH / 2} L${Math.max(ax, bx)} ${ay + NH / 2}` : `M${ax + NW / 2} ${ay + NH} L${bx + NW / 2} ${by}`;
-    });
-    return html`<div class=${"pdC ph" + ph}>
-      <${City} on=${ph === 2} />
-      <div class="board" style=${{ transform: `translate(${tx}px, ${ty}px) scale(${s})` }}>
-        <svg class="wires" viewBox=${`0 0 ${BW} ${BH}`}>
-          ${[...Array(15)].map((_, k) => html`<line class="bg" x1=${k * 120} x2=${k * 120} y1="0" y2=${BH} />`)}
-          ${[...Array(12)].map((_, k) => html`<line class="bg" y1=${k * 120} y2=${k * 120} x1="0" x2=${BW} />`)}
-          ${edges.map((e, k) => html`<path class=${"wire" + (k < step ? " done" : "") + (k === step - 1 ? " hot" : "")} d=${e} pathLength="1" />`)}
-          ${edges.map((e, k) => k === step - 1 ? html`<circle class="job" r="7"><animateMotion dur="1.1s" fill="freeze" path=${e} keyPoints=${NODES[k][0] > NODES[k + 1][0] ? "1;0" : "0;1"} keyTimes="0;1" calcMode="linear" /></circle>` : null)}
-        </svg>
-        ${NODES.map(([nx, ny], k) => html`<div class=${"node" + (k === step ? " on" : k < step ? " past" : "")} style=${{ left: nx + "px", top: ny + "px" }}>
-          <div class="nh"><span class="ic" dangerouslySetInnerHTML=${{ __html: ICONS[k] }}></span><${Lab}>${String(k + 1).padStart(2, "0")}<//><b>${TITLES[k]}</b><small>${LABELS[k]}</small></div>
-          <${Scene} k=${k} on=${k === step} /></div>`)}
-      </div>
-    </div>`;
-  }
-
   /* ---------------- stage + scaling + wiring ---------------- */
-  const V = { a: VSites, b: VLayers, c: VCanvas };
   function ProductStage({ variant, step, live }) {
     const ref = useRef(null), [k, setK] = useState(1);
     useLayoutEffect(() => {
@@ -496,30 +334,16 @@
       const fit = () => setK(Math.min(el.clientWidth / W, el.clientHeight / H) || 1);
       fit(); const ro = new ResizeObserver(fit); ro.observe(el); return () => ro.disconnect();
     }, []);
-    const C = V[variant] || VSites;
-    return html`<div class="pd-fit" ref=${ref}><div class="pd-cv" style=${{ transform: `translate(-50%, -50%) scale(${k})` }}><${C} step=${step} live=${live} /></div></div>`;
+    return html`<div class="pd-fit" ref=${ref}><div class="pd-cv" style=${{ transform: `translate(-50%, -50%) scale(${k})` }}><${VSites} step=${step} live=${live} /></div></div>`;
   }
 
-  // toggle: Current (the v1 glass stack) | A | B | C. ?prod=stack|a|b|c, else last choice, else A.
-  const KEY = "avoca-product", Q = new URLSearchParams(location.search).get("prod");
-  const OK = ["stack", "a", "b", "c"];
-  let variant = OK.includes(Q) ? Q : (() => { try { return OK.includes(localStorage.getItem(KEY)) ? localStorage.getItem(KEY) : "a"; } catch (e) { return "a"; } })();
+  // the product section is variant A ("Window") only; the A/B toggle and variants B/C are gone
+  const variant = "a";
+  document.body.dataset.prod = "a";
   let step = (window.AvocaSys && window.AvocaSys.step >= 0) ? window.AvocaSys.step : 0;
   const root = ReactDOM.createRoot(mount);
   let live = false;
   const render = () => root.render(html`<${ProductStage} variant=${variant} step=${step} live=${live} />`);
-
-  const ui = document.createElement("div");
-  ui.className = "ab-toggle ab-prod"; ui.setAttribute("role", "group"); ui.setAttribute("aria-label", "Product section");
-  ui.innerHTML = '<span class="ab-label">Product</span><button type="button" data-v="stack">Current</button><button type="button" data-v="a">A · Window</button><button type="button" data-v="b">B · Layers</button><button type="button" data-v="c">C · Canvas</button>';
-  document.body.appendChild(ui);
-  function apply(v) {
-    variant = v; document.body.dataset.prod = v;
-    ui.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.v === v)));
-    try { localStorage.setItem(KEY, v); } catch (e) {}
-    render(); requestAnimationFrame(() => tick && tick());
-  }
-  ui.addEventListener("click", (e) => { const x = e.target.closest("button"); if (x) apply(x.dataset.v); });
 
   const sys = window.AvocaSys;
   window.AvocaSys = { set(i) { sys && sys.set(i); if (i !== step) { step = i; render(); } }, get step() { return step; } };
@@ -545,6 +369,6 @@
   }
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
   addEventListener("resize", () => { if (!raf) raf = requestAnimationFrame(tick); });
-  apply(variant);
+  render();
   requestAnimationFrame(tick);
 })();
