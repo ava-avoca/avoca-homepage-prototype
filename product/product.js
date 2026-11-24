@@ -236,7 +236,7 @@
     hug: [192, 276, 360, 444, 528].map((x) => [x, 308]),            // …and where they end up hugged together
     leads: [[168, 120], [312, 120], [408, 120], [504, 120], [600, 120]],
     call: [[75, 91], [122, 49], [178, 140], [474, 140], [546, 140]], // waiting callers, caller, mic, end: left-to-right, so they line up with the outbound circles next
-    ob: [104, 232, 360, 488, 616].map((x) => [x, 128]),
+    ob: [136, 248, 360, 472, 584].map((x) => [x, 128]),
     co: [144, 252, 360, 468, 576].map((x) => [x, 128]),
     os: [0, 1, 2, 3, 4].map((k) => CUBE[k].pos),          // the five dots fly out across the city, then split into its houses
     soon: [312, 336, 360, 384, 408].map((x) => [x, 352]),           // steps 4–5 for now: the circles gather in the middle
@@ -421,7 +421,7 @@
         <div class="avo-h"><i class="avo-mk"></i><b>Your board looks thin next week</b><i class="caret"></i></div>
         <ul class="avo-l">${AVO.map(([ic, t], j) => html`<li style=${{ "--j": j }}><span dangerouslySetInnerHTML=${{ __html: IC[ic] || ic }}></span>${t}</li>`)}</ul>
       </div>
-      <div class="days">${[0, 1, 2, 3].map((i) => html`<i class=${"lk" + (i < act ? " on" : "")} style=${{ left: P.ob[i][0] + 36 + "px", width: P.ob[i + 1][0] - P.ob[i][0] - 72 + "px", top: P.ob[i][1] + "px", "--i": i }} key=${"lk" + i}></i>`)}${D.map((d, i) => html`<span class=${i === act ? "on" : ""} style=${{ left: P.ob[i][0] + "px", "--i": i }} key=${ph + i}>${d.day || d.lab}</span>`)}</div>
+      <div class="days">${[0, 1, 2, 3].map((i) => html`<i class=${"lk" + (i < act ? " on" : "")} style=${{ left: P.ob[i][0] + 30 + "px", width: P.ob[i + 1][0] - P.ob[i][0] - 60 + "px", top: P.ob[i][1] + "px", "--i": i }} key=${"lk" + i}></i>`)}${D.map((d, i) => html`<span class=${i === act ? "on" : ""} style=${{ left: P.ob[i][0] + "px", "--i": i }} key=${ph + i}>${d.day || d.lab}</span>`)}</div>
       <div class="ocamp">
         <div class="cl1"><span class="pd-lab">${ph === "co" ? "Team Coaching" : "Outbound Campaign"}</span><b key=${ph + "n" + act}><i dangerouslySetInnerHTML=${{ __html: ph === "co" ? PIN : IC[DRIP[act].k] }}></i>${ph === "co" ? COACH[act].lab : DRIP[act].name}</b></div>
         <div class="cst">${(ph === "co" ? ["Calls Scored", "Avg. Score", "Booking Rate"] : ["Contacted", "Jobs Booked", "Revenue Booked"]).map((l, k) => html`<span><${Count} to=${ring ? D[act].tot[k] : 0} pre=${ph === "ob" && k === 2 ? "$" : ""} suf=${ph === "co" && k === 2 ? "%" : ""} />${l}</span>`)}</div>
