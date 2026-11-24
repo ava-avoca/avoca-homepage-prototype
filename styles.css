@@ -2082,3 +2082,7 @@ body[data-era="new"] .ctrl .tl-tile:hover { background: #fff; border-color: #fff
 .rs-rule:not(.rs-rule-end) { margin-bottom: 36px; } /* divider → first stat = the 37px side inset of the blue row */
 .rg-scroll { height: 150vh; } /* shorter pin: the rings build on a timer once triggered, so less scroll is needed */
 @media (max-width: 760px) { .rg-scroll { height: 140vh; } }
+/* Results figures: regular Instrument Sans (no thinning filter), smaller */
+.rs-row b .rs-n { filter: none; }
+.rs-row b { font-size: clamp(64px, 7vw, 124px); font-weight: 400; }
+@media (max-width: 760px) { .rs-row b { font-size: clamp(44px, 12vw, 80px); } }
