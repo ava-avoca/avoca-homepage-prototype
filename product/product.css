@@ -463,3 +463,10 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA .lh .crm svg { width: 16px; height: 16px; }
 .pdA.s2 .lh .crm { animation: pd-pop .4s var(--e) 1.8s both; opacity: 1; }
 @keyframes pa-shim { from { background-position: 120% 0; } to { background-position: -100% 0; } }
+/* lead sources a touch smaller (84 -> 72) */
+.pdA .site.ld.c { width: 72px; height: 72px; }
+.pdA .site.ld.g { width: 156px; height: 72px; border-radius: 36px; }
+.pdA .site.ld svg { width: 31px; height: 31px; }
+.pdA .site.ld .mk { width: 41px; height: 41px; }
+.pdA .site.ld.g svg { width: 26px; height: 26px; }
+.pdA .site.ld .gw { font-size: 25px; }

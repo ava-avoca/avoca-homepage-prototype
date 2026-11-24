@@ -277,7 +277,7 @@
         <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=4" title="Customer sites and their live stats" loading="eager"></iframe>
       </div>
       <svg class="wires" viewBox="0 0 720 752" aria-hidden="true">
-        ${[168, 312, 408, 504, 600].map((x, k) => html`<path d=${`M${x} 162 V214`} pathLength="1" style=${{ "--d": 800 + k * 50 + "ms" }} />`)}
+        ${[168, 312, 408, 504, 600].map((x, k) => html`<path d=${`M${x} 156 V214`} pathLength="1" style=${{ "--d": 800 + k * 50 + "ms" }} />`)}
         <path d="M168 214 H600" pathLength="1" style=${{ "--d": "1020ms" }} />
         <path d="M360 214 V254" pathLength="1" style=${{ "--d": "1200ms" }} />
         <path d="M360 304 V346" pathLength="1" style=${{ "--d": "1500ms" }} />
