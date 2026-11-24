@@ -14,7 +14,7 @@
   const PHONE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 11.6v2a1.3 1.3 0 0 1-1.4 1.3 13 13 0 0 1-5.7-2 12.8 12.8 0 0 1-3.9-4A13 13 0 0 1 1.5 3.2 1.3 1.3 0 0 1 2.8 1.8h2a1.3 1.3 0 0 1 1.3 1.1c.1.6.2 1.3.5 1.9a1.3 1.3 0 0 1-.3 1.4l-.8.8a10.4 10.4 0 0 0 3.9 3.9l.8-.8a1.3 1.3 0 0 1 1.4-.3c.6.2 1.3.4 1.9.5a1.3 1.3 0 0 1 1.1 1.3z"/></svg>';
   // small product header on each card
   const LABEL = { "Drive More Traffic": "Websites & SEO", "Convert Every Lead": "Speed to Lead", "Answer Every Call": "Responder",
-    "Fill the Board": "Web Scheduler", "Coach Your Team": "Coach", "See It All": "Analytics" };
+    "Fill the Board": "Web Scheduler", "Coach Your Team": "Coach", "AI Operating System": "Analytics" };
   const MOMENT = {
     // Drive More Traffic: a site's "Book online" button is generated through a ripple of pixels, then a cursor clicks it
     "Drive More Traffic": `<div class="gx">
@@ -32,7 +32,7 @@
     "Answer Every Call": `<div class="sk-call"><span class="sk-av">AA</span><span class="sk-who"><b>Alejandro A.</b><span>Mobile call</span></span><span class="sk-btn">${PHONE}</span></div>
       <div class="sk-card sk-ticket"><div class="sk-row"><b>AC repair</b><em class="sk-up">Booked</em></div><span class="sk-k">Tomorrow 8–10 AM · $640</span></div>`,
     "Fill the Board": `<div class="fb">${Array.from({ length: 20 }, (_, k) => { const o = [1,4,6,9,11,13,16,18].indexOf(k); return `<i class="${o >= 0 ? "open" : ""}" style="--o:${o}"></i>`; }).join("")}</div>`,
-    "See It All": `<div class="sk-row"><span class="sk-k">Revenue booked · this month</span><em class="sk-up">+31%</em></div><b class="sk-big">$1.24M</b>
+    "AI Operating System": `<div class="sk-row"><span class="sk-k">Revenue booked · this month</span><em class="sk-up">+31%</em></div><b class="sk-big">$1.24M</b>
       <div class="sk-split">${[["Calls", 46], ["Leads", 27], ["Outbound", 18], ["Web", 9]].map(([n, v]) => `<span style="--w:${v}%"><i></i><em>${n}</em></span>`).join("")}</div>`,
     "Coach Your Team": `<div class="sk-card"><div class="sk-row"><span class="sk-k">Avg call score</span><em class="sk-up">+8%</em></div><b class="sk-big">94</b>
         <div class="sk-bar"><span>Booking rate</span><i style="--w:68%"></i></div><div class="sk-bar"><span>Unbooked reasons</span><i style="--w:24%"></i></div></div>`,

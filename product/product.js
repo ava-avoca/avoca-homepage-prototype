@@ -192,8 +192,12 @@
    * 2 Answer Every Call — the sources become the call: the five dots become the caller, two waiting callers and the two call
    *   buttons; the pill is just a background that fades in behind them; a line drops
    *   into the spinning Avoca core, the Human in the Loop blob extends out of it, and the panel becomes the call transcript.
-   * 3 Fill the Board — the dots become a five-touch outbound drip (text, call, direct mail, text, call). Hover or click a
-   *   circle to see that touch play in the panel; nothing cycles on its own.
+   * 3 Fill the Board — the dots become a five-touch outbound drip (text, call, direct mail, text, call). The campaign plays
+   *   through its touches on a day timeline while the totals count up; hovering a circle pauses it there to explore.
+   * 4 Coach Your Team — the circles become locations (each showing its team's score); the panel shows that location's top
+   *   scored call. Plays through the locations on its own; hover a circle to pause there.
+   * 5 AI Operating System — the five circles drop into the Avoca core at the floor of the box; the city rises above it and
+   *   Avoca lights routes up through it to the homes it books (the v1 finale, in the current fine-line style).
    * The grey box is the constant: once formed it stays, and only its inputs (top) and output panel (bottom) change. */
   const LINE = 290;
   const P = {                                   // dot/frame centres per phase (canvas px)
@@ -202,6 +206,8 @@
     leads: [[168, 120], [312, 120], [408, 120], [504, 120], [600, 120]],
     call: [[75, 91], [178, 140], [474, 140], [546, 140], [122, 49]], // waiting caller, caller, mic, end, waiting caller
     ob: [144, 252, 360, 468, 576].map((x) => [x, 128]),
+    co: [144, 252, 360, 468, 576].map((x) => [x, 128]),
+    os: [[360, 650], [360, 650], [360, 650], [360, 650], [360, 650]], // everything drops into Avoca, under the city
   };
   const SITES = P.open.map(([x]) => ({ x }));
   const DOT_FROM = [520, 470, 420, 470, 520]; // how far below the line each dot starts
@@ -237,13 +243,43 @@
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7h9A4.5 4.5 0 0 1 21 11.5V18H3v-6.5A4.5 4.5 0 0 1 7.5 7z"/><path d="M7.5 7A4.5 4.5 0 0 1 12 11.5V18"/><path d="M5.5 11.5h3M15 11h3.5v2.5"/></svg>',
   };
   // the drip: one touch per dot. stats: contacted, jobs booked, revenue booked
+  // the drip: one touch per dot, on a timeline. tot = campaign totals once this touch has gone out (contacted, jobs, revenue)
   const DRIP = [
-    { k: "text", name: "Text Campaign", st: ["12,403", "38", "$29,870"] },
-    { k: "call", name: "Call Campaign", st: ["8,912", "61", "$48,215"] },
-    { k: "mail", name: "Direct Mail Campaign", st: ["12,403", "54", "$43,022"] },
-    { k: "text", name: "Follow-up Text", st: ["6,180", "27", "$21,460"] },
-    { k: "call", name: "Follow-up Call", st: ["3,045", "33", "$26,190"] },
+    { k: "text", name: "Text Campaign", day: "Day 1", tot: [2480, 9, 7140] },
+    { k: "call", name: "Call Campaign", day: "Day 3", tot: [4960, 21, 16820] },
+    { k: "mail", name: "Direct Mail Campaign", day: "Day 7", tot: [9920, 36, 28650] },
+    { k: "text", name: "Follow-up Text", day: "Day 10", tot: [11160, 45, 35910] },
+    { k: "call", name: "Follow-up Call", day: "Day 14", tot: [12403, 54, 43022] },
   ];
+  const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+  // coaching: one location per dot. sc = team score in the circle; r = the call's scorecard; tot = calls scored, avg score, booking rate %
+  const COACH = [
+    { lab: "Austin", name: "Jackie R.", sc: 92, r: [92, 98, 95, 88], tot: [4218, 91, 68] },
+    { lab: "Georgetown", name: "Carey L.", sc: 88, r: [86, 94, 90, 82], tot: [2904, 88, 64] },
+    { lab: "Kyle", name: "Sonya P.", sc: 95, r: [96, 97, 98, 90], tot: [1876, 93, 71] },
+    { lab: "San Marcos", name: "Steven K.", sc: 84, r: [80, 90, 86, 79], tot: [2311, 85, 61] },
+    { lab: "Round Rock", name: "Ellie M.", sc: 90, r: [89, 95, 92, 85], tot: [3140, 90, 66] },
+  ];
+  const RUBRIC = ["Objection handling", "Process adherence", "Empathetic response", "Clear pricing"];
+  function CoachCall({ i }) {
+    const c = COACH[i];
+    return html`<div class="tv cov">
+      <div class="coh"><span class="lav2">${c.name.split(" ").map((w) => w[0]).join("")}</span><span class="cnm"><b>${c.name}</b><small>Top call this week</small></span><b class="csc">${c.sc}</b></div>
+      <p class="cq" style=${{ "--d": "250ms" }}>“Yeah, the unit is pretty old.”<span class="flag">Upsell opportunity</span></p>
+      <div class="rub2">${RUBRIC.map((n, k) => html`<div class="rr2" style=${{ "--d": 500 + k * 120 + "ms" }}><span>${n}</span><i><s style=${{ width: c.r[k] + "%" }}></s></i><b>${c.r[k]}</b></div>`)}</div>
+    </div>`;
+  }
+  const TOUCH_MS = 3800; // each touch plays, then the campaign moves on (hovering a circle pauses it)
+  function Count({ to, pre = "", suf = "" }) { // counts up (or down) from wherever it was, ease-out
+    const [v, setV] = useState(0), from = useRef(0);
+    useEffect(() => {
+      const a = from.current, t0 = performance.now(); let raf;
+      const tick = (now) => { const p = Math.min(1, (now - t0) / 1100), e = 1 - Math.pow(1 - p, 3), x = a + (to - a) * e;
+        setV(x); from.current = x; if (p < 1) raf = requestAnimationFrame(tick); };
+      raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
+    }, [to]);
+    return html`<b>${pre}${Math.round(v).toLocaleString("en-US")}${suf}</b>`;
+  }
   // what each touch looks like in the panel
   function Touch({ i }) {
     const b = (t, cls, ms) => html`<p class=${"bub " + cls} style=${{ "--d": ms + "ms" }}>${t}</p>`;
@@ -276,9 +312,9 @@
       if (!live) setPh("dots");
       else if (step === 0) { setPh("open"); at(HANDOFF, "hand"); }
       else if (step === 1) { setPh((cur) => (cur === "leads" || cur === "call" ? cur : "hug")); at(60, "leads"); } // sites (or the call) morph straight into the lead bubbles
-      else { const to = step === 2 ? "call" : "ob"; setPh((cur) => (cur === "hand" || cur === "open" ? "hug" : cur)); at(60, to); } // straight from whatever is on screen
+      else { const to = step === 2 ? "call" : step === 3 ? "ob" : step === 4 ? "co" : "os"; setPh((cur) => (cur === "hand" || cur === "open" ? "hug" : cur)); at(60, to); } // straight from whatever is on screen
       return () => ts.forEach(clearTimeout);
-    }, [live, Math.min(step, 3)]);
+    }, [live, Math.min(step, 5)]);
     return ph;
   }
 
@@ -287,18 +323,24 @@
     const send = (msg) => { const f = frame.current; f && f.contentWindow && f.contentWindow.postMessage(msg, "*"); };
     useEffect(() => { if (ph === "hand") send({ play: true }); else if (ph === "dots" || ph === "open") send({ reset: true }); }, [ph]);
     const pos = P[ph] || (ph === "fold" ? P.hug : P.open);
-    const sc = ph === "dots" ? "" : step === 1 ? " s1" : step === 2 ? " s2" : step >= 3 ? " s3" : "";
-    const [act, setAct] = useState(0);
-    useEffect(() => { if (ph !== "ob") setAct(0); }, [ph]);
+    const sc = ph === "dots" ? "" : step === 1 ? " s1" : step === 2 ? " s2" : step === 3 ? " s3" : step === 4 ? " s3 s4" : step >= 5 ? " s5" : "";
+    const ring = ph === "ob" || ph === "co";                     // the five circles you can hover
+    const D = ph === "co" ? COACH : DRIP;
+    const [act, setAct] = useState(0), [hold, setHold] = useState(false);
+    useEffect(() => { setAct(0); setHold(false); }, [ph]);
+    // plays through on its own; hovering a circle pauses it there
+    useEffect(() => { if (!ring || hold || act >= 4) return; const t = setTimeout(() => setAct((a) => a + 1), TOUCH_MS); return () => clearTimeout(t); }, [ph, hold, act]);
     const look = (i) => ph === "leads" ? ["ld " + LEADS[i].cls, LEADS[i].html] : ph === "call" ? ["cl " + CALL[i].cls, CALL[i].html]
-      : ph === "ob" ? ["ob" + (i === act ? " on" : ""), IC[DRIP[i].k]] : ["", ""];
-    const pick = (i) => ph === "ob" && setAct(i);
+      : ph === "ob" ? ["ob" + (i === act ? " on" : ""), IC[DRIP[i].k]]
+      : ph === "co" ? ["ob co" + (i === act ? " on" : ""), `<b>${COACH[i].sc}</b>`] : ph === "os" ? ["os", ""] : ["", ""];
+    const pick = (i) => { if (ring) { setAct(i); setHold(true); } };
+    const unpick = () => ring && setHold(false);
     return html`<div class=${"pdA ph-" + ph + (live ? " live" : "") + sc}>
       <div class="deck">
         ${SITES.map((s, i) => html`<div class="dw" data-i=${i} style=${{ left: pos[i][0] + "px", top: pos[i][1] + "px", zIndex: ph === "call" ? i + 1 : 10 - i }}>
           <div class=${"site " + look(i)[0]} style=${{ "--i": i }} dangerouslySetInnerHTML=${{ __html: look(i)[1] }}
-            onMouseEnter=${() => pick(i)} onClick=${() => pick(i)} onFocus=${() => pick(i)} tabIndex=${ph === "ob" ? 0 : -1}
-            role=${ph === "ob" ? "button" : null} aria-label=${ph === "ob" ? DRIP[i].name : null} aria-pressed=${ph === "ob" ? String(i === act) : null}></div></div>`)}
+            onMouseEnter=${() => pick(i)} onMouseLeave=${unpick} onClick=${() => pick(i)} onFocus=${() => pick(i)} onBlur=${unpick} tabIndex=${ring ? 0 : -1}
+            role=${ring ? "button" : null} aria-label=${ring ? (D[i].name + (D[i].lab ? " · " + D[i].lab : "")) : null} aria-pressed=${ring ? String(i === act) : null}></div></div>`)}
         <span class="cpbg" aria-hidden="true"></span>
         <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=3" title="Customer sites and their live stats" loading="eager"></iframe>
       </div>
@@ -316,9 +358,21 @@
         <span class="orb"><img src="assets/avoca-spin.svg" alt="" /></span>
       </div>
       <div class="hitl"><b>Human in the Loop</b><small>Fallback for complex calls</small></div>
+      <div class=${"pd-city osc" + (ph === "os" ? " on" : "")} aria-hidden="true">
+        <svg viewBox="0 0 720 752"><path class="beam" d="M360 592 V270" pathLength="1" />
+          <g transform="translate(18 -121) scale(.95)">
+            <polygon class="c-edge" points=${CITY.edge} />
+            ${CITY.ground.map((pt) => html`<polygon class="c-gr" points=${pt} />`)}
+            ${CITY.jobs.map((j) => html`<path class="c-rt" d=${j.d} pathLength="1" style=${{ "--k": j.k }} />`)}
+            ${CITY.blds.map((b) => html`<g class=${"c-b" + (b.job >= 0 ? " job" : "")} style=${{ "--d": b.delay + "ms", "--k": b.job }}><polygon class="l" points=${b.left} /><polygon class="r" points=${b.right} /><polygon class="t" points=${b.top} /></g>`)}
+            ${CITY.jobs.map((j) => html`<circle class="c-pin" cx=${j.end[0]} cy=${j.end[1]} r="3" style=${{ "--k": j.k }} />`)}
+          </g></svg>
+      </div>
+      <div class="oscore"><span class="orb"><img src="assets/avoca-spin.svg" alt="" /></span><div class="osl"><b>Avoca</b><small>The AI operating system underneath</small></div></div>
+      <div class="days">${D.map((d, i) => html`<span class=${i === act ? "on" : ""} style=${{ left: P.ob[i][0] + "px", "--i": i }} key=${ph + i}>${d.day || d.lab}</span>`)}</div>
       <div class="ocamp">
-        <div class="cl1"><span class="pd-lab">Outbound Campaign</span><b key=${"n" + act}><i dangerouslySetInnerHTML=${{ __html: IC[DRIP[act].k] }}></i>${DRIP[act].name}</b></div>
-        <div class="cst" key=${"s" + act}>${["Contacted", "Jobs Booked", "Revenue Booked"].map((l, k) => html`<span><b>${DRIP[act].st[k]}</b>${l}</span>`)}</div>
+        <div class="cl1"><span class="pd-lab">${ph === "co" ? "Team Coaching" : "Outbound Campaign"}</span><b key=${ph + "n" + act}><i dangerouslySetInnerHTML=${{ __html: ph === "co" ? PIN : IC[DRIP[act].k] }}></i>${ph === "co" ? COACH[act].lab : DRIP[act].name}</b></div>
+        <div class="cst">${(ph === "co" ? ["Calls Scored", "Avg. Score", "Booking Rate"] : ["Contacted", "Jobs Booked", "Revenue Booked"]).map((l, k) => html`<span><${Count} to=${ring ? D[act].tot[k] : 0} pre=${ph === "ob" && k === 2 ? "$" : ""} suf=${ph === "co" && k === 2 ? "%" : ""} />${l}</span>`)}</div>
         <span class="cbar"><i style=${{ width: ((act + 1) / 5) * 100 + "%" }}></i></span>
       </div>
       <div class="msgs">
@@ -328,7 +382,7 @@
           <p class="bub out" style=${{ "--d": "2700ms" }}>Yes! Can someone come look at it this week?</p>
           <p class="bub in" style=${{ "--d": "3600ms" }}>You’re booked for Thursday at 9 AM ✓</p>
         </div>
-        <div class="obx">${ph === "ob" ? html`<${Touch} i=${act} key=${act} />` : null}</div>
+        <div class="obx">${ph === "ob" ? html`<${Touch} i=${act} key=${"t" + act} />` : ph === "co" ? html`<${CoachCall} i=${act} key=${"c" + act} />` : null}</div>
         <div class="lg">
           <div class="lh"><b>Live transcript</b></div>
           ${SAY.map(([who, t], j) => html`<p class=${"tl one" + (who === "Avoca" ? " av" : "") + (j === SAY.length - 1 ? " last" : "")} style=${{ "--d": 1300 + j * 1400 + "ms" }}><span>${who}</span>${t}</p>`)}
