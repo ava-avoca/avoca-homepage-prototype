@@ -1,9 +1,7 @@
 /* ==========================================================================
-   Industries, variant B: bento grid (#industriesB).
-   12-column grid with square row units (row height = column width), so every
-   tile's ratio is just its span: 6×4 = 3:2, 3×2 = 3:2, 6×2 = 3:1, 4×4 = 1:1.
-   Tiles are placed by grid-template-areas per breakpoint (12 → 6 → 2 cols),
-   so the mosaic never leaves holes. Tiles fade into place as they scroll in.
+   Industries, variant B: horizontal bento (#industriesB). A full-bleed strip, 4 square rows tall; tiles span
+   cells (big squares, wide and tall bricks) with no holes, and the strip slides left on a loop.
+   Tiles fade into place as they arrive.
    ========================================================================== */
 .v3-bento { --ib-gap: 4px; --ib-cols: 12;
   /* sits inside the blueprint rails, same content width as the stories/footer sections (rails minus 69px a side) */
@@ -19,38 +17,16 @@
 /* same as the other section H2s (.st-head h2 / .cta h2): 48px token, medium, -.02em; one line */
 .v3-bento .ic-head h2 { margin: 0 0 24px; font-size: min(var(--fs-h2), 7.4vw); font-weight: 500; line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
 
-.ib-grid { display: grid; gap: var(--ib-gap); width: var(--ib-w); margin: 0 auto;
-  grid-template-columns: repeat(var(--ib-cols), minmax(0, 1fr)); grid-auto-rows: var(--ib-unit);
-  grid-template-areas:
-    "a a a a a a b b b c c c"
-    "a a a a a a b b b c c c"
-    "a a a a a a d d d d d d"
-    "a a a a a a d d d d d d"
-    "e e e e f f f f h h h h"
-    "e e e e f f f f h h h h"
-    "e e e e g g g g h h h h"
-    "e e e e g g g g h h h h"
-    "k k k m m m m m m i i i"
-    "k k k m m m m m m i i i"
-    "k k k m m m m m m j j j"
-    "k k k m m m m m m j j j"; }
-@media (max-width: 1024px) {
-  .v3-bento { --ib-cols: 6; }
-  .ib-grid { grid-template-areas:
-    "a a a a a a" "a a a a a a" "a a a a a a"
-    "b b b c c c" "b b b c c c"
-    "d d d d d d" "d d d d d d"
-    "e e e h h h" "e e e h h h" "e e e h h h"
-    "f f f g g g" "f f f g g g"
-    "m m m m m m" "m m m m m m" "m m m m m m"
-    "k k i i j j" "k k i i j j"; }
-}
-@media (max-width: 640px) {
-  .v3-bento { --ib-cols: 2; --ib-w: calc(100vw - 32px); padding: 88px 0 96px; }
-  .v3-bento .ic-head { margin-bottom: 48px; }
-  .ib-grid { grid-template-areas:
-    "a a" "a a" "b c" "d d" "e f" "h h" "h h" "g k" "m m" "m m" "i j"; }
-}
+/* horizontal bento: one 4-row strip of square cells, full bleed, sliding left on a loop (two passes, see ind-bento.js).
+   Pauses on hover so a tile can be read; with reduced motion it becomes a plain horizontal scroller. */
+.v3-bento { --ib-u: clamp(96px, 9.4vw, 140px); }
+.ib-strip { position: relative; overflow: hidden; }
+.ib-grid { display: grid; gap: var(--ib-gap); width: max-content; grid-template-rows: repeat(4, var(--ib-u)); grid-auto-columns: var(--ib-u);
+  animation: ib-slide 90s linear infinite; will-change: transform; }
+.ib-strip:hover .ib-grid, .ib-strip:focus-within .ib-grid { animation-play-state: paused; }
+@keyframes ib-slide { to { transform: translateX(calc(var(--ib-pass, 27) * -1 * (var(--ib-u) + var(--ib-gap)))); } }
+@media (max-width: 640px) { .v3-bento { --ib-u: 72px; padding: 88px 0 96px; } .v3-bento .ic-head { margin-bottom: 40px; } .ib-grid { animation-duration: 70s; } }
+@media (prefers-reduced-motion: reduce) { .ib-grid { animation: none; } .ib-strip { overflow-x: auto; } }
 
 /* ---------- tile ---------- */
 .ib-tile { position: relative; overflow: hidden; display: block; background: var(--navy); color: var(--navy); text-decoration: none; isolation: isolate; }
@@ -82,7 +58,7 @@
 @media (max-width: 640px) { .ib-card { left: 10px; bottom: 10px; max-width: calc(100% - 20px); } .ib-card b { font-size: 14px; } .ib-card small { font-size: 12px; } }
 
 /* ---------- scroll-in: each tile fades up into place, the photo settles from a slight zoom ---------- */
-html.js .ib-tile { opacity: 0; translate: 0 36px; transition: opacity .9s ease, translate 1.1s var(--ease-out); transition-delay: var(--ib-d, 0ms); }
+html.js .ib-tile { opacity: 0; translate: 0 24px; transition: opacity .9s ease, translate 1.1s var(--ease-out); transition-delay: var(--ib-d, 0ms); }
 html.js .ib-tile > img, html.js .ib-tile > video { scale: 1.08; transition: scale 1.6s var(--ease-out), opacity .6s ease; transition-delay: var(--ib-d, 0ms); }
 html.js .ib-tile.in { opacity: 1; translate: 0 0; }
 html.js .ib-tile.in > img, html.js .ib-tile.in > video { scale: 1; }

@@ -1,10 +1,6 @@
-/* Industries, grid-system sliders (#industriesG). Five variants, picked by the Industries toggle (?ind=g1…g5):
- *   g1 Index      — Swiss index: huge numeral + full index list on the left 4 cols, image on 8 cols, revealed column by column
- *   g2 Columns    — every industry is a column of the grid; the active one opens to 8 columns
- *   g3 Contact    — wide stage over a 14-up contact sheet; the image tiles in on an 8×4 grid
- *   g4 Blueprint  — one frame with a visible 12×6 grid, crop marks and coordinates; a ruler scrubber drives it
- *   g5 Ledger     — asymmetric 3 / 6 / 3: copy, current, next; a thin progress line runs the grid
- * All share one controller: arrows, keys, swipe, click; auto-advances while on screen, pauses on hover. */
+/* Industries, grid-system slider (#industriesG), "Ledger" (?ind=g5): asymmetric 3 / 6 / 3 on the 12-column grid
+ * (copy, current, next); images assemble column by column; a thin progress line runs the grid.
+ * Controller: arrows, keys, swipe, click; auto-advances while on screen, pauses on hover. */
 (() => {
   const sec = document.getElementById("industriesG");
   if (!sec) return;
@@ -35,71 +31,9 @@
       const old = [...el.children].slice(0, -2); old.forEach((x) => x.remove());
     };
   }
-  const SWEEP = (c) => c * 45, DIAG = (c, r) => (c + r) * 38, RAND = () => Math.random() * 420, CENTRE = (c, r, C, R) => Math.hypot(c - (C - 1) / 2, (r - (R - 1) / 2) * 1.6) * 60;
+  const SWEEP = (c) => c * 45;
 
   const V = {
-    g1: {
-      html: () => `<div class="g1">
-        <div class="g1-l"><b class="g1-num">01</b><h3 class="g1-name">HVAC</h3>
-          <ol class="g1-list">${IND.map(([t], k) => `<li><button type="button" data-k="${k}"><span>${nn(k)}</span>${esc(t)}</button></li>`).join("")}</ol></div>
-        <div class="g1-r"><div class="ig-stage"></div>
-          <div class="g1-foot"><span class="ig-count"><b>01</b> / ${N}</span><span class="g1-bar">${IND.map(() => "<i></i>").join("")}</span>${arrows}</div></div></div>`,
-      mount(root) { this.s = stage(root.querySelector(".ig-stage"), 12, 1, SWEEP); },
-      show(root, k) {
-        this.s(k);
-        root.querySelector(".g1-num").textContent = nn(k); root.querySelector(".g1-name").textContent = IND[k][0];
-        root.querySelectorAll(".g1-list button").forEach((b, j) => b.classList.toggle("on", j === k));
-        root.querySelectorAll(".g1-bar i").forEach((b, j) => b.classList.toggle("on", j <= k));
-        root.querySelector(".ig-count b").textContent = nn(k);
-      },
-    },
-    g2: {
-      html: () => `<div class="g2"><div class="g2-row">${IND.map(([t, f], k) => `<button type="button" class="g2-col" data-k="${k}" aria-label="${esc(t)}">
-          <img src="${src(k)}" alt="" loading="lazy" /><span class="g2-n">${nn(k)}</span><span class="g2-v">${esc(t)}</span><span class="g2-t"><small>${nn(k)} / ${N}</small>${esc(t)}</span></button>`).join("")}</div>
-        <div class="g2-foot"><span class="ig-count"><b>01</b> / ${N}</span>${arrows}</div></div>`,
-      mount() {},
-      show(root, k) {
-        root.querySelectorAll(".g2-col").forEach((b, j) => b.classList.toggle("on", j === k));
-        root.querySelector(".ig-count b").textContent = nn(k);
-      },
-    },
-    g3: {
-      html: () => `<div class="g3"><div class="g3-stage"><div class="ig-stage"></div>
-          <div class="g3-cap"><small>Industry <b class="g3-i">01</b> / ${N}</small><h3 class="g3-name">HVAC</h3></div>${arrows}</div>
-        <div class="g3-rule">${IND.map((_, k) => `<span>${nn(k)}</span>`).join("")}</div>
-        <div class="g3-sheet">${IND.map(([t], k) => `<button type="button" data-k="${k}" aria-label="${esc(t)}"><img src="${src(k)}" alt="" loading="lazy" /></button>`).join("")}</div></div>`,
-      mount(root) { this.s = stage(root.querySelector(".ig-stage"), 8, 4, RAND); },
-      show(root, k) {
-        this.s(k);
-        root.querySelector(".g3-i").textContent = nn(k); root.querySelector(".g3-name").textContent = IND[k][0];
-        root.querySelectorAll(".g3-sheet button").forEach((b, j) => b.classList.toggle("on", j === k));
-        root.querySelectorAll(".g3-rule span").forEach((b, j) => b.classList.toggle("on", j === k));
-      },
-    },
-    g4: {
-      html: () => `<div class="g4">
-        <div class="g4-cols">${"ABCDEFGHIJKL".split("").map((x) => `<span>${x}</span>`).join("")}</div>
-        <div class="g4-wrap"><div class="g4-rows">${[1, 2, 3, 4, 5, 6].map((x) => `<span>${x}</span>`).join("")}</div>
-          <div class="g4-frame"><div class="ig-stage"></div><div class="g4-grid"></div><i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i>
-            <div class="g4-cap"><small><b class="g4-i">01</b> / ${N}</small><h3 class="g4-name">HVAC</h3></div></div></div>
-        <div class="g4-ruler" role="slider" tabindex="0" aria-label="Industry" aria-valuemin="1" aria-valuemax="${N}">
-          <span class="g4-fill"></span>${IND.map(([t], k) => `<button type="button" data-k="${k}" style="left:${(k * 100) / (N - 1)}%"><i></i><span>${esc(t)}</span></button>`).join("")}</div>
-        ${arrows}</div>`,
-      mount(root) {
-        this.s = stage(root.querySelector(".ig-stage"), 12, 6, DIAG);
-        const ru = root.querySelector(".g4-ruler");
-        const pick = (e) => { const r = ru.getBoundingClientRect(); go(Math.round(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * (N - 1))); };
-        ru.addEventListener("pointerdown", (e) => { ru.setPointerCapture(e.pointerId); pick(e); ru.onpointermove = pick; });
-        ru.addEventListener("pointerup", () => { ru.onpointermove = null; });
-      },
-      show(root, k) {
-        this.s(k);
-        root.querySelector(".g4-i").textContent = nn(k); root.querySelector(".g4-name").textContent = IND[k][0];
-        root.querySelectorAll(".g4-ruler button").forEach((b, j) => b.classList.toggle("on", j === k));
-        root.querySelector(".g4-fill").style.width = (k * 100) / (N - 1) + "%";
-        root.querySelector(".g4-ruler").setAttribute("aria-valuenow", k + 1);
-      },
-    },
     g5: {
       html: () => `<div class="g5">
         <div class="g5-txt"><small class="ig-count"><b>01</b> / ${N}</small><h3 class="g5-name">HVAC</h3>
@@ -134,7 +68,6 @@
     const a = e.target.closest("button"); if (!a) return;
     if (a.classList.contains("prev")) go(i - 1); else if (a.classList.contains("next")) go(i + 1); else if (a.dataset.k) go(+a.dataset.k);
   });
-  box.addEventListener("mouseover", (e) => { if (box.dataset.v === "g2") { const c = e.target.closest(".g2-col"); if (c && +c.dataset.k !== i) go(+c.dataset.k); } });
   sec.addEventListener("pointerenter", () => { hover = true; clearTimeout(timer); });
   sec.addEventListener("pointerleave", () => { hover = false; arm(); });
   sec.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { go(i + 1); e.preventDefault(); } if (e.key === "ArrowLeft") { go(i - 1); e.preventDefault(); } });
