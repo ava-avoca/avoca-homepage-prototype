@@ -81,3 +81,24 @@ body .ab-toggle.ab-ind { display: flex !important; bottom: 16px !important; }
 @media (max-width: 640px) { .v3-bento { --ib-u: 64px; } }
 .ib-card b { display: inline-flex; align-items: center; gap: 8px; }
 .ib-card { min-width: 0; }
+/* hover = a product moment: cream card on the photo, eyebrow = industry + icon, then a number, two bars or a short line */
+.ib-card { display: flex; flex-direction: column; align-items: stretch; gap: 6px; left: 10px; right: 10px; bottom: 10px; min-width: 0; max-width: none; padding: 12px 14px 13px;
+  background: var(--cream); box-shadow: none; }
+.ib-card > svg { display: none; }
+.ib-eb { display: flex; align-items: center; gap: 6px; font: 500 12px/1.2 var(--font-sans); color: rgba(13, 32, 79, .6); }
+.ib-eb .ib-ico { width: 13px; height: 13px; color: var(--blue); }
+.ib-mt { font: 500 15px/1.25 var(--font-sans); color: var(--navy); }
+.ib-num { display: flex; align-items: center; gap: 10px; }
+.ib-num strong { font: 400 34px/1 var(--font-sans); letter-spacing: -.03em; color: var(--blue); flex: none; }
+.ib-num small, .ib-line small, .ib-md { font: 500 13px/1.3 var(--font-sans); color: var(--blue); }
+.ib-line { display: flex; flex-direction: column; gap: 2px; }
+.ib-line strong { font: 500 17px/1.2 var(--font-sans); color: var(--blue); }
+.ib-bar { display: flex; flex-direction: column; gap: 5px; }
+.ib-bar > span { display: flex; justify-content: space-between; font: 500 13px/1 var(--font-sans); color: var(--blue); }
+.ib-bar em, .ib-bar i { font-style: normal; }
+.ib-bar s { display: block; height: 5px; background: rgba(13, 32, 79, .1); text-decoration: none; }
+.ib-bar u { display: block; height: 100%; background: var(--navy); transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease-out); }
+.ib-bar + .ib-bar u { background: var(--blue); }
+.ib-tile:hover .ib-bar u, .ib-tile:focus-visible .ib-bar u { transform: none; transition-delay: calc(.15s + var(--j) * .1s); }
+.ib-md { color: rgba(13, 32, 79, .6); }
+@media (max-width: 640px) { .ib-card { left: 6px; right: 6px; bottom: 6px; padding: 8px 10px; } .ib-num strong { font-size: 24px; } .ib-line strong { font-size: 14px; } }
