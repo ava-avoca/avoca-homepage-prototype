@@ -1,6 +1,6 @@
 /* Results: once the block is on screen the rows draw their rules and each figure rolls into place like a slot machine.
  * Every digit is a column of 0–9 that starts a few steps short of its value (not from 0) and rolls up to it in 1.25s, ease-out,
- * faded at the top and bottom. Each row is invisible until it scrolls in, then fades up as it rolls; the top stat's row turns brand blue and stays blue. */
+ * faded at the top and bottom (top stat only; the others just fade in). Each row is invisible until it scrolls in, then fades up as it rolls; the top stat's row turns brand blue and stays blue. */
 (() => {
   const rs = document.querySelector(".rs");
   if (!rs) return;
@@ -8,10 +8,11 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fmt = (x, d) => x.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
   const strip = "0123456789".repeat(2).split("").map((c) => `<span>${c}</span>`).join("");
-  rows.forEach((r) => {
+  rows.forEach((r, ri) => {
     const n = r.querySelector(".rs-n"); if (!n) return;
     const txt = fmt(+n.dataset.to, +n.dataset.dec);
     n.setAttribute("aria-label", txt);
+    if (ri > 0) { n.textContent = txt; return; } // only the top stat rolls; the rest simply fade in with their row
     let k = 0;
     n.innerHTML = [...txt].map((c) => {
       if (!/\d/.test(c)) return `<span class="od-c" aria-hidden="true">${c}</span>`;
