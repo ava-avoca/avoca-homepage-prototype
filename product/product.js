@@ -231,11 +231,12 @@
     { cls: "q sm", html: "" },   // another call waiting
   ];
   const PEOPLE = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg>';
+  const SCAN = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>';
   const SAY = [ // one line at a time; the caller asks for a person, and that's when Human in the Loop appears
-    ["Alejandro", "My AC stopped blowing cold air this morning."],
+    ["Alejandro", "My AC stopped blowing cold air this morning.", "Issue Identified", "id"],
     ["Avoca", "I can get a tech out tomorrow between 8 and 10."],
     ["Alejandro", "Can I talk to a person about pricing?"],
-    ["Avoca", "Sure, connecting you with Mike now."],
+    ["Avoca", "Sure, connecting you with Mike now.", "Human Transfer", "hu"],
   ];
   const IC = {
     text: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L5 19.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
@@ -389,7 +390,7 @@
         <div class="obx">${ph === "ob" ? html`<${Touch} i=${act} key=${"t" + act} />` : ph === "co" ? html`<${CoachCall} i=${act} key=${"c" + act} />` : null}</div>
         <div class="lg">
           <div class="lh"><b>Live transcript</b></div>
-          <div class="tsc" ref=${tsc}>${SAY.slice(0, said).map(([who, t], j) => html`<p key=${j} class=${"tl one" + (who === "Avoca" ? " av" : "")}><span>${who}</span>${t}</p>`)}</div>
+          <div class="tsc" ref=${tsc}>${SAY.slice(0, said).map(([who, t, tag, ic], j) => html`<p key=${j} class=${"tl one" + (who === "Avoca" ? " av" : "")}><span>${who}</span>${t}${tag ? html`<em class="ttag" dangerouslySetInnerHTML=${{ __html: (ic === "hu" ? PEOPLE : SCAN) + tag }}></em>` : null}</p>`)}</div>
         </div>
       </div>
     </div>`;
