@@ -398,7 +398,7 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA .rr2 i { position: relative; height: 4px; background: rgba(13, 32, 79, .1); }
 .pdA .rr2 s { position: absolute; left: 0; top: 0; bottom: 0; background: var(--blue); transform-origin: left; animation: pd-grow .9s var(--e) both; animation-delay: calc(var(--d) + 100ms); }
 .pdA .rr2 b { font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
-/* ---- step 5: See It First — Avoca at the floor of the box, the city rising above it ---- */
+/* ---- step 5: Take the Wheel — Avoca at the floor of the box, the city rising above it ---- */
 .pdA .site.os { width: 16px; height: 16px; border-radius: 50%; background: var(--blue); opacity: 0;
   transition: transform .8s var(--io) calc(var(--i) * 50ms), width .8s var(--io), height .8s var(--io), border-radius .5s ease, background .4s ease, opacity .3s ease calc(.6s + var(--i) * 50ms); }
 .pdA.s5 .msgs { opacity: 0; }
@@ -447,7 +447,7 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 @keyframes pa-blink { 50% { opacity: 0; } }
 .pdA .osl { display: flex; flex-direction: column; gap: 3px; } .pdA .osl b { font-size: 21px; font-weight: 500; } .pdA .osl small { font-size: 14px; color: rgba(13, 32, 79, .6); }
 
-/* steps 4–5 (Coach Your Team, See It First) parked for now: the five circles gather in the middle, "Coming soon" under them */
+/* steps 4–5 (Coach Your Team, Take the Wheel) parked for now: the five circles gather in the middle, "Coming soon" under them */
 .pdA .site.sn { width: 14px; height: 14px; border-radius: 50%; background: color-mix(in srgb, var(--blue) var(--dot-a, 100%), transparent); box-shadow: none; color: transparent;
   transition: transform .8s var(--io) calc(var(--i) * 35ms), width .8s var(--io) calc(var(--i) * 35ms), height .8s var(--io) calc(var(--i) * 35ms), border-radius .8s var(--io), background .5s ease, opacity .3s ease; }
 .pdA .dw[data-i="1"] .site.sn, .pdA .dw[data-i="3"] .site.sn { --dot-a: 75%; }

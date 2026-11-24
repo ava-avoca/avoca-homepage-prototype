@@ -2168,3 +2168,7 @@ body[data-era="new"] .era-side p::after { content: ""; display: inline-block; wi
 body[data-era="new"] .era-side .era-cta { display: inline-flex; padding: 8px 14px; background: var(--blue); color: #fff; border: 0; font-size: 14px; line-height: 1.2; font-weight: 500; transition: background-color .2s ease; }
 body[data-era="new"] .era-side .era-cta:hover, body[data-era="new"] .era-side .era-cta:focus-visible { background: color-mix(in srgb, var(--blue) 82%, #000); color: #fff; border: 0; }
 @media (max-width: 560px) { body[data-era="new"] .era-side p::after { display: none; } }
+
+/* Headers: semibold across sections (the display-font hero h1 keeps its own weight) */
+main h2, main h3, section h2, section h3, .ft-title { font-weight: 600 !important; }
+.hero-copy h1, .era-h1 { font-weight: 400 !important; }
