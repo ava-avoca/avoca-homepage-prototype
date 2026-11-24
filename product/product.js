@@ -212,7 +212,7 @@
     open: [138, 249, 360, 471, 583].map((x) => [x, LINE]),          // sites-stats.html's spread-out frames
     hug: [192, 276, 360, 444, 528].map((x) => [x, 308]),            // …and where they end up hugged together
     leads: [[168, 120], [312, 120], [408, 120], [504, 120], [600, 120]],
-    call: [[75, 91], [178, 140], [474, 140], [546, 140], [122, 49]], // waiting caller, caller, mic, end, waiting caller
+    call: [[75, 91], [122, 49], [178, 140], [474, 140], [546, 140]], // waiting callers, caller, mic, end: left-to-right, so they line up with the outbound circles next
     ob: [144, 252, 360, 468, 576].map((x) => [x, 128]),
     co: [144, 252, 360, 468, 576].map((x) => [x, 128]),
     os: [0, 1, 2, 3, 4].map((k) => CITY_AT(CITY.jobs[k].end)),          // the five dots fly out across the city, then split into its houses
@@ -234,10 +234,10 @@
   ];
   const CALL = [
     { cls: "q", html: "" },      // another call waiting
+    { cls: "q sm", html: "" },   // another call waiting
     { cls: "av", html: "" },
     { cls: "bt", html: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="8.6" y="2" width="6.8" height="12.6" rx="3.4"/><path d="M5.6 11.2a6.4 6.4 0 0 0 12.8 0M12 17.6v3.6M9 21.2h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>' },   // iOS-style mic
     { cls: "bt end", html: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 8.6c-3.9 0-7.4 1.2-9.3 3.1-.8.8-.9 2-.3 2.9l1 1.5c.5.7 1.4 1 2.2.7l2.6-.9c.7-.3 1.2-.9 1.2-1.7v-1.9c1.7-.5 3.5-.5 5.2 0v1.9c0 .8.5 1.4 1.2 1.7l2.6.9c.8.3 1.7 0 2.2-.7l1-1.5c.6-.9.5-2.1-.3-2.9-1.9-1.9-5.4-3.1-9.3-3.1z"/></svg>' },   // iOS-style end call
-    { cls: "q sm", html: "" },   // another call waiting
   ];
   const PEOPLE = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg>';
   const SCAN = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>';
