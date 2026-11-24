@@ -27,35 +27,59 @@
     panel.style.setProperty("--list-h", max + "px");
   }
 
-  let ticking = false;
+  /* Scroll stops at each product. A scroll (however fast) moves at most one step: when the step changes the page is held
+   * at the start of that step's band until the gesture (incl. trackpad momentum) has died down, so the next product needs
+   * a fresh scroll. Steps run -1 (above the section) … N (below it); only 0…N-1 hold. Clicking a product jumps straight there. */
+  const MIN_HOLD = 900, QUIET = 180;
+  let ticking = false, shown = null, lockY = null, lockAt = 0, quiet = 0, jumping = false;
+  const band = () => { const top = scroller.getBoundingClientRect().top + scrollY; return { top, total: scroller.offsetHeight - innerHeight }; };
+  function stageNow() {
+    const r = scroller.getBoundingClientRect(), total = scroller.offsetHeight - innerHeight;
+    if (r.top > 0) return -1;
+    if (-r.top >= total) return N;
+    return Math.min(N - 1, Math.floor((-r.top / total) * N));
+  }
+  function show(k) {
+    shown = k;
+    if (k < 0 || k >= N) return;
+    activate(k);
+    window.AvocaSys && window.AvocaSys.set(k);
+  }
+  function release() {
+    clearTimeout(quiet);
+    quiet = setTimeout(() => {
+      const left = MIN_HOLD - (performance.now() - lockAt);
+      if (left > 0) { quiet = setTimeout(release, left); return; }
+      lockY = null; onScroll();
+    }, QUIET);
+  }
   function onScroll() {
     ticking = false;
     if (mobile.matches) return;
-    const r = scroller.getBoundingClientRect();
-    const total = scroller.offsetHeight - innerHeight;
-    const p = Math.min(1, Math.max(0, -r.top / total));
-    want = Math.min(N - 1, Math.floor(p * N));
-    step();
-  }
-  // scroll easing: a fast flick never skips animations. The shown step walks toward the scrolled-to one a single step
-  // at a time and holds each for DWELL ms, so every morph gets to play (list + diagram stay in sync).
-  const DWELL = 1100;
-  let want = 0, shown = -1, hold = 0;
-  function step() {
-    if (hold || want === shown) return;
-    shown = shown < 0 ? want : shown + Math.sign(want - shown);
-    activate(shown);
-    window.AvocaSys && window.AvocaSys.set(shown);
-    hold = setTimeout(() => { hold = 0; step(); }, DWELL);
+    if (lockY !== null) { if (Math.abs(scrollY - lockY) > 1) scrollTo({ top: lockY, behavior: "instant" }); release(); return; }
+    const want = stageNow();
+    if (shown === null || jumping) { if (want !== shown) show(want); return; }
+    if (want === shown) return;
+    const dir = Math.sign(want - shown), next = shown + dir;
+    show(next);
+    if (next < 0 || next >= N) return;               // leaving the section: no hold
+    const { top, total } = band();
+    lockY = Math.round(dir > 0 ? top + total * next / N + 2 : top + total * (next + 1) / N - 2);
+    lockAt = performance.now();
+    scrollTo({ top: lockY, behavior: "instant" });
+    release();
   }
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener("resize", () => { sizePanel(); onScroll(); });
 
+  // clicking a product goes straight to it (one transition, no walking through the steps in between)
   items.forEach((it, i) => it.querySelector(".ft-head").addEventListener("click", () => {
     if (mobile.matches) return;
-    const top = scroller.getBoundingClientRect().top + scrollY;
-    const total = scroller.offsetHeight - innerHeight;
-    scrollTo({ top: top + total * ((i + .5) / N), behavior: "smooth" });
+    const { top, total } = band();
+    lockY = null; clearTimeout(quiet); jumping = true;
+    show(i);
+    scrollTo({ top: Math.round(top + total * ((i + .5) / N)), behavior: "instant" });
+    requestAnimationFrame(() => requestAnimationFrame(() => { jumping = false; }));
   }));
 
   // phones: everything open; the diagram steps through the layers on its own while it's on screen
