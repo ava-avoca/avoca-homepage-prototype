@@ -2028,11 +2028,11 @@ body[data-era="new"] .ctrl .ct-card { background: rgba(255, 255, 255, .1); borde
 /* rails run on from Results into Control: no corner markers at the join */
 .rs + .ctrl > .ctrl-frame :is(.tl, .tr) { display: none; }
 /* Rings head: more air above, between title and copy, and before the rings; copy wraps evenly */
-.rg-sticky { padding-top: 14vh; }
+.rg-sticky { padding-top: 11vh; }
 .rg-copy h2 { margin-bottom: 24px; }
 .rg-copy p { max-width: 640px; text-wrap: balance; }
-.rg-stage { padding: 6vh 0 4vh; }
-#ringsMount { width: min(var(--fw), calc((100vh - 14vh - 6vh - 190px) * 1500 / 840) * .82); }
+.rg-stage { padding: 1vh 0 3vh; } /* tight under the copy, so the rings + tags keep their full size */
+#ringsMount { width: min(var(--fw), calc((100vh - 9vh - 190px) * 1500 / 840) * .82); }
 /* scroll-up nav = the hero nav, same dimensions: same content width (logo / links / buttons in the same x positions)
    and the same 90px bar height */
 @media (min-width: 761px) {
