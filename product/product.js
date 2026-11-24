@@ -286,10 +286,10 @@
   // outbound quote campaign (Comfort Air, people, times + numbers in the copy are made up; step types and how people move through them are real).
   // tot = running Contacted / Jobs Booked / Revenue Booked: ends at 12,403 / 54 (0.44%, our real quote-campaign rate) / $1,970 a job
   const DRIP = [
-    { k: "text", name: "Check-in Text", day: "Day 1", tot: [2480, 9, 17730] },
-    { k: "call", name: "Quote Call", day: "Day 3", tot: [4960, 21, 41370] },
-    { k: "mail", name: "Reminder Postcard", day: "Day 7", tot: [9920, 36, 70920] },
-    { k: "text", name: "Cold-Snap Text", day: "Day 10", tot: [11160, 45, 88650] },
+    { k: "text", name: "Check-in Text", day: "Day 1", tot: [12403, 9, 17730] },
+    { k: "call", name: "Quote Call", day: "Day 3", tot: [12403, 21, 41370] },
+    { k: "mail", name: "Reminder Postcard", day: "Day 7", tot: [12403, 36, 70920] },
+    { k: "text", name: "Cold-Snap Text", day: "Day 10", tot: [12403, 45, 88650] },
     { k: "call", name: "Follow-up Call", day: "Day 14", tot: [12403, 54, 106380] },
   ];
   const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
@@ -425,7 +425,6 @@
       <div class="ocamp">
         <div class="cl1"><span class="pd-lab">${ph === "co" ? "Team Coaching" : "Outbound Campaign"}</span><b key=${ph + "n" + act}><i dangerouslySetInnerHTML=${{ __html: ph === "co" ? PIN : IC[DRIP[act].k] }}></i>${ph === "co" ? COACH[act].lab : DRIP[act].name}</b></div>
         <div class="cst">${(ph === "co" ? ["Calls Scored", "Avg. Score", "Booking Rate"] : ["Contacted", "Jobs Booked", "Revenue Booked"]).map((l, k) => html`<span><${Count} to=${ring ? D[act].tot[k] : 0} pre=${ph === "ob" && k === 2 ? "$" : ""} suf=${ph === "co" && k === 2 ? "%" : ""} />${l}</span>`)}</div>
-        <span class="cbar"><i style=${{ width: ((act + 1) / 5) * 100 + "%" }}></i></span>
       </div>
       <div class="msgs">
         <div class="mi">
