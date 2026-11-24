@@ -2022,3 +2022,8 @@ body[data-era="new"] .ctrl .ct-card { background: rgba(255, 255, 255, .1); borde
 .ctrl-frame i::after { background: rgba(248, 246, 242, .22); }
 .ctrl-frame .tl, .ctrl-frame .tr { top: 0; }
 #rings > .bp-frame { display: none; } /* "Now they book jobs": no blueprint rails */
+/* Results: the same faint blueprint rails as Control & Security below, so the navy run reads as one framed block */
+.rs { position: relative; }
+.rs > :not(.ctrl-frame) { position: relative; z-index: 1; }
+/* rails run on from Results into Control: no corner markers at the join */
+.rs + .ctrl > .ctrl-frame :is(.tl, .tr) { display: none; }
