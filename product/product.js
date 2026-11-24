@@ -236,7 +236,7 @@
     hug: [192, 276, 360, 444, 528].map((x) => [x, 308]),            // …and where they end up hugged together
     leads: [[168, 120], [312, 120], [408, 120], [504, 120], [600, 120]],
     call: [[75, 91], [122, 49], [178, 140], [474, 140], [546, 140]], // waiting callers, caller, mic, end: left-to-right, so they line up with the outbound circles next
-    ob: [144, 252, 360, 468, 576].map((x) => [x, 128]),
+    ob: [104, 232, 360, 488, 616].map((x) => [x, 128]),
     co: [144, 252, 360, 468, 576].map((x) => [x, 128]),
     os: [0, 1, 2, 3, 4].map((k) => CUBE[k].pos),          // the five dots fly out across the city, then split into its houses
     soon: [312, 336, 360, 384, 408].map((x) => [x, 352]),           // steps 4–5 for now: the circles gather in the middle
@@ -330,13 +330,11 @@
     if (i === 3) return html`<div class="tv">${b("Hi Priya, a cold snap hits this weekend. Want your furnace in before it does?", "in", 150)}${b("Only if you can do better on the price.", "out", 1000)}${b("Let me bring in Dana, she handles pricing.", "in", 1800)}<span class="okp hand" style=${{ "--d": "2500ms" }} dangerouslySetInnerHTML=${{ __html: PEOPLE + "Handed to Dana" }}></span></div>`;
     if (i === 1 || i === 4) {
       // Day 3: Linda balks at the price, then books a financing walkthrough. Day 14: Nina got the postcard and books her install
-      const who = i === 1 ? ["Linda R.", null, "LR"] : ["Nina P.", "av4"];
       const lines = i === 1 ? [["Avoca", "Hi Linda, following up on your AC replacement quote."], ["Linda", "Honestly, it’s more than I expected."], ["Avoca", "We offer financing. Want a quick walkthrough?"]]
         : [["Avoca", "Hi Nina, checking in on the furnace quote we sent."], ["Nina", "I got your postcard! Let’s book the install."]];
       return html`<div class="tv cv">
-        <div class="cpill" style=${{ "--d": "100ms" }}><span class=${"cav" + (who[1] ? "" : " ini")} style=${who[1] ? { backgroundImage: `url(assets/${who[1]}.webp)` } : null}>${who[2] || ""}</span><b>${who[0]}</b><span class="ring"><i></i><i></i><i></i></span></div>
-        ${lines.map(([w, t], j) => html`<p class=${"tl" + (w === "Avoca" ? " av" : "")} style=${{ "--d": 900 + j * 700 + "ms" }}><span>${w}</span>${t}</p>`)}
-        <span class="okp" style=${{ "--d": 900 + lines.length * 700 + 100 + "ms" }}>${i === 1 ? "✓ Financing walkthrough booked" : "✓ Install booked"}</span></div>`;
+        ${lines.map(([w, t], j) => html`<p class=${"tl" + (w === "Avoca" ? " av" : "")} style=${{ "--d": 200 + j * 700 + "ms" }}><span>${w}</span>${t}</p>`)}
+        <span class="okp" style=${{ "--d": 200 + lines.length * 700 + 100 + "ms" }}>${i === 1 ? "✓ Financing walkthrough booked" : "✓ Install booked"}</span></div>`;
     }
     // Day 7: the reminder postcard Nina gets
     return html`<div class="tv pv"><div class="pc">
@@ -423,7 +421,7 @@
         <div class="avo-h"><i class="avo-mk"></i><b>Your board looks thin next week</b><i class="caret"></i></div>
         <ul class="avo-l">${AVO.map(([ic, t], j) => html`<li style=${{ "--j": j }}><span dangerouslySetInnerHTML=${{ __html: IC[ic] || ic }}></span>${t}</li>`)}</ul>
       </div>
-      <div class="days">${[0, 1, 2, 3].map((i) => html`<i class=${"lk" + (i < act ? " on" : "")} style=${{ left: P.ob[i][0] + 46 + "px", width: P.ob[i + 1][0] - P.ob[i][0] - 92 + "px", top: P.ob[i][1] + "px", "--i": i }} key=${"lk" + i}></i>`)}${D.map((d, i) => html`<span class=${i === act ? "on" : ""} style=${{ left: P.ob[i][0] + "px", "--i": i }} key=${ph + i}>${d.day || d.lab}</span>`)}</div>
+      <div class="days">${[0, 1, 2, 3].map((i) => html`<i class=${"lk" + (i < act ? " on" : "")} style=${{ left: P.ob[i][0] + 36 + "px", width: P.ob[i + 1][0] - P.ob[i][0] - 72 + "px", top: P.ob[i][1] + "px", "--i": i }} key=${"lk" + i}></i>`)}${D.map((d, i) => html`<span class=${i === act ? "on" : ""} style=${{ left: P.ob[i][0] + "px", "--i": i }} key=${ph + i}>${d.day || d.lab}</span>`)}</div>
       <div class="ocamp">
         <div class="cl1"><span class="pd-lab">${ph === "co" ? "Team Coaching" : "Outbound Campaign"}</span><b key=${ph + "n" + act}><i dangerouslySetInnerHTML=${{ __html: ph === "co" ? PIN : IC[DRIP[act].k] }}></i>${ph === "co" ? COACH[act].lab : DRIP[act].name}</b></div>
         <div class="cst">${(ph === "co" ? ["Calls Scored", "Avg. Score", "Booking Rate"] : ["Contacted", "Jobs Booked", "Revenue Booked"]).map((l, k) => html`<span><${Count} to=${ring ? D[act].tot[k] : 0} pre=${ph === "ob" && k === 2 ? "$" : ""} suf=${ph === "co" && k === 2 ? "%" : ""} />${l}</span>`)}</div>
