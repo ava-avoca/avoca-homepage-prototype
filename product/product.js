@@ -331,10 +331,12 @@
     if (i === 1 || i === 4) {
       // Day 3: Linda balks at the price, then books a financing walkthrough. Day 14: Nina got the postcard and books her install
       const lines = i === 1 ? [["Avoca", "Hi Linda, following up on your AC replacement quote."], ["Linda", "Honestly, it’s more than I expected."], ["Avoca", "We offer financing. Want a quick walkthrough?"]]
-        : [["Avoca", "Hi Nina, checking in on the furnace quote we sent."], ["Nina", "I got your postcard! Let’s book the install."]];
+        : [["Avoca", "Hi Nina, checking in on the furnace quote we sent."], ["Nina", "Good timing. Your postcard’s been on my fridge all week."],
+           ["Avoca", "Glad it made the cut! Nights are hitting the 30s. Want it in before the weekend?"], ["Nina", "Yes please. Does Friday morning work?"],
+           ["Avoca", "You’re set for Friday at 8 AM. Mike will text when he’s on his way."]];
       return html`<div class="tv cv">
         ${lines.map(([w, t], j) => html`<p class=${"tl" + (w === "Avoca" ? " av" : "")} style=${{ "--d": 200 + j * 700 + "ms" }}><span>${w}</span>${t}</p>`)}
-        <span class="okp" style=${{ "--d": 200 + lines.length * 700 + 100 + "ms" }}>${i === 1 ? "✓ Financing walkthrough booked" : "✓ Install booked"}</span></div>`;
+        <span class="okp" style=${{ "--d": 200 + lines.length * 700 + 100 + "ms" }}>${i === 1 ? "✓ Financing walkthrough booked" : "✓ Install booked · Fri 8 AM"}</span></div>`;
     }
     // Day 7: the reminder postcard Nina gets
     return html`<div class="tv pv"><div class="pc">
