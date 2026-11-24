@@ -43,19 +43,20 @@
   bui.addEventListener("click", (e) => { const x = e.target.closest("button"); if (x) applyBg(x.dataset.b); });
   applyBg(bg);
 
-  // Industries: A = carousel (#industries), B = bento grid (#industriesB). ?ind=a|b, else the last choice, else B.
+  // Industries: A = carousel (#industries), B = bento grid (#industriesB), G1–G5 = grid-system sliders (#industriesG). ?ind=a|b|g1…g5, else the last choice, else B.
   const IKEY = "avoca-industries";
   const IQ = new URLSearchParams(location.search).get("ind");
-  let ind = IQ === "a" || IQ === "b" ? IQ : (() => { try { return localStorage.getItem(IKEY) || "b"; } catch (e) { return "b"; } })();
+  const IOK = ["a", "b", "g1", "g2", "g3", "g4", "g5"];
+  let ind = IOK.includes(IQ) ? IQ : (() => { try { const v = localStorage.getItem(IKEY); return IOK.includes(v) ? v : "b"; } catch (e) { return "b"; } })();
   const iui = document.createElement("div");
   iui.className = "ab-toggle ab-ind"; iui.setAttribute("role", "group"); iui.setAttribute("aria-label", "Industries section");
-  iui.innerHTML = '<span class="ab-label">Industries</span><button type="button" data-i="a">Carousel</button><button type="button" data-i="b">Bento</button>';
+  iui.innerHTML = '<span class="ab-label">Industries</span><button type="button" data-i="a">Carousel</button><button type="button" data-i="b">Bento</button><button type="button" data-i="g1">G1 Index</button><button type="button" data-i="g2">G2 Columns</button><button type="button" data-i="g3">G3 Contact</button><button type="button" data-i="g4">G4 Blueprint</button><button type="button" data-i="g5">G5 Ledger</button>';
   document.body.appendChild(iui);
   function applyInd(i) {
     ind = i; document.body.dataset.ind = i;
     iui.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.i === i)));
     try { localStorage.setItem(IKEY, i); } catch (e) {}
-    dispatchEvent(new Event("resize"));
+    dispatchEvent(new Event("resize")); dispatchEvent(new Event("indchange"));
   }
   iui.addEventListener("click", (e) => { const x = e.target.closest("button"); if (x) applyInd(x.dataset.i); });
   applyInd(ind);

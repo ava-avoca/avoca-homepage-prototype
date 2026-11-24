@@ -58,7 +58,8 @@
     if (mobile.matches) return;
     if (lockY !== null) return;                       // held: wheel input is swallowed below, so nothing fights the scroll
     const want = stageNow();
-    if (shown === null || jumping) { if (want !== shown) show(want); return; }
+    // only hold for hand scrolling (wheel / trackpad / touch / keys); a jump (nav link, scrollTo) passes straight through
+    if (shown === null || jumping || performance.now() - lastInput > 400) { if (want !== shown) show(want); return; }
     if (want === shown) return;
     const dir = Math.sign(want - shown), next = shown + dir;
     show(next);
@@ -71,7 +72,9 @@
   }
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   // while a step is held, eat wheel / trackpad momentum (instead of scrolling back, which jitters); each event restarts the quiet timer
-  const swallow = (e) => { if (lockY !== null && !mobile.matches) { e.preventDefault(); release(); } };
+  let lastInput = -1e9;
+  const swallow = (e) => { lastInput = performance.now(); if (lockY !== null && !mobile.matches) { e.preventDefault(); release(); } };
+  addEventListener("keydown", (e) => { if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"].includes(e.key)) lastInput = performance.now(); });
   addEventListener("wheel", swallow, { passive: false });
   addEventListener("touchmove", swallow, { passive: false });
   addEventListener("resize", () => { sizePanel(); onScroll(); });
