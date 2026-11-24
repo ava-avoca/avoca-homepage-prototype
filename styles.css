@@ -2079,3 +2079,4 @@ body[data-era="new"] .ctrl .tl-tile:hover { background: #fff; border-color: #fff
 /* blueprint squares sit above the rails */
 .rs > .ctrl-frame, .ctrl > .ctrl-frame { z-index: 0; }
 .rs-rule { z-index: 3; }
+.rs-rule:not(.rs-rule-end) { margin-bottom: 36px; } /* divider → first stat = the 37px side inset of the blue row */
