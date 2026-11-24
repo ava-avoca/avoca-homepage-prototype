@@ -1,4 +1,4 @@
-@import url("tokens.css?v=7");
+@import url("tokens.css?v=8");
 @import url("visual.css?v=1794972000");
 :root { color-scheme: light; } /* all tokens live in tokens.css */
 
@@ -368,7 +368,7 @@ body, button, input, select, textarea { font-family: var(--font-sans); font-weig
 .st-who { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; font-size: 21px; }
 .st-who b { font-weight: 500; }
 .st-who span { color: color-mix(in srgb, var(--navy) 50%, transparent); }
-.st-products { position: relative; padding: 40px 40px 34px; border: 4px solid var(--navy); box-shadow: -8px 8px 0 var(--orange); }
+.st-products { position: relative; padding: 40px 40px 34px; border: 4px solid var(--navy); box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--orange); }
 .st-eyebrow { position: absolute; top: -10px; left: 30px; padding: 0 10px; background: var(--cream); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .st-products ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
 .st-products li { display: flex; align-items: center; gap: 18px; font-size: 16px; }
@@ -435,8 +435,8 @@ body, button, input, select, textarea { font-family: var(--font-sans); font-weig
 .st-info.in .st-qmark { opacity: 1; }
 /* products shadow: slides out from behind the box on scroll-in */
 .st-products { box-shadow: 0 0 0 var(--orange); transition: box-shadow 1s cubic-bezier(.16,1,.3,1) .35s; }
-.st-info.in .st-products { box-shadow: -8px 8px 0 var(--orange); }
-@media (prefers-reduced-motion: reduce) { .st-quote::before { transform: none; } .st-products { box-shadow: -8px 8px 0 var(--orange); } .st-qmark { opacity: 1; } }
+.st-info.in .st-products { box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--orange); }
+@media (prefers-reduced-motion: reduce) { .st-quote::before { transform: none; } .st-products { box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--orange); } .st-qmark { opacity: 1; } }
 
 /* per-section switch for the bounding lines: <section class="bp" data-frame="off"> */
 .bp[data-frame="off"] { border-bottom-color: transparent; }
