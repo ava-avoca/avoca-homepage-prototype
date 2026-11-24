@@ -2051,3 +2051,19 @@ body[data-era="new"] .ctrl .ct-card { background: rgba(255, 255, 255, .1); borde
 .ft-cta:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .ft-cta.swap { opacity: 0; }
 @media (max-width: 760px) { .ft-cta { position: static; display: flex; justify-content: flex-end; margin-top: 12px; } }
+/* Results: the blueprint divider sits under the headline: a full-width hairline with the corner squares on it at the rails */
+.rs .ctrl-frame :is(.tl, .tr) { display: none; }
+.rs h2 { margin-bottom: 72px; }
+.rs-rule { position: relative; height: 1px; margin: 0 -69px 72px; }
+.rs-rule::before { content: ""; position: absolute; top: 0; left: calc(50% - 50vw); width: 100vw; height: 1px; background: rgba(248, 246, 242, .12); }
+.rs-rule i { position: absolute; top: -11px; width: 22px; height: 22px; background: var(--navy-deep); }
+.rs-rule i::after { content: ""; position: absolute; left: 8px; top: 8px; width: 6px; height: 6px; background: rgba(248, 246, 242, .22); }
+.rs-rule i:first-child { left: -11.5px; } .rs-rule i:last-child { right: -11.5px; }
+@media (max-width: 760px) { .rs h2 { margin-bottom: 40px; } .rs-rule { margin: 0 -16px 40px; } .rs-rule i { display: none; } }
+/* second blueprint divider: between the last stat and Control & Security */
+.rs-rule-end { margin: 160px -69px 0; }
+body[data-era="new"] .rs { padding-bottom: 0; }
+@media (max-width: 760px) { .rs-rule-end { margin: 72px -16px 0; } }
+/* integration tiles: same 10% white panel as the Control & Security cards */
+body[data-era="new"] .ctrl .tl-tile { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .12); }
+body[data-era="new"] .ctrl .tl-tile:hover { background: #fff; border-color: #fff; }
