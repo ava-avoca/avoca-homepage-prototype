@@ -8,7 +8,8 @@
   /* tone (overridden by data-tone) */
   --btn-bg: var(--cream-2); --btn-fg: var(--navy); --btn-hover-bg: var(--navy); --btn-hover-fg: var(--cream);
   /* motif colours: the ombre ladder, light -> brand -> deep */
-  --b1: var(--ombre-1); --b2: var(--blue); --b3: var(--ombre-3);
+  /* the stripe ladder: light tints of the light blue on light buttons (default); the full light -> brand -> deep ladder on navy / blue buttons */
+  --b1: color-mix(in srgb, var(--ombre-1) 38%, #fff); --b2: color-mix(in srgb, var(--ombre-1) 68%, #fff); --b3: var(--ombre-1);
   --btn-sq-bg: var(--b2);             /* square tile (navy on the blue tone so it never vanishes) */
   --btn-bar: 8px;                     /* stripes: width of each bar */
   --btn-sq: calc(var(--btn-h) - 8px); /* square: size of the grown tile */
@@ -31,6 +32,7 @@
 .btn[data-size="lg"] { --btn-h: 56px; --btn-px: 36px; --btn-fs: 17px; --btn-bar: 10px; --btn-shift: 18px; }
 
 /* ---------- tones ---------- */
+.btn[data-tone="navy"], .btn[data-tone="blue"] { --b1: var(--ombre-1); --b2: var(--blue); --b3: var(--ombre-3); }
 .btn[data-tone="navy"] { --btn-bg: var(--navy); --btn-fg: var(--cream); --btn-hover-bg: var(--blue); --btn-hover-fg: var(--cream); }
 .btn[data-tone="blue"] { --btn-bg: var(--blue); --btn-fg: var(--cream); --btn-hover-bg: var(--navy); --btn-hover-fg: var(--cream); --btn-sq-bg: var(--navy); }
 [data-ground="dark"] .btn[data-tone="cream"] { --btn-hover-bg: var(--blue); --btn-hover-fg: var(--cream); --btn-sq-bg: var(--b2); }
