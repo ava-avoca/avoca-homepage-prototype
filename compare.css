@@ -116,10 +116,34 @@
 .cp-hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
 .cp-hero-top .cp-ctas { margin: 0 0 4px; }
 .cp-hero-visual { margin-top: 64px; aspect-ratio: 16 / 9; min-height: 0; border: 1px solid var(--navy); box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--navy); }
-.cp-logos { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; align-items: center; gap: 40px 72px; margin-top: 80px; }
-.cp-logos img { height: 34px; width: auto; max-width: 170px; object-fit: contain; justify-self: center; filter: brightness(0) invert(10%) sepia(40%) saturate(3600%) hue-rotate(213deg) brightness(.85); }
+/* logo wall = the homepage's drifting logo bar (.v3-logo-track/.v3-logo-run from styles.css), faded at both edges */
+.cp-logos { position: relative; overflow: hidden; margin-top: 72px; padding: 8px 0; }
+.cp-logos::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, var(--cream) 0, transparent 12%, transparent 88%, var(--cream) 100%); }
+.cp-logos:hover .v3-logo-track { animation-play-state: paused; }
 @media (max-width: 900px) {
   .cp-hero-top { grid-template-columns: 1fr; }
   .cp-hero-visual { margin-top: 40px; }
-  .cp-logos { grid-template-columns: repeat(2, auto); gap: 32px 48px; margin-top: 56px; }
+  .cp-logos { margin-top: 48px; }
 }
+
+/* breadcrumb + competitor switcher (Framer's "Framer / Webflow ⌄"): flat cream panel, navy rule, hard shadow, two columns */
+.cp-crumb { display: flex; align-items: center; gap: 14px; margin-bottom: 32px; font-size: 18px; font-weight: 500; color: var(--navy); }
+.cp-crumb-us { display: inline-flex; align-items: center; gap: 10px; }
+.cp-crumb-us img { filter: brightness(0) invert(10%) sepia(40%) saturate(3600%) hue-rotate(213deg) brightness(.85); }
+.cp-crumb > i { font-style: normal; color: color-mix(in srgb, var(--navy) 35%, var(--cream)); }
+.cp-pick { position: relative; }
+.cp-pick-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 6px 8px; margin: -6px -8px; }
+.cp-pick-btn svg { width: 12px; height: 12px; transition: rotate .25s var(--ease-out); }
+.cp-pick-btn[aria-expanded="true"] svg { rotate: 180deg; }
+.cp-pick-btn:hover, .cp-pick-btn[aria-expanded="true"] { background: var(--cream-2); }
+.cp-pick-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.cp-mark { width: 22px; height: 22px; display: inline-grid; place-items: center; font-size: 12px; font-weight: 600; background: var(--navy); color: var(--cream); }
+.cp-menu { position: absolute; z-index: 20; left: -8px; top: calc(100% + 14px); margin: 0; padding: 12px; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(180px, 1fr)); gap: 2px 8px;
+  background: var(--cream-2); border: 1px solid var(--navy); box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--navy); animation: cpMenu .2s var(--ease-out); }
+.cp-menu[hidden] { display: none; }
+@keyframes cpMenu { from { opacity: 0; translate: 0 -6px; } }
+.cp-menu a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; font-size: 16px; color: var(--navy); }
+.cp-menu a:hover, .cp-menu a:focus-visible { background: color-mix(in srgb, var(--navy) 6%, var(--cream-2)); outline: none; }
+.cp-menu a[aria-current] .cp-mark { background: var(--blue); }
+@media (max-width: 640px) { .cp-menu { grid-template-columns: 1fr; min-width: 220px; } .cp-crumb { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .cp-menu { animation: none; } }

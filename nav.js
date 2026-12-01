@@ -173,7 +173,15 @@
     nav.classList.add("float", "show", "on-dark");
     // the blue announcement banner sits above the bar at the top of the page; the bar slides up over it as you scroll
     const ban = document.querySelector(".hero-slim .banner");
-    const pin = () => { nav.style.top = ban ? Math.max(0, ban.offsetHeight - scrollY) + "px" : ""; };
+    // banner and bar are both fixed and move together from one scroll value, so they can't come apart
+    // (an in-flow banner + fixed bar drifted apart on macOS overscroll and fast scrolls)
+    if (ban) Object.assign(ban.style, { position: "fixed", top: "0", left: "0", right: "0", zIndex: "71", willChange: "transform" });
+    const pin = () => {
+      if (!ban) { nav.style.top = ""; return; }
+      const h = ban.offsetHeight, off = Math.min(h, Math.max(0, scrollY));
+      hero.style.paddingTop = h + "px";
+      ban.style.transform = `translateY(${-off}px)`; nav.style.top = h - off + "px";
+    };
     pin(); addEventListener("scroll", pin, { passive: true }); addEventListener("resize", pin);
     let lastY = scrollY;
     addEventListener("scroll", () => {

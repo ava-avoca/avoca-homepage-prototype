@@ -38,7 +38,7 @@ tail = f'''
 {cta}
 {footer}
   <script src="btn.js?v=1"></script>
-  <script src="nav.js?v=1794969000"></script>
+  <script src="nav.js?v=1794969010"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="data/customers.js?v={{V}}"></script>
   <script src="customers.js?v={{V}}"></script>
@@ -187,7 +187,7 @@ thead = head.replace("</head>", '  <link rel="stylesheet" href="talk.css?v={V}" 
 ttail = f"""
 {footer}
   <script src="btn.js?v=1"></script>
-  <script src="nav.js?v=1794969000"></script>
+  <script src="nav.js?v=1794969010"></script>
   <script src="data/talk.js?v={{V}}"></script>
   <script src="talk.js?v={{V}}"></script>
   <script src="stripes.js"></script>
@@ -344,13 +344,18 @@ ctail = f"""
 {cta}
 {footer}
   <script src="btn.js?v=1"></script>
-  <script src="nav.js?v=1794969000"></script>
+  <script src="nav.js?v=1794969010"></script>
   <script src="cta-form.js"></script>
   <script src="stripes.js"></script>
   <script src="mobile.js?v=36"></script>
 </body>
 </html>
 """
+_cps = [_j.load(open(f)) for f in sorted(glob.glob("data/compare/*.json"))]
+CP_ALL = {x["competitorName"]: f"compare-{x['slug']}.html" for x in _cps}
+for x in _cps:
+    for l, u in x.get("related", []): CP_ALL.setdefault(l.split(" vs ")[-1], u)
+CP_ALL = sorted(CP_ALL.items(), key=lambda kv: kv[0].lower())
 for cf in sorted(glob.glob("data/compare/*.json")):
     c = _j.load(open(cf)); comp = c["competitorName"]; h = c["hero"]
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in c["faqs"] if not f["a"].startswith("TBC")]}
@@ -361,15 +366,17 @@ for cf in sorted(glob.glob("data/compare/*.json")):
       <div class="cms-wrap cp-hero-in">
         <div class="cp-hero-top">
           <div class="cp-hero-copy">
-            <div class="cp-vs" aria-hidden="true"><span class="cp-vs-us"><img src="assets/logo-icon.svg" width="26" height="26" alt="">Avoca</span><i>vs</i><span class="cp-vs-them">{_h.escape(comp)}</span></div>
+            <nav class="cp-crumb" aria-label="Comparisons"><span class="cp-crumb-us"><img src="assets/logo-icon.svg" width="22" height="22" alt="">Avoca</span><i aria-hidden="true">/</i>
+              <div class="cp-pick"><button type="button" class="cp-pick-btn" aria-expanded="false" aria-controls="cpMenu"><span class="cp-mark" aria-hidden="true">{_h.escape(comp[0])}</span>{_h.escape(comp)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+                <ul class="cp-menu" id="cpMenu" hidden>{"".join(f'<li><a href="{u}"{' aria-current="page"' if n == comp else ''}><span class="cp-mark" aria-hidden="true">{_h.escape(n[0])}</span>{_h.escape(n)}</a></li>' for n, u in CP_ALL)}</ul></div></nav>
             <h1>{_h.escape(h['headline'])}</h1>
             <p class="cp-sub">{_t(h['subheading'])}</p>
-            <a class="cp-textlink" href="{h['link'][1]}">{_h.escape(h['link'][0])}{ARW}</a>
+            {f'<a class="cp-textlink" href="{h["link"][1]}">{_h.escape(h["link"][0])}{ARW}</a>' if h.get("link") else ""}
           </div>
           <div class="cp-ctas"><a class="btn" data-variant="shift" data-tone="navy" data-size="lg" href="{h['primary'][1]}">{_h.escape(h['primary'][0])}</a><a class="btn" data-variant="shift" data-tone="cream" data-size="lg" href="{h['secondary'][1]}">{_h.escape(h['secondary'][0])}</a></div>
         </div>
         <div class="cp-hero-visual cp-visual" role="img" aria-label="{_h.escape(h.get('visual', 'Product UI'))}"><span>{_h.escape(h.get('visual', 'Product UI'))}</span></div>
-        <div class="cp-logos" aria-label="Operators running on Avoca">{"".join(f'<img src="assets/{f}" alt="{a}" loading="lazy">' for f, a in CP_LOGOS)}</div>
+        <div class="cp-logos" aria-label="Operators running on Avoca"><div class="v3-logo-track"><div class="v3-logo-run">{"".join(f'<img src="assets/{f}" alt="{a}">' for f, a in CP_LOGOS)}</div><div class="v3-logo-run" aria-hidden="true">{"".join(f'<img src="assets/{f}" alt="">' for f, a in CP_LOGOS)}</div></div></div>
       </div>
     </section>
     <section class="cp-sec bp" data-frame="on" id="compare">
@@ -410,6 +417,16 @@ for cf in sorted(glob.glob("data/compare/*.json")):
     </section>
   </main>
   <script type="application/ld+json">{_j.dumps(faq_ld)}</script>
+  <script>
+    // competitor switcher (Framer's breadcrumb dropdown): click to open; Esc, outside click or picking closes; arrows move focus
+    (() => {{ const b = document.querySelector(".cp-pick-btn"), m = document.getElementById("cpMenu"); if (!b) return;
+      const links = () => [...m.querySelectorAll("a")];
+      const set = (o) => {{ m.hidden = !o; b.setAttribute("aria-expanded", String(o)); if (o) (m.querySelector("[aria-current]") || links()[0])?.focus(); }};
+      b.addEventListener("click", () => set(m.hidden));
+      document.addEventListener("click", (e) => {{ if (!m.hidden && !e.target.closest(".cp-pick")) set(false); }});
+      document.addEventListener("keydown", (e) => {{ if (m.hidden) return; if (e.key === "Escape") {{ set(false); b.focus(); }}
+        if (/^Arrow(Up|Down|Left|Right)$/.test(e.key)) {{ e.preventDefault(); const L = links(), i = L.indexOf(document.activeElement), d = /Down|Right/.test(e.key) ? 1 : -1; L[(i + d + L.length) % L.length].focus(); }} }}); }})();
+  </script>
   <script src="data/customers.js?v={V}"></script>
   <script>
     // three real customer stories (data/customers.js); no names of anyone who switched from {_h.escape(comp)} without their OK
