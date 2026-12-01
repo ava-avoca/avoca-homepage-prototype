@@ -12,7 +12,7 @@ html[data-mast="b"] body[data-era="new"] .era-copy::after {
 
 html[data-mast="b"] body[data-era="new"] .era-h1 {
   margin: 0; font-family: var(--font-display); font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0;
-  font-size: clamp(56px, 7.2vw, 124px); line-height: .88; white-space: normal; text-wrap: balance; color: var(--cream);
+  font-size: clamp(48px, 5.4vw, 92px); line-height: .9; white-space: normal; text-wrap: balance; color: var(--cream);
   text-shadow: 0 4px 48px rgba(0, 0, 0, .35);
 }
 html[data-mast="b"] body[data-era="new"] .era-h1 br { display: inline; }
@@ -39,6 +39,6 @@ html[data-mast="b"] .mast-email { display: grid; grid-template-columns: 1fr auto
 
 @media (max-width: 760px) {
   html[data-mast="b"] body[data-era="new"] .era-copy { flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 32px; }
-  html[data-mast="b"] body[data-era="new"] .era-h1 { font-size: clamp(44px, 13vw, 72px); }
+  html[data-mast="b"] body[data-era="new"] .era-h1 { font-size: clamp(40px, 11vw, 60px); }
   html[data-mast="b"] body[data-era="new"] .era-side { width: 100%; }
 }
