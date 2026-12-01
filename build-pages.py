@@ -19,6 +19,7 @@ cta = block(r'<section class="cta"', r"^  </section>")
 footer = block(r'<footer class="site-ft[^"]*">', r"</footer>")
 footer = footer.replace("https://www.avoca.ai/blog", "blog.html")  # the Newsroom is built here now
 footer = footer.replace("https://www.avoca.ai/try-avoca", "talk.html")  # Talk to our AI is built here now
+footer = footer.replace("https://www.avoca.ai/media", "podcast.html")  # the podcast page is built here now
 top = f'''<body class="cms">
   <section class="hero hero-slim" aria-label="Avoca">
     <div class="banner banner-blue">
@@ -218,3 +219,51 @@ talk = thead.replace("{TITLE}", "Talk to Avoca's AI CSR | Avoca") + "\n" + top +
 """ + ttail
 open("talk.html", "w").write(talk.replace("{V}", V))
 print("built talk.html")
+
+# ---------------- Podcast (Trade Secrets): same chrome; data from data/podcast.js (fetch-podcast.py), behaviour in podcast.js ----------------
+phead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V}" />\n</head>')
+ptail = f"""
+{footer}
+  <script src="btn.js?v=1"></script>
+  <script src="nav.js?v=1794969000"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+  <script src="data/podcast.js?v={{V}}"></script>
+  <script src="podcast.js?v={{V}}"></script>
+  <script src="mobile.js?v=36"></script>
+</body>
+</html>
+"""
+ARR = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
+podcast = phead.replace("{TITLE}", "Trade Secrets: From the Ground Up | Avoca Podcast").replace('<body class="cms">', '<body class="cms pd-body">') + "\n" + top.replace('<body class="cms">', '<body class="cms pd-body">') + f"""
+  <main class="pd-page" id="podPage">
+    <section class="pd-head bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap pd-head-in">
+        <div class="pd-title">
+          <p class="pd-eb pd-in" data-g="top"><i aria-hidden="true"></i>The Avoca podcast · Season 1</p>
+          <h1 class="pd-in" data-g="content">Trade Secrets:<br>From the Ground Up</h1>
+          <p class="pd-dek pd-in" data-g="content">Avoca co-founder Tyson Chen sits down with the operators behind the best service businesses and asks how they actually did it.</p>
+        </div>
+        <div class="pd-listen pd-in" data-g="top">
+          <span>Listen on</span><nav id="pdShow" aria-label="Listen on"></nav>
+          <a class="btn" data-variant="square-fill" data-tone="cream" href="index.html">Explore Avoca</a>
+        </div>
+      </div>
+    </section>
+    <section class="pd-main bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap pd-grid">
+        <div class="pd-player">
+          <div class="pd-video pd-in" data-g="content" id="pdVideo"></div>
+          <div class="pd-now pd-in" data-g="content" id="pdNow"></div>
+        </div>
+        <div class="pd-list">
+          <div class="pd-list-head pd-in" data-g="content"><span>All episodes</span><span id="pdCount"></span></div>
+          <ol class="pd-eps" id="pdEps"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+""" + ptail
+open("podcast.html", "w").write(podcast.replace("{V}", V))
+print("built podcast.html")
