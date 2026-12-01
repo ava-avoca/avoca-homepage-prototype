@@ -343,8 +343,11 @@ print("built demo.html")
 import glob, html as _h, json as _j
 def _br(s):
     # "Avoca vs X: rest" -> break after the colon (as on Framer's compare pages)
+    # or, for two short sentences ("X helps you launch. Avoca helps you grow."), one sentence per line
     a, sep, b = str(s).partition(": ")
-    return f"{_h.escape(a)}:<br>{_h.escape(b)}" if sep else _h.escape(s)
+    if sep: return f"{_h.escape(a)}:<br>{_h.escape(b)}"
+    a, sep, b = str(s).partition(". ")
+    return f"{_h.escape(a)}.<br>{_h.escape(b)}" if sep and b else _h.escape(s)
 def _t(s):
     s = str(s or "")
     return f'<span class="cp-tbc">{_h.escape(s[4:].strip() or "TBC")}</span>' if s.startswith("TBC") else _h.escape(s)
