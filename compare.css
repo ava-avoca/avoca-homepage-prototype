@@ -165,3 +165,8 @@
 .cp-menu .cp-soon .cp-mark { background: color-mix(in srgb, var(--navy) 35%, var(--cream)); }
 .cp-menu .cp-soon em { margin-left: auto; font-style: normal; font-size: 12px; letter-spacing: .04em; color: color-mix(in srgb, var(--navy) 50%, var(--cream)); }
 .cp-hero-top h1 { margin-bottom: 40px; } /* headline → description */
+/* "Choose Avoca…" head: heading spans both rows on the left so its last line sits on the CTA's bottom edge */
+.cp-why-head .cp-h2 { grid-column: 1; grid-row: 1 / span 2; align-self: end; }
+.cp-why-head p { grid-column: 2; grid-row: 1; }
+.cp-why-head .btn { grid-row: 2; }
+@media (max-width: 900px) { .cp-why-head .cp-h2, .cp-why-head p, .cp-why-head .btn { grid-column: 1; grid-row: auto; } }
