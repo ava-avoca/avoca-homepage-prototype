@@ -180,3 +180,7 @@ img.cp-mark { display: block; flex: none; background: none; object-fit: contain;
 .cp-menu .cp-nm { white-space: nowrap; }
 .cp-crumb-us .cp-crumb-word { height: 15px; width: auto; }
 .cp-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; } /* hover bridge across the gap under the button */
+/* short answer as a full-screen film (the customers page's "Early adopters" section) */
+.cp-answer-film .ch-early-copy { max-width: 520px; }
+.cp-answer-film .ch-early-copy p { margin-bottom: 24px; }
+.cp-answer-film .cp-textlink { color: #fff; }

@@ -88,14 +88,7 @@
         p.insertAdjacentHTML("beforeend", `<iframe src="https://www.youtube-nocookie.com/embed/${c.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${esc(c.name)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`); }
     });
 
-    // Early adopters: full-screen film, muted loop while on screen; pause / play controls
-    const ea = document.getElementById("chEarly");
-    if (ea) { const v = ea.querySelector("video"), RM = matchMedia("(prefers-reduced-motion: reduce)").matches; let user = null;
-      const sync = () => ea.querySelectorAll("[data-v]").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.v === "play") === !v.paused)));
-      v.addEventListener("play", sync); v.addEventListener("pause", sync);
-      new IntersectionObserver(([e]) => { if (!v.src) v.src = v.dataset.src; if (e.isIntersecting && !RM && user !== "pause") v.play().catch(() => {}); else if (!e.isIntersecting) v.pause(); }, { threshold: .35 }).observe(ea);
-      ea.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; user = b.dataset.v; if (!v.src) v.src = v.dataset.src; user === "play" ? v.play().catch(() => {}) : v.pause(); });
-    }
+    // Early adopters video: early.js
 
     // filters: by product, plus All
     const products = [...new Set(ALL.flatMap((c) => c.products.map(pname)))];

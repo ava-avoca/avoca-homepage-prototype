@@ -11,6 +11,11 @@ head = src[:src.index("</head>")]
 head = re.sub(r"<title>.*?</title>", "<title>{TITLE}</title>", head)
 head = head.replace('<link rel="stylesheet" href="features/rings-lib.css?v=16" />\n', "")
 head += '  <link rel="stylesheet" href="customers.css?v={V}" />\n</head>'
+EARLY_CTL = '''      <div class="ch-early-ctl">
+        <button type="button" data-v="pause" aria-label="Pause video" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></button>
+        <button type="button" data-v="play" aria-label="Play video" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></button>
+      </div>
+'''
 nav = block(r'<nav class="nav" id="siteNav"', r"^      </nav>")
 nav = nav.replace('<a class="brand" href="#"', '<a class="brand" href="index.html"').replace('class="nav-link nav-item nav-customers">', 'class="nav-link nav-item nav-customers" href="customers.html">').replace('href="#" class="nav-link nav-item nav-customers"', 'class="nav-link nav-item nav-customers" href="customers.html"')
 mmenu = block(r'<div class="m-menu" id="mMenu"', r"^  </div>")
@@ -42,6 +47,7 @@ tail = f'''
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="data/customers.js?v={{V}}"></script>
   <script src="customers.js?v={{V}}"></script>
+  <script src="early.js?v={{V}}"></script>
   <script src="listen.js?v={{V}}"></script>
   <script src="cta-form.js"></script>
   <script src="sky.js?v=1"></script>
@@ -70,11 +76,7 @@ home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
       <video muted loop playsinline preload="none" data-src="assets/hero-placeholder.mp4" aria-hidden="true"></video>
       <div class="ch-early-scrim" aria-hidden="true"></div>
       <div class="ch-early-copy"><h2>Early adopters</h2><p>We partner closely with every customer so they get a fast, human-level response.</p></div>
-      <div class="ch-early-ctl">
-        <button type="button" data-v="pause" aria-label="Pause video" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg></button>
-        <button type="button" data-v="play" aria-label="Play video" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></button>
-      </div>
-    </section>
+''' + EARLY_CTL + '''    </section>
     <section class="ch-list bp" data-frame="on">
       <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
       <div class="cms-wrap">
@@ -422,10 +424,11 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
       <div class="cms-wrap"><h2 class="cp-h2">{_h.escape(c['platform']['title'])}</h2>
         <div class="cp-cards">{"".join(f'<a class="cp-card" href="{x["href"]}"><b>{_h.escape(x["title"])}</b><span>{_h.escape(x["body"])}</span>{ARW}</a>' for x in c['platform']['cards'])}</div></div>
     </section>
-    <section class="cp-sec cp-answer bp" data-frame="on">
-      {FRAME}
-      <div class="cms-wrap cp-answer-in"><h2 class="cp-h2">{_h.escape(c['shortAnswer']['title'])}</h2><div><p>{_t(c['shortAnswer']['body'])}</p><a class="cp-textlink" href="{c['shortAnswer']['link'][1]}">{_h.escape(c['shortAnswer']['link'][0])}{ARW}</a></div></div>
-    </section>
+    <section class="ch-early cp-answer-film" aria-label="{_h.escape(c['shortAnswer']['title'])}">
+      <video muted loop playsinline preload="none" data-src="assets/hero-placeholder.mp4" aria-hidden="true"></video>
+      <div class="ch-early-scrim" aria-hidden="true"></div>
+      <div class="ch-early-copy"><h2>{_br(c['shortAnswer']['title'])}</h2><p>{_t(c['shortAnswer']['body'])}</p>{f'<a class="cp-textlink" href="{c["shortAnswer"]["link"][1]}">{_h.escape(c["shortAnswer"]["link"][0])}{ARW}</a>' if c['shortAnswer'].get('link') else ''}</div>
+{EARLY_CTL}    </section>
     <section class="cp-sec bp" data-frame="on">
       {FRAME}
       <div class="cms-wrap"><h2 class="cp-h2">Operators running on Avoca</h2><div class="cp-stories" id="cpStories"></div></div>
@@ -465,7 +468,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
   </script>
 """
     ch = re.sub(r'<meta name="description" content="[^"]*" />', lambda m: f'<meta name="description" content="{_h.escape(c["seo"]["metaDescription"], quote=True)}" />', chead.replace("{TITLE}", _h.escape(c["seo"]["seoTitle"])))
-    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
+    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
     open(f"compare-{c['slug']}.html", "w").write(page.replace("{V}", V))
     print(f"built compare-{c['slug']}.html")
 
@@ -482,6 +485,6 @@ for pf in sorted(glob.glob("data/partners/*.json")):
     pg = pg.replace('<p class="dm-sub">See in 30 minutes how Avoca\'s AI can answer every call, fill every board and grow your revenue.</p>', f'<p class="dm-sub">{_h.escape(P["subheading"])}</p>')
     pg = pg.replace('<span id="dmTitle">Get a personalized demo</span>', f'<span id="dmTitle">{_t(P["offer"])}</span>')
     pg = pg.replace('data-size="lg">Book a Demo</button>', f'data-size="lg">{_h.escape(P["button"])}</button>', 1)
-    pg = pg.replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
+    pg = pg.replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
     open(f"partner-{P['slug']}.html", "w").write(pg.replace("{V}", V).replace("{{V}}", V))
     print(f"built partner-{P['slug']}.html")
