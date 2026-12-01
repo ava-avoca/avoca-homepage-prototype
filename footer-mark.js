@@ -1,11 +1,11 @@
 /* Footer AVOCA wordmark: one light source moving over the outline (after grok.ai's footer).
    A single radial gradient paints the whole wordmark's 1.5px outline: bright where the light is, fading gradually
-   (many stops, eased falloff) to a faint base line everywhere else, with a much softer glow on the fill.
+   (many stops, eased falloff) to a faint base line everywhere else. The fill is a flat faint tint, never lit.
    The light eases after the cursor; when the cursor is still it drifts slowly across the letters on its own.
    Runs only while the mark is on screen; reduced motion keeps the light parked on the left. */
 (() => {
   const NS = "http://www.w3.org/2000/svg";
-  const LIGHT = "#a9c3e8", PX = 1.5, R = 24; // light colour, outline width in screen px, light radius in viewBox units
+  const LIGHT = "#cfe0f7", PX = 1.5, R = 17; // light colour, outline width in screen px, light radius in viewBox units
   // gradual falloff: opacity = base + (peak - base) * (1 - t)^2.2, sampled into stops
   const falloff = (peak, base, n = 12) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n; return [t, base + (peak - base) * Math.pow(1 - t, 2.2)]; });
   document.querySelectorAll(".bm-svg").forEach((svg) => {
@@ -18,16 +18,16 @@
       stops.forEach(([o, a]) => { const st = document.createElementNS(NS, "stop"); st.setAttribute("offset", o.toFixed(3)); st.setAttribute("stop-color", LIGHT); st.setAttribute("stop-opacity", a.toFixed(3)); g.appendChild(st); });
       defs.appendChild(g); return g;
     };
-    const stroke = make("bmLightStroke", falloff(1, .14));
-    const fill = make("bmLightFill", falloff(.1, .035));
-    path.setAttribute("stroke", "url(#bmLightStroke)"); path.setAttribute("fill", "url(#bmLightFill)");
+    const stroke = make("bmLightStroke", falloff(1, .1));
+    // the light lives on the outline only: the fill stays a flat, faint tint so nothing reads as a backlight
+    path.setAttribute("stroke", "url(#bmLightStroke)"); path.setAttribute("fill", "rgba(245,242,237,.035)");
 
     // keep the outline 1.5px on screen at any footer width
     const size = () => { const w = svg.getBoundingClientRect().width; if (w) path.setAttribute("stroke-width", (PX * vb.width / w).toFixed(4)); };
     size(); new ResizeObserver(size).observe(svg);
 
     let x = vb.x + vb.width * .2, y = vb.y + vb.height * .3, tx = x, ty = y, lastMove = -1e9, raf = 0, visible = false, prev = 0;
-    const place = () => [stroke, fill].forEach((g) => { g.setAttribute("cx", x.toFixed(2)); g.setAttribute("cy", y.toFixed(2)); });
+    const place = () => [stroke].forEach((g) => { g.setAttribute("cx", x.toFixed(2)); g.setAttribute("cy", y.toFixed(2)); });
     place();
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     addEventListener("pointermove", (e) => {
