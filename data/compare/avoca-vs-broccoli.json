@@ -8,7 +8,7 @@
   },
   "hero": {
     "eyebrow": "Compare",
-    "headline": "Avoca vs Broccoli: Built for Shops that are Growing",
+    "headline": "Broccoli helps you launch. Avoca helps you grow.",
     "subheading": "Both answer and book your calls with AI. Broccoli is self-serve. Avoca puts a team behind the AI: we set it up with you and make changes once you approve them.",
     "primary": ["Talk to AI Expert", "demo.html"],
     "visual": "Product UI: Avoca dashboard"
@@ -60,8 +60,7 @@
   },
   "shortAnswer": {
     "title": "the short answer",
-    "body": "Broccoli isn't a bad choice.  If you want to set it up and tune it yourself this week, Broccoli may fit. Choose Avoca if you're growing and want a team behind the AI as you add trucks and brands.",
-    "link": ["Read customer stories", "customers.html"]
+    "body": "Broccoli isn't a bad choice.  If you want to set it up and tune it yourself this week, Broccoli may fit. Choose Avoca if you're growing and want a team behind the AI as you add trucks and brands."
   },
   "related": [["Avoca vs Podium", "https://www.avoca.ai/compare/avoca-vs-podium"]],
   "faqs": [

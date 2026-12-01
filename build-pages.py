@@ -49,7 +49,7 @@ tail = f'''
   <script src="customers.js?v={{V}}"></script>
   <script src="early.js?v={{V}}"></script>
   <script src="listen.js?v={{V}}"></script>
-  <script src="cta-form.js"></script>
+  <script src="cta-form.js?v=2"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
@@ -365,6 +365,10 @@ CP_GRANITE = next(x for x in _cs if x["slug"] == "granite-comfort")
 def _bento_stat(c, line, num, label):
     return (f'<a class="cp-bs" href="customer.html?slug={c["slug"]}"><span class="cp-bs-img"><img src="{c["hero"]}?w=900&auto=format" alt="" loading="lazy"></span>'
             f'<span class="cp-bs-body"><span class="cp-bs-line">{_h.escape(line)}</span><span class="cp-bs-stat"><b>{_h.escape(num)}</b><small>{_h.escape(label)}</small></span></span></a>')
+# the closing CTA's two-step demo form, reused in the compare hero (ids dropped so both copies run on their own)
+import re as _re
+_ix = open("index.html").read(); _a = _ix.index('<div class="cta-steps"'); _b = _ix.index("</p>", _ix.index('class="cta-done"', _a)) + 4
+CP_FORM = _re.sub(r'\s(id|for)="[^"]*"', "", _ix[_a:_b]) + "\n</div>"
 CP_LOGOS = [("l-granite.svg", "Granite Comfort"), ("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
             ("l-lodi.svg", "Lodi"), ("l-omnia.svg", "Omnia"), ("l-sila.svg", "Sila"), ("l-straightaway.svg", "Straightaway")]
 chead = head.replace("</head>", '  <link rel="stylesheet" href="compare.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')
@@ -373,7 +377,7 @@ ctail = f"""
 {footer}
   <script src="btn.js?v=1"></script>
   <script src="nav.js?v=1794969010"></script>
-  <script src="cta-form.js"></script>
+  <script src="cta-form.js?v=2"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
@@ -407,7 +411,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
             <p class="cp-sub">{_t(h['subheading'])}</p>
             {f'<a class="cp-textlink" href="{h["link"][1]}">{_h.escape(h["link"][0])}{ARW}</a>' if h.get("link") else ""}
           </div>
-          <div class="cp-ctas"><a class="cp-textlink cp-cta-link" href="{h['primary'][1]}">{_h.escape(h['primary'][0])}{ARW}</a>{f'<a class="btn" data-variant="shift" data-tone="cream" data-size="lg" href="{h["secondary"][1]}">{_h.escape(h["secondary"][0])}</a>' if h.get("secondary") else ""}</div>
+          <div class="cp-ctas cp-hero-form">{CP_FORM}</div>
         </div>
         <div class="cp-hero-visual cp-visual" role="img" aria-label="{_h.escape(h.get('visual', 'Product UI'))}"><span>{_h.escape(h.get('visual', 'Product UI'))}</span></div>
         <div class="cp-logos" aria-label="Operators running on Avoca"><div class="v3-logo-track"><div class="v3-logo-run">{"".join(f'<img src="assets/{f}" alt="{a}">' for f, a in CP_LOGOS)}</div><div class="v3-logo-run" aria-hidden="true">{"".join(f'<img src="assets/{f}" alt="">' for f, a in CP_LOGOS)}</div></div></div>

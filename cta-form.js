@@ -1,33 +1,33 @@
-/* Closing CTA: two-step demo form (prototype — nothing is submitted). Mirrors /demo's DemoStepForm:
- * left rule fills when the email field is focused/filled; step 2's fields stagger in; right rule fills as each field gets a value. */
-(() => {
-  const root = document.getElementById("ctaForm");
-  if (!root) return;
-  const s1 = root.querySelector("#ctaStep1"), s2 = root.querySelector("#ctaStep2"), email = root.querySelector("#ctaEmail");
-  const segL = root.querySelector("#segL"), segR = root.querySelector("#segR"), title = root.querySelector("#ctaTitle"), err = root.querySelector("#ctaErr");
+/* Two-step demo form (closing CTA, and any copy of it such as the compare hero) — prototype, nothing is submitted.
+ * Mirrors /demo's DemoStepForm: left rule fills when the email field is focused/filled; step 2's fields stagger in;
+ * right rule fills as each field gets a value. Every .cta-steps block runs on its own (scoped queries, no ids). */
+document.querySelectorAll(".cta-steps").forEach((root) => {
+  const s1 = root.querySelector(".cta-step1"), s2 = root.querySelector(".cta-step2"), email = s1?.querySelector('input[type="email"]');
+  if (!s1 || !s2 || !email) return;
+  const [segL, segR] = root.querySelectorAll(".cta-seg i"), title = root.querySelector(".cta-title"), err = root.querySelector(".cta-err");
   const fields = [...s2.querySelectorAll("input, select")];
-  const setL = () => (segL.style.width = root.dataset.step === "2" || document.activeElement === email || email.value ? "100%" : "0%");
+  const setL = () => segL && (segL.style.width = root.dataset.step === "2" || document.activeElement === email || email.value ? "100%" : "0%");
   email.addEventListener("focus", setL); email.addEventListener("blur", setL); email.addEventListener("input", setL);
-  const swapTitle = (t) => { title.classList.add("out"); setTimeout(() => { title.textContent = t; title.classList.remove("out"); }, 220); };
+  const swapTitle = (t) => { if (!title) return; title.classList.add("out"); setTimeout(() => { title.textContent = t; title.classList.remove("out"); }, 220); };
   s1.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) { err.hidden = false; email.focus(); return; }
-    err.hidden = true;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) { if (err) err.hidden = false; email.focus(); return; }
+    if (err) err.hidden = true;
     root.dataset.step = "2"; setL();
     swapTitle("Tell us about yourself");
     s1.hidden = true; s2.hidden = false; s2.classList.add("entering");
   });
   const fill = () => {
     const n = fields.filter((f) => f.value.trim()).length;
-    segR.style.width = (n / fields.length) * 100 + "%";
-    fields.forEach((f) => f.closest(".cta-f").classList.toggle("has", !!f.value));
+    if (segR) segR.style.width = (n / fields.length) * 100 + "%";
+    fields.forEach((f) => f.closest(".cta-f")?.classList.toggle("has", !!f.value));
   };
   fields.forEach((f) => { f.addEventListener("input", fill); f.addEventListener("change", fill); });
   s2.addEventListener("submit", (e) => {
     e.preventDefault();
-    s2.hidden = true; root.querySelector("#ctaDone").hidden = false; segR.style.width = "100%";
+    s2.hidden = true; root.querySelector(".cta-done").hidden = false; if (segR) segR.style.width = "100%";
   });
-})();
+});
 
 /* Hero: step 2 opens out of the same email box (one form, two steps). A valid work email + Book a Demo → the box
  * grows downward to reveal the rest of the fields, the pillar tabs step aside, and the carousel finishes its current

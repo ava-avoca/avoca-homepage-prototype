@@ -236,3 +236,25 @@ img.cp-mark { display: block; flex: none; background: none; object-fit: contain;
 .cp-bs, .cp-bq { border-radius: 0; }
 .cp-bs-stat b { font-family: var(--font-num); font-weight: 400; font-size: clamp(30px, 2.6vw, 40px); line-height: 1; letter-spacing: 0; }
 .cp-bs-stat { gap: 10px; }
+/* hero: the closing CTA's two-step demo form sits right of the headline (cols 8–12), bottom-aligned with the description */
+.cp-hero-top .cp-hero-form { grid-column: 8 / -1; grid-row: 1 / span 3; align-self: end; display: block; margin: 0; }
+.cp-hero-top h1 { grid-column: 1 / span 7; }
+.cp-hero-top .cp-sub { grid-column: 1 / span 6; }
+.cp-hero-form .cta-sub { margin-bottom: 20px; font-size: 15px; color: var(--navy); }
+.cp-hero-form .cta-seg { background: color-mix(in srgb, var(--navy) 18%, transparent); }
+.cp-hero-form .cta-seg i { background: var(--navy); }
+.cp-hero-form .cta-email, .cp-hero-form .cta-f { background: var(--cream-2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--navy) 16%, transparent); }
+.cp-hero-form .cta-email { height: 60px; padding: 0 20px; }
+.cp-hero-form .cta-email input { font-size: 17px; }
+.cp-hero-form .cta-email:focus-within, .cp-hero-form .cta-f:focus-within { box-shadow: inset 0 0 0 1.5px var(--blue); }
+.cp-hero-form .cta-form button { height: 60px; font-size: 17px; }
+.cp-hero-form .cta-err { color: #b3261e; }
+.cp-hero-form .cta-done { color: var(--navy); }
+.cp-hero-form .cta-step2 .cta-fields { gap: 8px; }
+.cp-hero-form .cta-f { height: 52px; }
+@media (max-width: 900px) { .cp-hero-top .cp-hero-form { grid-column: 1 / -1; grid-row: auto; margin-top: 32px; max-width: 520px; } }
+/* the form keeps step 1's height in the grid; step 2 grows upward into the empty space beside the headline, so nothing moves */
+@media (min-width: 901px) {
+  .cp-hero-top .cp-hero-form { position: relative; height: 167px; grid-row: 3; }
+  .cp-hero-form .cta-steps { position: absolute; left: 0; right: 0; bottom: 0; }
+}
