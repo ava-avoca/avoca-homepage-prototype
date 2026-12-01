@@ -57,14 +57,43 @@
     const feat = ALL.find((c) => c.featured && c.youtubeId) || ALL.find((c) => c.youtubeId) || ALL[0];
     const tiles = ALL.filter((c) => c !== feat).slice(0, 4);
     const fs = impact(feat)[0];
-    document.getElementById("chFeature").innerHTML = `
-      <a class="ch-big" href="${url(feat)}">
-        <img src="${img(feat.hero, 1400)}" alt="">
-        ${feat.logo ? `<span class="ch-logo"><img src="${img(feat.logo, 240)}" alt="${esc(feat.name)}"></span>` : ""}
-        <span class="ch-big-copy">${fs ? `<b>${esc(fs.big)}</b>` : ""}<span>${esc(feat.roiSummary || feat.excerpt)}</span></span>
-        <span class="ch-play" aria-hidden="true"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></span>
-      </a>
-      ${tiles.map((c) => `<a class="ch-tile" href="${url(c)}"><img src="${img(c.thumb, 600)}" alt=""><span class="ch-tile-name">${esc(c.name)}</span></a>`).join("")}`;
+    // horizontal accordion (Figma 3821:24487): one panel per company; the open panel shows the photo, logo, headline number and play;
+    // the others are narrow portraits. Hover / focus / click opens a panel; play swaps the photo for the story's video in place.
+    const seen = new Set(), panels = [feat, ...ALL.filter((c) => c !== feat)].filter((c) => !seen.has(c.name) && seen.add(c.name)).slice(0, 6);
+    const PLAY = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>';
+    const acc = document.getElementById("chFeature");
+    acc.className = "ch-acc"; acc.setAttribute("role", "list");
+    acc.innerHTML = panels.map((c, i) => { const s = impact(c)[0];
+      return `<div class="ch-pan${i ? "" : " open"}" role="listitem" data-i="${i}">
+        <img class="ch-pan-img" src="${img(c.hero || c.thumb, 1400)}" alt="" ${i ? 'loading="lazy"' : ""}>
+        <button type="button" class="ch-pan-tab" aria-expanded="${!i}" aria-label="${esc(c.name)}"></button>
+        <a class="ch-pan-body" href="${url(c)}" tabindex="${i ? -1 : 0}">
+          ${c.logo ? `<img class="ch-pan-logo" src="${img(c.logo, 260)}" alt="${esc(c.name)}">` : `<b class="ch-pan-name">${esc(c.name)}</b>`}
+          <span class="ch-pan-stat">${s ? `<b>${esc(s.big)}</b><span>${esc(preview(s.text.replace(s.big, "").replace(/^[\s,.:–-]+/, "").split(/\.\s/)[0].replace(/\s*\([^)]*\)?/g, "").replace(/\.$/, ""), 46))}</span>` : `<span>${esc(preview(c.roiSummary || c.excerpt || "", 60))}</span>`}</span>
+        </a>
+        ${c.youtubeId ? `<button type="button" class="ch-pan-play" aria-label="Play ${esc(c.name)} video">${PLAY}</button>` : ""}
+      </div>`; }).join("");
+    const open = (p) => { if (p.classList.contains("open")) return; acc.querySelectorAll(".ch-pan").forEach((x) => { const on = x === p; x.classList.toggle("open", on);
+      x.querySelector(".ch-pan-tab").setAttribute("aria-expanded", String(on)); x.querySelector(".ch-pan-body").tabIndex = on ? 0 : -1;
+      if (!on) x.querySelector("iframe")?.remove(); }); };
+    acc.addEventListener("mouseover", (e) => { const p = e.target.closest(".ch-pan"); if (p && matchMedia("(hover: hover)").matches) open(p); });
+    acc.addEventListener("focusin", (e) => { const p = e.target.closest(".ch-pan"); if (p) open(p); });
+    acc.addEventListener("click", (e) => {
+      const p = e.target.closest(".ch-pan"); if (!p) return;
+      if (e.target.closest(".ch-pan-tab")) { open(p); p.querySelector(".ch-pan-body").focus({ preventScroll: true }); return; }
+      if (e.target.closest(".ch-pan-play")) { const c = panels[+p.dataset.i]; open(p);
+        p.insertAdjacentHTML("beforeend", `<iframe src="https://www.youtube-nocookie.com/embed/${c.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${esc(c.name)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`); }
+    });
+
+    // Early adopters: full-screen film, muted loop while on screen; pause / play controls
+    const ea = document.getElementById("chEarly");
+    if (ea) { const v = ea.querySelector("video"), RM = matchMedia("(prefers-reduced-motion: reduce)").matches; let user = null;
+      const sync = () => ea.querySelectorAll("[data-v]").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.v === "play") === !v.paused)));
+      v.addEventListener("play", sync); v.addEventListener("pause", sync);
+      new IntersectionObserver(([e]) => { if (!v.src) v.src = v.dataset.src; if (e.isIntersecting && !RM && user !== "pause") v.play().catch(() => {}); else if (!e.isIntersecting) v.pause(); }, { threshold: .35 }).observe(ea);
+      ea.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; user = b.dataset.v; if (!v.src) v.src = v.dataset.src; user === "play" ? v.play().catch(() => {}) : v.pause(); });
+    }
+
     // filters: by product, plus All
     const products = [...new Set(ALL.flatMap((c) => c.products.map(pname)))];
     const fEl = document.getElementById("chFilters"), grid = document.getElementById("chGrid");

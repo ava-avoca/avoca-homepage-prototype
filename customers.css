@@ -493,3 +493,50 @@ html.vx-lock { overflow: hidden; }
 .cs-qcard { grid-template-columns: 1fr 34%; box-shadow: none; }
 .cs-qface.cs-qphoto { position: static; width: 100%; height: 100%; min-height: 250px; object-fit: cover; scale: none !important; filter: none !important; opacity: 1 !important; border-left: 2px solid var(--navy); }
 @media (max-width: 900px) { .cms-story .cs-qface.cs-qphoto { display: block; min-height: 180px; border-left: 0; border-top: 2px solid var(--navy); } }
+
+/* ================= customers home: horizontal accordion (Figma 3821:24487) ================= */
+.ch-acc { display: flex; gap: 8px; height: clamp(380px, 31vw, 520px); }
+.ch-pan { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: var(--tile); color: #fff; transition: flex-grow .6s var(--ease-out); }
+.ch-pan.open { flex-grow: 3.75; }
+.ch-pan-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
+.ch-pan:not(.open) .ch-pan-img { transform: scale(1.04); }
+.ch-pan::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,0) 55%, rgba(0,0,0,.6) 100%); opacity: 0; transition: opacity .4s; }
+.ch-pan.open::after { opacity: 1; }
+.ch-pan-tab { all: unset; position: absolute; inset: 0; z-index: 1; cursor: pointer; }
+.ch-pan.open .ch-pan-tab { display: none; }
+.ch-pan-tab:focus-visible { outline: 2px solid var(--cream); outline-offset: -4px; }
+.ch-pan-body { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; padding: 28px; color: #fff;
+  opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
+.ch-pan.open .ch-pan-body { opacity: 1; visibility: visible; transition: opacity .45s ease .25s, visibility 0s; }
+.ch-pan-logo { height: 34px; width: auto; max-width: 180px; object-fit: contain; object-position: left; filter: brightness(0) invert(1); align-self: flex-start; }
+.ch-pan-name { font-size: 22px; font-weight: 600; }
+.ch-pan-stat { display: grid; gap: 6px; max-width: min(420px, 70%); }
+.ch-pan-stat b { font-family: "Special Gothic Expanded One", sans-serif; font-weight: 400; font-size: clamp(36px, 3.2vw, 52px); line-height: 1; }
+.ch-pan-stat span { font-size: 15px; line-height: 1.4; }
+.ch-pan-play { all: unset; cursor: pointer; position: absolute; z-index: 3; right: 24px; bottom: 24px; width: 48px; height: 48px; display: grid; place-items: center;
+  background: var(--cream-2); color: var(--navy); opacity: 0; transition: opacity .3s, background-color .2s, color .2s; }
+.ch-pan.open .ch-pan-play { opacity: 1; transition-delay: .25s; }
+.ch-pan:not(.open) .ch-pan-play { pointer-events: none; }
+.ch-pan-play svg { width: 16px; height: 16px; margin-left: 2px; }
+.ch-pan-play:hover, .ch-pan-play:focus-visible { background: var(--blue); color: #fff; }
+.ch-pan iframe { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; border: 0; background: #000; }
+@media (max-width: 900px) {
+  .ch-acc { height: 420px; } .ch-pan:nth-child(n+5) { display: none; }
+}
+@media (max-width: 640px) {
+  .ch-acc { flex-direction: column; height: auto; } .ch-pan { flex: none; height: 64px; transition: height .5s var(--ease-out); } .ch-pan.open { height: 380px; }
+}
+@media (prefers-reduced-motion: reduce) { .ch-pan, .ch-pan-img, .ch-pan-body { transition: none; } }
+
+/* ================= customers home: Early adopters, full-screen film (Figma 3509:3813) ================= */
+.ch-early { position: relative; height: 100svh; min-height: 560px; max-height: 1000px; overflow: hidden; background: #000; color: #fff; }
+.ch-early video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ch-early-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.35) 32%, rgba(0,0,0,0) 60%), linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%); }
+.ch-early-copy { position: absolute; left: max(24px, calc((100vw - min(1488px, 100vw - 48px)) / 2 + 69px)); top: clamp(56px, 9vh, 104px); max-width: 440px; }
+.ch-early-copy h2 { margin: 0 0 18px; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 3.4vw, 60px); line-height: .92; }
+.ch-early-copy p { margin: 0; font-size: 17px; line-height: 1.55; }
+.ch-early-ctl { position: absolute; right: max(24px, calc((100vw - min(1488px, 100vw - 48px)) / 2 + 24px)); bottom: 32px; display: flex; gap: 8px; }
+.ch-early-ctl button { all: unset; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; background: var(--cream-2); color: var(--navy); transition: background-color .2s, color .2s; }
+.ch-early-ctl button svg { width: 15px; height: 15px; }
+.ch-early-ctl button[aria-pressed="true"] { background: var(--navy); color: var(--cream); }
+.ch-early-ctl button:hover, .ch-early-ctl button:focus-visible { background: var(--blue); color: #fff; }
