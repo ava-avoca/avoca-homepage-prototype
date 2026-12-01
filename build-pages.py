@@ -383,7 +383,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
             <p class="cp-sub">{_t(h['subheading'])}</p>
             {f'<a class="cp-textlink" href="{h["link"][1]}">{_h.escape(h["link"][0])}{ARW}</a>' if h.get("link") else ""}
           </div>
-          <div class="cp-ctas"><a class="btn" data-variant="shift" data-tone="navy" data-size="lg" href="{h['primary'][1]}">{_h.escape(h['primary'][0])}</a><a class="btn" data-variant="shift" data-tone="cream" data-size="lg" href="{h['secondary'][1]}">{_h.escape(h['secondary'][0])}</a></div>
+          <div class="cp-ctas"><a class="cp-textlink cp-cta-link" href="{h['primary'][1]}">{_h.escape(h['primary'][0])}{ARW}</a>{f'<a class="btn" data-variant="shift" data-tone="cream" data-size="lg" href="{h["secondary"][1]}">{_h.escape(h["secondary"][0])}</a>' if h.get("secondary") else ""}</div>
         </div>
         <div class="cp-hero-visual cp-visual" role="img" aria-label="{_h.escape(h.get('visual', 'Product UI'))}"><span>{_h.escape(h.get('visual', 'Product UI'))}</span></div>
         <div class="cp-logos" aria-label="Operators running on Avoca"><div class="v3-logo-track"><div class="v3-logo-run">{"".join(f'<img src="assets/{f}" alt="{a}">' for f, a in CP_LOGOS)}</div><div class="v3-logo-run" aria-hidden="true">{"".join(f'<img src="assets/{f}" alt="">' for f, a in CP_LOGOS)}</div></div></div>

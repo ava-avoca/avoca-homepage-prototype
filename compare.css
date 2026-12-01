@@ -170,3 +170,6 @@
 .cp-why-head p { grid-column: 2; grid-row: 1; }
 .cp-why-head .btn { grid-row: 2; }
 @media (max-width: 900px) { .cp-why-head .cp-h2, .cp-why-head p, .cp-why-head .btn { grid-column: 1; grid-row: auto; } }
+.cp-cta-link { font-size: 17px; font-weight: 500; }
+.cp-cta-link svg { width: 12px; height: 12px; transition: translate .25s var(--ease-out); }
+.cp-cta-link:hover svg { translate: 2px -2px; }
