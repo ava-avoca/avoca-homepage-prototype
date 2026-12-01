@@ -153,7 +153,9 @@
   }
   function compCanvas() {
     const VARIANTS = [["stripes", "Stripes", "Three bars grow in from the left edge; the label steps aside."], ["square", "Square", "Nothing at rest; an arrow tile grows out of the left edge."],
-      ["wipe", "Wipe", "The fill sweeps across, led by a light and a deep blue edge."], ["pixel", "Pixel wipe", "The same sweep with a staircase-of-squares edge, one step per quarter height."]];
+      ["square-fill", "Square, then fill", "The tile pops at the left, then its colour expands across the whole button."], ["square-fill-end", "Square, then fill (end)", "Same, mirrored: the tile pops at the right and the fill runs back to the left."],
+      ["square-burst", "Square burst", "A square pops in the centre, then its colour expands out to every edge."],
+      ["wipe", "Wipe", "The fill sweeps across, led by a light and a deep blue edge."], ["pixel", "Pixel wipe", "Scattered pixels appear on the left and populate across to the right until the fill is solid."]];
     const btn = (v, tone, label, size) => `<a class="btn" href="#" data-variant="${v}" data-tone="${tone}"${size ? ` data-size="${size}"` : ""} onclick="return false"><span class="btn-label">${label}</span></a>`;
     const buttons = `<div class="sg-sec">Buttons · hover or tab to play · <code>.btn[data-variant][data-tone][data-size]</code></div><div class="sg-comps">
       ${VARIANTS.map(([v, name, how]) => `<div class="sg-c"><span class="sg-k">${name}</span><span class="sg-bt">${["cream", "navy", "blue"].map((t) => btn(v, t, "Book a Demo")).join("")}</span><span class="sg-how">${how}</span></div>`).join("")}
