@@ -1,0 +1,76 @@
+/* ================= Book a Demo (demo.html). Standalone (Figma Website 1995:17235): form left, customer stories right in a card
+   with the site's hard navy shadow, industries ticker along the foot. Loads after customers.css. ================= */
+body.dm-body { min-height: 100vh; display: flex; flex-direction: column; }
+.dm { flex: 1; display: grid; grid-template-columns: 1fr minmax(0, 44%); gap: 48px; width: min(1600px, calc(100% - 48px)); margin: 0 auto; padding: 24px 0 32px; }
+
+/* ---------- left: copy + form ---------- */
+.dm-left { display: grid; place-items: center; padding: 48px 0; }
+.dm-copy { width: min(540px, 100%); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.dm-logo { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 36px; }
+.dm-logo img, .dm-foot-logo img { filter: brightness(0) invert(10%) sepia(40%) saturate(3600%) hue-rotate(213deg) brightness(.85); }
+.dm-copy h1 { margin: 0 0 24px; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 3.9vw, 64px); line-height: .95; letter-spacing: .005em; color: var(--navy); }
+.dm-sub { margin: 0 0 40px; max-width: 470px; font-size: 17px; line-height: 1.6; color: color-mix(in srgb, var(--navy) 80%, var(--cream)); }
+.dm-rule { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; width: 100%; margin-bottom: 28px; font-size: 15px; color: var(--navy); }
+.dm-rule i { height: 1px; background: var(--rule); }
+.dm-form { width: 100%; text-align: left; }
+.dm-s1, .dm-s2 { display: grid; gap: 10px; }
+.dm-email { position: relative; display: block; }
+.dm-email input { all: unset; box-sizing: border-box; width: 100%; height: 60px; padding: 0 52px 0 20px; font: 500 17px/1 var(--font-sans); color: var(--navy);
+  background: var(--cream-2); border-bottom: 2px solid color-mix(in srgb, var(--navy) 25%, transparent); transition: border-color .2s; }
+.dm-email input::placeholder { color: var(--navy); opacity: .85; }
+.dm-email input:focus { border-color: var(--navy); }
+.dm-email svg { position: absolute; right: 20px; top: 50%; width: 18px; height: 15px; margin-top: -7px; color: var(--navy); pointer-events: none; }
+.dm-form .btn { width: 100%; box-sizing: border-box; --btn-h: 60px; }
+.dm-form [hidden] { display: none !important; }
+.dm-err { margin: 0; font-size: 14px; color: var(--blue); }
+.dm-s2 { margin-top: 10px; }
+.dm-s2 .cta-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.dm-s2 .cta-f { position: relative; display: block; grid-column: auto; }
+.dm-s2 .cta-f.cta-wide { grid-column: 1 / -1; }
+.dm-s2 .cta-f input, .dm-s2 .cta-f select { all: unset; box-sizing: border-box; width: 100%; height: 52px; padding: 0 16px; line-height: 50px;
+  font: 500 15px/50px var(--font-sans); color: var(--navy); background: var(--cream-2); border: 1px solid var(--rule); }
+.dm-s2 .cta-f select:invalid { color: color-mix(in srgb, var(--navy) 60%, var(--cream)); }
+.dm-s2 .cta-f input:focus, .dm-s2 .cta-f select:focus { border-color: var(--navy); }
+.dm-done { margin: 0; padding: 24px; background: var(--cream-2); border: 1px solid var(--rule); font-size: 17px; text-align: center; color: var(--navy); }
+.dm-trust { margin-top: 64px; width: 100%; }
+.dm-trust p { margin: 0 0 22px; font-size: 15px; color: var(--navy); }
+.dm-logos { display: flex; justify-content: center; align-items: center; gap: 36px; flex-wrap: wrap; }
+.dm-logos img { height: 30px; width: auto; filter: grayscale(1) brightness(.35); opacity: .8; }
+
+/* ---------- right: stories ---------- */
+.dm-right { position: relative; display: flex; }
+.dm-card { flex: 1; display: flex; flex-direction: column; border: 1px solid var(--navy); background: var(--cream-2); box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--navy); }
+.dm-media { position: relative; flex: 1.5; min-height: 320px; overflow: hidden; background: var(--tile); border-bottom: 1px solid var(--navy); }
+.dm-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
+.dm-slide.on { opacity: 1; }
+.dm-arrow { all: unset; cursor: pointer; position: absolute; z-index: 2; bottom: 24px; width: 36px; height: 36px; display: grid; place-items: center; background: var(--cream-2); color: var(--navy); transition: background-color .2s, color .2s; }
+.dm-arrow svg { width: 16px; height: 16px; }
+.dm-arrow:hover, .dm-arrow:focus-visible { background: var(--blue); color: #fff; }
+.dm-prev { left: 24px; } .dm-next { right: 24px; }
+.dm-dots { position: absolute; z-index: 2; left: 50%; bottom: 38px; translate: -50% 0; display: flex; gap: 6px; }
+.dm-dots button { all: unset; cursor: pointer; width: 8px; height: 6px; background: color-mix(in srgb, var(--cream) 55%, transparent); transition: width .3s var(--ease-out), background-color .3s; }
+.dm-dots button[aria-selected="true"] { width: 18px; background: var(--cream); }
+.dm-story { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 36px 40px; transition: opacity .2s ease; }
+.dm-story.swap { opacity: 0; }
+.dm-slogo { height: 34px; width: auto; max-width: 200px; object-fit: contain; }
+.dm-sname { font-weight: 500; font-size: 20px; color: var(--navy); }
+.dm-quote { margin: 0; font-size: clamp(18px, 1.4vw, 22px); line-height: 1.45; letter-spacing: -.01em; color: var(--navy); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.dm-read { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--blue); }
+.dm-read svg { width: 11px; height: 11px; transition: translate .25s var(--ease-out); }
+.dm-read:hover svg { translate: 2px -2px; }
+
+/* ---------- foot: logo + industries ticker ---------- */
+.dm-foot { display: flex; align-items: center; border-top: 1px solid var(--rule); background: var(--cream); }
+.dm-foot-logo { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 0 22px; height: 100%; border-right: 1px solid var(--rule); }
+.dm-foot .ticker { flex: 1; min-width: 0; border-top: 0 !important; }
+
+@media (max-width: 1000px) {
+  .dm { grid-template-columns: 1fr; gap: 24px; }
+  .dm-left { padding: 32px 0 16px; }
+  .dm-media { min-height: 280px; flex: none; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 640px) {
+  .dm-s2 .cta-fields { grid-template-columns: 1fr; }
+  .dm-story { padding: 24px; }
+  .dm-foot-logo { display: none; }
+}

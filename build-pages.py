@@ -20,6 +20,7 @@ footer = block(r'<footer class="site-ft[^"]*">', r"</footer>")
 footer = footer.replace("https://www.avoca.ai/blog", "blog.html")  # the Newsroom is built here now
 footer = footer.replace("https://www.avoca.ai/try-avoca", "talk.html")  # Talk to our AI is built here now
 footer = footer.replace("https://www.avoca.ai/media", "podcast.html")  # the podcast page is built here now
+footer = footer.replace("https://www.avoca.ai/demo", "demo.html")  # Book a Demo is built here now
 top = f'''<body class="cms">
   <section class="hero hero-slim" aria-label="Avoca">
     <div class="banner banner-blue">
@@ -267,3 +268,55 @@ podcast = phead.replace("{TITLE}", "Trade Secrets: From the Ground Up | Avoca Po
 """ + ptail
 open("podcast.html", "w").write(podcast.replace("{V}", V))
 print("built podcast.html")
+
+# ---------------- Demo (Book a Demo): standalone like the Figma (logo, no nav/footer), industries ticker at the foot ----------------
+# reuses: the closing CTA's step-2 fields (single source: index.html), the customer logos, the industries ticker, customer stories (data/customers.js)
+dm_fields = re.search(r'<div class="cta-fields">.*?</div>(?=\s*<button)', cta, re.S).group(0)
+DM_LOGOS = [("l-apex.svg", "Apex Service Partners"), ("l-windownation.svg", "Window Nation"), ("l-granite.svg", "Granite Comfort"), ("l-genzryan.svg", "Genz-Ryan")]
+MAIL = '<svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 1.8L10 8.6l8.5-6.8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'
+dhead = head.replace("</head>", '  <link rel="stylesheet" href="demo.css?v={V}" />\n</head>')
+demo = dhead.replace("{TITLE}", "Book a Demo | Avoca") + "\n" + f"""<body class="cms dm-body">
+  <main class="dm" id="demoPage">
+    <section class="dm-left">
+      <div class="dm-copy">
+        <a class="dm-logo" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon.svg" width="30" height="30" alt=""><img src="assets/logo-wordmark.svg" width="81" height="16" alt=""></a>
+        <h1>Capture every lead.<br>Win every customer.</h1>
+        <p class="dm-sub">See in 30 minutes how Avoca's AI can answer every call, fill every board and grow your revenue.</p>
+        <div class="dm-rule"><i></i><span id="dmTitle">Get a personalized demo</span><i></i></div>
+        <div class="dm-form" id="dmForm" data-step="1">
+          <form class="dm-s1" id="dmStep1" novalidate>
+            <label class="dm-email"><input type="email" placeholder="Work Email" aria-label="Work email" autocomplete="email">{MAIL}</label>
+            <p class="dm-err" hidden>Add in your work email.</p>
+            <button type="submit" class="btn" data-variant="square-fill" data-tone="navy" data-size="lg">Book a Demo</button>
+          </form>
+          <form class="dm-s2 cta-form" id="dmStep2" hidden novalidate>
+            {dm_fields}
+            <button type="submit" class="btn" data-variant="square-fill" data-tone="navy" data-size="lg">Book a Demo</button>
+          </form>
+          <p class="dm-done" hidden>Thanks, we'll be in touch shortly to set up your demo.</p>
+        </div>
+        <div class="dm-trust">
+          <p>Trusted by 1,000+ service businesses</p>
+          <div class="dm-logos">{"".join(f'<img src="assets/{f}" alt="{a}" loading="lazy">' for f, a in DM_LOGOS)}</div>
+        </div>
+      </div>
+    </section>
+    <section class="dm-right" aria-label="Customer stories">
+      <div class="dm-card">
+        <div class="dm-media" id="dmMedia"></div>
+        <div class="dm-story" id="dmStory" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="dm-foot">
+    <a class="dm-foot-logo" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon.svg" width="22" height="22" alt=""><img src="assets/logo-wordmark.svg" width="60" height="12" alt=""></a>
+{ticker}
+  </footer>
+  <script src="btn.js?v=1"></script>
+  <script src="data/customers.js?v={{V}}"></script>
+  <script src="demo.js?v={{V}}"></script>
+</body>
+</html>
+"""
+open("demo.html", "w").write(demo.replace("{V}", V).replace("{{V}}", V))
+print("built demo.html")
