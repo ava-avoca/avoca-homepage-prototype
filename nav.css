@@ -413,13 +413,25 @@ body .nav.open .nav-login:hover { background-color: rgba(13, 32, 79, .06); borde
 /* Explore > Connect: a small icon after each link */
 /* Nav CTA: parchment button, goes to #F8F6F2 on hover (no shadow); nav buttons medium */
 body .nav .nav-demo { background: var(--cream) !important; }
+body .nav .nav-demo { color: var(--navy) !important; } /* always parchment, so always navy text (the open state still asked for white) */
 body .nav .nav-demo:hover, body .nav .nav-demo:focus-visible,
 body .nav.open .nav-demo:hover, body .nav.open .nav-demo:focus-visible,
 body[data-era="new"] .nav.float .nav-demo:hover, body[data-era="new"] .nav.float .nav-demo:focus-visible { box-shadow: none; background: #F8F6F2 !important; }
 body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
 
-/* Explore > Connect: same rows as Who We Serve > Agents for all sizes (icon box on the left, 21px title, blue box on hover) */
-#np-explore .np-sub .np-small { gap: 18px; padding-top: 0; }
-#np-explore .np-sub .np-small .np-link { font-size: 21px; line-height: 24px; letter-spacing: -.02em; }
-#np-explore .np-sub .np-small .np-ibox { width: 26px; height: 24px; margin: 0 12px 0 -4px; }
-#np-explore .np-sub .np-small .np-ico { width: 18px; height: 18px; }
+
+/* ---------- open / close as one motion (Dec 2026): the panel fades in and the bar's colours crossfade with it ----------
+   Replaces the old blink (bar items faded to invisible, colours snapped, faded back) that read as a glitch on hover. */
+.nav { --nav-swap: .3s; --nav-swap-ease: cubic-bezier(.33, 1, .68, 1); }
+.nav.open .nav-bar > *, .nav.was-open:not(.open) .nav-bar > * { animation: none; }
+.nav.inking .nav-bar, .nav.inking .nav-bar *, .nav.inking .brand-set img {
+  transition-duration: var(--nav-swap) !important; transition-delay: 0s !important; transition-timing-function: var(--nav-swap-ease) !important;
+}
+/* logo: a filter can't tween cream to navy without a coloured midpoint, so a navy copy (added by nav.js) crossfades instead */
+.nav .brand-set { transition: opacity var(--nav-swap) var(--nav-swap-ease); }
+.nav .brand-ink { opacity: 0; pointer-events: none; }
+.nav .brand-ink img { filter: brightness(0) invert(10%) sepia(40%) saturate(3600%) hue-rotate(213deg) brightness(.85) !important; }
+.nav.open .brand-ink { opacity: 1; }
+.nav.open .brand-set:not(.brand-ink) { opacity: 0; }
+.nav.inking.open .brand-set:not(.brand-ink) img { transition: filter 0s var(--nav-swap) !important; } /* hidden by then */
+.nav.inking:not(.open) .brand-set:not(.brand-ink) img { transition: none !important; }            /* back to cream before it shows */

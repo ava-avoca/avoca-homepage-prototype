@@ -210,3 +210,12 @@
   }
   addEventListener("scroll", update, { passive: true });
 })();
+
+// navy copy of the logo for the open state; nav.css crossfades it with the bar's own logo
+(() => {
+  const set = document.querySelector(".nav .brand-set");
+  if (!set || set.parentElement.querySelector(".brand-ink")) return;
+  const ink = set.cloneNode(true);
+  ink.classList.add("brand-ink"); ink.setAttribute("aria-hidden", "true");
+  set.after(ink);
+})();
