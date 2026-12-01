@@ -193,8 +193,8 @@
       <div class="cs-stick">
         ${toc.length ? `<nav class="cs-toc" aria-label="On this page">${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</nav>` : ""}
         <div class="cs-form" id="csForm">
-          <form class="cs-f1" novalidate><label class="cta-f cs-email"><input type="email" placeholder="Work Email" autocomplete="email"></label><p class="cs-err" hidden>Add in your work email.</p><button type="submit" class="btn" data-variant="square">Book a Demo</button></form>
-          <form class="cs-f2" hidden novalidate><div class="cs-fields">${(document.querySelector("#ctaStep2 .cta-fields") || {}).innerHTML || ""}</div><button type="submit" class="btn" data-variant="square">Book a Demo</button></form>
+          <form class="cs-f1" novalidate><label class="cta-f cs-email"><input type="email" placeholder="Work Email" autocomplete="email"></label><p class="cs-err" hidden>Add in your work email.</p><button type="submit" class="btn" data-variant="arrow" data-tone="navy">Book a Demo</button></form>
+          <form class="cs-f2" hidden novalidate><div class="cs-fields">${(document.querySelector("#ctaStep2 .cta-fields") || {}).innerHTML || ""}</div><button type="submit" class="btn" data-variant="arrow" data-tone="navy">Book a Demo</button></form>
           <p class="cs-done" hidden>Thanks, we’ll be in touch shortly.</p>
         </div>
       </div>`;

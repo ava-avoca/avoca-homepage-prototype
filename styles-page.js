@@ -152,7 +152,7 @@
       `<span class="sg-mo">${curve(live(t.name))}<span class="sg-track"><i style="transition-timing-function:var(${t.name})"></i></span></span><span class="sg-cap">${meta(t, esc(live(t.name).replace("cubic-bezier", "")))}</span>`)).join("")}</div>`;
   }
   function compCanvas() {
-    const VARIANTS = [["stripes", "Stripes", "Three bars grow in from the left edge; the label steps aside."], ["square", "Square", "Nothing at rest; an arrow tile grows out of the left edge."],
+    const VARIANTS = [["arrow", "Arrow (default)", "An up-right arrow appears after the label; light buttons dip, dark buttons brighten."], ["stripes", "Stripes", "Three bars grow in from the left edge; the label steps aside."], ["square", "Square", "Nothing at rest; an arrow tile grows out of the left edge."],
       ["square-fill", "Square, then fill", "The tile pops at the left, then keeps going: its colour carries on across the whole button."],
       ["pixel", "Pixel wipe", "The fill sweeps across with a staircase-of-squares edge, led by a light-blue step."]];
     const btn = (v, tone, label, size) => `<a class="btn" href="#" data-variant="${v}" data-tone="${tone}"${size ? ` data-size="${size}"` : ""} onclick="return false"><span class="btn-label">${label}</span></a>`;

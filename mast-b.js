@@ -8,7 +8,7 @@
   const f = document.createElement("form");
   f.className = "mast-email"; f.noValidate = true;
   f.innerHTML = `<input type="email" placeholder="Work Email" aria-label="Work email" autocomplete="email">
-    <button type="submit" class="btn" data-variant="square-fill" data-tone="blue">Book a Demo</button>
+    <button type="submit" class="btn" data-variant="arrow" data-tone="blue">Book a Demo</button>
     <p class="mast-err" hidden>Add in your work email.</p>`;
   side.appendChild(f);
   const input = f.querySelector("input");

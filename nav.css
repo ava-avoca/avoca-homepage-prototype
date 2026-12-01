@@ -416,7 +416,7 @@ body .nav .nav-demo { background: var(--cream) !important; }
 body .nav .nav-demo { color: var(--navy) !important; } /* always parchment, so always navy text (the open state still asked for white) */
 body .nav .nav-demo:hover, body .nav .nav-demo:focus-visible,
 body .nav.open .nav-demo:hover, body .nav.open .nav-demo:focus-visible,
-body[data-era="new"] .nav.float .nav-demo:hover, body[data-era="new"] .nav.float .nav-demo:focus-visible { box-shadow: none; background: #F8F6F2 !important; }
+body[data-era="new"] .nav.float .nav-demo:hover, body[data-era="new"] .nav.float .nav-demo:focus-visible { box-shadow: none; background: var(--cream) !important; } /* hover = arrow + a slight dip (buttons.css) */
 body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
 
 

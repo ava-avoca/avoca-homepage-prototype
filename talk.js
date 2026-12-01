@@ -35,7 +35,7 @@
         <div class="tk-vbody">
           <h2>${esc(v.name)}</h2><p>${esc(v.blurb)}</p>
           <button type="button" class="tk-play"${v.audio ? "" : " disabled"}><span class="tk-pi">${PLAY}</span>Listen to ${esc(v.name)}</button>
-          <button type="button" class="btn tk-go" data-variant="square-fill" data-tone="navy" data-size="lg">Select Voice</button>
+          <button type="button" class="btn tk-go" data-variant="arrow" data-tone="navy" data-size="lg">Select Voice</button>
         </div>
       </article>
       ${n > 2 ? side(1) : ""}
@@ -56,7 +56,7 @@
       <div class="tk-fhead"><span class="tk-mini"><img src="${img(v.img, 120)}" alt=""></span><div><b>${esc(v.name)} will call you</b><span>Tell us where to reach you.</span></div></div>
       <form novalidate><div class="tk-fields">${f}</div>
         <p class="tk-err" hidden></p>
-        <div class="tk-actions"><button type="button" class="tk-back">Back</button><button type="submit" class="btn" data-variant="square-fill" data-tone="navy" data-size="lg">Call Me</button></div>
+        <div class="tk-actions"><button type="button" class="tk-back">Back</button><button type="submit" class="btn" data-variant="arrow" data-tone="navy" data-size="lg">Call Me</button></div>
       </form>
     </article>`;
   }

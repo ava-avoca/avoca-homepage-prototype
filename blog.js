@@ -93,7 +93,7 @@
   // key-topic CTA: AI posts invite a call with the AI, everything else goes to the demo form at the foot of the page
   const CTA = { AI: ["Talk to our AI", "https://www.avoca.ai/try-avoca"] };
   const [ctaTxt, ctaHref] = CTA[p.topic] || ["Book a Demo", "#ctaForm"];
-  document.getElementById("bpCta").innerHTML = `<a class="btn" data-variant="square" data-tone="blue" href="${ctaHref}">${ctaTxt}</a>`;
+  document.getElementById("bpCta").innerHTML = `<a class="btn" data-variant="arrow" data-tone="blue" href="${ctaHref}">${ctaTxt}</a>`;
   const lead = document.getElementById("bpLead");
   if (p.img) lead.innerHTML = `<img src="${img(p.img, 1600)}" alt="" width="${p.imgW || 1600}" height="${p.imgH || 900}">`; else lead.remove();
   const art = document.getElementById("csBody");
@@ -106,7 +106,7 @@
     au.innerHTML = `<p class="bp-eb">Written by</p>` + p.authors.map((a) => `<div class="bp-author">
         ${a.headshot ? `<img src="${img(a.headshot, 160)}" alt="">` : `<span class="bp-ph" aria-hidden="true">${esc(a.name[0])}</span>`}
         <div class="bp-au-txt"><b>${esc(a.name)}</b><span>${esc(a.role)}</span>${a.linkedin ? `<a class="bp-li" href="${esc(a.linkedin)}" target="_blank" rel="noopener" aria-label="${esc(a.name)} on LinkedIn">${LI}</a>` : ""}</div>
-        ${a.slug ? `<a class="btn" data-variant="square" data-tone="blue" data-size="sm" href="blog.html?author=${encodeURIComponent(a.slug)}">More from ${esc(a.name.split(" ")[0])}</a>` : ""}
+        ${a.slug ? `<a class="btn" data-variant="arrow" data-tone="blue" data-size="sm" href="blog.html?author=${encodeURIComponent(a.slug)}">More from ${esc(a.name.split(" ")[0])}</a>` : ""}
       </div>`).join("");
   } else au.remove();
 
@@ -119,7 +119,7 @@
       <form class="cs-form bp-sub" novalidate>
         <label class="cta-f cs-email"><input type="email" placeholder="Work Email" aria-label="Work email" autocomplete="email"></label>
         <p class="cs-err" hidden>Add in your work email.</p>
-        <button type="submit" class="btn" data-variant="square" data-tone="navy">Subscribe</button>
+        <button type="submit" class="btn" data-variant="arrow" data-tone="navy">Subscribe</button>
         <p class="cs-done" hidden>You're subscribed. New posts land in your inbox.</p>
       </form>
     </div>`;
