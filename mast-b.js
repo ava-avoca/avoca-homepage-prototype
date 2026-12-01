@@ -8,7 +8,7 @@
   const f = document.createElement("form");
   f.className = "mast-email"; f.noValidate = true;
   f.innerHTML = `<input type="email" placeholder="Work Email" aria-label="Work email" autocomplete="email">
-    <button type="submit" class="btn" data-variant="pixel" data-tone="blue"><span class="btn-label">Book a Demo<svg class="mast-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h10.5M9 3.8L13.2 8 9 12.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></button>
+    <button type="submit" class="btn" data-variant="square-fill" data-tone="blue">Book a Demo</button>
     <p class="mast-err" hidden>Add in your work email.</p>`;
   side.appendChild(f);
   const input = f.querySelector("input");
