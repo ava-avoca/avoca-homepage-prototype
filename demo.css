@@ -3,6 +3,9 @@
 body.dm-body { min-height: 100vh; display: flex; flex-direction: column; }
 .dm { flex: 1; display: grid; grid-template-columns: 1fr minmax(0, 44%); gap: 48px; width: min(1600px, calc(100% - 48px)); margin: 0 auto; padding: 24px 0 32px; }
 
+/* lighter parchment for the email field and the stories card */
+.dm { --dm-light: color-mix(in srgb, var(--cream) 35%, var(--white)); }
+
 /* ---------- left: copy + form ---------- */
 .dm-left { display: grid; place-items: center; padding: 48px 0; }
 .dm-copy { width: min(540px, 100%); display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -16,7 +19,7 @@ body.dm-body { min-height: 100vh; display: flex; flex-direction: column; }
 .dm-s1, .dm-s2 { display: grid; gap: 10px; }
 .dm-email { position: relative; display: block; }
 .dm-email input { all: unset; box-sizing: border-box; width: 100%; height: 60px; padding: 0 52px 0 20px; font: 500 17px/1 var(--font-sans); color: var(--navy);
-  background: var(--cream-2); border-bottom: 2px solid color-mix(in srgb, var(--navy) 25%, transparent); transition: border-color .2s; }
+  background: var(--dm-light); border-bottom: 2px solid color-mix(in srgb, var(--navy) 25%, transparent); transition: border-color .2s; }
 .dm-email input::placeholder { color: var(--navy); opacity: .85; }
 .dm-email input:focus { border-color: var(--navy); }
 .dm-email svg { position: absolute; right: 20px; top: 50%; width: 18px; height: 15px; margin-top: -7px; color: var(--navy); pointer-events: none; }
@@ -39,7 +42,7 @@ body.dm-body { min-height: 100vh; display: flex; flex-direction: column; }
 
 /* ---------- right: stories ---------- */
 .dm-right { position: relative; display: flex; }
-.dm-card { flex: 1; display: flex; flex-direction: column; border: 1px solid var(--navy); background: var(--cream-2); box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--navy); }
+.dm-card { flex: 1; display: flex; flex-direction: column; border: 1px solid var(--navy); background: var(--dm-light); box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--navy); }
 .dm-media { position: relative; flex: 1.5; min-height: 320px; overflow: hidden; background: var(--tile); border-bottom: 1px solid var(--navy); }
 .dm-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
 .dm-slide.on { opacity: 1; }
@@ -52,7 +55,7 @@ body.dm-body { min-height: 100vh; display: flex; flex-direction: column; }
 .dm-dots button[aria-selected="true"] { width: 18px; background: var(--cream); }
 .dm-story { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 36px 40px; transition: opacity .2s ease; }
 .dm-story.swap { opacity: 0; }
-.dm-slogo { height: 34px; width: auto; max-width: 200px; object-fit: contain; }
+.dm-slogo { height: 34px; width: auto; max-width: 200px; object-fit: contain; filter: brightness(0) invert(10%) sepia(40%) saturate(3600%) hue-rotate(213deg) brightness(.85); } /* one navy mark: some logos are white and vanished on the light card */
 .dm-sname { font-weight: 500; font-size: 20px; color: var(--navy); }
 .dm-quote { margin: 0; font-size: clamp(18px, 1.4vw, 22px); line-height: 1.45; letter-spacing: -.01em; color: var(--navy); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .dm-read { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--blue); }
