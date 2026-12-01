@@ -801,7 +801,7 @@ body > .dd-list { display: block; }
 .cta-seg i { min-width: 0 !important; }
 .cta h2 { margin-bottom: 30px; }
 .cta-steps .cta-sub { margin-bottom: 44px; }
-.cta-step1 { gap: 18px; }
+.cta-step1 { gap: 8px; }
 .cta-step2 .cta-fields { gap: 14px; }
 .cta-step2 { gap: 20px; }
 /* brand stripes draw in left → right when scrolled into view (stripes.js adds .in) */
