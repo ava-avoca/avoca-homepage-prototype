@@ -167,3 +167,8 @@ body .ab-toggle.ab-ind { display: flex !important; bottom: 16px !important; }
 /* industry tags: a square blue arrow button slides out beside the tag on hover */
 .ib-card.tag::after { content: ""; position: absolute; left: calc(100% + 4px); top: 0; bottom: 0; aspect-ratio: 1 / 1; background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 9L9 3M4 3h5v5' fill='none' stroke='%23fff' stroke-width='1.3'/%3E%3C/svg%3E") center / 12px 12px no-repeat; opacity: 0; translate: -6px 0; transition: opacity .3s ease, translate .45s var(--ease-out); }
 .ib-tile:hover .ib-card.tag::after, .ib-tile:focus-visible .ib-card.tag::after { opacity: 1; translate: 0 0; }
+
+/* industry tags stay still on hover: the generic card rule nudges a card's direct svg (meant for the old arrow),
+   which caught the tag's industry icon; the arrow square now fades in place instead of sliding out */
+.ib-card.tag > svg, .ib-tile:hover .ib-card.tag > svg { translate: none; transition: none; }
+.ib-card.tag::after, .ib-tile:hover .ib-card.tag::after, .ib-tile:focus-visible .ib-card.tag::after { translate: none; }
