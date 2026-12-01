@@ -139,7 +139,7 @@
 .cp-pick-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .cp-mark { width: 22px; height: 22px; display: inline-grid; place-items: center; font-size: 12px; font-weight: 600; background: var(--navy); color: var(--cream); }
 .cp-menu { position: absolute; z-index: 20; left: -8px; top: calc(100% + 14px); margin: 0; padding: 12px; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(180px, 1fr)); gap: 2px 8px;
-  background: var(--cream-2); border: 1px solid var(--navy); box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--navy); animation: cpMenu .2s var(--ease-out); }
+  background: var(--cream-2); border: 1px solid var(--navy); animation: cpMenu .2s var(--ease-out); }
 .cp-menu[hidden] { display: none; }
 @keyframes cpMenu { from { opacity: 0; translate: 0 -6px; } }
 .cp-menu a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; font-size: 16px; color: var(--navy); }

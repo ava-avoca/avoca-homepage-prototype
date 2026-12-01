@@ -44,6 +44,7 @@ tail = f'''
   <script src="customers.js?v={{V}}"></script>
   <script src="listen.js?v={{V}}"></script>
   <script src="cta-form.js"></script>
+  <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="mobile.js?v=36"></script>
   <script src="devgrid.js?v=5"></script>
@@ -346,6 +347,7 @@ ctail = f"""
   <script src="btn.js?v=1"></script>
   <script src="nav.js?v=1794969010"></script>
   <script src="cta-form.js"></script>
+  <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="mobile.js?v=36"></script>
 </body>
