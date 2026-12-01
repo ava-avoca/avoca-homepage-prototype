@@ -17,6 +17,7 @@ mmenu = block(r'<div class="m-menu" id="mMenu"', r"^  </div>")
 ticker = block(r'<div class="ticker st-ticker"', r"^    </div>")
 cta = block(r'<section class="cta"', r"^  </section>")
 footer = block(r'<footer class="site-ft[^"]*">', r"</footer>")
+footer = footer.replace("https://www.avoca.ai/blog", "blog.html")  # the Newsroom is built here now
 top = f'''<body class="cms">
   <section class="hero hero-slim" aria-label="Avoca">
     <div class="banner banner-blue">
@@ -109,3 +110,71 @@ open("styles.html", "w").write(guide.replace("{V}", V))
 open("customers.html", "w").write(home.replace("{V}", V))
 open("customer.html", "w").write(story.replace("{V}", V))
 print("built customers.html, customer.html, styles.html")
+
+# ---------------- Blog (Newsroom): index + post, same chrome as Customers ----------------
+# data/blog.js comes from fetch-blog.py + extract-blog.py; blog.js renders both pages.
+FRAME = '<div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>'
+bhead = head.replace("</head>", '  <link rel="stylesheet" href="blog.css?v={V}" />\n</head>')
+btail = tail.replace('  <script src="data/customers.js?v={V}"></script>\n  <script src="customers.js?v={V}"></script>\n',
+                     '  <script src="data/blog.js?v={V}"></script>\n  <script src="customers.js?v={V}"></script>\n  <script src="blog.js?v={V}"></script>\n')
+assert btail != tail, "blog: script swap did not apply"
+trades = f"""    <section class="ch-trades bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap ch-trades-in">
+        <div><h2 class="ch-h2">Built for every trade</h2><p>See how Avoca powers teams across the home services industry.</p></div>
+        <div class="ch-trade-list" id="chTrades"></div>
+      </div>
+    </section>"""
+SEARCH_ICO = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.4 10.4L14 14" stroke="currentColor" stroke-width="1.3"/></svg>'
+blog_home = bhead.replace("{TITLE}", "Newsroom | Avoca") + "\n" + top + f"""
+  <main class="blog-home" id="blogHome">
+    <section class="bl-hero bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap">
+        <header class="bl-head"><h1>Avoca Newsroom</h1><p>AI strategy, product updates and stories from the field.</p></header>
+        <div id="blFeature"></div>
+      </div>
+    </section>
+    <section class="bl-list bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap">
+        <div class="bl-bar">
+          <label class="bl-search">{SEARCH_ICO}<input type="search" id="blSearch" placeholder="Search" aria-label="Search articles" autocomplete="off"></label>
+          <div class="bl-topics" id="blTopics" role="group" aria-label="Filter by topic"></div>
+        </div>
+        <p class="bl-empty" id="blEmpty" hidden>No articles match that yet. Try another topic or search.</p>
+        <div class="bl-grid" id="blGrid"></div>
+        <div class="bl-more" id="blMoreWrap"><button type="button" class="btn" data-variant="square" data-tone="navy" id="blMore">Load more</button></div>
+      </div>
+    </section>
+{trades}
+  </main>
+""" + btail
+blog_post = bhead.replace("{TITLE}", "Article | Avoca") + "\n" + top + f"""
+  <main class="cms-story blog-post" id="blogPost">
+    <section class="cs-top">
+      <div class="cms-wrap cs-layout">
+        <aside class="cs-side" id="csSide"></aside>
+        <div class="cs-main">
+          <header class="bp-head">
+            <h1 class="cs-title" id="csTitle"></h1>
+            <p class="bp-dek" id="bpDek"></p>
+            <dl class="bp-meta" id="bpMeta"></dl>
+            <div class="bp-actions"><div id="lsSlot"></div><span id="bpCta"></span></div>
+          </header>
+          <div class="cs-rule" aria-hidden="true"><i></i><i></i></div>
+          <figure class="bp-fig bp-lead" id="bpLead"></figure>
+          <article class="cs-body bp-body" id="csBody"></article>
+          <section class="bp-authors" id="bpAuthors" aria-label="Written by"></section>
+        </div>
+      </div>
+    </section>
+    <section class="cs-more bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap"><h2 class="ch-h2">Related articles</h2><div class="mc-tags" id="bpTags" role="group" aria-label="Matching on"></div><p class="mc-empty" id="bpEmpty" hidden>The latest from the newsroom.</p><div class="bl-grid bl-related mc-grid" id="bpRelated"></div></div>
+    </section>
+  </main>
+""" + btail
+open("blog.html", "w").write(blog_home.replace("{V}", V))
+open("blog-post.html", "w").write(blog_post.replace("{V}", V))
+print("built blog.html, blog-post.html")

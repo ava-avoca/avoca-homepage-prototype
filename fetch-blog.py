@@ -5,7 +5,7 @@ import json, urllib.parse, urllib.request
 Q = '''*[_type=="blogPost" && defined(thumbnail) && seoOnly != true && isPodcast != true] | order(publishedDate desc){
  _id,title,"slug":slug.current,excerpt,featured,publishedDate,primaryCategory,tags,
  "img":thumbnail.asset->url,"imgDim":thumbnail.asset->metadata.dimensions{width,height},
- "authors":authors[]->{fullName,role,"slug":slug.current,"headshot":headshot.asset->url},
+ "authors":authors[]->{fullName,role,linkedin,"slug":slug.current,"headshot":headshot.asset->url},
  body, youtubeId,
  "readingTimeMinutes": select(defined(body) && length(pt::text(body)) > 0 => round(length(pt::text(body)) / 1000.0 + 0.5), null)
 }'''

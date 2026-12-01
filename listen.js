@@ -59,7 +59,7 @@
   bar.className = "ls-bar vx-bar";
   bar.innerHTML = `<button type="button" class="ls-play" aria-label="Listen to this article">${PLAY}</button>
     <div class="ls-txt"><b>Listen to this article</b><button type="button" class="vx-chip" aria-haspopup="dialog">${orb(cur, "sm")}<span class="vx-name"></span>${CHEV}</button></div>`;
-  body.before(bar);
+  const slot = document.getElementById("lsSlot"); if (slot) slot.appendChild(bar); else body.before(bar);
 
   // ---------- picker (modal) ----------
   const scrim = document.createElement("div");

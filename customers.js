@@ -75,8 +75,12 @@
     };
     fEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) draw(b.dataset.p); });
     draw("All");
+  }
+
+  // trades list: customers home and blog home
+  {
     const TRADES = [["HVAC", "Heating, cooling and air quality"], ["Pest Control", "Recurring service and one-off treatments"], ["Plumbing", "Repairs, installs and emergencies"], ["Garage Door", "Repairs, installs and new builds"], ["Electrical", "Wiring, panels and generators"], ["Energy & Fuel", "Heating oil, propane and delivery"]];
-    document.getElementById("chTrades").innerHTML = TRADES.map(([t, d]) => `<a href="#" class="ch-trade"><b>${t}</b><span>${d}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>`).join("");
+    const trEl = document.getElementById("chTrades"); if (trEl) trEl.innerHTML = TRADES.map(([t, d]) => `<a href="#" class="ch-trade"><b>${t}</b><span>${d}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>`).join("");
   }
 
   // ---------------- CMS story ----------------
@@ -189,8 +193,8 @@
       <div class="cs-stick">
         ${toc.length ? `<nav class="cs-toc" aria-label="On this page">${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</nav>` : ""}
         <div class="cs-form" id="csForm">
-          <form class="cs-f1" novalidate><label class="cta-f cs-email"><input type="email" placeholder="Work Email" autocomplete="email"></label><p class="cs-err" hidden>Add in your work email.</p><button type="submit" class="btn" data-variant="stripes">Book a Demo</button></form>
-          <form class="cs-f2" hidden novalidate><div class="cs-fields">${(document.querySelector("#ctaStep2 .cta-fields") || {}).innerHTML || ""}</div><button type="submit" class="btn" data-variant="stripes">Book a Demo</button></form>
+          <form class="cs-f1" novalidate><label class="cta-f cs-email"><input type="email" placeholder="Work Email" autocomplete="email"></label><p class="cs-err" hidden>Add in your work email.</p><button type="submit" class="btn" data-variant="square">Book a Demo</button></form>
+          <form class="cs-f2" hidden novalidate><div class="cs-fields">${(document.querySelector("#ctaStep2 .cta-fields") || {}).innerHTML || ""}</div><button type="submit" class="btn" data-variant="square">Book a Demo</button></form>
           <p class="cs-done" hidden>Thanks, we’ll be in touch shortly.</p>
         </div>
       </div>`;
