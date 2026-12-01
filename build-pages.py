@@ -52,7 +52,7 @@ tail = f'''
   <script src="cta-form.js"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
-  <script src="footer-mark.js?v=2"></script>
+  <script src="footer-mark.js?v=3"></script>
   <script src="mobile.js?v=36"></script>
   <script src="devgrid.js?v=5"></script>
   <script src="tokens-model.js?v=2"></script>
@@ -204,7 +204,7 @@ ttail = f"""
   <script src="data/talk.js?v={{V}}"></script>
   <script src="talk.js?v={{V}}"></script>
   <script src="stripes.js"></script>
-  <script src="footer-mark.js?v=2"></script>
+  <script src="footer-mark.js?v=3"></script>
   <script src="mobile.js?v=36"></script>
 </body>
 </html>
@@ -244,7 +244,7 @@ ptail = f"""
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="data/podcast.js?v={{V}}"></script>
   <script src="podcast.js?v={{V}}"></script>
-  <script src="footer-mark.js?v=2"></script>
+  <script src="footer-mark.js?v=3"></script>
 </body>
 </html>
 """
@@ -367,7 +367,7 @@ ctail = f"""
   <script src="cta-form.js"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
-  <script src="footer-mark.js?v=2"></script>
+  <script src="footer-mark.js?v=3"></script>
   <script src="mobile.js?v=36"></script>
 </body>
 </html>
