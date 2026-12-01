@@ -95,7 +95,7 @@ story = head.replace("{TITLE}", "Customer story | Avoca") + "\n" + top + '''
     </section>
   </main>
 ''' + tail
-guide = head.replace("{TITLE}", "Styles | Avoca").replace("</head>", '  <link rel="stylesheet" href="styles-page.css?v={V}" />\n</head>') + "\n" + '<body class="cms sg-body">\n' + '''
+guide = head.replace("{TITLE}", "Styles | Avoca").replace("</head>", '  <link rel="stylesheet" href="buttons.css?v={V}" />\n  <link rel="stylesheet" href="styles-page.css?v={V}" />\n</head>') + "\n" + '<body class="cms sg-body">\n' + '''
   <main class="sg-page"><div class="sg-app" id="sgRoot"></div></main>
 ''' + '''
   <script src="tokens-model.js?v={V}"></script>

@@ -152,7 +152,16 @@
       `<span class="sg-mo">${curve(live(t.name))}<span class="sg-track"><i style="transition-timing-function:var(${t.name})"></i></span></span><span class="sg-cap">${meta(t, esc(live(t.name).replace("cubic-bezier", "")))}</span>`)).join("")}</div>`;
   }
   function compCanvas() {
-    return `<div class="sg-sec">Components · built from the variables</div><div class="sg-comps">
+    const VARIANTS = [["stripes", "Stripes", "Three bars grow in from the left edge; the label steps aside."], ["square", "Square", "A small square grows into an arrow tile."],
+      ["frame", "Frame", "A hairline draws itself and four corner squares land."], ["wipe", "Wipe", "The fill sweeps across, led by a light and a deep blue edge."],
+      ["layers", "Layers", "The button lifts; three hard layers fan out behind it."]];
+    const btn = (v, tone, label, size) => `<a class="btn" href="#" data-variant="${v}" data-tone="${tone}"${size ? ` data-size="${size}"` : ""} onclick="return false"><span class="btn-label">${label}</span></a>`;
+    const buttons = `<div class="sg-sec">Buttons · hover or tab to play · <code>.btn[data-variant][data-tone][data-size]</code></div><div class="sg-comps">
+      ${VARIANTS.map(([v, name, how]) => `<div class="sg-c"><span class="sg-k">${name}</span><span class="sg-bt">${["cream", "navy", "blue"].map((t) => btn(v, t, "Book a Demo")).join("")}</span><span class="sg-how">${how}</span></div>`).join("")}
+      <div class="sg-c"><span class="sg-k">Sizes · sm / md / lg</span><span class="sg-bt">${["sm", "md", "lg"].map((z) => btn("stripes", "navy", z === "sm" ? "Small" : z === "md" ? "Medium" : "Large", z)).join("")}</span><span class="sg-how">One component, three heights; the motif scales with it.</span></div>
+      <div class="sg-c wide"><span class="sg-k">On dark ground</span><span class="sg-dark sg-bt" data-ground="dark">${VARIANTS.map(([v]) => btn(v, "cream", "Book a Demo")).join("")}</span></div></div>
+      <div class="sg-sec sg-sec2"></div>`;
+    return buttons + `<div class="sg-sec">Components · built from the variables</div><div class="sg-comps">
       <div class="sg-c"><span class="sg-k">Primary button</span><span class="sg-btn">Book a Demo</span></div>
       <div class="sg-c"><span class="sg-k">Navy button</span><span class="sg-btn navy">Book a Demo</span></div>
       <div class="sg-c"><span class="sg-k">Outline on navy</span><span class="sg-dark"><span class="sg-btn ghost">Log in</span></span></div>

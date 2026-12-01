@@ -1,0 +1,118 @@
+/* ================= Buttons. One component, three attributes:
+     <a class="btn" data-variant="stripes|square|frame|wipe|layers" data-tone="cream|navy|blue" data-size="sm|md|lg"><span class="btn-label">Book a Demo</span></a>
+   Everything is driven by the custom properties below (colours come from tokens.css), so a new variant/tone/size is a few lines, never a fork.
+   Motion language: hard-edged squares and lines that grow in; no blur, no glow. Hover == keyboard focus. ================= */
+.btn {
+  /* size (overridden by data-size) */
+  --btn-h: 44px; --btn-px: 28px; --btn-fs: 15px;
+  /* tone (overridden by data-tone) */
+  --btn-bg: var(--cream-2); --btn-fg: var(--navy); --btn-hover-bg: var(--navy); --btn-hover-fg: var(--cream);
+  /* motif colours: the ombre ladder, light -> brand -> deep */
+  --b1: var(--ombre-1); --b2: var(--blue); --b3: var(--ombre-3);
+  --btn-line: var(--navy);          /* frame lines + corner squares (flipped on dark grounds) */
+  --btn-sq-bg: var(--b2);           /* square tile (navy on the blue tone so it never vanishes) */
+  --btn-bar: 8px;                   /* stripes: width of each bar */
+  --btn-sq: calc(var(--btn-h) - 8px); /* square: size of the grown square */
+  --btn-shift: 14px;                /* how far the label makes room for the motif */
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: var(--btn-h); padding: 0 var(--btn-px); border: 0; border-radius: 0; margin: 0;
+  background: var(--btn-bg); color: var(--btn-fg);
+  font: 500 var(--btn-fs)/1 var(--font-sans); letter-spacing: -.01em; white-space: nowrap; text-decoration: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; user-select: none;
+  transition: background-color .35s var(--ease-out), color .3s ease, box-shadow .5s var(--ease-out), transform .5s var(--ease-out);
+}
+.btn::before, .btn::after { content: ""; position: absolute; pointer-events: none; }
+.btn-label { position: relative; z-index: 3; transition: transform .5s var(--ease-out), color .3s ease; }
+.btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.btn[aria-disabled="true"], .btn:disabled { opacity: .45; pointer-events: none; }
+
+/* ---------- sizes ---------- */
+.btn[data-size="sm"] { --btn-h: 36px; --btn-px: 20px; --btn-fs: 14px; --btn-bar: 6px; --btn-shift: 10px; }
+.btn[data-size="lg"] { --btn-h: 56px; --btn-px: 36px; --btn-fs: 17px; --btn-bar: 10px; --btn-shift: 18px; }
+
+/* ---------- tones ---------- */
+.btn[data-tone="navy"] { --btn-bg: var(--navy); --btn-fg: var(--cream); --btn-hover-bg: var(--blue); --btn-hover-fg: var(--cream); --btn-line: var(--navy); }
+.btn[data-tone="blue"] { --btn-bg: var(--blue); --btn-fg: var(--cream); --btn-hover-bg: var(--navy); --btn-hover-fg: var(--cream); --btn-line: var(--blue); --btn-sq-bg: var(--navy); }
+[data-ground="dark"] .btn { --btn-line: var(--cream); }
+[data-ground="dark"] .btn[data-tone="cream"] { --btn-hover-bg: var(--blue); --btn-hover-fg: var(--cream); --btn-sq-bg: var(--b2); }
+
+/* ================= 1. STRIPES — three bars grow in from the left edge, one after another; label steps aside ================= */
+.btn[data-variant="stripes"]::before {
+  left: 0; top: 0; bottom: 0; width: 0; z-index: 1;
+  background: linear-gradient(90deg, var(--b1) 0 var(--btn-bar), var(--b2) var(--btn-bar) calc(var(--btn-bar) * 2), var(--b3) calc(var(--btn-bar) * 2) calc(var(--btn-bar) * 3));
+  transition: width .55s var(--ease-out);
+}
+
+/* ================= 2. SQUARE — a small square at the edge grows into an arrow tile ================= */
+.btn[data-variant="square"]::before {
+  left: 4px; top: 50%; z-index: 1; width: 6px; height: 6px; margin-top: -3px; background: var(--btn-sq-bg);
+  transition: width .5s var(--ease-out), height .5s var(--ease-out), margin-top .5s var(--ease-out);
+}
+.btn[data-variant="square"]::after {
+  left: 4px; top: 50%; z-index: 2; width: var(--btn-sq); height: var(--btn-sq); margin-top: calc(var(--btn-sq) / -2);
+  background: var(--cream); opacity: 0; transform: translateX(-10px);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / 22px no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / 22px no-repeat;
+  transition: opacity .3s ease, transform .5s var(--ease-out);
+}
+.btn[data-variant="square"] { --btn-shift: calc(var(--btn-sq) / 2); }
+
+/* ================= 3. FRAME — a hairline rectangle draws itself and four corner squares land (the blueprint rails, on a button) ================= */
+.btn[data-variant="frame"]::after {
+  inset: -4px; z-index: 1; /* the line sits 4px outside the button, running through the centres of the corner squares */
+  background:
+    linear-gradient(var(--btn-line), var(--btn-line)) 0 0 / 0 1px no-repeat,
+    linear-gradient(var(--btn-line), var(--btn-line)) 100% 0 / 1px 0 no-repeat,
+    linear-gradient(var(--btn-line), var(--btn-line)) 100% 100% / 0 1px no-repeat,
+    linear-gradient(var(--btn-line), var(--btn-line)) 0 100% / 1px 0 no-repeat;
+  transition: background-size .55s var(--ease-out);
+}
+.btn[data-variant="frame"]::before {
+  inset: -8px; z-index: 1;
+  background:
+    linear-gradient(var(--btn-line), var(--btn-line)) 0 0 / 0 0 no-repeat,
+    linear-gradient(var(--btn-line), var(--btn-line)) 100% 0 / 0 0 no-repeat,
+    linear-gradient(var(--btn-line), var(--btn-line)) 100% 100% / 0 0 no-repeat,
+    linear-gradient(var(--btn-line), var(--btn-line)) 0 100% / 0 0 no-repeat;
+  transition: background-size .35s var(--ease-out) .12s;
+}
+
+/* ================= 4. WIPE — the fill sweeps across led by two coloured edges (light blue, deep blue) ================= */
+.btn[data-variant="wipe"] { overflow: hidden; }
+.btn[data-variant="wipe"]::after {
+  left: 0; top: 0; bottom: 0; width: 0; z-index: 1; background: var(--btn-hover-bg);
+  box-shadow: calc(var(--btn-h) * .22) 0 0 0 var(--b3), calc(var(--btn-h) * .44) 0 0 0 var(--b1);
+  transition: width .6s var(--ease-io);
+}
+
+/* ================= 5. LAYERS — the button lifts and three hard layers fan out behind it (the ombre ladder as a stepped shadow) ================= */
+.btn[data-variant="layers"] { box-shadow: 0 0 0 0 var(--b1), 0 0 0 0 var(--b2), 0 0 0 0 var(--b3); }
+
+/* ================= hover / keyboard focus (touch devices keep the flat state) ================= */
+@media (hover: hover) {
+  .btn[data-variant="stripes"]:is(:hover, :focus-visible)::before { width: calc(var(--btn-bar) * 3); }
+  .btn[data-variant="stripes"]:is(:hover, :focus-visible) .btn-label { transform: translateX(var(--btn-shift)); }
+
+  .btn[data-variant="square"]:is(:hover, :focus-visible)::before { width: var(--btn-sq); height: var(--btn-sq); margin-top: calc(var(--btn-sq) / -2); }
+  .btn[data-variant="square"]:is(:hover, :focus-visible)::after { opacity: 1; transform: none; }
+  .btn[data-variant="square"]:is(:hover, :focus-visible) .btn-label { transform: translateX(var(--btn-shift)); }
+
+  .btn[data-variant="frame"]:is(:hover, :focus-visible)::after {
+    background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%;
+  }
+  .btn[data-variant="frame"]:is(:hover, :focus-visible)::before { background-size: 8px 8px, 8px 8px, 8px 8px, 8px 8px; }
+
+  .btn[data-variant="wipe"]:is(:hover, :focus-visible)::after { width: calc(100% + var(--btn-h) * .44); }
+  .btn[data-variant="wipe"]:is(:hover, :focus-visible) .btn-label { color: var(--btn-hover-fg); transition-delay: .18s; }
+
+  .btn[data-variant="layers"]:is(:hover, :focus-visible) {
+    transform: translate(-6px, -6px);
+    box-shadow: 3px 3px 0 0 var(--b1), 6px 6px 0 0 var(--b2), 9px 9px 0 0 var(--b3);
+  }
+}
+.btn:active { transition-duration: .12s; }
+.btn[data-variant="layers"]:active { transform: translate(-3px, -3px); box-shadow: 1.5px 1.5px 0 0 var(--b1), 3px 3px 0 0 var(--b2), 4.5px 4.5px 0 0 var(--b3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn::before, .btn::after, .btn-label { transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
