@@ -215,3 +215,5 @@ img.cp-mark { display: block; flex: none; background: none; object-fit: contain;
 .cp-bq-who small { font-size: 12px; opacity: .7; align-self: start; }
 @media (max-width: 900px) { .cp-bento { grid-template-columns: 1fr; } .cp-bq { grid-column: 1; grid-row: auto; min-height: 560px; } .cp-bs { grid-template-columns: 1fr; } .cp-bs-img { aspect-ratio: 16 / 10; } }
 .cp-bq-img { object-position: 64% 30%; }
+/* no intro line: heading left, button right, bottoms aligned (space-between) */
+.cp-why-head.no-lede { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; }
