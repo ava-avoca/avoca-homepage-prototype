@@ -15,7 +15,7 @@
     "visual": "Product UI: Avoca dashboard"
   },
   "glance": {
-    "title": "Avoca vs Broccoli: where each one fits",
+    "title": "Where each one fits",
     "columns": ["", "Avoca", "Broccoli", "Choose based on"],
     "rows": [
       {"label": "Setup", "avoca": "Hands-on: our team sets it up with you.", "competitor": "Self-serve. They say live in 2 days to a week.", "choose": "Doing it yourself fast vs. a team that sets it up with you."},
