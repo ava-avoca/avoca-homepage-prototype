@@ -139,13 +139,13 @@
 .cp-pick-btn:hover, .cp-pick-btn[aria-expanded="true"] { background: var(--cream-2); }
 .cp-pick-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .cp-mark { width: 22px; height: 22px; display: inline-grid; place-items: center; font-size: 12px; font-weight: 600; background: var(--navy); color: var(--cream); }
-.cp-menu { position: absolute; z-index: 20; left: -8px; top: calc(100% + 14px); margin: 0; padding: 12px; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(180px, 1fr)); gap: 2px 8px;
+.cp-menu { position: absolute; z-index: 20; left: -8px; top: calc(100% + 14px); margin: 0; padding: 12px; list-style: none; display: grid; grid-template-columns: repeat(2, max-content); gap: 2px 8px;
   background: var(--cream-2); border: 1px solid var(--navy); animation: cpMenu .2s var(--ease-out); }
 .cp-menu[hidden] { display: none; }
 @keyframes cpMenu { from { opacity: 0; translate: 0 -6px; } }
 .cp-menu a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; font-size: 16px; color: var(--navy); }
 .cp-menu a:hover, .cp-menu a:focus-visible { background: color-mix(in srgb, var(--navy) 6%, var(--cream-2)); outline: none; }
-.cp-menu a[aria-current] .cp-mark { background: var(--blue); }
+.cp-menu a[aria-current] { background: color-mix(in srgb, var(--navy) 8%, var(--cream-2)); font-weight: 600; }
 @media (max-width: 640px) { .cp-menu { grid-template-columns: 1fr; min-width: 220px; } .cp-crumb { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .cp-menu { animation: none; } }
 /* hero on a 12-column grid (24px gutters): breadcrumb full row; headline cols 1–8; description cols 1–6;
@@ -162,8 +162,8 @@
   .cp-hero-top .cp-ctas { justify-content: flex-start; margin-top: 28px; }
 }
 .cp-menu .cp-soon { display: flex; align-items: center; gap: 12px; padding: 10px 12px; font-size: 16px; color: color-mix(in srgb, var(--navy) 55%, var(--cream)); cursor: default; }
-.cp-menu .cp-soon .cp-mark { background: color-mix(in srgb, var(--navy) 35%, var(--cream)); }
-.cp-menu .cp-soon em { margin-left: auto; font-style: normal; font-size: 12px; letter-spacing: .04em; color: color-mix(in srgb, var(--navy) 50%, var(--cream)); }
+.cp-menu .cp-soon .cp-mark { opacity: .55; }
+.cp-menu .cp-soon em { margin-left: auto; padding-left: 20px; font-style: normal; font-size: 12px; letter-spacing: .04em; color: color-mix(in srgb, var(--navy) 50%, var(--cream)); }
 .cp-hero-top h1 { margin-bottom: 40px; } /* headline → description */
 /* "Choose Avoca…" head: heading spans both rows on the left so its last line sits on the CTA's bottom edge */
 .cp-why-head .cp-h2 { grid-column: 1; grid-row: 1 / span 2; align-self: end; }
@@ -173,3 +173,8 @@
 .cp-cta-link { font-size: 17px; font-weight: 500; }
 .cp-cta-link svg { width: 12px; height: 12px; transition: translate .25s var(--ease-out); }
 .cp-cta-link:hover svg { translate: 2px -2px; }
+
+/* competitor marks: their own logos (assets/cmp), names never wrap */
+img.cp-mark { display: block; flex: none; background: none; object-fit: contain; }
+.cp-menu a, .cp-menu .cp-soon, .cp-pick-btn { white-space: nowrap; }
+.cp-menu .cp-nm { white-space: nowrap; }

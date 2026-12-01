@@ -3,26 +3,33 @@
  "competitors": [
   {
    "name": "Broccoli",
-   "page": "compare-avoca-vs-broccoli.html"
+   "page": "compare-avoca-vs-broccoli.html",
+   "logo": "assets/cmp/broccoli.svg"
   },
   {
-   "name": "Hatch"
+   "name": "Hatch",
+   "logo": "assets/cmp/hatch.svg"
   },
   {
-   "name": "Lace AI"
+   "name": "Lace AI",
+   "logo": "assets/cmp/lace.svg"
   },
   {
-   "name": "Netic"
+   "name": "Netic",
+   "logo": "assets/cmp/netic.svg"
   },
   {
    "name": "Podium",
-   "page": "https://www.avoca.ai/compare/avoca-vs-podium"
+   "page": "https://www.avoca.ai/compare/avoca-vs-podium",
+   "logo": "assets/cmp/podium.svg"
   },
   {
-   "name": "Sameday AI"
+   "name": "Sameday AI",
+   "logo": "assets/cmp/sameday.svg"
   },
   {
-   "name": "Zyra / Snapshot"
+   "name": "Zyra / Snapshot",
+   "logo": "assets/cmp/zyra.svg"
   }
  ]
 }
