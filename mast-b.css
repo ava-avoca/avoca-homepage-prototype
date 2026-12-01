@@ -38,3 +38,6 @@ html[data-mast="b"] .mast-email { display: grid; grid-template-columns: 1fr auto
   html[data-mast="b"] body[data-era="new"] .era-side { width: 100%; }
 }
 
+
+/* "Service Business" in brand blue (version B only) */
+html[data-mast="b"] body[data-era="new"] .era-h1 .era-h1-hl { color: var(--blue); }
