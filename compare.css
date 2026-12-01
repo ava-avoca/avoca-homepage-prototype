@@ -108,3 +108,18 @@
   .cp-table td::before { content: attr(data-l); display: block; margin-bottom: 2px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--blue); }
   .cp-cards, .cp-stories { grid-template-columns: 1fr; }
 }
+
+/* hero (Framer's compare layout): copy left, CTAs bottom-right, then a full-width product visual and a logo wall */
+.cp-hero { padding-bottom: 96px; }
+.cp-hero-in { align-items: stretch; }
+.cp-hero-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px 48px; }
+.cp-hero-copy { display: flex; flex-direction: column; align-items: flex-start; }
+.cp-hero-top .cp-ctas { margin: 0 0 4px; }
+.cp-hero-visual { margin-top: 64px; aspect-ratio: 16 / 9; min-height: 0; border: 1px solid var(--navy); box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--navy); }
+.cp-logos { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; align-items: center; gap: 40px 72px; margin-top: 80px; }
+.cp-logos img { height: 34px; width: auto; max-width: 170px; object-fit: contain; justify-self: center; filter: brightness(0) invert(10%) sepia(40%) saturate(3600%) hue-rotate(213deg) brightness(.85); }
+@media (max-width: 900px) {
+  .cp-hero-top { grid-template-columns: 1fr; }
+  .cp-hero-visual { margin-top: 40px; }
+  .cp-logos { grid-template-columns: repeat(2, auto); gap: 32px 48px; margin-top: 56px; }
+}

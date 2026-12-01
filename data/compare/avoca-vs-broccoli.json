@@ -12,7 +12,8 @@
     "subheading": "Both answer and book your calls with AI. Broccoli is self-serve. Avoca puts a team behind the AI: we set it up with you and make changes once you approve them.",
     "primary": ["Book a Demo", "demo.html"],
     "secondary": ["See the comparison", "#compare"],
-    "link": ["Read customer stories", "customers.html"]
+    "link": ["Read customer stories", "customers.html"],
+    "visual": "Product UI: Avoca dashboard"
   },
   "glance": {
     "title": "Avoca vs Broccoli: where each one fits",

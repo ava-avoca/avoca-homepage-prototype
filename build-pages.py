@@ -336,6 +336,9 @@ def _table(t, comp, tid=""):
     head = "".join(f"<th scope=\"col\"{' class=\"cp-us\"' if c == 'Avoca' else ''}>{_h.escape(c)}</th>" for c in t["columns"])
     rows = "".join(f"""<tr><th scope="row">{_h.escape(r['label'])}</th><td class="cp-us" data-l="Avoca">{_t(r['avoca'])}</td><td data-l="{_h.escape(comp)}">{_t(r['competitor'])}</td><td class="cp-choose" data-l="{_h.escape(t['columns'][3])}">{_t(r['choose'])}</td></tr>""" for r in t["rows"])
     return f'<div class="cp-table-wrap"{tid}><table class="cp-table"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+# hero logo wall: no one who switched from the competitor without their OK (Apex left off: it's named in the Broccoli win notes)
+CP_LOGOS = [("l-granite.svg", "Granite Comfort"), ("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
+            ("l-lodi.svg", "Lodi"), ("l-omnia.svg", "Omnia"), ("l-sila.svg", "Sila"), ("l-straightaway.svg", "Straightaway")]
 chead = head.replace("</head>", '  <link rel="stylesheet" href="compare.css?v={V}" />\n</head>')
 ctail = f"""
 {cta}
@@ -356,11 +359,17 @@ for cf in sorted(glob.glob("data/compare/*.json")):
     <section class="cp-hero bp" data-frame="on">
       {FRAME}
       <div class="cms-wrap cp-hero-in">
-        <div class="cp-vs" aria-hidden="true"><span class="cp-vs-us"><img src="assets/logo-icon.svg" width="26" height="26" alt="">Avoca</span><i>vs</i><span class="cp-vs-them">{_h.escape(comp)}</span></div>
-        <h1>{_h.escape(h['headline'])}</h1>
-        <p class="cp-sub">{_t(h['subheading'])}</p>
-        <div class="cp-ctas"><a class="btn" data-variant="shift" data-tone="navy" data-size="lg" href="{h['primary'][1]}">{_h.escape(h['primary'][0])}</a><a class="btn" data-variant="shift" data-tone="cream" data-size="lg" href="{h['secondary'][1]}">{_h.escape(h['secondary'][0])}</a></div>
-        <a class="cp-textlink" href="{h['link'][1]}">{_h.escape(h['link'][0])}{ARW}</a>
+        <div class="cp-hero-top">
+          <div class="cp-hero-copy">
+            <div class="cp-vs" aria-hidden="true"><span class="cp-vs-us"><img src="assets/logo-icon.svg" width="26" height="26" alt="">Avoca</span><i>vs</i><span class="cp-vs-them">{_h.escape(comp)}</span></div>
+            <h1>{_h.escape(h['headline'])}</h1>
+            <p class="cp-sub">{_t(h['subheading'])}</p>
+            <a class="cp-textlink" href="{h['link'][1]}">{_h.escape(h['link'][0])}{ARW}</a>
+          </div>
+          <div class="cp-ctas"><a class="btn" data-variant="shift" data-tone="navy" data-size="lg" href="{h['primary'][1]}">{_h.escape(h['primary'][0])}</a><a class="btn" data-variant="shift" data-tone="cream" data-size="lg" href="{h['secondary'][1]}">{_h.escape(h['secondary'][0])}</a></div>
+        </div>
+        <div class="cp-hero-visual cp-visual" role="img" aria-label="{_h.escape(h.get('visual', 'Product UI'))}"><span>{_h.escape(h.get('visual', 'Product UI'))}</span></div>
+        <div class="cp-logos" aria-label="Operators running on Avoca">{"".join(f'<img src="assets/{f}" alt="{a}" loading="lazy">' for f, a in CP_LOGOS)}</div>
       </div>
     </section>
     <section class="cp-sec bp" data-frame="on" id="compare">
