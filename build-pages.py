@@ -358,6 +358,9 @@ def _table(t, comp, tid=""):
 # hero logo wall: no one who switched from the competitor without their OK (Apex left off: it's named in the Broccoli win notes)
 CP_LOGOS = [("l-granite.svg", "Granite Comfort"), ("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
             ("l-lodi.svg", "Lodi"), ("l-omnia.svg", "Omnia"), ("l-sila.svg", "Sila"), ("l-straightaway.svg", "Straightaway")]
+# logo band under the short-answer film: customers from the stories (on Sanity's CDN) plus the hero's logos, shown white on black
+CP_BAND = [("https://cdn.sanity.io/images/neepyjvo/production/1844d1766bd7fc4597175cb9c4c0348bf5713af8-400x101.png", "Viking Pest Control"),
+           ("https://cdn.sanity.io/images/neepyjvo/production/69a05c7b1a4655f2c9372ff6be8419118c25723a-486x310.webp", "GBI Pools")] + [("assets/" + f, a) for f, a in CP_LOGOS]
 chead = head.replace("</head>", '  <link rel="stylesheet" href="compare.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')
 ctail = f"""
 {cta}
@@ -429,6 +432,9 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
       <div class="ch-early-scrim" aria-hidden="true"></div>
       <div class="ch-early-copy"><h2>{_br(c['shortAnswer']['title'])}</h2><p>{_t(c['shortAnswer']['body'])}</p>{f'<a class="cp-textlink" href="{c["shortAnswer"]["link"][1]}">{_h.escape(c["shortAnswer"]["link"][0])}{ARW}</a>' if c['shortAnswer'].get('link') else ''}</div>
 {EARLY_CTL}    </section>
+    <section class="cp-band" aria-label="More operators on Avoca">
+      <div class="cp-logos cp-band-logos"><div class="v3-logo-track"><div class="v3-logo-run">{"".join(f'<img src="{u}" alt="{a}" loading="lazy">' for u, a in CP_BAND)}</div><div class="v3-logo-run" aria-hidden="true">{"".join(f'<img src="{u}" alt="" loading="lazy">' for u, a in CP_BAND)}</div></div></div>
+    </section>
     <section class="cp-sec bp" data-frame="on">
       {FRAME}
       <div class="cms-wrap"><h2 class="cp-h2">Operators running on Avoca</h2><div class="cp-stories" id="cpStories"></div></div>
