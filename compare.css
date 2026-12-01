@@ -278,3 +278,4 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-hero-form .cta-err { margin: 0; color: #b3261e; }
 @media (min-width: 901px) { .cp-hero-top h1 { grid-column: 1 / span 7; } .cp-hero-top .cp-sub { grid-column: 1 / span 6; } }
 @media (max-width: 900px) { .cp-hero-top .cp-hero-card { grid-column: 1 / -1; grid-row: auto; margin-top: 28px; max-width: 520px; } }
+.cp-hero-top .cp-hero-card { padding: 12px; } /* tighter card around the form */
