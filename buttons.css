@@ -22,7 +22,7 @@
   transition: background-color .35s var(--ease-out), color .3s ease;
 }
 .btn::before, .btn::after { content: ""; position: absolute; pointer-events: none; }
-.btn-label { position: relative; z-index: 3; transition: transform .5s var(--ease-out), color .3s ease; }
+.btn-label { position: relative; z-index: 3; display: inline-flex; align-items: center; gap: inherit; transition: transform .5s var(--ease-out), color .3s ease; }
 .btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 .btn[aria-disabled="true"], .btn:disabled { opacity: .45; pointer-events: none; }
 

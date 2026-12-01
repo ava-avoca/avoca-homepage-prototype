@@ -141,7 +141,6 @@ body.cms { --cream-2: #f6f0e5; /* cards/inputs: a lighter tint of the page cream
 .cs-form .cs-old-input { all: unset; padding: 12px 14px; font-size: 15px; color: var(--navy); border-bottom: 1px solid color-mix(in srgb, var(--navy) 10%, transparent); }
 .cs-form input::placeholder { color: var(--navy); opacity: .8; }
 .cs-form button[type="submit"] { all: unset; cursor: pointer; padding: 13px 14px; background: var(--navy); color: var(--cream); font-size: 15px; transition: background-color .2s; }
-.cs-form button[type="submit"]:hover { background: var(--blue); }
 .cs-rule::before { left: -100vw; right: -100vw; width: auto; translate: none; }
 /* ---------- listen to this article ---------- */
 .ls-bar { position: relative; display: flex; align-items: center; gap: 18px; margin: 72px 0 -16px; padding: 7px; background: var(--cream-2); border: 1px solid color-mix(in srgb, var(--navy) 14%, transparent); }
@@ -207,7 +206,7 @@ body.cms { --cream-2: #f6f0e5; /* cards/inputs: a lighter tint of the page cream
 .cs-f2 { animation: csIn .45s cubic-bezier(.16,1,.3,1); margin-top: 6px; }
 @keyframes csIn { from { opacity: 0; transform: translateY(-6px); } }
 .cs-form button[type="submit"] { all: unset; cursor: pointer; padding: 15px 14px; background: var(--navy); color: var(--cream); font-size: 15px; transition: background-color .2s; }
-.cs-form button[type="submit"]:hover { background: var(--blue); }
+.cs-form button.btn { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; padding: 15px 28px; }
 .cs-err { margin: 0; font-size: 12px; color: #b3261e; padding: 0 4px; }
 .cs-done { margin: 0; padding: 16px 12px; font-size: 14px; color: var(--navy); }
 .cs-form [hidden] { display: none !important; }

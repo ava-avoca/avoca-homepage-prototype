@@ -47,6 +47,7 @@ chrome_top = f'''<body class="cms legal-body">
 '''
 chrome_tail = f'''
 {footer}
+  <script src="btn.js?v=1"></script>
   <script src="nav.js?v=1794969000"></script>
   <script src="mobile.js?v=36"></script>
   <script src="stripes.js"></script>
@@ -136,6 +137,6 @@ def status(title, heading, msg, extra="", icon=CHECK, redirect=True):
     return page(title, msg, body, "legal.js?v=" + V)
 open("thank-you.html", "w").write(status("Thank You | Avoca", "Thank you!", "We've got your message and will be in touch shortly."))
 open("success.html", "w").write(status("Success | Avoca", "Success!", "Thanks, we'll be in touch shortly."))
-actions = '<div class="ux-actions"><a class="ux-btn ux-btn-primary" href="/">Back to home</a><a class="ux-btn" href="https://www.avoca.ai/demo">Book a demo</a></div>'
+actions = '<div class="ux-actions"><a class="btn" data-variant="stripes" data-tone="blue" data-size="md" href="/">Back to home</a><a class="btn" data-variant="stripes" data-tone="navy" data-size="md" href="https://www.avoca.ai/demo">Book a demo</a></div>'
 open("404.html", "w").write(status("Page not found | Avoca", "404", "The page you're looking for doesn't exist or has been moved.", actions, icon="", redirect=False))
 print("built", len(docs) + 1, "legal pages + thank-you, success, 404")

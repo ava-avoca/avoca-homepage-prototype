@@ -77,10 +77,6 @@
 .ux-redirect { margin: 8px 0 0; font-size: 14px; color: var(--text-faint); }
 .ux-redirect a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
 .ux-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
-.ux-btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; font-size: 15px; font-weight: 500; color: var(--navy); border: 1px solid color-mix(in srgb, var(--navy) 30%, transparent); transition: border-color .2s, background-color .2s; }
-.ux-btn:hover { border-color: var(--navy); }
-.ux-btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
-.ux-btn-primary:hover { background: var(--blue); border-color: var(--blue); }
 
 html:has(body.legal-body) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:has(body.legal-body) { scroll-behavior: auto; } .lg-arrow { transition: none; } }

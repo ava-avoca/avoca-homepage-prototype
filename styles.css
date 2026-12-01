@@ -117,12 +117,11 @@ img { display: block; }
 .email-cta input::placeholder { color: var(--blue); opacity: 1; }
 .email-cta button {
   display: flex; align-items: center; gap: 12px;
-  padding: 16px; border: 1px solid rgba(255,255,255,.1);
+  padding: 16px 24px; border: 1px solid rgba(255,255,255,.1);
   background: var(--blue); color: var(--cream);
   font: 600 16px/1 "Instrument Sans", sans-serif; cursor: pointer;
   transition: background .2s;
 }
-.email-cta button:hover { background: #0068db; }
 .email-cta button svg { width: 13px; height: 13px; transition: transform .25s var(--ease-out); }
 .email-cta button:hover svg { transform: translate(2px, -2px); }
 
@@ -602,7 +601,8 @@ body, button, input, select, textarea { font-family: var(--font-sans); font-weig
 .cta-email svg { width: 20px; height: 16px; }
 .cta-form button { all: unset; cursor: pointer; height: 73px; background: var(--navy); color: var(--cream); font-size: 22px; text-align: center;
   box-shadow: 0 0 0 var(--blue); transition: box-shadow .45s cubic-bezier(.16,1,.3,1), transform .45s cubic-bezier(.16,1,.3,1); }
-.cta-form button:hover, .cta-form button:focus-visible { box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0 var(--blue); transform: translate(-2px, -2px); }
+/* hover = stripes (buttons.css); `all: unset` above wipes .btn, so restore what it needs */
+.cta-form button.btn { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; padding: 0 36px; }
 .stripes-ft { position: relative; height: calc(var(--stripe) * 4); }
 .site-ft { background: var(--navy); color: var(--cream); padding: 96px 0 40px; }
 .ft-in { width: min(1350px, calc(100% - 96px)); margin: 0 auto; }
@@ -1728,7 +1728,6 @@ body[data-era="new"] .stories .st-ticker { width: 100%; height: 64px; border-top
 .vt-copy h2 { margin: 0; font-size: clamp(36px, 4.2vw, 64px); line-height: 1.12; font-weight: 500; letter-spacing: -.025em; }
 .vt-copy h2 span { color: var(--blue); }
 .vt-cta { pointer-events: auto; display: inline-flex; align-items: center; height: 44px; padding: 0 18px; background: var(--navy); color: var(--cream); font-size: 15px; text-decoration: none; transition: background-color .2s ease; }
-.vt-cta:hover, .vt-cta:focus-visible { background: var(--blue); }
 @media (max-width: 760px) { .v3-verticals { height: 720px; } .vt-copy { gap: 22px; } }
 .v3-verticals > .vt-ring { position: absolute; inset: 0; z-index: 1; }
 .v3-verticals > .vt-copy { position: absolute; z-index: 0; }
@@ -1744,13 +1743,12 @@ body[data-era="new"] .stories .st-ticker { width: 100%; height: 64px; border-top
 .vt-copy h2 .vt-word { color: var(--earth-taupe); transition: opacity .14s ease, transform .3s var(--ease-out), color .2s ease; }
 .vt-tile:hover img, .vt-tile:focus-visible img { outline: 3px solid var(--c, var(--earth-taupe)); outline-offset: -3px; }
 .vt-cta { background: var(--earth-espresso); }
-.vt-cta:hover, .vt-cta:focus-visible { background: var(--navy); }
 @media (max-width: 760px) { .vt-copy h2 { font-size: 34px; } }
 /* verticals: match Scale's proportions — section fills the viewport, ~62px headline, small button */
 .v3-verticals { height: max(680px, min(100vh, 1000px)); }
 .vt-copy { gap: 44px; }
 .vt-copy h2 { font-size: clamp(40px, 4.2vw, 66px); line-height: 1.06; letter-spacing: -.035em; }
-.vt-cta { height: 36px; padding: 0 16px; font-size: 14px; }
+.vt-cta { height: 36px; padding: 0 20px; font-size: 14px; }
 /* logo bar: no side rails or corner squares; logos run edge to edge */
 body[data-era="new"] .v3-logos > .bp-frame { display: none; }
 body[data-era="new"] .v3-logos .v3-logo-track { clip-path: none; }
@@ -2165,8 +2163,7 @@ body[data-era="new"] .era-h1 br { display: none; }
 /* hero masthead: description, a small blue square, then a compact solid-blue Book a Demo */
 body[data-era="new"] .era-side { flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 16px; }
 body[data-era="new"] .era-side p::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 16px; vertical-align: middle; background: var(--blue); }
-body[data-era="new"] .era-side .era-cta { display: inline-flex; padding: 8px 14px; background: var(--blue); color: #fff; border: 0; font-size: 14px; line-height: 1.2; font-weight: 500; transition: background-color .2s ease; }
-body[data-era="new"] .era-side .era-cta:hover, body[data-era="new"] .era-side .era-cta:focus-visible { background: color-mix(in srgb, var(--blue) 82%, #000); color: #fff; border: 0; }
+body[data-era="new"] .era-side .era-cta { display: inline-flex; padding: 0 20px; height: 38px; align-items: center; background: var(--blue); color: #fff; border: 0; font-size: 14px; line-height: 1.2; font-weight: 500; transition: background-color .2s ease; }
 @media (max-width: 560px) { body[data-era="new"] .era-side p::after { display: none; } }
 
 /* Headers: semibold across sections (the display-font hero h1 keeps its own weight) */

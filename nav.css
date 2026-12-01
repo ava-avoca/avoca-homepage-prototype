@@ -305,10 +305,8 @@
 .nav .nav-login, .nav .nav-demo { white-space: nowrap; }
 /* account buttons back to the Figma spec: Instrument Sans Medium 14px, sentence case */
 .nav .nav-login, .nav .nav-demo { font-size: 14px; font-weight: 500; letter-spacing: -.01em; text-transform: none; }
-/* Book a Demo hover: navy offset shadow slides out from behind the button */
-.nav .nav-demo { box-shadow: 0 0 0 var(--navy); transition: box-shadow .45s cubic-bezier(.16, 1, .3, 1), transform .45s cubic-bezier(.16, 1, .3, 1), background-color .2s ease, color .2s ease; }
-.nav .nav-demo:hover, .nav .nav-demo:focus-visible { box-shadow: 4px 4px 0 var(--navy); transform: translate(-2px, -2px); }
-.nav.open .nav-demo:hover, .nav.open .nav-demo:focus-visible { box-shadow: 4px 4px 0 var(--blue); }
+/* Book a Demo hover: stripes (buttons.css); the button needs a little more side padding to make room for the bars */
+.nav .nav-demo { padding: 0 20px; }
 
 /* spotlight: square marker instead of the star; Medium weight labels, letter-spacing that doesn't thin the strokes */
 .np-spot-label img { display: none; }
@@ -403,11 +401,6 @@
 .np-cust-about p { margin: 0; }
 .np-all { font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
 .np-card-logo.keep { filter: none; opacity: 1; } /* badge logo: monochrome would flatten it to a dot */
-/* Nav CTA hover: the button stays put; a bright-blue hard shadow appears 4px right and down */
-body .nav .nav-demo { transform: none !important; }
-body .nav .nav-demo:hover, body .nav .nav-demo:focus-visible,
-body .nav.open .nav-demo:hover, body .nav.open .nav-demo:focus-visible,
-body[data-era="new"] .nav.float .nav-demo:hover, body[data-era="new"] .nav.float .nav-demo:focus-visible { box-shadow: 4px 4px 0 var(--blue); transform: none; }
 /* Log in hover: one colour format for every state (no oklab/color-mix vs rgba mix), transparent-white start, so the
    fade interpolates cleanly instead of snapping or flashing dark */
 body .nav .nav-login { background-color: rgba(255, 255, 255, 0); transition: background-color .2s ease, border-color .2s ease, color .2s ease; }

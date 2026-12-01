@@ -33,6 +33,7 @@ top = f'''<body class="cms">
 tail = f'''
 {cta}
 {footer}
+  <script src="btn.js?v=1"></script>
   <script src="nav.js?v=1794969000"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="data/customers.js?v={{V}}"></script>
