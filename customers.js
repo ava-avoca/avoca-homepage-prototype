@@ -63,7 +63,10 @@
     const PLAY = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>';
     const acc = document.getElementById("chFeature");
     acc.className = "ch-acc"; acc.setAttribute("role", "list");
-    acc.innerHTML = panels.map((c, i) => { const s = impact(c)[0];
+    // accordion headline number per company, taken from each story's own ROI summary; companies without one show their summary line
+    const ACC_STATS = { "Granite Comfort": ["20%", "YoY revenue lift at their pilot brand"], "Brody Pennell": ["90%", "booking rate, up from ~70%"],
+      "Sila Services": ["$100M+", "revenue booked through Avoca this year"], "GBI Pools": ["<5 min", "lead response, down from a 24-hour goal"] };
+    acc.innerHTML = panels.map((c, i) => { const s = ACC_STATS[c.name] ? { big: ACC_STATS[c.name][0], text: ACC_STATS[c.name][0] + " " + ACC_STATS[c.name][1] } : null;
       return `<div class="ch-pan${i ? "" : " open"}" role="listitem" data-i="${i}">
         <img class="ch-pan-img" src="${img(c.hero || c.thumb, 1400)}" alt="" ${i ? 'loading="lazy"' : ""}>
         <button type="button" class="ch-pan-tab" aria-expanded="${!i}" aria-label="${esc(c.name)}"></button>
