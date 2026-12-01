@@ -465,7 +465,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
   </script>
 """
     ch = re.sub(r'<meta name="description" content="[^"]*" />', lambda m: f'<meta name="description" content="{_h.escape(c["seo"]["metaDescription"], quote=True)}" />', chead.replace("{TITLE}", _h.escape(c["seo"]["seoTitle"])))
-    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
+    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
     open(f"compare-{c['slug']}.html", "w").write(page.replace("{V}", V))
     print(f"built compare-{c['slug']}.html")
 
@@ -482,6 +482,6 @@ for pf in sorted(glob.glob("data/partners/*.json")):
     pg = pg.replace('<p class="dm-sub">See in 30 minutes how Avoca\'s AI can answer every call, fill every board and grow your revenue.</p>', f'<p class="dm-sub">{_h.escape(P["subheading"])}</p>')
     pg = pg.replace('<span id="dmTitle">Get a personalized demo</span>', f'<span id="dmTitle">{_t(P["offer"])}</span>')
     pg = pg.replace('data-size="lg">Book a Demo</button>', f'data-size="lg">{_h.escape(P["button"])}</button>', 1)
-    pg = pg.replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
+    pg = pg.replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
     open(f"partner-{P['slug']}.html", "w").write(pg.replace("{V}", V).replace("{{V}}", V))
     print(f"built partner-{P['slug']}.html")
