@@ -4,7 +4,7 @@
 .cp-sec { padding: 104px 0; }
 .cp-h2 { margin: 0 0 40px; font-weight: 600; font-size: clamp(32px, 2.8vw, var(--fs-h2)); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
 .cp-textlink { display: inline-flex; align-items: center; gap: 6px; padding-bottom: 3px; font-size: 15px; color: var(--navy); text-decoration: none; border-bottom: 1px solid currentColor; } /* one rule under text + arrow */
-.cp-textlink svg { width: 1em; height: 1em; flex: none; }
+.cp-textlink svg { width: 1.45em; height: 1.45em; flex: none; margin: -.2em -.15em -.2em -.05em; } /* the glyph only fills ~56% of its box */
 /* placeholders for copy still to come */
 .cp-tbc { display: inline-block; padding: 2px 8px; font-size: .88em; font-style: normal; color: color-mix(in srgb, var(--navy) 60%, var(--cream)); outline: 1.5px dashed color-mix(in srgb, var(--blue) 55%, transparent); outline-offset: 1px; background: color-mix(in srgb, var(--blue) 5%, transparent); }
 .cp-tbc::before { content: "TBC · "; font-weight: 600; color: var(--blue); }
@@ -120,7 +120,6 @@
 /* logo wall = the homepage's drifting logo bar (.v3-logo-track/.v3-logo-run from styles.css), faded at both edges */
 .cp-logos { position: relative; overflow: hidden; margin-top: 72px; padding: 8px 0; }
 .cp-logos::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, var(--cream) 0, transparent 12%, transparent 88%, var(--cream) 100%); }
-.cp-logos:hover .v3-logo-track { animation-play-state: paused; }
 @media (max-width: 900px) {
   .cp-hero-top { grid-template-columns: 1fr; }
   .cp-hero-visual { margin-top: 40px; }
@@ -171,7 +170,7 @@
 .cp-why-head .btn { grid-row: 2; }
 @media (max-width: 900px) { .cp-why-head .cp-h2, .cp-why-head p, .cp-why-head .btn { grid-column: 1; grid-row: auto; } }
 .cp-cta-link { font-size: 17px; font-weight: 500; }
-.cp-cta-link svg { width: 12px; height: 12px; transition: translate .25s var(--ease-out); }
+.cp-cta-link svg { width: 22px; height: 22px; transition: translate .25s var(--ease-out); }
 .cp-cta-link:hover svg { translate: 2px -2px; }
 
 /* competitor marks: their own logos (assets/cmp), names never wrap */
