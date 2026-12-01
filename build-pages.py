@@ -441,11 +441,17 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
   </main>
   <script type="application/ld+json">{_j.dumps(faq_ld)}</script>
   <script>
-    // competitor switcher (Framer's breadcrumb dropdown): click to open; Esc, outside click or picking closes; arrows move focus
+    // competitor switcher (Framer's breadcrumb dropdown): hover (or click/tap, Enter) to open; Esc, outside click or picking closes; arrows move focus
     (() => {{ const b = document.querySelector(".cp-pick-btn"), m = document.getElementById("cpMenu"); if (!b) return;
       const links = () => [...m.querySelectorAll("a")];
-      const set = (o) => {{ m.hidden = !o; b.setAttribute("aria-expanded", String(o)); if (o) (m.querySelector("[aria-current]") || links()[0])?.focus(); }};
-      b.addEventListener("click", () => set(m.hidden));
+      const set = (o, focus = true) => {{ m.hidden = !o; b.setAttribute("aria-expanded", String(o)); if (o && focus) (m.querySelector("[aria-current]") || links()[0])?.focus(); }};
+      // hover opens it on mouse/trackpad (a short grace period so moving into the menu doesn't close it); click/tap and keyboard still toggle
+      const pick = b.closest(".cp-pick"); let t = 0;
+      if (matchMedia("(hover: hover) and (pointer: fine)").matches) {{
+        pick.addEventListener("pointerenter", () => {{ clearTimeout(t); set(true, false); }});
+        pick.addEventListener("pointerleave", () => {{ t = setTimeout(() => set(false), 180); }});
+      }}
+      b.addEventListener("click", (e) => {{ if (e.detail && matchMedia("(hover: hover) and (pointer: fine)").matches) return; set(m.hidden); }});
       document.addEventListener("click", (e) => {{ if (!m.hidden && !e.target.closest(".cp-pick")) set(false); }});
       document.addEventListener("keydown", (e) => {{ if (m.hidden) return; if (e.key === "Escape") {{ set(false); b.focus(); }}
         if (/^Arrow(Up|Down|Left|Right)$/.test(e.key)) {{ e.preventDefault(); const L = links(), i = L.indexOf(document.activeElement), d = /Down|Right/.test(e.key) ? 1 : -1; L[(i + d + L.length) % L.length].focus(); }} }}); }})();
