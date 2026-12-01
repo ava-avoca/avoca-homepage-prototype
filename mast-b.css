@@ -37,3 +37,5 @@ html[data-mast="b"] .mast-email { display: grid; grid-template-columns: 1fr auto
   html[data-mast="b"] body[data-era="new"] .era-h1 { font-size: clamp(40px, 11vw, 60px); }
   html[data-mast="b"] body[data-era="new"] .era-side { width: 100%; }
 }
+
+.mast-email .mast-arrow { width: 15px; height: 15px; flex: none; margin-left: 2px; }
