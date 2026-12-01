@@ -1,5 +1,5 @@
 /* ================= Buttons. One component, three attributes:
-     <a class="btn" data-variant="stripes|square|square-fill|wipe|pixel" data-tone="cream|navy|blue" data-size="sm|md|lg"><span class="btn-label">Book a Demo</span></a>
+     <a class="btn" data-variant="stripes|square|square-fill|pixel" data-tone="cream|navy|blue" data-size="sm|md|lg"><span class="btn-label">Book a Demo</span></a>
    Everything is driven by the custom properties below (colours come from tokens.css), so a new variant/tone/size is a few lines, never a fork.
    Motion language: hard-edged squares and bars that grow in; no blur, no glow. Hover == keyboard focus. ================= */
 .btn {
@@ -55,14 +55,6 @@
   transition: opacity .3s ease .08s, transform .5s var(--ease-out) .08s;
 }
 .btn[data-variant="square"] { --btn-shift: calc(var(--btn-sq) / 2); }
-
-/* ================= WIPE — the fill sweeps across, led by two coloured edges (light blue, deep blue) ================= */
-.btn[data-variant="wipe"] { overflow: hidden; }
-.btn[data-variant="wipe"]::after {
-  left: 0; top: 0; bottom: 0; width: 0; z-index: 1; background: var(--btn-hover-bg);
-  box-shadow: calc(var(--btn-h) * .22) 0 0 0 var(--b3), calc(var(--btn-h) * .44) 0 0 0 var(--b1);
-  transition: width .6s var(--ease-io);
-}
 
 /* ================= SQUARE -> FILL — one shape, one motion: a square pops out of a point, and without stopping its colour carries on out to every edge.
    Two registered numbers drive a single clip-path: --t (point -> square) and --f (square -> whole button). --f starts while --t is still easing out,
@@ -123,8 +115,6 @@
   .btn[data-variant="square"]:is(:hover, :focus-visible)::after { opacity: 1; transform: none; }
   .btn[data-variant="square"]:is(:hover, :focus-visible) .btn-label { transform: translateX(var(--btn-shift)); }
 
-  .btn[data-variant="wipe"]:is(:hover, :focus-visible)::after { width: calc(100% + var(--btn-h) * .44); }
-  .btn[data-variant="wipe"]:is(:hover, :focus-visible) .btn-label { color: var(--btn-hover-fg); transition-delay: .18s; }
 
   .btn[data-variant^="square-"]:is(:hover, :focus-visible)::after { --t: 1; --f: 1; transition: --t .36s var(--ease-out), --f .62s var(--ease-io) .17s; }
   .btn[data-variant^="square-"]:is(:hover, :focus-visible) .btn-label { color: var(--btn-hover-fg); transition-delay: 0s, .32s; }
