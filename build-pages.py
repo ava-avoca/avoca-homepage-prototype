@@ -62,7 +62,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "79"
+V = "80"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -363,9 +363,9 @@ def _table(t, comp, tid=""):
 _cs = _j.loads(open("data/customers.js").read().split("=", 1)[1].strip().rstrip(";"))
 CP_SILA = next(x for x in _cs if x["slug"] == "sila-services")
 CP_GRANITE = next(x for x in _cs if x["slug"] == "granite-comfort")
-def _bento_stat(c, line, num, label):
+def _bento_stat(c, line, num, label, logo=False):
     return (f'<a class="cp-bs" href="customer.html?slug={c["slug"]}"><span class="cp-bs-img"><img src="{c["hero"]}?w=900&auto=format" alt="" loading="lazy"></span>'
-            f'<span class="cp-bs-body"><span class="cp-bs-line">{_h.escape(line)}</span><span class="cp-bs-stat"><b>{_h.escape(num)}</b><small>{_h.escape(label)}</small></span></span></a>')
+            f'<span class="cp-bs-body">{f"<img class=\"cp-bs-logo\" src=\"{c['logo']}\" alt=\"{_h.escape(c['title'].split('|')[0].strip())}\" loading=\"lazy\">" if logo else ""}<span class="cp-bs-line">{_h.escape(line)}</span><span class="cp-bs-stat"><b>{_h.escape(num)}</b><small>{_h.escape(label)}</small></span></span></a>')
 # the closing CTA's two-step demo form, reused in the compare hero (ids dropped so both copies run on their own)
 import re as _re
 _ix = open("index.html").read(); _a = _ix.index('<div class="cta-steps"'); _b = _ix.index("</p>", _ix.index('class="cta-done"', _a)) + 4
@@ -453,7 +453,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
         <h2 class="cp-band-h" id="cpBandH">The AI partner for 1,000+ businesses <span>of every size and trade.</span></h2>
         <div class="cp-bento">
           {_bento_stat(CP_SILA, "Sila runs one Avoca playbook across 40+ brands.", "$100M+", "revenue booked through Avoca this year")}
-          {_bento_stat(CP_GRANITE, "Granite Comfort went from nine call centers to one on Avoca.", "20%", "YoY revenue lift at their pilot brand")}
+          {_bento_stat(CP_GRANITE, "Granite Comfort went from nine call centers to one on Avoca.", "20%", "YoY revenue lift at their pilot brand", logo=True)}
           <a class="cp-bq" href="customer.html?slug={CP_SILA['slug']}">
             <img class="cp-bq-img" src="https://img.youtube.com/vi/{CP_SILA['youtubeId']}/maxres2.jpg" alt="" loading="lazy">
             <img class="cp-bq-logo" src="{CP_SILA['logo']}" alt="Sila Services" loading="lazy">
@@ -463,7 +463,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
         </div>
       <div class="cp-faq-in cp-band-faq">
           <div><h2 class="cp-h2">Frequently asked questions</h2>
-            <nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p>{"".join(f'<a href="{u}">{_h.escape(l)}{ARW}</a>' for l, u in c['related'])}</nav></div>
+            {f'<nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p>{"".join(f"<a href=\"{u}\">{_h.escape(l)}{ARW}</a>" for l, u in c["related"])}</nav>' if c.get("related") else ""}</div>
           <div class="cp-faq">{"".join(f'<details{" open" if not i else ""}><summary><span>{_h.escape(f["q"])}</span><i aria-hidden="true"></i></summary><p>{_t(f["a"])}</p></details>' for i, f in enumerate(c['faqs']))}</div>
         </div>
       </div>

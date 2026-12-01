@@ -57,7 +57,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         except Exception as e:
             self.send_error(400, str(e))
     def save_copy(self):
-        # POST /__copy {file: "data/compare/<slug>.json", edits: [{old, new, n}]} → swaps the n-th occurrence of each string
+        # POST /__copy {file: "data/compare/<slug>.json", edits: [{old, new, n}], deletes: [{old, n}]} → swaps the n-th occurrence of each string
         # value in that copy file (text-level, so the file's hand formatting survives), then rebuilds the pages. Used by edit.js (?edit).
         import subprocess
         try:
@@ -74,6 +74,14 @@ class H(http.server.SimpleHTTPRequestHandler):
                     if at < 0: break
                 if at < 0: continue
                 src = src[:at] + json.dumps(new.strip(), ensure_ascii=False) + src[at + len(needle):]; done += 1
+            dels = [d for d in r.get("deletes", []) if isinstance(d.get("old"), str)]
+            if dels:  # structural deletes (edit mode's ×): remove the item each field belongs to, then write back in the file's layout
+                import copyfmt
+                data = json.loads(src)
+                # last-to-first per string so earlier deletes don't shift the occurrence index of later ones
+                for d in sorted(dels, key=lambda d: (d["old"], -int(d.get("n", 0)))):
+                    done += bool(copyfmt.delete(data, d["old"], int(d.get("n", 0))))
+                src = copyfmt.dumps(data) + "\n"
             json.loads(src)  # never write a broken file
             open(path, "w").write(src)
             out = subprocess.run([sys.executable, "build-pages.py"], cwd=ROOT, capture_output=True, text=True, timeout=120)

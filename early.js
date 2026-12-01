@@ -19,3 +19,17 @@ document.querySelectorAll(".ch-early").forEach((ea) => {
   new IntersectionObserver(([e]) => { load(); if (e.isIntersecting && !RM && user !== "pause") v.play().catch(() => {}); else if (!e.isIntersecting) v.pause(); }, { threshold: .35 }).observe(ea);
   ea.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; user = b.dataset.v; load(); user === "play" ? v.play().catch(() => {}) : v.pause(); });
 });
+
+/* Navy bands under the films (.cp-band, .ch-list-dark): a black veil covers the gradient and lifts as the band scrolls in,
+ * so the navy appears from the bottom up, like the bottom of the page arriving. --veil runs 100% → 0%. */
+(() => {
+  const bands = [...document.querySelectorAll(".cp-band, .ch-list-dark")]; if (!bands.length) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let raf = 0;
+  const tick = () => { raf = 0; bands.forEach((b) => {
+    const top = b.getBoundingClientRect().top, p = Math.min(1, Math.max(0, (innerHeight - top) / (innerHeight * 1.3)));
+    const e = p * p * (3 - 2 * p); b.style.setProperty("--veil", ((1 - e) * 100).toFixed(1) + "%");
+  }); };
+  addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+  addEventListener("resize", tick); tick();
+})();

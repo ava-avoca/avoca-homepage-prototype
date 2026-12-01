@@ -564,3 +564,7 @@ html.vx-lock { overflow: hidden; }
 .ch-list-dark .ch-card-name { padding: 12px 12px 0; font-size: 18px; font-weight: 500; }
 .ch-list-dark .ch-card:hover .ch-card-name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .ch-early { z-index: 2; } /* full-bleed films sit above the neighbouring sections' frame corner squares */
+/* navy rises as the grid scrolls in (see compare.css / early.js) */
+.ch-list-dark { position: relative; isolation: isolate; }
+.ch-list-dark::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, #000 0, #000 var(--veil, 0%), rgba(0,0,0,0) calc(var(--veil, 0%) + 35%)); }

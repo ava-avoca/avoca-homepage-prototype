@@ -1,7 +1,9 @@
 /* Copy edit mode: open a data-driven page with ?edit (local server only), click any text, type, Save.
  * The page names its copy file in <meta name="avoca-copy">. Every string in that file is matched to the element that shows it;
  * Save posts {old, new, n} to /__copy, which swaps the n-th occurrence in the file and rebuilds the pages, then this reloads.
- * TBC placeholders: typing over one replaces the placeholder with real copy. */
+ * TBC placeholders: typing over one replaces the placeholder with real copy.
+ * Delete: hover any outlined text and press the red trash can (or Cmd/Ctrl+Backspace while editing it); Save removes the item it belongs
+ * to (a FAQ, a table row, a card, a link) from the copy file, or empties a lone field. Press it again (now an undo arrow) before saving to keep it. */
 (() => {
   const _q = new URLSearchParams(location.search);
   if (!_q.has("edit") || _q.get("edit") === "0") return;
@@ -18,7 +20,11 @@
     [data-ed] { outline: 1px dashed transparent; outline-offset: 3px; cursor: text; transition: outline-color .15s; }
     [data-ed]:hover { outline-color: color-mix(in srgb, var(--blue, #2f6fd1) 60%, transparent); }
     [data-ed]:focus { outline: 2px solid var(--blue, #2f6fd1); }
-    [data-ed].ed-dirty { outline: 2px solid var(--blue, #2f6fd1); background: color-mix(in srgb, var(--blue, #2f6fd1) 8%, transparent); }`;
+    [data-ed].ed-dirty { outline: 2px solid var(--blue, #2f6fd1); background: color-mix(in srgb, var(--blue, #2f6fd1) 8%, transparent); }
+    [data-ed].ed-del { outline: 2px dashed #c62828 !important; background: color-mix(in srgb, #c62828 10%, transparent); text-decoration: line-through; opacity: .55; }
+    .ed-x { position: fixed; z-index: 9998; display: none; width: 24px; height: 24px; place-items: center; padding: 0; border: 0; cursor: pointer;
+      font: 600 15px/1 system-ui; background: #c62828; color: #fff; }
+    .ed-x.on { display: grid; } .ed-x.undo { background: var(--navy, #13214f); }`;
   document.head.appendChild(css); document.body.appendChild(bar);
   const say = (html) => (bar.innerHTML = html);
   if (!file) return say("<b>Edit mode</b><span>This page has no copy file yet.</span>");
@@ -48,23 +54,36 @@
       el.contentEditable = "plaintext-only";
     });
 
-    const dirty = new Set();
-    const render = () => say(`<b>Edit mode</b><span>${count} fields · click any outlined text</span>
-      <button type="button" class="ghost" data-a="xray">X-ray${window.avocaXray?.on ? " on" : ""}</button><button type="button" class="ghost" data-a="exit">Exit</button><button type="button" data-a="save"${dirty.size ? "" : " disabled"}>Save${dirty.size ? ` (${dirty.size})` : ""}</button>`);
+    const dirty = new Set(), doomed = new Set();
+    const x = document.createElement("button"); x.type = "button"; x.className = "ed-x"; x.title = "Delete this item"; x.setAttribute("aria-label", "Delete this item");
+    const TRASH = '<svg viewBox="0 0 256 256" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM112,168a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm0-120H96V40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8Z"/></svg>', UNDO = '<svg viewBox="0 0 256 256" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L60.63,81.29l17,17A8,8,0,0,1,72,112H24a8,8,0,0,1-8-8V56A8,8,0,0,1,29.66,50.3L49.31,70,60.25,60A96,96,0,0,1,224,128Z"/></svg>'; x.innerHTML = TRASH; document.body.appendChild(x);
+    let target = null;
+    const placeX = (el) => { target = el; if (!el) return x.classList.remove("on"); const r = el.getBoundingClientRect();
+      Object.assign(x.style, { left: Math.min(innerWidth - 26, r.right + 4) + "px", top: Math.max(4, r.top - 11) + "px" });
+      x.classList.toggle("undo", doomed.has(el)); x.innerHTML = doomed.has(el) ? UNDO : TRASH; x.title = doomed.has(el) ? "Keep this item" : "Delete this item"; x.setAttribute("aria-label", x.title); x.classList.add("on"); };
+    const toggleDel = (el) => { doomed.has(el) ? doomed.delete(el) : doomed.add(el); el.classList.toggle("ed-del", doomed.has(el)); placeX(el); render(); };
+    root.addEventListener("mouseover", (e) => { const el = e.target.closest("[data-ed]"); if (el) placeX(el); });
+    root.addEventListener("focusin", (e) => { const el = e.target.closest("[data-ed]"); if (el) placeX(el); });
+    addEventListener("scroll", () => target && placeX(target), { passive: true });
+    x.addEventListener("mousedown", (e) => e.preventDefault());
+    x.addEventListener("click", () => target && toggleDel(target));
+    const render = () => say(`<b>Edit mode</b><span>${count} fields · click text to edit, trash to delete${doomed.size ? ` · ${doomed.size} to delete` : ""}</span>
+      <button type="button" class="ghost" data-a="xray">X-ray${window.avocaXray?.on ? " on" : ""}</button><button type="button" class="ghost" data-a="exit">Exit</button><button type="button" data-a="save"${dirty.size + doomed.size ? "" : " disabled"}>Save${dirty.size + doomed.size ? ` (${dirty.size + doomed.size})` : ""}</button>`);
     render();
     root.addEventListener("input", (e) => { const el = e.target.closest("[data-ed]"); if (!el) return; const now = txt(el); el.classList.toggle("ed-dirty", now !== el._orig); now !== el._orig ? dirty.add(el) : dirty.delete(el); render(); });
     // editing, not navigating: links, accordions and buttons stay put while you type
     root.addEventListener("click", (e) => { if (e.target.closest("[data-ed]")) e.preventDefault(); }, true);
-    root.addEventListener("keydown", (e) => { const el = e.target.closest("[data-ed]"); if (!el) return; e.stopPropagation(); if (e.key === "Enter") { e.preventDefault(); el.blur(); } if (e.key === " " && el.closest("summary")) { e.preventDefault(); document.execCommand("insertText", false, " "); } }, true);
+    root.addEventListener("keydown", (e) => { const el = e.target.closest("[data-ed]"); if (!el) return; e.stopPropagation(); if (e.key === "Backspace" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); toggleDel(el); return; } if (e.key === "Enter") { e.preventDefault(); el.blur(); } if (e.key === " " && el.closest("summary")) { e.preventDefault(); document.execCommand("insertText", false, " "); } }, true);
     bar.addEventListener("click", async (e) => {
       const a = e.target.closest("button")?.dataset.a;
       if (a === "xray") { window.avocaXray?.toggle(); render(); return; }
       if (a === "exit") { const u = new URL(location.href); u.searchParams.delete("edit"); location.href = u; }
-      if (a !== "save" || !dirty.size) return;
+      if (a !== "save" || !(dirty.size + doomed.size)) return;
       say("<b>Saving…</b><span>rebuilding the page</span>");
-      const edits = [...dirty].map((el) => ({ old: el._ed.old, n: el._ed.n, new: txt(el).trim().replace(/\s*\n+\s*/g, /<br/i.test(el._ed.old) ? "<br>" : " ") }));
+      const deletes = [...doomed].map((el) => ({ old: el._ed.old, n: el._ed.n }));
+      const edits = [...dirty].filter((el) => !doomed.has(el)).map((el) => ({ old: el._ed.old, n: el._ed.n, new: txt(el).trim().replace(/\s*\n+\s*/g, /<br/i.test(el._ed.old) ? "<br>" : " ") }));
       try {
-        const r = await fetch("/__copy", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file, edits }) });
+        const r = await fetch("/__copy", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file, edits, deletes }) });
         const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status);
         location.reload();
       } catch (err) { say(`<b>Couldn't save</b><span>${String(err.message || err).slice(0, 120)} · is the page served by serve.py?</span>`); setTimeout(render, 5000); }
