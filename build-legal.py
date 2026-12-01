@@ -51,6 +51,7 @@ chrome_tail = f'''
   <script src="nav.js?v=1794969010"></script>
   <script src="mobile.js?v=36"></script>
   <script src="stripes.js"></script>
+  <script src="footer-mark.js?v=2"></script>
   <script src="{{JS}}"></script>
 </body>
 </html>
