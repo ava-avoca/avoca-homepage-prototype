@@ -540,3 +540,26 @@ html.vx-lock { overflow: hidden; }
 .ch-early-ctl button svg { width: 15px; height: 15px; }
 .ch-early-ctl button[aria-pressed="true"] { background: var(--navy); color: var(--cream); }
 .ch-early-ctl button:hover, .ch-early-ctl button:focus-visible { background: var(--blue); color: #fff; }
+
+/* ===== Figma 3949:4351: the Early adopters film fades to black, then the customer grid sits on a radial black-to-navy ground ===== */
+.ch-card-meta { display: none; }
+#chEarly .ch-early-scrim { background: linear-gradient(180deg, rgba(0,0,0,0) 60%, #000 100%), linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.35) 32%, rgba(0,0,0,0) 60%), linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%); }
+.ch-list-dark { color: var(--cream); padding: clamp(120px, 12vw, 200px) 0 clamp(96px, 9vw, 140px);
+  background: radial-gradient(72% 900px at 50% 0%, #000 0%, #000 22%, color-mix(in srgb, var(--navy) 45%, #000) 45%, var(--navy) 75%) var(--navy); }
+.ch-list-dark .ch-h2 { max-width: 880px; margin-bottom: 56px; color: var(--cream); font-size: clamp(32px, 3.2vw, 48px); line-height: 1.2; font-weight: 500; }
+.ch-list-dark .ch-h2 span { display: block; color: color-mix(in srgb, var(--cream) 55%, transparent); }
+.ch-list-dark .ch-filters { gap: 12px; margin-bottom: 32px; }
+.ch-list-dark .ch-filters button { display: inline-flex; align-items: center; gap: 6px; height: 40px; box-sizing: border-box; padding: 0 12px; font-size: 14px;
+  background: color-mix(in srgb, var(--cream) 8%, transparent); border: 1px solid color-mix(in srgb, var(--cream) 12%, transparent); color: color-mix(in srgb, var(--cream) 85%, transparent); }
+.ch-list-dark .ch-filters button svg { width: 20px; height: 20px; flex: none; }
+.ch-list-dark .ch-filters button:hover { border-color: color-mix(in srgb, var(--cream) 35%, transparent); color: var(--cream); }
+.ch-list-dark .ch-filters button[aria-selected="true"] { background: var(--cream); color: var(--navy); border-color: var(--cream); }
+.ch-list-dark .ch-grid { gap: 32px; }
+.ch-list-dark .ch-card { gap: 0; color: var(--cream); }
+.ch-list-dark .ch-card-img { aspect-ratio: 379 / 262; background: color-mix(in srgb, var(--cream) 6%, transparent); }
+.ch-list-dark .ch-card-tags, .ch-list-dark .ch-card-sum { display: none; }
+.ch-list-dark .ch-card-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 18px 12px 0; }
+.ch-list-dark .ch-card-meta i { display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-size: 12px; line-height: 1; color: color-mix(in srgb, var(--cream) 70%, transparent); }
+.ch-list-dark .ch-card-meta svg { width: 12px; height: 12px; flex: none; }
+.ch-list-dark .ch-card-name { padding: 12px 12px 0; font-size: 18px; font-weight: 500; }
+.ch-list-dark .ch-card:hover .ch-card-name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }

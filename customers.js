@@ -47,6 +47,7 @@
   const card = (c) => `<a class="ch-card" href="${url(c)}">
       <span class="ch-card-img"><img loading="lazy" src="${img(c.thumb, 720)}" alt=""></span>
       <span class="ch-card-tags">${c.products.slice(0, 3).map((p) => `<i>${esc(pname(p))}</i>`).join("")}${c.industry ? `<i>${esc(c.industry)}</i>` : ""}</span>
+      <span class="ch-card-meta">${(() => { const f = COMPANY[c.name]; return f ? [[I_TRADE, f[1]], [I_BLD, f[0]], [I_PIN, f[2]]].map(([i, t]) => `<i>${i}${esc(t)}</i>`).join("") : c.industry ? `<i>${I_TRADE}${esc(c.industry)}</i>` : ""; })()}</span>
       <b class="ch-card-name">${esc(c.name)}</b>
       <span class="ch-card-sum">${esc(preview(c.roiSummary || c.excerpt || ""))}</span>
     </a>`;
@@ -93,7 +94,8 @@
     // filters: by product, plus All
     const products = [...new Set(ALL.flatMap((c) => c.products.map(pname)))];
     const fEl = document.getElementById("chFilters"), grid = document.getElementById("chGrid");
-    fEl.innerHTML = ["All", ...products].map((p, i) => `<button type="button" role="tab" aria-selected="${!i}" data-p="${esc(p)}">${esc(p)}</button>`).join("");
+    const I_ALL = PH("M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"); // Phosphor squares-four
+    fEl.innerHTML = ["All", ...products].map((p, i) => `<button type="button" role="tab" aria-selected="${!i}" data-p="${esc(p)}">${i ? P_ICONS[p] || I_PROD : I_ALL}${esc(p)}</button>`).join("");
     const draw = (p) => {
       grid.innerHTML = ALL.filter((c) => p === "All" || c.products.map(pname).includes(p)).map(card).join("");
       fEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.p === p)));

@@ -77,10 +77,9 @@ home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
       <div class="ch-early-scrim" aria-hidden="true"></div>
       <div class="ch-early-copy"><h2>Early adopters</h2><p>We partner closely with every customer so they get a fast, human-level response.</p></div>
 ''' + EARLY_CTL + '''    </section>
-    <section class="ch-list bp" data-frame="on">
-      <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+    <section class="ch-list ch-list-dark">
       <div class="cms-wrap">
-        <h2 class="ch-h2">The AI partner for 1,000+ businesses of every size and trade.</h2>
+        <h2 class="ch-h2">The AI partner for 1,000+ businesses <span>of every size and trade.</span></h2>
         <div class="ch-filters" id="chFilters" role="tablist" aria-label="Filter by product"></div>
         <div class="ch-grid" id="chGrid"></div>
       </div>
