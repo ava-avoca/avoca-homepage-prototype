@@ -440,3 +440,12 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
 #np-serve .np-small .np-ibox { width: 34px; height: 34px; margin: -5px 10px -5px -8px; }
 /* the announcement banner stays as it is while the menu is open (no fade, dim or blur) */
 .hero:has(.nav.open) .banner { opacity: 1 !important; filter: none !important; }
+
+/* desktop bar: logo | items | actions on a grid. Items take their own width with one equal gap between
+   them (the old fixed-width slots left uneven gaps), and the group sits centred between logo and actions. */
+@media (min-width: 1181px) {
+  .nav-bar { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, auto) minmax(0, 1fr); column-gap: clamp(32px, 3.4vw, 64px); }
+  .nav .nav-trigger:nth-of-type(n), .nav .nav-customers { width: auto; }
+  .nav .brand { justify-self: start; }
+  .nav-actions { justify-self: end; }
+}
