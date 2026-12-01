@@ -152,9 +152,8 @@
       `<span class="sg-mo">${curve(live(t.name))}<span class="sg-track"><i style="transition-timing-function:var(${t.name})"></i></span></span><span class="sg-cap">${meta(t, esc(live(t.name).replace("cubic-bezier", "")))}</span>`)).join("")}</div>`;
   }
   function compCanvas() {
-    const VARIANTS = [["stripes", "Stripes", "Three bars grow in from the left edge; the label steps aside."], ["square", "Square", "A small square grows into an arrow tile."],
-      ["frame", "Frame", "A hairline draws itself and four corner squares land."], ["wipe", "Wipe", "The fill sweeps across, led by a light and a deep blue edge."],
-      ["layers", "Layers", "The button lifts; three hard layers fan out behind it."]];
+    const VARIANTS = [["stripes", "Stripes", "Three bars grow in from the left edge; the label steps aside."], ["square", "Square", "Nothing at rest; an arrow tile grows out of the left edge."],
+      ["wipe", "Wipe", "The fill sweeps across, led by a light and a deep blue edge."], ["pixel", "Pixel wipe", "The same sweep with a staircase-of-squares edge, one step per quarter height."]];
     const btn = (v, tone, label, size) => `<a class="btn" href="#" data-variant="${v}" data-tone="${tone}"${size ? ` data-size="${size}"` : ""} onclick="return false"><span class="btn-label">${label}</span></a>`;
     const buttons = `<div class="sg-sec">Buttons · hover or tab to play · <code>.btn[data-variant][data-tone][data-size]</code></div><div class="sg-comps">
       ${VARIANTS.map(([v, name, how]) => `<div class="sg-c"><span class="sg-k">${name}</span><span class="sg-bt">${["cream", "navy", "blue"].map((t) => btn(v, t, "Book a Demo")).join("")}</span><span class="sg-how">${how}</span></div>`).join("")}
