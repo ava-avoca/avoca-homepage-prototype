@@ -30,8 +30,8 @@
   if (!media || !ALL.length) return;
   let i = 0, timer = 0;
   media.innerHTML = ALL.map((c, k) => `<img class="dm-slide${k ? "" : " on"}" src="${img(c.hero || c.thumb, 1400)}" alt="" ${k ? 'loading="lazy"' : ""}>`).join("") + `
-    <button type="button" class="dm-arrow dm-prev" aria-label="Previous story"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.2 3.8L3 8l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-    <button type="button" class="dm-arrow dm-next" aria-label="Next story"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.8 3.8L13 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <button type="button" class="dm-arrow dm-prev" aria-label="Previous story"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg></button>
+    <button type="button" class="dm-arrow dm-next" aria-label="Next story"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg></button>
     <div class="dm-dots" role="tablist" aria-label="Stories">${ALL.map((c, k) => `<button type="button" role="tab" aria-label="${esc(c.name)}" aria-selected="${!k}"></button>`).join("")}</div>`;
   const show = (k) => {
     i = (k + ALL.length) % ALL.length; const c = ALL[i];
@@ -41,7 +41,7 @@
     setTimeout(() => {
       story.innerHTML = `${c.logo ? `<img class="dm-slogo" src="${img(c.logo, 240)}" alt="${esc(c.name)}">` : `<b class="dm-sname">${esc(c.name)}</b>`}
         <p class="dm-quote">${esc(c.roiSummary || c.excerpt || "")}</p>
-        <a class="dm-read" href="customer.html?slug=${encodeURIComponent(c.slug)}">Read the ${esc(c.name)} story<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>`;
+        <a class="dm-read" href="customer.html?slug=${encodeURIComponent(c.slug)}">Read the ${esc(c.name)} story<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg></a>`;
       story.classList.remove("swap");
     }, story.children.length ? 200 : 0);
   };

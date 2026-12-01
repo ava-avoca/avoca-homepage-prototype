@@ -53,10 +53,10 @@ body.dm-body { min-height: 100vh; display: flex; flex-direction: column; }
 .dm-dots { position: absolute; z-index: 2; left: 50%; bottom: 38px; translate: -50% 0; display: flex; gap: 6px; }
 .dm-dots button { all: unset; cursor: pointer; width: 8px; height: 6px; background: color-mix(in srgb, var(--cream) 55%, transparent); transition: width .3s var(--ease-out), background-color .3s; }
 .dm-dots button[aria-selected="true"] { width: 18px; background: var(--cream); }
-.dm-story { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 36px 40px; transition: opacity .2s ease; }
+.dm-story { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 48px 48px 40px; transition: opacity .2s ease; }
 .dm-story.swap { opacity: 0; }
-.dm-slogo { height: 34px; width: auto; max-width: 200px; object-fit: contain; filter: brightness(0) invert(10%) sepia(40%) saturate(3600%) hue-rotate(213deg) brightness(.85); } /* one navy mark: some logos are white and vanished on the light card */
-.dm-sname { font-weight: 500; font-size: 20px; color: var(--navy); }
+.dm-slogo { height: 34px; width: auto; max-width: 200px; margin-bottom: 18px; object-fit: contain; filter: brightness(0) invert(10%) sepia(40%) saturate(3600%) hue-rotate(213deg) brightness(.85); } /* one navy mark: some logos are white and vanished on the light card */
+.dm-sname { margin-bottom: 18px; font-weight: 500; font-size: 20px; color: var(--navy); }
 .dm-quote { margin: 0; font-size: clamp(18px, 1.4vw, 22px); line-height: 1.45; letter-spacing: -.01em; color: var(--navy); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .dm-read { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--blue); }
 .dm-read svg { width: 11px; height: 11px; transition: translate .25s var(--ease-out); }
@@ -77,3 +77,7 @@ body.dm-body { min-height: 100vh; display: flex; flex-direction: column; }
   .dm-story { padding: 24px; }
   .dm-foot-logo { display: none; }
 }
+
+/* arrows: Phosphor arrow-up-right (fill) everywhere; prev turns it to point down-left */
+.dm-prev svg { rotate: 180deg; }
+.dm-read svg { width: 12px; height: 12px; }
