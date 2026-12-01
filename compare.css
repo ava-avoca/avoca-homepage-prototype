@@ -237,9 +237,6 @@ img.cp-mark { display: block; flex: none; background: none; object-fit: contain;
 .cp-bs-stat b { font-family: var(--font-num); font-weight: 400; font-size: clamp(30px, 2.6vw, 40px); line-height: 1; letter-spacing: 0; }
 .cp-bs-stat { gap: 10px; }
 /* hero: the closing CTA's two-step demo form sits right of the headline (cols 8–12), bottom-aligned with the description */
-.cp-hero-top .cp-hero-form { grid-column: 8 / -1; grid-row: 1 / span 3; align-self: end; display: block; margin: 0; }
-.cp-hero-top h1 { grid-column: 1 / span 7; }
-.cp-hero-top .cp-sub { grid-column: 1 / span 6; }
 .cp-hero-form .cta-sub { margin-bottom: 20px; font-size: 15px; color: var(--navy); }
 .cp-hero-form .cta-seg { background: color-mix(in srgb, var(--navy) 18%, transparent); }
 .cp-hero-form .cta-seg i { background: var(--navy); }
@@ -258,3 +255,18 @@ img.cp-mark { display: block; flex: none; background: none; object-fit: contain;
   .cp-hero-top .cp-hero-form { position: relative; height: 167px; grid-row: 3; }
   .cp-hero-form .cta-steps { position: absolute; left: 0; right: 0; bottom: 0; }
 }
+/* "why" rows: the product each row is about, with its icon, in place of 01–04 */
+.cp-prod { display: inline-flex; align-items: center; gap: 8px; }
+.cp-prod svg { width: 18px; height: 18px; flex: none; }
+/* hero CTA back to a small button, bottom-aligned with the description */
+.cp-hero-top .cp-ctas { grid-column: 9 / -1; grid-row: 3; align-self: end; justify-content: flex-end; }
+.cp-hero-top h1 { grid-column: 1 / span 8; }
+.cp-hero-top .cp-sub { grid-column: 1 / span 7; }
+/* switcher: on hover the Broccoli mark turns white on a navy tile */
+.cp-mk-mono { position: relative; display: block; flex: none; width: 22px; height: 22px; }
+.cp-mk-mono img { width: 100%; height: 100%; transition: opacity .15s; }
+.cp-mk-mono::after { content: ""; position: absolute; inset: 0; background: #fff; -webkit-mask: var(--mk) center / 72% no-repeat; mask: var(--mk) center / 72% no-repeat; opacity: 0; transition: opacity .15s; }
+.cp-mk-mono { background: none; transition: background-color .15s; }
+a:hover > .cp-mk-mono, a:focus-visible > .cp-mk-mono, .cp-pick-btn:hover > .cp-mk-mono, .cp-pick-btn[aria-expanded="true"] > .cp-mk-mono { background: var(--navy); }
+a:hover > .cp-mk-mono img, a:focus-visible > .cp-mk-mono img, .cp-pick-btn:hover > .cp-mk-mono img, .cp-pick-btn[aria-expanded="true"] > .cp-mk-mono img { opacity: 0; }
+a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn:hover > .cp-mk-mono::after, .cp-pick-btn[aria-expanded="true"] > .cp-mk-mono::after { opacity: 1; }
