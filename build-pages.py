@@ -18,6 +18,7 @@ ticker = block(r'<div class="ticker st-ticker"', r"^    </div>")
 cta = block(r'<section class="cta"', r"^  </section>")
 footer = block(r'<footer class="site-ft[^"]*">', r"</footer>")
 footer = footer.replace("https://www.avoca.ai/blog", "blog.html")  # the Newsroom is built here now
+footer = footer.replace("https://www.avoca.ai/try-avoca", "talk.html")  # Talk to our AI is built here now
 top = f'''<body class="cms">
   <section class="hero hero-slim" aria-label="Avoca">
     <div class="banner banner-blue">
@@ -178,3 +179,42 @@ blog_post = bhead.replace("{TITLE}", "Article | Avoca") + "\n" + top + f"""
 open("blog.html", "w").write(blog_home.replace("{V}", V))
 open("blog-post.html", "w").write(blog_post.replace("{V}", V))
 print("built blog.html, blog-post.html")
+
+# ---------------- Talk to AI: same chrome (nav + footer); data from data/talk.js (fetch-talk.py), behaviour in talk.js ----------------
+thead = head.replace("</head>", '  <link rel="stylesheet" href="talk.css?v={V}" />\n</head>')
+ttail = f"""
+{footer}
+  <script src="btn.js?v=1"></script>
+  <script src="nav.js?v=1794969000"></script>
+  <script src="data/talk.js?v={{V}}"></script>
+  <script src="talk.js?v={{V}}"></script>
+  <script src="stripes.js"></script>
+  <script src="mobile.js?v=36"></script>
+</body>
+</html>
+"""
+STEP_LABELS = ["Select Voice", "Add Your Info", "Receive a Call"]
+steps = "".join(f'<li class="tk-step" data-step="{i}"><span class="tk-n">0{i}</span><span class="tk-l">{l}</span><i class="tk-dot" aria-hidden="true"></i></li>' for i, l in enumerate(STEP_LABELS, 1))
+talk = thead.replace("{TITLE}", "Talk to Avoca's AI CSR | Avoca") + "\n" + top + f"""
+  <main class="tk-page" id="talkPage">
+    <section class="tk bp" data-frame="on">
+      {FRAME}
+      <div class="tk-in">
+        <div class="tk-copy">
+          <h1>Talk to Avoca's AI CSR</h1>
+          <p class="tk-sub">Hear exactly what your customers hear.</p>
+          <ol class="tk-steps" id="tkSteps" aria-label="Demo progress">{steps}</ol>
+        </div>
+        <div class="tk-stage">
+          <img class="tk-sky" src="assets/sky-poster.jpg?v=2" alt="" aria-hidden="true">
+          <div class="tk-tint" aria-hidden="true"></div>
+          <div class="cardboard grain tk-grain" aria-hidden="true"></div>
+          <div class="tk-panel" id="tkPanel" aria-live="polite"></div>
+          <div class="stripes tk-stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+  </main>
+""" + ttail
+open("talk.html", "w").write(talk.replace("{V}", V))
+print("built talk.html")
