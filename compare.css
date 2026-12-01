@@ -11,14 +11,14 @@
 
 /* ---------- hero ---------- */
 .cp-hero { padding: 120px 0 104px; }
-.cp-hero-in { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cp-hero-in { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
 .cp-vs { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 36px; font-size: 15px; font-weight: 500; }
 .cp-vs > span { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; background: var(--cream-2); border: 1px solid var(--rule); }
 .cp-vs-us img { filter: brightness(0) invert(10%) sepia(40%) saturate(3600%) hue-rotate(213deg) brightness(.85); }
 .cp-vs i { font-style: normal; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--navy) 55%, var(--cream)); }
-.cp-hero h1 { margin: 0 0 24px; max-width: 16ch; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(48px, 5.2vw, 88px); line-height: .92; letter-spacing: .005em; text-wrap: balance; }
+.cp-hero h1 { margin: 0 0 24px; max-width: 18ch; font-family: var(--font-sans); font-weight: 600; font-size: clamp(44px, 4.6vw, 76px); line-height: 1.04; letter-spacing: -.01em; text-wrap: balance; }
 .cp-sub { margin: 0 0 36px; max-width: 720px; font-size: 18px; line-height: 1.6; color: color-mix(in srgb, var(--navy) 82%, var(--cream)); }
-.cp-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 22px; }
+.cp-ctas { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; margin-bottom: 22px; }
 
 /* ---------- tables ---------- */
 .cp-note { margin: -24px 0 32px; font-size: 15px; color: color-mix(in srgb, var(--navy) 65%, var(--cream)); }
