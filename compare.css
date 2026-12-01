@@ -3,8 +3,8 @@
 .cp { color: var(--navy); }
 .cp-sec { padding: 104px 0; }
 .cp-h2 { margin: 0 0 40px; font-weight: 600; font-size: clamp(32px, 2.8vw, var(--fs-h2)); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
-.cp-textlink { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.cp-textlink svg { width: 11px; height: 11px; }
+.cp-textlink { display: inline-flex; align-items: center; gap: 6px; padding-bottom: 3px; font-size: 15px; color: var(--navy); text-decoration: none; border-bottom: 1px solid currentColor; } /* one rule under text + arrow */
+.cp-textlink svg { width: 1em; height: 1em; flex: none; }
 /* placeholders for copy still to come */
 .cp-tbc { display: inline-block; padding: 2px 8px; font-size: .88em; font-style: normal; color: color-mix(in srgb, var(--navy) 60%, var(--cream)); outline: 1.5px dashed color-mix(in srgb, var(--blue) 55%, transparent); outline-offset: 1px; background: color-mix(in srgb, var(--blue) 5%, transparent); }
 .cp-tbc::before { content: "TBC · "; font-weight: 600; color: var(--blue); }

@@ -348,7 +348,7 @@ def _t(s):
     s = str(s or "")
     return f'<span class="cp-tbc">{_h.escape(s[4:].strip() or "TBC")}</span>' if s.startswith("TBC") else _h.escape(s)
 CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
-ARW = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
+ARW = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg>'  # Phosphor arrow-up-right, fill
 def _table(t, comp, tid=""):
     head = "".join(f"<th scope=\"col\"{' class=\"cp-us\"' if c == 'Avoca' else ''}>{_h.escape(c)}</th>" for c in t["columns"])
     rows = "".join(f"""<tr><th scope="row">{_h.escape(r['label'])}</th><td class="cp-us" data-l="Avoca">{_t(r['avoca'])}</td><td data-l="{_h.escape(comp)}">{_t(r['competitor'])}</td><td class="cp-choose" data-l="{_h.escape(t['columns'][3])}">{_t(r['choose'])}</td></tr>""" for r in t["rows"])
