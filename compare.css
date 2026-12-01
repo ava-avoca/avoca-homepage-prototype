@@ -279,3 +279,6 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 @media (min-width: 901px) { .cp-hero-top h1 { grid-column: 1 / span 7; } .cp-hero-top .cp-sub { grid-column: 1 / span 6; } }
 @media (max-width: 900px) { .cp-hero-top .cp-hero-card { grid-column: 1 / -1; grid-row: auto; margin-top: 28px; max-width: 520px; } }
 .cp-hero-top .cp-hero-card { padding: 12px; } /* tighter card around the form */
+/* hero card fades in from the top: fill and outline both start transparent and settle by mid-card */
+.cp-hero-top .cp-hero-card { background: linear-gradient(180deg, color-mix(in srgb, var(--cream-2) 0%, transparent) 0%, var(--cream-2) 55%);
+  border: 1px solid transparent; border-image: linear-gradient(180deg, transparent 0%, var(--rule) 55%) 1; }
