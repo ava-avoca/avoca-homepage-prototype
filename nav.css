@@ -411,12 +411,15 @@ body[data-era="new"] .nav.float:not(.open) .nav-login:hover { border-color: rgba
 body .nav.open .nav-login { background-color: rgba(13, 32, 79, 0); border-color: rgba(13, 32, 79, .6); }
 body .nav.open .nav-login:hover { background-color: rgba(13, 32, 79, .06); border-color: rgba(13, 32, 79, 1); }
 /* Explore > Connect: a small icon after each link */
-.np-link.np-ri { display: inline-flex; align-items: center; gap: 10px; }
-.np-rico { width: 17px; height: 17px; flex: none; opacity: .6; transition: opacity .2s ease, color .2s ease; }
-.np-link.np-ri:hover .np-rico, .np-link.np-ri:focus-visible .np-rico { opacity: 1; color: var(--blue); }
 /* Nav CTA: parchment button, goes to #F8F6F2 on hover (no shadow); nav buttons medium */
 body .nav .nav-demo { background: var(--cream) !important; }
 body .nav .nav-demo:hover, body .nav .nav-demo:focus-visible,
 body .nav.open .nav-demo:hover, body .nav.open .nav-demo:focus-visible,
 body[data-era="new"] .nav.float .nav-demo:hover, body[data-era="new"] .nav.float .nav-demo:focus-visible { box-shadow: none; background: #F8F6F2 !important; }
 body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
+
+/* Explore > Connect: same rows as Who We Serve > Agents for all sizes (icon box on the left, 21px title, blue box on hover) */
+#np-explore .np-sub .np-small { gap: 18px; padding-top: 0; }
+#np-explore .np-sub .np-small .np-link { font-size: 21px; line-height: 24px; letter-spacing: -.02em; }
+#np-explore .np-sub .np-small .np-ibox { width: 26px; height: 24px; margin: 0 12px 0 -4px; }
+#np-explore .np-sub .np-small .np-ico { width: 18px; height: 18px; }
