@@ -217,3 +217,6 @@ img.cp-mark { display: block; flex: none; background: none; object-fit: contain;
 .cp-bq-img { object-position: 64% 30%; }
 /* no intro line: heading left, button right, bottoms aligned (space-between) */
 .cp-why-head.no-lede { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; }
+/* second story card flips: description left, photo right (staggered against the card above) */
+.cp-bs:nth-child(2) .cp-bs-img { order: 2; }
+@media (max-width: 900px) { .cp-bs:nth-child(2) .cp-bs-img { order: 0; } }
