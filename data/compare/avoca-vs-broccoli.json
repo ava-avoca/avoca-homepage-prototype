@@ -8,7 +8,7 @@
   },
   "hero": {
     "eyebrow": "Compare",
-    "headline": "Avoca vs Broccoli: built for shops that are growing",
+    "headline": "Avoca vs Broccoli: Built for Shops that are Growing",
     "subheading": "Both answer and book your calls with AI. Broccoli is self-serve. Avoca puts a team behind the AI: we set it up with you and make changes once you approve them.",
     "primary": ["Talk to AI Expert", "demo.html"],
     "visual": "Product UI: Avoca dashboard"
@@ -39,7 +39,7 @@
   },
   "why": {
     "title": "Choose Avoca for a team behind your AI",
-    "lede": "Growing shops come to Avoca when they want the AI set up and kept sharp for them, not handed over as a tool to tweak.",
+    "lede": "",
     "rows": [
       {"title": "Set up with you, not handed over", "body": "Our team configures Avoca around your shop: your ServiceTitan setup, your job types, your campaigns.", "visual": "Product UI: onboarding checklist"},
       {"title": "Change it yourself, or have Avo do it", "body": "Edit greetings and fee timing in the dashboard any time. Or ask Avo, and it makes the change once you approve it.", "visual": "Product UI: Avo proposing a change"},
@@ -59,8 +59,8 @@
     ]
   },
   "shortAnswer": {
-    "title": "Avoca or Broccoli: the short answer",
-    "body": "Broccoli isn't a bad choice. Both answer and book with AI, natively in ServiceTitan. If you want to set it up and tune it yourself this week, Broccoli may fit. Choose Avoca if you're growing and want a team behind the AI as you add trucks and brands.",
+    "title": "the short answer",
+    "body": "Broccoli isn't a bad choice.  If you want to set it up and tune it yourself this week, Broccoli may fit. Choose Avoca if you're growing and want a team behind the AI as you add trucks and brands.",
     "link": ["Read customer stories", "customers.html"]
   },
   "related": [["Avoca vs Podium", "https://www.avoca.ai/compare/avoca-vs-podium"]],
