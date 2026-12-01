@@ -23,8 +23,9 @@
   const say = (html) => (bar.innerHTML = html);
   if (!file) return say("<b>Edit mode</b><span>This page has no copy file yet.</span>");
 
+  const txt = (el) => [...el.childNodes].map((n) => (n.nodeName === "BR" ? "\n" : n.nodeType === 3 ? n.nodeValue : n.nodeType === 1 && !/^(SVG|svg)$/.test(n.nodeName) ? txt(n) : "")).join("");
   const norm = (s) => String(s).replace(/\s+/g, "").toLowerCase();
-  const shown = (v) => (v.startsWith("TBC") ? v.slice(4).trim() || "TBC" : v); // what _t() renders
+  const shown = (v) => (v.startsWith("TBC") ? v.slice(4).trim() || "TBC" : v).replace(/<br\s*\/?>/gi, ""); // what the page renders
   fetch(file + "?t=" + Date.now()).then((r) => r.json()).then((data) => {
     // every string leaf in file order (skip notes, slugs, links and anchors)
     const leaves = [];
@@ -43,7 +44,7 @@
       if (el.closest("[data-ed], .cp-crumb, .cp-menu") || /^(SCRIPT|STYLE|SVG|IMG|UL|OL|TABLE|TBODY|THEAD|TR|NAV|SECTION|DIV|MAIN|DETAILS)$/i.test(el.tagName)) return;
       const k = norm(el.textContent); const q = pool[k];
       if (!k || !q?.length || [...el.children].some((c) => norm(c.textContent) === k && !/^(BR|SVG|I)$/i.test(c.tagName))) return;
-      const m = q.shift(); el.dataset.ed = ""; el._ed = m; el._orig = el.innerText; count++;
+      const m = q.shift(); el.dataset.ed = ""; el._ed = m; el._orig = txt(el); count++;
       el.contentEditable = "plaintext-only";
     });
 
@@ -51,7 +52,7 @@
     const render = () => say(`<b>Edit mode</b><span>${count} fields · click any outlined text</span>
       <button type="button" class="ghost" data-a="xray">X-ray${window.avocaXray?.on ? " on" : ""}</button><button type="button" class="ghost" data-a="exit">Exit</button><button type="button" data-a="save"${dirty.size ? "" : " disabled"}>Save${dirty.size ? ` (${dirty.size})` : ""}</button>`);
     render();
-    root.addEventListener("input", (e) => { const el = e.target.closest("[data-ed]"); if (!el) return; el.classList.toggle("ed-dirty", el.innerText !== el._orig); el.innerText !== el._orig ? dirty.add(el) : dirty.delete(el); render(); });
+    root.addEventListener("input", (e) => { const el = e.target.closest("[data-ed]"); if (!el) return; const now = txt(el); el.classList.toggle("ed-dirty", now !== el._orig); now !== el._orig ? dirty.add(el) : dirty.delete(el); render(); });
     // editing, not navigating: links, accordions and buttons stay put while you type
     root.addEventListener("click", (e) => { if (e.target.closest("[data-ed]")) e.preventDefault(); }, true);
     root.addEventListener("keydown", (e) => { const el = e.target.closest("[data-ed]"); if (!el) return; e.stopPropagation(); if (e.key === "Enter") { e.preventDefault(); el.blur(); } if (e.key === " " && el.closest("summary")) { e.preventDefault(); document.execCommand("insertText", false, " "); } }, true);
@@ -61,7 +62,7 @@
       if (a === "exit") { const u = new URL(location.href); u.searchParams.delete("edit"); location.href = u; }
       if (a !== "save" || !dirty.size) return;
       say("<b>Saving…</b><span>rebuilding the page</span>");
-      const edits = [...dirty].map((el) => ({ old: el._ed.old, n: el._ed.n, new: el.innerText.replace(/\s*\n+\s*/g, " ").trim() }));
+      const edits = [...dirty].map((el) => ({ old: el._ed.old, n: el._ed.n, new: txt(el).trim().replace(/\s*\n+\s*/g, /<br/i.test(el._ed.old) ? "<br>" : " ") }));
       try {
         const r = await fetch("/__copy", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file, edits }) });
         const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status);

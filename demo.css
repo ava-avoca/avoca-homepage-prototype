@@ -81,3 +81,11 @@ body.dm-body { min-height: 100vh; display: flex; flex-direction: column; }
 /* arrows: Phosphor arrow-up-right (fill) everywhere; prev turns it to point down-left */
 .dm-prev svg { rotate: 180deg; }
 .dm-read svg { width: 12px; height: 12px; }
+
+/* partner pages (partner-<slug>.html): "Avoca × Partner" lock-up above the headline */
+.dm-cobrand { display: inline-flex; align-items: center; gap: 18px; margin-bottom: 36px; }
+.dm-cobrand .dm-logo { margin-bottom: 0; }
+.dm-x { font-size: 15px; color: color-mix(in srgb, var(--navy) 60%, var(--cream)); }
+.dm-partner { height: 34px; width: auto; }
+.dm-rule .cp-tbc { font-size: .92em; padding: 1px 6px; outline: 1.5px dashed color-mix(in srgb, var(--blue) 55%, transparent); }
+.dm-rule .cp-tbc::before { content: "TBC · "; font-weight: 600; color: var(--blue); }

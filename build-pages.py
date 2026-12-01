@@ -449,3 +449,20 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
     page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
     open(f"compare-{c['slug']}.html", "w").write(page.replace("{V}", V))
     print(f"built compare-{c['slug']}.html")
+
+
+# ---------------- Partner pages (Figma 2474:3256): the Book a Demo page co-branded "Avoca × Partner", with the partner's offer on the rule ----------------
+# One per data/partners/<slug>.json -> partner-<slug>.html. Right column = the demo page's customer carousel. ?edit edits the copy file.
+for pf in sorted(glob.glob("data/partners/*.json")):
+    P = _j.load(open(pf)); pg = demo
+    pg = pg.replace("<title>Book a Demo | Avoca</title>", f"<title>{_h.escape(P['pageTitle'])}</title>")
+    pg = pg.replace("</head>", f'  <meta name="avoca-copy" content="{pf}" />\n</head>', 1)
+    i = pg.index('<a class="dm-logo"'); j = pg.index("</a>", i) + 4
+    pg = pg[:i] + f'<div class="dm-cobrand">{pg[i:j]}<span class="dm-x" aria-hidden="true">×</span><img class="dm-partner" src="{P["logo"]}" alt="{_h.escape(P["name"])}"></div>' + pg[j:]
+    pg = pg.replace("<h1>Capture every lead.<br>Win every customer.</h1>", f"<h1>{P['headline']}</h1>")
+    pg = pg.replace('<p class="dm-sub">See in 30 minutes how Avoca\'s AI can answer every call, fill every board and grow your revenue.</p>', f'<p class="dm-sub">{_h.escape(P["subheading"])}</p>')
+    pg = pg.replace('<span id="dmTitle">Get a personalized demo</span>', f'<span id="dmTitle">{_t(P["offer"])}</span>')
+    pg = pg.replace('data-size="lg">Book a Demo</button>', f'data-size="lg">{_h.escape(P["button"])}</button>', 1)
+    pg = pg.replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
+    open(f"partner-{P['slug']}.html", "w").write(pg.replace("{V}", V).replace("{{V}}", V))
+    print(f"built partner-{P['slug']}.html")
