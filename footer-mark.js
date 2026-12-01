@@ -41,7 +41,7 @@
         const t = now / 1000;
         tx = vb.x + vb.width * (.5 + .45 * Math.sin(t * .3)); ty = vb.y + vb.height * (.5 + .45 * Math.sin(t * .47 + 1));
       }
-      const k = 1 - Math.exp(-dt * 4); // eased follow, frame-rate independent
+      const k = 1 - Math.exp(-dt * 1.6); // eased follow with a lag (~0.6s to close most of the gap), frame-rate independent
       x += (tx - x) * k; y += (ty - y) * k; place();
       raf = requestAnimationFrame(frame);
     };
