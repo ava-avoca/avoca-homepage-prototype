@@ -20,7 +20,7 @@ html[data-mast="b"] body[data-era="new"] .era-h1 br { display: inline; }
 html[data-mast="b"] body[data-era="new"] .era-side {
   flex: none; width: min(440px, 100%); flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; gap: 22px;
 }
-html[data-mast="b"] body[data-era="new"] .era-side p { margin: 0; font-size: 17px; line-height: 1.6; color: color-mix(in srgb, var(--cream) 78%, transparent); text-align: left; }
+html[data-mast="b"] body[data-era="new"] .era-side p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--cream); text-align: left; } /* solid colour, never an opacity tint */
 html[data-mast="b"] body[data-era="new"] .era-side p::after { display: none; }
 html[data-mast="b"] body[data-era="new"] .era-side .era-cta { display: none; }
 
