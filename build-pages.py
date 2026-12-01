@@ -347,7 +347,7 @@ def _table(t, comp, tid=""):
 # hero logo wall: no one who switched from the competitor without their OK (Apex left off: it's named in the Broccoli win notes)
 CP_LOGOS = [("l-granite.svg", "Granite Comfort"), ("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
             ("l-lodi.svg", "Lodi"), ("l-omnia.svg", "Omnia"), ("l-sila.svg", "Sila"), ("l-straightaway.svg", "Straightaway")]
-chead = head.replace("</head>", '  <link rel="stylesheet" href="compare.css?v={V}" />\n</head>')
+chead = head.replace("</head>", '  <link rel="stylesheet" href="compare.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')
 ctail = f"""
 {cta}
 {footer}
@@ -361,12 +361,12 @@ ctail = f"""
 </body>
 </html>
 """
-_cps = [_j.load(open(f)) for f in sorted(glob.glob("data/compare/*.json"))]
-CP_ALL = {x["competitorName"]: f"compare-{x['slug']}.html" for x in _cps}
-for x in _cps:
-    for l, u in x.get("related", []): CP_ALL.setdefault(l.split(" vs ")[-1], u)
+# switcher list: data/compare/_competitors.json (names, with a page once one exists), plus any compare JSON not listed there
+_cps = [_j.load(open(f)) for f in sorted(glob.glob("data/compare/[!_]*.json"))]
+CP_ALL = {x["name"]: x.get("page") for x in _j.load(open("data/compare/_competitors.json"))["competitors"]}
+for x in _cps: CP_ALL[x["competitorName"]] = CP_ALL.get(x["competitorName"]) or f"compare-{x['slug']}.html"
 CP_ALL = sorted(CP_ALL.items(), key=lambda kv: kv[0].lower())
-for cf in sorted(glob.glob("data/compare/*.json")):
+for cf in sorted(glob.glob("data/compare/[!_]*.json")):
     c = _j.load(open(cf)); comp = c["competitorName"]; h = c["hero"]
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in c["faqs"] if not f["a"].startswith("TBC")]}
     body = f"""
@@ -378,7 +378,7 @@ for cf in sorted(glob.glob("data/compare/*.json")):
           <div class="cp-hero-copy">
             <nav class="cp-crumb" aria-label="Comparisons"><span class="cp-crumb-us"><img src="assets/logo-icon.svg" width="22" height="22" alt="">Avoca</span><i aria-hidden="true">/</i>
               <div class="cp-pick"><button type="button" class="cp-pick-btn" aria-expanded="false" aria-controls="cpMenu"><span class="cp-mark" aria-hidden="true">{_h.escape(comp[0])}</span>{_h.escape(comp)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
-                <ul class="cp-menu" id="cpMenu" hidden>{"".join(f'<li><a href="{u}"{' aria-current="page"' if n == comp else ''}><span class="cp-mark" aria-hidden="true">{_h.escape(n[0])}</span>{_h.escape(n)}</a></li>' for n, u in CP_ALL)}</ul></div></nav>
+                <ul class="cp-menu" id="cpMenu" hidden>{"".join((f'<li><a href="{u}"{' aria-current="page"' if n == comp else ''}><span class="cp-mark" aria-hidden="true">{_h.escape(n[0])}</span>{_h.escape(n)}</a></li>' if u else f'<li><span class="cp-soon" aria-disabled="true"><span class="cp-mark" aria-hidden="true">{_h.escape(n[0])}</span>{_h.escape(n)}<em>Soon</em></span></li>') for n, u in CP_ALL)}</ul></div></nav>
             <h1>{_br(h['headline'])}</h1>
             <p class="cp-sub">{_t(h['subheading'])}</p>
             {f'<a class="cp-textlink" href="{h["link"][1]}">{_h.escape(h["link"][0])}{ARW}</a>' if h.get("link") else ""}
@@ -422,7 +422,7 @@ for cf in sorted(glob.glob("data/compare/*.json")):
       <div class="cms-wrap cp-faq-in">
         <div><h2 class="cp-h2">Frequently asked questions</h2>
           <nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p>{"".join(f'<a href="{u}">{_h.escape(l)}{ARW}</a>' for l, u in c['related'])}</nav></div>
-        <div class="cp-faq">{"".join(f'<details{" open" if not i else ""}><summary>{_h.escape(f["q"])}<i aria-hidden="true"></i></summary><p>{_t(f["a"])}</p></details>' for i, f in enumerate(c['faqs']))}</div>
+        <div class="cp-faq">{"".join(f'<details{" open" if not i else ""}><summary><span>{_h.escape(f["q"])}</span><i aria-hidden="true"></i></summary><p>{_t(f["a"])}</p></details>' for i, f in enumerate(c['faqs']))}</div>
       </div>
     </section>
   </main>
@@ -446,6 +446,6 @@ for cf in sorted(glob.glob("data/compare/*.json")):
   </script>
 """
     ch = re.sub(r'<meta name="description" content="[^"]*" />', lambda m: f'<meta name="description" content="{_h.escape(c["seo"]["metaDescription"], quote=True)}" />', chead.replace("{TITLE}", _h.escape(c["seo"]["seoTitle"])))
-    page = ch + "\n" + top + body + ctail
+    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="edit.js?v={V}"></script>\n</body>')
     open(f"compare-{c['slug']}.html", "w").write(page.replace("{V}", V))
     print(f"built compare-{c['slug']}.html")

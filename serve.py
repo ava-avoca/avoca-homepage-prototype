@@ -18,6 +18,8 @@ class H(http.server.SimpleHTTPRequestHandler):
             return self.tts()
         if self.path == "/__layout":
             return self.save_layout()
+        if self.path == "/__copy":
+            return self.save_copy()
         if self.path != "/__tokens":
             return self.send_error(404)
         try:
@@ -54,6 +56,31 @@ class H(http.server.SimpleHTTPRequestHandler):
             self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(b'{"ok":true}')
         except Exception as e:
             self.send_error(400, str(e))
+    def save_copy(self):
+        # POST /__copy {file: "data/compare/<slug>.json", edits: [{old, new, n}]} → swaps the n-th occurrence of each string
+        # value in that copy file (text-level, so the file's hand formatting survives), then rebuilds the pages. Used by edit.js (?edit).
+        import subprocess
+        try:
+            r = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+            rel = r.get("file", "")
+            if not re.fullmatch(r"data/[\w/-]+\.json", rel) or ".." in rel: return self.send_json(400, {"error": "bad file"})
+            path = os.path.join(ROOT, rel); src = open(path).read(); done = 0
+            for e in r.get("edits", []):
+                old, new, n = e.get("old"), e.get("new"), int(e.get("n", 0))
+                if not isinstance(old, str) or not isinstance(new, str): continue
+                needle, at = json.dumps(old, ensure_ascii=False), -1
+                for _ in range(n + 1):
+                    at = src.find(needle, at + 1)
+                    if at < 0: break
+                if at < 0: continue
+                src = src[:at] + json.dumps(new.strip(), ensure_ascii=False) + src[at + len(needle):]; done += 1
+            json.loads(src)  # never write a broken file
+            open(path, "w").write(src)
+            out = subprocess.run([sys.executable, "build-pages.py"], cwd=ROOT, capture_output=True, text=True, timeout=120)
+            if out.returncode: return self.send_json(500, {"error": out.stderr[-400:]})
+            self.send_json(200, {"saved": done})
+        except Exception as e:
+            self.send_json(500, {"error": str(e)})
     # ---------- ElevenLabs (key from .env.local, never sent to the browser) ----------
     def el_key(self):
         for name in (".env.local", ".env"):

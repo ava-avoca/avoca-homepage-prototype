@@ -1,0 +1,28 @@
+{
+ "_note": "Competitors shown in the compare page switcher. 'page' is set once a comparison exists; without one the name shows as coming soon. Keep positioning notes out of this file: everything under data/ is served publicly.",
+ "competitors": [
+  {
+   "name": "Broccoli",
+   "page": "compare-avoca-vs-broccoli.html"
+  },
+  {
+   "name": "Hatch"
+  },
+  {
+   "name": "Lace AI"
+  },
+  {
+   "name": "Netic"
+  },
+  {
+   "name": "Podium",
+   "page": "https://www.avoca.ai/compare/avoca-vs-podium"
+  },
+  {
+   "name": "Sameday AI"
+  },
+  {
+   "name": "Zyra / Snapshot"
+  }
+ ]
+}

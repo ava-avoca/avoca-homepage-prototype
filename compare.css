@@ -147,6 +147,19 @@
 .cp-menu a[aria-current] .cp-mark { background: var(--blue); }
 @media (max-width: 640px) { .cp-menu { grid-template-columns: 1fr; min-width: 220px; } .cp-crumb { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .cp-menu { animation: none; } }
-/* headline runs the full content width (over the CTA column, which sits lower), so "built for shops that are growing" holds one line */
-.cp-hero-copy h1 { width: max-content; max-width: min(100%, calc(100vw - 48px)); text-wrap: wrap; }
-@media (min-width: 901px) { .cp-hero-copy h1 { max-width: min(1250px, calc(100vw - 190px)); } } /* --fw is %-based, so not usable here */
+/* hero on a 12-column grid (24px gutters): breadcrumb full row; headline cols 1–8; description cols 1–6;
+   CTAs cols 9–12, right-aligned and sitting on the description's baseline row */
+.cp-hero-top { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 0; align-items: end; }
+.cp-hero-copy { display: contents; }
+.cp-hero-top .cp-crumb { grid-column: 1 / -1; }
+.cp-hero-top h1 { grid-column: 1 / span 8; max-width: none; font-size: clamp(40px, 3.7vw, 60px); line-height: 1.05; text-wrap: wrap; }
+.cp-hero-top .cp-sub { grid-column: 1 / span 7; margin-bottom: 0; }
+.cp-hero-top .cp-ctas { grid-column: 9 / -1; grid-row: 3; justify-content: flex-end; margin: 0; }
+@media (max-width: 900px) {
+  .cp-hero-top { grid-template-columns: 1fr; row-gap: 0; }
+  .cp-hero-top > *, .cp-hero-top h1, .cp-hero-top .cp-sub, .cp-hero-top .cp-ctas { grid-column: 1 / -1; grid-row: auto; }
+  .cp-hero-top .cp-ctas { justify-content: flex-start; margin-top: 28px; }
+}
+.cp-menu .cp-soon { display: flex; align-items: center; gap: 12px; padding: 10px 12px; font-size: 16px; color: color-mix(in srgb, var(--navy) 55%, var(--cream)); cursor: default; }
+.cp-menu .cp-soon .cp-mark { background: color-mix(in srgb, var(--navy) 35%, var(--cream)); }
+.cp-menu .cp-soon em { margin-left: auto; font-style: normal; font-size: 12px; letter-spacing: .04em; color: color-mix(in srgb, var(--navy) 50%, var(--cream)); }
