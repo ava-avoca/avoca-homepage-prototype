@@ -277,18 +277,11 @@
             <span class="cp-bq-who"><i aria-hidden="true">KC</i><b>Keith Chisholm</b><small>CTO, Sila Services</small></span>
           </a>
         </div>
-      </div>
-    </section>
-    <section class="cp-sec bp" data-frame="on">
-      <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
-      <div class="cms-wrap"><h2 class="cp-h2">Operators running on Avoca</h2><div class="cp-stories" id="cpStories"></div></div>
-    </section>
-    <section class="cp-sec bp" data-frame="on">
-      <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
-      <div class="cms-wrap cp-faq-in">
-        <div><h2 class="cp-h2">Frequently asked questions</h2>
-          <nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p><a href="https://www.avoca.ai/compare/avoca-vs-podium">Avoca vs Podium<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg></a></nav></div>
-        <div class="cp-faq"><details open><summary><span>Is Avoca better than Broccoli?</span><i aria-hidden="true"></i></summary><p>It depends on how you want to run it. Broccoli is self-serve and quick to launch. Avoca suits growing shops that want a team to set the AI up with them and keep it tuned.</p></details><details><summary><span>How fast can we go live with Avoca?</span><i aria-hidden="true"></i></summary><p><span class="cp-tbc">real go-live numbers from CS.</span></p></details><details><summary><span>Can we change the AI ourselves?</span><i aria-hidden="true"></i></summary><p>Yes. Change greetings and fee timing in the dashboard under Agent settings. You can also ask Avo, which makes the change once you approve it.</p></details><details><summary><span>Does Avoca book directly into ServiceTitan?</span><i aria-hidden="true"></i></summary><p>Yes. Avoca is a ServiceTitan certified app with real-time, two-way booking, so the job is on the board when the call ends.</p></details><details><summary><span>What happens when the AI can&#x27;t handle a call?</span><i aria-hidden="true"></i></summary><p>A person steps in. Avoca&#x27;s human-in-the-loop backup takes over calls that need one, so callers aren&#x27;t left at a dead end.</p></details><details><summary><span>We already use Broccoli. How do we switch?</span><i aria-hidden="true"></i></summary><p><span class="cp-tbc">switching steps and contract notes.</span></p></details><details><summary><span>How does pricing compare?</span><i aria-hidden="true"></i></summary><p><span class="cp-tbc">Avoca pricing line. Broccoli doesn&#x27;t publish pricing.</span></p></details></div>
+      <div class="cp-faq-in cp-band-faq">
+          <div><h2 class="cp-h2">Frequently asked questions</h2>
+            <nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p><a href="https://www.avoca.ai/compare/avoca-vs-podium">Avoca vs Podium<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg></a></nav></div>
+          <div class="cp-faq"><details open><summary><span>Is Avoca better than Broccoli?</span><i aria-hidden="true"></i></summary><p>It depends on how you want to run it. Broccoli is self-serve and quick to launch. Avoca suits growing shops that want a team to set the AI up with them and keep it tuned.</p></details><details><summary><span>How fast can we go live with Avoca?</span><i aria-hidden="true"></i></summary><p><span class="cp-tbc">real go-live numbers from CS.</span></p></details><details><summary><span>Can we change the AI ourselves?</span><i aria-hidden="true"></i></summary><p>Yes. Change greetings and fee timing in the dashboard under Agent settings. You can also ask Avo, which makes the change once you approve it.</p></details><details><summary><span>Does Avoca book directly into ServiceTitan?</span><i aria-hidden="true"></i></summary><p>Yes. Avoca is a ServiceTitan certified app with real-time, two-way booking, so the job is on the board when the call ends.</p></details><details><summary><span>What happens when the AI can&#x27;t handle a call?</span><i aria-hidden="true"></i></summary><p>A person steps in. Avoca&#x27;s human-in-the-loop backup takes over calls that need one, so callers aren&#x27;t left at a dead end.</p></details><details><summary><span>We already use Broccoli. How do we switch?</span><i aria-hidden="true"></i></summary><p><span class="cp-tbc">switching steps and contract notes.</span></p></details><details><summary><span>How does pricing compare?</span><i aria-hidden="true"></i></summary><p><span class="cp-tbc">Avoca pricing line. Broccoli doesn&#x27;t publish pricing.</span></p></details></div>
+        </div>
       </div>
     </section>
   </main>
@@ -311,11 +304,7 @@
   </script>
   <script src="data/customers.js?v=79"></script>
   <script>
-    // three real customer stories (data/customers.js); no names of anyone who switched from Broccoli without their OK
-    (() => { const el = document.getElementById("cpStories"); const A = (window.AVOCA_CUSTOMERS || []).filter((c) => c.logo && (c.roiSummary || c.excerpt)).slice(0, 3);
-      const img = (u, w) => (u ? `${u}?w=${w}&auto=format` : ""); const esc = (s) => String(s || "").replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
-      el.innerHTML = A.map((c) => `<a class="cp-story" href="customer.html?slug=${encodeURIComponent(c.slug)}"><span class="cp-story-img"><img src="${img(c.thumb || c.hero, 720)}" alt="" loading="lazy"></span><img class="cp-story-logo" src="${img(c.logo, 200)}" alt="${esc((c.title || '').split('|')[0])}"><span class="cp-story-txt">${esc(c.roiSummary || c.excerpt)}</span></a>`).join(""); })();
-  </script>
+</script>
 
   <section class="cta" aria-label="Book a demo">
     <div class="sky" aria-hidden="true"><video data-src="assets/sky.mp4?v=2" poster="assets/sky-poster.jpg?v=2" muted loop playsinline preload="none"></video></div>

@@ -448,18 +448,11 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
             <span class="cp-bq-who"><i aria-hidden="true">{"".join(w[0] for w in CP_SILA['quoteAuthorName'].split()[:2])}</i><b>{_h.escape(CP_SILA['quoteAuthorName'])}</b><small>{_h.escape(CP_SILA['quoteAuthorTitle'])}, Sila Services</small></span>
           </a>
         </div>
-      </div>
-    </section>
-    <section class="cp-sec bp" data-frame="on">
-      {FRAME}
-      <div class="cms-wrap"><h2 class="cp-h2">Operators running on Avoca</h2><div class="cp-stories" id="cpStories"></div></div>
-    </section>
-    <section class="cp-sec bp" data-frame="on">
-      {FRAME}
-      <div class="cms-wrap cp-faq-in">
-        <div><h2 class="cp-h2">Frequently asked questions</h2>
-          <nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p>{"".join(f'<a href="{u}">{_h.escape(l)}{ARW}</a>' for l, u in c['related'])}</nav></div>
-        <div class="cp-faq">{"".join(f'<details{" open" if not i else ""}><summary><span>{_h.escape(f["q"])}</span><i aria-hidden="true"></i></summary><p>{_t(f["a"])}</p></details>' for i, f in enumerate(c['faqs']))}</div>
+      <div class="cp-faq-in cp-band-faq">
+          <div><h2 class="cp-h2">Frequently asked questions</h2>
+            <nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p>{"".join(f'<a href="{u}">{_h.escape(l)}{ARW}</a>' for l, u in c['related'])}</nav></div>
+          <div class="cp-faq">{"".join(f'<details{" open" if not i else ""}><summary><span>{_h.escape(f["q"])}</span><i aria-hidden="true"></i></summary><p>{_t(f["a"])}</p></details>' for i, f in enumerate(c['faqs']))}</div>
+        </div>
       </div>
     </section>
   </main>
@@ -482,11 +475,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
   </script>
   <script src="data/customers.js?v={V}"></script>
   <script>
-    // three real customer stories (data/customers.js); no names of anyone who switched from {_h.escape(comp)} without their OK
-    (() => {{ const el = document.getElementById("cpStories"); const A = (window.AVOCA_CUSTOMERS || []).filter((c) => c.logo && (c.roiSummary || c.excerpt)).slice(0, 3);
-      const img = (u, w) => (u ? `${{u}}?w=${{w}}&auto=format` : ""); const esc = (s) => String(s || "").replace(/[&<>"]/g, (m) => ({{ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }}[m]));
-      el.innerHTML = A.map((c) => `<a class="cp-story" href="customer.html?slug=${{encodeURIComponent(c.slug)}}"><span class="cp-story-img"><img src="${{img(c.thumb || c.hero, 720)}}" alt="" loading="lazy"></span><img class="cp-story-logo" src="${{img(c.logo, 200)}}" alt="${{esc((c.title || '').split('|')[0])}}"><span class="cp-story-txt">${{esc(c.roiSummary || c.excerpt)}}</span></a>`).join(""); }})();
-  </script>
+</script>
 """
     ch = re.sub(r'<meta name="description" content="[^"]*" />', lambda m: f'<meta name="description" content="{_h.escape(c["seo"]["metaDescription"], quote=True)}" />', chead.replace("{TITLE}", _h.escape(c["seo"]["seoTitle"])))
     page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
