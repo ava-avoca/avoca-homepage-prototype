@@ -8,3 +8,4 @@ assets/integrations/src/
 # reference-only placeholder video (third-party footage): local use, never committed or deployed
 assets/hero-placeholder.mp4
 out/
+.impeccable/hook.cache.json

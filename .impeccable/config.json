@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-01T19:32:39.588Z",
+        "reason": "Avoca brand typeface (tokens.css --font-sans), part of the established visual identity Esteban is building the site on"
+      }
+    ]
+  }
+}
