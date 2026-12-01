@@ -435,3 +435,6 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
 .nav.open .brand-set:not(.brand-ink) { opacity: 0; }
 .nav.inking.open .brand-set:not(.brand-ink) img { transition: filter 0s var(--nav-swap) !important; } /* hidden by then */
 .nav.inking:not(.open) .brand-set:not(.brand-ink) img { transition: none !important; }            /* back to cream before it shows */
+
+/* Who We Serve > Agents for all sizes: roomier icon box (8px around the 18px icon); negative margins keep the row height and text position */
+#np-serve .np-small .np-ibox { width: 34px; height: 34px; margin: -5px 10px -5px -8px; }
