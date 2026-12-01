@@ -188,7 +188,7 @@ img.cp-mark { display: block; flex: none; background: none; object-fit: contain;
 .cp-answer-film .ch-early-scrim { background: linear-gradient(180deg, rgba(0,0,0,0) 55%, #000 100%), linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.35) 32%, rgba(0,0,0,0) 60%), linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%); }
 .cp-band { padding: 32px 0 clamp(200px, 26vw, 380px);
   /* radial fade (Figma 3949:4162): black pooled under the film, opening out to navy toward the sides and bottom */
-  background: radial-gradient(72% 90% at 50% 0%, #000 0%, #000 32%, color-mix(in srgb, var(--navy) 45%, #000) 62%, var(--navy) 100%) var(--navy); }
+  background: linear-gradient(180deg, #000 0, rgba(0,0,0,.85) 120px, rgba(0,0,0,0) 420px), radial-gradient(72% 90% at 50% 0%, #000 0%, #000 32%, color-mix(in srgb, var(--navy) 45%, #000) 62%, var(--navy) 100%) var(--navy); }
 /* band under the film (Figma): two-tone heading, then a bento: two story cards (photo | line + stat) left, a tall quote card right */
 .cp-band { color: var(--cream); padding-top: clamp(140px, 14vw, 220px); }
 .cp-band-h { margin: 0 auto clamp(96px, 9vw, 140px); max-width: 880px; text-align: center; font-size: clamp(32px, 3.2vw, 48px); line-height: 1.2; font-weight: 500; letter-spacing: -.02em; }

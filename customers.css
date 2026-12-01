@@ -545,7 +545,7 @@ html.vx-lock { overflow: hidden; }
 .ch-card-meta { display: none; }
 #chEarly .ch-early-scrim { background: linear-gradient(180deg, rgba(0,0,0,0) 60%, #000 100%), linear-gradient(90deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.35) 32%, rgba(0,0,0,0) 60%), linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%); }
 .ch-list-dark { color: var(--cream); padding: clamp(120px, 12vw, 200px) 0 clamp(96px, 9vw, 140px);
-  background: radial-gradient(72% 900px at 50% 0%, #000 0%, #000 22%, color-mix(in srgb, var(--navy) 45%, #000) 45%, var(--navy) 75%) var(--navy); }
+  background: linear-gradient(180deg, #000 0, rgba(0,0,0,.85) 120px, rgba(0,0,0,0) 420px), radial-gradient(72% 900px at 50% 0%, #000 0%, #000 22%, color-mix(in srgb, var(--navy) 45%, #000) 45%, var(--navy) 75%) var(--navy); }
 .ch-list-dark .ch-h2 { max-width: 880px; margin-bottom: 56px; color: var(--cream); font-size: clamp(32px, 3.2vw, 48px); line-height: 1.2; font-weight: 500; }
 .ch-list-dark .ch-h2 span { display: block; color: color-mix(in srgb, var(--cream) 55%, transparent); }
 .ch-list-dark .ch-filters { gap: 12px; margin-bottom: 32px; }
