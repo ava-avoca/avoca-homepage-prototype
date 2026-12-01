@@ -323,3 +323,93 @@ demo = dhead.replace("{TITLE}", "Book a Demo | Avoca") + "\n" + f"""<body class=
 """
 open("demo.html", "w").write(demo.replace("{V}", V).replace("{{V}}", V))
 print("built demo.html")
+
+# ---------------- Compare pages (Framer's /compare structure, our system): one page per data/compare/<slug>.json -> compare-<slug>.html ----------------
+# Rendered to static HTML here (indexable, FAQ schema in the page). Strings starting "TBC:" render as visible placeholders (.cp-tbc).
+import glob, html as _h, json as _j
+def _t(s):
+    s = str(s or "")
+    return f'<span class="cp-tbc">{_h.escape(s[4:].strip() or "TBC")}</span>' if s.startswith("TBC") else _h.escape(s)
+CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+ARW = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
+def _table(t, comp, tid=""):
+    head = "".join(f"<th scope=\"col\"{' class=\"cp-us\"' if c == 'Avoca' else ''}>{_h.escape(c)}</th>" for c in t["columns"])
+    rows = "".join(f"""<tr><th scope="row">{_h.escape(r['label'])}</th><td class="cp-us" data-l="Avoca">{_t(r['avoca'])}</td><td data-l="{_h.escape(comp)}">{_t(r['competitor'])}</td><td class="cp-choose" data-l="{_h.escape(t['columns'][3])}">{_t(r['choose'])}</td></tr>""" for r in t["rows"])
+    return f'<div class="cp-table-wrap"{tid}><table class="cp-table"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+chead = head.replace("</head>", '  <link rel="stylesheet" href="compare.css?v={V}" />\n</head>')
+ctail = f"""
+{cta}
+{footer}
+  <script src="btn.js?v=1"></script>
+  <script src="nav.js?v=1794969000"></script>
+  <script src="cta-form.js"></script>
+  <script src="stripes.js"></script>
+  <script src="mobile.js?v=36"></script>
+</body>
+</html>
+"""
+for cf in sorted(glob.glob("data/compare/*.json")):
+    c = _j.load(open(cf)); comp = c["competitorName"]; h = c["hero"]
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in c["faqs"] if not f["a"].startswith("TBC")]}
+    body = f"""
+  <main class="cp" id="comparePage">
+    <section class="cp-hero bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap cp-hero-in">
+        <div class="cp-vs" aria-hidden="true"><span class="cp-vs-us"><img src="assets/logo-icon.svg" width="26" height="26" alt="">Avoca</span><i>vs</i><span class="cp-vs-them">{_h.escape(comp)}</span></div>
+        <h1>{_h.escape(h['headline'])}</h1>
+        <p class="cp-sub">{_t(h['subheading'])}</p>
+        <div class="cp-ctas"><a class="btn" data-variant="shift" data-tone="navy" data-size="lg" href="{h['primary'][1]}">{_h.escape(h['primary'][0])}</a><a class="btn" data-variant="shift" data-tone="cream" data-size="lg" href="{h['secondary'][1]}">{_h.escape(h['secondary'][0])}</a></div>
+        <a class="cp-textlink" href="{h['link'][1]}">{_h.escape(h['link'][0])}{ARW}</a>
+      </div>
+    </section>
+    <section class="cp-sec bp" data-frame="on" id="compare">
+      {FRAME}
+      <div class="cms-wrap"><h2 class="cp-h2">{_h.escape(c['glance']['title'])}</h2>{_table(c['glance'], comp)}</div>
+    </section>
+    <section class="cp-sec bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap"><h2 class="cp-h2">{_h.escape(c['cost']['title'])}</h2><p class="cp-note">{_h.escape(c['cost']['note'])}</p>{_table(c['cost'], comp)}</div>
+    </section>
+    <section class="cp-sec bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap">
+        <div class="cp-why-head"><h2 class="cp-h2">{_h.escape(c['why']['title'])}</h2><p>{_h.escape(c['why']['lede'])}</p><a class="btn" data-variant="shift" data-tone="navy" href="demo.html">See it in a demo</a></div>
+        <div class="cp-rows">{"".join(f'<article class="cp-row"><div class="cp-row-txt"><span class="cp-n">0{i}</span><h3>{_h.escape(r["title"])}</h3><p>{_t(r["body"])}</p></div><div class="cp-visual" role="img" aria-label="{_h.escape(r["visual"])}"><span>{_h.escape(r["visual"])}</span></div></article>' for i, r in enumerate(c['why']['rows'], 1))}</div>
+      </div>
+    </section>
+    <section class="cp-sec bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap"><h2 class="cp-h2">{_h.escape(c['platform']['title'])}</h2>
+        <div class="cp-cards">{"".join(f'<a class="cp-card" href="{x["href"]}"><b>{_h.escape(x["title"])}</b><span>{_h.escape(x["body"])}</span>{ARW}</a>' for x in c['platform']['cards'])}</div></div>
+    </section>
+    <section class="cp-sec cp-answer bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap cp-answer-in"><h2 class="cp-h2">{_h.escape(c['shortAnswer']['title'])}</h2><div><p>{_t(c['shortAnswer']['body'])}</p><a class="cp-textlink" href="{c['shortAnswer']['link'][1]}">{_h.escape(c['shortAnswer']['link'][0])}{ARW}</a></div></div>
+    </section>
+    <section class="cp-sec bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap"><h2 class="cp-h2">Operators running on Avoca</h2><div class="cp-stories" id="cpStories"></div></div>
+    </section>
+    <section class="cp-sec bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap cp-faq-in">
+        <div><h2 class="cp-h2">Frequently asked questions</h2>
+          <nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p>{"".join(f'<a href="{u}">{_h.escape(l)}{ARW}</a>' for l, u in c['related'])}</nav></div>
+        <div class="cp-faq">{"".join(f'<details{" open" if not i else ""}><summary>{_h.escape(f["q"])}<i aria-hidden="true"></i></summary><p>{_t(f["a"])}</p></details>' for i, f in enumerate(c['faqs']))}</div>
+      </div>
+    </section>
+  </main>
+  <script type="application/ld+json">{_j.dumps(faq_ld)}</script>
+  <script src="data/customers.js?v={V}"></script>
+  <script>
+    // three real customer stories (data/customers.js); no names of anyone who switched from {_h.escape(comp)} without their OK
+    (() => {{ const el = document.getElementById("cpStories"); const A = (window.AVOCA_CUSTOMERS || []).filter((c) => c.logo && (c.roiSummary || c.excerpt)).slice(0, 3);
+      const img = (u, w) => (u ? `${{u}}?w=${{w}}&auto=format` : ""); const esc = (s) => String(s || "").replace(/[&<>"]/g, (m) => ({{ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }}[m]));
+      el.innerHTML = A.map((c) => `<a class="cp-story" href="customer.html?slug=${{encodeURIComponent(c.slug)}}"><span class="cp-story-img"><img src="${{img(c.thumb || c.hero, 720)}}" alt="" loading="lazy"></span><img class="cp-story-logo" src="${{img(c.logo, 200)}}" alt="${{esc((c.title || '').split('|')[0])}}"><span class="cp-story-txt">${{esc(c.roiSummary || c.excerpt)}}</span></a>`).join(""); }})();
+  </script>
+"""
+    ch = re.sub(r'<meta name="description" content="[^"]*" />', lambda m: f'<meta name="description" content="{_h.escape(c["seo"]["metaDescription"], quote=True)}" />', chead.replace("{TITLE}", _h.escape(c["seo"]["seoTitle"])))
+    page = ch + "\n" + top + body + ctail
+    open(f"compare-{c['slug']}.html", "w").write(page.replace("{V}", V))
+    print(f"built compare-{c['slug']}.html")
