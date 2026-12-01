@@ -14,5 +14,7 @@ for e in eps:  # "Episode 1 · Rescue Air & Plumbing" -> name "Rescue Air & Plum
 show = {"youtube": "https://www.youtube.com/watch?v=Rs4B5M7Gvm8&list=PLrzlO6-XsHNcR7J-MZreVfFi5dbLWMqk6&index=6",
         "spotify": "https://open.spotify.com/episode/1kdj9dfaIedu2XLmTGZW50?si=7fb850e7ba224b6a",
         "apple": "https://podcasts.apple.com/us/podcast/trade-secrets-from-the-ground-up-stories-of/id1896316214"}
-open("data/podcast.js", "w").write("window.AVOCA_PODCAST = " + json.dumps({"show": show, "episodes": eps}, ensure_ascii=False) + ";\n")
+# platform icons (YouTube + Spotify from Font Awesome brands, Apple Podcasts from the current site), kept in data/podcast-icons.json
+icons = json.load(open("data/podcast-icons.json"))
+open("data/podcast.js", "w").write("window.AVOCA_PODCAST = " + json.dumps({"show": show, "episodes": eps, "icons": icons}, ensure_ascii=False) + ";\n")
 print(len(eps), "episodes -> data/podcast.js")

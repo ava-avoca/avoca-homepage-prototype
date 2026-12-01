@@ -221,48 +221,51 @@ talk = thead.replace("{TITLE}", "Talk to Avoca's AI CSR | Avoca") + "\n" + top +
 open("talk.html", "w").write(talk.replace("{V}", V))
 print("built talk.html")
 
-# ---------------- Podcast (Trade Secrets): same chrome; data from data/podcast.js (fetch-podcast.py), behaviour in podcast.js ----------------
+# ---------------- Podcast (Trade Secrets): full-page like avoca.ai/media (own top bar, no site nav), then a film that grows to
+# full screen as you scroll (as on /attract), then the episode details + picker, then the site footer. Data: data/podcast.js.
 phead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V}" />\n</head>')
 ptail = f"""
 {footer}
   <script src="btn.js?v=1"></script>
-  <script src="nav.js?v=1794969000"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="data/podcast.js?v={{V}}"></script>
   <script src="podcast.js?v={{V}}"></script>
-  <script src="mobile.js?v=36"></script>
 </body>
 </html>
 """
-ARR = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
-podcast = phead.replace("{TITLE}", "Trade Secrets: From the Ground Up | Avoca Podcast").replace('<body class="cms">', '<body class="cms pd-body">') + "\n" + top.replace('<body class="cms">', '<body class="cms pd-body">') + f"""
+ARR_R = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.8 3.8L13 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+ARR_L = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.2 3.8L3 8l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+podcast = phead.replace("{TITLE}", "Trade Secrets: From the Ground Up | Avoca Podcast") + "\n" + f"""<body class="cms pd-body">
   <main class="pd-page" id="podPage">
-    <section class="pd-head bp" data-frame="on">
-      {FRAME}
-      <div class="cms-wrap pd-head-in">
-        <div class="pd-title">
-          <p class="pd-eb pd-in" data-g="top"><i aria-hidden="true"></i>The Avoca podcast · Season 1</p>
-          <h1 class="pd-in" data-g="content">Trade Secrets:<br>From the Ground Up</h1>
-          <p class="pd-dek pd-in" data-g="content">Avoca co-founder Tyson Chen sits down with the operators behind the best service businesses and asks how they actually did it.</p>
-        </div>
-        <div class="pd-listen pd-in" data-g="top">
-          <span>Listen on</span><nav id="pdShow" aria-label="Listen on"></nav>
-          <a class="btn" data-variant="square-fill" data-tone="cream" href="index.html">Explore Avoca</a>
-        </div>
+    <section class="pd-hero" aria-label="Trade Secrets">
+      <div class="pd-bg" id="pdBg" aria-hidden="true"></div>
+      <div class="pd-scrim" aria-hidden="true"></div>
+      <header class="pd-bar pd-in" data-g="top">
+        <a class="pd-brand" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon.svg" width="30" height="30" alt=""><span>Trade Secrets:<br>From the Ground Up</span></a>
+        <a class="pd-explore" href="index.html">Explore Avoca{ARR_R}</a>
+      </header>
+      <div class="pd-copy">
+        <p class="pd-eb pd-in" data-g="content">Trade Secrets</p>
+        <h1 class="pd-in" data-g="content">From the Ground Up</h1>
+        <p class="pd-dek pd-in" data-g="content">Avoca co-founder Tyson Chen sits down with the operators behind the best service businesses and asks how they actually did it. The early bets that paid off, the decisions that didn't age well, the systems they wish they'd built sooner.</p>
+        <div class="pd-subs pd-in" data-g="content" id="pdSubs"></div>
+      </div>
+      <div class="pd-foot">
+        <div class="pd-arrows pd-in" data-g="content"><button type="button" class="pd-arrow" data-d="-1" aria-label="Previous episode">{ARR_L}</button><button type="button" class="pd-arrow" data-d="1" aria-label="Next episode">{ARR_R}</button></div>
+        <p class="pd-now pd-in" data-g="content" id="pdNow" aria-live="polite"></p>
+        <a class="pd-cue pd-in" data-g="content" href="#pdFilm">Watch the episode<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.8 8.8L8 13l4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
       </div>
     </section>
-    <section class="pd-main bp" data-frame="on">
+    <section class="pd-film" id="pdFilm" aria-label="Episode video">
+      <div class="pd-stage"><div class="pd-player" id="pdPlayer"></div></div>
+    </section>
+    <section class="pd-info bp" data-frame="on">
       {FRAME}
-      <div class="cms-wrap pd-grid">
-        <div class="pd-player">
-          <div class="pd-video pd-in" data-g="content" id="pdVideo"></div>
-          <div class="pd-now pd-in" data-g="content" id="pdNow"></div>
-        </div>
-        <div class="pd-list">
-          <div class="pd-list-head pd-in" data-g="content"><span>All episodes</span><span id="pdCount"></span></div>
-          <ol class="pd-eps" id="pdEps"></ol>
-        </div>
-      </div>
+      <div class="cms-wrap pd-info-in" id="pdInfo" aria-live="polite"></div>
+    </section>
+    <section class="pd-eps-sec bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap"><div class="pd-eps-head"><h2>All episodes</h2><span id="pdCount"></span></div><ol class="pd-eps" id="pdEps"></ol></div>
     </section>
   </main>
 """ + ptail
