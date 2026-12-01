@@ -22,7 +22,7 @@
 /* ---------- body copy ---------- */
 .lg-body { font-size: 16px; line-height: 1.7; color: color-mix(in srgb, var(--navy) 82%, transparent); }
 .lg-body p { margin: 12px 0 0; }
-.lg-body a { color: var(--link-blue); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
+.lg-body a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
 .lg-body a:hover { color: var(--blue); }
 .lg-body strong { font-weight: 600; color: var(--navy); }
 .lg-body code { font-size: .92em; padding: 1px 6px; background: var(--cream-2); border: 1px solid var(--rule); }
@@ -56,7 +56,7 @@
 
 /* contact + other documents */
 .lg-contact { margin-top: 8px; padding: 22px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 15px; }
-.lg-contact p { margin: 0; } .lg-contact a { color: var(--link-blue); }
+.lg-contact p { margin: 0; } .lg-contact a { color: var(--blue); }
 .lg-others { margin-top: 64px; }
 .lg-others h2 { margin: 0 0 18px; font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
 .lg-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -75,11 +75,11 @@
 .ux-card h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 56px; line-height: .92; text-transform: uppercase; }
 .ux-msg { margin: 0; font-size: 18px; line-height: 1.5; color: var(--text-muted); }
 .ux-redirect { margin: 8px 0 0; font-size: 14px; color: var(--text-faint); }
-.ux-redirect a { color: var(--link-blue); text-decoration: underline; text-underline-offset: 2px; }
+.ux-redirect a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
 .ux-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
 .ux-btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; font-size: 15px; font-weight: 500; color: var(--navy); border: 1px solid color-mix(in srgb, var(--navy) 30%, transparent); transition: border-color .2s, background-color .2s; }
 .ux-btn:hover { border-color: var(--navy); }
-.ux-btn-primary { background: var(--cta-blue); border-color: var(--cta-blue); color: #fff; }
+.ux-btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
 .ux-btn-primary:hover { background: var(--blue); border-color: var(--blue); }
 
 html:has(body.legal-body) { scroll-behavior: smooth; }

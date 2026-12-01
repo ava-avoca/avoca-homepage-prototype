@@ -82,7 +82,7 @@ body.cms { --cream-2: #f6f0e5; /* cards/inputs: a lighter tint of the page cream
 .cs-pull { margin: 32px 0; padding: 4px 0 4px 26px; border-left: 3px solid var(--blue); }
 .cs-pull p { margin: 0 0 10px; font-size: 21px; line-height: 1.45; color: var(--navy); }
 .cs-pull cite { font-style: normal; font-size: 14px; color: color-mix(in srgb, var(--navy) 60%, transparent); }
-.cs-quote { margin: 48px 0; padding: 34px 36px; background: var(--cream-2); border: 1px solid color-mix(in srgb, var(--navy) 12%, transparent); box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--orange); }
+.cs-quote { margin: 48px 0; padding: 34px 36px; background: var(--cream-2); border: 1px solid color-mix(in srgb, var(--navy) 12%, transparent); box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ombre-3); }
 .cs-quote p { margin: 0 0 18px; font-size: 22px; line-height: 1.45; color: var(--navy); }
 .cs-quote cite { font-style: normal; font-size: 14px; color: color-mix(in srgb, var(--navy) 65%, transparent); } .cs-quote cite b { color: var(--navy); }
 /* sidebar */
@@ -226,7 +226,7 @@ body.cms { --cream-2: #f6f0e5; /* cards/inputs: a lighter tint of the page cream
 .cs-qtext { position: relative; padding: 40px 24px 36px 76px; }
 .cs-qmark { position: absolute; left: 32px; top: 44px; width: 22px; height: 22px; color: var(--navy); }
 .cs-qcard blockquote { margin: 0 0 28px; font-size: 19px; line-height: 1.75; color: var(--navy); }
-.cs-qcard mark { background: var(--amber); color: #fff; padding: 2px 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.cs-qcard mark { background: var(--ombre-1); color: #fff; padding: 2px 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .cs-qcard figcaption { font-size: 16px; line-height: 1.5; color: var(--navy); }
 .cs-qface { position: absolute; right: 18px; bottom: 0; width: 250px; height: calc(100% + 34px); object-fit: contain; object-position: bottom center; pointer-events: none; }
 .cs-call { position: relative; margin: 72px 0 56px; background: #f3f1ed; border: 1.5px solid #b6bcc8; }

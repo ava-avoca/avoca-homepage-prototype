@@ -407,7 +407,7 @@
 body .nav .nav-demo { transform: none !important; }
 body .nav .nav-demo:hover, body .nav .nav-demo:focus-visible,
 body .nav.open .nav-demo:hover, body .nav.open .nav-demo:focus-visible,
-body[data-era="new"] .nav.float .nav-demo:hover, body[data-era="new"] .nav.float .nav-demo:focus-visible { box-shadow: 4px 4px 0 var(--cta-blue); transform: none; }
+body[data-era="new"] .nav.float .nav-demo:hover, body[data-era="new"] .nav.float .nav-demo:focus-visible { box-shadow: 4px 4px 0 var(--blue); transform: none; }
 /* Log in hover: one colour format for every state (no oklab/color-mix vs rgba mix), transparent-white start, so the
    fade interpolates cleanly instead of snapping or flashing dark */
 body .nav .nav-login { background-color: rgba(255, 255, 255, 0); transition: background-color .2s ease, border-color .2s ease, color .2s ease; }

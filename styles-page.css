@@ -11,12 +11,12 @@
 .sg-cols button { all: unset; cursor: pointer; display: grid; grid-template-columns: 26px 1fr auto auto; align-items: center; gap: 8px; padding: 9px 10px; font-size: 13.5px; color: var(--text); }
 .sg-cols button i { font-style: normal; display: grid; place-items: center; width: 26px; height: 26px; background: var(--cream-2); font-size: 12px; color: var(--text-muted); }
 .sg-cols button small { font-size: 12px; color: var(--text-faint); }
-.sg-cols button .dot { width: 6px; height: 6px; background: var(--orange); }
+.sg-cols button .dot { width: 6px; height: 6px; background: var(--ombre-3); }
 .sg-cols button:hover { background: var(--cream-2); }
 .sg-cols button.on { background: var(--navy); color: var(--cream); }
 .sg-cols button.on i { background: var(--blue); color: var(--white); } .sg-cols button.on small { color: rgba(245,242,237,.6); }
 .sg-foot { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 14px; border-top: 1px solid var(--rule); }
-.sg-edits { grid-column: 1 / -1; font-size: 12px; color: var(--text-faint); } .sg-foot.dirty .sg-edits b { color: var(--orange); }
+.sg-edits { grid-column: 1 / -1; font-size: 12px; color: var(--text-faint); } .sg-foot.dirty .sg-edits b { color: var(--ombre-3); }
 .sg-foot button { all: unset; cursor: pointer; text-align: center; padding: 8px 0; border: 1px solid var(--rule); font-size: 12.5px; }
 .sg-foot button[data-a=copy] { background: var(--blue); border-color: var(--blue); color: var(--white); }
 .sg-foot button:hover { border-color: var(--navy); }
@@ -50,7 +50,7 @@
 .sg-card { all: unset; cursor: pointer; display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--rule); transition: border-color .15s, box-shadow .15s; }
 .sg-card:hover { border-color: rgba(13,32,79,.35); }
 .sg-card.sel, .sg-ts.sel, .sg-tr.sel { box-shadow: 0 0 0 2px var(--blue); border-color: var(--blue); }
-.sg-card.edited .sg-nm::after, .sg-ts.edited .sg-nm::after, .sg-tr.edited .sg-nm::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 6px; vertical-align: middle; background: var(--orange); }
+.sg-card.edited .sg-nm::after, .sg-ts.edited .sg-nm::after, .sg-tr.edited .sg-nm::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 6px; vertical-align: middle; background: var(--ombre-3); }
 .sg-cap { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px 12px; border-top: 1px solid var(--rule); }
 .sg-swatch { display: block; height: 112px; background: repeating-conic-gradient(#e9e6e1 0 25%, #fff 0 50%) 0 0 / 14px 14px; }
 .sg-swatch span { display: block; height: 100%; }
@@ -81,14 +81,14 @@
 .sg-content { position: absolute; top: 18%; bottom: 18%; left: 4.6%; right: 4.6%; display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.6%; }
 .sg-content i { background: rgba(243,89,32,.1); border-left: 1px solid rgba(243,89,32,.5); border-right: 1px solid rgba(243,89,32,.5); }
 .sg-lab { position: absolute; font: 500 11px/1 ui-monospace, Menlo, monospace; background: var(--navy); color: var(--cream); padding: 4px 6px; }
-.sg-lab.l1 { top: 6px; left: 7.4%; } .sg-lab.l2 { bottom: 6px; left: 11.2%; } .sg-lab.l3 { bottom: 6px; right: 11.2%; background: var(--orange); }
+.sg-lab.l1 { top: 6px; left: 7.4%; } .sg-lab.l2 { bottom: 6px; left: 11.2%; } .sg-lab.l3 { bottom: 6px; right: 11.2%; background: var(--ombre-3); }
 /* effects + motion */
 .sg-fx { display: grid; place-items: center; height: 150px; background: var(--cream-2); }
 .sg-fx-box { display: block; width: 96px; height: 64px; background: var(--white); border: 1px solid var(--navy); }
 .sg-fx-stripe { display: block; width: 160px; height: 24px; background: var(--stripes); }
 .sg-mo { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 12px; padding: 14px; background: var(--cream-2); }
 .sg-curve { width: 120px; height: 128px; } .sg-curve .ax { stroke: var(--rule); fill: none; }
-.sg-curve .hd { stroke: rgba(13,32,79,.35); fill: none; stroke-dasharray: 3 3; } .sg-curve .cv { stroke: var(--blue); stroke-width: 2.5; fill: none; } .sg-curve circle { fill: var(--orange); }
+.sg-curve .hd { stroke: rgba(13,32,79,.35); fill: none; stroke-dasharray: 3 3; } .sg-curve .cv { stroke: var(--blue); stroke-width: 2.5; fill: none; } .sg-curve circle { fill: var(--ombre-3); }
 .sg-track { position: relative; display: block; height: 120px; border-left: 1px solid var(--rule); }
 .sg-track i { position: absolute; left: -6px; bottom: 0; width: 12px; height: 12px; background: var(--blue); transition: bottom 1.2s; }
 .sg-card:hover .sg-track i { bottom: calc(100% - 12px); }
@@ -101,7 +101,7 @@
 .sg-dark { display: block; background: var(--navy); padding: 14px; }
 .sg-email { display: flex; width: min(430px, 100%); height: 62px; background: var(--cream); box-shadow: var(--shadow-hard); border: 1px solid var(--navy); }
 .sg-email span { flex: 1; display: flex; align-items: center; padding: 0 18px; color: var(--text-faint); font-size: var(--fs-body-lg); }
-.sg-email b { display: flex; align-items: center; padding: 0 18px; margin: 3px; background: var(--cta-blue); color: var(--white); font-weight: 500; }
+.sg-email b { display: flex; align-items: center; padding: 0 18px; margin: 3px; background: var(--blue); color: var(--white); font-weight: 500; }
 .sg-stat b { display: block; font-family: var(--font-num); font-weight: 400; font-size: var(--fs-stat); line-height: 1.1; } .sg-stat span { font-size: var(--fs-body); }
 .sg-chips { display: flex; gap: 8px; } .sg-chips span { padding: 8px 12px; border: 1px solid var(--rule); font-size: var(--fs-sm); }
 .sg-chips .on { background: var(--navy); color: var(--cream); border-color: var(--navy); }
@@ -126,7 +126,7 @@
 .sg-field { padding: 10px 20px; } .sg-field p { margin: 6px 0 0; font-size: 12px; color: var(--text-faint); line-height: 1.4; }
 .sg-fh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
 .sg-fh code { font: 500 12px ui-monospace, "SF Mono", Menlo, monospace; color: var(--text-muted); } .sg-field.edited .sg-fh code { color: var(--blue); }
-.sg-rs { all: unset; cursor: pointer; font-size: 11.5px; color: var(--orange); } .sg-rs:hover { text-decoration: underline; }
+.sg-rs { all: unset; cursor: pointer; font-size: 11.5px; color: var(--ombre-3); } .sg-rs:hover { text-decoration: underline; }
 .sg-in { width: 100%; min-width: 0; height: 34px; padding: 0 10px; border: 1px solid var(--rule); background: var(--white); color: var(--text); font: 500 12.5px/1 ui-monospace, "SF Mono", Menlo, monospace; box-sizing: border-box; }
 .sg-in.area { height: auto; padding: 8px 10px; line-height: 1.4; resize: vertical; }
 .sg-in:focus { outline: 2px solid var(--blue); outline-offset: -1px; }

@@ -13,10 +13,6 @@
   /* "A New Era": blue ombre replaces the retro amber/orange accents (light blue → brand blue → deep blue → navy) */
   --ombre-1: #7fbcf0;       /* light blue */
   --ombre-3: #0b4a9e;       /* deep blue: the step between brand blue and navy */
-  --amber: var(--ombre-1);  /* legacy accent names now point at the ombre steps */
-  --orange: var(--ombre-3);
-  --cta-blue: #007aff;      /* hero/CTA button blue */
-  --link-blue: #006ee5;
 
   /* ---------- Color: earth (Noodling palette 125:852) — accents for industry/real-world moments ---------- */
   --earth-espresso: #37241b;
