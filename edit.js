@@ -3,7 +3,8 @@
  * Save posts {old, new, n} to /__copy, which swaps the n-th occurrence in the file and rebuilds the pages, then this reloads.
  * TBC placeholders: typing over one replaces the placeholder with real copy. */
 (() => {
-  if (!new URLSearchParams(location.search).has("edit")) return;
+  const _q = new URLSearchParams(location.search);
+  if (!_q.has("edit") || _q.get("edit") === "0") return;
   const file = document.querySelector('meta[name="avoca-copy"]')?.content;
   const bar = document.createElement("div"); bar.className = "ed-bar";
   const css = document.createElement("style");
