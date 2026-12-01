@@ -1,14 +1,9 @@
 /* ================= Masthead B (index.html?mast=b): big display headline bottom-left, description + work-email field on the right,
-   a hairline under both. Everything is scoped to html[data-mast="b"] so the default masthead is untouched. ================= */
+   Everything is scoped to html[data-mast="b"] so the default masthead is untouched. ================= */
 html[data-mast="b"] body[data-era="new"] .era-copy {
   flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 48px;
   text-align: left; padding-bottom: 44px;
 }
-/* hairline under the copy, inside the content inset */
-html[data-mast="b"] body[data-era="new"] .era-copy::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: color-mix(in srgb, var(--cream) 28%, transparent);
-}
-@media (min-width: 761px) { html[data-mast="b"] body[data-era="new"] .era-copy::after { left: 69px; right: 69px; } }
 
 html[data-mast="b"] body[data-era="new"] .era-h1 {
   margin: 0; font-family: var(--font-display); font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0;
