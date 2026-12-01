@@ -1,0 +1,44 @@
+/* ================= Masthead B (index.html?mast=b): big display headline bottom-left, description + work-email field on the right,
+   a hairline under both. Everything is scoped to html[data-mast="b"] so the default masthead is untouched. ================= */
+html[data-mast="b"] body[data-era="new"] .era-copy {
+  flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 48px;
+  text-align: left; padding-bottom: 44px;
+}
+/* hairline under the copy, inside the content inset */
+html[data-mast="b"] body[data-era="new"] .era-copy::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: color-mix(in srgb, var(--cream) 28%, transparent);
+}
+@media (min-width: 761px) { html[data-mast="b"] body[data-era="new"] .era-copy::after { left: 69px; right: 69px; } }
+
+html[data-mast="b"] body[data-era="new"] .era-h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0;
+  font-size: clamp(56px, 7.2vw, 124px); line-height: .88; white-space: normal; text-wrap: balance; color: var(--cream);
+  text-shadow: 0 4px 48px rgba(0, 0, 0, .35);
+}
+html[data-mast="b"] body[data-era="new"] .era-h1 br { display: inline; }
+
+html[data-mast="b"] body[data-era="new"] .era-side {
+  flex: none; width: min(440px, 100%); flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start; gap: 22px;
+}
+html[data-mast="b"] body[data-era="new"] .era-side p { margin: 0; font-size: 17px; line-height: 1.6; color: color-mix(in srgb, var(--cream) 78%, transparent); text-align: left; }
+html[data-mast="b"] body[data-era="new"] .era-side p::after { display: none; }
+html[data-mast="b"] body[data-era="new"] .era-side .era-cta { display: none; }
+
+/* work email + Book a Demo, one flat bar */
+.mast-email { display: none; }
+html[data-mast="b"] .mast-email { display: grid; grid-template-columns: 1fr auto; width: 100%; gap: 0; }
+.mast-email input {
+  all: unset; box-sizing: border-box; height: 48px; padding: 0 16px; min-width: 0;
+  font: 500 15px/1 var(--font-sans); color: var(--navy); background: var(--cream-2); border: 1px solid transparent; transition: border-color .2s;
+}
+.mast-email input::placeholder { color: color-mix(in srgb, var(--navy) 55%, transparent); }
+.mast-email input:focus-visible { border-color: var(--blue); }
+.mast-email .btn { height: 48px; --btn-h: 48px; }
+.mast-email .mast-err { grid-column: 1 / -1; margin: 8px 0 0; font-size: 13px; color: var(--cream); }
+.mast-email .mast-err[hidden] { display: none; }
+
+@media (max-width: 760px) {
+  html[data-mast="b"] body[data-era="new"] .era-copy { flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 32px; }
+  html[data-mast="b"] body[data-era="new"] .era-h1 { font-size: clamp(44px, 13vw, 72px); }
+  html[data-mast="b"] body[data-era="new"] .era-side { width: 100%; }
+}

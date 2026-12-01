@@ -34,9 +34,14 @@
   <link rel="stylesheet" href="ind-bento.css?v=29" />
   <link rel="stylesheet" href="ind-grid.css?v=3" />
   <link rel="stylesheet" href="layout.css" />
+  <link rel="stylesheet" href="mast-b.css?v=1" />
 </head>
 <body>
-  <script>document.documentElement.classList.add("js");</script>
+  <script>document.documentElement.classList.add("js");
+    // masthead B: ?mast=b on, ?mast=a off, remembered in this browser (set before paint so there's no flash)
+    (() => { const q = new URLSearchParams(location.search).get("mast"); let m = "a";
+      try { if (q) localStorage.setItem("avoca-mast", q); m = localStorage.getItem("avoca-mast") || "a"; } catch (e) { m = q || "a"; }
+      if (m === "b") document.documentElement.dataset.mast = "b"; })();</script>
   <!-- ============ HERO ============ -->
   <section class="hero" aria-label="Avoca">
     <div class="banner">
@@ -616,6 +621,7 @@
   <script src="nav.js?v=1794969003"></script>
   <script src="variants.js?v=15"></script>
   <script src="era.js?v=5"></script>
+  <script src="mast-b.js?v=1"></script>
   <script src="hero.js?v=1794972001"></script>
   <script async id="hlsjs" src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="stories.js?v=27"></script>
