@@ -438,3 +438,5 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
 
 /* Who We Serve > Agents for all sizes: roomier icon box (8px around the 18px icon); negative margins keep the row height and text position */
 #np-serve .np-small .np-ibox { width: 34px; height: 34px; margin: -5px 10px -5px -8px; }
+/* the announcement banner stays as it is while the menu is open (no fade, dim or blur) */
+.hero:has(.nav.open) .banner { opacity: 1 !important; filter: none !important; }

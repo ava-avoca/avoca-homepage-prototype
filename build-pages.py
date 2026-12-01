@@ -331,6 +331,10 @@ print("built demo.html")
 # ---------------- Compare pages (Framer's /compare structure, our system): one page per data/compare/<slug>.json -> compare-<slug>.html ----------------
 # Rendered to static HTML here (indexable, FAQ schema in the page). Strings starting "TBC:" render as visible placeholders (.cp-tbc).
 import glob, html as _h, json as _j
+def _br(s):
+    # "Avoca vs X: rest" -> break after the colon (as on Framer's compare pages)
+    a, sep, b = str(s).partition(": ")
+    return f"{_h.escape(a)}:<br>{_h.escape(b)}" if sep else _h.escape(s)
 def _t(s):
     s = str(s or "")
     return f'<span class="cp-tbc">{_h.escape(s[4:].strip() or "TBC")}</span>' if s.startswith("TBC") else _h.escape(s)
@@ -375,7 +379,7 @@ for cf in sorted(glob.glob("data/compare/*.json")):
             <nav class="cp-crumb" aria-label="Comparisons"><span class="cp-crumb-us"><img src="assets/logo-icon.svg" width="22" height="22" alt="">Avoca</span><i aria-hidden="true">/</i>
               <div class="cp-pick"><button type="button" class="cp-pick-btn" aria-expanded="false" aria-controls="cpMenu"><span class="cp-mark" aria-hidden="true">{_h.escape(comp[0])}</span>{_h.escape(comp)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
                 <ul class="cp-menu" id="cpMenu" hidden>{"".join(f'<li><a href="{u}"{' aria-current="page"' if n == comp else ''}><span class="cp-mark" aria-hidden="true">{_h.escape(n[0])}</span>{_h.escape(n)}</a></li>' for n, u in CP_ALL)}</ul></div></nav>
-            <h1>{_h.escape(h['headline'])}</h1>
+            <h1>{_br(h['headline'])}</h1>
             <p class="cp-sub">{_t(h['subheading'])}</p>
             {f'<a class="cp-textlink" href="{h["link"][1]}">{_h.escape(h["link"][0])}{ARW}</a>' if h.get("link") else ""}
           </div>
@@ -387,7 +391,7 @@ for cf in sorted(glob.glob("data/compare/*.json")):
     </section>
     <section class="cp-sec bp" data-frame="on" id="compare">
       {FRAME}
-      <div class="cms-wrap"><h2 class="cp-h2">{_h.escape(c['glance']['title'])}</h2>{_table(c['glance'], comp)}</div>
+      <div class="cms-wrap"><h2 class="cp-h2">{_br(c['glance']['title'])}</h2>{_table(c['glance'], comp)}</div>
     </section>
     <section class="cp-sec bp" data-frame="on">
       {FRAME}

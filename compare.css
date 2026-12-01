@@ -16,7 +16,7 @@
 .cp-vs > span { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; background: var(--cream-2); border: 1px solid var(--rule); }
 .cp-vs-us img { filter: brightness(0) invert(10%) sepia(40%) saturate(3600%) hue-rotate(213deg) brightness(.85); }
 .cp-vs i { font-style: normal; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--navy) 55%, var(--cream)); }
-.cp-hero h1 { margin: 0 0 24px; max-width: 18ch; font-family: var(--font-sans); font-weight: 600; font-size: clamp(44px, 4.6vw, 76px); line-height: 1.04; letter-spacing: -.01em; text-wrap: balance; }
+.cp-hero h1 { margin: 0 0 24px; max-width: none; font-family: var(--font-sans); font-weight: 600; font-size: clamp(44px, 4.6vw, 76px); line-height: 1.04; letter-spacing: -.01em; text-wrap: balance; }
 .cp-sub { margin: 0 0 36px; max-width: 720px; font-size: 18px; line-height: 1.6; color: color-mix(in srgb, var(--navy) 82%, var(--cream)); }
 .cp-ctas { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; margin-bottom: 22px; }
 
@@ -147,3 +147,6 @@
 .cp-menu a[aria-current] .cp-mark { background: var(--blue); }
 @media (max-width: 640px) { .cp-menu { grid-template-columns: 1fr; min-width: 220px; } .cp-crumb { font-size: 16px; } }
 @media (prefers-reduced-motion: reduce) { .cp-menu { animation: none; } }
+/* headline runs the full content width (over the CTA column, which sits lower), so "built for shops that are growing" holds one line */
+.cp-hero-copy h1 { width: max-content; max-width: min(100%, calc(100vw - 48px)); text-wrap: wrap; }
+@media (min-width: 901px) { .cp-hero-copy h1 { max-width: min(1250px, calc(100vw - 190px)); } } /* --fw is %-based, so not usable here */
