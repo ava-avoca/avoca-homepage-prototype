@@ -1,7 +1,7 @@
 /* Footer AVOCA wordmark: one light source moving over the outline (after grok.ai's footer).
    A single radial gradient paints the whole wordmark's 1.5px outline: bright where the light is, fading gradually
    (many stops, eased falloff) to a faint base line everywhere else. The fill is a flat faint tint, never lit.
-   The light eases after the cursor; when the cursor is still it drifts slowly across the letters on its own.
+   The light eases after the cursor while it is over the footer; elsewhere it drifts slowly across the letters on its own.
    Runs only while the mark is on screen; reduced motion keeps the light parked on the left. */
 (() => {
   const NS = "http://www.w3.org/2000/svg";
@@ -26,18 +26,21 @@
     const size = () => { const w = svg.getBoundingClientRect().width; if (w) path.setAttribute("stroke-width", (PX * vb.width / w).toFixed(4)); };
     size(); new ResizeObserver(size).observe(svg);
 
-    let x = vb.x + vb.width * .2, y = vb.y + vb.height * .3, tx = x, ty = y, lastMove = -1e9, raf = 0, visible = false, prev = 0;
+    let x = vb.x + vb.width * .2, y = vb.y + vb.height * .3, tx = x, ty = y, inside = false, raf = 0, visible = false, prev = 0;
     const place = () => [stroke].forEach((g) => { g.setAttribute("cx", x.toFixed(2)); g.setAttribute("cy", y.toFixed(2)); });
     place();
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    addEventListener("pointermove", (e) => {
+    // the light chases the cursor only while it's over the footer; anywhere else it goes back to its own drift
+    const zone = svg.closest("footer") || svg.closest(".bm") || svg;
+    zone.addEventListener("pointermove", (e) => {
       const r = svg.getBoundingClientRect(), k = r.width / vb.width;
-      tx = (e.clientX - r.left) / k + vb.x; ty = (e.clientY - r.top) / k + vb.y; lastMove = performance.now();
+      tx = (e.clientX - r.left) / k + vb.x; ty = (e.clientY - r.top) / k + vb.y; inside = true;
     }, { passive: true });
+    zone.addEventListener("pointerleave", () => { inside = false; });
     const frame = (now) => {
       raf = 0; if (!visible) return;
       const dt = Math.min(.05, (now - prev) / 1000); prev = now;
-      if (now - lastMove > 2500) { // idle: a slow drift across the letters
+      if (!inside) { // cursor outside the footer: a slow drift across the letters
         const t = now / 1000;
         tx = vb.x + vb.width * (.5 + .45 * Math.sin(t * .3)); ty = vb.y + vb.height * (.5 + .45 * Math.sin(t * .47 + 1));
       }
