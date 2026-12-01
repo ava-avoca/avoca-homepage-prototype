@@ -147,7 +147,7 @@ blog_home = bhead.replace("{TITLE}", "Newsroom | Avoca") + "\n" + top + f"""
         </div>
         <p class="bl-empty" id="blEmpty" hidden>No articles match that yet. Try another topic or search.</p>
         <div class="bl-grid" id="blGrid"></div>
-        <div class="bl-more" id="blMoreWrap"><button type="button" class="btn" data-variant="arrow" data-tone="navy" id="blMore">Load more</button></div>
+        <div class="bl-more" id="blMoreWrap"><button type="button" class="btn" data-variant="shift" data-tone="navy" id="blMore">Load more</button></div>
       </div>
     </section>
 {trades}
@@ -290,11 +290,11 @@ demo = dhead.replace("{TITLE}", "Book a Demo | Avoca") + "\n" + f"""<body class=
           <form class="dm-s1" id="dmStep1" novalidate>
             <label class="dm-email"><input type="email" placeholder="Work Email" aria-label="Work email" autocomplete="email">{MAIL}</label>
             <p class="dm-err" hidden>Add in your work email.</p>
-            <button type="submit" class="btn" data-variant="arrow" data-tone="navy" data-size="lg">Book a Demo</button>
+            <button type="submit" class="btn" data-variant="shift" data-tone="navy" data-size="lg">Book a Demo</button>
           </form>
           <form class="dm-s2 cta-form" id="dmStep2" hidden novalidate>
             {dm_fields}
-            <button type="submit" class="btn" data-variant="arrow" data-tone="navy" data-size="lg">Book a Demo</button>
+            <button type="submit" class="btn" data-variant="shift" data-tone="navy" data-size="lg">Book a Demo</button>
           </form>
           <p class="dm-done" hidden>Thanks, we'll be in touch shortly to set up your demo.</p>
         </div>

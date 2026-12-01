@@ -17,7 +17,7 @@
   const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>';
 
   // show-level subscribe row (hero)
-  document.getElementById("pdSubs").innerHTML = `<a class="btn" data-variant="arrow" data-tone="cream" data-size="lg" href="${esc(D.show.youtube)}" target="_blank" rel="noopener">Like &amp; Subscribe</a>`
+  document.getElementById("pdSubs").innerHTML = `<a class="btn" data-variant="shift" data-tone="cream" data-size="lg" href="${esc(D.show.youtube)}" target="_blank" rel="noopener">Like &amp; Subscribe</a>`
     + CH.filter(([k]) => D.show[k]).map(([k, n]) => `<a class="pd-ch" href="${esc(D.show[k])}" target="_blank" rel="noopener" aria-label="Listen on ${n}">${ico(k)}</a>`).join("");
   document.getElementById("pdCount").textContent = `${eps.length} episodes`;
 
