@@ -163,3 +163,4 @@
 .cp-menu .cp-soon { display: flex; align-items: center; gap: 12px; padding: 10px 12px; font-size: 16px; color: color-mix(in srgb, var(--navy) 55%, var(--cream)); cursor: default; }
 .cp-menu .cp-soon .cp-mark { background: color-mix(in srgb, var(--navy) 35%, var(--cream)); }
 .cp-menu .cp-soon em { margin-left: auto; font-style: normal; font-size: 12px; letter-spacing: .04em; color: color-mix(in srgb, var(--navy) 50%, var(--cream)); }
+.cp-hero-top h1 { margin-bottom: 40px; } /* headline → description */

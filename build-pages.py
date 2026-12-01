@@ -446,6 +446,6 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
   </script>
 """
     ch = re.sub(r'<meta name="description" content="[^"]*" />', lambda m: f'<meta name="description" content="{_h.escape(c["seo"]["metaDescription"], quote=True)}" />', chead.replace("{TITLE}", _h.escape(c["seo"]["seoTitle"])))
-    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="edit.js?v={V}"></script>\n</body>')
+    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
     open(f"compare-{c['slug']}.html", "w").write(page.replace("{V}", V))
     print(f"built compare-{c['slug']}.html")

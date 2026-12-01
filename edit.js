@@ -8,7 +8,7 @@
   const bar = document.createElement("div"); bar.className = "ed-bar";
   const css = document.createElement("style");
   css.textContent = `
-    .ed-bar { position: fixed; z-index: 9999; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px;
+    .ed-bar { position: fixed; z-index: 9999; left: 20px; bottom: 20px; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px;
       font: 500 14px/1.2 var(--font-sans, system-ui); background: var(--navy, #13214f); color: var(--cream, #efe8dc); }
     .ed-bar b { font-weight: 600; } .ed-bar span { opacity: .7; }
     .ed-bar button { all: unset; cursor: pointer; padding: 9px 14px; background: var(--cream, #efe8dc); color: var(--navy, #13214f); }
@@ -48,7 +48,7 @@
 
     const dirty = new Set();
     const render = () => say(`<b>Edit mode</b><span>${count} fields · click any outlined text</span>
-      <button type="button" class="ghost" data-a="exit">Exit</button><button type="button" data-a="save"${dirty.size ? "" : " disabled"}>Save${dirty.size ? ` (${dirty.size})` : ""}</button>`);
+      <button type="button" class="ghost" data-a="xray">X-ray${window.avocaXray?.on ? " on" : ""}</button><button type="button" class="ghost" data-a="exit">Exit</button><button type="button" data-a="save"${dirty.size ? "" : " disabled"}>Save${dirty.size ? ` (${dirty.size})` : ""}</button>`);
     render();
     root.addEventListener("input", (e) => { const el = e.target.closest("[data-ed]"); if (!el) return; el.classList.toggle("ed-dirty", el.innerText !== el._orig); el.innerText !== el._orig ? dirty.add(el) : dirty.delete(el); render(); });
     // editing, not navigating: links, accordions and buttons stay put while you type
@@ -56,6 +56,7 @@
     root.addEventListener("keydown", (e) => { const el = e.target.closest("[data-ed]"); if (!el) return; e.stopPropagation(); if (e.key === "Enter") { e.preventDefault(); el.blur(); } if (e.key === " " && el.closest("summary")) { e.preventDefault(); document.execCommand("insertText", false, " "); } }, true);
     bar.addEventListener("click", async (e) => {
       const a = e.target.closest("button")?.dataset.a;
+      if (a === "xray") { window.avocaXray?.toggle(); render(); return; }
       if (a === "exit") { const u = new URL(location.href); u.searchParams.delete("edit"); location.href = u; }
       if (a !== "save" || !dirty.size) return;
       say("<b>Saving…</b><span>rebuilding the page</span>");
