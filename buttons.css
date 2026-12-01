@@ -75,9 +75,9 @@
     calc((var(--dr) + (var(--rr) - var(--dr)) * var(--t)) * (1 - var(--f)))
     calc((var(--db) + (var(--rb) - var(--db)) * var(--t)) * (1 - var(--f)))
     calc((var(--dl) + (var(--rl) - var(--dl)) * var(--t)) * (1 - var(--f))));
-  transition: --f .5s var(--ease-io), --t .35s var(--ease-out) .22s;   /* leaving: fill collapses back into the square, then the square goes */
+  transition: --f .42s cubic-bezier(.65, 0, .35, 1), --t .3s cubic-bezier(.33, 1, .68, 1) .2s;   /* leaving: fill folds back into the square, then the square goes */
 }
-.btn[data-variant^="square-"] .btn-label { transition: transform .5s var(--ease-out), color .25s ease; }
+.btn[data-variant^="square-"] .btn-label { transition: transform .5s var(--ease-out), color .3s ease; }
 .btn[data-variant="square-fill"] .btn-label::before {
   content: ""; position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px; background: var(--btn-hover-fg); opacity: 0;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / 22px no-repeat;
@@ -116,8 +116,9 @@
   .btn[data-variant="square"]:is(:hover, :focus-visible) .btn-label { transform: translateX(var(--btn-shift)); }
 
 
-  .btn[data-variant^="square-"]:is(:hover, :focus-visible)::after { --t: 1; --f: 1; transition: --t .36s var(--ease-out), --f .62s var(--ease-io) .17s; }
-  .btn[data-variant^="square-"]:is(:hover, :focus-visible) .btn-label { color: var(--btn-hover-fg); transition-delay: 0s, .32s; }
+  /* smoother: the fill starts while the square is still growing and eases out (no stop between the two) */
+  .btn[data-variant^="square-"]:is(:hover, :focus-visible)::after { --t: 1; --f: 1; transition: --t .3s cubic-bezier(.22, 1, .36, 1), --f .62s cubic-bezier(.6, 0, .2, 1) .08s; }
+  .btn[data-variant^="square-"]:is(:hover, :focus-visible) .btn-label { color: var(--btn-hover-fg); transition: transform .5s var(--ease-out), color .18s ease .44s; } /* turns cream once the fill has passed it */
   .btn[data-variant="square-fill"]:is(:hover, :focus-visible) .btn-label { transform: translateX(var(--btn-shift)); }
   .btn[data-variant="square-fill"]:is(:hover, :focus-visible) .btn-label::before { opacity: 1; transform: none; transition: opacity .25s ease .12s, transform .5s var(--ease-out) .12s; }
 
