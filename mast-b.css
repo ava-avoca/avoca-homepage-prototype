@@ -2,7 +2,7 @@
    Everything is scoped to html[data-mast="b"] so the default masthead is untouched. ================= */
 html[data-mast="b"] body[data-era="new"] .era-copy {
   flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 48px;
-  text-align: left; padding-bottom: 44px;
+  text-align: left; padding-bottom: 0; bottom: clamp(32px, 6.5vh, 64px); /* sits low: about 56px off the bottom of the footage */
 }
 
 html[data-mast="b"] body[data-era="new"] .era-h1 {
@@ -33,7 +33,7 @@ html[data-mast="b"] .mast-email { display: grid; grid-template-columns: 1fr auto
 .mast-email .mast-err[hidden] { display: none; }
 
 @media (max-width: 760px) {
-  html[data-mast="b"] body[data-era="new"] .era-copy { flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 32px; }
+  html[data-mast="b"] body[data-era="new"] .era-copy { flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 0; bottom: 32px; }
   html[data-mast="b"] body[data-era="new"] .era-h1 { font-size: clamp(40px, 11vw, 60px); }
   html[data-mast="b"] body[data-era="new"] .era-side { width: 100%; }
 }
