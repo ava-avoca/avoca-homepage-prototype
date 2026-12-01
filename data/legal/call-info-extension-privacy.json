@@ -1,0 +1,47 @@
+{
+ "slug": "call-info-extension-privacy",
+ "metaTitle": "Avoca Call Info Extension — Privacy Policy | Avoca",
+ "description": "Privacy policy for the Avoca Call Info Chrome extension — what data it collects, how it is used, and your rights.",
+ "title": "Avoca Call Info Extension — Privacy Policy",
+ "sub": "<i>Effective Date: May 11, 2026</i>",
+ "toc": [
+  {
+   "id": "overview",
+   "label": "Overview"
+  },
+  {
+   "id": "data-collected",
+   "label": "Data We Collect"
+  },
+  {
+   "id": "how-used",
+   "label": "How We Use Your Data"
+  },
+  {
+   "id": "data-storage",
+   "label": "Data Storage"
+  },
+  {
+   "id": "data-sharing",
+   "label": "Data Sharing"
+  },
+  {
+   "id": "your-rights",
+   "label": "Your Rights"
+  },
+  {
+   "id": "children",
+   "label": "Children's Privacy"
+  },
+  {
+   "id": "changes",
+   "label": "Changes to This Policy"
+  },
+  {
+   "id": "contact",
+   "label": "Contact"
+  }
+ ],
+ "body": "<ol class=\"legal__sections\"><li id=\"overview\"><strong>Overview.</strong> This Privacy Policy describes how Avoca, Inc.\n(&ldquo;Avoca,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo; or &ldquo;our&rdquo;)\nhandles data collected by the <em>Avoca Call Info</em> Chrome browser extension\n(the &ldquo;Extension&rdquo;). The Extension is a B2B tool made available\nexclusively to employees and contractors of businesses that are Avoca customers.\nIt surfaces recent Avoca call history for phone numbers appearing on\nServiceTitan&nbsp;pages, without requiring any personal consumer data to be\nentered by the user.<p>By installing or using the Extension you agree to this Privacy Policy. If you do\nnot agree, please uninstall the Extension.</p></li><li id=\"data-collected\"><strong>Data We Collect.</strong> The Extension collects the following categories\nof data:<ol class=\"legal__subsections\"><li><u>Authentication credentials.</u> When you sign in to Avoca through the\nExtension, we store an access token and a refresh token in your\nbrowser&rsquo;s local extension storage (<code>chrome.storage.local</code>).\nThese tokens authenticate your requests to Avoca&rsquo;s servers.</li><li><u>Email address.</u> Your Avoca account email address is stored locally in\nthe Extension so it can be displayed in the popup. It is received from Avoca\nduring sign-in and is not collected from any third-party page.</li><li><u>Phone numbers from page content.</u> The Extension reads the text of pages\non <code>*.servicetitan.com</code> domains to detect phone numbers. When you\nclick a highlighted phone number, that number is sent to Avoca&rsquo;s servers\nto retrieve matching call records. No other page content is transmitted.</li><li><u>Team selection.</u> The ID and display name of the Avoca team you select\nare stored locally so the Extension can scope call lookups to your team. No\nadditional team or customer data is stored in the browser.</li></ol><p>The Extension does <strong>not</strong> collect health information, financial\ninformation, location data, web browsing history, general user activity\n(keystrokes, scroll position, mouse movement), or personal communications.</p></li><li id=\"how-used\"><strong>How We Use Your Data.</strong> All data collected by the Extension is used\nsolely to provide the call-lookup feature:<ul><li>Authentication tokens are used to authorize API requests to Avoca on your\nbehalf and are automatically refreshed before expiry.</li><li>Your email address is displayed in the Extension popup so you can confirm\nwhich account is signed in.</li><li>Phone numbers are transmitted to Avoca&rsquo;s servers only when you\nexplicitly click a highlighted number; the response contains recent call\nrecords associated with that number for your selected team.</li></ul><p>We do not use Extension data for advertising, marketing profiling, or any\npurpose unrelated to providing the call-lookup service.</p></li><li id=\"data-storage\"><strong>Data Storage.</strong><ol class=\"legal__subsections\"><li><u>On-device storage.</u> Authentication tokens, your email address, and team\nselection are stored in <code>chrome.storage.local</code> on your device. This\nstorage is scoped to the Extension and is not accessible to websites or other\nextensions. Data is cleared when you sign out or uninstall the Extension.</li><li><u>Avoca servers.</u> Call records displayed in the tooltip are retrieved from\nAvoca&rsquo;s servers in real time and are not persisted by the Extension\nbeyond the lifetime of the tooltip. The underlying call data is governed by\nthe Avoca <a href=\"/legal/privacy-policy\">Privacy Policy</a> and any\napplicable data processing agreement between Avoca and your employer.</li></ol></li><li id=\"data-sharing\"><strong>Data Sharing.</strong> We do not sell, rent, or share Extension data with\nthird parties for their own purposes. Data may be shared only in these\ncircumstances:<ul><li><strong>Service providers:</strong> Infrastructure vendors (hosting, security)\nthat process data on our behalf under confidentiality obligations.</li><li><strong>Your employer:</strong> Because the Extension is a B2B product, your\nemployer (as the Avoca customer) may have visibility into call records\naccessed through the Extension, consistent with their agreement with Avoca.</li><li><strong>Legal requirements:</strong> If required by law, regulation, or valid\nlegal process.</li><li><strong>Business transfers:</strong> In connection with a merger, acquisition,\nor sale of assets, subject to standard confidentiality protections.</li></ul></li><li id=\"your-rights\"><strong>Your Rights.</strong> Depending on applicable law, you may have the right\nto access, correct, or delete personal data we hold about you. To exercise any of\nthese rights, contact us at <a href=\"mailto:all@avoca.ai\">all@avoca.ai</a>. You\nmay also sign out of the Extension at any time to remove locally stored data from\nyour browser.</li><li id=\"children\"><strong>Children&rsquo;s Privacy.</strong> The Extension is intended solely for\nuse by adults employed by Avoca customers. We do not knowingly collect data from\nindividuals under 13 years of age. If you believe a minor&rsquo;s data has been\ncollected, please contact us at <a href=\"mailto:all@avoca.ai\">all@avoca.ai</a> so\nwe can delete it promptly.</li><li id=\"changes\"><strong>Changes to This Policy.</strong> We may update this Privacy Policy\nperiodically. Material changes will be communicated via an updated version of this\npage. Your continued use of the Extension after changes take effect constitutes\nacceptance of the revised policy.</li><li id=\"contact\"><strong>Contact.</strong> If you have questions or concerns about this Privacy\nPolicy, please reach out to us:<p>Avoca, Inc. &mdash; <a href=\"mailto:all@avoca.ai\">all@avoca.ai</a><br />55 5th Ave Floor 17, New York, NY 10003</p></li></ol>",
+ "contact": "<p><strong>Contact:</strong> all@avoca.ai | 55 5th Ave Floor 17, New York, NY 10003</p>"
+}
