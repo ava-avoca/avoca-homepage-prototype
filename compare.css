@@ -178,3 +178,4 @@
 img.cp-mark { display: block; flex: none; background: none; object-fit: contain; }
 .cp-menu a, .cp-menu .cp-soon, .cp-pick-btn { white-space: nowrap; }
 .cp-menu .cp-nm { white-space: nowrap; }
+.cp-crumb-us .cp-crumb-word { height: 15px; width: auto; }
