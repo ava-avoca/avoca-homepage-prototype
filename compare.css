@@ -236,25 +236,6 @@ img.cp-mark { display: block; flex: none; background: none; object-fit: contain;
 .cp-bs, .cp-bq { border-radius: 0; }
 .cp-bs-stat b { font-family: var(--font-num); font-weight: 400; font-size: clamp(30px, 2.6vw, 40px); line-height: 1; letter-spacing: 0; }
 .cp-bs-stat { gap: 10px; }
-/* hero: the closing CTA's two-step demo form sits right of the headline (cols 8–12), bottom-aligned with the description */
-.cp-hero-form .cta-sub { margin-bottom: 20px; font-size: 15px; color: var(--navy); }
-.cp-hero-form .cta-seg { background: color-mix(in srgb, var(--navy) 18%, transparent); }
-.cp-hero-form .cta-seg i { background: var(--navy); }
-.cp-hero-form .cta-email, .cp-hero-form .cta-f { background: var(--cream-2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--navy) 16%, transparent); }
-.cp-hero-form .cta-email { height: 60px; padding: 0 20px; }
-.cp-hero-form .cta-email input { font-size: 17px; }
-.cp-hero-form .cta-email:focus-within, .cp-hero-form .cta-f:focus-within { box-shadow: inset 0 0 0 1.5px var(--blue); }
-.cp-hero-form .cta-form button { height: 60px; font-size: 17px; }
-.cp-hero-form .cta-err { color: #b3261e; }
-.cp-hero-form .cta-done { color: var(--navy); }
-.cp-hero-form .cta-step2 .cta-fields { gap: 8px; }
-.cp-hero-form .cta-f { height: 52px; }
-@media (max-width: 900px) { .cp-hero-top .cp-hero-form { grid-column: 1 / -1; grid-row: auto; margin-top: 32px; max-width: 520px; } }
-/* the form keeps step 1's height in the grid; step 2 grows upward into the empty space beside the headline, so nothing moves */
-@media (min-width: 901px) {
-  .cp-hero-top .cp-hero-form { position: relative; height: 167px; grid-row: 3; }
-  .cp-hero-form .cta-steps { position: absolute; left: 0; right: 0; bottom: 0; }
-}
 /* "why" rows: the product each row is about, with its icon, in place of 01–04 */
 .cp-prod { display: inline-flex; align-items: center; gap: 8px; }
 .cp-prod svg { width: 18px; height: 18px; flex: none; }
@@ -286,3 +267,14 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
   .cp-row, .cp-row:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .cp-row-txt { padding: clamp(24px, 3vw, 48px); }
 }
+/* hero form: step 1 only (email + CTA), in its own card so it separates from the page */
+.cp-hero-top .cp-hero-card { grid-column: 8 / -1; grid-row: 2 / span 2; align-self: end; display: block; margin: 0;
+  padding: clamp(20px, 2vw, 28px); background: var(--cream-2); border: 1px solid var(--rule); }
+.cp-hero-form { display: grid; gap: 8px; }
+.cp-hero-form .cta-email { height: 60px; padding: 0 20px; background: var(--cream); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--navy) 14%, transparent); }
+.cp-hero-form .cta-email:focus-within { box-shadow: inset 0 0 0 1.5px var(--blue); }
+.cp-hero-form .cta-email input { font-size: 17px; }
+.cp-hero-form .btn { width: 100%; height: 60px; box-sizing: border-box; justify-content: center; font-size: 17px; }
+.cp-hero-form .cta-err { margin: 0; color: #b3261e; }
+@media (min-width: 901px) { .cp-hero-top h1 { grid-column: 1 / span 7; } .cp-hero-top .cp-sub { grid-column: 1 / span 6; } }
+@media (max-width: 900px) { .cp-hero-top .cp-hero-card { grid-column: 1 / -1; grid-row: auto; margin-top: 28px; max-width: 520px; } }
