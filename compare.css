@@ -22,10 +22,10 @@
 
 /* ---------- tables ---------- */
 .cp-note { margin: -24px 0 32px; font-size: 15px; color: color-mix(in srgb, var(--navy) 65%, var(--cream)); }
-.cp-table-wrap { border: 1px solid var(--navy); background: var(--cream-2); box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--navy); }
+.cp-table-wrap { border: 1px solid var(--rule); background: var(--cream-2); } /* light hairline, no hard shadow: the navy Avoca column carries the weight */
 .cp-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; line-height: 1.55; }
 .cp-table col:first-child, .cp-table th[scope="row"] { width: 19%; }
-.cp-table thead th { position: sticky; top: 0; z-index: 1; padding: 18px 22px; text-align: left; font-weight: 600; font-size: 14px; letter-spacing: .02em; background: var(--cream-2); border-bottom: 1px solid var(--navy); }
+.cp-table thead th { position: sticky; top: 0; z-index: 1; padding: 18px 22px; text-align: left; font-weight: 600; font-size: 14px; letter-spacing: .02em; background: var(--cream-2); border-bottom: 1px solid var(--rule); }
 .cp-table thead th.cp-us { background: var(--navy); color: var(--cream); }
 .cp-table tbody th, .cp-table td { padding: 20px 22px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
 .cp-table tbody tr:last-child > * { border-bottom: 0; }
