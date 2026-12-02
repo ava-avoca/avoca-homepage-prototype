@@ -608,3 +608,14 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-hero-card .dd.has:not(:focus-within):not(.open) { outline-color: color-mix(in srgb, var(--navy) 35%, transparent); }
 .cp-hero-card .dd.open { outline-color: color-mix(in srgb, var(--blue) 70%, transparent); }
 .cp-hero-card .cta-form .cta-f.dd > button.dd-btn:focus-visible { box-shadow: none; }
+/* filled but not focused: no notch, no heavier outline. The label tucks small inside the top of the field and the value
+   sits under it; the notched border label (and its gap) only appears while the field is focused / open. */
+.cp-hero-card .fl-wrap:not(:focus-within) input:not(:placeholder-shown) ~ .fl-lab,
+.cp-hero-card .dd.has:not(.open):not(:focus-within) .dd-lab {
+  top: 9px !important; transform: none !important; font-size: 11.5px !important; padding: 0 !important; margin-left: 0 !important; background: none !important;
+  color: color-mix(in srgb, var(--navy) 55%, transparent) !important; }
+.cp-hero-card .fl-wrap:not(:focus-within):has(input:not(:placeholder-shown)) input { padding-top: 16px !important; }
+.cp-hero-card .dd.has:not(.open):not(:focus-within) .dd-val { margin-top: 16px; }
+.cp-hero-card .cta-email:has(input:not(:placeholder-shown)):not(:focus-within),
+.cp-hero-card .cta-f:has(input:not(:placeholder-shown)):not(:focus-within),
+.cp-hero-card .dd.has:not(:focus-within):not(.open) { outline-color: transparent; }
