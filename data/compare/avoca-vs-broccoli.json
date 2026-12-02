@@ -8,23 +8,23 @@
   },
   "hero": {
     "eyebrow": "Compare",
-    "headline": "Avoca lets you scale. Broccoli helps you launch.",
+    "headline": "Avoca lets you scale. Not just launch.",
     "subheading": "Both answer and book your calls with AI. Broccoli is self-serve. Avoca puts a team behind the AI: we set it up with you and make changes once you approve them.",
     "primary": ["Talk to an AI Expert", "demo.html"],
     "visual": "Product UI: Avoca dashboard"
   },
   "glance": {
     "title": "Where each one fits",
-    "columns": ["", "Avoca", "Broccoli", "Choose based on"],
+    "columns": ["", "Avoca", "Broccoli", "As you grow"],
     "rows": [
-      {"label": "Setup", "avoca": "Hands-on: our team sets it up with you.", "competitor": "Self-serve. They say live in 2 days to a week.", "choose": "Doing it yourself fast vs. a team that sets it up with you."},
+      {"label": "Setup", "avoca": "Hands-on: our team sets it up with you.", "competitor": "Self-serve. They say live in 2 days to a week.", "choose": "New brands and locations get set up for you, not added to your list."},
       {"label": "Go-live time", "avoca": "TBC: real go-live numbers from CS", "competitor": "2 days to a week (their claim).", "choose": "TBC"},
-      {"label": "Making changes", "avoca": "Change greetings and fee timing yourself in the dashboard, or have Avo make the change once you approve it.", "competitor": "Owners edit the agent themselves.", "choose": "Whether you want to do the tuning or hand it off."},
-      {"label": "ServiceTitan booking", "avoca": "Certified app. Real-time, two-way booking.", "competitor": "Certified app. Books onto the dispatch board and follows capacity planning.", "choose": "Both book natively."},
-      {"label": "Other software", "avoca": "TBC: Avoca's other field-service integrations", "competitor": "Lists Housecall Pro, AccuLynx and Salesforce.", "choose": "Whether your field-service software is on the list."},
-      {"label": "Human backup", "avoca": "Human-in-the-loop: a person steps in when a call needs one.", "competitor": "Human backup call center.", "choose": "Both have one."},
-      {"label": "Outbound, speed to lead, coaching", "avoca": "On one platform with inbound.", "competitor": "Also offered.", "choose": "How each one runs inside your shop."},
-      {"label": "Best fit", "avoca": "Growing shops that want a team behind the AI.", "competitor": "Shops that want to set up and tune an AI themselves, fast.", "choose": "Where you want your front office to be in a year."}
+      {"label": "Making changes", "avoca": "Change greetings and fee timing yourself in the dashboard, or have Avo make the change once you approve it.", "competitor": "Owners edit the agent themselves.", "choose": "Changes keep pace with your season without anyone living in settings."},
+      {"label": "ServiceTitan booking", "avoca": "Certified app. Real-time, two-way booking.", "competitor": "Certified app. Books onto the dispatch board and follows capacity planning.", "choose": "No difference: both book straight onto the board."},
+      {"label": "Other software", "avoca": "TBC: Avoca's other field-service integrations", "competitor": "Lists Housecall Pro, AccuLynx and Salesforce.", "choose": "TBC: needs Avoca's integration list"},
+      {"label": "Human backup", "avoca": "Human-in-the-loop: a person steps in when a call needs one.", "competitor": "Human backup call center.", "choose": "No difference: both have a person to step in."},
+      {"label": "Outbound, speed to lead, coaching", "avoca": "On one platform with inbound.", "competitor": "Also offered.", "choose": "Ask who sets up and tunes each one as you add campaigns."},
+      {"label": "Best fit", "avoca": "Growing shops that want a team behind the AI.", "competitor": "Shops that want to set up and tune an AI themselves, fast.", "choose": "Avoca if you're adding trucks, brands or locations this year."}
     ]
   },
   "cost": {
