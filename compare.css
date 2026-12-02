@@ -368,3 +368,4 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-bs-sm .cp-bs-body { gap: 24px; }
 @media (max-width: 900px) { .cp-bento { grid-template-columns: 1fr; } .cp-bento > * { grid-column: 1 / -1 !important; grid-row: auto !important; } }
 .cp-band-faq { max-width: none; } /* FAQ spans the same 12 columns as the bento above */
+.cp-bento { gap: 8px; } /* tighter gap between customer blocks */
