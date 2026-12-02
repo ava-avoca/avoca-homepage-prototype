@@ -292,8 +292,11 @@
   <script>
     // hero form: when step 2 opens the card runs past the hero row; push the content below down by the overflow
     (() => { const card = document.querySelector(".cp-hero-card"), top = document.querySelector(".cp-hero-top"); if (!card || !top) return;
-      const fit = () => { top.style.marginBottom = ""; const over = card.getBoundingClientRect().bottom - top.getBoundingClientRect().bottom;
-        top.style.marginBottom = over > 0 && innerWidth > 900 ? over + "px" : ""; };
+      // overflow from where the card will end up (its set top + its height), not its mid-transition position, so the
+      // content below moves once, straight to its final place
+      const fit = () => { top.style.marginBottom = ""; if (innerWidth <= 900) return;
+        const slotTop = card.parentElement.getBoundingClientRect().top, cardBottom = slotTop + (parseFloat(card.style.top) || 0) + card.offsetHeight;
+        const over = cardBottom - top.getBoundingClientRect().bottom; top.style.marginBottom = over > 0 ? over + "px" : ""; };
       // step 2: the card's top lines up with the breadcrumb (logo row); step 1 stays where it is
       const steps = card.querySelector(".cta-steps"), crumb = document.querySelector(".cp-crumb");
       const place = () => { if (innerWidth <= 900 || !steps || steps.dataset.step !== "2") { card.style.top = ""; fit(); return; }
