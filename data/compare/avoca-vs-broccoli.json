@@ -41,10 +41,10 @@
     "title": "Choose Avoca for a team behind your AI",
     "lede": "",
     "rows": [
+      {"product": "Speed to Lead", "title": "Every new lead called in seconds", "body": "Speed to lead calls web and LSA leads back while they're still deciding, and coaching scores every call, AI and human.", "visual": "Product UI: speed-to-lead timeline"},
       {"product": "AI CSR", "title": "Set up with you, not handed over", "body": "Our team configures Avoca around your shop: your ServiceTitan setup, your job types, your campaigns.", "visual": "Product UI: onboarding checklist"},
       {"product": "Avo", "title": "Change it yourself, or have Avo do it", "body": "Edit greetings and fee timing in the dashboard any time. Or ask Avo, and it makes the change once you approve it.", "visual": "Product UI: Avo proposing a change"},
-      {"product": "Outbound", "title": "Outbound that fills the slow weeks", "body": "Call, text and email the leads and memberships already in your CRM, from the same platform that answers your phones.", "visual": "Product UI: outbound campaign"},
-      {"product": "Speed to Lead", "title": "Every new lead called in seconds", "body": "Speed to lead calls web and LSA leads back while they're still deciding, and coaching scores every call, AI and human.", "visual": "Product UI: speed-to-lead timeline"}
+      {"product": "Outbound", "title": "Outbound that fills the slow weeks", "body": "Call, text and email the leads and memberships already in your CRM, from the same platform that answers your phones.", "visual": "Product UI: outbound campaign"}
     ]
   },
   "platform": {
@@ -59,7 +59,7 @@
     ]
   },
   "shortAnswer": {
-    "title": "the short answer",
+    "title": "Avoca at a Glance",
     "body": "Broccoli isn't a bad choice.  If you want to set it up and tune it yourself this week, Broccoli may fit. Choose Avoca if you're growing and want a team behind the AI as you add trucks and brands."
   },
   "related": [["Avoca vs Podium", "https://www.avoca.ai/compare/avoca-vs-podium"]],

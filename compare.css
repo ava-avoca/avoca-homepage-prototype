@@ -336,3 +336,12 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
   .cp-hero-top h1, .cp-hero-top .cp-sub { grid-column: 1 / span 6; }
   .cp-hero-top .cp-hero-slot { grid-column: 9 / -1; }
 }
+/* comparison tables on the 12-col grid (24px gutters): column dividers sit in the gutters before cols 4, 7 and 10,
+   so the Avoca / Broccoli / last-column text starts on those column lines (one gutter of padding in from each divider) */
+@media (min-width: 1181px) {
+  /* tables ignore calc(% ± px) widths, so measure against the wrap as a container (cqw) instead */
+  .cp-table-wrap { container-type: inline-size; }
+  .cp-table thead tr > :first-child { width: calc(25cqw - 18px); }
+  .cp-table thead tr > :nth-child(2), .cp-table thead tr > :nth-child(3) { width: calc(25cqw + 6px); }
+  .cp-table thead th, .cp-table tbody th, .cp-table td { padding-left: 24px; padding-right: 24px; }
+}
