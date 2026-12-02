@@ -2,6 +2,7 @@
  * The page names its copy file in <meta name="avoca-copy">. Every string in that file is matched to the element that shows it;
  * Save posts {old, new, n} to /__copy, which swaps the n-th occurrence in the file and rebuilds the pages, then this reloads.
  * TBC placeholders: typing over one replaces the placeholder with real copy.
+ * Hidden sections (data-hidden) appear greyed out with a label so they can still be edited.
  * Delete: hover any outlined text and press the red trash can (or Cmd/Ctrl+Backspace while editing it); Save removes the item it belongs
  * to (a FAQ, a table row, a card, a link) from the copy file, or empties a lone field. Press it again (now an undo arrow) before saving to keep it. */
 (() => {
@@ -24,8 +25,13 @@
     [data-ed].ed-del { outline: 2px dashed #c62828 !important; background: color-mix(in srgb, #c62828 10%, transparent); text-decoration: line-through; opacity: .55; }
     .ed-x { position: fixed; z-index: 9998; display: none; width: 24px; height: 24px; place-items: center; padding: 0; border: 0; cursor: pointer;
       font: 600 15px/1 system-ui; background: #c62828; color: #fff; }
-    .ed-x.on { display: grid; } .ed-x.undo { background: var(--navy, #13214f); }`;
+    .ed-x.on { display: grid; } .ed-x.undo { background: var(--navy, #13214f); }
+    .ed-hidden { opacity: .4; filter: grayscale(1); position: relative; }
+    .ed-hidden::before { content: "Hidden on the live page"; position: absolute; z-index: 5; top: 16px; left: 50%; transform: translateX(-50%); padding: 6px 12px;
+      font: 600 12px/1 var(--font-sans, system-ui); letter-spacing: .04em; text-transform: uppercase; background: var(--navy, #13214f); color: var(--cream, #efe8dc); }`;
   document.head.appendChild(css); document.body.appendChild(bar);
+  // sections hidden on the live page (data-hidden) show here, greyed out, so their copy can still be edited
+  document.querySelectorAll("[data-hidden]").forEach((el) => { el.hidden = false; el.classList.add("ed-hidden"); });
   const say = (html) => (bar.innerHTML = html);
   if (!file) return say("<b>Edit mode</b><span>This page has no copy file yet.</span>");
 
