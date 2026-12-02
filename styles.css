@@ -2193,3 +2193,6 @@ body[data-era="new"] .nav-scrim, body[data-era="new"] .nav-scrim.open {
 body[data-era="new"] .nav.open .nav-backdrop, body[data-era="new"] .nav-scrim.open {
   opacity: 1; visibility: visible; transition: opacity var(--nav-swap) var(--nav-swap-ease), visibility 0s;
 }
+
+/* industry pages: the trade leads the masthead in a muted, solid cream (industry-*.html) */
+.era-h1 .era-ind { color: color-mix(in srgb, var(--cream) 62%, #000); }

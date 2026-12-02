@@ -566,3 +566,16 @@ for pf in sorted(glob.glob("data/partners/*.json")):
     pg = pg.replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
     open(f"partner-{P['slug']}.html", "w").write(pg.replace("{V}", V).replace("{{V}}", V))
     print(f"built partner-{P['slug']}.html")
+
+
+# ---------------- Industry pages: a copy of the home page with the trade leading the masthead ("Plumbers build a Frontier Business") ----------------
+# One per entry in data/industries.json -> industry-<slug>.html. The trade word sits in a muted cream (.era-ind, styles.css).
+for I in _j.load(open("data/industries.json")):
+    pg = open("index.html").read(); trade = _h.unescape(I["nav"])
+    pg = pg.replace('<h1 class="era-h1">Build a Frontier <br>Service Business</h1>', f'<h1 class="era-h1"><span class="era-ind">{_h.escape(I["word"])}</span> build a <br>Frontier Business</h1>', 1)
+    pg = pg.replace("<title>Avoca — Growth Lives in Every Call</title>", f"<title>Avoca for {_h.escape(trade)} | AI Front Office</title>", 1)
+    pg = pg.replace("Avoca | AI For Service Businesses", f"Avoca for {_h.escape(trade)} | AI Front Office")
+    pg = pg.replace('<meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/" />', f'<meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/industry-{I["slug"]}" />', 1)
+    assert 'class="era-ind"' in pg
+    open(f"industry-{I['slug']}.html", "w").write(pg)
+    print(f"built industry-{I['slug']}.html")

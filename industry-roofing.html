@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Avoca for Roofing | AI Front Office</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://stream.mux.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Special+Gothic+Condensed+One&family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet" />
+  <meta name="description" content="Avoca is the AI front office for service businesses: answer every call, follow up on every lead and fill the board." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/industry-roofing" />
+  <meta property="og:title" content="Avoca for Roofing | AI Front Office" />
+  <meta name="twitter:title" content="Avoca for Roofing | AI Front Office" />
+  <meta property="og:description" content="The AI front office for service businesses: answer every call, follow up on every lead and fill the board." />
+  <meta property="og:image" content="https://avoca-homepage-prototype.vercel.app/assets/og.jpg?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://avoca-homepage-prototype.vercel.app/assets/og.jpg?v=2" />
+  <link rel="icon" href="assets/logo-icon.svg" />
+  <script src="tokens-live.js?v=1"></script>
+  <link rel="stylesheet" href="features/rings-lib.css?v=16" />
+  <link rel="stylesheet" href="buttons.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=1794973404" />
+  <link rel="stylesheet" href="stack.css?v=1" />
+  <link rel="stylesheet" href="product/product.css?v=76" />
+  <link rel="stylesheet" href="nav.css?v=1794972014" />
+  <link rel="stylesheet" href="mobile.css?v=41" />
+  <link rel="stylesheet" href="ind-bento.css?v=29" />
+  <link rel="stylesheet" href="ind-grid.css?v=3" />
+  <link rel="stylesheet" href="layout.css" />
+  <link rel="stylesheet" href="mast-b.css?v=7" />
+</head>
+<body>
+  <script>document.documentElement.classList.add("js");
+    // masthead B: ?mast=b on, ?mast=a off, remembered in this browser (set before paint so there's no flash)
+    (() => { const q = new URLSearchParams(location.search).get("mast"); let m = "a";
+      try { if (q) localStorage.setItem("avoca-mast", q); m = localStorage.getItem("avoca-mast") || "a"; } catch (e) { m = q || "a"; }
+      if (m === "b") document.documentElement.dataset.mast = "b"; })();</script>
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Avoca">
+    <div class="banner">
+      <span>Avoca raised $125M to get you more from every opportunity</span>
+      <a href="#" class="banner-link">learn more</a>
+      <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    </div>
+
+    <!-- A New Era masthead (Legora-style): full-bleed footage, nav over it, statement + CTA low and centred -->
+    <div class="era-hero" data-lines="off" aria-hidden="false"><!-- data-lines="on|off": hero bounding lines -->
+      <div class="era-media" aria-hidden="true"><video id="eraVideo" muted playsinline loop autoplay preload="auto" poster="https://image.mux.com/nkEWg8sPvAhX7eK5iMjEYecLSuq02i1hiXOfTCnuabIY/thumbnail.webp?time=0&width=1920"></video></div>
+      <div class="era-shade" aria-hidden="true"></div>
+      <div class="era-grid" aria-hidden="true"></div>
+      <div class="era-copy">
+        <i class="era-rule" aria-hidden="true"></i><i class="era-div" aria-hidden="true"></i>
+        <i class="era-mk" style="left:0" aria-hidden="true"></i><i class="era-mk" style="left:100%" aria-hidden="true"></i><i class="era-mk era-mk-div" aria-hidden="true"></i>
+        <h1 class="era-h1"><span class="era-ind">Roofers</span> build a <br>Frontier Business</h1>
+        <div class="era-side">
+          <p>The 24/7 front office for top service businesses</p>
+          <a class="era-cta btn" data-variant="shift" data-tone="blue" data-size="sm" href="#demo">Book a Demo</a>
+        </div>
+      </div>
+    </div>
+    <div class="sky" aria-hidden="true"><video data-src="assets/sky.mp4?v=2" muted loop playsinline preload="none"></video></div>
+    <div class="cardboard grain" aria-hidden="true"></div>
+    <img class="blue-overlay" src="assets/blue-overlay.svg" alt="" aria-hidden="true" />
+
+    <div class="hero-inner">
+      <nav class="nav" id="siteNav" aria-label="Main">
+        <div class="nav-backdrop" aria-hidden="true"></div>
+
+        <div class="nav-bar">
+          <a class="brand" href="#" aria-label="Avoca home">
+            <span class="brand-set">
+              <img src="assets/logo-icon.svg" width="30" height="30" alt="" />
+              <img src="assets/logo-wordmark.svg" width="81" height="16" alt="" />
+            </span>
+          </a>
+          <button type="button" class="nav-link nav-item nav-trigger" data-menu="serve" aria-expanded="false" aria-controls="np-serve">Who We Serve <span class="ind" aria-hidden="true"></span></button>
+          <button type="button" class="nav-link nav-item nav-trigger" data-menu="solutions" aria-expanded="false" aria-controls="np-solutions">Solutions <span class="ind" aria-hidden="true"></span></button>
+          <button type="button" class="nav-link nav-item nav-trigger" data-menu="explore" aria-expanded="false" aria-controls="np-explore">Explore <span class="ind" aria-hidden="true"></span></button>
+          <a href="customers.html" class="nav-link nav-item nav-customers">Customers</a>
+          <div class="nav-actions">
+            <a href="#" class="btn-ghost nav-login">Log in</a>
+            <a href="#" class="btn-white nav-demo btn" data-variant="shift" data-tone="cream" data-size="sm">Book a Demo</a>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+          </div>
+        </div>
+
+        <div class="nav-panels">
+          <div class="nav-rule" aria-hidden="true"></div>
+          <div class="nav-vrule" aria-hidden="true"></div>
+
+          <!-- Who We Serve -->
+          <div class="nav-panel" id="np-serve" data-panel="serve" hidden>
+            <div class="np-col np-c1">
+              <p class="np-eyebrow">Agents for all trades <i class="np-se"></i></p>
+              <div class="np-grid np-big">
+                <a href="industry-hvac.html" class="np-link">HVAC</a>
+                <a href="industry-junk-removal.html" class="np-link">Junk Removal</a>
+                <a href="industry-plumbing.html" class="np-link">Plumbing</a>
+                <a href="industry-movers.html" class="np-link">Movers</a>
+                <a href="industry-home-services.html" class="np-link">Home Services</a>
+                <a href="industry-garage-door.html" class="np-link">Garage Door</a>
+                <a href="industry-electrical.html" class="np-link">Electrical</a>
+                <a href="industry-auto.html" class="np-link">Auto</a>
+                <a href="industry-restoration.html" class="np-link">Restoration</a>
+                <a href="industry-energy.html" class="np-link">Energy &amp; Fuel</a>
+                <a href="industry-pest-control.html" class="np-link">Pest Control</a>
+                <a href="industry-roofing.html" class="np-link">Roofing</a>
+              </div>
+            </div>
+            <div class="np-col np-c2">
+              <p class="np-eyebrow">Agents for all sizes <i class="np-se"></i></p>
+              <div class="np-list np-small">
+                <a href="#" class="np-link has-ico"><span class="np-ibox"><img class="np-ico" src="assets/nav/house.svg" width="14" height="14" alt="" /></span>Mid Sized</a>
+                <a href="#" class="np-link has-ico"><span class="np-ibox"><img class="np-ico" src="assets/nav/buildings.svg" width="14" height="14" alt="" /></span>Enterprise</a>
+                <a href="#" class="np-link has-ico"><span class="np-ibox"><img class="np-ico" src="assets/nav/globe.svg" width="14" height="14" alt="" /></span>Private Equity</a>
+              </div>
+            </div>
+            <a href="#" class="np-col np-spot">
+              <span class="np-spot-label">Spotlight <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
+              <span class="np-spot-title">How Brody Pennell runs one playbook</span>
+              <span class="np-spot-body">Four disconnected tools became one platform, with a 16.4x return on new customers.</span>
+              <span class="np-spot-img"><img src="assets/nav/spot-serve.webp" alt="" /></span>
+            </a>
+            <p class="np-about">The AI partner for 1,000+ businesses of every size and trade.</p>
+          </div>
+
+          <!-- Solutions -->
+          <div class="nav-panel" id="np-solutions" data-panel="solutions" hidden>
+            <div class="np-col np-c1 np-c1-solutions">
+              <div class="np-sub">
+                <p class="np-eyebrow">Drive Leads <i class="np-se"></i></p>
+                <div class="np-list np-big">
+                  <a href="#" class="np-link">Speed to Lead</a>
+                  <a href="#" class="np-link">Web Chat</a>
+                  <a href="#" class="np-link">Analytics</a>
+                </div>
+              </div>
+              <div class="np-sub">
+                <p class="np-eyebrow">Book Jobs <i class="np-se"></i></p>
+                <div class="np-list np-big">
+                  <a href="#" class="np-link">AI CSR</a>
+                  <a href="#" class="np-link">Simple Scheduler</a>
+                  <a href="#" class="np-link">Outbound</a>
+                </div>
+              </div>
+              <div class="np-sub">
+                <p class="np-eyebrow">Grow your business <i class="np-se"></i></p>
+                <div class="np-list np-big">
+                  <a href="#" class="np-link">Avo</a>
+                  <a href="#" class="np-link">Coach</a>
+                  <a href="#" class="np-link">Attract</a>
+                </div>
+              </div>
+            </div>
+            <div class="np-col np-spot np-spot-stack">
+              <a href="https://www.avoca.ai/try-avoca" class="np-spot-item np-talk">
+                <span class="np-spot-label">Try it · Talk to AI <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
+                <span class="np-spot-title">Call our AI and hear it book a job</span>
+                <span class="np-spot-img np-spot-img-short"><img src="assets/nav/spot-techs.webp" alt="" /></span>
+              </a>
+              <a href="#" class="np-spot-item">
+                <span class="np-spot-label">New · Google LSA <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
+                <span class="np-spot-title">Book jobs straight from Google Local Services</span>
+                <span class="np-spot-img np-spot-img-short"><img src="assets/nav/spot-lsa.webp" alt="Direct booking from Google LSA" /></span>
+              </a>
+              <a href="#" class="np-spot-item" hidden><!-- parked: Tasks & Inbox spotlight -->
+                <span class="np-spot-label">New · Tasks &amp; Inbox <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
+                <span class="np-spot-title">Know exactly what to do next</span>
+                <span class="np-spot-img np-spot-img-short"><img src="assets/nav/spot-tasks.webp" alt="Tasks and Inbox in the Avoca dashboard" /></span>
+              </a>
+            </div>
+            <p class="np-about">Your front office handled from one place. So all you see is blue skies.</p>
+          </div>
+
+          <!-- Customers (menu parked for now: no trigger points at it; restore by giving .nav-customers nav-trigger + data-menu="customers") -->
+          <div class="nav-panel" id="np-customers" data-panel="customers" hidden>
+            <div class="np-col np-c1 np-cust">
+              <p class="np-eyebrow">Featured <i class="np-se"></i></p>
+              <div class="np-cards">
+                <a href="customers.html" class="np-card"><span class="np-card-img"><img src="assets/customers/brody-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Brody Pennell</b><small>HVAC</small></span><img class="np-card-logo" src="assets/customers/brody-dark.svg" alt="" loading="lazy" /></span></a>
+                <a href="customers.html" class="np-card"><span class="np-card-img"><img src="assets/customers/genzryan-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Genz-Ryan</b><small>Plumbing</small></span><img class="np-card-logo" src="assets/customers/genzryan-logo.svg" alt="" loading="lazy" /></span></a>
+                <a href="customers.html" class="np-card"><span class="np-card-img"><img src="assets/customers/hlbowman-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>HL Bowman</b><small>HVAC</small></span><img class="np-card-logo" src="assets/customers/hlbowman-logo.svg" alt="" loading="lazy" /></span></a>
+                <a href="customers.html" class="np-card"><span class="np-card-img"><img src="assets/customers/sila-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Sila Services</b><small>Home Services</small></span><img class="np-card-logo" src="assets/customers/sila-logo.webp" alt="" loading="lazy" /></span></a>
+                <a href="customers.html" class="np-card"><span class="np-card-img"><img src="assets/customers/lodi-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Lodi Garage Doors</b><small>Garage Door</small></span><img class="np-card-logo keep" src="assets/customers/lodi-logo.webp" alt="" loading="lazy" /></span></a>
+              </div>
+            </div>
+            <div class="np-about np-cust-about"><p>1,000+ service businesses run their front office on Avoca.</p><a href="customers.html" class="np-link np-all">All customers</a></div>
+          </div>
+
+          <!-- Explore -->
+          <div class="nav-panel" id="np-explore" data-panel="explore" hidden>
+            <div class="np-col np-c1 np-pair">
+            <div class="np-sub">
+              <p class="np-eyebrow">Discover <i class="np-se"></i></p>
+              <div class="np-list np-big">
+                <a href="#" class="np-link">Careers</a>
+                <a href="#" class="np-link">News</a>
+                <a href="#" class="np-link">Podcast</a>
+                <a href="#" class="np-link">Events</a>
+              </div>
+            </div>
+            <div class="np-sub">
+              <p class="np-eyebrow">Connect <i class="np-se"></i></p>
+              <div class="np-list np-small">
+                <a href="#" class="np-link">Become a Partner</a>
+                <a href="https://www.avoca.ai/try-avoca" class="np-link">Talk to the AI</a>
+                <a href="#" class="np-link">Referral Program</a>
+              </div>
+            </div>
+            </div>
+            <a href="#" class="np-col np-spot">
+              <span class="np-spot-label">Spotlight <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
+              <span class="np-spot-title">Avoca Raised $125M to supercharge growth</span>
+              <span class="np-spot-body">The new funding goes into AI that answers, books and grows work for every service business.</span>
+              <span class="np-spot-img"><img src="assets/nav/spot-explore.webp" alt="" /></span>
+            </a>
+            <div class="np-about np-mission"><p>Our mission is to bring world-class AI to every service business.</p><p>The trades run the physical economy, yet most shops still work without the tools Fortune 500 companies take for granted. We build AI that answers every call, follows up on every lead and helps teams book more work.</p></div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="hero-copy">
+        <h1><span class="h1-lead">Growth lives in </span><span class="h1-rot" id="h1rot" aria-live="polite"><span>every call</span></span></h1>
+        <p class="sub">Your front office handled from one place.&nbsp;&nbsp; So all you see is blue skies.</p>
+        <form class="email-cta" id="heroEmailForm" novalidate>
+          <label class="fl-field"><input type="email" placeholder=" " autocomplete="email" /><span>Work Email</span></label>
+          <button type="submit" class="btn" data-variant="shift" data-tone="blue">Get Started
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M3.8 2.5h5.7v5.7" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          </button>
+
+          <!-- step 2 (appears after a valid work email; the pillar tabs step aside) -->
+          <button type="button" class="hs2-back" aria-label="Back to email"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></button>
+          <div class="hero-step2" id="heroStep2"><div class="hs2-in">
+            <div class="cta-form cta-step2" id="heroStep2Form">
+              <div class="cta-fields">
+                <label class="cta-f cta-wide"><select required><option value="" selected disabled hidden>Industry</option><option>HVAC</option><option>Plumbing</option><option>Electrical</option><option>Roofing</option><option>Pest Control</option><option>Restoration</option><option>Garage Doors & Access</option><option>Energy (Oil & Gas)</option><option>Auto</option><option>Home Services (General)</option><option>Other</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+                <label class="cta-f"><input type="tel" placeholder="Phone Number" autocomplete="tel"></label>
+                <label class="cta-f"><input type="text" placeholder="Company name" autocomplete="organization"></label>
+                <label class="cta-f"><select required><option value="" selected disabled hidden>Company Location</option><option>United States</option><option>Canada</option><option>Australia</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+                <label class="cta-f"><select required><option value="" selected disabled hidden>Monthly Call Volume</option><option>Below 100</option><option>100-300</option><option>300-1,000</option><option>1,000+</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+              </div>
+              <button type="submit" class="btn" data-variant="shift" data-tone="navy" data-size="lg">Book a Demo</button>
+            </div>
+            <p class="cta-done" hidden>Thanks, we’ll be in touch shortly.</p>
+          </div></div>
+        </form>
+      </div>
+
+      <!-- Pillar tabs (filled by hero.js) -->
+      <div class="pillars" role="tablist" aria-label="What Avoca does" id="pillars"></div>
+
+      <!-- Animated visual (masthead variant A) -->
+      <div class="visual" id="visual" aria-live="polite"></div>
+    </div>
+  </section>
+  <!-- mobile menu (≤ 760px) -->
+  <div class="m-menu" id="mMenu" hidden>
+    <div class="m-stage">
+      <nav class="m-links">
+        <button type="button" class="m-item" data-panel="serve"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Who We Serve</span><i class="m-chev" aria-hidden="true">›</i></button>
+        <button type="button" class="m-item" data-panel="solutions"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Solutions</span><i class="m-chev" aria-hidden="true">›</i></button>
+        <button type="button" class="m-item" data-panel="explore"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Explore</span><i class="m-chev" aria-hidden="true">›</i></button>
+        <a href="#" class="m-item m-plain"><span class="m-label">Customers</span></a>
+      </nav>
+      <div class="m-sub" aria-live="polite"></div>
+    </div>
+    <div class="m-actions"><a href="#" class="m-login">Log in</a><a href="#" class="m-demo">Book a Demo</a></div>
+  </div>
+
+
+  <!-- ============ CUSTOMERS ============ -->
+  <!-- data-frame="on|off" toggles the bounding lines for a section -->
+  <section class="customers bp" data-frame="off">
+    <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+    <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="cust-wrap">
+      <h2><span class="h2-l">The AI partner for 1,000+ businesses</span> <span class="h2-l">of every size and trade.</span></h2>
+      <div class="cust-row">
+        <a href="#" class="feature">
+          <div class="feature-texture"></div>
+          <img decoding="async" class="feature-photo" src="https://image.mux.com/mB02QvuewYlR26fkzu780202R01WQq556fxH016ucXi17gQs/thumbnail.webp?time=6&width=900" alt="" />
+          <img decoding="async" class="feature-logo" src="assets/brody-logo.webp" alt="Brody Pennell" />
+          <div class="feature-stat">
+            <span class="big">16.4x</span>
+            <span>Return on new customers</span>
+          </div>
+          <div class="feature-bar"></div>
+        </a>
+        <div class="grid">
+          <a href="#" class="cell span2 rspan2 stat">
+            <img decoding="async" class="logo-tl" src="assets/l-shipley.svg" width="115" height="39" alt="Shipley Energy" />
+            <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4M6 4h10v10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <div class="stat-txt"><span class="big">40</span><span>Calls Handled Concurrently</span></div>
+          </a>
+          <a href="#" class="cell span2 stat">
+            <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4M6 4h10v10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <div class="stat-txt"><span class="big">115</span><span>Unsold Estimates Sold<br />In Month One</span></div>
+            <img decoding="async" class="logo-br" src="assets/l-genzryan.svg" width="79" height="30" alt="Genz-Ryan" />
+          </a>
+          <div class="cell"><img decoding="async" src="assets/l-granite.svg" width="108" height="35" alt="Granite Comfort" /></div>
+          <div class="cell"><img decoding="async" src="assets/l-straightaway.svg" width="108" height="50" alt="Straightaway Tire & Auto" /></div>
+          <div class="cell"><img decoding="async" src="assets/l-windownation.svg" width="110" height="39" alt="Window Nation" /></div>
+          <div class="cell"><img decoding="async" src="assets/l-lodi.svg" width="112" height="38" alt="Lodi Garage Doors" /></div>
+          <div class="cell"><img decoding="async" src="assets/l-sila.svg" width="73" height="48" alt="Sila Services" /></div>
+          <a href="#" class="cell span2 stat">
+            <svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16L16 4M6 4h10v10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <div class="stat-txt"><span class="big">10</span><span>Team members promoted</span></div>
+            <img decoding="async" class="logo-br" src="assets/l-granite-sm.svg" width="90" height="29" alt="Granite Comfort" />
+          </a>
+          <div class="cell"><img decoding="async" src="assets/l-apex.svg" width="102" height="47" alt="Apex Service Partners" /></div>
+          <div class="cell"><img decoding="async" src="assets/l-omnia.svg" width="127" height="27" alt="Omnia Exterior Solutions" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ v3: logo bar + intro (Figma Noodling 149:4461) ============ -->
+  <section class="v3-logos bp" data-frame="on" aria-label="Customers">
+    <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+    <div class="v3-logo-track"><div class="v3-logo-run"><img src="assets/l-granite.svg" alt="Granite Comfort" /><img src="assets/l-sila.svg" alt="Sila Services" /><img src="assets/l-lodi.svg" alt="Lodi Garage Doors" /><img src="assets/l-shipley.svg" alt="Shipley Energy" /><img src="assets/l-omnia.svg" alt="Omnia Exterior Solutions" /><img src="assets/l-apex.svg" alt="Apex Service Partners" /><img src="assets/l-windownation.svg" alt="Window Nation" /><img src="assets/l-genzryan.svg" alt="Genz-Ryan" /><img src="assets/l-straightaway.svg" alt="Straightaway Tire & Auto" /></div><div class="v3-logo-run" aria-hidden="true"><img src="assets/l-granite.svg" alt="" /><img src="assets/l-sila.svg" alt="" /><img src="assets/l-lodi.svg" alt="" /><img src="assets/l-shipley.svg" alt="" /><img src="assets/l-omnia.svg" alt="" /><img src="assets/l-apex.svg" alt="" /><img src="assets/l-windownation.svg" alt="" /><img src="assets/l-genzryan.svg" alt="" /><img src="assets/l-straightaway.svg" alt="" /></div></div>
+  </section>
+
+  <!-- ============ FEATURES (scroll-jacked; animations = the Framer tab files, local copies in /features) ============ -->
+  <section class="feat bp" data-frame="on" id="features" aria-label="Avoca platform">
+    <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+    <!-- v1: one system, built in layers. Each product adds a layer to the same live diagram (sys.js), Legora aOS-style -->
+    <header class="ft-intro ft-top">
+      <h2>Win The Customer. <br><span class="ft-h2-b">Then Win Them Again.</span></h2>
+      <p>Every touchpoint, one system</p>
+    </header>
+    <div class="ft-scroll">
+      <div class="ft-sticky">
+        <div class="ft-grid">
+          <div class="ft-left">
+          <ol class="ft-list">
+          <li class="ft-item" data-i="0" data-layer="demand">
+            <button class="ft-head"><span class="ft-mark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,56v64a8,8,0,0,1-16,0V75.31l-82.34,82.35a8,8,0,0,1-11.32,0L96,123.31,29.66,189.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0L136,140.69,212.69,64H168a8,8,0,0,1,0-16h64A8,8,0,0,1,240,56Z"/></svg></span><span class="ft-title">Drive More Traffic</span></button>
+            <div class="ft-body"><div class="ft-inner"><p>Get found wherever customers search, from AI answers and Google to ads and your website.</p><div class="ft-tags"><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z"/></svg>AEO</span><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>SEO</span><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M160,40A88.09,88.09,0,0,0,81.29,88.67,64,64,0,1,0,72,216h88a88,88,0,0,0,0-176Zm0,160H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.29.11A88,88,0,0,0,72,128a8,8,0,0,0,16,0,72,72,0,1,1,72,72Z"/></svg>Website</span><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z"/></svg>Ads</span><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,56v64a8,8,0,0,1-16,0V75.31l-82.34,82.35a8,8,0,0,1-11.32,0L96,123.31,29.66,189.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0L136,140.69,212.69,64H168a8,8,0,0,1,0-16h64A8,8,0,0,1,240,56Z"/></svg>Deep Analytics</span><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M235.33,116.72,139.28,20.66a16,16,0,0,0-22.56,0l-96,96.06a16,16,0,0,0,0,22.56l96.05,96.06h0a16,16,0,0,0,22.56,0l96.05-96.06a16,16,0,0,0,0-22.56ZM128,224h0L32,128,128,32,224,128Z"/></svg>Granular Design</span></div></div></div>
+          </li>
+          <li class="ft-item" data-i="1" data-layer="channels">
+            <button class="ft-head"><span class="ft-mark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,80H184V48a16,16,0,0,0-16-16H40A16,16,0,0,0,24,48V176a8,8,0,0,0,13,6.22L72,154V184a16,16,0,0,0,16,16h93.59L219,230.22a8,8,0,0,0,5,1.78,8,8,0,0,0,8-8V96A16,16,0,0,0,216,80ZM66.55,137.78,40,159.25V48H168v88H71.58A8,8,0,0,0,66.55,137.78ZM216,207.25l-26.55-21.47a8,8,0,0,0-5-1.78H88V152h80a16,16,0,0,0,16-16V96h32Z"/></svg></span><span class="ft-title">Convert Every Lead</span></button>
+            <div class="ft-body"><div class="ft-inner"><p>Reply to every form, text and lead site in 30 seconds, before they call someone else.</p><div class="ft-tags"><span><i class="mk" style="-webkit-mask-image:url(assets/src-2.svg);mask-image:url(assets/src-2.svg)"></i>Thumbtack</span><span><svg viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M42.9 240.3l99.6 48.6c19.2 9.4 16.2 37.5-4.5 42.7L30.5 358.5c-3.2 .8-6.4 .9-9.6 .3s-6.2-1.8-8.9-3.7-4.9-4.3-6.6-7.1-2.7-5.9-3.1-9.2c-3.3-28.8-.2-57.9 9-85.3 1-3.1 2.7-5.9 4.9-8.3s4.9-4.2 7.9-5.5 6.2-1.8 9.5-1.8 6.4 .9 9.3 2.3zm44 239.3c23.8 16.3 50.9 27.3 79.4 32.1 3.2 .6 6.5 .4 9.6-.4s6.1-2.3 8.6-4.4 4.6-4.6 6-7.5 2.3-6.1 2.4-9.4l3.9-110.8c.7-21.3-25.5-31.9-39.8-16.1L82.8 445.5c-2.2 2.4-3.8 5.3-4.8 8.4s-1.3 6.4-.9 9.6 1.5 6.3 3.1 9.1 3.9 5.2 6.6 7l0 0zM232.2 369.7l58.8 94c1.7 2.8 4 5.1 6.8 6.9s5.8 3 9 3.5 6.5 .3 9.7-.5 6.1-2.4 8.6-4.4c22.3-18.4 40.3-41.5 52.7-67.6 1.4-2.9 2.1-6.1 2.2-9.4s-.6-6.5-1.9-9.4-3.2-5.7-5.6-7.8-5.2-3.9-8.3-4.9L258.7 335.7c-20.3-6.5-37.8 15.8-26.5 33.9zM380.6 237.4c-11.5-26.5-28.7-50.2-50.4-69.3-2.4-2.1-5.3-3.7-8.4-4.7s-6.4-1.2-9.6-.8-6.3 1.5-9.1 3.2-5.1 4-6.9 6.7l-62 91.9c-11.9 17.7 4.7 40.6 25.2 34.7L366 268.6c3.1-.9 6-2.5 8.5-4.6s4.5-4.7 5.8-7.7 2.1-6.2 2.2-9.4-.6-6.5-1.9-9.5l0 0zM62.1 30.2c-2.8 1.4-5.4 3.3-7.4 5.7s-3.6 5.2-4.5 8.2-1.2 6.2-.9 9.3 1.3 6.1 2.9 8.9L156.3 242.6c11.7 20.2 42.6 11.9 42.6-11.4l0-208.3c0-3.1-.6-6.3-1.8-9.2s-3.1-5.5-5.4-7.6-5-3.8-8-4.8-6.1-1.4-9.3-1.2c-39 3.1-77 13.3-112.3 30.1z"/></svg>Yelp</span><span><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M500 261.8C500 403.3 403.1 504 260 504 122.8 504 12 393.2 12 256S122.8 8 260 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9c-88.3-85.2-252.5-21.2-252.5 118.2 0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9l-140.8 0 0-85.3 236.1 0c2.3 12.7 3.9 24.9 3.9 41.4z"/></svg>Google LSA</span><span><i class="mk" style="-webkit-mask-image:url(assets/src-3.svg);mask-image:url(assets/src-3.svg)"></i>Angi's List</span><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M216,80H184V48a16,16,0,0,0-16-16H40A16,16,0,0,0,24,48V176a8,8,0,0,0,13,6.22L72,154V184a16,16,0,0,0,16,16h93.59L219,230.22a8,8,0,0,0,5,1.78,8,8,0,0,0,8-8V96A16,16,0,0,0,216,80ZM66.55,137.78,40,159.25V48H168v88H71.58A8,8,0,0,0,66.55,137.78ZM216,207.25l-26.55-21.47a8,8,0,0,0-5-1.78H88V152h80a16,16,0,0,0,16-16V96h32Z"/></svg>30s Response</span><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M72,128a134.63,134.63,0,0,1-14.16,60.47,8,8,0,1,1-14.32-7.12A118.8,118.8,0,0,0,56,128,71.73,71.73,0,0,1,83,71.8,8,8,0,1,1,93,84.29,55.76,55.76,0,0,0,72,128Zm56-8a8,8,0,0,0-8,8,184.12,184.12,0,0,1-23,89.1,8,8,0,0,0,14,7.76A200.19,200.19,0,0,0,136,128,8,8,0,0,0,128,120Zm0-32a40,40,0,0,0-40,40,8,8,0,0,0,16,0,24,24,0,0,1,48,0,214.09,214.09,0,0,1-20.51,92A8,8,0,1,0,146,226.83,230,230,0,0,0,168,128,40,40,0,0,0,128,88Zm0-64A104.11,104.11,0,0,0,24,128a87.76,87.76,0,0,1-5,29.33,8,8,0,0,0,15.09,5.33A103.9,103.9,0,0,0,40,128a88,88,0,0,1,176,0,282.24,282.24,0,0,1-5.29,54.45,8,8,0,0,0,6.3,9.4,8.22,8.22,0,0,0,1.55.15,8,8,0,0,0,7.84-6.45A298.37,298.37,0,0,0,232,128,104.12,104.12,0,0,0,128,24ZM94.4,152.17A8,8,0,0,0,85,158.42a151,151,0,0,1-17.21,45.44,8,8,0,0,0,13.86,8,166.67,166.67,0,0,0,19-50.25A8,8,0,0,0,94.4,152.17ZM128,56a72.85,72.85,0,0,0-9,.56,8,8,0,0,0,2,15.87A56.08,56.08,0,0,1,184,128a252.12,252.12,0,0,1-1.92,31A8,8,0,0,0,189,168a8.39,8.39,0,0,0,1,.06,8,8,0,0,0,7.92-7,266.48,266.48,0,0,0,2-33A72.08,72.08,0,0,0,128,56Zm57.93,128.25a8,8,0,0,0-9.75,5.75c-1.46,5.69-3.15,11.4-5,17a8,8,0,0,0,5,10.13,7.88,7.88,0,0,0,2.55.42,8,8,0,0,0,7.58-5.46c2-5.92,3.79-12,5.35-18.05A8,8,0,0,0,185.94,184.26Z"/></svg>Personalized</span></div></div></div>
+          </li>
+          <li class="ft-item" data-i="2" data-layer="voice">
+            <button class="ft-head"><span class="ft-mark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z"/></svg></span><span class="ft-title">Answer Every Call</span></button>
+            <div class="ft-body"><div class="ft-inner"><p>AI answers every call, day or night, and books the job in your CRM.</p><div class="ft-blk"><div class="ft-kpi"><div><b>$1B+</b><small>Revenue booked for our customers</small></div><div><b>1M+</b><small>Calls handled</small></div></div><div class="ft-tags"><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg>24/7 Coverage</span><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,48V96a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h28.69L182.06,73.37a79.56,79.56,0,0,0-56.13-23.43h-.45A79.52,79.52,0,0,0,69.59,72.71,8,8,0,0,1,58.41,61.27a96,96,0,0,1,135,.79L208,76.69V48a8,8,0,0,1,16,0ZM186.41,183.29a80,80,0,0,1-112.47-.66L59.31,168H88a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8v48a8,8,0,0,0,16,0V179.31l14.63,14.63A95.43,95.43,0,0,0,130,222.06h.53a95.36,95.36,0,0,0,67.07-27.33,8,8,0,0,0-11.18-11.44Z"/></svg>CRM Sync</span><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></svg>Human in the Loop</span></div></div></div></div>
+          </li>
+          <li class="ft-item" data-i="3" data-layer="outbound">
+            <button class="ft-head"><span class="ft-mark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z"/></svg></span><span class="ft-title">Fill the Board</span></button>
+            <div class="ft-body"><div class="ft-inner"><p>Slow days fill themselves from unsold estimates, maintenance and memberships.</p><div class="ft-tags"><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M28,128a8,8,0,0,1,0-16H56a8,8,0,0,0,0-16H40a24,24,0,0,1,0-48,8,8,0,0,1,16,0h8a8,8,0,0,1,0,16H40a8,8,0,0,0,0,16H56a24,24,0,0,1,0,48,8,8,0,0,1-16,0ZM232,56V192a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V152a8,8,0,0,1,16,0v40H160V160H80a8,8,0,0,1,0-16h80V112H104a8,8,0,0,1,0-16H216V64H96a8,8,0,0,1,0-16H224A8,8,0,0,1,232,56Zm-56,88h40V112H176Zm40,48V160H176v32Z"/></svg>Unsold Estimates</span><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/></svg>Maintenance Jobs</span><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M256,136a8,8,0,0,1-8,8H232v16a8,8,0,0,1-16,0V144H200a8,8,0,0,1,0-16h16V112a8,8,0,0,1,16,0v16h16A8,8,0,0,1,256,136Zm-57.87,58.85a8,8,0,0,1-12.26,10.3C165.75,181.19,138.09,168,108,168s-57.75,13.19-77.87,37.15a8,8,0,0,1-12.25-10.3c14.94-17.78,33.52-30.41,54.17-37.17a68,68,0,1,1,71.9,0C164.6,164.44,183.18,177.07,198.13,194.85ZM108,152a52,52,0,1,0-52-52A52.06,52.06,0,0,0,108,152Z"/></svg>Memberships</span></div></div></div>
+          </li>
+          <li class="ft-item" data-i="4" data-layer="insight">
+            <button class="ft-head"><span class="ft-mark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg></span><span class="ft-title">Coach Your Team</span></button>
+            <div class="ft-body"><div class="ft-inner"><p>Every call, AI or human, is scored in one place so the whole team improves.</p><div class="ft-tags"><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z"/></svg>Lead Recovery</span><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M140,180a12,12,0,1,1-12-12A12,12,0,0,1,140,180ZM128,72c-22.06,0-40,16.15-40,36v4a8,8,0,0,0,16,0v-4c0-11,10.77-20,24-20s24,9,24,20-10.77,20-24,20a8,8,0,0,0-8,8v8a8,8,0,0,0,16,0v-.72c18.24-3.35,32-17.9,32-35.28C168,88.15,150.06,72,128,72Zm104,56A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>Unbooked Reasons</span><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M144,157.68a68,68,0,1,0-71.9,0c-20.65,6.76-39.23,19.39-54.17,37.17a8,8,0,0,0,12.25,10.3C50.25,181.19,77.91,168,108,168s57.75,13.19,77.87,37.15a8,8,0,0,0,12.25-10.3C183.18,177.07,164.6,164.44,144,157.68ZM56,100a52,52,0,1,1,52,52A52.06,52.06,0,0,1,56,100Zm197.66,33.66-32,32a8,8,0,0,1-11.32,0l-16-16a8,8,0,0,1,11.32-11.32L216,148.69l26.34-26.35a8,8,0,0,1,11.32,11.32Z"/></svg>Agent Performance</span><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M234.29,114.85l-5.06,4.37a8,8,0,0,1-10.45-12.12l5.06-4.37c.12-.1.23-.19.13-.5s-.18-.27-.34-.29l-8.27-.67a8,8,0,1,1,1.29-15.94l8.27.66a16.46,16.46,0,0,1,9.37,28.86Zm-61.71,37.79,4.08,17.22a8,8,0,0,0,7.78,6.16,7.86,7.86,0,0,0,1.85-.22,8,8,0,0,0,5.94-9.63l-3-12.49,8-6.86a8,8,0,0,0-10.45-12.12l-11.64,10A8,8,0,0,0,172.58,152.64Zm29.13,53.53a8,8,0,0,0-15.57,3.69l1.32,5.58a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-6.72-4.13a8,8,0,0,0-8.38,13.63l6.72,4.13A16.4,16.4,0,0,0,203,211.75ZM175.36,98.05l-15.64-1.27A8,8,0,0,1,153,91.86L136,50.78V184.63l7.43,4.57a8,8,0,1,1-8.38,13.63L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,10.76.87a8,8,0,1,1-1.29,16ZM120,184.63V50.78L103,91.86a8,8,0,0,1-6.75,4.92l-63.92,5.16c-.15,0-.24,0-.33.29a.39.39,0,0,0,.13.51l48.7,42a8,8,0,0,1,2.56,7.91l-14.88,62.8a.37.37,0,0,0,.17.48c.18.14.23.11.38,0Z"/></svg>Call Scoring</span><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,71.1a8,8,0,0,1-10.78-3.42,94.13,94.13,0,0,0-33.46-36.91,8,8,0,1,1,8.54-13.54,111.46,111.46,0,0,1,39.12,43.09A8,8,0,0,1,224,71.1ZM35.71,72a8,8,0,0,0,7.1-4.32A94.13,94.13,0,0,1,76.27,30.77a8,8,0,1,0-8.54-13.54A111.46,111.46,0,0,0,28.61,60.32,8,8,0,0,0,35.71,72Zm186.1,103.94A16,16,0,0,1,208,200H167.2a40,40,0,0,1-78.4,0H48a16,16,0,0,1-13.79-24.06C43.22,160.39,48,138.28,48,112a80,80,0,0,1,160,0C208,138.27,212.78,160.38,221.81,175.94ZM150.62,200H105.38a24,24,0,0,0,45.24,0ZM208,184c-10.64-18.27-16-42.49-16-72a64,64,0,0,0-128,0c0,29.52-5.38,53.74-16,72Z"/></svg>Missing Lead Alerts</span><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M152,120H136V56h8a32,32,0,0,1,32,32,8,8,0,0,0,16,0,48.05,48.05,0,0,0-48-48h-8V24a8,8,0,0,0-16,0V40h-8a48,48,0,0,0,0,96h8v64H104a32,32,0,0,1-32-32,8,8,0,0,0-16,0,48.05,48.05,0,0,0,48,48h16v16a8,8,0,0,0,16,0V216h16a48,48,0,0,0,0-96Zm-40,0a32,32,0,0,1,0-64h8v64Zm40,80H136V136h16a32,32,0,0,1,0,64Z"/></svg>Revenue Attribution</span></div></div></div>
+          </li>
+          <li class="ft-item" data-i="5" data-layer="analytics">
+            <button class="ft-head"><span class="ft-mark"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg></span><span class="ft-title">Take the Wheel</span></button>
+            <div class="ft-body"><div class="ft-inner"><p>Avo watches every call, booking and schedule for you. When booking rate dips, calls stop booking or next week looks thin, it tells you why and what to change. When you OK the change, it makes it.</p><div class="ft-tags"><span title="Avo checks your booking rate against the last 28 days, flags a drop and pulls up the calls behind it"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></svg>Booking Rate Alerts</span><span title="Every weekday morning, Avo looks for what the calls that didn’t book have in common"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>Unbooked Call Insights</span><span title="Ask for a change and Avo sets it up. Nothing changes until you approve it"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>Fixes You Approve</span></div></div></div>
+          </li>
+          </ol>
+          </div>
+          <div class="ft-panel"><div class="stk" id="sys" aria-label="Avoca products stacking into one platform" role="img"></div><div id="prod"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CUSTOMER STORIES (Sanity customers with Mux video) ============ -->
+  <section class="stories bp" data-frame="on" id="stories" aria-label="Customer stories">
+
+    <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+    <div class="st-wrap">
+      <div class="st-head">
+        <h2>Trusted by the best<br>operators in the trades</h2>
+        <a href="#" class="st-all">All Customers <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      </div>
+      <div class="st-media">
+        <div class="st-player">
+          <div class="st-poster"></div>
+          <video muted playsinline loop preload="metadata"></video>
+          <div class="st-tags"></div>
+        </div>
+        <div class="st-tiles"></div>
+      </div>
+      <div class="st-info">
+        <div class="st-stat"><b class="st-num"></b><span class="st-lbl"></span></div>
+        <div class="st-quote">
+          <span class="st-qmark"><svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64L0 216zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-136z"/></svg></span>
+          <q></q>
+          <div class="st-who"><b class="st-name"></b><span class="st-role"></span></div>
+        </div>
+        <div class="st-products"><span class="st-eyebrow">Avoca Products</span><ul></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ v3: Industries carousel (Legora "Every team" pattern, sharp edges) ============ -->
+  <section class="v3-ind" id="industries" aria-label="Industries" aria-roledescription="carousel">
+    <header class="ic-head">
+      <h2>Every team.<br>Every trade.</h2>
+      <p>Avoca runs the front office for service businesses of every size, from the first call to the booked job.</p>
+    </header>
+    <div class="ic-ctrl">
+      <button type="button" class="ic-arrow prev" aria-label="Previous industry"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>
+      <div class="ic-dots"><button type="button" class="ic-dot" data-i="0" aria-label="HVAC"></button><button type="button" class="ic-dot" data-i="1" aria-label="Plumbing"></button><button type="button" class="ic-dot" data-i="2" aria-label="Electrical"></button><button type="button" class="ic-dot" data-i="3" aria-label="Roofing"></button><button type="button" class="ic-dot" data-i="4" aria-label="Pest Control"></button><button type="button" class="ic-dot" data-i="5" aria-label="Garage Door"></button><button type="button" class="ic-dot" data-i="6" aria-label="Energy &amp; Fuel"></button><button type="button" class="ic-dot" data-i="7" aria-label="Pools"></button><button type="button" class="ic-dot" data-i="8" aria-label="Auto Repair"></button><button type="button" class="ic-dot" data-i="9" aria-label="Movers"></button><button type="button" class="ic-dot" data-i="10" aria-label="Lawn Care"></button><button type="button" class="ic-dot" data-i="11" aria-label="Restoration"></button><button type="button" class="ic-dot" data-i="12" aria-label="Cleaning"></button><button type="button" class="ic-dot" data-i="13" aria-label="Home Services"></button></div>
+      <button type="button" class="ic-arrow next" aria-label="Next industry"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg></button>
+    </div>
+    <div class="ic-view"><div class="ic-track">
+        <a class="ic-card" href="customers.html" data-i="0"><img src="assets/industries-lg/hvac.webp" alt="" loading="lazy" decoding="async" /><span>HVAC</span></a>
+        <a class="ic-card" href="customers.html" data-i="1"><img src="assets/industries-lg/plumbing.webp" alt="" loading="lazy" decoding="async" /><span>Plumbing</span></a>
+        <a class="ic-card" href="customers.html" data-i="2"><img src="assets/industries-lg/electrical.webp" alt="" loading="lazy" decoding="async" /><span>Electrical</span></a>
+        <a class="ic-card" href="customers.html" data-i="3"><img src="assets/industries-lg/roofing.webp" alt="" loading="lazy" decoding="async" /><span>Roofing</span></a>
+        <a class="ic-card" href="customers.html" data-i="4"><img src="assets/industries-lg/pest-control.webp" alt="" loading="lazy" decoding="async" /><span>Pest Control</span></a>
+        <a class="ic-card" href="customers.html" data-i="5"><img src="assets/industries-lg/garage-door.webp" alt="" loading="lazy" decoding="async" /><span>Garage Door</span></a>
+        <a class="ic-card" href="customers.html" data-i="6"><img src="assets/industries-lg/energy.webp" alt="" loading="lazy" decoding="async" /><span>Energy &amp; Fuel</span></a>
+        <a class="ic-card" href="customers.html" data-i="7"><img src="assets/industries-lg/pools.webp" alt="" loading="lazy" decoding="async" /><span>Pools</span></a>
+        <a class="ic-card" href="customers.html" data-i="8"><img src="assets/industries-lg/auto.webp" alt="" loading="lazy" decoding="async" /><span>Auto Repair</span></a>
+        <a class="ic-card" href="customers.html" data-i="9"><img src="assets/industries-lg/movers.webp" alt="" loading="lazy" decoding="async" /><span>Movers</span></a>
+        <a class="ic-card" href="customers.html" data-i="10"><img src="assets/industries-lg/lawn.webp" alt="" loading="lazy" decoding="async" /><span>Lawn Care</span></a>
+        <a class="ic-card" href="customers.html" data-i="11"><img src="assets/industries-lg/restoration.webp" alt="" loading="lazy" decoding="async" /><span>Restoration</span></a>
+        <a class="ic-card" href="customers.html" data-i="12"><img src="assets/industries-lg/cleaning.webp" alt="" loading="lazy" decoding="async" /><span>Cleaning</span></a>
+        <a class="ic-card" href="customers.html" data-i="13"><img src="assets/industries-lg/home-services.webp" alt="" loading="lazy" decoding="async" /><span>Home Services</span></a>
+    </div></div>
+    <div class="ticker st-ticker" aria-label="Industries we serve">
+      <div class="tk-track"><div class="tk-item"><i class="fa-sharp fa-regular fa-fan tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M233,135a60,60,0,0,0-89.62-35.45l16.39-65.44a8,8,0,0,0-3.45-8.68A60,60,0,1,0,95.69,128.91L30.82,147.44a8,8,0,0,0-5.8,7.32,60,60,0,0,0,44.42,60.66,60.52,60.52,0,0,0,15.62,2.07,60.07,60.07,0,0,0,59.88-62l48.48,46.92a8,8,0,0,0,9.25,1.35A60,60,0,0,0,233,135Zm-121-7a16,16,0,1,1,16,16A16,16,0,0,1,112,128ZM80,76a44,44,0,0,1,62.75-39.82L127.77,96A32,32,0,0,0,99.85,112.8,43.85,43.85,0,0,1,80,76Zm27,119.57a44,44,0,0,1-65.86-34.43l59.31-16.94A32,32,0,0,0,128,160l.91,0A43.82,43.82,0,0,1,107,195.57Zm106.17-23a43.92,43.92,0,0,1-13,14.14l-44.32-42.89a31.91,31.91,0,0,0-.59-32.57,44,44,0,0,1,57.91,61.32Z"/></svg><span>HVAC</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-faucet-drip tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/></svg><span>Plumbing</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-bug tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M144,92a12,12,0,1,1,12,12A12,12,0,0,1,144,92ZM100,80a12,12,0,1,0,12,12A12,12,0,0,0,100,80Zm116,64A87.76,87.76,0,0,1,213,167l22.24,9.72A8,8,0,0,1,232,192a7.89,7.89,0,0,1-3.2-.67L207.38,182a88,88,0,0,1-158.76,0L27.2,191.33A7.89,7.89,0,0,1,24,192a8,8,0,0,1-3.2-15.33L43,167A87.76,87.76,0,0,1,40,144v-8H16a8,8,0,0,1,0-16H40v-8a87.76,87.76,0,0,1,3-23L20.8,79.33a8,8,0,1,1,6.4-14.66L48.62,74a88,88,0,0,1,158.76,0l21.42-9.36a8,8,0,0,1,6.4,14.66L213,89.05a87.76,87.76,0,0,1,3,23v8h24a8,8,0,0,1,0,16H216ZM56,120H200v-8a72,72,0,0,0-144,0Zm64,95.54V136H56v8A72.08,72.08,0,0,0,120,215.54ZM200,144v-8H136v79.54A72.08,72.08,0,0,0,200,144Z"/></svg><span>Pest Control</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-hammer tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M251.34,112,183.88,44.08a96.1,96.1,0,0,0-135.77,0l-.09.09L34.25,58.4A8,8,0,0,0,45.74,69.53L59.47,55.35a79.92,79.92,0,0,1,18.71-13.9L124.68,88l-96,96a16,16,0,0,0,0,22.63l20.69,20.69a16,16,0,0,0,22.63,0l96-96,14.34,14.34h0L200,163.3a16,16,0,0,0,22.63,0l28.69-28.69A16,16,0,0,0,251.34,112ZM60.68,216,40,195.31l68-68L128.68,148ZM162.34,114.32,140,136.67,119.31,116l22.35-22.35a8,8,0,0,0,0-11.32L94.32,35a80,80,0,0,1,78.23,20.41l44.22,44.51L188,128.66l-14.34-14.34A8,8,0,0,0,162.34,114.32Zm49,37.66-12-12L228,111.25l12,12Z"/></svg><span>Home Improvement</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-house tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg><span>Roofing</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-garage tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,192h-8V98.67a16,16,0,0,0-7.12-13.31l-88-58.67a16,16,0,0,0-17.75,0l-88,58.67A16,16,0,0,0,24,98.67V192H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM40,98.67,128,40l88,58.66V192H192V136a8,8,0,0,0-8-8H72a8,8,0,0,0-8,8v56H40ZM176,144v16H136V144Zm-56,16H80V144h40ZM80,176h40v16H80Zm56,0h40v16H136Z"/></svg><span>Garage Door</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-gas-pump tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M183.89,153.34a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68ZM216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z"/></svg><span>Energy &amp; Fuel Delivery</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-car-wrench tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,104H229.2L201.42,41.5A16,16,0,0,0,186.8,32H69.2a16,16,0,0,0-14.62,9.5L26.8,104H16a8,8,0,0,0,0,16h8v80a16,16,0,0,0,16,16H64a16,16,0,0,0,16-16V184h96v16a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V120h8a8,8,0,0,0,0-16ZM69.2,48H186.8l24.89,56H44.31ZM64,200H40V184H64Zm128,0V184h24v16Zm24-32H40V120H216ZM56,144a8,8,0,0,1,8-8H80a8,8,0,0,1,0,16H64A8,8,0,0,1,56,144Zm112,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,144Z"/></svg><span>Auto Repair</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-dumpster tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M255.42,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-8-8H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A7.94,7.94,0,0,0,255.42,117ZM192,88h34.58l9.6,24H192ZM32,72H176v64H32ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208Zm81-24H111a32,32,0,0,0-62,0H32V152H176v12.31A32.11,32.11,0,0,0,161,184Zm31,24a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm48-24H223a32.06,32.06,0,0,0-31-24V128h48Z"/></svg><span>Junk Removal &amp; Dumpster Rental</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-truck-moving tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z"/></svg><span>Movers</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-bolt tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg><span>Electrical</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-helmet-safety tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,152V136a96.37,96.37,0,0,0-64-90.51V40a16,16,0,0,0-16-16H112A16,16,0,0,0,96,40v5.49A96.37,96.37,0,0,0,32,136v16a16,16,0,0,0-16,16v24a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V168A16,16,0,0,0,224,152Zm-16-16v16H160V62.67A80.36,80.36,0,0,1,208,136ZM144,40V152H112V40ZM48,136A80.36,80.36,0,0,1,96,62.67V152H48Zm176,56H32V168H224v24Z"/></svg><span>Restoration Services</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-fan tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M233,135a60,60,0,0,0-89.62-35.45l16.39-65.44a8,8,0,0,0-3.45-8.68A60,60,0,1,0,95.69,128.91L30.82,147.44a8,8,0,0,0-5.8,7.32,60,60,0,0,0,44.42,60.66,60.52,60.52,0,0,0,15.62,2.07,60.07,60.07,0,0,0,59.88-62l48.48,46.92a8,8,0,0,0,9.25,1.35A60,60,0,0,0,233,135Zm-121-7a16,16,0,1,1,16,16A16,16,0,0,1,112,128ZM80,76a44,44,0,0,1,62.75-39.82L127.77,96A32,32,0,0,0,99.85,112.8,43.85,43.85,0,0,1,80,76Zm27,119.57a44,44,0,0,1-65.86-34.43l59.31-16.94A32,32,0,0,0,128,160l.91,0A43.82,43.82,0,0,1,107,195.57Zm106.17-23a43.92,43.92,0,0,1-13,14.14l-44.32-42.89a31.91,31.91,0,0,0-.59-32.57,44,44,0,0,1,57.91,61.32Z"/></svg><span>HVAC</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-faucet-drip tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/></svg><span>Plumbing</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-bug tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M144,92a12,12,0,1,1,12,12A12,12,0,0,1,144,92ZM100,80a12,12,0,1,0,12,12A12,12,0,0,0,100,80Zm116,64A87.76,87.76,0,0,1,213,167l22.24,9.72A8,8,0,0,1,232,192a7.89,7.89,0,0,1-3.2-.67L207.38,182a88,88,0,0,1-158.76,0L27.2,191.33A7.89,7.89,0,0,1,24,192a8,8,0,0,1-3.2-15.33L43,167A87.76,87.76,0,0,1,40,144v-8H16a8,8,0,0,1,0-16H40v-8a87.76,87.76,0,0,1,3-23L20.8,79.33a8,8,0,1,1,6.4-14.66L48.62,74a88,88,0,0,1,158.76,0l21.42-9.36a8,8,0,0,1,6.4,14.66L213,89.05a87.76,87.76,0,0,1,3,23v8h24a8,8,0,0,1,0,16H216ZM56,120H200v-8a72,72,0,0,0-144,0Zm64,95.54V136H56v8A72.08,72.08,0,0,0,120,215.54ZM200,144v-8H136v79.54A72.08,72.08,0,0,0,200,144Z"/></svg><span>Pest Control</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-hammer tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M251.34,112,183.88,44.08a96.1,96.1,0,0,0-135.77,0l-.09.09L34.25,58.4A8,8,0,0,0,45.74,69.53L59.47,55.35a79.92,79.92,0,0,1,18.71-13.9L124.68,88l-96,96a16,16,0,0,0,0,22.63l20.69,20.69a16,16,0,0,0,22.63,0l96-96,14.34,14.34h0L200,163.3a16,16,0,0,0,22.63,0l28.69-28.69A16,16,0,0,0,251.34,112ZM60.68,216,40,195.31l68-68L128.68,148ZM162.34,114.32,140,136.67,119.31,116l22.35-22.35a8,8,0,0,0,0-11.32L94.32,35a80,80,0,0,1,78.23,20.41l44.22,44.51L188,128.66l-14.34-14.34A8,8,0,0,0,162.34,114.32Zm49,37.66-12-12L228,111.25l12,12Z"/></svg><span>Home Improvement</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-house tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg><span>Roofing</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-garage tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,192h-8V98.67a16,16,0,0,0-7.12-13.31l-88-58.67a16,16,0,0,0-17.75,0l-88,58.67A16,16,0,0,0,24,98.67V192H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM40,98.67,128,40l88,58.66V192H192V136a8,8,0,0,0-8-8H72a8,8,0,0,0-8,8v56H40ZM176,144v16H136V144Zm-56,16H80V144h40ZM80,176h40v16H80Zm56,0h40v16H136Z"/></svg><span>Garage Door</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-gas-pump tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M183.89,153.34a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68ZM216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z"/></svg><span>Energy &amp; Fuel Delivery</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-car-wrench tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,104H229.2L201.42,41.5A16,16,0,0,0,186.8,32H69.2a16,16,0,0,0-14.62,9.5L26.8,104H16a8,8,0,0,0,0,16h8v80a16,16,0,0,0,16,16H64a16,16,0,0,0,16-16V184h96v16a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V120h8a8,8,0,0,0,0-16ZM69.2,48H186.8l24.89,56H44.31ZM64,200H40V184H64Zm128,0V184h24v16Zm24-32H40V120H216ZM56,144a8,8,0,0,1,8-8H80a8,8,0,0,1,0,16H64A8,8,0,0,1,56,144Zm112,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,144Z"/></svg><span>Auto Repair</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-dumpster tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M255.42,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-8-8H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A7.94,7.94,0,0,0,255.42,117ZM192,88h34.58l9.6,24H192ZM32,72H176v64H32ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208Zm81-24H111a32,32,0,0,0-62,0H32V152H176v12.31A32.11,32.11,0,0,0,161,184Zm31,24a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm48-24H223a32.06,32.06,0,0,0-31-24V128h48Z"/></svg><span>Junk Removal &amp; Dumpster Rental</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-truck-moving tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z"/></svg><span>Movers</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-bolt tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg><span>Electrical</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-helmet-safety tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,152V136a96.37,96.37,0,0,0-64-90.51V40a16,16,0,0,0-16-16H112A16,16,0,0,0,96,40v5.49A96.37,96.37,0,0,0,32,136v16a16,16,0,0,0-16,16v24a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V168A16,16,0,0,0,224,152Zm-16-16v16H160V62.67A80.36,80.36,0,0,1,208,136ZM144,40V152H112V40ZM48,136A80.36,80.36,0,0,1,96,62.67V152H48Zm176,56H32V168H224v24Z"/></svg><span>Restoration Services</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-fan tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M233,135a60,60,0,0,0-89.62-35.45l16.39-65.44a8,8,0,0,0-3.45-8.68A60,60,0,1,0,95.69,128.91L30.82,147.44a8,8,0,0,0-5.8,7.32,60,60,0,0,0,44.42,60.66,60.52,60.52,0,0,0,15.62,2.07,60.07,60.07,0,0,0,59.88-62l48.48,46.92a8,8,0,0,0,9.25,1.35A60,60,0,0,0,233,135Zm-121-7a16,16,0,1,1,16,16A16,16,0,0,1,112,128ZM80,76a44,44,0,0,1,62.75-39.82L127.77,96A32,32,0,0,0,99.85,112.8,43.85,43.85,0,0,1,80,76Zm27,119.57a44,44,0,0,1-65.86-34.43l59.31-16.94A32,32,0,0,0,128,160l.91,0A43.82,43.82,0,0,1,107,195.57Zm106.17-23a43.92,43.92,0,0,1-13,14.14l-44.32-42.89a31.91,31.91,0,0,0-.59-32.57,44,44,0,0,1,57.91,61.32Z"/></svg><span>HVAC</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-faucet-drip tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/></svg><span>Plumbing</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-bug tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M144,92a12,12,0,1,1,12,12A12,12,0,0,1,144,92ZM100,80a12,12,0,1,0,12,12A12,12,0,0,0,100,80Zm116,64A87.76,87.76,0,0,1,213,167l22.24,9.72A8,8,0,0,1,232,192a7.89,7.89,0,0,1-3.2-.67L207.38,182a88,88,0,0,1-158.76,0L27.2,191.33A7.89,7.89,0,0,1,24,192a8,8,0,0,1-3.2-15.33L43,167A87.76,87.76,0,0,1,40,144v-8H16a8,8,0,0,1,0-16H40v-8a87.76,87.76,0,0,1,3-23L20.8,79.33a8,8,0,1,1,6.4-14.66L48.62,74a88,88,0,0,1,158.76,0l21.42-9.36a8,8,0,0,1,6.4,14.66L213,89.05a87.76,87.76,0,0,1,3,23v8h24a8,8,0,0,1,0,16H216ZM56,120H200v-8a72,72,0,0,0-144,0Zm64,95.54V136H56v8A72.08,72.08,0,0,0,120,215.54ZM200,144v-8H136v79.54A72.08,72.08,0,0,0,200,144Z"/></svg><span>Pest Control</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-hammer tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M251.34,112,183.88,44.08a96.1,96.1,0,0,0-135.77,0l-.09.09L34.25,58.4A8,8,0,0,0,45.74,69.53L59.47,55.35a79.92,79.92,0,0,1,18.71-13.9L124.68,88l-96,96a16,16,0,0,0,0,22.63l20.69,20.69a16,16,0,0,0,22.63,0l96-96,14.34,14.34h0L200,163.3a16,16,0,0,0,22.63,0l28.69-28.69A16,16,0,0,0,251.34,112ZM60.68,216,40,195.31l68-68L128.68,148ZM162.34,114.32,140,136.67,119.31,116l22.35-22.35a8,8,0,0,0,0-11.32L94.32,35a80,80,0,0,1,78.23,20.41l44.22,44.51L188,128.66l-14.34-14.34A8,8,0,0,0,162.34,114.32Zm49,37.66-12-12L228,111.25l12,12Z"/></svg><span>Home Improvement</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-house tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg><span>Roofing</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-garage tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,192h-8V98.67a16,16,0,0,0-7.12-13.31l-88-58.67a16,16,0,0,0-17.75,0l-88,58.67A16,16,0,0,0,24,98.67V192H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM40,98.67,128,40l88,58.66V192H192V136a8,8,0,0,0-8-8H72a8,8,0,0,0-8,8v56H40ZM176,144v16H136V144Zm-56,16H80V144h40ZM80,176h40v16H80Zm56,0h40v16H136Z"/></svg><span>Garage Door</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-gas-pump tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M183.89,153.34a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68ZM216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z"/></svg><span>Energy &amp; Fuel Delivery</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-car-wrench tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,104H229.2L201.42,41.5A16,16,0,0,0,186.8,32H69.2a16,16,0,0,0-14.62,9.5L26.8,104H16a8,8,0,0,0,0,16h8v80a16,16,0,0,0,16,16H64a16,16,0,0,0,16-16V184h96v16a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V120h8a8,8,0,0,0,0-16ZM69.2,48H186.8l24.89,56H44.31ZM64,200H40V184H64Zm128,0V184h24v16Zm24-32H40V120H216ZM56,144a8,8,0,0,1,8-8H80a8,8,0,0,1,0,16H64A8,8,0,0,1,56,144Zm112,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,144Z"/></svg><span>Auto Repair</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-dumpster tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M255.42,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-8-8H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A7.94,7.94,0,0,0,255.42,117ZM192,88h34.58l9.6,24H192ZM32,72H176v64H32ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208Zm81-24H111a32,32,0,0,0-62,0H32V152H176v12.31A32.11,32.11,0,0,0,161,184Zm31,24a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm48-24H223a32.06,32.06,0,0,0-31-24V128h48Z"/></svg><span>Junk Removal &amp; Dumpster Rental</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-truck-moving tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z"/></svg><span>Movers</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-bolt tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg><span>Electrical</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-helmet-safety tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,152V136a96.37,96.37,0,0,0-64-90.51V40a16,16,0,0,0-16-16H112A16,16,0,0,0,96,40v5.49A96.37,96.37,0,0,0,32,136v16a16,16,0,0,0-16,16v24a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V168A16,16,0,0,0,224,152Zm-16-16v16H160V62.67A80.36,80.36,0,0,1,208,136ZM144,40V152H112V40ZM48,136A80.36,80.36,0,0,1,96,62.67V152H48Zm176,56H32V168H224v24Z"/></svg><span>Restoration Services</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-fan tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M233,135a60,60,0,0,0-89.62-35.45l16.39-65.44a8,8,0,0,0-3.45-8.68A60,60,0,1,0,95.69,128.91L30.82,147.44a8,8,0,0,0-5.8,7.32,60,60,0,0,0,44.42,60.66,60.52,60.52,0,0,0,15.62,2.07,60.07,60.07,0,0,0,59.88-62l48.48,46.92a8,8,0,0,0,9.25,1.35A60,60,0,0,0,233,135Zm-121-7a16,16,0,1,1,16,16A16,16,0,0,1,112,128ZM80,76a44,44,0,0,1,62.75-39.82L127.77,96A32,32,0,0,0,99.85,112.8,43.85,43.85,0,0,1,80,76Zm27,119.57a44,44,0,0,1-65.86-34.43l59.31-16.94A32,32,0,0,0,128,160l.91,0A43.82,43.82,0,0,1,107,195.57Zm106.17-23a43.92,43.92,0,0,1-13,14.14l-44.32-42.89a31.91,31.91,0,0,0-.59-32.57,44,44,0,0,1,57.91,61.32Z"/></svg><span>HVAC</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-faucet-drip tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z"/></svg><span>Plumbing</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-bug tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M144,92a12,12,0,1,1,12,12A12,12,0,0,1,144,92ZM100,80a12,12,0,1,0,12,12A12,12,0,0,0,100,80Zm116,64A87.76,87.76,0,0,1,213,167l22.24,9.72A8,8,0,0,1,232,192a7.89,7.89,0,0,1-3.2-.67L207.38,182a88,88,0,0,1-158.76,0L27.2,191.33A7.89,7.89,0,0,1,24,192a8,8,0,0,1-3.2-15.33L43,167A87.76,87.76,0,0,1,40,144v-8H16a8,8,0,0,1,0-16H40v-8a87.76,87.76,0,0,1,3-23L20.8,79.33a8,8,0,1,1,6.4-14.66L48.62,74a88,88,0,0,1,158.76,0l21.42-9.36a8,8,0,0,1,6.4,14.66L213,89.05a87.76,87.76,0,0,1,3,23v8h24a8,8,0,0,1,0,16H216ZM56,120H200v-8a72,72,0,0,0-144,0Zm64,95.54V136H56v8A72.08,72.08,0,0,0,120,215.54ZM200,144v-8H136v79.54A72.08,72.08,0,0,0,200,144Z"/></svg><span>Pest Control</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-hammer tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M251.34,112,183.88,44.08a96.1,96.1,0,0,0-135.77,0l-.09.09L34.25,58.4A8,8,0,0,0,45.74,69.53L59.47,55.35a79.92,79.92,0,0,1,18.71-13.9L124.68,88l-96,96a16,16,0,0,0,0,22.63l20.69,20.69a16,16,0,0,0,22.63,0l96-96,14.34,14.34h0L200,163.3a16,16,0,0,0,22.63,0l28.69-28.69A16,16,0,0,0,251.34,112ZM60.68,216,40,195.31l68-68L128.68,148ZM162.34,114.32,140,136.67,119.31,116l22.35-22.35a8,8,0,0,0,0-11.32L94.32,35a80,80,0,0,1,78.23,20.41l44.22,44.51L188,128.66l-14.34-14.34A8,8,0,0,0,162.34,114.32Zm49,37.66-12-12L228,111.25l12,12Z"/></svg><span>Home Improvement</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-house tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></svg><span>Roofing</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-garage tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,192h-8V98.67a16,16,0,0,0-7.12-13.31l-88-58.67a16,16,0,0,0-17.75,0l-88,58.67A16,16,0,0,0,24,98.67V192H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM40,98.67,128,40l88,58.66V192H192V136a8,8,0,0,0-8-8H72a8,8,0,0,0-8,8v56H40ZM176,144v16H136V144Zm-56,16H80V144h40ZM80,176h40v16H80Zm56,0h40v16H136Z"/></svg><span>Garage Door</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-gas-pump tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M183.89,153.34a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68ZM216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z"/></svg><span>Energy &amp; Fuel Delivery</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-car-wrench tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M240,104H229.2L201.42,41.5A16,16,0,0,0,186.8,32H69.2a16,16,0,0,0-14.62,9.5L26.8,104H16a8,8,0,0,0,0,16h8v80a16,16,0,0,0,16,16H64a16,16,0,0,0,16-16V184h96v16a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V120h8a8,8,0,0,0,0-16ZM69.2,48H186.8l24.89,56H44.31ZM64,200H40V184H64Zm128,0V184h24v16Zm24-32H40V120H216ZM56,144a8,8,0,0,1,8-8H80a8,8,0,0,1,0,16H64A8,8,0,0,1,56,144Zm112,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,144Z"/></svg><span>Auto Repair</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-dumpster tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M255.42,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-8-8H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A7.94,7.94,0,0,0,255.42,117ZM192,88h34.58l9.6,24H192ZM32,72H176v64H32ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208Zm81-24H111a32,32,0,0,0-62,0H32V152H176v12.31A32.11,32.11,0,0,0,161,184Zm31,24a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm48-24H223a32.06,32.06,0,0,0-31-24V128h48Z"/></svg><span>Junk Removal &amp; Dumpster Rental</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-truck-moving tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z"/></svg><span>Movers</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-bolt tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg><span>Electrical</span></div><div class="tk-item"><i class="fa-sharp fa-regular fa-helmet-safety tk-fa" aria-hidden="true"></i><svg class="tk-ph" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,152V136a96.37,96.37,0,0,0-64-90.51V40a16,16,0,0,0-16-16H112A16,16,0,0,0,96,40v5.49A96.37,96.37,0,0,0,32,136v16a16,16,0,0,0-16,16v24a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V168A16,16,0,0,0,224,152Zm-16-16v16H160V62.67A80.36,80.36,0,0,1,208,136ZM144,40V152H112V40ZM48,136A80.36,80.36,0,0,1,96,62.67V152H48Zm176,56H32V168H224v24Z"/></svg><span>Restoration Services</span></div></div>
+    </div>
+  </section>
+
+  <!-- ============ Industries, variant B: bento grid (ind-bento.css / ind-bento.js; toggle Industries A|B, ?ind=a|b) ============ -->
+  <section class="v3-bento" id="industriesB" aria-label="Industries">
+    <header class="ic-head">
+      <h2>Every team. Every trade.</h2>
+      <p>Avoca runs the front office for service businesses of every size, from the first call to the booked job.</p>
+    </header>
+    <div class="ib-strip"><div class="ib-grid"></div></div>
+  </section>
+
+  <!-- ============ Industries, grid-system sliders g1–g5 (ind-grid.css / ind-grid.js; toggle Industries, ?ind=g1…g5) ============ -->
+  <section class="v3-ig" id="industriesG" aria-label="Industries" aria-roledescription="carousel">
+    <header class="ic-head">
+      <h2>Every team. Every trade.</h2>
+      <p>Avoca runs the front office for service businesses of every size, from the first call to the booked job.</p>
+    </header>
+    <div class="ig"></div>
+  </section>
+
+  <!-- ============ v3: Verticals orbit (Scale-style; square photos, one per vertical) ============ -->
+  <section class="v3-verticals bp" data-frame="on" data-show="off" id="verticals" aria-label="Industries we serve">
+    <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+    <div class="vt-ring">
+        <a class="vt-tile" style="--c: var(--earth-rust)" href="customers.html"><img src="assets/industries/hvac.webp" alt="" loading="lazy" decoding="async" /><span class="vt-label" data-role="HVAC Techs">HVAC</span></a>
+        <a class="vt-tile" style="--c: var(--earth-oxblood)" href="customers.html"><img src="assets/industries/plumbing.webp" alt="" loading="lazy" decoding="async" /><span class="vt-label" data-role="Plumbers">Plumbing</span></a>
+        <a class="vt-tile" style="--c: var(--earth-espresso)" href="customers.html"><img src="assets/industries/electrical.webp" alt="" loading="lazy" decoding="async" /><span class="vt-label" data-role="Electricians">Electrical</span></a>
+        <a class="vt-tile" style="--c: var(--earth-taupe)" href="customers.html"><img src="assets/industries/roofing.webp" alt="" loading="lazy" decoding="async" /><span class="vt-label" data-role="Roofers">Roofing</span></a>
+        <a class="vt-tile" style="--c: var(--earth-rust)" href="customers.html"><img src="assets/industries/pest-control.webp" alt="" loading="lazy" decoding="async" /><span class="vt-label" data-role="Pest Pros">Pest Control</span></a>
+        <a class="vt-tile" style="--c: var(--earth-oxblood)" href="customers.html"><img src="assets/industries/garage-door.webp" alt="" loading="lazy" decoding="async" /><span class="vt-label" data-role="Door Techs">Garage Door</span></a>
+        <a class="vt-tile" style="--c: var(--earth-espresso)" href="customers.html"><img src="assets/industries/energy.webp" alt="" loading="lazy" decoding="async" /><span class="vt-label" data-role="Fuel Drivers">Energy &amp; Fuel</span></a>
+        <a class="vt-tile" style="--c: var(--earth-taupe)" href="customers.html"><img src="assets/industries/pools.webp" alt="" loading="lazy" decoding="async" /><span class="vt-label" data-role="Pool Pros">Pools</span></a>
+        <a class="vt-tile" style="--c: var(--earth-rust)" href="customers.html"><img src="assets/industries/auto.webp" alt="" loading="lazy" decoding="async" /><span class="vt-label" data-role="Mechanics">Auto Repair</span></a>
+        <a class="vt-tile" style="--c: var(--earth-oxblood)" href="customers.html"><img src="assets/industries/movers.webp" alt="" loading="lazy" decoding="async" /><span class="vt-label" data-role="Movers">Movers</span></a>
+        <a class="vt-tile" style="--c: var(--earth-espresso)" href="customers.html"><img src="assets/industries/lawn.webp" alt="" loading="lazy" decoding="async" /><span class="vt-label" data-role="Landscapers">Lawn Care</span></a>
+        <a class="vt-tile" style="--c: var(--earth-taupe)" href="customers.html"><img src="assets/industries/restoration.webp" alt="" loading="lazy" decoding="async" /><span class="vt-label" data-role="Restoration Crews">Restoration</span></a>
+        <a class="vt-tile" style="--c: var(--earth-rust)" href="customers.html"><img src="assets/industries/cleaning.webp" alt="" loading="lazy" decoding="async" /><span class="vt-label" data-role="Cleaners">Cleaning</span></a>
+        <a class="vt-tile" style="--c: var(--earth-oxblood)" href="customers.html"><img src="assets/industries/home-services.webp" alt="" loading="lazy" decoding="async" /><span class="vt-label" data-role="Home Pros">Home Services</span></a>
+    </div>
+    <div class="vt-copy">
+      <h2>Real Work for<br>Real <span class="vt-word" aria-live="polite">Technicians</span></h2>
+      <a class="vt-cta btn" data-variant="shift" data-tone="navy" data-size="sm" href="#demo">Book a Demo</a>
+    </div>
+  </section>
+
+
+  <!-- ============ CHANNELS → RINGS (pinned; scroll-triggered, not scrubbed) ============ -->
+  <section class="rings bp" data-frame="on" id="rings" aria-label="One platform">
+    <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+    <div class="rg-scroll">
+      <div class="rg-sticky">
+        <header class="rg-head">
+          <div class="rg-copy on" data-step="0">
+            <h2>Jobs slip between tools</h2>
+            <p>Your answering service, web forms, texting app and mailers don’t talk to each other, so leads slip through the gaps.</p>
+          </div>
+          <div class="rg-copy" data-step="1">
+            <h2>Now they book jobs</h2>
+            <p>Avoca answers every call, chases every lead and runs every campaign, so more of them turn into booked jobs.</p>
+          </div>
+        </header>
+        <div class="rg-stage"><div id="ringsMount"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONSTANT CONTROL & SECURITY ============ -->
+  <!-- ============ AVO AT THE CENTRE (scroll-jacked; replaces the rings — old version kept, see Platform toggle) ============ -->
+  <section class="avo bp" data-frame="on" id="avo" aria-label="One agent at the centre">
+    <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+    <div class="avo-scroll">
+      <div class="avo-sticky">
+        <div class="avo-grid">
+          <div class="avo-wheel"></div>
+          <div class="avo-text">
+            <div class="avo-copies">
+              <div class="avo-copy on"><h2>Jobs slip between tools</h2><p>Your answering service, web forms, texting app and mailers don’t talk to each other, so leads slip through the gaps.</p></div>
+              <div class="avo-copy"><h2>One agent at the center of everything</h2></div>
+            </div>
+            <div class="avo-detail"><h3></h3><p></p><div class="avo-card"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ v3: results (from v1) ============ -->
+  <section class="rs" aria-label="Results">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="rs-light" x="-5%" y="-5%" width="110%" height="110%"><feMorphology operator="erode" radius="1.6"/></filter></svg>
+    <div class="bp-frame ctrl-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i></div>
+    <div class="rs-in"><h2><strong>Teams that run on Avoca book more jobs</strong> from the calls, texts and forms they already get, and see the results in revenue they can measure.</h2><div class="rs-rule" aria-hidden="true"><i></i><i></i></div><div class="rs-list"><div class="rs-row"><b><em class="rs-n" data-to="1000000" data-dec="0">1,000,000</em><i>+</i></b><span>Jobs booked by Avoca</span></div><div class="rs-row"><b><i class="pre">$</i><em class="rs-n" data-to="1" data-dec="0">1</em><i>B+</i></b><span>In jobs booked for our customers</span></div><div class="rs-row"><b><em class="rs-n" data-to="16.4" data-dec="1">16.4</em><i>x</i></b><span>Return on direct mail, from new customers alone<a class="rs-case" href="customer.html?slug=brody-pennell-platform-consolidation">Read the Brody Pennell case study</a></span></div><div class="rs-row"><b><em class="rs-n" data-to="40" data-dec="0">40</em></b><span>Calls handled at once<a class="rs-case" href="customers.html">Read the Shipley Energy case study</a></span></div><div class="rs-row"><b><em class="rs-n" data-to="70" data-dec="0">70</em><i>%</i></b><span>Closing rate<a class="rs-case" href="customer.html?slug=lodi-garage-door-record-months">Read the Lodi Garage Door case study</a></span></div></div><div class="rs-rule rs-rule-end" aria-hidden="true"><i></i><i></i></div></div>
+  </section>
+  <section class="ctrl" id="control" aria-label="Control and security">
+    <div class="bp-frame ctrl-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+    <div class="ct-wrap">
+      <header class="ct-head">
+        <h2>Constant Control &amp; Security</h2>
+        <p>Avoca’s AI agents work as an extension of your business.<br>They know your company and sound like it on every call and text.</p>
+      </header>
+      <div class="ct-cards">
+        <article class="ct-card">
+          <h3>Sounds like your company</h3>
+          <div class="ct-art"><div class="ct-orbit" id="orbitMount"></div></div>
+          <p>Build powerful AI agents quickly—with or without engineering support.</p>
+        </article>
+        <article class="ct-card">
+          <h3>Guardrails</h3>
+          <div class="ct-art"><div class="gr">
+            <div class="gr-q">“Never quote a price we haven’t set”</div>
+            <div class="gr-row"><i>✓</i>Never quotes unset prices<b>High</b></div>
+            <div class="gr-row"><i>✓</i>Gets the full address before booking<b>High</b></div>
+            <div class="gr-row"><i>✓</i>Confirms the appointment time<b>Medium</b></div>
+          </div></div>
+          <p>Your rules, in plain English, turned into checks your agent is tested against on a schedule.</p>
+        </article>
+        <article class="ct-card">
+          <h3>Enterprise Grade Security</h3>
+          <div class="ct-art ct-badges"><img loading="lazy" decoding="async" src="assets/aicpa-soc.avif" alt="AICPA SOC"><img loading="lazy" decoding="async" src="assets/soc2.avif" alt="SOC 2 Type II"></div>
+          <p>Build powerful AI agents quickly—with or without engineering support.</p>
+        </article>
+      </div>
+      <div class="ct-tools">
+        <p class="ct-tools-h">Built with the tools you know and love</p>
+        <div class="tl-row"><div class="tl-track"><div class="tl-tile" title="ServiceTitan"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/service_titan-white.svg" alt="ServiceTitan"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/service_titan.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Housecall Pro"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/house_call_pro-white.svg" alt="Housecall Pro"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/house_call_pro.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Jobber"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/jobber-white.svg" alt="Jobber"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/jobber.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="HubSpot"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/hubspot-white.svg" alt="HubSpot"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/hubspot.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Salesforce"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/salesforce-white.svg" alt="Salesforce"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/salesforce.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Dynamics 365"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/dynamics365_scalable-white.svg" alt="Dynamics 365"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/dynamics365_scalable.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="FieldRoutes"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/fieldroutes-white.svg" alt="FieldRoutes"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/fieldroutes.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Workiz"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/workiz-white.svg" alt="Workiz"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/workiz.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Shopmonkey"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/shopmonkey-white.svg" alt="Shopmonkey"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/shopmonkey.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Tekmetric"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/tekmetric-white.svg" alt="Tekmetric"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/tekmetric.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="ServiceTitan"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/service_titan-white.svg" alt="ServiceTitan"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/service_titan.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Housecall Pro"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/house_call_pro-white.svg" alt="Housecall Pro"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/house_call_pro.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Jobber"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/jobber-white.svg" alt="Jobber"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/jobber.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="HubSpot"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/hubspot-white.svg" alt="HubSpot"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/hubspot.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Salesforce"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/salesforce-white.svg" alt="Salesforce"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/salesforce.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Dynamics 365"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/dynamics365_scalable-white.svg" alt="Dynamics 365"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/dynamics365_scalable.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="FieldRoutes"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/fieldroutes-white.svg" alt="FieldRoutes"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/fieldroutes.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Workiz"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/workiz-white.svg" alt="Workiz"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/workiz.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Shopmonkey"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/shopmonkey-white.svg" alt="Shopmonkey"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/shopmonkey.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Tekmetric"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/tekmetric-white.svg" alt="Tekmetric"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/tekmetric.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="ServiceTitan"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/service_titan-white.svg" alt="ServiceTitan"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/service_titan.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Housecall Pro"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/house_call_pro-white.svg" alt="Housecall Pro"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/house_call_pro.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Jobber"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/jobber-white.svg" alt="Jobber"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/jobber.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="HubSpot"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/hubspot-white.svg" alt="HubSpot"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/hubspot.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Salesforce"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/salesforce-white.svg" alt="Salesforce"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/salesforce.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Dynamics 365"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/dynamics365_scalable-white.svg" alt="Dynamics 365"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/dynamics365_scalable.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="FieldRoutes"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/fieldroutes-white.svg" alt="FieldRoutes"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/fieldroutes.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Workiz"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/workiz-white.svg" alt="Workiz"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/workiz.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Shopmonkey"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/shopmonkey-white.svg" alt="Shopmonkey"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/shopmonkey.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Tekmetric"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/tekmetric-white.svg" alt="Tekmetric"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/tekmetric.svg" alt="" aria-hidden="true"></div></div></div>
+        <div class="tl-row rev"><div class="tl-track"><div class="tl-tile" title="Google LSA"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/google-white.svg" alt="Google LSA"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/google.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Thumbtack"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/thumbtack-white.svg" alt="Thumbtack"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/thumbtack.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Yelp"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/yelp-white.svg" alt="Yelp"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/yelp.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Facebook Lead Ads"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/facebook-white.svg" alt="Facebook Lead Ads"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/facebook.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Twilio"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/twilio-white.svg" alt="Twilio"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/twilio.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Vonage"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/vonage-white.svg" alt="Vonage"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/vonage.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Google Calendar"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/google_calendar-white.svg" alt="Google Calendar"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/google_calendar.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="AutoLeap"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/autoleap-white.svg" alt="AutoLeap"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/autoleap.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="AutoOps"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/autoops-white.svg" alt="AutoOps"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/autoops.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="CCC ONE"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/cccone-white.svg" alt="CCC ONE"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/cccone.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Google LSA"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/google-white.svg" alt="Google LSA"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/google.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Thumbtack"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/thumbtack-white.svg" alt="Thumbtack"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/thumbtack.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Yelp"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/yelp-white.svg" alt="Yelp"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/yelp.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Facebook Lead Ads"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/facebook-white.svg" alt="Facebook Lead Ads"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/facebook.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Twilio"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/twilio-white.svg" alt="Twilio"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/twilio.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Vonage"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/vonage-white.svg" alt="Vonage"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/vonage.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Google Calendar"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/google_calendar-white.svg" alt="Google Calendar"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/google_calendar.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="AutoLeap"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/autoleap-white.svg" alt="AutoLeap"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/autoleap.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="AutoOps"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/autoops-white.svg" alt="AutoOps"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/autoops.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="CCC ONE"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/cccone-white.svg" alt="CCC ONE"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/cccone.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Google LSA"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/google-white.svg" alt="Google LSA"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/google.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Thumbtack"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/thumbtack-white.svg" alt="Thumbtack"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/thumbtack.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Yelp"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/yelp-white.svg" alt="Yelp"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/yelp.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Facebook Lead Ads"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/facebook-white.svg" alt="Facebook Lead Ads"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/facebook.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Twilio"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/twilio-white.svg" alt="Twilio"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/twilio.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Vonage"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/vonage-white.svg" alt="Vonage"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/vonage.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="Google Calendar"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/google_calendar-white.svg" alt="Google Calendar"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/google_calendar.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="AutoLeap"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/autoleap-white.svg" alt="AutoLeap"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/autoleap.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="AutoOps"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/autoops-white.svg" alt="AutoOps"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/autoops.svg" alt="" aria-hidden="true"></div><div class="tl-tile" title="CCC ONE"><img loading="lazy" decoding="async" class="tl-w" src="assets/integrations/cccone-white.svg" alt="CCC ONE"><img loading="lazy" decoding="async" class="tl-c" src="assets/integrations/cccone.svg" alt="" aria-hidden="true"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLOSING CTA (Figma 3509:4014) + FOOTER (links from avoca.ai) ============ -->
+  <section class="cta" aria-label="Book a demo">
+    <div class="sky" aria-hidden="true"><video data-src="assets/sky.mp4?v=2" poster="assets/sky-poster.jpg?v=2" muted loop playsinline preload="none"></video></div>
+    <div class="cta-blue" aria-hidden="true"></div>
+    <div class="cardboard grain cta-grain" aria-hidden="true"></div>
+    <div class="cta-in">
+      <h2>Never Miss a Moment</h2>
+      <!-- two-step form, same behaviour as /demo (DemoStepForm): the rules either side of the title are progress bars -->
+      <div class="cta-steps" id="ctaForm" data-step="1">
+        <div class="cta-sub"><span class="cta-seg"><i id="segL"></i></span><span class="cta-title" id="ctaTitle">Get a 30 min walkthrough</span><span class="cta-seg"><i id="segR"></i></span></div>
+        <form class="cta-form cta-step1" id="ctaStep1" novalidate>
+          <label class="cta-email"><input type="email" id="ctaEmail" placeholder="Work Email" aria-label="Work email" autocomplete="email"><svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 2l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+          <p class="cta-err" id="ctaErr" hidden>Add in your work email.</p>
+          <button type="submit" class="btn" data-variant="shift" data-tone="navy" data-size="lg">Book a Demo</button>
+        </form>
+        <form class="cta-form cta-step2" id="ctaStep2" hidden novalidate>
+          <div class="cta-fields">
+            <label class="cta-f cta-wide"><select required><option value="" selected disabled hidden>Industry</option><option>HVAC</option><option>Plumbing</option><option>Electrical</option><option>Roofing</option><option>Pest Control</option><option>Restoration</option><option>Garage Doors & Access</option><option>Energy (Oil & Gas)</option><option>Auto</option><option>Home Services (General)</option><option>Other</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+            <label class="cta-f"><input type="tel" placeholder="Phone Number" autocomplete="tel"></label>
+            <label class="cta-f"><input type="text" placeholder="Company name" autocomplete="organization"></label>
+            <label class="cta-f"><select required><option value="" selected disabled hidden>Company Location</option><option>United States</option><option>Canada</option><option>Australia</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+            <label class="cta-f"><select required><option value="" selected disabled hidden>Monthly Call Volume</option><option>Below 100</option><option>100-300</option><option>300-1,000</option><option>1,000+</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+          </div>
+          <button type="submit" class="btn" data-variant="shift" data-tone="navy" data-size="lg">Book a Demo</button>
+        </form>
+        <p class="cta-done" id="ctaDone" hidden>Thanks, we’ll be in touch shortly.</p>
+      </div>
+    </div>
+    <div class="stripes stripes-ft" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </section>
+  <footer class="site-ft">
+    <div class="ft-in">
+      <div class="ft-top">
+        <div class="ft-brand"><img loading="lazy" decoding="async" src="assets/logo-icon.svg" width="30" height="30" alt=""><img loading="lazy" decoding="async" src="assets/logo-wordmark.svg" width="81" height="16" alt="Avoca"><p>The AI workforce for service businesses</p></div>
+        <div class="ft-col"><h4>Products</h4><a href="https://www.avoca.ai/inbound">Inbound</a><a href="https://www.avoca.ai/outbound">Outbound</a><a href="https://www.avoca.ai/speed-to-lead">Speed to Lead</a><a href="https://www.avoca.ai/google-lsa">Google LSA</a><a href="https://www.avoca.ai/simple-scheduler">Simple Scheduler</a><a href="https://www.avoca.ai/coach">Analytics &amp; Coach</a><a href="https://www.avoca.ai/web-chat">Web Chat</a></div><div class="ft-col"><h4>Resources</h4><a href="https://www.avoca.ai/blog">Blog</a><a href="https://www.avoca.ai/media">Podcast</a><a href="https://www.avoca.ai/customers">Customers</a><a href="https://www.avoca.ai/industries-we-serve">Industries</a><a href="https://www.avoca.ai/refer">Referral Program</a></div><div class="ft-col"><h4>Company</h4><a href="https://www.avoca.ai/careers">Careers</a><a href="https://www.avoca.ai/partnership-program">Partnerships</a><a href="https://www.avoca.ai/careers#open-roles">Open Roles</a><a href="https://www.avoca.ai/demo">Book a Demo</a><a href="https://www.avoca.ai/try-avoca">Talk to our AI</a></div><div class="ft-col"><h4>Legal</h4><a href="https://www.avoca.ai/legal/terms-and-conditions">Terms &amp; Conditions</a><a href="https://www.avoca.ai/legal/privacy-policy">Privacy Policy</a><a href="https://www.avoca.ai/legal/avo-messaging">Avo Messaging Terms and Enrollment</a><a href="https://trust.avoca.ai/">Trust &amp; Safety</a></div>
+      </div>
+      <div class="bm" aria-hidden="true">
+    <svg class="bm-svg" viewBox="-0.6 -0.6 82.4 17.24" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id="bmStroke" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="81.2" y2="0">
+          <stop class="bm-s0" offset="0" stop-color="#a9c3e8" stop-opacity=".9"/>
+          <stop class="bm-s1" offset=".38" stop-color="#a9c3e8" stop-opacity=".55"/>
+          <stop class="bm-s2" offset=".5" stop-color="#a9c3e8" stop-opacity="0"/>
+          <stop offset="1" stop-color="#a9c3e8" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M3.30003 15.8792C3.931 14.2017 5.54849 12.9998 7.44639 12.9998C9.3443 12.9998 10.9618 14.2017 11.5927 15.8792H14.9178L9.52459 0.86625C9.37937 0.470644 9.00379 0.205234 8.58314 0.205234H6.33468C5.91403 0.205234 5.53348 0.470644 5.39327 0.86625L0 15.8792H3.30003ZM5.18292 10.3808L7.44639 3.83078L9.36434 9.37427L9.97025 11.1369C9.18905 10.8215 8.33776 10.6462 7.44639 10.6462C6.55503 10.6462 5.70872 10.8215 4.92753 11.1369L5.18793 10.3858L5.18292 10.3808Z M35.159 15.003C33.9321 14.3169 32.9606 13.3604 32.2445 12.1436C31.5284 10.9267 31.1678 9.5446 31.1678 8.00725C31.1678 6.4699 31.5284 5.11284 32.2445 3.89097C32.9606 2.6741 33.9321 1.71763 35.159 1.03158C36.3858 0.345528 37.7329 0 39.1951 0C40.6573 0 42.0245 0.345528 43.2413 1.03158C44.4582 1.71763 45.4246 2.6741 46.1357 3.89097C46.8468 5.10783 47.2024 6.47991 47.2024 8.00725C47.2024 9.53459 46.8468 10.9267 46.1357 12.1436C45.4246 13.3604 44.4582 14.3169 43.2313 15.003C42.0044 15.689 40.6573 16.0346 39.1951 16.0346C37.7329 16.0346 36.3858 15.689 35.159 15.003ZM41.684 12.5893C42.4001 12.1636 42.9609 11.5527 43.3665 10.7615C43.7721 9.97026 43.9724 9.04887 43.9724 8.00227C43.9724 6.95567 43.7721 6.03924 43.3665 5.25304C42.9609 4.46683 42.4001 3.86592 41.684 3.44528C40.9679 3.02463 40.1365 2.81932 39.1951 2.81932C38.2537 2.81932 37.4174 3.02964 36.6963 3.44528C35.9752 3.86091 35.4043 4.46683 35.0037 5.25304C34.5981 6.03924 34.3978 6.95567 34.3978 8.00227C34.3978 9.04887 34.5981 9.97026 35.0037 10.7615C35.4093 11.5527 35.9702 12.1636 36.6963 12.5893C37.4224 13.0149 38.2537 13.2302 39.1951 13.2302C40.1365 13.2302 40.9679 13.0149 41.684 12.5893Z M50.0418 3.8858C50.7379 2.66894 51.6843 1.71748 52.8911 1.03644C54.093 0.355396 55.4451 0.0148858 56.9374 0.0148858C58.685 0.0148858 60.2173 0.465577 61.5344 1.36195C62.8514 2.25832 63.7678 3.50022 64.2936 5.08765H61.7847C61.1788 5.08765 60.5979 4.82723 60.2324 4.3465C59.9369 3.9559 59.5814 3.64542 59.1708 3.40505C58.5198 3.02948 57.7686 2.8442 56.9173 2.8442C56.0059 2.8442 55.1947 3.05453 54.4836 3.48519C53.7725 3.91084 53.2217 4.51176 52.8261 5.29295C52.4305 6.07415 52.2301 6.98055 52.2301 8.02715C52.2301 9.07375 52.4305 9.97012 52.8261 10.7513C53.2217 11.5325 53.7775 12.1435 54.4836 12.5691C55.1897 12.9948 56.0059 13.2101 56.9173 13.2101C57.7686 13.2101 58.5198 13.0198 59.1708 12.6392C59.5814 12.3988 59.9369 12.0834 60.2324 11.6928C60.5979 11.212 61.1838 10.9466 61.7898 10.9466H64.2986C63.7728 12.549 62.8614 13.791 61.5494 14.6823C60.2424 15.5737 58.7051 16.0194 56.9374 16.0194C55.4401 16.0194 54.093 15.6789 52.8911 14.9978C51.6893 14.3168 50.7379 13.3703 50.0418 12.1585C49.3457 10.9466 49.0002 9.56951 49.0002 8.03216C49.0002 6.49481 49.3457 5.11269 50.0418 3.89583V3.8858Z M69.5816 15.8792C70.2125 14.2017 71.83 12.9998 73.7279 12.9998C75.6258 12.9998 77.2432 14.2017 77.8742 15.8792H81.1993L75.806 0.86625C75.6608 0.470644 75.2852 0.205234 74.8646 0.205234H72.6161C72.1955 0.205234 71.8149 0.470644 71.6747 0.86625L66.2815 15.8792H69.5816ZM71.4644 10.3808L73.7279 3.83078L75.6458 9.37427L75.9913 10.3808L76.2517 11.1369C75.4705 10.8215 74.6193 10.6462 73.7279 10.6462C72.8365 10.6462 71.9902 10.8215 71.209 11.1369L71.4694 10.3858L71.4644 10.3808Z M29.8657 0.220279L24.3672 15.2182C24.222 15.6138 23.8464 15.8742 23.4258 15.8742H21.0121C20.5915 15.8742 20.2159 15.6138 20.0707 15.2182L14.5722 0.220279H17.2213C17.647 0.220279 18.0275 0.490711 18.1677 0.896332L22.239 12.6693L26.2902 0.896332C26.4304 0.490711 26.811 0.220279 27.2366 0.220279H29.8657Z" fill="rgba(245,242,237,.045)" stroke="url(#bmStroke)" stroke-width=".14" stroke-linejoin="round"/>
+    </svg>
+  </div>
+      <div class="ft-bot">
+        <span>© 2026 Avoca AI</span>
+        <nav aria-label="Social"><a href="https://linkedin.com/company/avoca-ai">LinkedIn</a><a href="https://x.com/getavoca">X</a><a href="https://youtube.com/@avoca-ai">YouTube</a><a href="https://instagram.com/avoca.ai">Instagram</a><a href="https://www.facebook.com/profile.php?id=61576039259389">Facebook</a></nav>
+      </div>
+    </div>
+  </footer>
+  <script src="btn.js?v=1"></script>
+  <script src="nav.js?v=1794969011"></script>
+  <script src="variants.js?v=15"></script>
+  <script src="era.js?v=5"></script>
+  <script src="mast-b.js?v=3"></script>
+  <script src="hero.js?v=1794972001"></script>
+  <script async id="hlsjs" src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+  <script src="stories.js?v=27"></script>
+  <script src="results.js?v=5"></script>
+  <script src="industries.js?v=3"></script>
+  <script src="ind-bento.js?v=18"></script>
+  <script src="ind-grid.js?v=2"></script>
+  <script src="verticals.js?v=9"></script>
+  <script src="stack.js?v=6"></script>
+  <script src="features.js?v=24"></script>
+  <script>
+    // product stack (React + htm + product.js, ~150KB) loads shortly before the Features section scrolls in
+    (() => {
+      const host = document.getElementById("features"); if (!host) return;
+      const srcs = ["https://unpkg.com/react@18.3.1/umd/react.production.min.js", "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js", "https://unpkg.com/htm@3.1.1/dist/htm.umd.js", "product/product.js?v=69"];
+      let done = false;
+      const go = () => { if (done) return; done = true; io.disconnect(); srcs.forEach((src) => { const s = document.createElement("script"); s.src = src; s.async = false; if (src.startsWith("http")) s.crossOrigin = ""; document.body.appendChild(s); }); };
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) go(); }, { rootMargin: "1800px 0px" });
+      io.observe(host);
+    })();
+  </script>
+  <script src="features/rings-lib.js?v=23"></script>
+  <script src="rings.js?v=157"></script>
+  <script src="avo.js?v=12"></script>
+  <script src="features/orbit.js"></script>
+  <script>window.avocaOrbit = AvocaOrbit.mount(document.getElementById("orbitMount"));</script>
+  <script src="cta-form.js?v=2"></script>
+  <script src="stripes.js"></script>
+  <script src="mobile.js?v=36"></script>
+  <script src="pause.js"></script>
+  <script src="grid.js?v=5"></script>
+  <script>
+    // after the load-in shadow animation finishes, hand off to hover transitions
+    (() => { const f = document.querySelector(".email-cta"); if (!f) return;
+      const done = () => f.classList.add("ready");
+      f.addEventListener("animationend", done, { once: true }); setTimeout(done, 2000); })();
+  </script>
+  <script>
+    // polish tools (grid overlay, token panel, photo editor) only download in edit mode: ?edit (remembered), ?edit=0 to leave
+    (() => {
+      const q = new URLSearchParams(location.search); let on = q.has("edit") && q.get("edit") !== "0";
+      try { on = on || (!q.has("edit") && localStorage.getItem("avoca-edit") === "1"); } catch (e) {}
+      if (!on) return;
+      ["devgrid.js?v=5", "tokens-model.js?v=2", "tokens-panel.js?v=5", "layout-editor.js?v=4"].forEach((src) => { const s = document.createElement("script"); s.src = src; s.async = false; document.body.appendChild(s); });
+    })();
+  </script>
+  <script src="footer-mark.js?v=7"></script>
+  <script src="h2-reveal.js"></script>
+</body>
+</html>

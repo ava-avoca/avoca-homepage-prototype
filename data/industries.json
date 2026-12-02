@@ -1,0 +1,14 @@
+[
+  {"slug": "hvac", "nav": "HVAC", "word": "HVAC Pros"},
+  {"slug": "junk-removal", "nav": "Junk Removal", "word": "Junk Haulers"},
+  {"slug": "plumbing", "nav": "Plumbing", "word": "Plumbers"},
+  {"slug": "movers", "nav": "Movers", "word": "Movers"},
+  {"slug": "home-services", "nav": "Home Services", "word": "Home Pros"},
+  {"slug": "garage-door", "nav": "Garage Door", "word": "Garage Door Pros"},
+  {"slug": "electrical", "nav": "Electrical", "word": "Electricians"},
+  {"slug": "auto", "nav": "Auto", "word": "Auto Shops"},
+  {"slug": "restoration", "nav": "Restoration", "word": "Restorers"},
+  {"slug": "energy", "nav": "Energy &amp; Fuel", "word": "Fuel Dealers"},
+  {"slug": "pest-control", "nav": "Pest Control", "word": "Pest Pros"},
+  {"slug": "roofing", "nav": "Roofing", "word": "Roofers"}
+]
