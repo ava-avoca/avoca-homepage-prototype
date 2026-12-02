@@ -378,3 +378,8 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-why-head.no-lede .cp-h2 { max-width: 760px; }
 .cp-why-head.no-lede { display: block; text-align: center; } .cp-why-head.no-lede .cp-h2 { margin: 0 auto; max-width: 760px; }
 .cp-hero.bp[data-frame="off"] { border-bottom-color: var(--rule); } /* the frame opens with a divider under the hero */
+/* more air around section headers: taller section padding, more room between a header and its content */
+.cp-sec { padding: clamp(120px, 10vw, 160px) 0; }
+.cp-sec .cp-h2 { margin-bottom: clamp(56px, 5vw, 80px); }
+.cp-why-head { margin-bottom: clamp(64px, 6vw, 96px); }
+.cp-why-head .cp-h2 { margin-bottom: 0; }
