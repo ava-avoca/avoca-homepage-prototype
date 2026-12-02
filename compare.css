@@ -323,3 +323,7 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 @media (max-width: 900px) { .cp-hero-top .cp-hero-slot { grid-column: 1 / -1; grid-row: auto; height: auto; margin-top: 28px; max-width: 520px; }
   .cp-hero-top .cp-hero-slot .cp-hero-card { position: relative; } }
 .cp-hero-card .cta-form .btn { background: var(--blue); color: #fff; } .cp-hero-card .cta-form .btn:hover, .cp-hero-card .cta-form .btn:focus-visible { background: color-mix(in srgb, var(--blue) 82%, var(--navy)); } /* hero form CTA in brand blue */
+/* story cards back to solid parchment with navy text */
+.cp-bs { background: var(--cream); color: var(--navy); }
+.cp-bs-stat { border-top-color: color-mix(in srgb, var(--navy) 45%, transparent); }
+.cp-bs-stat small, .cp-bs-line { color: var(--navy); }
