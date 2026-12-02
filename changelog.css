@@ -79,3 +79,16 @@
   .cl-sep { display: none; }
 }
 @media (max-width: 760px) { .cms-wrap { width: calc(100% - 40px); } }
+
+/* real media from Sanity: fills the frame; skeleton shimmer stays underneath only while there's no image */
+.cl-thumb img, .cl-thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; background: var(--navy); }
+.cl-thumb:has(img)::after { display: none; }
+.cl-media .cl-play { z-index: 2; }
+button.cl-watch { all: unset; cursor: pointer; margin-top: auto; display: inline-flex; align-items: center; gap: 10px; font-size: 16px; color: var(--navy); }
+button.cl-watch:hover { color: var(--blue); }
+button.cl-watch:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.cl-sq[data-type="improvement"] { background: var(--cl-accent); }
+.cl-sq[data-type="webinar"] { background: var(--blue); }
+.cl-sq[data-type="update"], .cl-sq[data-type="fix"] { background: var(--earth-taupe); }
+.cl-tags .cl-type[data-type="webinar"] { color: var(--blue); border-color: var(--blue); }
+.cl-tags .cl-type[data-type="update"], .cl-tags .cl-type[data-type="fix"] { color: var(--text-muted); border-color: color-mix(in srgb, var(--navy) 40%, transparent); }

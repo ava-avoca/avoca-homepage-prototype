@@ -581,24 +581,31 @@ for I in _j.load(open("data/industries.json")):
     print(f"built industry-{I['slug']}.html")
 
 
-# ---------------- Changelog (What's new): same chrome as the Newsroom; entries in data/changelog.json (?edit edits them) ----------------
-# Hero (title left, lede + "See latest" right), the latest entry as a feature, then a filterable dated list. Thumbnails are placeholders until we have media.
+# ---------------- Changelog (What's new): same chrome as the Newsroom; entries from Sanity via fetch-changelog.py -> data/changelog.json (?edit edits them) ----------------
+# The newest entry is the feature (its Mux video plays in place when it has one), then a filterable dated list (10 at a time, Load more).
+# Media comes from Sanity; an entry without any gets the skeleton background, never a stand-in image.
 import datetime as _dt
 CL = _j.load(open("data/changelog.json"))
 def _cldate(d): return _dt.date.fromisoformat(d).strftime("%b %-d, %Y")
-def _cltags(e): return f'<span class="cl-tags"><i class="cl-type" data-type="{e["type"].lower()}">{_h.escape(e["type"])}</i><i>{_h.escape(e["area"])}</i></span>'
+def _cltags(e): return f'<span class="cl-tags"><i class="cl-type" data-type="{e["type"].lower()}">{_h.escape(e["type"])}</i>' + (f'<i>{_h.escape(e["area"])}</i>' if e.get("area") else "") + "</span>"
 def _clpath(e): return f'<p class="cl-path">{_h.escape(e["path"])}</p>' if e.get("path") else ""
+def _climg(e, w, eager=False):
+    if not e.get("image"): return '<div class="cl-thumb" aria-hidden="true"></div>'
+    u = e["image"]; u += ("&" if "?" in u else "?") + (f"width={w}" if "image.mux.com" in u else f"w={w}&auto=format")
+    return f'<div class="cl-thumb"><img src="{_h.escape(u)}" alt="" loading="{"eager" if eager else "lazy"}" decoding="async"></div>'
 PLAY = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>'
 ARR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
-ARR_D = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 L0, rest = CL["entries"][0], CL["entries"][1:]
-rows = "\n".join(f'''        <article class="cl-row" data-type="{e["type"].lower()}" data-area="{_h.escape(e["area"].lower())}">
+rows = "\n".join(f"""        <article class="cl-row" data-type="{e["type"].lower()}"{" hidden data-more" if k >= 10 else ""}>
           <time datetime="{e["date"]}">{_cldate(e["date"])}</time>
           <div class="cl-row-txt">{_cltags(e)}<h3>{_h.escape(e["title"])}</h3>{_clpath(e)}</div>
-          <div class="cl-thumb" aria-hidden="true"></div>
-        </article>''' for e in rest)
-areas = list(dict.fromkeys(e["area"] for e in CL["entries"])) + [a for a in ["Platform", "Speed-to-Lead", "Enterprise"] if a not in {e["area"] for e in CL["entries"]}]
-chips = '<button type="button" class="cl-chip" data-f="all" aria-pressed="true">All</button><button type="button" class="cl-chip" data-f="type:feature" aria-pressed="false"><i class="cl-sq"></i>Feature</button><button type="button" class="cl-chip" data-f="type:improvement" aria-pressed="false"><i class="cl-sq cl-sq-o"></i>Improvement</button><span class="cl-sep" aria-hidden="true"></span>' + "".join(f'<button type="button" class="cl-chip" data-f="area:{_h.escape(a.lower())}" aria-pressed="false">{_h.escape(a)}</button>' for a in areas)
+          {_climg(e, 800)}
+        </article>""" for k, e in enumerate(rest))
+_types = [t for t in ["Feature", "Improvement", "Fix", "Webinar", "Update"] if any(e["type"] == t for e in CL["entries"])]
+chips = '<button type="button" class="cl-chip" data-f="all" aria-pressed="true">All</button>' + "".join(f'<button type="button" class="cl-chip" data-f="{t.lower()}" aria-pressed="false"><i class="cl-sq" data-type="{t.lower()}"></i>{t}</button>' for t in _types)
+_vid = f' data-video="{_h.escape(L0["video"])}"' if L0.get("video") else ""
+_play = f'<button type="button" class="cl-play" aria-label="Play the update">{PLAY}</button>' if L0.get("video") else ""
+_watch = f'<button type="button" class="cl-watch">Watch the update{ARR}</button>' if L0.get("video") else ""
 H = CL["hero"]
 cl_page = bhead.replace("{TITLE}", "What's New | Avoca").replace("</head>", '  <link rel="stylesheet" href="changelog.css?v={V}" />\n  <meta name="avoca-copy" content="data/changelog.json" />\n</head>') + "\n" + top + f"""
   <main class="changelog">
@@ -610,13 +617,13 @@ cl_page = bhead.replace("{TITLE}", "What's New | Avoca").replace("</head>", '  <
     <section class="cl-latest bp" id="latest" data-frame="on">
       {FRAME}
       <div class="cms-wrap cl-latest-in">
-        <div class="cl-media"><div class="cl-thumb" aria-hidden="true"></div><button type="button" class="cl-play" aria-label="Play the update">{PLAY}</button></div>
+        <div class="cl-media"{_vid}>{_climg(L0, 1600, True)}{_play}</div>
         <div class="cl-latest-txt">
           <p class="cl-eyebrow"><span>Latest · <time datetime="{L0["date"]}">{_cldate(L0["date"])}</time></span></p>
           <h2>{_h.escape(L0["title"])}</h2>
           {_cltags(L0)}
           {_clpath(L0)}
-          <a class="cl-watch" href="#latest">{_h.escape(L0.get("link", "Watch the update"))}{ARR}</a>
+          {_watch}
         </div>
       </div>
     </section>
@@ -631,17 +638,26 @@ cl_page = bhead.replace("{TITLE}", "What's New | Avoca").replace("</head>", '  <
 {rows}
         </div>
         <p class="cl-empty" id="clEmpty" hidden>No updates match that yet.</p>
+        <div class="bl-more" id="clMoreWrap"><button type="button" class="btn" data-variant="shift" data-tone="navy" id="clMore">Load more</button></div>
       </div>
     </section>
   </main>
   <script>
-    // filter chips (one type or area at a time) + search over titles and paths
-    (() => {{ const rows = [...document.querySelectorAll(".cl-row")], q = document.getElementById("clSearch"), empty = document.getElementById("clEmpty"); let f = "all";
-      const run = () => {{ const s = q.value.trim().toLowerCase(); let n = 0;
-        rows.forEach((r) => {{ const [k, v] = f.split(":"); const ok = (f === "all" || r.dataset[k] === v) && (!s || r.textContent.toLowerCase().includes(s)); r.hidden = !ok; n += ok; }});
-        empty.hidden = !!n; }};
+    // type chips + search (both look at every entry); with neither on, the list shows 10 more per Load more
+    (() => {{ const rows = [...document.querySelectorAll(".cl-row")], q = document.getElementById("clSearch"), empty = document.getElementById("clEmpty"), more = document.getElementById("clMoreWrap"); let f = "all", shown = 10;
+      const run = () => {{ const s = q.value.trim().toLowerCase(), all = f === "all" && !s; let n = 0, m = 0;
+        rows.forEach((r) => {{ const ok = (f === "all" || r.dataset.type === f) && (!s || r.textContent.toLowerCase().includes(s)); m += ok; const vis = ok && (!all || m <= shown); r.hidden = !vis; n += vis; }});
+        empty.hidden = !!n; more.hidden = !all || shown >= rows.length; }};
       document.querySelectorAll(".cl-chip").forEach((b) => b.addEventListener("click", () => {{ f = b.dataset.f; document.querySelectorAll(".cl-chip").forEach((c) => c.setAttribute("aria-pressed", c === b)); run(); }}));
-      q.addEventListener("input", run); }})();
+      document.getElementById("clMore").addEventListener("click", () => {{ shown += 10; run(); }});
+      q.addEventListener("input", run); run();
+      // the latest update's Mux video plays in place
+      const media = document.querySelector(".cl-media[data-video]");
+      const play = () => {{ if (!media || media.querySelector("video")) return; const v = document.createElement("video"), src = "https://stream.mux.com/" + media.dataset.video + ".m3u8";
+        v.controls = true; v.playsInline = true; v.autoplay = true; v.poster = media.querySelector("img")?.src || "";
+        if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src; else if (window.Hls?.isSupported()) {{ const h = new Hls(); h.loadSource(src); h.attachMedia(v); }}
+        media.querySelector(".cl-thumb").replaceChildren(v); media.querySelector(".cl-play")?.remove(); v.play().catch(() => {{}}); }};
+      document.querySelectorAll(".cl-play, .cl-watch").forEach((b) => b.addEventListener("click", play)); }})();
   </script>
 """ + btail.replace("</body>", '  <script src="edit.js?v={V}"></script>\n</body>')
 open("changelog.html", "w").write(cl_page.replace("{V}", V))
