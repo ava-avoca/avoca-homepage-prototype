@@ -449,3 +449,8 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
   .nav .brand { justify-self: start; }
   .nav-actions { justify-self: end; }
 }
+
+/* the open menu's divider sits right under the bar: when the bar is the 72px compact one (inner pages), the panels start
+   at 72px too, so the space above and below the nav row is even */
+.nav.float .nav-panels { top: 72px; }
+@media (min-width: 761px) { body[data-era="new"] .nav.float .nav-panels { top: 90px; } }
