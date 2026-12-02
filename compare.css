@@ -303,3 +303,15 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-mo .sk-body { background: none; border: 0; box-shadow: none; padding: 6cqw 8cqw; margin: 0; }
 .cp-mo .sk-label { display: none; }
 .cp-visual.cp-has-mo { border: 0; } /* the row card is the only box */
+/* hero card: tight padding; a short light runs around its edge (trim-path style), head bright, tail fading */
+.cp-hero-top .cp-hero-card { position: relative; padding: 6px; }
+.cp-trace { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible; pointer-events: none; }
+.cp-trace rect { fill: none; stroke: var(--blue); stroke-width: 2; vector-effect: non-scaling-stroke;
+  animation: cpTrace 6s linear infinite; }
+.cp-trace .t1 { stroke-dasharray: 4 96; opacity: 1; }
+.cp-trace .t2 { stroke-dasharray: 9 91; stroke-dashoffset: -0; opacity: .45; animation-name: cpTrace2; }
+.cp-trace .t3 { stroke-dasharray: 16 84; opacity: .18; animation-name: cpTrace3; }
+@keyframes cpTrace { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+@keyframes cpTrace2 { from { stroke-dashoffset: 5; } to { stroke-dashoffset: -95; } }
+@keyframes cpTrace3 { from { stroke-dashoffset: 12; } to { stroke-dashoffset: -88; } }
+@media (prefers-reduced-motion: reduce) { .cp-trace { display: none; } }

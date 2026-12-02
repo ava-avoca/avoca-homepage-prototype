@@ -420,7 +420,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
             <p class="cp-sub">{_t(h['subheading'])}</p>
             {f'<a class="cp-textlink" href="{h["link"][1]}">{_h.escape(h["link"][0])}{ARW}</a>' if h.get("link") else ""}
           </div>
-          <div class="cp-ctas cp-hero-card"><form class="cp-hero-form" action="{h['primary'][1]}" method="get" novalidate>
+          <div class="cp-ctas cp-hero-card"><svg class="cp-trace" aria-hidden="true"><rect class="t3" width="100%" height="100%" pathLength="100"/><rect class="t2" width="100%" height="100%" pathLength="100"/><rect class="t1" width="100%" height="100%" pathLength="100"/></svg><form class="cp-hero-form" action="{h['primary'][1]}" method="get" novalidate>
             <label class="cta-email"><input type="email" name="email" placeholder="Work Email" aria-label="Work email" autocomplete="email" required>{CP_MAIL}</label>
             <p class="cta-err" hidden>Add in your work email.</p>
             <button type="submit" class="btn" data-variant="shift" data-tone="navy" data-size="lg">{_h.escape(h['primary'][0])}</button>
