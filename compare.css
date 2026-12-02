@@ -296,3 +296,10 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-bs { background: color-mix(in srgb, var(--cream) 10%, transparent); color: var(--cream); }
 .cp-bs-stat { border-top-color: color-mix(in srgb, var(--cream) 30%, transparent); }
 .cp-bs-stat small, .cp-bs-line { color: var(--cream); }
+/* product animation: just the homepage moment, no glass slab or inner card around it (the row's visual frame is the only box) */
+.cp-mo.stk { background: none; }
+.cp-mo .stk-edge { display: none; }
+.cp-mo .stk-face, .cp-mo .stk-slab.cur .stk-face { background: none; border: 0; box-shadow: none; padding: 0; }
+.cp-mo .sk-body { background: none; border: 0; box-shadow: none; padding: 6cqw 8cqw; margin: 0; }
+.cp-mo .sk-label { display: none; }
+.cp-visual.cp-has-mo { border: 0; } /* the row card is the only box */
