@@ -62,7 +62,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "84"
+V = "85"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -259,7 +259,6 @@ podcast = phead.replace("{TITLE}", "Trade Secrets: From the Ground Up | Avoca Po
         <a class="pd-explore" href="index.html">Explore Avoca{ARR_R}</a>
       </header>
       <div class="pd-copy">
-        <p class="pd-eb pd-in" data-g="content">Trade Secrets</p>
         <h1 class="pd-in" data-g="content">From the Ground Up</h1>
         <p class="pd-dek pd-in" data-g="content">Avoca co-founder Tyson Chen sits down with the operators behind the best service businesses and asks how they actually did it. The early bets that paid off, the decisions that didn't age well, the systems they wish they'd built sooner.</p>
         <div class="pd-subs pd-in" data-g="content" id="pdSubs"></div>

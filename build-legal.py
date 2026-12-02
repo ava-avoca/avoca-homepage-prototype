@@ -5,7 +5,7 @@ Legal pages live one folder down, so every relative URL from the shared chrome i
 import re, json, glob, os, html
 src = open("index.html").read()
 L = src.split("\n")
-V = "1"
+V = "2"
 
 def block(start_pat, end_pat):
     i = next(k for k, l in enumerate(L) if re.search(start_pat, l))
@@ -87,7 +87,6 @@ def doc_page(slug, title_html, sub_html, toc, body_html, contact_html, meta_titl
     <section class="lg-head bp" data-frame="on">
       {FRAME}
       <div class="cms-wrap">
-        <span class="lg-eyebrow">Legal</span>
         <h1>{title_html}</h1>
         {sub}
       </div>

@@ -102,3 +102,7 @@ html.scroll-ready:has(body.legal-body) { scroll-behavior: smooth; }
 
 /* phone/tablet: customers' 138px desktop gutter is far too wide for reading copy */
 @media (max-width: 900px) { .legal-page .cms-wrap { width: calc(100% - 48px); } }
+
+/* heading steps: section titles clearly above body (16px) */
+.lg-body h3 { font-size: 20px; }
+.lg-others h2 { font-size: 22px; font-weight: 600; letter-spacing: -.01em; text-transform: none; color: var(--navy); }

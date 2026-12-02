@@ -8,6 +8,96 @@
         "value": "instrument sans",
         "createdAt": "2026-12-01T19:32:39.588Z",
         "reason": "Avoca brand typeface (tokens.css --font-sans), part of the established visual identity Esteban is building the site on"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "*.html"
+        ],
+        "createdAt": "2026-12-02T16:50:56.854Z",
+        "reason": "Esteban tuned these logo/ticker carousels this session (gap, 70s loop, keep running on hover); intentional shared-chrome brand motion (.tk-track/.tl-track/.era-track/.v3-logo-track)"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "*.html"
+        ],
+        "createdAt": "2026-12-02T16:50:56.889Z",
+        "reason": "literal product-demo motion in the shared CTA phone mock (.pdA typing-indicator and live-call dots), not decorative liveness"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "*.html"
+        ],
+        "createdAt": "2026-12-02T16:50:56.920Z",
+        "reason": "Avoca brand stripes (tokens.css --stripes) in shared chrome, part of the visual identity"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "legal/*.html"
+        ],
+        "createdAt": "2026-12-02T16:50:56.950Z",
+        "reason": "Esteban tuned these logo/ticker carousels this session (gap, 70s loop, keep running on hover); intentional shared-chrome brand motion (.tk-track/.tl-track/.era-track/.v3-logo-track)"
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "legal/*.html"
+        ],
+        "createdAt": "2026-12-02T16:50:56.984Z",
+        "reason": "literal product-demo motion in the shared CTA phone mock (.pdA typing-indicator and live-call dots), not decorative liveness"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "legal/*.html"
+        ],
+        "createdAt": "2026-12-02T16:50:57.016Z",
+        "reason": "Avoca brand stripes (tokens.css --stripes) in shared chrome, part of the visual identity"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T16:50:57.047Z",
+        "reason": "false positive: the 'B+' suffix of the $1B+ stat is .42em of a clamp(64px..168px) number (~27-70px rendered); the static scan can't resolve clamp"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "industry-*.html"
+        ],
+        "createdAt": "2026-12-02T16:50:57.079Z",
+        "reason": "false positive: the 'B+' suffix of the $1B+ stat is .42em of a clamp(64px..168px) number (~27-70px rendered); the static scan can't resolve clamp"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "*.html"
+        ],
+        "createdAt": "2026-12-02T16:51:42.680Z",
+        "reason": "false positive: the brand's one shadow is --shadow-hard (8px 8px 0 navy, zero blur; tokens.css), a hard offset, not a glow; the soft navy glows were removed"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "legal/*.html"
+        ],
+        "createdAt": "2026-12-02T16:51:42.713Z",
+        "reason": "false positive: the brand's one shadow is --shadow-hard (8px 8px 0 navy, zero blur; tokens.css), a hard offset, not a glow; the soft navy glows were removed"
       }
     ]
   }
