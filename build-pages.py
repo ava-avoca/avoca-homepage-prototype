@@ -354,9 +354,15 @@ def _t(s):
     return f'<span class="cp-tbc">{_h.escape(s[4:].strip() or "TBC")}</span>' if s.startswith("TBC") else _h.escape(s)
 CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 ARW = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg>'  # Phosphor arrow-up-right, fill
+CP_YES = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
+CP_NO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 def _table(t, comp, tid=""):
     head = "".join(f"<th scope=\"col\"{' class=\"cp-us\"' if c == 'Avoca' else ''}>{_h.escape(c)}</th>" for c in t["columns"])
-    rows = "".join(f"""<tr><th scope="row">{_h.escape(r['label'])}</th><td class="cp-us" data-l="Avoca">{_t(r['avoca'])}</td><td data-l="{_h.escape(comp)}">{_t(r['competitor'])}</td><td class="cp-choose" data-l="{_h.escape(t['columns'][3])}">{_t(r['choose'])}</td></tr>""" for r in t["rows"])
+    def cell(r, side):  # a row with "items" ([label, avoca?, competitor?]) renders as a check / x list on each side
+        if not r.get("items"): return _t(r[side])
+        k = 1 if side == "avoca" else 2
+        return '<ul class="cp-checks">' + "".join(f'<li class="{"y" if it[k] else "n"}">{CP_YES if it[k] else CP_NO}<span>{_h.escape(it[0])}</span><em class="sr">{"included" if it[k] else "not included"}</em></li>' for it in r["items"]) + "</ul>"
+    rows = "".join(f"""<tr><th scope="row">{_h.escape(r['label'])}</th><td class="cp-us" data-l="Avoca">{cell(r, 'avoca')}</td><td data-l="{_h.escape(comp)}">{cell(r, 'competitor')}</td><td class="cp-choose" data-l="{_h.escape(t['columns'][3])}">{_t(r['choose'])}</td></tr>""" for r in t["rows"])
     return f'<div class="cp-table-wrap"{tid}><table class="cp-table"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
 # hero logo wall: no one who switched from the competitor without their OK (Apex left off: it's named in the Broccoli win notes)
 # customer stories (same data as the customers pages) for the bento under the short-answer film

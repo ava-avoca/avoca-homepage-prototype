@@ -11,7 +11,7 @@
     "headline": "Avoca lets you scale, not just launch.",
     "subheading": "Both answer and book your calls with AI. Broccoli is self-serve. Avoca puts a team behind the AI: we set it up with you and make changes once you approve them.",
     "primary": ["Talk to an Expert", "demo.html"],
-    "visual": "Product UI: Avoca dashboard"
+    "visual": "Product / Appealing Avoca Interface"
   },
   "glance": {
     "title": "Where each one fits",
@@ -34,7 +34,7 @@
     "rows": [
       {"label": "Pricing", "avoca": "TBC: Avoca pricing line", "competitor": "Not published.", "choose": "TBC"},
       {"label": "Setup", "avoca": "Hands-on setup with our team.", "competitor": "Self-serve.", "choose": "Who does the configuration work."},
-      {"label": "What's included", "avoca": "Inbound, human backup, outbound, speed to lead, Google LSA, coaching and web chat.", "competitor": "Inbound, outbound, speed to lead, QA & coaching, AI chat, voice cloning and a human backup call center.", "choose": "Compare who sets it up and keeps it tuned."}
+      {"label": "What's included", "avoca": "", "competitor": "", "choose": "Compare who sets it up and keeps it tuned.", "items": [["Inbound", true, true], ["Human backup", true, true], ["Outbound", true, true], ["Speed to lead", true, true], ["Coaching & QA", true, true], ["Web chat", true, true], ["Google LSA", true, false], ["Voice cloning", false, true]]}
     ]
   },
   "why": {
