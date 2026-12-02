@@ -452,3 +452,14 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-band-platform .cp-card span { color: color-mix(in srgb, var(--cream) 70%, transparent); }
 .cp-band-platform .cp-card svg { color: var(--ombre-1); }
 .cp-band-platform .cp-card:hover { background: color-mix(in srgb, var(--cream) 8%, transparent); }
+/* the band's heading rides up over the bottom 40% of the short-answer film: the band pulls up by 40% of the film's height
+   and stays see-through over that stretch (the film already fades to black there); its ground and scroll veil start below it */
+.cp-band { --ov: calc(min(max(100svh, 560px), 1000px) * .4); margin-top: calc(-1 * var(--ov)); padding-top: calc(var(--ov) * .3);
+  z-index: 3; background: none; pointer-events: none; }
+.cp-band > * { pointer-events: auto; }
+.cp-band .cp-band-h { pointer-events: none; }
+.cp-band::before { top: var(--ov); }
+.cp-band::after { content: ""; position: absolute; left: 0; right: 0; top: var(--ov); bottom: 0; z-index: -2; pointer-events: none;
+  background: linear-gradient(180deg, #000 0, rgba(0,0,0,.85) 120px, rgba(0,0,0,0) 420px), radial-gradient(72% 1100px at 50% 0%, #000 0%, #000 32%, color-mix(in srgb, var(--navy) 45%, #000) 62%, var(--navy) 100%) var(--navy); }
+.cp-band .cp-band-h { margin-bottom: calc(var(--ov) * .3 + 48px); } /* the bento starts just below the film */
+.cp-band > .cms-wrap { pointer-events: none; } .cp-band > .cms-wrap > :not(.cp-band-h) { pointer-events: auto; } /* the film controls under the overlap stay clickable */
