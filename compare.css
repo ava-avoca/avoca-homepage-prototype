@@ -584,3 +584,4 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
   box-shadow: none; outline: 1.5px solid color-mix(in srgb, var(--navy) 45%, transparent); outline-offset: -1.5px; }
 .cp-hero-card .cta-email, .cp-hero-card .cta-f { overflow: visible; }
 @media (max-width: 760px) { .cp-hero-card .cta-email { padding: 0 14px; } .cp-hero-card .cta-email.fl-wrap .fl-lab { left: 14px; } }
+@media (max-width: 760px) { .cp-hero-card .cta-email { height: 60px !important; padding: 0 14px !important; } .cp-hero-card .cta-f { height: 56px; } } /* hero form on phones: taller fields, less side padding (beats the global mobile .cta-email) */
