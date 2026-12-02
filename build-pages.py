@@ -445,7 +445,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
       {FRAME}
       <div class="cms-wrap"><h2 class="cp-h2">{_h.escape(c['cost']['title'])}</h2><p class="cp-note">{_h.escape(c['cost']['note'])}</p>{_table(c['cost'], comp)}</div>
     </section>
-    <section class="cp-sec bp" data-frame="on">
+    <section hidden data-hidden="why: hidden for now" class="cp-sec bp" data-frame="on">
       {FRAME}
       <div class="cms-wrap">
         <div class="cp-why-head{'' if c['why'].get('lede') else ' no-lede'}"><h2 class="cp-h2">{_h.escape(c['why']['title'])}</h2>{f"<p>{_h.escape(c['why']['lede'])}</p>" if c['why'].get('lede') else ''}</div>
