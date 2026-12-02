@@ -503,3 +503,40 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
   .cp-hero-top h1 { font-size: min(calc((50cqw - 12px) / 8.3), 104px); }
 }
 @media (min-width: 901px) { .cp-hero-top .cp-hero-slot .cp-hero-card { transition: top .45s cubic-bezier(.16,1,.3,1); } }
+
+/* ================= mobile (≤760: 4-col grid, 16px gutters, 20px margins) ================= */
+@media (max-width: 760px) {
+  .cp .cms-wrap, body.cms .cms-wrap { width: calc(100% - 40px); }
+  .cp-sec { padding: 72px 0; }
+  .cp-sec .cp-h2, .cp-head { margin-bottom: 32px; }
+  .cp-h2 { font-size: 30px; }
+  /* hero */
+  .cp-hero-top h1 { font-size: clamp(38px, 11vw, 52px); line-height: .95; margin-bottom: 20px; }
+  .cp-hero-top .cp-sub { font-size: 16px; }
+  .cp-crumb { margin-bottom: 24px; font-size: 15px; gap: 10px; }
+  .cp-crumb-us .cp-crumb-word { height: 12px; }
+  .cp-hero-top .cp-hero-slot { max-width: none; margin-top: 24px; }
+  .cp-hero-visual { margin-top: 32px; }
+  /* short-answer film + overlapping heading */
+  .cp-answer-film .ch-early-copy { left: 20px; right: 20px; max-width: none; top: 48px; }
+  .cp-band { --ov: calc(max(100svh, 560px) * .3); }
+  .cp-band-h { font-size: 28px !important; margin-bottom: 32px !important; }
+  /* customer bento: stacked, each photo fills its block */
+  .cp-bx { gap: 8px; }
+  .cp-bx > .bx-photo, .cp-bx > .bx-tall { min-height: 360px; }
+  .cp-bx > .bx-tall { min-height: 520px; }
+  .cp-bx > .bx-photo > img, .cp-bx > .bx-tall > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bx-case .bx-img { aspect-ratio: 4 / 3; }
+  .bx-panel, .bx-quote { padding: 24px; }
+  .bx-quote { gap: 32px; }
+  .bx-stat { left: 24px; bottom: 24px; right: 24px; }
+  .bx-float { left: 12px; right: 18px; bottom: 18px; padding: 20px; }
+  .cp-bx .bx-num, .cp-bx .bx-stat b { font-size: 40px; }
+  .cp-bx .bx-head, .cp-bx .bx-quote blockquote { font-size: 20px; }
+  /* platform cards + FAQ */
+  .cp-band-platform { margin-top: 72px; }
+  .cp-cards { grid-template-columns: 1fr; }
+  .cp-band-faq { margin-top: 72px; padding-top: 48px; }
+  .cp-faq summary { font-size: 17px; }
+}
+@media (max-width: 900px) { .cp-hero-top { grid-template-columns: minmax(0, 1fr) !important; } .cp-hero-top > *, .cp-hero-top h1, .cp-hero-top .cp-sub, .cp-hero-top .cp-crumb { grid-column: 1 / -1 !important; grid-row: auto !important; } }
