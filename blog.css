@@ -211,3 +211,7 @@ main .bl-head h1 { font-size: clamp(36px, 3.2vw, 52px); }
   .bl-lead-txt b, .bl-lead-ex { grid-column: 1 / -1; }
 }
 @media (max-width: 900px) { .bl-head { grid-template-columns: 1fr; } .bl-head h1, .bl-head p { grid-column: 1 / -1; } }
+
+/* newsroom: no hover zoom on images and no hover underline on post titles (lead, featured side posts, grid cards, related cards) */
+.bl-lead:hover .bl-lead-img img, .bl-side-item:hover .bl-side-img img, .bl-card:hover .bl-card-img img, .bl-feat:hover .bl-feat-img img { transform: none; }
+.bl-lead:hover b, .bl-side-item:hover b, .bl-card:hover .bl-card-txt b { text-decoration: none; }
