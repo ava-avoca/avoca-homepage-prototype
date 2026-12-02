@@ -492,7 +492,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
       <video muted loop playsinline preload="none" data-hls="https://stream.mux.com/3yc3sJt01zvU3fjuxkWrO4lT1Guec1LGyCm01hWv00eikk.m3u8" poster="https://image.mux.com/3yc3sJt01zvU3fjuxkWrO4lT1Guec1LGyCm01hWv00eikk/thumbnail.webp?width=1920&time=4" aria-hidden="true"></video>
       <div class="ch-early-scrim" aria-hidden="true"></div>
       <div class="ch-early-copy"><h2>{_br(c['shortAnswer']['title'])}</h2><p>{_t(c['shortAnswer']['body'])}</p>{f'<a class="cp-textlink" href="{c["shortAnswer"]["link"][1]}">{_h.escape(c["shortAnswer"]["link"][0])}{ARW}</a>' if c['shortAnswer'].get('link') else ''}</div>
-{EARLY_CTL}    </section>
+    </section>
     <section class="cp-band" aria-labelledby="cpBandH">
       <div class="cms-wrap">
         <h2 class="cp-band-h" id="cpBandH">The AI partner for 1,000+ businesses <span>of every size and trade.</span></h2>
