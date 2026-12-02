@@ -473,7 +473,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
     </section>
     <section class="cp-sec bp" data-frame="on">
       {FRAME}
-      <div class="cms-wrap"><h2 class="cp-h2">{_h.escape(c['cost']['title'])}</h2><p class="cp-note">{_h.escape(c['cost']['note'])}</p>{_table(c['cost'], comp)}</div>
+      <div class="cms-wrap"><div class="cp-head"><h2 class="cp-h2">{_h.escape(c['cost']['title'])}</h2><p class="cp-note">{_h.escape(c['cost']['note'])}</p></div>{_table(c['cost'], comp)}</div>
     </section>
     <section hidden data-hidden="why: hidden for now" class="cp-sec bp" data-frame="on">
       {FRAME}

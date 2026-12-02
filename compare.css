@@ -432,3 +432,7 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
   .bx-tall { min-height: 560px; }
 }
 .bx-tall img { object-position: 55% 70%; }
+/* a section title and its description always share one header block: tight gap inside, the section gap below */
+.cp-head { margin-bottom: clamp(56px, 5vw, 80px); }
+.cp-sec .cp-head .cp-h2 { margin-bottom: 16px; }
+.cp-head .cp-note { margin: 0; }
