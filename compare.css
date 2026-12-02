@@ -373,3 +373,7 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-row-txt > * { width: 100%; max-width: 420px; margin-left: auto; margin-right: auto; box-sizing: border-box; } /* text column centred in its half, still left-aligned */
 .cp-rows .cp-row .cp-row-txt > * { margin-left: auto; margin-right: auto; }
 .cp-rows .cp-row .cp-row-txt > .cp-prod { display: flex; }
+/* "Choose Avoca…" head centred, its button centred underneath */
+.cp-why-head.no-lede { flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; }
+.cp-why-head.no-lede .cp-h2 { max-width: 760px; }
+.cp-why-head.no-lede { display: block; text-align: center; } .cp-why-head.no-lede .cp-h2 { margin: 0 auto; max-width: 760px; }

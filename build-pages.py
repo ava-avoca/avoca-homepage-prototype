@@ -448,7 +448,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
     <section class="cp-sec bp" data-frame="on">
       {FRAME}
       <div class="cms-wrap">
-        <div class="cp-why-head{'' if c['why'].get('lede') else ' no-lede'}"><h2 class="cp-h2">{_h.escape(c['why']['title'])}</h2>{f"<p>{_h.escape(c['why']['lede'])}</p>" if c['why'].get('lede') else ''}<a class="btn" data-variant="shift" data-tone="navy" href="demo.html">See it in a demo</a></div>
+        <div class="cp-why-head{'' if c['why'].get('lede') else ' no-lede'}"><h2 class="cp-h2">{_h.escape(c['why']['title'])}</h2>{f"<p>{_h.escape(c['why']['lede'])}</p>" if c['why'].get('lede') else ''}</div>
         <div class="cp-rows">{"".join(f'<article class="cp-row"><div class="cp-row-txt">{f'<span class="cp-n cp-prod">{CP_PICON.get(r["product"], "")}{_h.escape(r["product"])}</span>' if r.get("product") else f'<span class="cp-n">0{i}</span>'}<h3>{_h.escape(r["title"])}</h3><p>{_t(r["body"])}</p></div><div class="cp-visual{' cp-has-mo' if CP_MOMENT.get(r.get("product")) else ''}" role="img" aria-label="{_h.escape(r["visual"])}"{f' data-moment="{CP_MOMENT[r["product"]]}" data-label="{_h.escape(r["product"])}"' if CP_MOMENT.get(r.get("product")) else ''}><span>Placeholder</span></div></article>' for i, r in enumerate(c['why']['rows'], 1))}</div>
       </div>
     </section>
