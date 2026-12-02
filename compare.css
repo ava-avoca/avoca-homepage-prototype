@@ -541,3 +541,6 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 }
 @media (max-width: 900px) { .cp-hero-top { grid-template-columns: minmax(0, 1fr) !important; } .cp-hero-top > *, .cp-hero-top h1, .cp-hero-top .cp-sub, .cp-hero-top .cp-crumb { grid-column: 1 / -1 !important; grid-row: auto !important; } }
 @media (max-width: 760px) { .cp-bx .bx-num, .cp-bx .bx-stat b { font-size: 32px; line-height: 1; letter-spacing: 0; } .cp-bx .bx-float .bx-meta, .cp-bx .bx-stat span { margin-top: 0; } .cp-bx .bx-stat { gap: 10px; } .cp-bx .bx-float .bx-meta { margin-top: 10px; } } /* every big stat the same size on phones */
+/* all section headers left-aligned */
+.cp-band-platform .cp-h2, .cp-band .cp-band-h, .cp-sec .cp-h2 { text-align: left; margin-left: 0; margin-right: 0; }
+.cp-why-head.no-lede { text-align: left; } .cp-why-head.no-lede .cp-h2 { margin: 0; }
