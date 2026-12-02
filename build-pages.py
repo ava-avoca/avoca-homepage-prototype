@@ -383,6 +383,36 @@ CP_MOMENT = {"Speed to Lead": "Convert Every Lead"}  # only Speed to Lead has it
 CP_HFORM = _re.sub(r'\s*<div class="cta-sub">.*?</div>', "", CP_FORM, count=1, flags=_re.S)
 CP_HFORM = _re.sub(r'(<form class="cta-form cta-step1".*?<button[^>]*>)[^<]*(</button>)', r"\1__CTA__\2", CP_HFORM, count=1, flags=_re.S)
 CP_HFORM = CP_HFORM.replace('data-tone="navy"', 'data-tone="blue"')  # hero form buttons in brand blue
+# customer bento (Figma): 7 + 5 columns. Row 1: case-study card (photo | header, facts, summary) + a tall photo with a
+# floating stat card spanning rows 1–2; row 2: full-bleed photo with a stat; row 3 (flipped): a quote card + a photo stat.
+CP_GBI = next(x for x in _cs if x["slug"] == "gbi-pools-outbound")
+CP_GENZ = next(x for x in _cs if x["slug"] == "genz-ryan-outbound")
+def _cimg(c, w=1400): return f'{c["hero"]}?w={w}&auto=format'
+def _bx_case(c, head, facts, body):
+    return (f'<a class="bx bx-case" href="customer.html?slug={c["slug"]}"><span class="bx-img"><img src="{_cimg(c, 900)}" alt="" loading="lazy"></span>'
+            f'<span class="bx-panel"><b class="bx-head">{_h.escape(head)}</b><span class="bx-meta">{" · ".join(map(_h.escape, facts))}</span>'
+            f'<span class="bx-body">{_h.escape(body)}</span></span></a>')
+def _bx_photo(c, src, num, label, cls=""):
+    return (f'<a class="bx bx-photo {cls}" href="customer.html?slug={c["slug"]}"><img src="{src}" alt="" loading="lazy">'
+            f'<span class="bx-stat"><b>{_h.escape(num)}</b><span>{_h.escape(label)}</span></span></a>')
+def _bx_tall(c, num, facts, body, src=None):
+    return (f'<a class="bx bx-tall" href="customer.html?slug={c["slug"]}"><img src="{src or _cimg(c)}" alt="" loading="lazy">'
+            f'<span class="bx-float"><b class="bx-num">{_h.escape(num)}</b><span class="bx-meta">{" · ".join(map(_h.escape, facts))}</span>'
+            f'<span class="bx-body">{_h.escape(body)}</span></span></a>')
+def _bx_quote(c):
+    q = c["quote"].split("…")[0].rstrip(".")
+    return (f'<a class="bx bx-quote" href="customer.html?slug={c["slug"]}"><img class="bx-qlogo" src="{c["logo"]}" alt="Sila Services" loading="lazy">'
+            f'<blockquote>“{_h.escape(q)}.”</blockquote><span class="bx-who"><b>{_h.escape(c["quoteAuthorName"])}</b>{_h.escape(c["quoteAuthorTitle"])}, Sila Services</span></a>')
+CP_BX = "".join([
+    _bx_case(CP_GRANITE, "Nine call centers became one", ["HVAC & Plumbing", "9 brands"],
+             "One clean view of performance across the portfolio, and a 20% YoY revenue lift at the pilot brand."),
+    _bx_tall(CP_GBI, "<5 min", ["Lead response", "Outbound"],
+             "GBI Pools cut lead response from a 24-business-hour goal to under 5 minutes. Their first Outbound campaign booked over $100,000 in a week.",
+             src=f"https://img.youtube.com/vi/{CP_GBI['youtubeId']}/maxres3.jpg"),  # the GBI van: the stat card sits over sky, not a face
+    _bx_photo(CP_SILA, f"https://img.youtube.com/vi/{CP_SILA['youtubeId']}/maxres2.jpg", "$100M+", "revenue booked through Avoca this year"),
+    _bx_quote(CP_SILA),
+    _bx_photo(CP_GENZ, _cimg(CP_GENZ), "115", "jobs booked in month one", "bx-narrow"),
+])
 CP_LOGOS = [("l-granite.svg", "Granite Comfort"), ("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
             ("l-lodi.svg", "Lodi"), ("l-omnia.svg", "Omnia"), ("l-sila.svg", "Sila"), ("l-straightaway.svg", "Straightaway")]
 chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap" />\n  <link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')
@@ -465,17 +495,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
     <section class="cp-band" aria-labelledby="cpBandH">
       <div class="cms-wrap">
         <h2 class="cp-band-h" id="cpBandH">The AI partner for 1,000+ businesses <span>of every size and trade.</span></h2>
-        <div class="cp-bento">
-          {_bento_stat(CP_SILA, "Sila runs one Avoca playbook across 40+ brands.", "$100M+", "revenue booked through Avoca this year")}
-          {_bento_stat(CP_GRANITE, "Granite Comfort went from nine call centers to one on Avoca.", "20%", "YoY revenue lift at their pilot brand", logo=True)}
-          <a class="cp-bq" href="customer.html?slug={CP_SILA['slug']}">
-            <img class="cp-bq-img" src="https://img.youtube.com/vi/{CP_SILA['youtubeId']}/maxres2.jpg" alt="" loading="lazy">
-            <img class="cp-bq-logo" src="{CP_SILA['logo']}" alt="Sila Services" loading="lazy">
-            <blockquote>“{_h.escape(CP_SILA['quote'].split('…')[0].rstrip('.'))}.”</blockquote>
-            <span class="cp-bq-who"><i aria-hidden="true">{"".join(w[0] for w in CP_SILA['quoteAuthorName'].split()[:2])}</i><b>{_h.escape(CP_SILA['quoteAuthorName'])}</b><small>{_h.escape(CP_SILA['quoteAuthorTitle'])}, Sila Services</small></span>
-          </a>
-          {"".join(_bento_stat(c, line, num, label, small=True) for c, line, num, label in CP_MORE)}
-        </div>
+        <div class="cp-bento cp-bx">{CP_BX}</div>
       <div class="cp-faq-in cp-band-faq">
           <div><h2 class="cp-h2">Frequently asked questions</h2>
             {f'<nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p>{"".join(f"<a href=\"{u}\">{_h.escape(l)}{ARW}</a>" for l, u in c["related"])}</nav>' if c.get("related") else ""}</div>
