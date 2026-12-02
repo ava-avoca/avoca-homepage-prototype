@@ -403,7 +403,10 @@ CP_MONO = {x["name"] for x in _cpd if x.get("hoverMono")}
 CP_ALL = {x["name"]: x.get("page") for x in _cpd}
 for x in _cps: CP_ALL[x["competitorName"]] = CP_ALL.get(x["competitorName"]) or f"compare-{x['slug']}.html"
 CP_ALL = sorted(CP_ALL.items(), key=lambda kv: kv[0].lower())
-def _cpmark(n):  # the competitor's own brand mark (assets/cmp, traced to SVG); a letter tile if there isn't one yet
+def _cpmark(n, color=False):
+    if color and CP_LOGO.get(n):  # dropdown: the competitor's full-colour logo (assets/cmp/color)
+        return f'<img class="cp-mark" src="{CP_LOGO[n].replace("assets/cmp/", "assets/cmp/color/")}?v=1" alt="" width="22" height="22">'
+  # the competitor's own brand mark (assets/cmp, traced to SVG); a letter tile if there isn't one yet
     if CP_LOGO.get(n) and n in CP_MONO:  # white-on-navy on hover (CSS mask of the same file)
         return f'<span class="cp-mark cp-mk-mono" style="--mk:url({CP_LOGO[n]}?v=2)" aria-hidden="true"><img src="{CP_LOGO[n]}?v=2" alt="" width="22" height="22"></span>'
     return f'<img class="cp-mark" src="{CP_LOGO[n]}?v=2" alt="" width="22" height="22">' if CP_LOGO.get(n) else f'<span class="cp-mark" aria-hidden="true">{_h.escape(n[0])}</span>'
@@ -419,7 +422,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
           <div class="cp-hero-copy">
             <nav class="cp-crumb" aria-label="Comparisons"><a class="cp-crumb-us" href="index.html" aria-label="Avoca"><img src="assets/logo-icon.svg" width="22" height="22" alt=""><img class="cp-crumb-word" src="assets/logo-wordmark.svg" width="81" height="16" alt=""></a><i aria-hidden="true">/</i>
               <div class="cp-pick"><button type="button" class="cp-pick-btn" aria-expanded="false" aria-controls="cpMenu">{_cpmark(comp)}{_h.escape(comp)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
-                <ul class="cp-menu" id="cpMenu" hidden>{"".join((f'<li><a href="{u}"{' aria-current="page"' if n == comp else ''}>{_cpmark(n)}<span class="cp-nm">{_h.escape(n)}</span></a></li>' if u else f'<li><span class="cp-soon" aria-disabled="true">{_cpmark(n)}<span class="cp-nm">{_h.escape(n)}</span><em>Soon</em></span></li>') for n, u in CP_ALL)}</ul></div></nav>
+                <ul class="cp-menu" id="cpMenu" hidden>{"".join((f'<li><a href="{u}"{' aria-current="page"' if n == comp else ''}>{_cpmark(n, True)}<span class="cp-nm">{_h.escape(n)}</span></a></li>' if u else f'<li><span class="cp-soon" aria-disabled="true">{_cpmark(n, True)}<span class="cp-nm">{_h.escape(n)}</span><em>Soon</em></span></li>') for n, u in CP_ALL)}</ul></div></nav>
             <h1>{_br(h['headline'])}</h1>
             <p class="cp-sub">{_t(h['subheading'])}</p>
             {f'<a class="cp-textlink" href="{h["link"][1]}">{_h.escape(h["link"][0])}{ARW}</a>' if h.get("link") else ""}

@@ -352,3 +352,4 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
   .cp-hero-top .cp-hero-slot .cp-hero-card { top: 0; bottom: auto; }
   .cp-hero-top { transition: margin-bottom .45s cubic-bezier(.16,1,.3,1); }
 }
+.cp-menu .cp-soon .cp-mark { opacity: 1; } /* full-colour logos even on the "Soon" entries; the muted name carries the state */
