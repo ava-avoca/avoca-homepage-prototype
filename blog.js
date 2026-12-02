@@ -138,8 +138,8 @@
   const align = () => {
     stick.style.marginTop = "0px";
     if (matchMedia("(max-width: 900px)").matches) return;
-    const first = lead.isConnected ? lead : art;
-    stick.style.marginTop = Math.max(0, first.getBoundingClientRect().top - stick.getBoundingClientRect().top) + "px";
+    // the contents + subscribe start level with the article, below the divider under the hero visual (as on the customer story)
+    stick.style.marginTop = Math.max(0, art.getBoundingClientRect().top - stick.getBoundingClientRect().top) + "px";
   };
   addEventListener("load", align); addEventListener("resize", align); align(); document.fonts?.ready.then(align);
   const links = [...post.querySelectorAll(".cs-toc a")];

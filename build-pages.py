@@ -178,6 +178,7 @@ blog_post = bhead.replace("{TITLE}", "Article | Avoca") + "\n" + top + f"""
             <div class="bp-actions"><div id="lsSlot"></div></div>
           </header>
           <figure class="bp-fig bp-lead" id="bpLead"></figure>
+          <div class="cs-rule" aria-hidden="true"><i></i><i></i></div>
           <article class="cs-body bp-body" id="csBody"></article>
           <section class="bp-authors" id="bpAuthors" aria-label="Written by"></section>
         </div>

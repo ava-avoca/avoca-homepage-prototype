@@ -78,7 +78,8 @@
   const align = () => {
     stick.style.marginTop = "0px";
     if (matchMedia("(max-width: 900px)").matches) return;
-    stick.style.marginTop = Math.max(0, lead.getBoundingClientRect().top - stick.getBoundingClientRect().top) + "px";
+    // the contents + form start level with the article, below the divider under the hero visual (as on the customer story)
+    stick.style.marginTop = Math.max(0, art.getBoundingClientRect().top - stick.getBoundingClientRect().top) + "px";
   };
   addEventListener("load", align); addEventListener("resize", align); align(); document.fonts?.ready.then(align);
   const links = [...post.querySelectorAll(".cs-toc a")];
