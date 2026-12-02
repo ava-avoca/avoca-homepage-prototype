@@ -269,3 +269,8 @@ main .bl-head h1 { font-size: clamp(36px, 3.2vw, 52px); }
 
 /* one grade for the whole thumbnail pack (brand rule: ~.88 saturation, ~1.04 contrast) */
 .bl-lead-img img, .bl-side-img img, .bl-card-img img { filter: saturate(.88) contrast(1.04); }
+
+/* pack grade v2: warmer and grittier (browns, deep oranges), plus a light film grain over each thumbnail */
+.bl-lead-img img, .bl-side-img img, .bl-card-img img { filter: sepia(.22) saturate(1.05) contrast(1.1) brightness(.94); }
+.bl-lead-img::after, .bl-side-img::after, .bl-card-img::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }

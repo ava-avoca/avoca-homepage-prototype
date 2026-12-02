@@ -5,13 +5,13 @@
   const ALL = (window.AVOCA_BLOG || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
   if (!ALL.length) return;
   // Thumbnails: one curated Unsplash pack (free Unsplash License; credits in data/unsplash-pack.json) instead of the mixed Sanity
-  // covers, so the index reads as one set. Daylight trade work, hands and tools, no faces to camera; graded alike in blog.css.
+  // covers, so the index reads as one set. Warm, gritty trade work (wood, leather, brick, rust, sparks), hands and tools, no faces to camera; one warm grade + grain in blog.css.
   // Each post keeps the same photo everywhere (assigned in date order); the article page itself still opens on its Sanity image.
-  const PACK = ["1676210134050-6f12c6898395", "1682345262055-8f95f3c513ea", "1633759593085-1eaeb724fc88", "1615974679600-665fb9468c4f",
-    "1758101755915-462eddc23f57", "1780445392484-5fb7d5610708", "1650551182991-b07558247564", "1765518440022-10242cc86895",
-    "1660330589693-99889d60181e", "1788616051964-19e17fe8e0b3", "1620653713380-7a34b773fef8", "1643509867448-57001e0c333d",
-    "1646640381839-02748ae8ddf0", "1785484267229-6d038bfcaf96", "1761758674188-2b8e4c89c5e2", "1773430273016-630960da6aa7",
-    "1635424824849-1b09bdcc55b1", "1625148230889-8195e85aae6b", "1667923006173-9e0d2251f608", "1562259929-b4e1fd3aef09"];
+  const PACK = ["1650551182991-b07558247564", "1765518440022-10242cc86895", "1646640381839-02748ae8ddf0", "1780445392484-5fb7d5610708",
+    "1745448797901-2a4c9d9af1c1", "1785484267229-6d038bfcaf96", "1682345262055-8f95f3c513ea", "1773430273016-630960da6aa7",
+    "1607472586893-edb57bdc0e39", "1562259929-b4e1fd3aef09", "1788616051964-19e17fe8e0b3", "1645651964715-d200ce0939cc",
+    "1615974679600-665fb9468c4f", "1773430272653-375174373c4f", "1625148230889-8195e85aae6b", "1667923006173-9e0d2251f608",
+    "1773432114026-25ee626e9e8a", "1761758674188-2b8e4c89c5e2"];
   ALL.forEach((p, i) => (p.thumb = `https://images.unsplash.com/photo-${PACK[i % PACK.length]}?fit=crop&q=74`));
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
   const img = (u, w) => (u ? `${u}${u.includes("?") ? "&" : "?"}w=${w}&auto=format` : "");
