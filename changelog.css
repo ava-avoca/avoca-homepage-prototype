@@ -112,3 +112,20 @@ button.cl-watch:focus-visible { outline: 2px solid var(--blue); outline-offset: 
   .cl-media, .cl-latest-txt { grid-column: 1 / -1; margin-right: 0; }
   .cl-latest-txt { padding: 24px 20px 24px; }
 }
+
+/* list rows as cards: each update on its own flat panel, 8px apart, no dividers */
+.cl-rows { display: flex; flex-direction: column; gap: 8px; }
+.cl-row { padding: 24px; border-bottom: 0; background: color-mix(in srgb, var(--navy) 4%, var(--cream)); border: 1px solid var(--rule); align-items: start; }
+.cl-row time { padding-top: 0; }
+.cl-row .cl-thumb { align-self: stretch; }
+
+/* search + filters stay pinned under the nav while you scroll the list */
+.cl-bar { position: sticky; top: var(--cl-stick, 72px); z-index: 20; padding: 16px 0; margin-bottom: 16px; border-bottom: 0; }
+.cl-bar::before { content: ""; position: absolute; z-index: -1; inset: 0 -50vw; background: var(--cream); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.cl-bar.is-stuck::before { border-bottom-color: var(--rule); }
+@media (max-width: 900px) { .cl-row { padding: 16px; } }
+
+/* equal breathing room inside the rails: the gap from the top rail line to the filters matches the gap from the side rails to the content
+   (rails sit at --fw, content at .cms-wrap = min(1350px, --fw - 138px), so the side gap is 69px; the bar's own 16px top padding counts toward it) */
+.cl-list { padding-top: calc(69px - 17px); } /* 16px bar padding + the 1px rail line */
+@media (max-width: 900px) { .cl-list { padding-top: 8px; } }

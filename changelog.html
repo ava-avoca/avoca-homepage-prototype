@@ -418,6 +418,13 @@
       document.querySelectorAll(".cl-chip").forEach((b) => b.addEventListener("click", () => { f = b.dataset.f; document.querySelectorAll(".cl-chip").forEach((c) => c.setAttribute("aria-pressed", c === b)); run(); }));
       document.getElementById("clMore").addEventListener("click", () => { shown += 10; run(); });
       q.addEventListener("input", run); run();
+      // pin the filter bar right under the fixed nav (its height changes with the banner and breakpoint)
+      const bar = document.querySelector(".cl-bar"), nav = document.getElementById("siteNav");
+      const stick = () => { const t = Math.max(0, Math.round(nav?.getBoundingClientRect().bottom || 0)); document.documentElement.style.setProperty("--cl-stick", t + "px"); bar.classList.toggle("is-stuck", Math.round(bar.getBoundingClientRect().top) <= t); };
+      // the nav slides away on scroll down and back on scroll up: follow it for the length of its slide
+      let until = 0; const follow = () => { stick(); if (performance.now() < until) requestAnimationFrame(follow); };
+      const kick = () => { const go = performance.now() > until; until = performance.now() + 600; if (go) requestAnimationFrame(follow); };
+      stick(); addEventListener("scroll", kick, { passive: true }); addEventListener("resize", stick);
       // the latest update's Mux video plays in place
       const media = document.querySelector(".cl-media[data-video]");
       const play = () => { if (!media || media.querySelector("video")) return; const v = document.createElement("video"), src = "https://stream.mux.com/" + media.dataset.video + ".m3u8";
