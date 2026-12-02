@@ -305,13 +305,20 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-visual.cp-has-mo { border: 0; } /* the row card is the only box */
 /* hero card: tight padding; a short light runs around its edge (trim-path style), head bright, tail fading */
 .cp-hero-top .cp-hero-card { position: relative; padding: 6px; }
-.cp-trace { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); overflow: visible; pointer-events: none; }
-.cp-trace rect { fill: none; stroke: var(--blue); stroke-width: 2; vector-effect: non-scaling-stroke;
-  animation: cpTrace 6s linear infinite; }
-.cp-trace .t1 { stroke-dasharray: 4 96; opacity: 1; }
-.cp-trace .t2 { stroke-dasharray: 9 91; stroke-dashoffset: -0; opacity: .45; animation-name: cpTrace2; }
-.cp-trace .t3 { stroke-dasharray: 16 84; opacity: .18; animation-name: cpTrace3; }
-@keyframes cpTrace { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
-@keyframes cpTrace2 { from { stroke-dashoffset: 5; } to { stroke-dashoffset: -95; } }
-@keyframes cpTrace3 { from { stroke-dashoffset: 12; } to { stroke-dashoffset: -88; } }
+.cp-trace { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .cp-trace { display: none; } }
+/* hero two-step form: the slot holds step 1's height in the grid; the card is pinned to the slot's bottom, so step 2
+   opens upward into the space beside the headline and nothing below moves */
+.cp-hero-top .cp-hero-slot { grid-column: 8 / -1; grid-row: 2 / span 2; align-self: end; position: relative; height: 142px; margin: 0; display: block; }
+.cp-hero-top .cp-hero-slot .cp-hero-card { position: absolute; left: 0; right: 0; bottom: 0; grid-column: auto; grid-row: auto; }
+.cp-hero-card .cta-steps .cta-form { display: grid; gap: 8px; }
+.cp-hero-card .cta-email { height: 60px; padding: 0 20px; background: var(--cream); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--navy) 14%, transparent); }
+.cp-hero-card .cta-email:focus-within, .cp-hero-card .cta-f:focus-within { box-shadow: inset 0 0 0 1.5px var(--blue); }
+.cp-hero-card .cta-email input { font-size: 17px; }
+.cp-hero-card .cta-form .btn { width: 100%; height: 60px; box-sizing: border-box; justify-content: center; font-size: 17px; margin: 0; }
+.cp-hero-card .cta-err { margin: 0; color: #b3261e; }
+.cp-hero-card .cta-fields { gap: 8px; }
+.cp-hero-card .cta-f { height: 52px; background: var(--cream); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--navy) 14%, transparent); }
+.cp-hero-card .cta-done { margin: 0; padding: 20px 14px; font-size: 16px; color: var(--navy); }
+@media (max-width: 900px) { .cp-hero-top .cp-hero-slot { grid-column: 1 / -1; grid-row: auto; height: auto; margin-top: 28px; max-width: 520px; }
+  .cp-hero-top .cp-hero-slot .cp-hero-card { position: relative; } }

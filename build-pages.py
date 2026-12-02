@@ -375,6 +375,9 @@ CP_PICON = {"AI CSR": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-h
 CP_MAIL = '<svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 2l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 # homepage product animations (stack.js MOMENT) shown in the matching "why" row
 CP_MOMENT = {"AI CSR": "Answer Every Call", "Avo": "Take the Wheel", "Outbound": "Fill the Board", "Speed to Lead": "Convert Every Lead"}
+# hero form: the closing CTA's two-step form without its title/progress row; step 1's button carries the hero CTA label
+CP_HFORM = _re.sub(r'\s*<div class="cta-sub">.*?</div>', "", CP_FORM, count=1, flags=_re.S)
+CP_HFORM = _re.sub(r'(<form class="cta-form cta-step1".*?<button[^>]*>)[^<]*(</button>)', r"\1__CTA__\2", CP_HFORM, count=1, flags=_re.S)
 CP_LOGOS = [("l-granite.svg", "Granite Comfort"), ("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
             ("l-lodi.svg", "Lodi"), ("l-omnia.svg", "Omnia"), ("l-sila.svg", "Sila"), ("l-straightaway.svg", "Straightaway")]
 chead = head.replace("</head>", '  <link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')
@@ -420,11 +423,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
             <p class="cp-sub">{_t(h['subheading'])}</p>
             {f'<a class="cp-textlink" href="{h["link"][1]}">{_h.escape(h["link"][0])}{ARW}</a>' if h.get("link") else ""}
           </div>
-          <div class="cp-ctas cp-hero-card"><svg class="cp-trace" aria-hidden="true"><rect class="t3" width="100%" height="100%" pathLength="100"/><rect class="t2" width="100%" height="100%" pathLength="100"/><rect class="t1" width="100%" height="100%" pathLength="100"/></svg><form class="cp-hero-form" action="{h['primary'][1]}" method="get" novalidate>
-            <label class="cta-email"><input type="email" name="email" placeholder="Work Email" aria-label="Work email" autocomplete="email" required>{CP_MAIL}</label>
-            <p class="cta-err" hidden>Add in your work email.</p>
-            <button type="submit" class="btn" data-variant="shift" data-tone="navy" data-size="lg">{_h.escape(h['primary'][0])}</button>
-          </form></div>
+          <div class="cp-ctas cp-hero-slot"><div class="cp-hero-card"><canvas class="cp-trace" aria-hidden="true"></canvas>{CP_HFORM.replace("__CTA__", _h.escape(h['primary'][0]))}</div></div>
         </div>
         <div class="cp-hero-visual cp-visual" role="img" aria-label="{_h.escape(h.get('visual', 'Product UI'))}"><span>{_h.escape(h.get('visual', 'Product UI'))}</span></div>
         <div class="cp-logos" aria-label="Operators running on Avoca"><div class="v3-logo-track"><div class="v3-logo-run">{"".join(f'<img src="assets/{f}" alt="{a}">' for f, a in CP_LOGOS)}</div><div class="v3-logo-run" aria-hidden="true">{"".join(f'<img src="assets/{f}" alt="">' for f, a in CP_LOGOS)}</div></div></div>
@@ -478,9 +477,6 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
   </main>
   <script type="application/ld+json">{_j.dumps(faq_ld)}</script>
   <script>
-    // hero email → demo page (email carried in the URL); a bad email shakes the field and shows the hint
-    (() => {{ const f = document.querySelector(".cp-hero-form"); if (!f) return; const i = f.querySelector("input"), e = f.querySelector(".cta-err");
-      f.addEventListener("submit", (ev) => {{ if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(i.value.trim())) {{ ev.preventDefault(); e.hidden = false; i.focus(); }} }}); }})();
     // competitor switcher (Framer's breadcrumb dropdown): hover (or click/tap, Enter) to open; Esc, outside click or picking closes; arrows move focus
     (() => {{ const b = document.querySelector(".cp-pick-btn"), m = document.getElementById("cpMenu"); if (!b) return;
       const links = () => [...m.querySelectorAll("a")];
@@ -501,7 +497,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
 </script>
 """
     ch = re.sub(r'<meta name="description" content="[^"]*" />', lambda m: f'<meta name="description" content="{_h.escape(c["seo"]["metaDescription"], quote=True)}" />', chead.replace("{TITLE}", _h.escape(c["seo"]["seoTitle"])))
-    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="stack.js?v={V}"></script>\n  <script src="cp-moments.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
+    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="stack.js?v={V}"></script>\n  <script src="cp-moments.js?v={V}"></script>\n  <script src="cp-trace.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
     open(f"compare-{c['slug']}.html", "w").write(page.replace("{V}", V))
     print(f"built compare-{c['slug']}.html")
 

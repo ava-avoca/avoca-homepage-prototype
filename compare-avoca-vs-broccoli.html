@@ -230,11 +230,24 @@
             <p class="cp-sub">Both answer and book your calls with AI. Broccoli is self-serve. Avoca puts a team behind the AI: we set it up with you and make changes once you approve them.</p>
             
           </div>
-          <div class="cp-ctas cp-hero-card"><svg class="cp-trace" aria-hidden="true"><rect class="t3" width="100%" height="100%" pathLength="100"/><rect class="t2" width="100%" height="100%" pathLength="100"/><rect class="t1" width="100%" height="100%" pathLength="100"/></svg><form class="cp-hero-form" action="demo.html" method="get" novalidate>
-            <label class="cta-email"><input type="email" name="email" placeholder="Work Email" aria-label="Work email" autocomplete="email" required><svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 2l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
-            <p class="cta-err" hidden>Add in your work email.</p>
-            <button type="submit" class="btn" data-variant="shift" data-tone="navy" data-size="lg">Talk to an AI Expert</button>
-          </form></div>
+          <div class="cp-ctas cp-hero-slot"><div class="cp-hero-card"><canvas class="cp-trace" aria-hidden="true"></canvas><div class="cta-steps" data-step="1">
+        <form class="cta-form cta-step1" novalidate>
+          <label class="cta-email"><input type="email" placeholder="Work Email" aria-label="Work email" autocomplete="email"><svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 2l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+          <p class="cta-err" hidden>Add in your work email.</p>
+          <button type="submit" class="btn" data-variant="shift" data-tone="navy" data-size="lg">Talk to an AI Expert</button>
+        </form>
+        <form class="cta-form cta-step2" hidden novalidate>
+          <div class="cta-fields">
+            <label class="cta-f cta-wide"><select required><option value="" selected disabled hidden>Industry</option><option>HVAC</option><option>Plumbing</option><option>Electrical</option><option>Roofing</option><option>Pest Control</option><option>Restoration</option><option>Garage Doors & Access</option><option>Energy (Oil & Gas)</option><option>Auto</option><option>Home Services (General)</option><option>Other</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+            <label class="cta-f"><input type="tel" placeholder="Phone Number" autocomplete="tel"></label>
+            <label class="cta-f"><input type="text" placeholder="Company name" autocomplete="organization"></label>
+            <label class="cta-f"><select required><option value="" selected disabled hidden>Company Location</option><option>United States</option><option>Canada</option><option>Australia</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+            <label class="cta-f"><select required><option value="" selected disabled hidden>Monthly Call Volume</option><option>Below 100</option><option>100-300</option><option>300-1,000</option><option>1,000+</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+          </div>
+          <button type="submit" class="btn" data-variant="shift" data-tone="navy" data-size="lg">Book a Demo</button>
+        </form>
+        <p class="cta-done" hidden>Thanks, we’ll be in touch shortly.</p>
+</div></div></div>
         </div>
         <div class="cp-hero-visual cp-visual" role="img" aria-label="Product UI: Avoca dashboard"><span>Product UI: Avoca dashboard</span></div>
         <div class="cp-logos" aria-label="Operators running on Avoca"><div class="v3-logo-track"><div class="v3-logo-run"><img src="assets/l-granite.svg" alt="Granite Comfort"><img src="assets/l-windownation.svg" alt="Window Nation"><img src="assets/l-genzryan.svg" alt="Genz-Ryan"><img src="assets/l-shipley.svg" alt="Shipley"><img src="assets/l-lodi.svg" alt="Lodi"><img src="assets/l-omnia.svg" alt="Omnia"><img src="assets/l-sila.svg" alt="Sila"><img src="assets/l-straightaway.svg" alt="Straightaway"></div><div class="v3-logo-run" aria-hidden="true"><img src="assets/l-granite.svg" alt=""><img src="assets/l-windownation.svg" alt=""><img src="assets/l-genzryan.svg" alt=""><img src="assets/l-shipley.svg" alt=""><img src="assets/l-lodi.svg" alt=""><img src="assets/l-omnia.svg" alt=""><img src="assets/l-sila.svg" alt=""><img src="assets/l-straightaway.svg" alt=""></div></div></div>
@@ -292,9 +305,6 @@
   </main>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Avoca better than Broccoli?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how you want to run it. Broccoli is self-serve and quick to launch. Avoca suits growing shops that want a team to set the AI up with them and keep it tuned."}}, {"@type": "Question", "name": "Can we change the AI ourselves?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Change greetings and fee timing in the dashboard under Agent settings. You can also ask Avo, which makes the change once you approve it."}}, {"@type": "Question", "name": "Does Avoca book directly into ServiceTitan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Avoca is a ServiceTitan certified app with real-time, two-way booking, so the job is on the board when the call ends."}}, {"@type": "Question", "name": "What happens when the AI can't handle a call?", "acceptedAnswer": {"@type": "Answer", "text": "A person steps in. Avoca's human-in-the-loop backup takes over calls that need one, so callers aren't left at a dead end."}}]}</script>
   <script>
-    // hero email → demo page (email carried in the URL); a bad email shakes the field and shows the hint
-    (() => { const f = document.querySelector(".cp-hero-form"); if (!f) return; const i = f.querySelector("input"), e = f.querySelector(".cta-err");
-      f.addEventListener("submit", (ev) => { if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value.trim())) { ev.preventDefault(); e.hidden = false; i.focus(); } }); })();
     // competitor switcher (Framer's breadcrumb dropdown): hover (or click/tap, Enter) to open; Esc, outside click or picking closes; arrows move focus
     (() => { const b = document.querySelector(".cp-pick-btn"), m = document.getElementById("cpMenu"); if (!b) return;
       const links = () => [...m.querySelectorAll("a")];
@@ -384,6 +394,7 @@
   <script src="early.js?v=80"></script>
   <script src="stack.js?v=80"></script>
   <script src="cp-moments.js?v=80"></script>
+  <script src="cp-trace.js?v=80"></script>
   <script src="edit.js?v=80"></script>
 </body>
 </html>
