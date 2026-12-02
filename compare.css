@@ -331,3 +331,8 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-menu a:hover > .cp-mk-mono, .cp-menu a:focus-visible > .cp-mk-mono { background: none; }
 .cp-menu a:hover > .cp-mk-mono img, .cp-menu a:focus-visible > .cp-mk-mono img { opacity: 1; }
 .cp-menu a:hover > .cp-mk-mono::after, .cp-menu a:focus-visible > .cp-mk-mono::after { opacity: 0; }
+/* hero on the 12-col grid: title + description take 6 columns, two empty columns, form takes the last 4 */
+@media (min-width: 901px) {
+  .cp-hero-top h1, .cp-hero-top .cp-sub { grid-column: 1 / span 6; }
+  .cp-hero-top .cp-hero-slot { grid-column: 9 / -1; }
+}
