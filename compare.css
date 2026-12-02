@@ -496,3 +496,9 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-bx > .bx-tall img { transform: scale(1.06); transform-origin: 50% 0; object-position: 55% 0; } /* trim the player chrome along the bottom of the GBI still */
 .cp-band { padding-top: calc(var(--ov) * .5); } .cp-band .cp-band-h { margin-bottom: 72px; } /* heading lower on the film, more room before the cards */
 .cp-bx > .bx-tall img, .cp-bx > .bx-tall:hover img { transform: none; object-position: 50% 0; } /* no zoom at rest or on hover */
+/* hero H1: always two lines on desktop. The title spans 6 of 12 columns (half the hero width less a gutter), so size the
+   type off the hero's own width: the longest line ("AVOCA LETS YOU SCALE,") is ~7.9× the font size in this face. */
+@media (min-width: 901px) {
+  .cp-hero-top { container-type: inline-size; }
+  .cp-hero-top h1 { font-size: min(calc((50cqw - 12px) / 8.3), 104px); }
+}
