@@ -570,3 +570,9 @@ html.vx-lock { overflow: hidden; }
   background: linear-gradient(180deg, #000 0, #000 var(--veil, 0%), rgba(0,0,0,0) calc(var(--veil, 0%) + 35%)); }
 @media (max-width: 760px) { .hero.hero-slim { padding-bottom: 64px; } } /* match the 64px mobile nav bar (no lip under it) */
 
+
+/* content pages: less air between the column rails and the content (was clamp(56px, 7vw, 128px)), and the reading column may grow into it */
+@media (min-width: 901px) {
+  .cms-story .cs-main { --cs-pad: clamp(32px, 3vw, 48px); }
+  .cms-story .cs-main > :not(.cs-rule) { max-width: 880px; }
+}
