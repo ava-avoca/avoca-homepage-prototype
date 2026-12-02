@@ -363,8 +363,12 @@ def _table(t, comp, tid=""):
 _cs = _j.loads(open("data/customers.js").read().split("=", 1)[1].strip().rstrip(";"))
 CP_SILA = next(x for x in _cs if x["slug"] == "sila-services")
 CP_GRANITE = next(x for x in _cs if x["slug"] == "granite-comfort")
-def _bento_stat(c, line, num, label, logo=False):
-    return (f'<a class="cp-bs" href="customer.html?slug={c["slug"]}"><span class="cp-bs-img"><img src="{c["hero"]}?w=900&auto=format" alt="" loading="lazy"></span>'
+CP_MORE = [(next(x for x in _cs if x["slug"] == sl), line, num, label) for sl, line, num, label in [
+    ("gbi-pools-outbound", "GBI Pools answers new leads in minutes, not days.", "<5 min", "lead response, down from a 24-hour goal"),
+    ("genz-ryan-outbound", "Genz-Ryan books jobs it wouldn't have otherwise.", "115", "jobs booked in month one"),
+    ("brody-pennell-direct-mail", "Brody Pennell launches mailers in a day, not weeks.", "16.4x", "return on new customers in July")]]
+def _bento_stat(c, line, num, label, logo=False, small=False):
+    return (f'<a class="cp-bs{" cp-bs-sm" if small else ""}" href="customer.html?slug={c["slug"]}"><span class="cp-bs-img"><img src="{c["hero"]}?w=900&auto=format" alt="" loading="lazy"></span>'
             f'<span class="cp-bs-body">{f"<img class=\"cp-bs-logo\" src=\"{c['logo']}\" alt=\"{_h.escape(c['title'].split('|')[0].strip())}\" loading=\"lazy\">" if logo else ""}<span class="cp-bs-line">{_h.escape(line)}</span><span class="cp-bs-stat"><b>{_h.escape(num)}</b><small>{_h.escape(label)}</small></span></span></a>')
 # the closing CTA's two-step demo form, reused in the compare hero (ids dropped so both copies run on their own)
 import re as _re
@@ -470,6 +474,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
             <blockquote>“{_h.escape(CP_SILA['quote'].split('…')[0].rstrip('.'))}.”</blockquote>
             <span class="cp-bq-who"><i aria-hidden="true">{"".join(w[0] for w in CP_SILA['quoteAuthorName'].split()[:2])}</i><b>{_h.escape(CP_SILA['quoteAuthorName'])}</b><small>{_h.escape(CP_SILA['quoteAuthorTitle'])}, Sila Services</small></span>
           </a>
+          {"".join(_bento_stat(c, line, num, label, small=True) for c, line, num, label in CP_MORE)}
         </div>
       <div class="cp-faq-in cp-band-faq">
           <div><h2 class="cp-h2">Frequently asked questions</h2>

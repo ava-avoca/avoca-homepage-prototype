@@ -359,3 +359,12 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-row { background: none; border: 0; padding: 0; }
 .cp-rows { gap: clamp(56px, 6vw, 96px); }
 @media (min-width: 901px) { .cp-row-txt { padding: 0; } } /* no card, so the text sits on the grid line */
+/* customer bento across the full 12 columns: two wide story cards + tall quote (8 + 4), then three equal cards (4 + 4 + 4) */
+.cp-bento { max-width: none; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+.cp-bento > .cp-bs:not(.cp-bs-sm) { grid-column: span 8; }
+.cp-bento > .cp-bq { grid-column: 9 / -1; grid-row: 1 / span 2; }
+.cp-bento > .cp-bs-sm { grid-column: span 4; grid-template-columns: 1fr; grid-template-rows: auto 1fr; min-height: 0; }
+.cp-bs-sm .cp-bs-img { aspect-ratio: 16 / 9; }
+.cp-bs-sm .cp-bs-body { gap: 24px; }
+@media (max-width: 900px) { .cp-bento { grid-template-columns: 1fr; } .cp-bento > * { grid-column: 1 / -1 !important; grid-row: auto !important; } }
+.cp-band-faq { max-width: none; } /* FAQ spans the same 12 columns as the bento above */
