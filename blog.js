@@ -29,14 +29,25 @@
   if (home) {
     const qs = new URLSearchParams(location.search);
     const feat = ALL.find((p) => p.featured && p.img) || ALL[0];
-    document.getElementById("blFeature").innerHTML = `<a class="bl-feat" href="${url(feat)}">
-        <span class="bl-feat-img"><img src="${img(feat.img, 1400)}" alt=""></span>
-        <span class="bl-feat-txt">
-          <b>${esc(feat.title)}</b>
-          <span class="bl-chips"><i>${topicIco(feat.topic)}${esc(feat.category)}</i><i>${date(feat.date)}</i></span>
-          <span class="bl-feat-ex">${esc(feat.excerpt)}</span>
-        </span>
-      </a>`;
+    // hero: the lead story on columns 1-8, two more featured posts stacked on 9-12 (flagged featured first, then the newest with images)
+    const side = [...ALL.filter((p) => p !== feat && p.featured && p.img), ...ALL.filter((p) => p !== feat && !p.featured && p.img)].slice(0, 2);
+    const heroSet = new Set([feat, ...side]);
+    document.getElementById("blFeature").innerHTML = `<div class="bl-hero-grid">
+        <a class="bl-lead" href="${url(feat)}">
+          <span class="bl-lead-img"><img src="${img(feat.img, 1600)}" alt=""></span>
+          <span class="bl-lead-txt">
+            <span class="bl-chips"><i>${topicIco(feat.topic)}${esc(feat.category)}</i><i>${date(feat.date)}</i></span>
+            <b>${esc(feat.title)}</b>
+            ${feat.excerpt ? `<span class="bl-lead-ex">${esc(feat.excerpt)}</span>` : ""}
+          </span>
+        </a>
+        <div class="bl-side">
+          ${side.map((p) => `<a class="bl-side-item" href="${url(p)}">
+            <span class="bl-side-img"><img loading="lazy" src="${img(p.img, 640)}" alt=""></span>
+            <span class="bl-side-txt"><b>${esc(p.title)}</b>${meta(p)}</span>
+          </a>`).join("")}
+        </div>
+      </div>`;
     const PAGE = 9;
     const st = { topic: qs.get("topic") || "", q: "", author: qs.get("author") || "", shown: PAGE };
     const topics = TOPICS.filter(([n]) => ALL.some((p) => p.topic === n));
@@ -51,7 +62,7 @@
       return ALL.filter((p) => (!st.topic || p.topic === st.topic)
         && (!st.author || p.authors.some((a) => a.slug === st.author))
         && (!q || `${p.title} ${p.excerpt} ${p.category}`.toLowerCase().includes(q))
-        && (st.topic || q || st.author || p !== feat)); // the featured post sits in the hero until you filter
+        && (st.topic || q || st.author || !heroSet.has(p))); // the four hero posts sit up top until you filter
     };
     const draw = () => {
       const l = list();
