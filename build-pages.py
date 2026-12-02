@@ -378,6 +378,7 @@ CP_MOMENT = {"AI CSR": "Answer Every Call", "Avo": "Take the Wheel", "Outbound":
 # hero form: the closing CTA's two-step form without its title/progress row; step 1's button carries the hero CTA label
 CP_HFORM = _re.sub(r'\s*<div class="cta-sub">.*?</div>', "", CP_FORM, count=1, flags=_re.S)
 CP_HFORM = _re.sub(r'(<form class="cta-form cta-step1".*?<button[^>]*>)[^<]*(</button>)', r"\1__CTA__\2", CP_HFORM, count=1, flags=_re.S)
+CP_HFORM = CP_HFORM.replace('data-tone="navy"', 'data-tone="blue"')  # hero form buttons in brand blue
 CP_LOGOS = [("l-granite.svg", "Granite Comfort"), ("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
             ("l-lodi.svg", "Lodi"), ("l-omnia.svg", "Omnia"), ("l-sila.svg", "Sila"), ("l-straightaway.svg", "Straightaway")]
 chead = head.replace("</head>", '  <link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')

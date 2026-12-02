@@ -322,3 +322,4 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-hero-card .cta-done { margin: 0; padding: 20px 14px; font-size: 16px; color: var(--navy); }
 @media (max-width: 900px) { .cp-hero-top .cp-hero-slot { grid-column: 1 / -1; grid-row: auto; height: auto; margin-top: 28px; max-width: 520px; }
   .cp-hero-top .cp-hero-slot .cp-hero-card { position: relative; } }
+.cp-hero-card .cta-form .btn { background: var(--blue); color: #fff; } .cp-hero-card .cta-form .btn:hover, .cp-hero-card .cta-form .btn:focus-visible { background: color-mix(in srgb, var(--blue) 82%, var(--navy)); } /* hero form CTA in brand blue */
