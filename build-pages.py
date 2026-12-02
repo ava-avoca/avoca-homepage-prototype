@@ -155,8 +155,13 @@ blog_home = bhead.replace("{TITLE}", "Newsroom | Avoca") + "\n" + top + f"""
       {FRAME}
       <div class="cms-wrap">
         <div class="bl-bar">
-          <label class="bl-search">{SEARCH_ICO}<input type="search" id="blSearch" placeholder="Search" aria-label="Search articles" autocomplete="off"></label>
           <div class="bl-topics" id="blTopics" role="group" aria-label="Filter by topic"></div>
+          <div class="bl-tools">
+            <label class="bl-search" id="blSearchWrap">{SEARCH_ICO}<input type="search" id="blSearch" placeholder="Search" aria-label="Search articles" autocomplete="off"></label>
+            <div class="bl-pop"><button type="button" class="bl-tool" id="blFilterBtn" aria-expanded="false" aria-controls="blFilterMenu">Filter<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h7M12 4.5h2M2 11.5h2M7 11.5h7" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="10.5" cy="4.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="5.5" cy="11.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><div class="bl-menu" id="blFilterMenu" role="menu" hidden></div></div>
+            <div class="bl-pop"><button type="button" class="bl-tool" id="blSortBtn" aria-expanded="false" aria-controls="blSortMenu"><span id="blSortLbl">Sort</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="bl-menu" id="blSortMenu" role="menu" hidden></div></div>
+            <div class="bl-views" role="group" aria-label="Layout"><button type="button" class="bl-view" data-view="grid" aria-pressed="true" aria-label="Grid view"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg></button><button type="button" class="bl-view" data-view="list" aria-pressed="false" aria-label="List view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h1.5M5.5 3.5H14M2 8h1.5M5.5 8H14M2 12.5h1.5M5.5 12.5H14" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
+          </div>
         </div>
         <p class="bl-empty" id="blEmpty" hidden>No articles match that yet. Try another topic or search.</p>
         <div class="bl-grid" id="blGrid"></div>

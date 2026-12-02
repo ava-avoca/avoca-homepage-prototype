@@ -57,9 +57,13 @@
       tEl.innerHTML = (authorName ? `<button type="button" class="bl-topic bl-by" aria-pressed="true" data-author>By ${esc(authorName)}<span aria-hidden="true">×</span></button>` : "")
         + topics.map(([n, i]) => `<button type="button" class="bl-topic" aria-pressed="${st.topic === n}" data-t="${n}">${i}${n}</button>`).join("");
     };
+    // sort + view (grid / list) live with the filters; the view is remembered in this browser
+    st.sort = "new"; try { st.view = localStorage.getItem("avoca-blog-view") || "grid"; } catch (e) { st.view = "grid"; }
+    const SORTS = [["new", "Newest"], ["old", "Oldest"], ["az", "A–Z"]];
+    const sorter = { new: (a, b) => String(b.date).localeCompare(String(a.date)), old: (a, b) => String(a.date).localeCompare(String(b.date)), az: (a, b) => a.title.localeCompare(b.title) };
     const list = () => {
       const q = st.q.trim().toLowerCase();
-      return ALL.filter((p) => (!st.topic || p.topic === st.topic)
+      return ALL.slice().sort(sorter[st.sort]).filter((p) => (!st.topic || p.topic === st.topic)
         && (!st.author || p.authors.some((a) => a.slug === st.author))
         && (!q || `${p.title} ${p.excerpt} ${p.category}`.toLowerCase().includes(q))
         && (st.topic || q || st.author || !heroSet.has(p))); // the four hero posts sit up top until you filter
@@ -72,12 +76,37 @@
     };
     tEl.addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) return;
-      if ("author" in b.dataset) { st.author = ""; history.replaceState(null, "", location.pathname); }
+      if ("author" in b.dataset) { st.author = ""; history.replaceState(null, "", location.pathname); renderMenus?.(); }
       else st.topic = st.topic === b.dataset.t ? "" : b.dataset.t;
       st.shown = PAGE; renderTopics(); draw();
     });
     let tmr; document.getElementById("blSearch").addEventListener("input", (e) => { clearTimeout(tmr); tmr = setTimeout(() => { st.q = e.target.value; st.shown = PAGE; draw(); }, 120); });
     more.addEventListener("click", () => { st.shown += PAGE; draw(); });
+    // ---- right-hand tools: search (icon that opens), Filter (writers), Sort, Grid / List ----
+    const pops = [...home.querySelectorAll(".bl-pop")];
+    const closeAll = (except) => pops.forEach((p) => { if (p === except) return; p.querySelector(".bl-menu").hidden = true; p.querySelector(".bl-tool").setAttribute("aria-expanded", "false"); });
+    pops.forEach((p) => p.querySelector(".bl-tool").addEventListener("click", (e) => {
+      e.stopPropagation(); const m = p.querySelector(".bl-menu"), open = m.hidden; closeAll(p); m.hidden = !open; e.currentTarget.setAttribute("aria-expanded", String(open));
+    }));
+    document.addEventListener("click", (e) => { if (!e.target.closest(".bl-pop")) closeAll(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
+    const writers = [...new Map(ALL.flatMap((p) => p.authors).filter((a) => a.slug).map((a) => [a.slug, a.name])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
+    const fMenu = document.getElementById("blFilterMenu"), sMenu = document.getElementById("blSortMenu"), fBtn = document.getElementById("blFilterBtn");
+    const renderMenus = () => {
+      fMenu.innerHTML = `<p class="bl-menu-h">Written by</p>` + [["", "Anyone"], ...writers].map(([slug, name]) => `<button type="button" role="menuitemradio" aria-checked="${st.author === slug}" data-author="${slug}">${esc(name)}</button>`).join("");
+      sMenu.innerHTML = SORTS.map(([k, l]) => `<button type="button" role="menuitemradio" aria-checked="${st.sort === k}" data-sort="${k}">${l}</button>`).join("");
+      document.getElementById("blSortLbl").textContent = st.sort === "new" ? "Sort" : SORTS.find(([k]) => k === st.sort)[1];
+      fBtn.classList.toggle("on", !!st.author);
+    };
+    fMenu.addEventListener("click", (e) => { const b = e.target.closest("[data-author]"); if (!b) return; st.author = b.dataset.author; st.shown = PAGE; renderMenus(); renderTopics(); draw(); closeAll(); });
+    sMenu.addEventListener("click", (e) => { const b = e.target.closest("[data-sort]"); if (!b) return; st.sort = b.dataset.sort; st.shown = PAGE; renderMenus(); draw(); closeAll(); });
+    const views = [...home.querySelectorAll(".bl-view")];
+    const setView = (v) => { st.view = v; grid.dataset.view = v; views.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === v))); try { localStorage.setItem("avoca-blog-view", v); } catch (e) {} };
+    views.forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+    const sw = document.getElementById("blSearchWrap"), si = document.getElementById("blSearch");
+    sw.addEventListener("click", () => { sw.classList.add("open"); si.focus(); });
+    si.addEventListener("blur", () => { if (!si.value) sw.classList.remove("open"); });
+    setView(st.view); renderMenus();
     renderTopics(); draw();
   }
 
