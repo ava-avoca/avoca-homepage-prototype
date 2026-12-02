@@ -554,3 +554,4 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
   .cp-table .cp-tbc { white-space: normal; max-width: 100%; box-sizing: border-box; }
 }
 @media (min-width: 901px) { .cp-rowtag { all: unset; } }
+@media (max-width: 760px) { .cp-related { display: none; } } /* "Compare Avoca with other tools" hidden on phones */
