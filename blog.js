@@ -4,6 +4,15 @@
 (() => {
   const ALL = (window.AVOCA_BLOG || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
   if (!ALL.length) return;
+  // Thumbnails: one curated Unsplash pack (free Unsplash License; credits in data/unsplash-pack.json) instead of the mixed Sanity
+  // covers, so the index reads as one set. Daylight trade work, hands and tools, no faces to camera; graded alike in blog.css.
+  // Each post keeps the same photo everywhere (assigned in date order); the article page itself still opens on its Sanity image.
+  const PACK = ["1676210134050-6f12c6898395", "1682345262055-8f95f3c513ea", "1633759593085-1eaeb724fc88", "1615974679600-665fb9468c4f",
+    "1758101755915-462eddc23f57", "1780445392484-5fb7d5610708", "1650551182991-b07558247564", "1765518440022-10242cc86895",
+    "1660330589693-99889d60181e", "1788616051964-19e17fe8e0b3", "1620653713380-7a34b773fef8", "1643509867448-57001e0c333d",
+    "1646640381839-02748ae8ddf0", "1785484267229-6d038bfcaf96", "1761758674188-2b8e4c89c5e2", "1773430273016-630960da6aa7",
+    "1635424824849-1b09bdcc55b1", "1625148230889-8195e85aae6b", "1667923006173-9e0d2251f608", "1562259929-b4e1fd3aef09"];
+  ALL.forEach((p, i) => (p.thumb = `https://images.unsplash.com/photo-${PACK[i % PACK.length]}?fit=crop&q=74`));
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
   const img = (u, w) => (u ? `${u}${u.includes("?") ? "&" : "?"}w=${w}&auto=format` : "");
   const date = (d) => (d ? new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "");
@@ -20,7 +29,7 @@
   const topicIco = (t) => (TOPICS.find(([n]) => n === t) || [, ""])[1];
   const meta = (p) => `<span class="bl-meta"><span>${esc(p.category)}</span><i aria-hidden="true"></i><span>${date(p.date)}</span></span>`;
   const card = (p) => `<a class="bl-card" href="${url(p)}">
-      <span class="bl-card-img">${p.img ? `<img loading="lazy" src="${img(p.img, 720)}" alt="">` : ""}</span>
+      <span class="bl-card-img"><img loading="lazy" src="${img(p.thumb, 720)}" alt=""></span>
       <span class="bl-card-txt"><b>${esc(p.title)}</b>${meta(p)}</span>
     </a>`;
 
@@ -28,13 +37,13 @@
   const home = document.getElementById("blogHome");
   if (home) {
     const qs = new URLSearchParams(location.search);
-    const feat = ALL.find((p) => p.featured && p.img) || ALL[0];
+    const feat = ALL.find((p) => p.featured) || ALL[0];
     // hero: the lead story on columns 1-8, two more featured posts stacked on 9-12 (flagged featured first, then the newest with images)
-    const side = [...ALL.filter((p) => p !== feat && p.featured && p.img), ...ALL.filter((p) => p !== feat && !p.featured && p.img)].slice(0, 2);
+    const side = [...ALL.filter((p) => p !== feat && p.featured), ...ALL.filter((p) => p !== feat && !p.featured)].slice(0, 2);
     const heroSet = new Set([feat, ...side]);
     document.getElementById("blFeature").innerHTML = `<div class="bl-hero-grid">
         <a class="bl-lead" href="${url(feat)}">
-          <span class="bl-lead-img"><img src="${img(feat.img, 1600)}" alt=""></span>
+          <span class="bl-lead-img"><img src="${img(feat.thumb, 1600)}" alt=""></span>
           <span class="bl-lead-txt">
             <span class="bl-chips"><i>${topicIco(feat.topic)}${esc(feat.category)}</i><i>${date(feat.date)}</i></span>
             <b>${esc(feat.title)}</b>
@@ -43,7 +52,7 @@
         </a>
         <div class="bl-side">
           ${side.map((p) => `<a class="bl-side-item" href="${url(p)}">
-            <span class="bl-side-img"><img loading="lazy" src="${img(p.img, 640)}" alt=""></span>
+            <span class="bl-side-img"><img loading="lazy" src="${img(p.thumb, 640)}" alt=""></span>
             <span class="bl-side-txt"><b>${esc(p.title)}</b>${meta(p)}</span>
           </a>`).join("")}
         </div>
