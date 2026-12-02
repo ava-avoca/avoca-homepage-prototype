@@ -618,11 +618,11 @@ cl_page = bhead.replace("{TITLE}", "What's New | Avoca").replace("</head>", '  <
       <div class="cms-wrap cl-latest-in">
         <div class="cl-media"{_vid}>{_climg(L0, 1600, True)}{_play}</div>
         <div class="cl-latest-txt">
-          <p class="cl-eyebrow"><span>Latest · <time datetime="{L0["date"]}">{_cldate(L0["date"])}</time></span></p>
           <h2>{_h.escape(L0["title"])}</h2>
-          {_cltags(L0)}
+          {f'<p class="cl-desc">{_h.escape(L0["desc"])}</p>' if L0.get("desc") else ""}
           {_clpath(L0)}
           {_watch}
+          <div class="cl-latest-meta"><p class="cl-eyebrow"><span>Latest · <time datetime="{L0["date"]}">{_cldate(L0["date"])}</time></span></p>{_cltags(L0)}</div>
         </div>
       </div>
     </section>

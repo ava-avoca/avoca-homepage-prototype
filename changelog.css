@@ -98,3 +98,17 @@ button.cl-watch:focus-visible { outline: 2px solid var(--blue); outline-offset: 
 .cl-latest { padding: 0 0 112px; }
 @media (max-width: 900px) { .cl-hero { padding-bottom: 40px; } .cl-latest { padding-bottom: 64px; } }
 .cl-list { border-top: 1px solid var(--rule); } /* the rails start here, so they start on a line */
+
+/* latest update: one flat card (no drop shadow), media left, copy right; date + tag pinned to the bottom */
+.cl-latest-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 0; background: color-mix(in srgb, var(--navy) 4%, var(--cream)); border: 1px solid var(--rule); }
+.cl-media { grid-column: 1 / span 7; box-shadow: none; }
+.cl-media .cl-thumb { height: 100%; min-height: 100%; }
+.cl-latest-txt { grid-column: 8 / span 5; gap: 18px; padding: 40px 40px 36px; }
+.cl-desc { margin: 0; font-size: 17px; line-height: 1.55; color: var(--text-muted); max-width: 44ch; }
+.cl-latest-txt .cl-watch { margin-top: 4px; }
+.cl-latest-meta { margin-top: auto; padding-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+@media (max-width: 900px) {
+  .cl-latest-in { grid-template-columns: 1fr; }
+  .cl-media, .cl-latest-txt { grid-column: 1 / -1; margin-right: 0; }
+  .cl-latest-txt { padding: 24px 20px 24px; }
+}

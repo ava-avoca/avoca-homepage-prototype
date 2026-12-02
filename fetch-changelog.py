@@ -10,7 +10,8 @@ Q = """{
     title, "slug": slug.current, "date": releaseDate, "type": changeType,
     "thumb": thumbnail.asset->url,
     "img": body[_type == "image"][0].asset->url,
-    "mux": body[_type == "inlineMuxVideo"][0].muxPlaybackId
+    "mux": body[_type == "inlineMuxVideo"][0].muxPlaybackId,
+    "paras": body[_type == "block" && style == "normal"][0...4]{"t": array::join(children[].text, "")}.t
   }
 }"""
 url = "https://neepyjvo.apicdn.sanity.io/v2023-10-01/data/query/production?" + urllib.parse.urlencode({"query": Q, "perspective": "published"})
@@ -30,6 +31,8 @@ for e in res["entries"]:
     if not e.get("date") or not e.get("title"): continue
     o = {"slug": e["slug"], "date": e["date"][:10], "title": e["title"].strip(), "type": e.get("type") or "Update", "image": media(e)}
     if e.get("mux"): o["video"] = e["mux"]
+    desc = next((t.strip() for t in (e.get("paras") or []) if t and t.strip()), "")
+    if desc: o["desc"] = desc
     keep = old.get(e["slug"], {})
     for k in ("path", "area"):
         if keep.get(k): o[k] = keep[k]
