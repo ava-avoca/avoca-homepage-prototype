@@ -372,3 +372,4 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-row-txt h3, .cp-row-txt p { max-width: 420px; } /* shorter measure for the product descriptions */
 .cp-row-txt > * { width: 100%; max-width: 420px; margin-left: auto; margin-right: auto; box-sizing: border-box; } /* text column centred in its half, still left-aligned */
 .cp-rows .cp-row .cp-row-txt > * { margin-left: auto; margin-right: auto; }
+.cp-rows .cp-row .cp-row-txt > .cp-prod { display: flex; }
