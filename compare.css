@@ -473,3 +473,6 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-band-platform .cp-h2 { text-align: center; }
 .cp-answer-film .ch-early-copy p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.4; } .cp-answer-film .ch-early-copy { max-width: 480px; }
 .cp-band .cp-band-h { margin-bottom: 40px; } /* heading sits close to the cards */
+/* GBI tall card: stat card pinned to the bottom, photo framed on the face above it */
+.bx-float { top: auto; bottom: 24px; left: 16px; right: 24px; }
+.bx-tall img { object-position: 38% 15%; }

@@ -414,7 +414,7 @@ CP_BX = "".join([
              "One clean view of performance across the portfolio, and a 20% YoY revenue lift at the pilot brand."),
     _bx_tall(CP_GBI, "<5 min", ["Lead response", "Outbound"],
              "GBI Pools cut lead response from a 24-business-hour goal to under 5 minutes. Their first Outbound campaign booked over $100,000 in a week.",
-             src=f"https://img.youtube.com/vi/{CP_GBI['youtubeId']}/maxres3.jpg"),  # the GBI van: the stat card sits over sky, not a face
+             src=f"https://img.youtube.com/vi/{CP_GBI['youtubeId']}/maxres1.jpg"),  # GBI's owner by the pool; the stat card sits at the bottom, clear of his face
     _bx_photo(CP_SILA, f"https://img.youtube.com/vi/{CP_SILA['youtubeId']}/maxres2.jpg", "$100M+", "revenue booked through Avoca this year"),
     _bx_quote(CP_SILA),
     _bx_photo(CP_GENZ, _cimg(CP_GENZ), "115", "jobs booked in month one", "bx-narrow"),
