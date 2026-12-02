@@ -418,7 +418,7 @@ CP_BX = "".join([
              src="assets/customers/gbi-tall.jpg?v=2"),  # GBI shot for the tall card
     _bx_photo(CP_SILA, "assets/customers/sila-cap.jpg", "$100M+", "revenue booked through Avoca this year"),
     _bx_quote(CP_SILA),
-    _bx_photo(CP_GENZ, "assets/customers/genzryan-still.jpg", "115", "jobs booked in month one", "bx-narrow"),
+    _bx_photo(CP_GENZ, "assets/customers/genzryan-still.jpg", "100%", "of incoming calls handled", "bx-narrow"),
 ])
 CP_LOGOS = [("l-granite.svg", "Granite Comfort"), ("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
             ("l-lodi.svg", "Lodi"), ("l-omnia.svg", "Omnia"), ("l-sila.svg", "Sila"), ("l-straightaway.svg", "Straightaway")]
