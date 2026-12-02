@@ -569,3 +569,12 @@ html.vx-lock { overflow: hidden; }
 .ch-list-dark::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(180deg, #000 0, #000 var(--veil, 0%), rgba(0,0,0,0) calc(var(--veil, 0%) + 35%)); }
 @media (max-width: 760px) { .hero.hero-slim { padding-bottom: 64px; } } /* match the 64px mobile nav bar (no lip under it) */
+
+/* content pages (customer story, blog post, changelog post): the reading column is centred on the window. On wide screens an empty
+   right column mirrors the sidebar, so the article's rails and text sit dead centre; narrower screens keep the sidebar + wide column. */
+@media (min-width: 1280px) {
+  .cms-story .cs-top > .cms-wrap { width: min(1600px, calc(100vw - 64px)); }
+  .cms-story .cs-layout { grid-template-columns: 260px minmax(0, 1fr) 260px; }
+  .cms-story .cs-layout::after { content: ""; }
+  .cms-story .cs-main { --cs-pad: clamp(40px, 4vw, 72px); }
+}
