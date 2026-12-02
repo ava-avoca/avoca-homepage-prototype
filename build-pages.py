@@ -385,7 +385,7 @@ CP_HFORM = _re.sub(r'(<form class="cta-form cta-step1".*?<button[^>]*>)[^<]*(</b
 CP_HFORM = CP_HFORM.replace('data-tone="navy"', 'data-tone="blue"')  # hero form buttons in brand blue
 CP_LOGOS = [("l-granite.svg", "Granite Comfort"), ("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
             ("l-lodi.svg", "Lodi"), ("l-omnia.svg", "Omnia"), ("l-sila.svg", "Sila"), ("l-straightaway.svg", "Straightaway")]
-chead = head.replace("</head>", '  <link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')
+chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap" />\n  <link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')
 ctail = f"""
 {cta}
 {footer}

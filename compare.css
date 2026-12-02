@@ -383,3 +383,11 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-sec .cp-h2 { margin-bottom: clamp(56px, 5vw, 80px); }
 .cp-why-head { margin-bottom: clamp(64px, 6vw, 96px); }
 .cp-why-head .cp-h2 { margin-bottom: 0; }
+/* story cards on the navy band: brand deep blue (--ombre-3). Same hue family as the navy but a step brighter and more
+   saturated, so the cards lift off the ground without adding a new colour; parchment text clears AA comfortably on it. */
+.cp-bs { background: var(--ombre-3); color: var(--cream); }
+.cp-bs-line, .cp-bs-stat small, .cp-bs-stat b { color: var(--cream); }
+.cp-bs-stat { border-top-color: color-mix(in srgb, var(--cream) 35%, transparent); }
+.cp-bs-logo { filter: brightness(0) invert(94%) sepia(6%) saturate(300%) hue-rotate(345deg); } /* logo in parchment */
+/* hero H1: Special Gothic condensed at SemiBold (the Condensed One face has a single weight, so use the variable family) */
+.cp-hero-top h1 { font-family: "Special Gothic", var(--font-display); font-stretch: condensed; font-weight: 600; }
