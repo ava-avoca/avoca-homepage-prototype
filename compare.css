@@ -444,3 +444,11 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-checks li.n { color: color-mix(in srgb, var(--navy) 45%, var(--cream)); }
 .cp-checks li.n span { text-decoration: line-through; text-decoration-thickness: 1px; }
 .cp-checks .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* platform cards in the navy band, under the customers */
+.cp-band-platform { margin-top: clamp(96px, 9vw, 140px); }
+.cp-band-platform .cp-h2 { color: var(--cream); margin-bottom: clamp(40px, 4vw, 56px); }
+.cp-band-platform .cp-cards { border-color: color-mix(in srgb, var(--cream) 16%, transparent); background: color-mix(in srgb, var(--cream) 4%, transparent); }
+.cp-band-platform .cp-card { color: var(--cream); border-color: color-mix(in srgb, var(--cream) 16%, transparent); background: transparent; }
+.cp-band-platform .cp-card span { color: color-mix(in srgb, var(--cream) 70%, transparent); }
+.cp-band-platform .cp-card svg { color: var(--ombre-1); }
+.cp-band-platform .cp-card:hover { background: color-mix(in srgb, var(--cream) 8%, transparent); }

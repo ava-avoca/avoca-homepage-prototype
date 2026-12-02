@@ -488,11 +488,6 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
         <div class="cp-rows">{"".join(f'<article class="cp-row"><div class="cp-row-txt">{f'<span class="cp-n cp-prod">{CP_PICON.get(r["product"], "")}{_h.escape(r["product"])}</span>' if r.get("product") else f'<span class="cp-n">0{i}</span>'}<h3>{_h.escape(r["title"])}</h3><p>{_t(r["body"])}</p></div><div class="cp-visual{' cp-has-mo' if CP_MOMENT.get(r.get("product")) else ''}" role="img" aria-label="{_h.escape(r["visual"])}"{f' data-moment="{CP_MOMENT[r["product"]]}" data-label="{_h.escape(r["product"])}"' if CP_MOMENT.get(r.get("product")) else ''}><span>Placeholder</span></div></article>' for i, r in enumerate(c['why']['rows'], 1))}</div>
       </div>
     </section>
-    <section class="cp-sec bp" data-frame="on">
-      {FRAME}
-      <div class="cms-wrap"><h2 class="cp-h2">{_h.escape(c['platform']['title'])}</h2>
-        <div class="cp-cards">{"".join(f'<a class="cp-card" href="{x["href"]}"><b>{_h.escape(x["title"])}</b><span>{_h.escape(x["body"])}</span>{ARW}</a>' for x in c['platform']['cards'])}</div></div>
-    </section>
     <section class="ch-early cp-answer-film" aria-label="{_h.escape(c['shortAnswer']['title'])}">
       <video muted loop playsinline preload="none" data-hls="https://stream.mux.com/3yc3sJt01zvU3fjuxkWrO4lT1Guec1LGyCm01hWv00eikk.m3u8" poster="https://image.mux.com/3yc3sJt01zvU3fjuxkWrO4lT1Guec1LGyCm01hWv00eikk/thumbnail.webp?width=1920&time=4" aria-hidden="true"></video>
       <div class="ch-early-scrim" aria-hidden="true"></div>
@@ -502,6 +497,8 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
       <div class="cms-wrap">
         <h2 class="cp-band-h" id="cpBandH">The AI partner for 1,000+ businesses <span>of every size and trade.</span></h2>
         <div class="cp-bento cp-bx">{CP_BX}</div>
+        <div class="cp-band-platform"><h2 class="cp-h2">{_h.escape(c['platform']['title'])}</h2>
+        <div class="cp-cards">{"".join(f'<a class="cp-card" href="{x["href"]}"><b>{_h.escape(x["title"])}</b><span>{_h.escape(x["body"])}</span>{ARW}</a>' for x in c['platform']['cards'])}</div></div>
       <div class="cp-faq-in cp-band-faq">
           <div><h2 class="cp-h2">Frequently asked questions</h2>
             {f'<nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p>{"".join(f"<a href=\"{u}\">{_h.escape(l)}{ARW}</a>" for l, u in c["related"])}</nav>' if c.get("related") else ""}</div>
