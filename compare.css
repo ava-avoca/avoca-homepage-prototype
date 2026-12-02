@@ -564,3 +564,8 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
   .cp-hero.bp { padding-bottom: 32px; }
 }
 @media (max-width: 760px) { .cp-band .cp-band-h { display: none; } .cp-band { --ov: 0px; padding-top: 32px; } } /* no overlap heading on phones: the cards start under the film */
+/* GBI tall card: photo on top, a clean parchment panel underneath, edge to edge (no floating card, no shadow) */
+.cp-bx > .bx-tall { display: flex !important; flex-direction: column; background: var(--cream-2); }
+.cp-bx > .bx-tall > img { position: static; flex: 1 1 auto; min-height: 0; height: auto; width: 100%; }
+.cp-bx > .bx-tall .bx-float { position: static; inset: auto; box-shadow: none; flex: none; padding: clamp(24px, 2.4vw, 32px); background: var(--cream-2); }
+@media (max-width: 760px) { .cp-bx > .bx-tall > img { position: static; height: 300px; flex: none; } .cp-bx > .bx-tall { min-height: 0; } .cp-bx > .bx-tall .bx-float { padding: 24px; } }
