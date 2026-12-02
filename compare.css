@@ -625,3 +625,4 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-hero-card .cta-step2 .cta-f { margin-top: 0; transition: margin-top .32s cubic-bezier(.22,1,.36,1), outline-color .3s cubic-bezier(.22,1,.36,1); }
 .cp-hero-card .cta-step2 .cta-f:focus-within:not(:first-child), .cp-hero-card .cta-step2 .cta-f.dd.open:not(:first-child) { margin-top: 8px; }
 .cp-hero-card .cta-step2 { gap: 8px; }
+.cp-hero-card .cta-email { height: 60px !important; } @media (max-width: 760px) { .cp-hero-card .cta-email { height: 56px !important; } } /* email matches the other fields */
