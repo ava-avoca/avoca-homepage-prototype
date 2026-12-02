@@ -209,3 +209,27 @@ button.cl-watch:focus-visible { outline: 2px solid var(--blue); outline-offset: 
   .cl-latest, .cl-latest:has(+ .cl-stats[hidden]:not(.ed-hidden)) { padding-bottom: 80px; }
   .cl-list { padding-bottom: 96px; }
 }
+
+/* ---------- list -> post links: the whole row / latest card opens the update ---------- */
+.cl-row, .cl-latest-in { position: relative; }
+.cl-go { color: inherit; text-decoration: none; }
+.cl-go::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.cl-row:hover .cl-go, .cl-latest-in:hover .cl-go { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.cl-go:focus-visible { outline: none; } .cl-go:focus-visible::after { outline: 2px solid var(--blue); outline-offset: 4px; }
+.cl-row .cl-thumb img { transition: scale .7s var(--ease-out); } .cl-row:hover .cl-thumb img { scale: 1.02; }
+.cl-media .cl-play, .cl-watch { position: relative; z-index: 2; }
+
+/* ---------- post page (changelog-post.html): the blog post layout, plus video, tip and tree bits ---------- */
+.changelog-post .bp-meta dd .cl-tags i { height: 24px; }
+.changelog-post .bp-meta .cl-tree { margin-top: 2px; font-size: 14px; }
+.cl-vid { position: relative; display: block; background: var(--navy); }
+.cl-vid img, .cl-vid video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.cl-vid .cl-play { position: absolute; left: 20px; bottom: 20px; }
+.cl-vid:has(figcaption) .cl-play { bottom: calc(20px + 2.4em); }
+.changelog-post .bp-lead .cl-thumb { aspect-ratio: 16 / 9; }
+.changelog-post .cs-body figure.bp-fig img { width: 100%; height: auto; border: 1px solid var(--rule); }
+.changelog-post .cs-body figcaption { margin-top: 10px; font-size: 14px; color: var(--text-muted); }
+.cl-tip { margin: 40px 0; padding: 24px 28px; background: color-mix(in srgb, var(--blue) 7%, var(--cream)); border-left: 3px solid var(--blue); }
+.cl-tip b { display: block; margin-bottom: 6px; font-weight: 600; color: var(--navy); }
+.cl-tip p { margin: 0 !important; }
+.changelog-post .bl-card-img .cl-thumb { position: absolute; inset: 0; }

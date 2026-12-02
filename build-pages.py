@@ -602,7 +602,7 @@ ARR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"
 L0, rest = CL["entries"][0], CL["entries"][1:]
 rows = "\n".join(f"""        <article class="cl-row" data-type="{e["type"].lower()}"{" hidden data-more" if k >= 10 else ""}>
           <div class="cl-row-side"><time datetime="{e["date"]}">{_cldate(e["date"])}</time>{_cltree(e)}</div>
-          <div class="cl-row-txt">{_cltags(e)}<h3>{_h.escape(e["title"])}</h3>{f'<p class="cl-desc">{_h.escape(e["desc"])}</p>' if e.get("desc") else ""}</div>
+          <div class="cl-row-txt">{_cltags(e)}<h3><a class="cl-go" href="changelog-post.html?slug={_h.escape(e["slug"])}">{_h.escape(e["title"])}</a></h3>{f'<p class="cl-desc">{_h.escape(e["desc"])}</p>' if e.get("desc") else ""}</div>
           {_climg(e, 1200)}
         </article>""" for k, e in enumerate(rest))
 _types = [t for t in ["Feature", "Improvement", "Fix", "Webinar", "Update"] if any(e["type"] == t for e in CL["entries"])]
@@ -652,7 +652,7 @@ cl_page = bhead.replace("{TITLE}", "What's New | Avoca").replace("</head>", '  <
       <div class="cms-wrap cl-latest-in">
         <div class="cl-media"{_vid}>{_climg(L0, 1600, True)}{_play}</div>
         <div class="cl-latest-txt">
-          <h2>{_h.escape(L0["title"])}</h2>
+          <h2><a class="cl-go" href="changelog-post.html?slug={_h.escape(L0["slug"])}">{_h.escape(L0["title"])}</a></h2>
           {f'<p class="cl-desc">{_h.escape(L0["desc"])}</p>' if L0.get("desc") else ""}
           {_clpath(L0)}
           {_watch}
@@ -776,3 +776,17 @@ ig_page = bhead.replace("{TITLE}", "Integrations | Avoca").replace("</head>", ' 
 """ + btail.replace("</body>", '  <script src="edit.js?v={V}"></script>\n</body>')
 open("integrations.html", "w").write(ig_page.replace("{V}", V))
 print("built integrations.html")
+
+
+# ---------------- Changelog post (changelog-post.html?slug=…): the blog post page's UX (sticky contents ruler, subscribe, article type,
+# "related" cards with switch-off tags), filled from data/changelog-posts.js (bodies) + the list entries embedded below. ----------------
+clp = blog_post.replace("<title>Article | Avoca</title>", "<title>What's New | Avoca</title>")
+clp = clp.replace('class="cms-story blog-post" id="blogPost"', 'class="cms-story blog-post changelog-post" id="clPost"')
+clp = clp.replace('          <section class="bp-authors" id="bpAuthors" aria-label="Written by"></section>\n', "")
+clp = clp.replace('<h2 class="ch-h2">Related articles</h2>', '<h2 class="ch-h2">More updates</h2>').replace("The latest from the newsroom.", "The latest updates.")
+clp = clp.replace('  <script src="data/blog.js?v={V}"></script>\n  <script src="customers.js?v={V}"></script>\n  <script src="blog.js?v={V}"></script>\n',
+                  '  <script id="clEntries" type="application/json">' + _j.dumps(CL["entries"]).replace("</", "<\\/") + '</script>\n  <script src="data/changelog-posts.js?v={V}"></script>\n  <script src="customers.js?v={V}"></script>\n  <script src="changelog-post.js?v={V}"></script>\n')
+clp = clp.replace("</head>", '  <link rel="stylesheet" href="changelog.css?v={V}" />\n</head>', 1)
+assert 'id="clPost"' in clp and "changelog-post.js" in clp
+open("changelog-post.html", "w").write(clp.replace("{V}", V))
+print("built changelog-post.html")
