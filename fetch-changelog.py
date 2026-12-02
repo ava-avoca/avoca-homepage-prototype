@@ -39,8 +39,10 @@ for e in res["entries"]:
     entries.append(o)
 
 P = res.get("page") or {}
-data = {"hero": {"eyebrow": P.get("heroEyebrow") or "Avoca changelog", "title": P.get("heroTitle") or "What's new"}, "entries": entries}
+try: prev = json.load(open("data/changelog.json"))
+except (FileNotFoundError, ValueError): prev = {}
+data = {"hero": {"eyebrow": P.get("heroEyebrow") or "Avoca changelog", "title": P.get("heroTitle") or "What's new"}, "stats": prev.get("stats", []), "entries": entries}
 with open("data/changelog.json", "w") as f:
-    f.write('{\n  "hero": ' + json.dumps(data["hero"], ensure_ascii=False) + ',\n  "entries": [\n'
+    f.write('{\n  "hero": ' + json.dumps(data["hero"], ensure_ascii=False) + ',\n  "stats": [\n' + ",\n".join("    " + json.dumps(x, ensure_ascii=False) for x in data["stats"]) + '\n  ],\n  "entries": [\n'
             + ",\n".join("    " + json.dumps(e, ensure_ascii=False) for e in entries) + "\n  ]\n}\n")
 print(f"data/changelog.json: {len(entries)} entries, {sum(1 for e in entries if e['image'])} with media")

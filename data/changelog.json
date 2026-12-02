@@ -1,5 +1,10 @@
 {
   "hero": {"eyebrow": "Avoca changelog", "title": "What's New"},
+  "stats": [
+    {"tag": "Ship", "num": "TBC", "label": "commits pushed in the past month", "note": "TBC: commit count from engineering"},
+    {"tag": "Launch", "num": "auto", "label": "launches in the past year", "note": "auto"},
+    {"tag": "Answer", "num": "TBC", "label": "questions answered", "note": "TBC: questions answered, and where it's counted"}
+  ],
   "entries": [
     {"slug": "custom-capacity-booking-windows", "date": "2026-11-19", "title": "Custom Capacity: Book Jobs That Fit Your Board", "type": "Feature", "image": "https://cdn.sanity.io/images/neepyjvo/production/bf1e911f1361894fe519b2830b31b85edefd952d-3840x2160.jpg", "desc": "Now Custom Capacity can see your dispatch board, so Avoca only books the jobs your team can actually take."},
     {"slug": "meet-alex-v3-voice", "date": "2026-11-12", "title": "Meet Alex, our newest V3 voice", "type": "Feature", "image": "https://image.mux.com/EcmJKERwt7KDhA99W8JFDAhHfu68Rk29Xgag4FvUBss/thumbnail.webp?time=1", "video": "EcmJKERwt7KDhA99W8JFDAhHfu68Rk29Xgag4FvUBss", "desc": "We benchmark our AI against the CSRs at every shop we work with, and great CSRs are still the bar."},

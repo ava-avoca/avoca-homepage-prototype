@@ -130,3 +130,38 @@ button.cl-watch:focus-visible { outline: 2px solid var(--blue); outline-offset: 
    (rails sit at --fw, content at .cms-wrap = min(1350px, --fw - 138px), so the side gap is 69px; the bar's own 16px top padding counts toward it) */
 .cl-list { padding-top: calc(69px - 17px); } /* 16px bar padding + the 1px rail line */
 @media (max-width: 900px) { .cl-list { padding-top: 8px; } }
+
+/* ---------- by the numbers: brand blue band, three flat cream cards (after the reference's stat cards, in our system:
+   square corners, Special Gothic Expanded numbers, navy sparkline, no glow). Unknown figures show as skeletons. ---------- */
+.cl-stats { background: var(--blue); padding: 72px 0; }
+.cl-stats-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cl-stat { display: flex; flex-direction: column; gap: 24px; padding: 32px; background: var(--cream-2); color: var(--navy); }
+.cl-stat-brand { display: flex; align-items: center; gap: 10px; margin: 0; }
+.cl-stat-brand img { filter: brightness(0) saturate(100%) invert(10%) sepia(40%) saturate(3000%) hue-rotate(215deg) brightness(.9); }
+.cl-stat-brand span { padding: 5px 9px; font-size: 12px; line-height: 1; background: var(--navy); color: var(--cream); }
+.cl-stat-top { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 20px; }
+.cl-num { display: block; font-family: var(--font-num); font-weight: 400; font-size: clamp(56px, 5vw, 84px); line-height: .9; letter-spacing: -.01em; }
+.cl-stat-label { display: block; margin-top: 10px; font-size: 16px; }
+.cl-spark { width: 100%; height: 72px; align-self: end; }
+.cl-spark polygon { fill: color-mix(in srgb, var(--blue) 12%, transparent); }
+.cl-spark polyline { fill: none; stroke: var(--blue); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.cl-minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; padding-top: 20px; border-top: 1px solid var(--rule); }
+.cl-minis dt { font-size: 13px; color: var(--text-muted); }
+.cl-minis dd { margin: 6px 0 0; font-family: var(--font-num); font-size: 24px; line-height: 1; }
+.cl-stat-note { display: flex; align-items: center; gap: 10px; margin: auto 0 0; font-size: 14px; }
+.cl-stat-note i { width: 7px; height: 7px; flex: none; background: var(--blue); }
+.cl-stat-note.cl-tbc { color: var(--text-faint); }
+.cl-stat-note.cl-tbc i { background: var(--earth-taupe); }
+/* skeletons for figures we don't have yet */
+.cl-skel { position: relative; overflow: hidden; display: block; background: color-mix(in srgb, var(--navy) 8%, var(--cream)); }
+.cl-skel::after { content: ""; position: absolute; inset: 0; translate: -100% 0; background: linear-gradient(90deg, transparent, color-mix(in srgb, #fff 55%, transparent), transparent); animation: clSkel 2.4s ease-in-out infinite; }
+.cl-num.cl-skel { width: 132px; height: clamp(50px, 4.5vw, 76px); }
+.cl-spark.cl-skel { height: 56px; }
+.cl-skel-t { width: 64px; height: 11px; } .cl-skel-n { width: 32px; height: 20px; }
+@media (prefers-reduced-motion: reduce) { .cl-skel::after { display: none; } }
+@media (max-width: 1100px) { .cl-stats-in { grid-template-columns: 1fr; } .cl-stat-top { grid-template-columns: auto minmax(0, 260px); justify-content: space-between; } }
+@media (max-width: 760px) { .cl-stats { padding: 40px 0; } .cl-stat { padding: 24px; } .cl-stat-top { grid-template-columns: 1fr; } }
+.cl-stat-top { grid-template-columns: minmax(0, 1fr) 44%; }
+.cl-skel-l { width: 180px; height: 12px; }
+@media (max-width: 1100px) { .cl-stat-top { grid-template-columns: minmax(0, 1fr) 44%; } }
+@media (max-width: 760px) { .cl-stat-top { grid-template-columns: 1fr; } }

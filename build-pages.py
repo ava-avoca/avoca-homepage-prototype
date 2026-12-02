@@ -606,6 +606,43 @@ chips = '<button type="button" class="cl-chip" data-f="all" aria-pressed="true">
 _vid = f' data-video="{_h.escape(L0["video"])}"' if L0.get("video") else ""
 _play = f'<button type="button" class="cl-play" aria-label="Play the update">{PLAY}</button>' if L0.get("video") else ""
 _watch = f'<button type="button" class="cl-watch">Watch the update{ARR}</button>' if L0.get("video") else ""
+# ---- brand blue stats band: three flat cards (big number, label, sparkline, three small figures, a status line).
+# "auto" numbers are counted from the changelog itself (past 365 days); "TBC" numbers render as skeletons until we have the real figure.
+_today = _dt.date.today(); _yr = [e for e in CL["entries"] if _dt.date.fromisoformat(e["date"]) >= _today - _dt.timedelta(days=365)]
+def _spark(vals):
+    if not vals or max(vals) == 0: return '<div class="cl-spark cl-skel" aria-hidden="true"></div>'
+    w, h, m = 220, 72, max(vals); pts = [(i * w / (len(vals) - 1), h - 4 - (v / m) * (h - 12)) for i, v in enumerate(vals)]
+    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    return f'<svg class="cl-spark" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,{h} {line} {w},{h}" /><polyline points="{line}" /></svg>'
+def _stat(x):
+    tbc = x["num"] == "TBC"
+    if x["num"] == "auto":
+        feats = [e for e in _yr if e["type"] == "Feature"]; num = str(len(feats))
+        months = [(_today.year * 12 + _today.month - 1 - k) for k in range(11, -1, -1)]
+        series, acc = [], 0
+        for mo in months: acc += sum(1 for e in feats if (lambda d: d.year * 12 + d.month - 1)(_dt.date.fromisoformat(e["date"])) == mo); series.append(acc)
+        minis = [("Features", len(feats)), ("Improvements", sum(e["type"] == "Improvement" for e in _yr)), ("Webinars", sum(e["type"] == "Webinar" for e in _yr))]
+        note = f'Latest: {CL["entries"][0]["title"].split(":")[0]}'
+        spark = _spark(series)
+    else:
+        num = x["num"]; minis = None; note = x.get("note", ""); spark = _spark([])
+    numh = '<b class="cl-num cl-skel" aria-label="Number coming soon"></b>' if tbc else f'<b class="cl-num">{_h.escape(num)}</b>'
+    mini = ("".join(f'<div><dt>{_h.escape(k)}</dt><dd>{v}</dd></div>' for k, v in minis) if minis
+            else "".join('<div><dt><i class="cl-skel cl-skel-t"></i></dt><dd><i class="cl-skel cl-skel-n"></i></dd></div>' for _ in range(3)))
+    # TBC notes are internal reminders (kept in the data file for ?edit), never shown on the page: a skeleton line stands in
+    noteh = '<p class="cl-stat-note cl-tbc"><i></i><span class="cl-skel cl-skel-l"></span></p>' if note.startswith("TBC") else f'<p class="cl-stat-note"><i></i>{_h.escape(note)}</p>'
+    return f'''<article class="cl-stat">
+            <p class="cl-stat-brand"><img src="assets/logo-wordmark.svg" width="66" height="13" alt="Avoca"><span>{_h.escape(x["tag"])}</span></p>
+            <div class="cl-stat-top"><div>{numh}<span class="cl-stat-label">{_h.escape(x["label"])}</span></div>{spark}</div>
+            <dl class="cl-minis">{mini}</dl>
+            {noteh}
+          </article>'''
+_stats = ("""    <section class="cl-stats" aria-label="Avoca by the numbers">
+      <div class="cms-wrap cl-stats-in">
+          """ + "\n          ".join(_stat(x) for x in CL.get("stats", [])) + """
+      </div>
+    </section>
+""") if CL.get("stats") else ""
 H = CL["hero"]
 cl_page = bhead.replace("{TITLE}", "What's New | Avoca").replace("</head>", '  <link rel="stylesheet" href="changelog.css?v={V}" />\n  <meta name="avoca-copy" content="data/changelog.json" />\n</head>') + "\n" + top + f"""
   <main class="changelog">
@@ -626,7 +663,7 @@ cl_page = bhead.replace("{TITLE}", "What's New | Avoca").replace("</head>", '  <
         </div>
       </div>
     </section>
-    <section class="cl-list bp" data-frame="on">
+{_stats}    <section class="cl-list bp" data-frame="on">
       {FRAME}
       <div class="cms-wrap">
         <div class="cl-bar">
