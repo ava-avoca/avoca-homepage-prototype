@@ -1,9 +1,7 @@
 {
   "hero": {
     "eyebrow": "Avoca changelog",
-    "title": "What's new",
-    "lede": "New features, fixes and improvements as they roll out.",
-    "button": "See latest"
+    "title": "What's new"
   },
   "entries": [
     {"date": "2026-11-05", "title": "Tasks and Your Inbox: Know What to Do Next", "type": "Feature", "area": "Platform", "path": "Channels > Tasks", "link": "Watch the update"},

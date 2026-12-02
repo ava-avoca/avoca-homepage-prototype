@@ -602,11 +602,9 @@ chips = '<button type="button" class="cl-chip" data-f="all" aria-pressed="true">
 H = CL["hero"]
 cl_page = bhead.replace("{TITLE}", "What's New | Avoca").replace("</head>", '  <link rel="stylesheet" href="changelog.css?v={V}" />\n  <meta name="avoca-copy" content="data/changelog.json" />\n</head>') + "\n" + top + f"""
   <main class="changelog">
-    <section class="cl-hero bp" data-frame="on">
-      {FRAME}
+    <section class="cl-hero">
       <div class="cms-wrap cl-hero-in">
         <div><p class="cl-eyebrow">{_h.escape(H["eyebrow"])}</p><h1>{_h.escape(H["title"])}</h1></div>
-        <div class="cl-hero-side"><p>{_h.escape(H["lede"])}</p><a class="btn" data-variant="shift" data-tone="navy" data-size="sm" href="#latest">{_h.escape(H["button"])}{ARR_D}</a></div>
       </div>
     </section>
     <section class="cl-latest bp" id="latest" data-frame="on">
