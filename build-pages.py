@@ -614,8 +614,7 @@ cl_page = bhead.replace("{TITLE}", "What's New | Avoca").replace("</head>", '  <
         <div><p class="cl-eyebrow">{_h.escape(H["eyebrow"])}</p><h1>{_h.escape(H["title"])}</h1></div>
       </div>
     </section>
-    <section class="cl-latest bp" id="latest" data-frame="on">
-      {FRAME}
+    <section class="cl-latest" id="latest">
       <div class="cms-wrap cl-latest-in">
         <div class="cl-media"{_vid}>{_climg(L0, 1600, True)}{_play}</div>
         <div class="cl-latest-txt">

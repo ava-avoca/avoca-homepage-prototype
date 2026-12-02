@@ -92,3 +92,9 @@ button.cl-watch:focus-visible { outline: 2px solid var(--blue); outline-offset: 
 .cl-sq[data-type="update"], .cl-sq[data-type="fix"] { background: var(--earth-taupe); }
 .cl-tags .cl-type[data-type="webinar"] { color: var(--blue); border-color: var(--blue); }
 .cl-tags .cl-type[data-type="update"], .cl-tags .cl-type[data-type="fix"] { color: var(--text-muted); border-color: color-mix(in srgb, var(--navy) 40%, transparent); }
+
+/* the latest update sits straight under the H1: no divider or rails between them (rails start at the list) */
+.cl-hero { border-bottom: 0; padding-bottom: 64px; }
+.cl-latest { padding: 0 0 112px; }
+@media (max-width: 900px) { .cl-hero { padding-bottom: 40px; } .cl-latest { padding-bottom: 64px; } }
+.cl-list { border-top: 1px solid var(--rule); } /* the rails start here, so they start on a line */
