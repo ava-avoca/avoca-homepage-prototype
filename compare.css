@@ -345,3 +345,10 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
   .cp-table thead tr > :nth-child(2), .cp-table thead tr > :nth-child(3) { width: calc(25cqw + 6px); }
   .cp-table thead th, .cp-table tbody th, .cp-table td { padding-left: 24px; padding-right: 24px; }
 }
+/* step 2 in the hero: one column of questions; the card grows downward from step 1's spot and the hero grows with it */
+.cp-hero-card .cta-step2 .cta-fields { grid-template-columns: 1fr; }
+.cp-hero-card .cta-step2 .cta-f.cta-wide { grid-column: auto; }
+@media (min-width: 901px) {
+  .cp-hero-top .cp-hero-slot .cp-hero-card { top: 0; bottom: auto; }
+  .cp-hero-top { transition: margin-bottom .45s cubic-bezier(.16,1,.3,1); }
+}

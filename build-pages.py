@@ -478,6 +478,11 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
   </main>
   <script type="application/ld+json">{_j.dumps(faq_ld)}</script>
   <script>
+    // hero form: when step 2 opens the card runs past the hero row; push the content below down by the overflow
+    (() => {{ const card = document.querySelector(".cp-hero-card"), top = document.querySelector(".cp-hero-top"); if (!card || !top) return;
+      const fit = () => {{ top.style.marginBottom = ""; const over = card.getBoundingClientRect().bottom - top.getBoundingClientRect().bottom;
+        top.style.marginBottom = over > 0 && innerWidth > 900 ? over + "px" : ""; }};
+      new ResizeObserver(fit).observe(card); addEventListener("resize", fit); }})();
     // competitor switcher (Framer's breadcrumb dropdown): hover (or click/tap, Enter) to open; Esc, outside click or picking closes; arrows move focus
     (() => {{ const b = document.querySelector(".cp-pick-btn"), m = document.getElementById("cpMenu"); if (!b) return;
       const links = () => [...m.querySelectorAll("a")];

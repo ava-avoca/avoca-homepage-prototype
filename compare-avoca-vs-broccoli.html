@@ -249,7 +249,7 @@
         <p class="cta-done" hidden>Thanks, we’ll be in touch shortly.</p>
 </div></div></div>
         </div>
-        <div class="cp-hero-visual cp-visual" role="img" aria-label="Product UI: Avoca dashboard"><span>Product UI: Avoca dashboard</span></div>
+        <div class="cp-hero-visual cp-visual" role="img" aria-label="Product / Appealing Avoca Interface"><span>Product / Appealing Avoca Interface</span></div>
         <div class="cp-logos" aria-label="Operators running on Avoca"><div class="v3-logo-track"><div class="v3-logo-run"><img src="assets/l-granite.svg" alt="Granite Comfort"><img src="assets/l-windownation.svg" alt="Window Nation"><img src="assets/l-genzryan.svg" alt="Genz-Ryan"><img src="assets/l-shipley.svg" alt="Shipley"><img src="assets/l-lodi.svg" alt="Lodi"><img src="assets/l-omnia.svg" alt="Omnia"><img src="assets/l-sila.svg" alt="Sila"><img src="assets/l-straightaway.svg" alt="Straightaway"></div><div class="v3-logo-run" aria-hidden="true"><img src="assets/l-granite.svg" alt=""><img src="assets/l-windownation.svg" alt=""><img src="assets/l-genzryan.svg" alt=""><img src="assets/l-shipley.svg" alt=""><img src="assets/l-lodi.svg" alt=""><img src="assets/l-omnia.svg" alt=""><img src="assets/l-sila.svg" alt=""><img src="assets/l-straightaway.svg" alt=""></div></div></div>
       </div>
     </section>
@@ -305,6 +305,11 @@
   </main>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Avoca better than Broccoli?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how you want to run it. Broccoli is self-serve and quick to launch. Avoca suits growing shops that want a team to set the AI up with them and keep it tuned."}}, {"@type": "Question", "name": "Can we change the AI ourselves?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Change greetings and fee timing in the dashboard under Agent settings. You can also ask Avo, which makes the change once you approve it."}}, {"@type": "Question", "name": "Does Avoca book directly into ServiceTitan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Avoca is a ServiceTitan certified app with real-time, two-way booking, so the job is on the board when the call ends."}}, {"@type": "Question", "name": "What happens when the AI can't handle a call?", "acceptedAnswer": {"@type": "Answer", "text": "A person steps in. Avoca's human-in-the-loop backup takes over calls that need one, so callers aren't left at a dead end."}}]}</script>
   <script>
+    // hero form: when step 2 opens the card runs past the hero row; push the content below down by the overflow
+    (() => { const card = document.querySelector(".cp-hero-card"), top = document.querySelector(".cp-hero-top"); if (!card || !top) return;
+      const fit = () => { top.style.marginBottom = ""; const over = card.getBoundingClientRect().bottom - top.getBoundingClientRect().bottom;
+        top.style.marginBottom = over > 0 && innerWidth > 900 ? over + "px" : ""; };
+      new ResizeObserver(fit).observe(card); addEventListener("resize", fit); })();
     // competitor switcher (Framer's breadcrumb dropdown): hover (or click/tap, Enter) to open; Esc, outside click or picking closes; arrows move focus
     (() => { const b = document.querySelector(".cp-pick-btn"), m = document.getElementById("cpMenu"); if (!b) return;
       const links = () => [...m.querySelectorAll("a")];
