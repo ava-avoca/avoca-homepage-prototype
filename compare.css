@@ -377,3 +377,4 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-why-head.no-lede { flex-direction: column; align-items: center; justify-content: center; gap: 24px; text-align: center; }
 .cp-why-head.no-lede .cp-h2 { max-width: 760px; }
 .cp-why-head.no-lede { display: block; text-align: center; } .cp-why-head.no-lede .cp-h2 { margin: 0 auto; max-width: 760px; }
+.cp-hero.bp[data-frame="off"] { border-bottom-color: var(--rule); } /* the frame opens with a divider under the hero */
