@@ -589,6 +589,10 @@ CL = _j.load(open("data/changelog.json"))
 def _cldate(d): return _dt.date.fromisoformat(d).strftime("%b %-d, %Y")
 def _cltags(e): return f'<span class="cl-tags"><i class="cl-type" data-type="{e["type"].lower()}">{_h.escape(e["type"])}</i>' + (f'<i>{_h.escape(e["area"])}</i>' if e.get("area") else "") + "</span>"
 def _clpath(e): return f'<p class="cl-path">{_h.escape(e["path"])}</p>' if e.get("path") else ""
+def _cltree(e):  # "Settings > Team Notifications" as a small directory tree: each level steps in under the last, joined by an elbow line
+    if not e.get("path"): return ""
+    parts = [x.strip() for x in e["path"].split(">") if x.strip()]
+    return '<ol class="cl-tree" aria-label="Where to find it">' + "".join(f'<li style="--l:{i}">{_h.escape(x)}</li>' for i, x in enumerate(parts)) + "</ol>"
 def _climg(e, w, eager=False):
     if not e.get("image"): return '<div class="cl-thumb" aria-hidden="true"></div>'
     u = e["image"]; u += ("&" if "?" in u else "?") + (f"width={w}" if "image.mux.com" in u else f"w={w}&auto=format")
@@ -597,9 +601,9 @@ PLAY = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" 
 ARR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 L0, rest = CL["entries"][0], CL["entries"][1:]
 rows = "\n".join(f"""        <article class="cl-row" data-type="{e["type"].lower()}"{" hidden data-more" if k >= 10 else ""}>
-          <time datetime="{e["date"]}">{_cldate(e["date"])}</time>
-          <div class="cl-row-txt">{_cltags(e)}<h3>{_h.escape(e["title"])}</h3>{_clpath(e)}</div>
-          {_climg(e, 800)}
+          <div class="cl-row-side"><time datetime="{e["date"]}">{_cldate(e["date"])}</time>{_cltree(e)}</div>
+          <div class="cl-row-txt">{_cltags(e)}<h3>{_h.escape(e["title"])}</h3>{f'<p class="cl-desc">{_h.escape(e["desc"])}</p>' if e.get("desc") else ""}</div>
+          {_climg(e, 1200)}
         </article>""" for k, e in enumerate(rest))
 _types = [t for t in ["Feature", "Improvement", "Fix", "Webinar", "Update"] if any(e["type"] == t for e in CL["entries"])]
 chips = '<button type="button" class="cl-chip" data-f="all" aria-pressed="true">All</button>' + "".join(f'<button type="button" class="cl-chip" data-f="{t.lower()}" aria-pressed="false"><i class="cl-sq" data-type="{t.lower()}"></i>{t}</button>' for t in _types)
@@ -630,7 +634,7 @@ def _stat(x):
             <dl class="cl-minis">{mini}</dl>
             <p class="cl-stat-note"><i></i>{_h.escape(note)}</p>
           </article>'''
-_stats = ("""    <section class="cl-stats" aria-label="Avoca by the numbers">
+_stats = ("""    <section class="cl-stats" aria-label="Avoca by the numbers" hidden data-hidden="Waiting on real figures">
       <div class="cms-wrap cl-stats-in">
           """ + "\n          ".join(_stat(x) for x in CL.get("stats", [])) + """
       </div>

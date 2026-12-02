@@ -173,3 +173,24 @@ button.cl-watch:focus-visible { outline: 2px solid var(--blue); outline-offset: 
 .cl-stat { gap: 28px; }
 .cl-latest { padding-bottom: 64px; }
 @media (max-width: 760px) { .cl-stats { background: linear-gradient(to bottom, transparent 0 80px, var(--blue) 80px); padding-bottom: 40px; } }
+
+/* list rows v3: the image is the hero of each card; date + "where to find it" tree on the left, under a divider; title + description in the middle */
+.cl-row { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: stretch; padding: 24px; }
+.cl-row-side { grid-column: 1 / span 2; display: flex; flex-direction: column; gap: 16px; }
+.cl-row-side time { font-size: 14px; line-height: 26px; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+.cl-row-txt { grid-column: 3 / span 4; padding: 0 8px 0 0; }
+.cl-row-txt .cl-desc { font-size: 16px; max-width: 46ch; }
+.cl-row .cl-thumb { grid-column: 7 / span 6; aspect-ratio: 16 / 9; align-self: start; }
+.cl-tree { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.3; color: var(--text-muted); }
+.cl-tree li { position: relative; padding-left: calc(var(--l) * 16px); }
+.cl-tree li:first-child { color: var(--navy); }
+.cl-tree li + li::before { content: ""; position: absolute; left: calc((var(--l) - 1) * 16px + 4px); top: -6px; width: 8px; height: 13px; border-left: 1px solid color-mix(in srgb, var(--navy) 35%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--navy) 35%, transparent); }
+.cl-tree li + li { padding-left: calc(var(--l) * 16px + 2px); }
+@media (max-width: 900px) {
+  .cl-row { grid-template-columns: 1fr; row-gap: 16px; }
+  .cl-row-side, .cl-row-txt, .cl-row .cl-thumb { grid-column: 1 / -1; }
+  .cl-row .cl-thumb { order: -1; }
+  .cl-row-side { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 12px 24px; }
+  .cl-row-side time { padding-bottom: 0; border-bottom: 0; }
+}
+.cl-stats[hidden]:not(.ed-hidden) { display: none; } .cl-latest:has(+ .cl-stats[hidden]:not(.ed-hidden)) { padding-bottom: 96px; }
