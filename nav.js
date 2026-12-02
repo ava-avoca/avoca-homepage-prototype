@@ -227,3 +227,7 @@
   ink.classList.add("brand-ink"); ink.setAttribute("aria-hidden", "true");
   set.after(ink);
 })();
+
+/* smooth scrolling (in-page links) switches on only after the page has loaded and restored its scroll position,
+   so a refresh lands where you were instead of animating there */
+addEventListener("load", () => setTimeout(() => document.documentElement.classList.add("scroll-ready"), 300));

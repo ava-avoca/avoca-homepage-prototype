@@ -43,7 +43,7 @@ tail = f'''
 {cta}
 {footer}
   <script src="btn.js?v=1"></script>
-  <script src="nav.js?v=1794969010"></script>
+  <script src="nav.js?v=1794969011"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="data/customers.js?v={{V}}"></script>
   <script src="customers.js?v={{V}}"></script>
@@ -62,7 +62,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "81"
+V = "82"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -200,7 +200,7 @@ thead = head.replace("</head>", '  <link rel="stylesheet" href="talk.css?v={V}" 
 ttail = f"""
 {footer}
   <script src="btn.js?v=1"></script>
-  <script src="nav.js?v=1794969010"></script>
+  <script src="nav.js?v=1794969011"></script>
   <script src="data/talk.js?v={{V}}"></script>
   <script src="talk.js?v={{V}}"></script>
   <script src="stripes.js"></script>
@@ -418,7 +418,7 @@ CP_BX = "".join([
              src="assets/customers/gbi-tall.jpg?v=2"),  # GBI shot for the tall card
     _bx_photo(CP_SILA, "assets/customers/sila-cap.jpg", "$100M+", "revenue booked through Avoca this year"),
     _bx_quote(CP_SILA),
-    _bx_photo(CP_GENZ, _cimg(CP_GENZ), "115", "jobs booked in month one", "bx-narrow"),
+    _bx_photo(CP_GENZ, "assets/customers/genzryan-still.jpg", "115", "jobs booked in month one", "bx-narrow"),
 ])
 CP_LOGOS = [("l-granite.svg", "Granite Comfort"), ("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
             ("l-lodi.svg", "Lodi"), ("l-omnia.svg", "Omnia"), ("l-sila.svg", "Sila"), ("l-straightaway.svg", "Straightaway")]
@@ -427,7 +427,7 @@ ctail = f"""
 {cta}
 {footer}
   <script src="btn.js?v=1"></script>
-  <script src="nav.js?v=1794969010"></script>
+  <script src="nav.js?v=1794969011"></script>
   <script src="cta-form.js?v=2"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>

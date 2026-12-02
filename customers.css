@@ -328,7 +328,7 @@ body.cms { --cream-2: #f6f0e5; /* cards/inputs: a lighter tint of the page cream
 .cs-band.in .cs-band-stripes i { transform: none; }
 @media (prefers-reduced-motion: reduce) { .cs-band-stripes i { transform: none; transition: none; } }
 /* contents links glide to their section */
-html:has(body.cms) { scroll-behavior: smooth; }
+html.scroll-ready:has(body.cms) { scroll-behavior: smooth; } /* only after load, so a refresh restores the scroll position instantly */
 @media (prefers-reduced-motion: reduce) { html:has(body.cms) { scroll-behavior: auto; } }
 
 /* ================= Listen: voice picker (modal) + docked player ================= */
