@@ -30,7 +30,7 @@ top = f'''<body class="cms">
   <section class="hero hero-slim" aria-label="Avoca">
     <div class="banner banner-blue">
       <span>Avoca raised $125M to get you more from every opportunity</span>
-      <a href="#" class="banner-link">learn more</a>
+      <a href="blog-post.html?slug=avoca-raises-125m-series-b-1b-valuation" class="banner-link">learn more</a>
       <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
     </div>
     <div class="hero-inner">
