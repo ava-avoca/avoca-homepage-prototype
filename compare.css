@@ -544,3 +544,13 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 /* all section headers left-aligned */
 .cp-band-platform .cp-h2, .cp-band .cp-band-h, .cp-sec .cp-h2 { text-align: left; margin-left: 0; margin-right: 0; }
 .cp-why-head.no-lede { text-align: left; } .cp-why-head.no-lede .cp-h2 { margin: 0; }
+/* stacked tables (≤900): each row's label is one line, set as a brand-blue tag */
+@media (max-width: 900px) {
+  .cp-table tbody th[scope="row"] { display: block; width: auto; margin-bottom: 14px; padding: 0; }
+  .cp-table tbody th[scope="row"] { font-size: 0; } /* the tag below carries the text size */
+  .cp-table tbody th[scope="row"]::after { content: none; }
+  .cp-table tbody th[scope="row"] > .cp-rowtag, .cp-table tbody th[scope="row"] { white-space: nowrap; }
+  .cp-rowtag { display: inline-block; padding: 6px 10px; font-size: 13px; font-weight: 600; letter-spacing: .02em; line-height: 1.2; background: var(--blue); color: #fff; }
+  .cp-table .cp-tbc { white-space: normal; max-width: 100%; box-sizing: border-box; }
+}
+@media (min-width: 901px) { .cp-rowtag { all: unset; } }

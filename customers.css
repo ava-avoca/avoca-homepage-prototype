@@ -568,3 +568,4 @@ html.vx-lock { overflow: hidden; }
 .ch-list-dark { position: relative; isolation: isolate; }
 .ch-list-dark::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(180deg, #000 0, #000 var(--veil, 0%), rgba(0,0,0,0) calc(var(--veil, 0%) + 35%)); }
+@media (max-width: 760px) { .hero.hero-slim { padding-bottom: 64px; } } /* match the 64px mobile nav bar (no lip under it) */

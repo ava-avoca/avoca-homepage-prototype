@@ -362,7 +362,7 @@ def _table(t, comp, tid=""):
         if not r.get("items"): return _t(r[side])
         k = 1 if side == "avoca" else 2
         return '<ul class="cp-checks">' + "".join(f'<li class="{"y" if it[k] else "n"}">{CP_YES if it[k] else CP_NO}<span>{_h.escape(it[0])}</span><em class="sr">{"included" if it[k] else "not included"}</em></li>' for it in r["items"]) + "</ul>"
-    rows = "".join(f"""<tr><th scope="row">{_h.escape(r['label'])}</th><td class="cp-us" data-l="Avoca">{cell(r, 'avoca')}</td><td data-l="{_h.escape(comp)}">{cell(r, 'competitor')}</td><td class="cp-choose" data-l="{_h.escape(t['columns'][3])}">{_t(r['choose'])}</td></tr>""" for r in t["rows"])
+    rows = "".join(f"""<tr><th scope="row"><span class="cp-rowtag">{_h.escape(r['label'])}</span></th><td class="cp-us" data-l="Avoca">{cell(r, 'avoca')}</td><td data-l="{_h.escape(comp)}">{cell(r, 'competitor')}</td><td class="cp-choose" data-l="{_h.escape(t['columns'][3])}">{_t(r['choose'])}</td></tr>""" for r in t["rows"])
     return f'<div class="cp-table-wrap"{tid}><table class="cp-table"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
 # hero logo wall: no one who switched from the competitor without their OK (Apex left off: it's named in the Broccoli win notes)
 # customer stories (same data as the customers pages) for the bento under the short-answer film
