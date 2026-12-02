@@ -408,7 +408,7 @@ def _bx_tall(c, num, facts, body, src=None):
 def _bx_quote(c):
     q = c["quote"].split("…")[0].rstrip(".")
     return (f'<a class="bx bx-quote" href="customer.html?slug={c["slug"]}"><img class="bx-qlogo" src="{c["logo"]}" alt="Sila Services" loading="lazy">'
-            f'<blockquote>“{_h.escape(q)}.”</blockquote><span class="bx-who"><b>{_h.escape(c["quoteAuthorName"])}</b>{_h.escape(c["quoteAuthorTitle"])}, Sila Services</span></a>')
+            f'<blockquote>“{_h.escape(q)}.”</blockquote><span class="bx-who">{_h.escape(c["quoteAuthorName"])}, {_h.escape(c["quoteAuthorTitle"])}, Sila Services</span></a>')
 CP_BX = "".join([
     _bx_case(CP_GRANITE, "Nine call centers became one", ["HVAC & Plumbing", "9 brands"],
              "One clean view of performance across the portfolio, and a 20% YoY revenue lift at the pilot brand.",
