@@ -495,3 +495,4 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-bx .bx-stat { gap: 8px; }
 .cp-bx > .bx-tall img { transform: scale(1.06); transform-origin: 50% 0; object-position: 55% 0; } /* trim the player chrome along the bottom of the GBI still */
 .cp-band { padding-top: calc(var(--ov) * .5); } .cp-band .cp-band-h { margin-bottom: 72px; } /* heading lower on the film, more room before the cards */
+.cp-bx > .bx-tall img, .cp-bx > .bx-tall:hover img { transform: none; object-position: 50% 0; } /* no zoom at rest or on hover */
