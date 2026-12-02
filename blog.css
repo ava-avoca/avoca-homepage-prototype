@@ -193,3 +193,21 @@
 .bl-head h1, .bl-head p { grid-column: 1 / span 7; }
 main .bl-head h1 { font-size: clamp(36px, 3.2vw, 52px); }
 .bl-head p { margin: 0; font-size: 17px; }
+
+/* lead story v3: copy sits inside the image, bottom-left, over a black scrim (no navy washes on footage);
+   the image fills the row so it matches the two-post stack beside it */
+.bl-lead { position: relative; display: block; overflow: hidden; background: var(--navy); min-height: 520px; }
+.bl-lead-img { position: absolute; inset: 0; aspect-ratio: auto; }
+.bl-lead::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.45) 38%, rgba(0,0,0,0) 66%); pointer-events: none; }
+.bl-lead-txt { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 40px; color: var(--cream); row-gap: 14px; }
+.bl-lead-txt .bl-chips i { background: rgba(255,255,255,.14); color: var(--cream); }
+.bl-lead-txt .bl-chips svg { color: var(--cream); }
+.bl-lead-txt b { grid-column: 1 / span 6; color: #fff; font-size: clamp(30px, 2.8vw, 44px); }
+.bl-lead-ex { grid-column: 1 / span 5; align-self: start; color: rgba(255,255,255,.8); -webkit-line-clamp: 2; }
+.bl-lead:hover b { text-decoration-color: rgba(255,255,255,.7); }
+@media (max-width: 900px) {
+  .bl-lead { min-height: 0; aspect-ratio: 4 / 5; }
+  .bl-lead-txt { padding: 24px; }
+  .bl-lead-txt b, .bl-lead-ex { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) { .bl-head { grid-template-columns: 1fr; } .bl-head h1, .bl-head p { grid-column: 1 / -1; } }
