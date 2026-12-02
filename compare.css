@@ -463,3 +463,11 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
   background: linear-gradient(180deg, #000 0, rgba(0,0,0,.85) 120px, rgba(0,0,0,0) 420px), radial-gradient(72% 1100px at 50% 0%, #000 0%, #000 32%, color-mix(in srgb, var(--navy) 45%, #000) 62%, var(--navy) 100%) var(--navy); }
 .cp-band .cp-band-h { margin-bottom: calc(var(--ov) * .3 + 48px); } /* the bento starts just below the film */
 .cp-band > .cms-wrap { pointer-events: none; } .cp-band > .cms-wrap > :not(.cp-band-h) { pointer-events: auto; } /* the film controls under the overlap stay clickable */
+/* short-answer film: "Avoca at a Glance" as an eyebrow, the condensed answer as the statement */
+.cp-answer-film .ch-early-copy h2 { font-family: var(--font-sans, "Instrument Sans", sans-serif); font-size: 13px; font-weight: 500; letter-spacing: .12em; line-height: 1.2; margin-bottom: 20px; color: color-mix(in srgb, #fff 75%, transparent); }
+.cp-answer-film .ch-early-copy p { font-size: clamp(22px, 2vw, 30px); line-height: 1.3; letter-spacing: -.01em; }
+.cp-answer-film .ch-early-copy { max-width: 560px; }
+/* "The AI partner…" heading left-aligned on the grid */
+.cp-band .cp-band-h { text-align: left; margin-left: 0; margin-right: 0; }
+/* "One front office…" centred */
+.cp-band-platform .cp-h2 { text-align: center; }
