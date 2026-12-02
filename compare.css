@@ -593,3 +593,18 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-hero-card .cta-email, .cp-hero-card .cta-f { outline: 2px solid transparent; outline-offset: -2px; transition: outline-color .3s cubic-bezier(.22,1,.36,1); }
 .cp-hero-card .cta-email:has(input:not(:placeholder-shown)):not(:focus-within), .cp-hero-card .cta-f:has(input:not(:placeholder-shown)):not(:focus-within) { outline-color: color-mix(in srgb, var(--navy) 35%, transparent); }
 .cp-hero-card .fl-wrap:focus-within .fl-lab { top: 0 !important; transform: translateY(-50%) !important; font-size: 13px !important; padding: 0 6px; margin-left: -6px; background: var(--cream); color: var(--blue) !important; }
+/* hero form dropdowns get the same notched UX as the text fields: label in the field until a value is picked, then it
+   sits in the top border (grey); open / focused = brand-blue outline + blue label. More room between fields. */
+.cp-hero-card .cta-step2 .cta-fields { gap: 16px; }
+.cp-hero-card .cta-step2 .cta-form, .cp-hero-card .cta-step2 { gap: 16px; }
+.cp-hero-card .dd-lab { font-size: 15px; transition: top .32s cubic-bezier(.22,1,.36,1), transform .32s cubic-bezier(.22,1,.36,1), font-size .32s cubic-bezier(.22,1,.36,1), color .25s ease, padding .32s cubic-bezier(.22,1,.36,1); }
+.cp-hero-card .dd.has .dd-lab, .cp-hero-card .dd.open .dd-lab {
+  top: 0 !important; transform: translateY(-50%) !important; font-size: 13px !important; padding: 0 6px; margin-left: -6px; background: var(--cream);
+  color: color-mix(in srgb, var(--navy) 62%, transparent); }
+.cp-hero-card .dd.open .dd-lab, .cp-hero-card .dd:focus-within .dd-lab { color: var(--blue) !important; }
+.cp-hero-card .dd:focus-within:not(.has) .dd-lab { top: 50% !important; transform: translateY(-50%) !important; font-size: 15px !important; padding: 0; margin-left: 0; background: none; }
+.cp-hero-card .dd.open:not(.has) .dd-lab { top: 0 !important; font-size: 13px !important; padding: 0 6px; margin-left: -6px; background: var(--cream); }
+.cp-hero-card .dd-val { margin-top: 0; font-size: 17px; }
+.cp-hero-card .dd.has:not(:focus-within):not(.open) { outline-color: color-mix(in srgb, var(--navy) 35%, transparent); }
+.cp-hero-card .dd.open { outline-color: color-mix(in srgb, var(--blue) 70%, transparent); }
+.cp-hero-card .cta-form .cta-f.dd > button.dd-btn:focus-visible { box-shadow: none; }
