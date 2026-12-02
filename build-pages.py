@@ -419,7 +419,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in c["faqs"] if not f["a"].startswith("TBC")]}
     body = f"""
   <main class="cp" id="comparePage">
-    <section class="cp-hero bp" data-frame="on">
+    <section class="cp-hero bp" data-frame="off">
       {FRAME}
       <div class="cms-wrap cp-hero-in">
         <div class="cp-hero-top">
