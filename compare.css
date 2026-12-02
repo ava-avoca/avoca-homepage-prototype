@@ -585,3 +585,11 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-hero-card .cta-email, .cp-hero-card .cta-f { overflow: visible; }
 @media (max-width: 760px) { .cp-hero-card .cta-email { padding: 0 14px; } .cp-hero-card .cta-email.fl-wrap .fl-lab { left: 14px; } }
 @media (max-width: 760px) { .cp-hero-card .cta-email { height: 60px !important; padding: 0 14px !important; } .cp-hero-card .cta-f { height: 56px; } } /* hero form on phones: taller fields, less side padding (beats the global mobile .cta-email) */
+/* focused field: brand-blue outline and label (filled but not focused keeps the grey notch) */
+.cp-hero-card .cta-email:focus-within, .cp-hero-card .cta-f:focus-within { outline: 2px solid color-mix(in srgb, var(--blue) 70%, transparent); outline-offset: -2px; }
+.cp-hero-card .fl-wrap input:focus ~ .fl-lab { color: var(--blue) !important; }
+/* smoother focus: the label glides into the border and the outline eases in */
+.cp-hero-card .fl-lab { transition: top .32s cubic-bezier(.22,1,.36,1), transform .32s cubic-bezier(.22,1,.36,1), font-size .32s cubic-bezier(.22,1,.36,1), color .25s ease, padding .32s cubic-bezier(.22,1,.36,1), background-color .2s ease !important; }
+.cp-hero-card .cta-email, .cp-hero-card .cta-f { outline: 2px solid transparent; outline-offset: -2px; transition: outline-color .3s cubic-bezier(.22,1,.36,1); }
+.cp-hero-card .cta-email:has(input:not(:placeholder-shown)):not(:focus-within), .cp-hero-card .cta-f:has(input:not(:placeholder-shown)):not(:focus-within) { outline-color: color-mix(in srgb, var(--navy) 35%, transparent); }
+.cp-hero-card .fl-wrap:focus-within .fl-lab { top: 0 !important; transform: translateY(-50%) !important; font-size: 13px !important; padding: 0 6px; margin-left: -6px; background: var(--cream); color: var(--blue) !important; }
