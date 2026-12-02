@@ -563,3 +563,4 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
   .cp-logos { margin-top: 36px; }
   .cp-hero.bp { padding-bottom: 32px; }
 }
+@media (max-width: 760px) { .cp-band .cp-band-h { display: none; } .cp-band { --ov: 0px; padding-top: 32px; } } /* no overlap heading on phones: the cards start under the film */
