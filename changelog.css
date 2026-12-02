@@ -1,0 +1,81 @@
+/* ================= Changelog (What's new). Loads after customers.css + blog.css (chrome, rails, search field).
+   Hero: display title left, lede + See latest right. Latest: video left (hard navy shadow), copy right. List: date / copy / thumbnail rows. ================= */
+.changelog { --cl-accent: var(--earth-rust); color: var(--navy); }
+.cl-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 28px; font-size: 13px; line-height: 1; color: var(--navy); }
+.cl-eyebrow::before { content: ""; width: 7px; height: 7px; background: var(--cl-accent); flex: none; }
+
+/* ---------- hero ---------- */
+.cl-hero { padding: 120px 0 96px; border-bottom: 1px solid var(--rule); }
+.cl-hero-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
+.cl-hero-in > :first-child { grid-column: 1 / span 7; }
+.cl-hero h1 { margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(64px, 8.4vw, 136px); line-height: .82; letter-spacing: -.005em; color: var(--navy); }
+.cl-hero-side { grid-column: 9 / span 4; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 6px; }
+.cl-hero-side p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--text-muted); max-width: 30ch; }
+.cl-hero-side .btn svg { width: 14px; height: 14px; margin-left: 8px; }
+
+/* ---------- latest ---------- */
+.cl-latest { padding: 96px 0; }
+.cl-latest-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+.cl-media { grid-column: 1 / span 7; position: relative; box-shadow: var(--shadow-hard); }
+.cl-media .cl-thumb { aspect-ratio: 16 / 9; }
+.cl-play { all: unset; cursor: pointer; position: absolute; left: 20px; bottom: 20px; display: grid; place-items: center; width: 56px; height: 56px; background: var(--cream-2); color: var(--navy); transition: background-color .2s; }
+.cl-play:hover { background: #fff; }
+.cl-play:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.cl-play svg { width: 18px; height: 18px; }
+.cl-latest-txt { grid-column: 9 / span 4; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; align-self: stretch; }
+.cl-latest-txt .cl-eyebrow { margin: 0; }
+.cl-latest-txt h2 { margin: 0; font-weight: 500; font-size: clamp(30px, 2.6vw, 42px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.cl-watch { margin-top: auto; display: inline-flex; align-items: center; gap: 10px; font-size: 16px; color: var(--navy); text-decoration: none; }
+.cl-watch svg { width: 16px; height: 16px; transition: transform .25s var(--ease-out); }
+.cl-watch:hover { color: var(--blue); }
+.cl-watch:hover svg { transform: translateX(3px); }
+
+/* ---------- tags + paths ---------- */
+.cl-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.cl-tags i { display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 9px; font-style: normal; font-size: 12.5px; line-height: 1; background: color-mix(in srgb, var(--navy) 7%, var(--cream)); border: 1px solid transparent; }
+.cl-tags .cl-type { background: transparent; border-color: var(--navy); }
+.cl-tags .cl-type::before { content: ""; width: 6px; height: 6px; background: currentColor; }
+.cl-tags .cl-type[data-type="improvement"] { color: var(--cl-accent); border-color: var(--cl-accent); }
+.cl-path { margin: 0; font-size: 13px; color: var(--text-faint); }
+
+/* placeholder media until we have the real stills/videos */
+/* skeleton: when we don't have the right image, a quiet placeholder beats the wrong asset */
+.cl-thumb { position: relative; overflow: hidden; background: color-mix(in srgb, var(--navy) 7%, var(--cream)); }
+.cl-thumb::after { content: ""; position: absolute; inset: 0; translate: -100% 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--cream-2) 55%, transparent), transparent); animation: clSkel 2.4s ease-in-out infinite; }
+@keyframes clSkel { to { translate: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .cl-thumb::after { animation: none; display: none; } }
+
+/* ---------- list ---------- */
+.cl-list { padding: 24px 0 120px; }
+.cl-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid var(--rule); }
+.cl-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cl-chip { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; font-size: 14px; color: var(--navy);
+  background: var(--cream-2); border: 1px solid var(--rule); transition: background-color .2s, color .2s, border-color .2s; }
+.cl-chip:hover { border-color: color-mix(in srgb, var(--navy) 45%, transparent); }
+.cl-chip[aria-pressed="true"] { background: var(--navy); color: var(--cream); border-color: var(--navy); }
+.cl-chip:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.cl-sq { width: 6px; height: 6px; background: currentColor; }
+.cl-sq-o { background: var(--cl-accent); }
+.cl-sep { width: 1px; height: 24px; margin: 0 8px; background: var(--rule); }
+.cl-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; padding: 32px 0; border-bottom: 1px solid var(--rule); }
+.cl-row[hidden] { display: none; }
+.cl-row time { grid-column: 1 / span 2; font-size: 14px; line-height: 26px; }
+.cl-row-txt { grid-column: 3 / span 6; padding-right: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.cl-row h3 { margin: 0; font-weight: 500; font-size: clamp(22px, 1.8vw, 28px); line-height: 1.2; letter-spacing: -.015em; text-wrap: balance; }
+.cl-row .cl-thumb { grid-column: 10 / span 3; aspect-ratio: 16 / 9; }
+.cl-empty { margin: 40px 0; font-size: 16px; color: var(--text-muted); }
+
+@media (max-width: 900px) {
+  .cl-hero { padding: 72px 0 56px; }
+  .cl-hero-in, .cl-latest-in { grid-template-columns: 1fr; row-gap: 32px; }
+  .cl-hero-in > :first-child, .cl-hero-side, .cl-media, .cl-latest-txt { grid-column: 1 / -1; }
+  .cl-latest { padding: 56px 0; }
+  .cl-media { margin-right: 8px; }
+  .cl-watch { margin-top: 8px; }
+  .cl-row { grid-template-columns: 1fr; row-gap: 16px; }
+  .cl-row time, .cl-row-txt, .cl-row .cl-thumb { grid-column: 1 / -1; }
+  .cl-bar .bl-search { width: 100%; }
+  .cl-sep { display: none; }
+}
+@media (max-width: 760px) { .cms-wrap { width: calc(100% - 40px); } }

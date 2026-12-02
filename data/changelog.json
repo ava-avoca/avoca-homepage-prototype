@@ -1,0 +1,15 @@
+{
+  "hero": {
+    "eyebrow": "Avoca changelog",
+    "title": "What's new",
+    "lede": "New features, fixes and improvements as they roll out.",
+    "button": "See latest"
+  },
+  "entries": [
+    {"date": "2026-11-05", "title": "Tasks and Your Inbox: Know What to Do Next", "type": "Feature", "area": "Platform", "path": "Channels > Tasks", "link": "Watch the update"},
+    {"date": "2026-10-29", "title": "New in your Avoca dashboard: Team Notifications", "type": "Feature", "area": "Platform", "path": "Settings > Team Notifications"},
+    {"date": "2026-10-28", "title": "New native Thumbtack integration!", "type": "Improvement", "area": "Speed-to-Lead", "path": "Speed-to-Lead > Settings > Thumbtack"},
+    {"date": "2026-10-22", "title": "Your issues, resolved faster with Avoca Support", "type": "Feature", "area": "Platform", "path": ""},
+    {"date": "2026-09-29", "title": "New in your Enterprise dashboard: Consolidated Messages", "type": "Feature", "area": "Platform", "path": "Enterprise Dashboard > Messages"}
+  ]
+}
