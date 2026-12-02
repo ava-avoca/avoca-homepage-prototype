@@ -476,3 +476,4 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 /* GBI tall card: stat card pinned to the bottom, photo framed on the face above it */
 .bx-float { top: auto; bottom: 24px; left: 16px; right: 24px; }
 .bx-tall img { object-position: 38% 15%; }
+.bx-tall img { object-position: 50% 35%; } .bx-case .bx-img img { object-position: 60% 40%; }

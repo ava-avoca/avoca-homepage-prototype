@@ -394,8 +394,8 @@ CP_HFORM = CP_HFORM.replace('data-tone="navy"', 'data-tone="blue"')  # hero form
 CP_GBI = next(x for x in _cs if x["slug"] == "gbi-pools-outbound")
 CP_GENZ = next(x for x in _cs if x["slug"] == "genz-ryan-outbound")
 def _cimg(c, w=1400): return f'{c["hero"]}?w={w}&auto=format'
-def _bx_case(c, head, facts, body):
-    return (f'<a class="bx bx-case" href="customer.html?slug={c["slug"]}"><span class="bx-img"><img src="{_cimg(c, 900)}" alt="" loading="lazy"></span>'
+def _bx_case(c, head, facts, body, src=None):
+    return (f'<a class="bx bx-case" href="customer.html?slug={c["slug"]}"><span class="bx-img"><img src="{src or _cimg(c, 900)}" alt="" loading="lazy"></span>'
             f'<span class="bx-panel"><b class="bx-head">{_h.escape(head)}</b><span class="bx-meta">{" · ".join(map(_h.escape, facts))}</span>'
             f'<span class="bx-body">{_h.escape(body)}</span></span></a>')
 def _bx_photo(c, src, num, label, cls=""):
@@ -411,11 +411,12 @@ def _bx_quote(c):
             f'<blockquote>“{_h.escape(q)}.”</blockquote><span class="bx-who"><b>{_h.escape(c["quoteAuthorName"])}</b>{_h.escape(c["quoteAuthorTitle"])}, Sila Services</span></a>')
 CP_BX = "".join([
     _bx_case(CP_GRANITE, "Nine call centers became one", ["HVAC & Plumbing", "9 brands"],
-             "One clean view of performance across the portfolio, and a 20% YoY revenue lift at the pilot brand."),
+             "One clean view of performance across the portfolio, and a 20% YoY revenue lift at the pilot brand.",
+             src="assets/customers/milestone.jpg"),
     _bx_tall(CP_GBI, "<5 min", ["Lead response", "Outbound"],
              "GBI Pools cut lead response from a 24-business-hour goal to under 5 minutes. Their first Outbound campaign booked over $100,000 in a week.",
-             src=f"https://img.youtube.com/vi/{CP_GBI['youtubeId']}/maxres1.jpg"),  # GBI's owner by the pool; the stat card sits at the bottom, clear of his face
-    _bx_photo(CP_SILA, f"https://img.youtube.com/vi/{CP_SILA['youtubeId']}/maxres2.jpg", "$100M+", "revenue booked through Avoca this year"),
+             src="assets/customers/gbi-van.jpg"),  # GBI crew loading the van (portrait shot for the tall card)
+    _bx_photo(CP_SILA, "assets/customers/sila-cap.jpg", "$100M+", "revenue booked through Avoca this year"),
     _bx_quote(CP_SILA),
     _bx_photo(CP_GENZ, _cimg(CP_GENZ), "115", "jobs booked in month one", "bx-narrow"),
 ])
