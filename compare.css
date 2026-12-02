@@ -282,3 +282,13 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 /* hero card fades in from the top: fill and outline both start transparent and settle by mid-card */
 .cp-hero-top .cp-hero-card { background: linear-gradient(180deg, color-mix(in srgb, var(--cream-2) 0%, transparent) 0%, var(--cream-2) 55%);
   border: 1px solid transparent; border-image: linear-gradient(180deg, transparent 0%, var(--rule) 55%) 1; }
+/* product animation in each why row: the homepage slab, flat and centred, sharp corners */
+.cp-visual.cp-has-mo { position: relative; padding: 0; border-style: solid; background: none; overflow: hidden; }
+.cp-visual.cp-has-mo > span { display: none; }
+.cp-mo.stk { position: absolute; inset: 0; }
+.cp-mo .stk-slab { position: absolute; left: 50%; top: 50%; width: min(78cqw, 86cqh); height: min(78cqw, 86cqh); transform: translate(-50%, -50%) !important; opacity: 1; transition: none; }
+.cp-mo .stk-face { border-radius: 0; box-shadow: inset 0 0 0 1px rgba(13, 32, 79, .1); }
+.cp-mo .sk-body { border-radius: 0; }
+.cp-mo .stk-slab { width: 84cqw; height: 84cqh; } .cp-mo .stk-face { padding: 4cqw; } .cp-mo .sk-body { margin: 0; padding: 5cqw 6cqw; } /* wide slab so the moment has room */
+.cp-mo .mf { height: auto; gap: 1.6cqw; } .cp-mo .mf-m { font-size: 2.9cqw; padding: 1.8cqw 2.8cqw; max-width: 70%; } .cp-mo .fb { height: auto; } /* wide slab: tighter message thread */
+.cp-mo .sk-body { padding: 11cqw 6cqw 5cqw; } .cp-mo .sk-label { font-size: 3cqw; top: 6cqw; left: 7.5cqw; } .cp-mo .sk-label::before { width: 1.5cqw; height: 1.5cqw; } /* room for the product label */

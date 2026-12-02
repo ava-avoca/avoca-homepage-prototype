@@ -3,7 +3,6 @@
  * window.AvocaSys.set(i) shows slabs 0…i; slab i is the lifted, highlighted one. Top of funnel sits at the bottom. */
 (() => {
   const root = document.getElementById("sys");
-  if (!root) return;
   const items = [...document.querySelectorAll("#features .ft-item")];
   const N = items.length;
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -37,6 +36,9 @@
     "Coach Your Team": `<div class="sk-card"><div class="sk-row"><span class="sk-k">Avg call score</span><em class="sk-up">+8%</em></div><b class="sk-big">94</b>
         <div class="sk-bar"><span>Booking rate</span><i style="--w:68%"></i></div><div class="sk-bar"><span>Unbooked reasons</span><i style="--w:24%"></i></div></div>`,
   };
+  // shared with other pages (compare product rows show the same moments): window.AvocaMoments.MOMENT["Answer Every Call"] etc.
+  window.AvocaMoments = { LABEL, MOMENT };
+  if (!root) return;
   // the city: off-white blocks with streets between them, filled with a mix of 3D buildings (houses, townhouses,
   // shops, apartment blocks, trees). On the last layer the cube plugs in, routes run along the streets to booked homes,
   // and the buildings rise. One more scroll and the stack becomes a solid cube with the Avoca mark on top.
