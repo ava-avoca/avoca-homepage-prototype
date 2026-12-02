@@ -569,3 +569,18 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-bx > .bx-tall > img { position: static; flex: 1 1 auto; min-height: 0; height: auto; width: 100%; }
 .cp-bx > .bx-tall .bx-float { position: static; inset: auto; box-shadow: none; flex: none; padding: clamp(24px, 2.4vw, 32px); background: var(--cream-2); }
 @media (max-width: 760px) { .cp-bx > .bx-tall > img { position: static; height: 300px; flex: none; } .cp-bx > .bx-tall { min-height: 0; } .cp-bx > .bx-tall .bx-float { padding: 24px; } }
+/* ===== hero form fields: taller, and a notched outline when focused / filled (label sits in the top border) ===== */
+.cp-hero-card .cta-email { height: 64px; }
+.cp-hero-card .cta-f { height: 60px; }
+.cp-hero-card .cta-email, .cp-hero-card .cta-f { position: relative; }
+.cp-hero-card .fl-wrap input { padding-top: 0 !important; font-size: 17px; }
+.cp-hero-card .fl-lab { transition: top .18s ease, font-size .18s ease, color .18s ease, padding .18s ease; }
+.cp-hero-card .cta-email.fl-wrap .fl-lab { left: 20px; font-size: 17px; }
+.cp-hero-card .cta-f.fl-wrap .fl-lab { left: 16px; font-size: 15px; }
+.cp-hero-card .fl-wrap input:focus ~ .fl-lab, .cp-hero-card .fl-wrap input:not(:placeholder-shown) ~ .fl-lab {
+  top: 0 !important; transform: translateY(-50%) !important; font-size: 13px !important; padding: 0 6px; margin-left: -6px;
+  background: var(--cream); color: color-mix(in srgb, var(--navy) 62%, transparent); }
+.cp-hero-card .cta-email:focus-within, .cp-hero-card .cta-f:focus-within {
+  box-shadow: none; outline: 1.5px solid color-mix(in srgb, var(--navy) 45%, transparent); outline-offset: -1.5px; }
+.cp-hero-card .cta-email, .cp-hero-card .cta-f { overflow: visible; }
+@media (max-width: 760px) { .cp-hero-card .cta-email { padding: 0 14px; } .cp-hero-card .cta-email.fl-wrap .fl-lab { left: 14px; } }
