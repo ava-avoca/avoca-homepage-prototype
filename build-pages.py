@@ -668,3 +668,77 @@ cl_page = bhead.replace("{TITLE}", "What's New | Avoca").replace("</head>", '  <
 """ + btail.replace("</body>", '  <script src="edit.js?v={V}"></script>\n</body>')
 open("changelog.html", "w").write(cl_page.replace("{V}", V))
 print("built changelog.html")
+
+
+# ---------------- Integrations (after apple.com/app-store, in our system): a drifting wall of logo tiles over a centred display headline,
+# a bento of feature + stat cards, one horizontally scrolling shelf per category, then trust cards. Copy + list: data/integrations.json (?edit).
+IG = _j.load(open("data/integrations.json"))
+_ilogo = lambda key: f"assets/integrations/{key}.svg"
+_all = [a for sh in IG["shelves"] for a in sh["apps"]]
+_cols = 9
+_wall = "".join(f'<div class="ig-col" style="--d:{c}">' + "".join(f'<span class="ig-tile"><img src="{_ilogo(_all[(c * 3 + k % 4) % len(_all)][1])}" alt="" loading="eager" decoding="async"></span>' for k in range(8)) + "</div>" for c in range(_cols))
+def _iapp(a):
+    name, key, line = a[0], a[1], a[2]; href = a[3] if len(a) > 3 else ""
+    tag = "a" if href else "div"; attr = f' href="{href}"' if href else ""
+    more = f'<span class="ig-app-go">Learn more{ARR}</span>' if href else '<span class="ig-app-go ig-app-on">Connected</span>'
+    return f'<{tag} class="ig-app"{attr}><span class="ig-app-logo"><img src="{_ilogo(key)}" alt="" loading="lazy" decoding="async"></span><b>{_h.escape(name)}</b><p>{_h.escape(line)}</p>{more}</{tag}>'
+_shelves = "\n".join(f'''        <div class="ig-shelf">
+          <div class="ig-shelf-h"><div><h3>{_h.escape(sh["title"])}</h3><p>{_h.escape(sh["lede"])}</p></div><div class="ig-arrows"><button type="button" data-dir="-1" aria-label="Scroll back">{ARR}</button><button type="button" data-dir="1" aria-label="Scroll forward">{ARR}</button></div></div>
+          <div class="ig-track" tabindex="0" aria-label="{_h.escape(sh["title"])}">{"".join(_iapp(a) for a in sh["apps"])}</div>
+        </div>''' for sh in IG["shelves"])
+B, T, HH = IG["bento"], IG["trust"], IG["hero"]
+_lead_logos = "".join(f'<img src="{_ilogo(k)}" alt="" loading="lazy">' for k in ["google", "thumbtack", "yelp", "facebook"])
+ig_page = bhead.replace("{TITLE}", "Integrations | Avoca").replace("</head>", '  <link rel="stylesheet" href="integrations.css?v={V}" />\n  <meta name="avoca-copy" content="data/integrations.json" />\n</head>') + "\n" + top + f"""
+  <main class="integrations">
+    <section class="ig-hero">
+      <div class="ig-wall" aria-hidden="true">{_wall}</div>
+      <div class="cms-wrap ig-hero-copy">
+        <p class="ig-mark"><img src="assets/logo-icon.svg" width="28" height="28" alt=""><span>{_h.escape(HH["eyebrow"])}</span></p>
+        <h1>{_h.escape(HH["title"])}</h1>
+        <p class="ig-lede">{_h.escape(HH["lede"])}</p>
+      </div>
+    </section>
+    <section class="ig-bento-sec bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap">
+        <h2 class="ig-h2">{_h.escape(B["title"])}</h2>
+        <div class="ig-bento">
+          <a class="ig-card ig-feature" href="{B["feature"]["link"][1]}">
+            <div class="ig-feature-txt"><h3>{_h.escape(B["feature"]["title"])}</h3><p>{_h.escape(B["feature"]["body"])}</p><span class="ig-link">{_h.escape(B["feature"]["link"][0])}{ARR}</span></div>
+            <div class="ig-feature-art" aria-hidden="true"><span class="ig-big-tile"><img src="assets/logo-icon.svg" alt=""></span><i class="ig-sync"><b></b><b></b></i><span class="ig-big-tile"><img src="{_ilogo("service_titan")}" alt=""></span></div>
+          </a>
+          <div class="ig-card ig-stat ig-navy"><b>{_h.escape(B["stats"][0]["num"])}</b><span>{_h.escape(B["stats"][0]["label"])}</span></div>
+          <div class="ig-card ig-leads"><div class="ig-lead-logos" aria-hidden="true">{_lead_logos}</div><h3>{_h.escape(B["leads"]["title"])}</h3><p>{_h.escape(B["leads"]["body"])}</p></div>
+          <div class="ig-card ig-stat ig-blue"><b>{_h.escape(B["stats"][1]["num"])}</b><span>{_h.escape(B["stats"][1]["label"])}</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="ig-shelves bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap">
+        <h2 class="ig-h2">Works with what you use.</h2>
+{_shelves}
+      </div>
+    </section>
+    <section class="ig-trust bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap">
+        <h2 class="ig-h2">{_h.escape(T["title"])}</h2>
+        <div class="ig-trust-grid">
+          <div class="ig-card ig-trust-badge"><div class="ig-badges"><img src="assets/aicpa-soc.avif" alt="AICPA SOC" loading="lazy"><img src="assets/soc2.avif" alt="SOC 2 Type II" loading="lazy"></div><h3>{_h.escape(T["cards"][0]["title"])}</h3><p>{_h.escape(T["cards"][0]["body"])}</p></div>
+          {"".join(f'<div class="ig-card"><h3>{_h.escape(c["title"])}</h3><p>{_h.escape(c["body"])}</p></div>' for c in T["cards"][1:])}
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    // shelf arrows scroll one card at a time; they disable at either end
+    document.querySelectorAll(".ig-shelf").forEach((s) => {{ const t = s.querySelector(".ig-track"), [prev, next] = s.querySelectorAll(".ig-arrows button");
+      const step = () => (t.querySelector(".ig-app")?.offsetWidth || 300) + 8;
+      const sync = () => {{ prev.disabled = t.scrollLeft < 4; next.disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 4; s.classList.toggle("ig-fits", prev.disabled && next.disabled); }};
+      [prev, next].forEach((b) => b.addEventListener("click", () => t.scrollBy({{ left: step() * +b.dataset.dir, behavior: "smooth" }})));
+      t.addEventListener("scroll", sync, {{ passive: true }}); addEventListener("resize", sync); sync(); }});
+  </script>
+""" + btail.replace("</body>", '  <script src="edit.js?v={V}"></script>\n</body>')
+open("integrations.html", "w").write(ig_page.replace("{V}", V))
+print("built integrations.html")

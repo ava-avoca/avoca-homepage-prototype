@@ -121,8 +121,9 @@ button.cl-watch:focus-visible { outline: 2px solid var(--blue); outline-offset: 
 
 /* search + filters stay pinned under the nav while you scroll the list */
 .cl-bar { position: sticky; top: var(--cl-stick, 72px); z-index: 20; padding: 16px 0; margin-bottom: 16px; border-bottom: 0; }
-.cl-bar::before { content: ""; position: absolute; z-index: -1; inset: 0 -50vw; background: var(--cream); border-bottom: 1px solid transparent; transition: border-color .2s; }
-.cl-bar.is-stuck::before { border-bottom-color: var(--rule); }
+/* full-bleed cream behind the bar without widening the page: a spread shadow clipped to the bar's height (shadows never add scroll width) */
+.cl-bar { background: var(--cream); box-shadow: 0 0 0 100vmax var(--cream); clip-path: inset(0 -100vmax); }
+.cl-bar.is-stuck { box-shadow: 0 0 0 100vmax var(--cream), 0 1px 0 100vmax var(--rule); clip-path: inset(0 -100vmax -1px); }
 @media (max-width: 900px) { .cl-row { padding: 16px; } }
 
 /* equal breathing room inside the rails: the gap from the top rail line to the filters matches the gap from the side rails to the content
