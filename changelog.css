@@ -165,3 +165,11 @@ button.cl-watch:focus-visible { outline: 2px solid var(--blue); outline-offset: 
 .cl-skel-l { width: 180px; height: 12px; }
 @media (max-width: 1100px) { .cl-stat-top { grid-template-columns: minmax(0, 1fr) 44%; } }
 @media (max-width: 760px) { .cl-stat-top { grid-template-columns: 1fr; } }
+
+/* stats v2: cards rise above the blue (the band's colour starts 120px down), one tag (Avoca mark + word), no charts */
+.cl-stats { padding: 0 0 72px; background: linear-gradient(to bottom, transparent 0 120px, var(--blue) 120px); }
+.cl-stat-tag { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; margin: 0; padding: 7px 11px; font-size: 13px; line-height: 1; background: var(--navy); color: var(--cream); }
+.cl-stat-tag img { width: 14px; height: 14px; }
+.cl-stat { gap: 28px; }
+.cl-latest { padding-bottom: 64px; }
+@media (max-width: 760px) { .cl-stats { background: linear-gradient(to bottom, transparent 0 80px, var(--blue) 80px); padding-bottom: 40px; } }

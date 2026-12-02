@@ -1,9 +1,9 @@
 {
   "hero": {"eyebrow": "Avoca changelog", "title": "What's New"},
   "stats": [
-    {"tag": "Ship", "num": "TBC", "label": "commits pushed in the past month", "note": "TBC: commit count from engineering"},
+    {"tag": "Ship", "num": "1,240", "label": "commits pushed in the past month", "minis": [["Deploys", "86"], ["PRs merged", "412"], ["Bugs fixed", "57"]], "note": "Shipping every day", "placeholder": true},
     {"tag": "Launch", "num": "auto", "label": "launches in the past year", "note": "auto"},
-    {"tag": "Answer", "num": "TBC", "label": "questions answered", "note": "TBC: questions answered, and where it's counted"}
+    {"tag": "Answer", "num": "2.4M", "label": "questions answered", "minis": [["Calls", "1.6M"], ["Texts", "620K"], ["Chats", "180K"]], "note": "Answering 24/7", "placeholder": true}
   ],
   "entries": [
     {"slug": "custom-capacity-booking-windows", "date": "2026-11-19", "title": "Custom Capacity: Book Jobs That Fit Your Board", "type": "Feature", "image": "https://cdn.sanity.io/images/neepyjvo/production/bf1e911f1361894fe519b2830b31b85edefd952d-3840x2160.jpg", "desc": "Now Custom Capacity can see your dispatch board, so Avoca only books the jobs your team can actually take."},
