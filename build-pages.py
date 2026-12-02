@@ -514,7 +514,13 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
     (() => {{ const card = document.querySelector(".cp-hero-card"), top = document.querySelector(".cp-hero-top"); if (!card || !top) return;
       const fit = () => {{ top.style.marginBottom = ""; const over = card.getBoundingClientRect().bottom - top.getBoundingClientRect().bottom;
         top.style.marginBottom = over > 0 && innerWidth > 900 ? over + "px" : ""; }};
-      new ResizeObserver(fit).observe(card); addEventListener("resize", fit); }})();
+      // step 2: the card's top lines up with the breadcrumb (logo row); step 1 stays where it is
+      const steps = card.querySelector(".cta-steps"), crumb = document.querySelector(".cp-crumb");
+      const place = () => {{ if (innerWidth <= 900 || !steps || steps.dataset.step !== "2") {{ card.style.top = ""; fit(); return; }}
+        const slot = card.parentElement.getBoundingClientRect().top; card.style.top = (crumb.getBoundingClientRect().top - slot) + "px"; fit(); }};
+      if (steps) new MutationObserver(place).observe(steps, {{ attributes: true, attributeFilter: ["data-step"] }});
+      card.addEventListener("transitionend", (e) => {{ if (e.propertyName === "top") fit(); }});
+      new ResizeObserver(fit).observe(card); addEventListener("resize", () => {{ fit(); place(); }}); }})();
     // competitor switcher (Framer's breadcrumb dropdown): hover (or click/tap, Enter) to open; Esc, outside click or picking closes; arrows move focus
     (() => {{ const b = document.querySelector(".cp-pick-btn"), m = document.getElementById("cpMenu"); if (!b) return;
       const links = () => [...m.querySelectorAll("a")];
