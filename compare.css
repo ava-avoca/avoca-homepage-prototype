@@ -555,3 +555,11 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 }
 @media (min-width: 901px) { .cp-rowtag { all: unset; } }
 @media (max-width: 760px) { .cp-related { display: none; } } /* "Compare Avoca with other tools" hidden on phones */
+/* hero logo strip on phones: tighter gaps, slower drift, less space under it */
+@media (max-width: 760px) {
+  .cp-logos .v3-logo-run { gap: 40px; padding-right: 40px; }
+  .cp-logos .v3-logo-run img { height: 26px; }
+  .cp-logos .v3-logo-track { animation-duration: 70s; }
+  .cp-logos { margin-top: 36px; }
+  .cp-hero.bp { padding-bottom: 32px; }
+}
