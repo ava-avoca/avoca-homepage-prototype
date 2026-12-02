@@ -327,3 +327,7 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-bs { background: var(--cream); color: var(--navy); }
 .cp-bs-stat { border-top-color: color-mix(in srgb, var(--navy) 45%, transparent); }
 .cp-bs-stat small, .cp-bs-line { color: var(--navy); }
+/* inside the dropdown the marks stay as they are; only the switcher button's mark turns white on navy */
+.cp-menu a:hover > .cp-mk-mono, .cp-menu a:focus-visible > .cp-mk-mono { background: none; }
+.cp-menu a:hover > .cp-mk-mono img, .cp-menu a:focus-visible > .cp-mk-mono img { opacity: 1; }
+.cp-menu a:hover > .cp-mk-mono::after, .cp-menu a:focus-visible > .cp-mk-mono::after { opacity: 0; }
