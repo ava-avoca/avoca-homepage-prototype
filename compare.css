@@ -626,3 +626,4 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-hero-card .cta-step2 .cta-f:focus-within:not(:first-child), .cp-hero-card .cta-step2 .cta-f.dd.open:not(:first-child) { margin-top: 8px; }
 .cp-hero-card .cta-step2 { gap: 8px; }
 .cp-hero-card .cta-email { height: 60px !important; } @media (max-width: 760px) { .cp-hero-card .cta-email { height: 56px !important; } } /* email matches the other fields */
+@media (max-width: 760px) { .cp-band .cp-band-h { display: block; font-size: 26px !important; line-height: 1.2; margin-bottom: 28px !important; } .cp-band { --ov: 0px; padding-top: 48px; } } /* heading back on phones, under the film */
