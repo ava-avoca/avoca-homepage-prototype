@@ -123,3 +123,12 @@
   .bp-author { grid-template-columns: 48px 1fr; padding: 20px; }
   .bp-author .btn { grid-column: 1 / -1; justify-self: start; }
 }
+
+/* posts (blog + changelog): customer-story structure. Header, then the hero visual straight under it; facts live in the sidebar */
+.blog-post .bp-actions:not(:has(#lsSlot:not(:empty))) { display: none; }
+.blog-post .bp-actions { margin-top: 24px; }
+.blog-post .bp-fig.bp-lead { margin-top: 40px; }
+.blog-post .cs-group .bp-topic { display: flex; align-items: center; gap: 14px; color: var(--navy); }
+.blog-post .cs-group .bp-topic:hover { color: var(--blue); }
+.blog-post .cs-group .bp-topic .ic svg { width: 18px; height: 18px; }
+.changelog-post .cs-group .cl-tree { font-size: 15px; color: var(--navy); }

@@ -21,12 +21,13 @@
 
   document.getElementById("csTitle").textContent = p.title;
   const dek = document.getElementById("bpDek"); if (p.desc) dek.textContent = p.desc; else dek.remove();
+  // the facts live in the sidebar as icon lists (same as the customer story)
+  const I_CAL = ico("M2.5 3.5h11v10h-11zM2.5 6.5h11M5.5 2v3M10.5 2v3"), I_TAG = ico("M2 2.5h5.2l6.8 6.8-4.7 4.7L2.5 7.2zM5 5.2h.1");
   const tree = p.path ? `<ol class="cl-tree">${p.path.split(">").map((x, i) => `<li style="--l:${i}">${esc(x.trim())}</li>`).join("")}</ol>` : "";
-  document.getElementById("bpMeta").innerHTML = `
-    <div><dt>Released</dt><dd>${date(p.date)}</dd></div>
-    <div><dt>Type</dt><dd><a class="bp-topic" href="changelog.html"><span class="cl-tags"><i class="cl-type" data-type="${esc(p.type.toLowerCase())}">${esc(p.type)}</i></span></a></dd></div>
-    ${tree ? `<div><dt>Where to find it</dt><dd>${tree}</dd></div>` : p.area ? `<div><dt>Area</dt><dd>${esc(p.area)}</dd></div>` : ""}`;
-  document.getElementById("bpCta").innerHTML = `<a class="btn" data-variant="shift" data-tone="blue" href="#ctaForm">Book a Demo</a>`;
+  const sideFacts = `
+      <div class="cs-group"><p class="cs-eb">Released</p><ul><li><span class="ic">${I_CAL}</span>${date(p.date)}</li></ul></div>
+      <div class="cs-group"><p class="cs-eb">Type</p><ul><li><span class="ic">${I_TAG}</span>${esc(p.type)}</li>${p.area ? `<li><span class="ic">${ico("M8 1.8l5.6 3v6.4L8 14.2l-5.6-3V4.8zM2.4 4.8L8 7.9l5.6-3.1M8 7.9v6.3")}</span>${esc(p.area)}</li>` : ""}</ul></div>
+      ${tree ? `<div class="cs-group"><p class="cs-eb">Where to find it</p>${tree}</div>` : ""}`;
 
   // lead: the entry's video (plays in place) or its image; the body's own first figure is dropped when it repeats the lead
   const lead = document.getElementById("bpLead");
@@ -53,8 +54,9 @@
   // side rail: back link, contents, subscribe (same markup as the blog post)
   const toc = B.toc || [];
   document.getElementById("csSide").innerHTML = `
+    <a class="cs-back" href="changelog.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>All updates</a>
+    ${sideFacts}
     <div class="cs-stick">
-      <a class="cs-back" href="changelog.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>All updates</a>
       ${toc.length > 1 ? `<nav class="cs-toc" aria-label="On this page">${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</nav>` : ""}
       <form class="cs-form bp-sub" novalidate>
         <label class="cta-f cs-email"><input type="email" placeholder="Work Email" aria-label="Work email" autocomplete="email"></label>

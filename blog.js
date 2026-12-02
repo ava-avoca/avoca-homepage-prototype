@@ -86,14 +86,14 @@
   document.getElementById("csTitle").textContent = p.title;
   const dek = document.getElementById("bpDek"); if (p.excerpt) dek.textContent = p.excerpt; else dek.remove();
   const byline = p.authors.length ? p.authors.map((a) => esc(a.name)).join(", ") : "Avoca team";
-  document.getElementById("bpMeta").innerHTML = `
-    <div><dt>Written by</dt><dd>${byline}</dd></div>
-    <div><dt>Published</dt><dd>${date(p.date)}${p.readMin ? ` · ${p.readMin} min read` : ""}</dd></div>
-    <div><dt>Topic</dt><dd><a class="bp-topic" href="blog.html?topic=${encodeURIComponent(p.topic)}">${topicIco(p.topic)}${esc(p.category)}</a></dd></div>`;
-  // key-topic CTA: AI posts invite a call with the AI, everything else goes to the demo form at the foot of the page
-  const CTA = { AI: ["Talk to our AI", "https://www.avoca.ai/try-avoca"] };
-  const [ctaTxt, ctaHref] = CTA[p.topic] || ["Book a Demo", "#ctaForm"];
-  document.getElementById("bpCta").innerHTML = `<a class="btn" data-variant="shift" data-tone="blue" href="${ctaHref}">${ctaTxt}</a>`;
+  // the facts live in the sidebar as icon lists (same as the customer story's Company / Avoca products groups)
+  const I_PER = ico("M8 8a2.8 2.8 0 1 0 0-5.6A2.8 2.8 0 0 0 8 8zM2.6 14c.5-2.6 2.7-4.3 5.4-4.3s4.9 1.7 5.4 4.3");
+  const I_CAL = ico("M2.5 3.5h11v10h-11zM2.5 6.5h11M5.5 2v3M10.5 2v3"), I_CLK = ico("M8 14.2A6.2 6.2 0 1 1 8 1.8a6.2 6.2 0 0 1 0 12.4zM8 4.6V8l2.4 1.6");
+  const row = (ic, t) => (t ? `<li><span class="ic">${ic}</span>${t}</li>` : "");
+  const sideFacts = `
+      <div class="cs-group"><p class="cs-eb">Written by</p><ul>${(p.authors.length ? p.authors : [{ name: "Avoca team" }]).map((a) => row(I_PER, esc(a.name))).join("")}</ul></div>
+      <div class="cs-group"><p class="cs-eb">Published</p><ul>${row(I_CAL, date(p.date))}${p.readMin ? row(I_CLK, `${p.readMin} min read`) : ""}</ul></div>
+      <div class="cs-group"><p class="cs-eb">Topic</p><ul><li><a class="bp-topic" href="blog.html?topic=${encodeURIComponent(p.topic)}"><span class="ic">${topicIco(p.topic)}</span>${esc(p.category)}</a></li></ul></div>`;
   const lead = document.getElementById("bpLead");
   if (p.img) lead.innerHTML = `<img src="${img(p.img, 1600)}" alt="" width="${p.imgW || 1600}" height="${p.imgH || 900}">`; else lead.remove();
   const art = document.getElementById("csBody");
@@ -113,8 +113,9 @@
   // side rail: contents ruler + subscribe
   const toc = p.toc || [];
   document.getElementById("csSide").innerHTML = `
+    <a class="cs-back" href="blog.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>All articles</a>
+    ${sideFacts}
     <div class="cs-stick">
-      <a class="cs-back" href="blog.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>All articles</a>
       ${toc.length > 1 ? `<nav class="cs-toc" aria-label="On this page">${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</nav>` : ""}
       <form class="cs-form bp-sub" novalidate>
         <label class="cta-f cs-email"><input type="email" placeholder="Work Email" aria-label="Work email" autocomplete="email"></label>
