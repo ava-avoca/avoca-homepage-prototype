@@ -391,3 +391,4 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-bs-logo { filter: brightness(0) invert(94%) sepia(6%) saturate(300%) hue-rotate(345deg); } /* logo in parchment */
 /* hero H1: Special Gothic condensed at SemiBold (the Condensed One face has a single weight, so use the variable family) */
 .cp-hero-top h1 { font-family: "Special Gothic", var(--font-display); font-stretch: condensed; font-weight: 600; }
+.cp-bs { background: #1c2128; } /* customer cards: near-black slate */
