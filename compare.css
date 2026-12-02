@@ -483,7 +483,7 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-bx > .bx img { transition: none; }
 .cp-bx { --bx-desc: 16px; --bx-desc-lh: 1.5; }
 .cp-bx .bx-meta, .cp-bx .bx-body, .cp-bx .bx-stat span, .cp-bx .bx-who, .cp-bx .bx-who b {
-  font-size: var(--bx-desc); line-height: var(--bx-desc-lh); font-weight: 400; letter-spacing: 0; color: inherit; }
+  font-size: var(--bx-desc); line-height: var(--bx-desc-lh); font-weight: 500; letter-spacing: 0; color: inherit; }
 .cp-bx .bx-meta { margin-top: 8px; }
 .cp-bx .bx-float .bx-body, .cp-bx .bx-panel .bx-body { margin-top: 8px; }
 .cp-bx .bx-panel .bx-body { margin-top: auto; }

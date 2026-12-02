@@ -1742,7 +1742,7 @@ body[data-era="new"] .stories .st-ticker { width: 100%; height: 64px; border-top
 .vt-label { display: none; }
 /* verticals headline: Scale-style punch — big, tight, regular weight; the changing word takes an earthy tone */
 .vt-copy { gap: 40px; width: min(900px, calc(100% - 48px)); }
-.vt-copy h2 { font-size: clamp(44px, 5.4vw, 84px); line-height: 1.04; font-weight: 400; letter-spacing: -.045em; color: var(--navy); }
+.vt-copy h2 { font-size: clamp(44px, 5.4vw, 84px); line-height: 1.04; font-weight: 500; letter-spacing: -.045em; color: var(--navy); }
 .vt-copy h2 .vt-word { color: var(--earth-taupe); transition: opacity .14s ease, transform .3s var(--ease-out), color .2s ease; }
 .vt-tile:hover img, .vt-tile:focus-visible img { outline: 3px solid var(--c, var(--earth-taupe)); outline-offset: -3px; }
 .vt-cta { background: var(--earth-espresso); }
@@ -1863,7 +1863,7 @@ body[data-era="new"] .ft-replay { display: none; }
 .v3-ind { --ic-small: clamp(200px, 15vw, 292px); --ic-big: clamp(340px, 28vw, 545px); --ic-gap: clamp(32px, 3.6vw, 70px);
   background: var(--cream); color: var(--navy); padding: 120px 0 140px; overflow: hidden; border-bottom: 1px solid var(--rule); }
 .ic-head { text-align: center; padding: 0 24px; }
-.ic-head h2 { margin: 0 0 32px; font-size: clamp(40px, 3.6vw, 60px); line-height: 1.05; font-weight: 400; letter-spacing: -.03em; }
+.ic-head h2 { margin: 0 0 32px; font-size: clamp(40px, 3.6vw, 60px); line-height: 1.05; font-weight: 500; letter-spacing: -.03em; }
 .ic-head p { margin: 0 auto; max-width: 560px; font-size: 19px; line-height: 1.5; }
 .ic-ctrl { position: relative; display: flex; align-items: center; justify-content: center; height: 40px; margin: 64px 24px 56px; }
 .ic-arrow { all: unset; position: absolute; top: 50%; translate: 0 -50%; width: 36px; height: 36px; display: grid; place-items: center; cursor: pointer;
@@ -1902,7 +1902,7 @@ body[data-era="new"] .ft-replay { display: none; }
 /* row: big light figure on the left, the description on the right, sitting on the figure's baseline */
 .rs-row { --rs-x: 32px; position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; column-gap: 48px;
   margin: 0 calc(var(--rs-x) * -1); padding: 40px var(--rs-x) 36px; background-color: transparent; transition: background-color .9s ease, background-size 1.2s cubic-bezier(.65,0,.35,1); }
-.rs-row b { display: flex; align-items: baseline; font-family: var(--font-sans); font-weight: 400; letter-spacing: -.045em; line-height: .9; font-size: clamp(80px, 9.4vw, 168px); color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rs-row b { display: flex; align-items: baseline; font-family: var(--font-sans); font-weight: 500; letter-spacing: -.045em; line-height: .9; font-size: clamp(80px, 9.4vw, 168px); color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rs-row b em { font-style: normal; }
 .rs-row b i { font-style: normal; font-size: .42em; letter-spacing: -.02em; margin-left: .08em; }
 .rs-row b i.pre { margin: 0 .04em 0 0; }
@@ -2071,7 +2071,7 @@ body[data-era="new"] .ctrl .tl-tile:hover { background: #fff; border-color: #fff
 /* Results: the big figures on the right (label left), light */
 .rs-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
 .rs-row > span { order: 1; }
-.rs-row b { order: 2; justify-self: end; font-weight: 400; }
+.rs-row b { order: 2; justify-self: end; font-weight: 500; }
 /* light weight in the same family: Instrument Sans stops at 400, so an SVG erode filter (#rs-light in index.html) thins
    the rendered strokes evenly; same shapes, lighter weight, works on any background */
 .rs-row b .rs-n { filter: url(#rs-light); } /* digits only; the small +, $, B, x stay as set */
@@ -2085,7 +2085,7 @@ body[data-era="new"] .ctrl .tl-tile:hover { background: #fff; border-color: #fff
 @media (max-width: 760px) { .rg-scroll { height: 140vh; } }
 /* Results figures: regular Instrument Sans (no thinning filter), smaller */
 .rs-row b .rs-n { filter: none; }
-.rs-row b { font-size: clamp(64px, 7vw, 124px); font-weight: 400; }
+.rs-row b { font-size: clamp(64px, 7vw, 124px); font-weight: 500; }
 @media (max-width: 760px) { .rs-row b { font-size: clamp(44px, 12vw, 80px); } }
 
 /* footer: hairline above the bottom row (under the wordmark) */
@@ -2127,7 +2127,7 @@ body[data-era="new"] .era-side .era-cta:hover svg { transform: translate(2px, -2
 
 /* hero masthead: description with a quieter Book a demo link stacked beneath it */
 body[data-era="new"] .era-side { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 16px; }
-body[data-era="new"] .era-side .era-cta { gap: 10px; padding-bottom: 5px; font-size: 14px; font-weight: 400; color: color-mix(in srgb, var(--cream) 80%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--cream) 45%, transparent); }
+body[data-era="new"] .era-side .era-cta { gap: 10px; padding-bottom: 5px; font-size: 14px; font-weight: 500; color: color-mix(in srgb, var(--cream) 80%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--cream) 45%, transparent); }
 body[data-era="new"] .era-side .era-cta:hover, body[data-era="new"] .era-side .era-cta:focus-visible { color: #fff; border-color: #fff; }
 body[data-era="new"] .era-side .era-cta svg { width: 10px; height: 10px; }
 
