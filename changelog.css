@@ -233,3 +233,6 @@ button.cl-watch:focus-visible { outline: 2px solid var(--blue); outline-offset: 
 .cl-tip b { display: block; margin-bottom: 6px; font-weight: 600; color: var(--navy); }
 .cl-tip p { margin: 0 !important; }
 .changelog-post .bl-card-img .cl-thumb { position: absolute; inset: 0; }
+/* tighter gap between the latest card and the list's top rail */
+.cl-latest, .cl-latest:has(+ .cl-stats[hidden]:not(.ed-hidden)) { padding-bottom: 72px; }
+@media (max-width: 900px) { .cl-latest, .cl-latest:has(+ .cl-stats[hidden]:not(.ed-hidden)) { padding-bottom: 48px; } }
