@@ -10,3 +10,6 @@ assets/hero-placeholder.mp4
 out/
 .impeccable/hook.cache.json
 __pycache__/
+
+# per-machine Claude Code settings (cross-folder access for the team folders)
+.claude/settings.local.json
