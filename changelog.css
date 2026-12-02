@@ -194,3 +194,18 @@ button.cl-watch:focus-visible { outline: 2px solid var(--blue); outline-offset: 
   .cl-row-side time { padding-bottom: 0; border-bottom: 0; }
 }
 .cl-stats[hidden]:not(.ed-hidden) { display: none; } .cl-latest:has(+ .cl-stats[hidden]:not(.ed-hidden)) { padding-bottom: 96px; }
+
+/* rows v4: no card, just a divider between updates, and more air between items and sections */
+.cl-rows { gap: 0; }
+.cl-row { background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 56px 0; }
+.cl-row:first-child { padding-top: 32px; }
+.cl-row:last-child { border-bottom: 0; }
+.cl-latest { padding-bottom: 136px; }
+.cl-latest:has(+ .cl-stats[hidden]:not(.ed-hidden)) { padding-bottom: 136px; }
+.cl-hero { padding-bottom: 80px; }
+.cl-list { padding-bottom: 160px; }
+@media (max-width: 900px) {
+  .cl-row { padding: 40px 0; } .cl-row:first-child { padding-top: 24px; }
+  .cl-latest, .cl-latest:has(+ .cl-stats[hidden]:not(.ed-hidden)) { padding-bottom: 80px; }
+  .cl-list { padding-bottom: 96px; }
+}
