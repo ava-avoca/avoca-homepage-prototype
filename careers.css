@@ -88,7 +88,7 @@ html.cr-intro .cr-title { visibility: hidden; }
 /* ---------- Team: full-bleed Series B film under a black scrim ---------- */
 .cr-team { position: relative; display: block; min-height: min(86svh, 820px); margin: 120px 0; overflow: hidden; background: #000; color: #fff; }
 .cr-team-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.cr-team::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, rgba(0, 0, 0, .7), rgba(0, 0, 0, .1) 60%); pointer-events: none; }
+.cr-team::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .7), rgba(0, 0, 0, 0) 55%); /* only behind the quote; the top of the film stays clear */ pointer-events: none; }
 .cr-team-quote { position: absolute; z-index: 1; left: var(--nav-l, var(--pad)); bottom: 80px; max-width: 26rem; margin: 0; }
 .cr-team-quote blockquote { margin: 0 0 14px; font: 500 clamp(1.125rem, 1.4vw, 1.375rem)/1.4 var(--sans); color: #fff; text-wrap: pretty; }
 .cr-team-quote blockquote::before { content: "\201C"; } .cr-team-quote blockquote::after { content: "\201D"; }
