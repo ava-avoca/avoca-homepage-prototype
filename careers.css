@@ -160,8 +160,6 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-bf-items > li { padding: 20px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
 .cr-bf-items h3 { margin: 0 0 6px; font: 600 1.125rem/1.3 var(--sans); }
 .cr-bf-items p { margin: 0; font: 500 1rem/1.45 var(--sans); color: color-mix(in srgb, var(--ink) 78%, transparent); }
-.cr-tag { display: inline-flex; margin-top: 12px; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; background: var(--ink); color: #fff; font: 600 .75rem/1 var(--sans); letter-spacing: .02em; text-transform: uppercase; }
-.cr-tag svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: square; stroke-linejoin: miter; }
 .cr-bf-note { margin: 16px 0 0; font: 500 .875rem/1.4 var(--sans); color: color-mix(in srgb, var(--ink) 65%, transparent); }
 
 /* ---------- Open roles ---------- */
@@ -223,7 +221,6 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-bf-more { display: block; margin-top: 8px; }
   .cr-bf-more .cr-bf-items > li { border-color: color-mix(in srgb, currentColor 25%, transparent); }
   .cr-bf-more .cr-bf-items p { color: inherit; }
-  .cr-bf-more .cr-tag { padding: 4px 9px 4px 7px; border: 1px solid currentColor; background: none; color: inherit; }
 
   .cr-bf-more .cr-bf-items > li:last-child { border-bottom: 0; padding-bottom: 4px; }
   .cr-bf-out .cr-bf-items { display: none; }

@@ -897,19 +897,9 @@ _tm = _cr["team"]
 _jn = _cr["join"]
 _bf = _cr["benefits"]
 _BF_TONES = ["blue", "sky", "amber", "orange", "navy", "cream"]
-_BF_ICO = {  # 16px line icons, square caps to match the flat system
-    "check": '<path d="M3 8.5l3.2 3L13 4.5"/>',
-    "calendar": '<path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2v3M10.5 2v3"/>',
-    "clock": '<path d="M8 2.5a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11zM8 5v3.2l2.2 1.6"/>',
-    "dollar": '<path d="M10.8 4.6c-.6-.9-1.6-1.3-2.8-1.3c-1.6 0-2.7.8-2.7 2c0 2.9 5.7 1.6 5.7 4.6c0 1.3-1.2 2.2-3 2.2c-1.4 0-2.5-.5-3.1-1.5M8 1.8v12.4"/>',
-    "infinity": '<path d="M8 8c-1.3-1.8-2.4-2.7-3.6-2.7a2.7 2.7 0 0 0 0 5.4c1.2 0 2.3-.9 3.6-2.7c1.3-1.8 2.4-2.7 3.6-2.7a2.7 2.7 0 0 1 0 5.4c-1.2 0-2.3-.9-3.6-2.7z"/>',
-}
-def _bf_tag(t):
-    if not t: return ""
-    return (f'<span class="cr-tag"><svg viewBox="0 0 16 16" aria-hidden="true">{_BF_ICO[t["icon"]]}</svg>{_e(t["text"])}</span>')
 def _bf_items(g):
     return '<ul class="cr-bf-items">' + "".join(
-        f'<li><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p>{_bf_tag(it.get("tag"))}</li>'
+        f'<li><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></li>'
         for it in g["items"]) + '</ul>'
 _benefits = "\n          ".join(f"""<li class="cr-bf" data-tone="{_BF_TONES[i % 6]}"><button type="button" class="cr-bf-head" aria-expanded="false" aria-controls="crBf{i}" data-i="{i}"><span class="cr-bf-name"><span>{_e(g["name"])}</span><span class="cr-bf-lead"><span>{_e(g["lead"])}</span></span></span>{_ARR}</button><div class="cr-bf-body" id="crBf{i}"><div><div class="cr-bf-more">{_bf_items(g)}</div></div></div></li>""" for i, g in enumerate(_bf["groups"]))
 _depts = {}

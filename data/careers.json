@@ -160,27 +160,15 @@
         "items": [
           {
             "title": "Medical",
-            "text": "Four Cigna plans, including one that costs you $0 a paycheck. No referrals needed.",
-            "tag": {
-              "text": "$0 option",
-              "icon": "dollar"
-            }
+            "text": "Four Cigna plans, including one that costs you $0 a paycheck. No referrals needed."
           },
           {
             "title": "Dental & vision",
-            "text": "100% paid for you, 80% for your family.",
-            "tag": {
-              "text": "100% paid for you",
-              "icon": "check"
-            }
+            "text": "100% paid for you, 80% for your family."
           },
           {
             "title": "Fertility",
-            "text": "IVF covered, with no lifetime limit, on our Buy Up plan.",
-            "tag": {
-              "text": "No lifetime limit",
-              "icon": "infinity"
-            }
+            "text": "IVF covered, with no lifetime limit, on our Buy Up plan."
           },
           {
             "title": "Disability & life",
@@ -194,11 +182,7 @@
         "items": [
           {
             "title": "401(k)",
-            "text": "Pre-tax or Roth, with no waiting period.",
-            "tag": {
-              "text": "Day one",
-              "icon": "calendar"
-            }
+            "text": "Pre-tax or Roth, with no waiting period."
           },
           {
             "title": "Equity",
@@ -224,11 +208,7 @@
           },
           {
             "title": "Parental leave",
-            "text": "8 weeks at full pay for every new parent (birth, adoption or foster), plus 6–8 weeks of fully paid recovery for birthing parents.",
-            "tag": {
-              "text": "Full pay",
-              "icon": "check"
-            }
+            "text": "8 weeks at full pay for every new parent (birth, adoption or foster), plus 6–8 weeks of fully paid recovery for birthing parents."
           }
         ]
       },
@@ -242,19 +222,11 @@
           },
           {
             "title": "Wellness",
-            "text": "Up to $100 a month for the gym, classes or a massage, starting day one.",
-            "tag": {
-              "text": "Day one",
-              "icon": "calendar"
-            }
+            "text": "Up to $100 a month for the gym, classes or a massage, starting day one."
           },
           {
             "title": "Support",
-            "text": "Free, confidential 24/7 help for you and your household, including counseling sessions.",
-            "tag": {
-              "text": "24/7",
-              "icon": "clock"
-            }
+            "text": "Free, confidential 24/7 help for you and your household, including counseling sessions."
           }
         ]
       },
@@ -286,11 +258,7 @@
           },
           {
             "title": "Late-night rides",
-            "text": "Working past 9 PM? Your Uber home is on us.",
-            "tag": {
-              "text": "On us",
-              "icon": "check"
-            }
+            "text": "Working past 9 PM? Your Uber home is on us."
           }
         ]
       }
