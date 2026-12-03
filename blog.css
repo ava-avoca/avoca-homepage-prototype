@@ -311,5 +311,7 @@ main .bl-head h1 { font-size: clamp(36px, 3.2vw, 52px); }
 .bl-vid-btn { justify-self: start; margin: 0; }
 @media (min-width: 901px) { .bl-vid-btn { top: var(--bl-stick, 96px); } }
 /* blog posts: a hairline closes the intro, above the first section heading */
-.cms-story .bp-body > h2:first-of-type:not(:first-child) { margin-top: 56px; padding-top: 56px; border-top: 1px solid var(--rule); }
-@media (max-width: 760px) { .cms-story .bp-body > h2:first-of-type:not(:first-child) { margin-top: 40px; padding-top: 40px; } }
+.cms-story .bp-body > .bp-intro-rule { margin: 72px 0; }
+.cms-story .bp-body > .bp-intro-rule + h2 { margin-top: 0; }
+.bp-intro-rule i:first-child { left: calc(var(--l, 0px) - 11.5px); } .bp-intro-rule i:last-child { right: calc(var(--r, 0px) - 11.5px); }
+@media (max-width: 760px) { .cms-story .bp-body > .bp-intro-rule { margin: 48px 0; } }

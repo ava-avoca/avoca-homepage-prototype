@@ -176,6 +176,15 @@
   lead.remove(); // blog posts open straight into the text: no lead image (the Sanity image still feeds the share/JSON-LD tags)
   const art = document.getElementById("csBody");
   art.innerHTML = p.html;
+  // a full-page divider (like the customer story) between the intro and the first section; its rail markers line up with the column edges
+  const h2a = art.querySelector(":scope > h2");
+  if (h2a && h2a !== art.firstElementChild) {
+    const rule = document.createElement("div"); rule.className = "cs-rule bp-intro-rule"; rule.setAttribute("aria-hidden", "true"); rule.innerHTML = "<i></i><i></i>";
+    art.insertBefore(rule, h2a);
+    const col = art.closest(".cs-main");
+    const fit = () => { const c = col.getBoundingClientRect(), r = rule.getBoundingClientRect(); rule.style.setProperty("--l", c.left - r.left + "px"); rule.style.setProperty("--r", r.right - c.right + "px"); };
+    fit(); addEventListener("resize", fit);
+  }
 
   // authors: the card from the Figma; "More from" filters the index to that writer
   const LI = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M13.6 1H2.4A1.4 1.4 0 0 0 1 2.4v11.2A1.4 1.4 0 0 0 2.4 15h11.2a1.4 1.4 0 0 0 1.4-1.4V2.4A1.4 1.4 0 0 0 13.6 1zM5.2 12.9H3.1V6.2h2.1v6.7zM4.1 5.3a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zm8.8 7.6h-2.1V9.6c0-.8 0-1.8-1.1-1.8s-1.3.9-1.3 1.8v3.3H6.3V6.2h2v.9a2.2 2.2 0 0 1 2-1.1c2.1 0 2.5 1.4 2.5 3.2v3.7z"/></svg>';
