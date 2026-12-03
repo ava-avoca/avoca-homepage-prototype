@@ -850,10 +850,14 @@ assert 'id="clPost"' in clp and "changelog-post.js" in clp
 open("changelog-post.html", "w").write(clp.replace("{V}", V))
 print("built changelog-post.html")
 
-# ---------------- Careers (about page): parkerici.org's home hero (giant condensed title + scattered photo collage with parallax)
-# and its dark "Our Model" block as our values (rippling rings, one per value). Copy + photos: data/careers.json.
-import json as _json
+# ---------------- Careers (about page): parkerici.org's home page, section by section, with the live careers copy.
+# hero (giant condensed title + photo collage with parallax) -> 01/02 split sections -> values (dark, rippling rings) ->
+# team (dots that grow into photos near the cursor) -> photo band -> 03 (100-dot grid) -> quotes (dotted circle) ->
+# benefits (colored stacked rows) -> open roles (Ashby, via python3 fetch-careers.py). Copy + photos: data/careers.json.
+import json as _json, html as _html
 _cr = _json.load(open("data/careers.json"))
+_roles = _json.load(open("data/careers-roles.json"))
+_e = _html.escape
 # slot geometry in vw, from the reference at 1440: desktop (left, top, width, height), mobile (or None = hidden), parallax
 _CR_TOP = [((44.93, 9.03, 16.18, 21.6), (0, 4.69, 40.3, 50.75), 1), ((64.44, .63, 15.21, 19.1), None, 0), ((83.13, 3.61, 23.89, 32.01), (55.64, 2.39, 53.54, 67.02), 1)]
 _CR_STRIP = [((-10.56, 1.53, 23.82, 22.15), (-40.99, 1.81, 82.7, 47.56), 0), ((15.49, 11.81, 21.04, 23.75), (6.37, 61.43, 47.9, 54.06), 1), ((38.75, 4.65, 39.72, 22.85), None, 0), ((80.69, 11.81, 39.51, 21.88), (61.16, 27.26, 79.75, 44.15), 1)]
@@ -863,13 +867,46 @@ def _cr_photos(slots, photos, eager):
         st = "--dl:%svw;--dt:%svw;--dw:%svw;--dh:%svw" % d + (";--ml:%svw;--mt:%svw;--mw:%svw;--mh:%svw" % m if m else "")
         out.append(f'<div class="cr-ph{"" if m else " cr-dt"}" style="{st}"><div class="cr-ph-in"{" data-par" if par else ""}><img src="{ph["src"]}" alt="" style="object-position:{ph["pos"]}" loading="{"eager" if eager else "lazy"}" decoding="async"></div></div>')
     return "\n          ".join(out)
-_RIPPLE = '<svg viewBox="0 0 100 100" aria-hidden="true">' + "".join(f'<circle cx="50" cy="50" r="{r}" style="animation-delay:{dl}s"/>' for r, dl in ((49.5, 0), (33, -2.5), (16.5, -5))) + '</svg>'
+_RIPPLE = '<svg viewBox="0 0 100 100" aria-hidden="true">' + "".join(f'<circle cx="50" cy="50" r="49.5" style="animation-delay:{dl}s"/>' for dl in (0, -2.5, -5)) + '</svg>'
 _CR_RINGS = ["blue", "orange", "amber", "sky"]
-_hv = _cr["hero"]; _vv = _cr["values"]
-_rings = "\n          ".join(f'<button type="button" class="cr-ring cr-ring-{i + 1}" data-c="{_CR_RINGS[i]}" data-i="{i}" aria-pressed="false"><span>{v["name"]}</span>{_RIPPLE}</button>' for i, v in enumerate(_vv["items"]))
-_vtexts = "".join(f'<template data-i="{i}"><h2>{v["name"]}</h2><p>{v["text"]}</p></template>' for i, v in enumerate(_vv["items"]))
+_hv, _vv = _cr["hero"], _cr["values"]
+_ARR = '<svg viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+def _btn(label, href, tone="navy"):
+    return f'<a class="btn" data-variant="shift" data-tone="{tone}" href="{href}"><span class="btn-label">{_e(label)}</span></a>'
+def _split(sec, flip=False, extra=""):
+    return f"""    <section class="cr-split{" cr-flip" if flip else ""}" aria-labelledby="cr-{sec["num"]}">
+      <div class="cr-wrap">
+        <p class="cr-num">{sec["num"]}</p>
+        <h2 class="cr-h2" id="cr-{sec["num"]}">{_e(sec["title"])}</h2>
+        <div class="cr-split-grid">
+          <div class="cr-split-img"><img src="{sec["img"]}" alt="{_e(sec["alt"])}" loading="lazy" decoding="async"></div>
+          <div class="cr-split-copy"><h3>{_e(sec["lead"])}</h3><p>{_e(sec["body"])}</p></div>
+        </div>
+{extra}      </div>
+    </section>
+"""
+_bk = _cr["backers"]
+_backers = f"""        <div class="cr-backers">
+          <div class="cr-backers-head"><h3>{_e(_bk["title"])}</h3><p>{_e(_bk["body"])}</p></div>
+          <ul class="cr-logos">{"".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy"></li>' for l in _bk["logos"])}</ul>
+        </div>
+"""
+_rings = "\n          ".join(f'<button type="button" class="cr-ring cr-ring-{i + 1}" data-i="{i}" aria-pressed="false"><span>{_e(v["name"])}</span>{_RIPPLE}</button>' for i, v in enumerate(_vv["items"]))
+_vtexts = "".join(f'<template data-i="{i}"><h2>{_e(v["name"])}</h2><p>{_e(v["text"])}</p></template>' for i, v in enumerate(_vv["items"]))
+_tm = _cr["team"]
+_jn = _cr["join"]
+_qs = _cr["quotes"]
+_quotes = "".join(f'<figure class="cr-quote" data-i="{i}"{"" if i == 0 else " hidden"}><blockquote>{_e(q["text"])}</blockquote><figcaption><b>{_e(q["name"])}</b> {_e(q["role"])}</figcaption></figure>' for i, q in enumerate(_qs))
+_qdots = "".join(f'<button type="button" class="cr-qdot" data-i="{i}" aria-label="Quote {i + 1}" aria-pressed="{"true" if i == 0 else "false"}"></button>' for i in range(len(_qs)))
+_bf = _cr["benefits"]
+_BF_TONES = ["blue", "sky", "amber", "orange", "navy", "cream"]
+_benefits = "\n          ".join(f"""<li class="cr-bf" data-tone="{_BF_TONES[i % 6]}"><button type="button" class="cr-bf-head" aria-expanded="false" aria-controls="crBf{i}"><span>{_e(g["name"])}</span>{_ARR}</button><div class="cr-bf-body" id="crBf{i}"><div><p class="cr-bf-lead">{_e(g["lead"])}</p><dl>{"".join(f"<div><dt>{_e(a)}</dt><dd>{_e(b)}</dd></div>" for a, b in g["items"])}</dl></div></div></li>""" for i, g in enumerate(_bf["groups"]))
+_depts = {}
+for r in _roles: _depts.setdefault(r["department"], []).append(r)
+_rl = _cr["roles"]
+_rolelist = "".join(f"""<div class="cr-dept"><h3>{_e(d)} <span>{len(rs)}</span></h3><ul>{"".join(f'<li><a href="{_e(r["url"])}" target="_blank" rel="noopener"><span class="cr-role-t">{_e(r["title"])}</span><span class="cr-role-l">{_e(r["location"])}</span>{_ARR}</a></li>' for r in rs)}</ul></div>""" for d, rs in _depts.items()) or f'<p class="cr-empty">{_e(_rl["empty"])}</p>'
 crhead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n</head>')
-careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<body class="cms">', '<body class="cms cr-body">') + f'''
+careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<body class="cms">', '<body class="cms cr-body">') + f"""
   <main class="cr-page">
     <section class="cr-hero" aria-label="Careers">
       <div class="cr-hero-in">
@@ -877,26 +914,59 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
           {_cr_photos(_CR_TOP, _hv["photos_top"], True)}
         </div>
         <h1 class="cr-title"><span class="cr-dark">{"<br>".join(_hv["title_dark"])}</span><br>{"<br>".join(_hv["title_blue"])}</h1>
-        <p class="cr-lede">{_hv["lede"]}</p>
+        <div class="cr-lede"><p>{_e(_hv["lede"])}</p>{_btn(_hv["cta"], "#open-roles")}</div>
       </div>
       <div class="cr-strip" aria-hidden="true">
           {_cr_photos(_CR_STRIP, _hv["photos_strip"], False)}
       </div>
     </section>
-    <section class="cr-values" data-ground="dark" aria-label="{_vv["heading"]}">
+{_split(_cr["who"], extra=_backers)}{_split(_cr["how"], flip=True)}    <section class="cr-values" data-ground="dark" aria-label="{_e(_vv["heading"])}">
       <div class="cr-values-in">
         <div class="cr-rings" role="group" aria-label="Values">
           {_rings}
         </div>
         <div class="cr-vcopy">
-          <div class="cr-vtext" id="crVText" aria-live="polite"><h2>{_vv["heading"]}</h2><p>{_vv["body"]}</p></div>
+          <div class="cr-vtext" id="crVText" aria-live="polite"><h2>{_e(_vv["heading"])}</h2><p>{_e(_vv["body"])}</p></div>
           {_vtexts}
-          <a class="btn" data-variant="shift" data-tone="cream" href="{_vv["cta_href"]}"><span class="btn-label">{_vv["cta"]}</span></a>
+          {_btn(_vv["cta"], "#open-roles", "cream")}
         </div>
       </div>
     </section>
+    <section class="cr-team" aria-label="{_e(_tm["title"])}">
+      <div class="cr-dots" id="crDots" aria-hidden="true" data-photos="{",".join(_tm["photos"])}"></div>
+      <div class="cr-team-copy"><h2>{_e(_tm["title"])}</h2>{_btn(_tm["cta"], "#open-roles", "blue")}</div>
+    </section>
+    <div class="cr-band" aria-hidden="true"><img src="{_cr["band"]["img"]}" alt="" style="object-position:{_cr["band"]["pos"]}" loading="lazy" decoding="async"></div>
+    <section class="cr-join" aria-labelledby="cr-{_jn["num"]}">
+      <div class="cr-wrap">
+        <p class="cr-num">{_jn["num"]}</p>
+        <h2 class="cr-h2" id="cr-{_jn["num"]}">{_e(_jn["title"])}</h2>
+        <div class="cr-split-grid">
+          <div class="cr-grid100" id="crGrid100" aria-hidden="true"></div>
+          <div class="cr-split-copy cr-join-copy"><h3><em>{_e(_jn["stat"])}</em> {_e(_jn["stat_label"])}</h3><p class="cr-join-lead">{_e(_jn["lead"])}</p><p>{_e(_jn["body"])}</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="cr-quotes" data-ground="dark" aria-label="From the team">
+      <div class="cr-qring" id="crQRing" aria-hidden="true"></div>
+      <div class="cr-qstage">{_quotes}<div class="cr-qdots">{_qdots}</div></div>
+    </section>
+    <section class="cr-benefits" aria-labelledby="crBfTitle">
+      <div class="cr-wrap cr-split-grid">
+        <ul class="cr-bf-list">
+          {_benefits}
+        </ul>
+        <div class="cr-split-copy cr-bf-copy"><h3 id="crBfTitle">{_e(_bf["title"])}</h3><p>{_e(_bf["body"])}</p></div>
+      </div>
+    </section>
+    <section class="cr-roles" id="open-roles" aria-labelledby="crRolesTitle">
+      <div class="cr-wrap">
+        <h2 class="cr-h2" id="crRolesTitle">{_e(_rl["title"])}</h2>
+        <div class="cr-rolelist">{_rolelist}</div>
+      </div>
+    </section>
   </main>
-{footer}
+{{footer}}
   <script src="btn.js?v=1"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="careers.js?v={{V}}"></script>
@@ -904,6 +974,6 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
   <script src="mobile.js?v=36"></script>
 </body>
 </html>
-'''
+""".replace("{footer}", footer)
 open("careers.html", "w").write(careers.replace("{V}", V))
 print("built careers.html")
