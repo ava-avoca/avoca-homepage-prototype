@@ -897,7 +897,7 @@ _vrows = "".join(f'<li class="cr-vrow" data-tone="{_V_TONES[i % 4]}"><button typ
 _tm = _cr["team"]
 _map = _json.load(open("data/careers-map.json"))  # python3 make-us-map.py rebuilds it
 _jn = _cr["join"]
-_tlcards = "".join(f'<li class="cr-tl-card" data-at="{m["at"]}"><p class="cr-tl-date">{_e(m["date"]) if m["date"] else '<span class="cr-skel" aria-label="Date to come"></span>'}</p><h3>{_e(m["title"])}</h3><p>{_e(m["text"])}</p></li>' for m in _jn["timeline"])
+_tlcards = "".join(f'<li class="cr-tl-item" data-at="{m["at"]}"><p class="cr-tl-date">{_e(m["date"]) if m["date"] else '<span class="cr-skel" aria-label="Date to come"></span>'}</p><h3>{_e(m["title"])}</h3><p>{_e(m["text"])}</p></li>' for m in _jn["timeline"])
 _qs = _cr["quotes"]
 _quotes = "".join(f'<figure class="cr-quote" data-i="{i}"{"" if i == 0 else " hidden"}><blockquote>{_e(q["text"])}</blockquote><figcaption><b>{_e(q["name"])}</b> {_e(q["role"])}</figcaption></figure>' for i, q in enumerate(_qs))
 _qdots = "".join(f'<button type="button" class="cr-qdot" data-i="{i}" aria-label="Quote {i + 1}" aria-pressed="{"true" if i == 0 else "false"}"></button>' for i in range(len(_qs)))
@@ -948,7 +948,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
           <p class="cr-tl-count"><b id="crTlCount">{_e(_jn["stat"])}</b> {_e(_jn["stat_label"])}</p>
           <div class="cr-grid100" id="crGrid100" aria-hidden="true" data-moments="{",".join(str(m["at"]) for m in _jn["timeline"])}"></div>
         </div>
-        <ol class="cr-tl-cards" id="crTlCards">{_tlcards}</ol>
+        <ol class="cr-tl-list" id="crTlList">{_tlcards}</ol>
       </div>
     </section>
     <section class="cr-quotes" data-ground="dark" aria-label="From the team">

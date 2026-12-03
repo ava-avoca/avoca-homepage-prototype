@@ -176,15 +176,15 @@
   }
 
   // ---- come join us: a scroll timeline. The section pins; scrolling through it fills the 100 squares (one per
-  // person) in reading order. Squares flagged as moments light up amber, and each one brings its card up on the
-  // right, stacking on the ones before it.
+  // person) in reading order. Squares flagged as moments light up amber, and the matching moment in the list on the
+  // right lights up (the latest one in blue).
   const join = document.getElementById("crJoin");
   const g = document.getElementById("crGrid100");
   if (join && g) {
     const moments = g.dataset.moments.split(",").map(Number);
     g.innerHTML = Array.from({ length: 100 }, (_, i) => `<i${moments.includes(i + 1) ? ' class="is-m"' : ""}></i>`).join("");
     const sq = [...g.children];
-    const cards = [...document.querySelectorAll(".cr-tl-card")];
+    const items = [...document.querySelectorAll(".cr-tl-item")];
     const count = document.getElementById("crTlCount");
     let lit = -1, raf = 0;
     const set = () => {
@@ -196,12 +196,10 @@
       lit = n;
       sq.forEach((el, i) => el.classList.toggle("on", i < n));
       count.textContent = String(Math.max(1, n));
-      const shown = cards.filter((c) => +c.dataset.at <= Math.max(1, n));
-      cards.forEach((c) => {
-        const k = shown.indexOf(c), depth = shown.length - 1 - k;
-        c.classList.toggle("in", k > -1);
-        c.classList.toggle("top", k > -1 && depth === 0);
-        c.style.setProperty("--d", k > -1 ? depth : 0);
+      const reached = items.filter((c) => +c.dataset.at <= Math.max(1, n));
+      items.forEach((c) => {
+        c.classList.toggle("in", reached.includes(c));
+        c.classList.toggle("now", c === reached[reached.length - 1]);
       });
     };
     addEventListener("scroll", () => raf || (raf = requestAnimationFrame(set)), { passive: true });
