@@ -63,7 +63,7 @@
   const add = (a, b) => [a[0] + b[0], a[1] + b[1]];
   // index 0 = the near side (bucket hand), 1 = the far side
   const STAND = { th: [5, -5], kn: [-3, -5], ft: [0, 0], lean: 0, head: 0, ua: [2, -4], fa: [4, 6], us: [1, 1], fs: [1, 1] };
-  const CROUCH = { th: [66, 44], kn: [-112, -104], ft: [0, 18], lean: 45, head: -26, ua: [-4, 30], fa: [-4, 66], us: [1, 1], fs: [1, 1] };
+  const CROUCH = { th: [66, 44], kn: [-112, -104], ft: [0, 18], lean: 45, head: -26, ua: [-4, 18], fa: [-4, 44], us: [1, 1], fs: [1, 1] };
   const STARTLE = { th: [9, -9], kn: [-12, -14], ft: [0, 0], lean: -9, head: 18, ua: [34, 44], fa: [82, 98], us: [1, 1], fs: [1, 1] };
   const AKIMBO = { th: [7, -7], kn: [-4, -6], ft: [0, 0], lean: -3, head: 16, ua: [-34, -28], fa: [52, 58], us: [1, 1], fs: [1, 1] }; // hands on hips
   function walkPose(ph) {
@@ -115,44 +115,42 @@
   }
 
   // ---------- the man's drawing: flat fills, a hard shadow on the side away from the light, navy linework
-  const LX = 4.5, LY = -3; let cid = 0;
+  const LX = 7, LY = -4; let cid = 0;
   const part = (c, d) => { const k = "nwk" + cid++;
     return `<clipPath id="${k}"><path d="${d}"/></clipPath><path class="${c}-s" d="${d}"/><g clip-path="url(#${k})"><path class="${c}" d="${d}" transform="translate(${LX} ${LY})"/></g><path class="m-ink" d="${d}"/>`; };
   const ln = d => `<path class="m-line" d="${d}"/>`;
   const flat = (c, d) => `<path class="${c}" d="${d}"/><path class="m-ink" d="${d}"/>`;
+  // bold graphic: chunky geometric parts, one thick even outline, a big head, no fine detail
   const D = {
-    thigh: "M-15,-8C-15,-18 16,-18 16,-8L13,72C13,81 -12,81 -12,72Z",
-    shin: "M-12,-5C-12,-13 12,-13 12,-5L10,62L-10,62Z",
-    boot: "M-11,-13L9,-13C11,-5 18,-3 26,0C32,2 33,6 32,10L-12,10C-13,2 -12,-6 -11,-13Z",
-    shirt: "M-17,6C-21,-24 -23,-62 -19,-84C-16,-96 -4,-100 6,-99C16,-98 22,-90 22,-78C24,-56 22,-30 19,6Z",
-    neck: "M-6,-104L7,-104L7,-90L-6,-90Z",
-    belt: "M-18,-2L20,-2L20,8L-18,8Z",
-    pouch: "M-5,4L13,4L15,30C10,34 0,34 -3,30Z",
-    hamH: "M-3,6L-9,-24L-5,-25L1,5Z", hamS: "M-15,-30L3,-25L1,-19L-15,-23Z",
-    head: "M-9,2C-18,-4 -21,-22 -16,-34C-10,-46 8,-48 16,-38C19,-33 19,-28 18,-25L24,-19C25,-17 23,-16 19,-16L19,-12C20,-8 17,-3 12,-1C8,0 5,2 4,6Z",
-    ear: "M-4,-27C-10,-28 -11,-17 -4,-16Z",
-    hair: "M-18,-28C-21,-16 -15,-6 -9,-8L-9,-25Z",
-    cap: "M-19,-28C-21,-46 -4,-54 9,-50C17,-47 20,-38 19,-30Z",
-    brim: "M12,-32L34,-29C35,-26 31,-25 27,-25L12,-27Z",
-    stache: "M15,-16C16,-12.5 22,-12.5 21.5,-16Z",
-    sleeve: "M-11,-6C-11,-15 11,-15 11,-6L10,38C6,41 -6,41 -10,38Z",
-    arm: "M-7,32L7,32L6.5,62L-6.5,62Z",
-    fore: "M-7,-5C-7,-11 7,-11 7,-5L6,48L-6,48Z",
-    fist: "M-7,-3C-10,6 -8,15 0,16C8,15 9,6 7,-3Z",
+    thigh: "M-18,-10C-18,-22 19,-22 19,-10L18,74C18,84 -17,84 -17,74Z",
+    shin: "M-15,-6L15,-6L15,62L-15,62Z",
+    boot: "M-15,-15L13,-15L14,-4C26,-4 35,0 35,6L35,11L-15,11Z",
+    shirt: "M-23,6L-25,-82C-25,-97 -12,-103 1,-103C15,-103 27,-97 27,-82L24,6Z",
+    neck: "M-9,-108L10,-108L10,-92L-9,-92Z",
+    belt: "M-23,-4L24,-4L24,9L-23,9Z",
+    pouch: "M-8,4L14,4L14,32L-8,32Z",
+    hamH: "M-5,6L-11,-26L-4,-27L2,5Z", hamS: "M-19,-34L4,-29L2,-20L-19,-25Z",
+    head: "M-23,-30C-23,-50 -9,-60 4,-60C20,-60 29,-49 29,-36L37,-27L29,-22C28,-8 18,2 4,2C-12,2 -23,-12 -23,-30Z",
+    cap: "M-26,-34C-26,-58 -9,-69 6,-69C23,-69 32,-56 32,-38Z",
+    brim: "M20,-41L50,-37L50,-30L20,-33Z",
+    sleeve: "M-14,-8C-14,-20 14,-20 14,-8L14,36L-14,36Z",
+    arm: "M-10,30L10,30L10,62L-10,62Z",
+    fore: "M-10,-6L10,-6L10,48L-10,48Z",
+    fist: "M-11,6a11,11 0 1,0 22,0a11,11 0 1,0 -22,0Z",
   };
   const G = {
-    th: c => `<g class="${c}">${part("m-pant", D.thigh)}${ln("M3,20L5,58")}</g>`,
+    th: c => `<g class="${c}">${part("m-pant", D.thigh)}</g>`,
     sh: c => `<g class="${c}">${part("m-pant", D.shin)}</g>`,
-    ft: c => `<g class="${c}">${part("m-boot", D.boot)}<path class="m-sole" d="M-12,10L32,10"/>${ln("M0,-6L9,-3")}</g>`,
-    ua: c => `<g class="${c}">${part("m-skin", D.arm)}${part("m-shirt", D.sleeve)}${ln("M-10,30L10,30")}</g>`,
+    ft: c => `<g class="${c}">${part("m-boot", D.boot)}</g>`,
+    ua: c => `<g class="${c}">${part("m-skin", D.arm)}${part("m-shirt", D.sleeve)}</g>`,
     fa: c => `<g class="${c}">${part("m-skin", D.fore)}</g>`,
-    hd: c => `<g class="${c}">${part("m-skin", D.fist)}${ln("M-4,7L4,7")}</g>`,
+    hd: c => `<g class="${c}">${part("m-skin", D.fist)}</g>`,
   };
   const ID = ["ua1", "fa1", "hd1", "th1", "sh1", "ft1", "th0", "sh0", "ft0", "torso", "head"], IDF = ["ua0", "fa0", "hd0"];
   function buildMan() {
     const seg = id => { const k = id.slice(0, 2), far = id[2] === "1";
-      if (id === "torso") return `<g id="nw-torso">${part("m-skin", D.neck)}${part("m-shirt", D.shirt)}${flat("m-shirt", "M-7,-99L4,-88L14,-99")}${ln("M5,-72L17,-72M6,-72L6,-58L17,-58")}${part("m-belt", D.belt)}<path class="m-steel" d="M14,-3L22,-3L22,9L14,9Z"/>${part("m-belt", D.hamH)}${part("m-steel", D.hamS)}${part("m-belt", D.pouch)}${ln("M-4,12L14,12")}</g>`;
-      if (id === "head") return `<g id="nw-head">${flat("m-hair", D.hair)}${part("m-skin", D.head)}${part("m-skin", D.ear)}<path class="m-skin-s" d="M12,-27L19,-26L18.4,-22.5L12,-23Z"/>${ln("M10,-25.5L13.4,-25")}${ln("M8.5,-30.5L15,-29.6")}${flat("m-hair", D.stache)}${part("m-cap", D.cap)}${flat("m-cap-s", D.brim)}</g>`;
+      if (id === "torso") return `<g id="nw-torso">${part("m-skin", D.neck)}${part("m-shirt", D.shirt)}${part("m-belt", D.belt)}${part("m-belt", D.hamH)}${part("m-steel", D.hamS)}${part("m-belt", D.pouch)}</g>`;
+      if (id === "head") return `<g id="nw-head">${part("m-skin", D.head)}<circle class="m-eye" cx="15" cy="-33" r="3.4"/>${part("m-cap", D.cap)}${flat("m-cap-s", D.brim)}</g>`;
       return `<g id="nw-${id}">${G[k](far ? "is-far" : "")}</g>`; };
     $("nwManBack").innerHTML = ID.map(seg).join("");
     $("nwManFront").innerHTML = IDF.map(seg).join("");
@@ -350,7 +348,7 @@
     // he stops so that the bucket goes down a little left of center; he enters from just off the left edge
     L = { tw: 99, tl: 99, tt: 99, ts: 99, tg: 99, xs0: 0, v: 1, dig, cl, vx, vy, w, h };
     const kc = fk(CROUCH, 0), xEnd = CX - 34 - S * kc.arms[0].grip[0];
-    const xs0 = vx - S * 70, Dw = xEnd - xs0, v = Math.max(S * 270, Dw / 3.4);
+    const xs0 = vx - S * 70, Dw = xEnd - xs0, v = Math.max(S * 340, Dw / 2.7);
     Object.assign(L, { xs0, v, tw: (Dw - .25 * v) / v + .5 });
     L.tg = L.tw + .7;
     for (let t = L.tw; t < L.tw + 1; t += 1 / 240) { // the moment the bucket's base meets the ground
