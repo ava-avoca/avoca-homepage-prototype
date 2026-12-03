@@ -75,8 +75,7 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-vrow button { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; padding: clamp(14px, 1.15vw, 22px) clamp(20px, 2.4vw, 40px);
   border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: 400 clamp(2rem, 8.2cqw, 4.25rem)/.9 var(--display); text-transform: uppercase; }
 .cr-vrow button span { padding-top: .08em; }
-.cr-vrow button svg { width: 22px; height: 22px; flex: none; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
-.cr-vrow button[aria-pressed="true"] svg { transform: translateX(6px); }
+.cr-vrow .cr-arr { width: 26px; height: 26px; flex: none; } /* Lottie arrow (lottie-icons.js); plays on hover/focus */
 .cr-vrow button:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; }
 .cr-vside { position: sticky; top: 120px; padding-top: 8px; }
 .cr-vside h2 { margin: 0 0 24px; font: 600 1.75rem/1.2 var(--sans); color: var(--ink); }
@@ -145,9 +144,8 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-bf[data-tone="cream"] { --bg: #fff; --fg: var(--ink); }
 .cr-bf-head { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 26px 24px; border: 0; background: none; color: inherit;
   font: 400 3rem/1 var(--display); text-transform: uppercase; text-align: left; cursor: pointer; }
-.cr-bf-head svg { width: 20px; height: 20px; flex: none; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
-.cr-bf-head:hover svg { transform: translateX(4px); }
-.cr-bf-head[aria-expanded="true"] svg { transform: rotate(90deg); }
+.cr-bf-head .cr-arr { width: 22px; height: 22px; flex: none; transition: rotate .35s cubic-bezier(.2, .7, .2, 1); }
+.cr-bf-head[aria-expanded="true"] .cr-arr { rotate: 90deg; }
 .cr-bf-head:focus-visible { outline: 2px solid currentColor; outline-offset: -6px; }
 .cr-bf-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2, .7, .2, 1); }
 .cr-bf-body > div { overflow: hidden; padding: 0 24px; transition: padding .4s cubic-bezier(.2, .7, .2, 1); }
@@ -171,7 +169,7 @@ html.cr-intro .cr-title { visibility: hidden; }
   transition: color .25s ease, padding .35s cubic-bezier(.2, .7, .2, 1); }
 .cr-role-t { font: 600 1.25rem/1.3 var(--sans); }
 .cr-role-l { font: 500 1rem/1.4 var(--sans); color: #5b6478; }
-.cr-dept a svg { width: 20px; height: 20px; }
+.cr-dept a .cr-arr { width: 22px; height: 22px; }
 .cr-dept a:hover { color: var(--blue); padding-left: 12px; }
 .cr-empty { font: 500 1.25rem/1.45 var(--sans); }
 
@@ -222,7 +220,7 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-bf-copy { position: static; order: -1; }
   .cr-dept a { grid-template-columns: 1fr 20px; gap: 4px 16px; }
   .cr-role-l { grid-row: 2; }
-  .cr-dept a svg { grid-row: 1 / 3; grid-column: 2; }
+  .cr-dept a .cr-arr { grid-row: 1 / 3; grid-column: 2; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(.cr-body) { scroll-behavior: auto; }

@@ -870,7 +870,7 @@ def _cr_photos(slots, photos, eager):
 _RIPPLE = '<svg viewBox="0 0 100 100" aria-hidden="true">' + "".join(f'<circle cx="50" cy="50" r="49.5" style="animation-delay:{dl}s"/>' for dl in (0, -2.5, -5)) + '</svg>'
 _CR_RINGS = ["blue", "orange", "amber", "sky"]
 _hv, _vv = _cr["hero"], _cr["values"]
-_ARR = '<svg viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+_ARR = '<svg class="cr-arr" data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
 def _btn(label, href, tone="navy"):
     return f'<a class="btn" data-variant="shift" data-tone="{tone}" href="{href}"><span class="btn-label">{_e(label)}</span></a>'
 def _panel(sec, flip=False):
@@ -988,6 +988,8 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
 {{footer}}
   <script src="btn.js?v=1"></script>
   <script src="nav.js?v=1794969011"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
+  <script src="lottie-icons.js?v={{V}}"></script>
   <script src="assets/vendor/gsap.min.js?v={{V}}"></script>
   <script src="assets/vendor/SplitText.min.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
