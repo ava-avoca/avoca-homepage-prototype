@@ -239,3 +239,6 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-qring { animation: none; }
   .cr-grid100 i, .cr-tl-card { transition: none; }
 }
+
+/* one display face everywhere: the condensed font ships a single weight, so never let a heading's weight fake a bold */
+.cr-page :is(.cr-title, .cr-h2, .cr-vrow button) { font-weight: 400 !important; font-synthesis: none; } /* beats the site-wide main h2 600 !important */
