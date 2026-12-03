@@ -6,7 +6,7 @@ Legal pages live one folder down, so every relative URL from the shared chrome i
 import re, json, glob, os, html
 src = open("index.html").read()
 L = src.split("\n")
-V = "6"
+V = "10"
 
 def block(start_pat, end_pat):
     i = next(k for k, l in enumerate(L) if re.search(start_pat, l))
@@ -78,35 +78,41 @@ NAV_ORDER = [("privacy-policy", "Privacy Policy"), ("call-info-extension-privacy
 SHORT = dict(NAV_ORDER)  # page H1: the short name, without the "Avoca, " prefix the source titles carry
 ARROW = '<svg class="lg-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
 
-def others(current):
-    cards = "".join(f'<a class="lg-card" href="/legal/{s}.html"><span>{l}</span>{ARROW}</a>' for s, l in NAV_ORDER if s != current)
-    return f'<nav class="lg-others" aria-label="Other legal documents"><h2>Other legal documents</h2><div class="lg-cards">{cards}</div></nav>'
+DOC_ICO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>'
+BACK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
+
+def directory(current):
+    """the side rail's directory: every legal document, the open one marked"""
+    rows = "".join((f'<li><span class="lg-dir-on" aria-current="page"><span class="ic">{DOC_ICO}</span>{l}</span></li>' if s == current else
+                    f'<li><a href="/legal/{s}.html"><span class="ic">{DOC_ICO}</span>{l}</a></li>') for s, l in NAV_ORDER)
+    return f'<div class="cs-group lg-dir"><p class="cs-eb">Legal</p><ul>{rows}</ul></div>'
 
 def doc_page(slug, title_html, sub_html, toc, body_html, contact_html, meta_title, desc):
+    """same frame as a blog post / customer story: back link + directory and the title above the divider,
+    contents rail on the left and the document in the middle column below it"""
     body_html = re.sub(r'href="/legal/([\w-]+)"', r'href="/legal/\1.html"', body_html)  # in-text links to sibling documents resolve locally too
-    toc_html = ""
-    if toc:
-        items = "".join(f'<li><a href="#{t["id"]}">{html.escape(t["label"])}</a></li>' for t in toc)
-        toc_html = f'<aside class="lg-toc"><p class="lg-toc-h">On this page</p><nav aria-label="On this page"><ul>{items}</ul></nav></aside>'
-    sub = f'<p class="lg-date">{sub_html}</p>' if sub_html else ""
-    contact = f'<div class="lg-contact">{contact_html}</div>' if contact_html else ""
+    toc_html = f'<nav class="cs-toc" aria-label="On this page">{"".join(f'<a href="#{t["id"]}">{html.escape(t["label"])}</a>' for t in toc)}</nav>' if toc else ""
+    sub = f'<p class="bp-dek lg-date">{sub_html}</p>' if sub_html else ""
+    contact = f'<div class="lg-contact" id="contact">{contact_html}</div>' if contact_html else ""
     body = f'''
-  <main class="legal-page">
-    <section class="lg-head bp" data-frame="on">
-      {FRAME}
-      <div class="cms-wrap">
-        <h1>{html.escape(SHORT.get(slug, html.unescape(title_html)))}</h1>
-        {sub}
-      </div>
-    </section>
-    <section class="lg-doc bp{' lg-solo' if not toc else ''}" data-frame="on">
-      {FRAME}
-      <div class="cms-wrap lg-layout">
-        {toc_html}
-        <div class="lg-main">
-          <div class="lg-body">{body_html}</div>
-          {contact.replace('class="lg-contact"', 'class="lg-contact" id="contact"', 1) if contact else ""}
-          {others(slug)}
+  <main class="cms-story legal-doc">
+    <section class="cs-top">
+      <div class="cms-wrap cs-layout">
+        <aside class="cs-side">
+          <div class="bp-top"><div class="bp-facts">
+            <a class="cs-back" href="/site-index.html">{BACK}All pages</a>
+            {directory(slug)}
+          </div></div>
+          <div class="cs-stick">{toc_html}</div>
+        </aside>
+        <div class="cs-main">
+          <header class="bp-head">
+            <h1 class="cs-title bp-display">{html.escape(SHORT.get(slug, html.unescape(title_html)))}</h1>
+            {sub}
+          </header>
+          <div class="cs-rule" aria-hidden="true"><i></i><i></i></div>
+          <article class="lg-body">{body_html}</article>
+          {contact}
         </div>
       </div>
     </section>
