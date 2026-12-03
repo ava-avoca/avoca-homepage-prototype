@@ -272,20 +272,19 @@ vr_body = f"""<body class="nf-body vr-body">
   <main class="vr">
     <a class="nf-brand" href="index.html" aria-label="Avoca home"><span class="nf-logo-i"></span><span class="nf-logo-w"></span></a>
     <section class="vr-hero">
-      <h1 class="vr-title"><span class="vr-404">404.</span> Wrong address.</h1>
-      <p class="vr-line">Dispatch sent you somewhere that isn't on the route. <span class="vr-k-desk">Press space to drive while we reroute you.</span><span class="vr-k-touch">Tap the van to drive while we reroute you.</span></p>
-      <div class="vr-stage">
-        <canvas class="vr-canvas" role="img" aria-label="Mini game: drive the Avoca van over traffic cones. Press space to start."></canvas>
-        <p class="vr-msg" aria-live="polite"></p>
-        <div class="vr-over" hidden>
-          <p class="vr-over-t">Flat tire</p>
-          <button class="vr-restart" type="button" aria-label="Roll again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button>
-          <p class="vr-over-s"><span class="vr-k-desk">Space to roll again.</span><span class="vr-k-touch">Tap to roll again.</span></p>
-        </div>
-      </div>
-      <p class="vr-hint"><span class="vr-k-desk"><kbd>Space</kbd> to jump, <kbd>&darr;</kbd> to fold the ladder</span><span class="vr-k-touch">Tap the van to jump</span></p>
-      <div class="vr-actions">{btn("Back to Home", "index.html", "navy")}{btn("Book a Demo", "demo.html")}</div>
+      <h1 class="vr-title"><span class="vr-404" aria-hidden="true">404</span><span class="sr-only">Page not found.</span> <span class="vr-sub">Wrong address.</span></h1>
     </section>
+    <div class="vr-stage">
+      <canvas class="vr-canvas" role="img" aria-label="Mini game: drive the Avoca van over traffic cones. Press space to start."></canvas>
+      <p class="vr-msg" aria-live="polite"></p>
+      <div class="vr-over" hidden>
+        <p class="vr-over-t">Flat tire</p>
+        <button class="vr-restart" type="button" aria-label="Roll again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button>
+        <p class="vr-over-s"><span class="vr-k-desk">Space to roll again.</span><span class="vr-k-touch">Tap to roll again.</span></p>
+      </div>
+    </div>
+    <p class="vr-hint"><span class="vr-k-desk"><kbd>Space</kbd> to drive, <kbd>&darr;</kbd> to fold the ladder</span><span class="vr-k-touch">Tap the van to drive</span></p>
+    <div class="vr-actions">{btn("Back to Home", "index.html", "navy")}{btn("Book a Demo", "demo.html")}</div>
   </main>
   <script src="404-van.js?v={V}"></script>
 </body>

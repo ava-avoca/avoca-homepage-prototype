@@ -10,7 +10,7 @@
   const TOUCH = matchMedia("(pointer: coarse)").matches;
 
   // Chrome's numbers, per 60 fps frame (scaled by dt / 16.67 so 120 Hz screens run at the same speed)
-  const W = 600, H = 150, GROUND = 137, X0 = 50;
+  let W = 600; const H = 150, GROUND = 137, X0 = 50; // W follows the window: the road runs edge to edge
   const CFG = { speed: 6, accel: .001, max: 13, mobile: TOUCH ? 1.2 : 1, gravity: .6, jumpV: -10, minJump: 30, maxJumpY: 30, drop: -5,
                 dropK: 3, gapK: .6, maxGapK: 1.5, clearMs: 3000, scoreK: .025, flashAt: 100, nightAt: 700, nightMs: 12000, overheadAt: 8.5 };
 
@@ -121,11 +121,12 @@
     for (const ch of s) { const f = FONT[ch]; f.forEach((r, j) => [...r].forEach((b, i) => { if (b === "1") ctx.fillRect(x + i * k, y + j * k, k, k); })); x += (f[0].length + 1) * k; }
   }
 
-  // ---------- canvas size: 600x150 logical, sharp at any width and pixel ratio
+  // ---------- canvas size: 150 units tall at 2px a unit (1.6 on phones), as wide as the window, sharp at any pixel ratio
   let K = 1;
   function size() {
-    const w = stage.clientWidth, dpr = Math.max(1, devicePixelRatio || 1);
-    cv.width = Math.round(w * dpr); cv.height = Math.round(w * dpr * H / W);
+    const w = stage.clientWidth, dpr = Math.max(1, devicePixelRatio || 1), unit = matchMedia("(max-width: 699px)").matches ? 1.6 : 2;
+    W = w / unit;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(H * unit * dpr);
     K = cv.width / W;
     ctx.setTransform(K, 0, 0, K, 0, 0); ctx.imageSmoothingEnabled = false;
   }
