@@ -1,0 +1,94 @@
+{
+  "seo_title": "Become a Partner",
+  "meta": "Partner with Avoca to earn recurring revenue and bring AI to every call, chat and text in home services.",
+  "hero": {
+    "eyebrow": "Trusted by 100+ partners nationwide",
+    "title_top": "Grow together.",
+    "title_bottom": "Win together.",
+    "sub": "Avoca partners with the most trusted names in home services to bring AI-powered efficiency to every call, chat and text.",
+    "cta": {"label": "View partnership tiers", "href": "#tiers"},
+    "cta2": {"label": "Refer a business", "href": "https://www.avoca.ai/refer"},
+    "photos": [
+      {"src": "assets/partners/team.jpg", "pos": "62% 30%"},
+      {"src": "assets/partners/type-distributors.jpg", "pos": "50% 50%"},
+      {"src": "assets/partners/type-marketing.jpg", "pos": "50% 40%"}
+    ]
+  },
+  "logos": {
+    "title": "Partners we grow with",
+    "body": "Associations, coaches and networks that bring Avoca to their members.",
+    "items": [
+      {"name": "CertainPath", "src": "assets/partners/logo-certainpath.png"},
+      {"name": "Clover", "src": "assets/partners/logo-clover.png"},
+      {"name": "EGIA", "src": "assets/partners/logo-egia.png"},
+      {"name": "Elite Call", "src": "assets/partners/logo-elitecall.png"}
+    ]
+  },
+  "why": {
+    "title": "What partners get",
+    "items": [
+      {"title": "Shared revenue", "text": "Earn recurring commissions on every referral that signs."},
+      {"title": "Co-branded pages", "text": "Your brand and Avoca on one page, built for your audience."},
+      {"title": "Training and support", "text": "Get the training and support you need to sell and succeed."}
+    ]
+  },
+  "tiers": {
+    "title": "Partnership tiers",
+    "body": "Choose the model that fits your business.",
+    "items": [
+      {
+        "name": "Affiliate",
+        "audience": "Individuals, creators, media outlets, small consultants",
+        "use": "You have a network of qualified leads and want to earn cash for referrals without any commitment.",
+        "benefits": ["Cash reward", "Written training", "Limited support"],
+        "reqs": ["No requirements", "No commitments"],
+        "cta": {"label": "Sign up", "href": "https://www.avoca.ai/refer"}
+      },
+      {
+        "name": "Strategic Partner",
+        "audience": "Coaching, consulting, agencies, niche SaaS",
+        "use": "You have customers interested in AI and want to go to market with Avoca with a minimum commitment.",
+        "benefits": ["Rev share reward", "Live training", "Full support"],
+        "reqs": ["Min. 1 referral per month", "Monthly meetings", "Min. 1 co-marketing campaign per quarter"],
+        "cta": {"label": "Apply now", "form": "https://docs.google.com/forms/d/e/1FAIpQLSeW7E5cdXguqus-Kc99WwBnITFz5kGKgdq06Z_Ezt3_bZOzvQ/viewform?embedded=true&usp=pp_url&entry.1759873501=Strategic+Partner"}
+      },
+      {
+        "name": "Alliance Partner",
+        "audience": "Industry thought leaders, associations, distributors, enterprise SaaS, PE groups",
+        "use": "You want to align your product, brand or image with Avoca and become an integral part of Avoca's marketing and sales.",
+        "benefits": ["Custom rewards", "Full team training", "Full support", "Possible integration, rebates or early product access"],
+        "reqs": ["Min. 2 referrals per month", "Bi-weekly meetings", "Min. 1 co-marketing campaign per quarter", "Co-selling requirement"],
+        "cta": {"label": "Get in contact", "form": "https://docs.google.com/forms/d/e/1FAIpQLSeW7E5cdXguqus-Kc99WwBnITFz5kGKgdq06Z_Ezt3_bZOzvQ/viewform?embedded=true&usp=pp_url&entry.1759873501=Alliance+Partner"}
+      }
+    ]
+  },
+  "nums": [
+    {"big": "+37%", "label": "Average increase in booked jobs", "src": "More inbound conversations become appointments"},
+    {"big": "+22%", "label": "Faster average response time", "src": "Answers in seconds across calls, texts and chat"},
+    {"big": "95%+", "label": "Partner retention rate", "src": "The results compound"}
+  ],
+  "quote": {
+    "title": "What our partners say",
+    "img": "assets/partners/type-media.jpg",
+    "name": "Nexstar Network",
+    "text": "What makes Avoca a great strategic partner is how they listen, learn from their mistakes, continuously iterate and adapt, and create unique tools that genuinely move the home services industry forward. They represent exactly the kind of innovation our Nexstar Network members are looking for so they can stand out in their communities.",
+    "by": "Ilse Larsen, Director of Strategic Partnerships, Nexstar Network"
+  },
+  "types": {
+    "title": "Who we partner with",
+    "items": [
+      {"title": "Member groups, coaching and consulting", "text": "Bridge the gap for members and customers looking for an AI partner.", "img": "assets/partners/type-members.jpg"},
+      {"title": "Influencers and media outlets", "text": "Give your audience preferred access to the leading AI provider in home services.", "img": "assets/partners/type-media.jpg"},
+      {"title": "Marketing companies", "text": "Avoca handles the leads you generate, and proves your ROI.", "img": "assets/partners/type-marketing.jpg"},
+      {"title": "Software solutions", "text": "Integrate with Avoca's platform to add value for your customers.", "img": "assets/partners/type-software.jpg"},
+      {"title": "Manufacturers and distributors", "text": "Stand out by becoming an AI leader for your customers.", "img": "assets/partners/type-distributors.jpg"},
+      {"title": "Enterprise alliances", "text": "Bundle Avoca into PE and franchise ecosystems through deep partnerships.", "img": "assets/partners/type-enterprise.jpg"}
+    ]
+  },
+  "close": {
+    "title": "Ready to grow together?",
+    "body": "Join the partners already earning revenue and delivering more value with Avoca.",
+    "button": "Become a partner",
+    "href": "#tiers"
+  }
+}

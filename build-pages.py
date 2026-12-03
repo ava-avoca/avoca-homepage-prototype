@@ -20,6 +20,7 @@ nav = block(r'<nav class="nav" id="siteNav"', r"^      </nav>")
 nav = nav.replace('<a class="brand" href="#"', '<a class="brand" href="index.html"').replace('class="nav-link nav-item nav-customers">', 'class="nav-link nav-item nav-customers" href="customers.html">').replace('href="#" class="nav-link nav-item nav-customers"', 'class="nav-link nav-item nav-customers" href="customers.html"')
 mmenu = block(r'<div class="m-menu" id="mMenu"', r"^  </div>")
 nav, mmenu = (x.replace("https://www.avoca.ai/events", "events.html") for x in (nav, mmenu))  # the events page is built here now
+nav, mmenu = (x.replace("https://www.avoca.ai/partnership-program", "partners.html") for x in (nav, mmenu))  # Become a Partner is built here now
 ticker = block(r'<div class="ticker st-ticker"', r"^    </div>")
 cta = block(r'<section class="cta"', r"^  </section>")
 footer = block(r'<footer class="site-ft[^"]*">', r"</footer>")
@@ -27,6 +28,7 @@ footer = footer.replace("https://www.avoca.ai/blog", "blog.html")  # the Newsroo
 footer = footer.replace("https://www.avoca.ai/try-avoca", "talk.html")  # Talk to our AI is built here now
 footer = footer.replace("https://www.avoca.ai/media", "podcast.html")  # the podcast page is built here now
 footer = footer.replace("https://www.avoca.ai/demo", "demo.html")  # Book a Demo is built here now
+footer = footer.replace("https://www.avoca.ai/partnership-program", "partners.html")  # Become a Partner is built here now
 top = f'''<body class="cms">
   <section class="hero hero-slim" aria-label="Avoca">
     <div class="banner banner-blue">
@@ -1004,8 +1006,7 @@ for P in _sg:
     title = t.replace(hi, f'<span class="sg-hi">{hi}</span>', 1) if hi and hi in t else t
     title = title.replace("\n", "<br>")
     seg = "".join(f'<a href="{o["slug"]}.html"{" aria-current=page" if o is P else ""}>{_e(o["nav"])}</a>' for o in _sg)
-    photos = [ph for ph in H["photos"] if ph["src"]][:3]
-    strip = "".join(f'<div class="sg-ph sg-ph-{k}"><div class="sg-ph-in" data-par="{(.06, .12, .03)[k]}"><img src="{ph["src"]}" alt="" loading="{"eager" if k < 2 else "lazy"}" decoding="async"></div></div>' for k, ph in enumerate(photos))
+    photos = H["photos"]  # seven: three around the title, four in the strip (the about page's slots and parallax)
     logos = "".join(f'<li>{(f"<img src={chr(34)}{l["src"]}{chr(34)} alt={chr(34)}{_e(l["name"])}{chr(34)} loading=lazy>") if l["src"] else f"<span class={chr(34)}cr-skel sg-logo-skel{chr(34)} role=img aria-label={chr(34)}{_e(l["name"])} logo to come{chr(34)}></span>"}</li>' for l in H["logos"])
     badges = f'<ul class="sg-badges">{"".join(f"<li>{_e(b)}</li>" for b in H["badges"])}</ul>' if H["badges"] else ""
     prob = "".join(f'<li><span class="sg-num">{i + 1:02d}</span><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></li>' for i, it in enumerate(P["problem"]["items"]))
@@ -1031,13 +1032,18 @@ for P in _sg:
     cta1 = H["cta"]["href"] if H["cta"]["href"] != "demo.html" else "#talk"
     pg = sghead.replace("{TITLE}", f'{_e(P["seo_title"])} | Avoca') + "\n" + top.replace('<body class="cms">', f'<body class="cms cr-body sg-body" data-seg="{P["slug"]}">') + f"""
   <main class="cr-page sg-page">
-    <section class="sg-hero" aria-labelledby="sgTitle">
-      <div class="sg-hero-in">
+    <section class="cr-hero sg-hero" aria-labelledby="sgTitle">
+      <div class="cr-hero-in">
+        <div class="cr-cluster" aria-hidden="true">
+          {_cr_photos(_CR_TOP, photos[:3], True)}
+        </div>
         <nav class="sg-seg" aria-label="Avoca for teams of every size">{seg}</nav>
         <h1 class="cr-title sg-title" id="sgTitle">{title}</h1>
         <div class="cr-lede sg-lede"><p><b>{_e(H["eyebrow"])}.</b> {_e(H["sub"])}</p><div class="sg-ctas">{_sgbtn(H["cta"]["label"], cta1)}{_sgbtn(H["cta2"]["label"], H["cta2"]["href"], "cream")}</div></div>
       </div>
-      <div class="sg-strip" aria-hidden="true">{strip}</div>
+      <div class="cr-strip" aria-hidden="true">
+          {_cr_photos(_CR_STRIP, photos[3:7], False)}
+      </div>
     </section>
     <section class="cr-backers sg-logos" aria-labelledby="sgLogos">
       <div class="cr-backers-in">
@@ -1047,7 +1053,7 @@ for P in _sg:
     </section>
     <section class="sg-sec sg-problem" aria-labelledby="sgProb">
       <div class="cr-wrap">
-        <h2 class="cr-h2 sg-h2" id="sgProb">{_e(P["problem"]["title"])}</h2>
+        <h2 class="sg-h2" id="sgProb">{_e(P["problem"]["title"])}</h2>
         <ol class="sg-cols">{prob}</ol>
       </div>
     </section>
@@ -1071,7 +1077,7 @@ for P in _sg:
     </section>
     <section class="sg-sec sg-roll" aria-labelledby="sgRoll">
       <div class="cr-wrap">
-        <h2 class="cr-h2 sg-h2" id="sgRoll">{_e(R["title"])}</h2>
+        <h2 class="sg-h2" id="sgRoll">{_e(R["title"])}</h2>
         <ol class="sg-rows">{steps}</ol>
         {f'<p class="sg-roll-note">{_e(R["note"])}</p>' if R["note"] else ""}
       </div>
@@ -1084,7 +1090,7 @@ for P in _sg:
     </section>
     <section class="sg-sec sg-faq" aria-labelledby="sgFaq">
       <div class="cr-wrap">
-        <h2 class="cr-h2 sg-h2" id="sgFaq">Questions</h2>
+        <h2 class="sg-h2" id="sgFaq">Questions</h2>
         <div class="sg-faq-list">{faq}</div>
       </div>
     </section>
@@ -1095,6 +1101,7 @@ for P in _sg:
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
+  <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
   <script src="cta-form.js?v=2"></script>
   <script src="sky.js?v=1"></script>
@@ -1106,3 +1113,102 @@ for P in _sg:
 """
     open(f'{P["slug"]}.html', "w").write(pg.replace("{V}", V))
     print(f'built {P["slug"]}.html')
+
+# ---------------- Become a Partner: the about page's system (careers.css + segments.css), copy and photos pulled from
+# avoca.ai/partnership-program into data/partners.json. hero (display title, lede, photo strip) -> partner logos -> what
+# partners get (numbered columns) -> tiers (coloured rows; the side column carries the open tier and its apply button)
+# -> numbers -> partner quote (full-bleed photo, white card) -> who we partner with (photo grid) -> closing CTA.
+_pt = _json.load(open("data/partners.json"))
+_PH = _pt["hero"]
+_ptstrip = "".join(f'<div class="sg-ph sg-ph-{k}"><div class="sg-ph-in" data-par="{(.06, .12, .03)[k]}"><img src="{ph["src"]}" alt="" style="object-position:{ph["pos"]}" loading="{"eager" if k < 2 else "lazy"}" decoding="async"></div></div>' for k, ph in enumerate(_PH["photos"][:3]))
+_ptlogos = "".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy"></li>' for l in _pt["logos"]["items"])
+_ptwhy = "".join(f'<li><span class="sg-num">{i + 1:02d}</span><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></li>' for i, it in enumerate(_pt["why"]["items"]))
+def _pt_cta(c):
+    if c.get("form"):
+        return f'<button type="button" class="btn" data-variant="shift" data-tone="navy" data-form="{_e(c["form"])}"><span class="btn-label">{_e(c["label"])}</span></button>'
+    return f'<a class="btn" data-variant="shift" data-tone="navy" href="{_e(c["href"])}"><span class="btn-label">{_e(c["label"])}</span></a>'
+def _pt_tier(t):
+    lists = "".join(f'<div><h4>{h}</h4><ul>{"".join(f"<li>{_e(x)}</li>" for x in xs)}</ul></div>' for h, xs in (("Benefits", t["benefits"]), ("Requirements", t["reqs"])))
+    return f'<h3>{_e(t["name"])}</h3><p class="pt-aud">{_e(t["audience"])}</p><p>{_e(t["use"])}</p><div class="pt-lists">{lists}</div><div class="pt-tier-cta">{_pt_cta(t["cta"])}</div>'
+_TT = _pt["tiers"]
+_pttiers = "".join(f'<li class="cr-vrow sg-row" data-tone="{("b2", "b3", "b4")[i % 3]}"><button type="button" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}" aria-controls="sgSide"><span>{_e(t["name"])}</span>{_ARR}</button><template>{_pt_tier(t)}</template><div class="sg-row-m">{_pt_tier(t)}</div></li>' for i, t in enumerate(_TT["items"]))
+_ptnums = "".join(f'<li><b>{_e(s["big"])}</b><span>{_e(s["label"])}</span><em>{_e(s["src"])}</em></li>' for s in _pt["nums"])
+_Q = _pt["quote"]
+_pttypes = "".join(f'<li><div class="pt-type-img"><img src="{it["img"]}" alt="" loading="lazy" decoding="async"></div><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></li>' for it in _pt["types"]["items"])
+_C = _pt["close"]
+_ptclose = cta[:cta.index("<h2>")].replace('<section class="cta" aria-label="Book a demo">', '<section class="cta pt-close" aria-label="Become a partner">') + f"""<h2>{_e(_C["title"])}</h2>
+      <p class="sg-close-body">{_e(_C["body"])}</p>
+      <a class="btn" data-variant="shift" data-tone="navy" data-size="lg" href="{_C["href"]}"><span class="btn-label">{_e(_C["button"])}</span></a>
+    </div>
+    """ + cta[cta.index('<div class="stripes'):]
+pthead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="partners.css?v={V}" />\n</head>')
+pthead = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(_pt["meta"])}"', pthead)
+pthead = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(_pt["seo_title"])} | Avoca"', pthead)
+pthead = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(_pt["meta"])}"', pthead)
+partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" + top.replace('<body class="cms">', '<body class="cms cr-body sg-body pt-body">') + f"""
+  <main class="cr-page sg-page pt-page">
+    <section class="sg-hero" aria-labelledby="ptTitle">
+      <div class="sg-hero-in">
+        <h1 class="cr-title sg-title" id="ptTitle"><span class="sg-hi">{_e(_PH["title_top"])}</span><br>{_e(_PH["title_bottom"])}</h1>
+        <div class="cr-lede sg-lede"><p><b>{_e(_PH["eyebrow"])}.</b> {_e(_PH["sub"])}</p><div class="sg-ctas">{_sgbtn(_PH["cta"]["label"], _PH["cta"]["href"])}{_sgbtn(_PH["cta2"]["label"], _PH["cta2"]["href"], "cream")}</div></div>
+      </div>
+      <div class="sg-strip" aria-hidden="true">{_ptstrip}</div>
+    </section>
+    <section class="cr-backers sg-logos" aria-labelledby="ptLogos">
+      <div class="cr-backers-in">
+        <div class="cr-backers-head"><h2 id="ptLogos">{_e(_pt["logos"]["title"])}</h2><p>{_e(_pt["logos"]["body"])}</p></div>
+        <ul class="cr-logos" data-n="{len(_pt["logos"]["items"])}">{_ptlogos}</ul>
+      </div>
+    </section>
+    <section class="sg-sec sg-problem" aria-labelledby="ptWhy">
+      <div class="cr-wrap">
+        <h2 class="cr-h2 sg-h2" id="ptWhy">{_e(_pt["why"]["title"])}</h2>
+        <ol class="sg-cols">{_ptwhy}</ol>
+      </div>
+    </section>
+    <section class="cr-values sg-pillars pt-tiers" id="tiers" aria-labelledby="ptTiers">
+      <ul class="cr-vrows" role="list">{_pttiers}</ul>
+      <div class="cr-vside sg-side">
+        <h2 id="ptTiers">{_e(_TT["title"])}</h2>
+        <p class="pt-tiers-sub">{_e(_TT["body"])}</p>
+        <div class="cr-vtext sg-side-out" id="sgSide" aria-live="polite">{_pt_tier(_TT["items"][0])}</div>
+      </div>
+    </section>
+    <section class="sg-sec sg-nums" aria-label="Results">
+      <div class="cr-wrap"><ul class="sg-num-list">{_ptnums}</ul></div>
+    </section>
+    <section class="cr-team sg-story" aria-labelledby="ptQuote">
+      <div class="sg-st-bgs" aria-hidden="true"><div class="sg-st-bg is-on"><img src="{_Q["img"]}" alt="" loading="lazy" decoding="async"></div></div>
+      <h2 class="sg-st-title" id="ptQuote">{_e(_Q["title"])}</h2>
+      <div class="cr-team-quote sg-quote">
+        <figure class="cr-q sg-q is-on"><p class="sg-q-name">{_e(_Q["name"])}</p><blockquote>{_e(_Q["text"])}</blockquote><figcaption>{_e(_Q["by"])}</figcaption></figure>
+      </div>
+    </section>
+    <section class="sg-sec pt-types" aria-labelledby="ptTypes">
+      <div class="cr-wrap">
+        <h2 class="cr-h2 sg-h2" id="ptTypes">{_e(_pt["types"]["title"])}</h2>
+        <ul class="pt-type-grid">{_pttypes}</ul>
+      </div>
+    </section>
+  </main>
+{_ptclose}
+{footer}
+  <dialog class="pt-modal" id="ptModal" aria-labelledby="ptModalTitle">
+    <div class="pt-modal-bar"><h2 id="ptModalTitle">Partner application</h2><button type="button" class="pt-modal-x" aria-label="Close" data-close><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+    <iframe title="Partner application form" loading="lazy"></iframe>
+  </dialog>
+  <script src="btn.js?v=1"></script>
+  <script src="nav.js?v=1794969011"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
+  <script src="lottie-icons.js?v={{V}}"></script>
+  <script src="segments.js?v={{V}}"></script>
+  <script src="partners.js?v={{V}}"></script>
+  <script src="sky.js?v=1"></script>
+  <script src="stripes.js"></script>
+  <script src="footer-mark.js?v=7"></script>
+  <script src="mobile.js?v=36"></script>
+</body>
+</html>
+"""
+open("partners.html", "w").write(partners.replace("{V}", V))
+print("built partners.html")
