@@ -277,3 +277,19 @@ main .bl-head h1 { font-size: clamp(36px, 3.2vw, 52px); }
 /* lead story video: sits over the still, fades in once it's actually playing; the grain + scrim stay on top */
 .bl-lead-img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s var(--ease-out); }
 .bl-lead-img video.on { opacity: 1; }
+/* lead video pause/play: square cream chip, top-right of the lead story, shows on hover/focus (always on touch) */
+@media (min-width: 901px) { .bl-lead, .bl-vid-btn { grid-row: 1; } .bl-side { grid-row: 1; } }
+.bl-vid-btn { grid-column: 1 / span 8; grid-row: 1; justify-self: end; align-self: start; position: relative; z-index: 2; margin: 20px; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 0; background: var(--cream); color: var(--navy); cursor: pointer; opacity: 0; transition: opacity .2s var(--ease-out), background-color .2s var(--ease-out); }
+.bl-vid-btn svg { width: 14px; height: 14px; fill: currentColor; }
+.bl-vid-btn[data-state="playing"] .i-play, .bl-vid-btn[data-state="paused"] .i-pause { display: none; }
+.bl-hero-grid:has(.bl-lead:hover) .bl-vid-btn, .bl-vid-btn:hover, .bl-vid-btn:focus-visible, .bl-vid-btn[data-state="paused"] { opacity: 1; }
+.bl-vid-btn:hover { background: #fff; }
+.bl-vid-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (hover: none) { .bl-vid-btn { opacity: 1; } }
+@media (max-width: 900px) { .bl-lead, .bl-vid-btn { grid-column: 1 / -1; grid-row: 1; } .bl-side { grid-row: 2; } .bl-vid-btn { margin: 16px; } }
+/* tighter stack between the two side posts */
+@media (min-width: 901px) {
+  .bl-side { justify-content: flex-start; }
+  .bl-side-item:first-child:not(:last-child) { padding-bottom: 16px; }
+  .bl-side-item + .bl-side-item { padding-top: 16px; }
+}

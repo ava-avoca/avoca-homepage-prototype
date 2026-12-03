@@ -54,6 +54,7 @@
             ${feat.excerpt ? `<span class="bl-lead-ex">${esc(feat.excerpt)}</span>` : ""}
           </span>
         </a>
+        ${LEAD_VIDEO[feat.slug] ? `<button class="bl-vid-btn" type="button" aria-label="Pause video" data-state="playing"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>` : ""}
         <div class="bl-side">
           ${side.map((p) => `<a class="bl-side-item" href="${url(p)}">
             <span class="bl-side-img"><img loading="lazy" src="${img(p.thumb, 640)}" alt=""></span>
@@ -61,17 +62,24 @@
           </a>`).join("")}
         </div>
       </div>`;
-    // lead story video (Mux HLS): plays muted on load, starts on the 1080p rendition; reduced motion keeps the poster
+    // lead story video (Mux HLS): plays muted on load, starts on the 1080p rendition; reduced motion waits for the button
     const lv = document.querySelector(".bl-lead-img video");
     if (lv) {
       const src = `https://stream.mux.com/${LEAD_VIDEO[feat.slug]}.m3u8`;
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { lv.removeAttribute("autoplay"); lv.preload = "none"; }
-      else if (window.Hls && Hls.isSupported()) {
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const btn = document.querySelector(".bl-vid-btn");
+      const go = () => { if (!still) lv.play().catch(() => {}); };
+      if (still) lv.removeAttribute("autoplay");
+      if (window.Hls && Hls.isSupported()) {
         const hls = new Hls({ capLevelToPlayerSize: false, startLevel: -1 });
-        hls.on(Hls.Events.MANIFEST_PARSED, (_, d) => { hls.startLevel = hls.nextLevel = d.levels.length - 1; lv.play().catch(() => {}); });
+        hls.on(Hls.Events.MANIFEST_PARSED, (_, d) => { hls.startLevel = hls.nextLevel = d.levels.length - 1; go(); });
         hls.loadSource(src); hls.attachMedia(lv);
-      } else if (lv.canPlayType("application/vnd.apple.mpegurl")) { lv.src = src; lv.play().catch(() => {}); }
-      lv.addEventListener("playing", () => lv.classList.add("on"), { once: true });
+      } else if (lv.canPlayType("application/vnd.apple.mpegurl")) { lv.src = src; go(); }
+      const sync = () => { const on = !lv.paused; btn.dataset.state = on ? "playing" : "paused"; btn.setAttribute("aria-label", on ? "Pause video" : "Play video"); };
+      lv.addEventListener("playing", () => { lv.classList.add("on"); sync(); });
+      lv.addEventListener("pause", sync);
+      btn.addEventListener("click", () => (lv.paused ? lv.play().catch(() => {}) : lv.pause()));
+      sync();
     }
     const PAGE = 9;
     const st = { topic: qs.get("topic") || "", q: "", author: qs.get("author") || "", shown: PAGE };
