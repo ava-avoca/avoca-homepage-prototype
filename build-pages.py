@@ -1016,8 +1016,8 @@ for P in _sg:
     badges = f'<ul class="sg-badges">{"".join(f"<li>{_e(b)}</li>" for b in H["badges"])}</ul>' if H["badges"] else ""
     prob = "".join(f'<li><span class="sg-num">{i + 1:02d}</span><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></li>' for i, it in enumerate(P["problem"]["items"]))
     pil = P["pillars"]["items"]
-    rows = "".join(f'<li class="cr-vrow sg-row" data-tone="{_SG_TONES[i % 4]}"><button type="button" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}" aria-controls="sgSide"><span>{_e(it["title"].rstrip("."))}</span>{_ARR}</button><template><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p>{_sgproof(it["proof"])}</template><div class="sg-row-m"><p>{_e(it["text"])}</p>{_sgproof(it["proof"])}</div></li>' for i, it in enumerate(pil))
-    side0 = f'<h3>{_e(pil[0]["title"])}</h3><p>{_e(pil[0]["text"])}</p>{_sgproof(pil[0]["proof"])}'
+    rows = "".join(f'<li class="cr-vrow sg-row" data-tone="{_SG_TONES[i % 4]}"><button type="button" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}" aria-controls="sgSide"><span>{_e(it["title"].rstrip("."))}</span>{_ARR}</button><template><p>{_e(it["text"])}</p></template><div class="sg-row-m"><p>{_e(it["text"])}</p></div></li>' for i, it in enumerate(pil))
+    side0 = f'<p>{_e(pil[0]["text"])}</p>'
     nums = "".join(f'<li><b>{_e(s["big"])}</b><span>{_e(s["label"])}</span>' + (f'<em>{_e(s["src"])}</em>' if s["src"] else "") + '</li>' for s in P["proof"])
     S = P["story"]
     bgs = "".join(f'<div class="sg-st-bg{" is-on" if i == 0 else ""}{"" if s["img"] else " cr-skel"}" data-i="{i}">' + (f'<img src="{s["img"]}" alt="" loading="lazy" decoding="async">' if s["img"] else "") + '</div>' for i, s in enumerate(S["slides"]))

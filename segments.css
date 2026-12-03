@@ -44,7 +44,7 @@
 
 /* ---------- What Avoca does: the values rows; the side column carries the open row's copy and proof ---------- */
 .sg-pillars { border-top: 1px solid var(--ink); }
-.sg-row button span { max-width: 22ch; padding-top: 0; }
+.sg-row button span { max-width: 22ch; }
 .sg-row-m { display: none; }
 .sg-side h2 { max-width: 22ch; }
 .sg-side-out h3 { margin: 0 0 12px; font: 600 1.25rem/1.3 var(--sans); color: var(--blue-ink); }
@@ -137,7 +137,7 @@
    (the !important beats careers.css's display rows and the site-wide "main h2, h3 600 !important") */
 .sg-page .sg-title { font-weight: 400 !important; font-synthesis: none; }
 .sg-page :is(h2, h3) { font-weight: 500 !important; }
-.sg-page .sg-row button { font: 500 clamp(1.5rem, 2.3vw, 2.25rem)/1.15 var(--sans) !important; letter-spacing: -.02em; text-transform: none; }
+.sg-page .sg-row button { font-weight: 400 !important; font-synthesis: none; } /* display caps, as on the about page */
 
 /* ---------- Mobile ---------- */
 @media (max-width: 1023px) {
