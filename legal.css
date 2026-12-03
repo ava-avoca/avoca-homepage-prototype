@@ -94,7 +94,7 @@
 /* ---------- 404: the builder's wall ---------- */
 .nf { --nf-gap: 28px; position: relative; background-color: var(--white); color: var(--navy);
   /* pegboard: faint rows of punched holes */
-  background-image: radial-gradient(circle at center, var(--rule) 0 2.5px, transparent 3px); background-size: 28px 28px; background-position: 14px 14px; }
+  background-image: radial-gradient(circle at center, var(--rule) 0 1.2px, transparent 1.6px); background-size: 20px 20px; background-position: 10px 10px; }
 /* tape measure: a quiet strip, short ticks every 1/8 of the inch, longer every inch */
 .nf-tape { height: 16px; background-color: color-mix(in srgb, var(--earth-ochre) 22%, var(--white)); border-bottom: 1px solid var(--rule);
   background-image: repeating-linear-gradient(90deg, color-mix(in srgb, var(--navy) 35%, transparent) 0 1px, transparent 1px 96px), repeating-linear-gradient(90deg, color-mix(in srgb, var(--navy) 18%, transparent) 0 1px, transparent 1px 12px);
@@ -110,19 +110,20 @@
 .nf-center { grid-column: 2; grid-row: 1 / 3; position: relative; }
 .nf-hero { position: absolute; inset: 0; }
 .nf-hero img { object-position: 55% 50%; }
-.nf-card { position: absolute; left: -1px; bottom: -1px; width: min(480px, 78%); display: grid; gap: 12px; padding: 32px 36px 36px;
-  background: var(--cream-2); border: 1px solid var(--navy); box-shadow: var(--shadow-hard); }
-.nf-code { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 120px; line-height: .8; color: var(--blue); }
-.nf-card h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 44px; line-height: .95; text-transform: uppercase; }
-.nf-msg { margin: 0; font-size: 18px; line-height: 1.45; color: var(--text-muted); }
-.nf-card .ux-actions { justify-content: flex-start; margin-top: 10px; }
+/* the card sits in a notch cut out of the photo: the white pegboard wraps it on top and right */
+.nf-notch { position: absolute; left: -1px; bottom: -1px; padding: 28px 28px 0 0; background: inherit; background-color: var(--white);
+  background-image: radial-gradient(circle at center, var(--rule) 0 1.2px, transparent 1.6px); background-size: 20px 20px; }
+.nf-card { display: grid; justify-items: start; gap: 20px; padding: 32px 40px 40px; background: var(--cream-2); border: 1px solid var(--navy); box-shadow: var(--shadow-hard); }
+.nf-code { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 168px; line-height: .78; color: var(--blue); }
+.nf-card .ux-actions { justify-content: flex-start; margin: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .nf-credit { margin: 0; padding: 0 48px 28px; font-size: 12px; color: var(--text-faint); }
 .nf-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 1000px) {
   .nf-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto; height: auto; padding: 40px 24px 32px; gap: 40px 14px; }
   .nf-center { grid-column: 1 / -1; grid-row: 1; display: flex; flex-direction: column; }
   .nf-hero { position: relative; inset: auto; height: 380px; }
-  .nf-card { position: relative; left: auto; bottom: auto; width: auto; margin: -80px 20px 0; }
+  .nf-notch { position: relative; left: auto; bottom: auto; align-self: flex-start; margin: -110px 0 0 -1px; }
   .nf-plane, .nf-carve, .nf-rack, .nf-anvil { grid-row: 2; aspect-ratio: 3 / 4; }
   .nf-plane { grid-column: 1; } .nf-carve { grid-column: 2; } .nf-rack { grid-column: 3; } .nf-anvil { grid-column: 4; }
   .nf-ph:not(.nf-hero)::before { top: -14px; width: 8px; height: 8px; margin-left: -4px; }
@@ -132,8 +133,10 @@
   .nf-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; gap: 32px 14px; }
   .nf-plane, .nf-carve, .nf-rack, .nf-anvil { grid-row: auto; grid-column: auto; aspect-ratio: 1; }
   .nf-hero { height: 280px; }
-  .nf-card { padding: 24px; margin: -56px 10px 0; }
-  .nf-code { font-size: 88px; } .nf-card h1 { font-size: 34px; }
+  .nf-notch { margin-top: -96px; padding: 18px 18px 0 0; max-width: 82%; }
+  .nf-card .ux-actions { flex-direction: column; align-items: stretch; }
+  .nf-card { padding: 24px 24px 28px; }
+  .nf-code { font-size: 112px; }
 }
 
 html.scroll-ready:has(body.legal-body) { scroll-behavior: smooth; }

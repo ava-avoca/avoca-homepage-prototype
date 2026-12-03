@@ -6,7 +6,7 @@ Legal pages live one folder down, so every relative URL from the shared chrome i
 import re, json, glob, os, html
 src = open("index.html").read()
 L = src.split("\n")
-V = "5"
+V = "6"
 
 def block(start_pat, end_pat):
     i = next(k for k, l in enumerate(L) if re.search(start_pat, l))
@@ -166,12 +166,12 @@ err_actions = f'<div class="ux-actions">{btn("Try again", "javascript:location.r
 open("error.html", "w").write(status("Something went wrong | Avoca", "Something went wrong", "We hit an unexpected error, so try again.", err_actions, icon=ALERT, tone="alert", redirect=False))
 # 404: a builder's wall. White pegboard ground, tape-measure edge, a tradesperson at center, other trades hung around the edges.
 # Photos: Unsplash License (free, no attribution required; credited anyway). id -> (photo id, photographer, alt)
-NF = {
+NF = {  # one trade per photo: roofing, electrical, auto, energy, HVAC
     "hero":  ("photo-1633759593085-1eaeb724fc88", "Zohair Mirza", "A roofer tearing off shingles on a house roof under a blue sky"),
     "plane": ("photo-1660330589827-da8ab7dd3c02", "Raze Solar", "An electrician in a navy hoodie working on an electrical meter"),
-    "carve": ("photo-1676210134190-3f2c0d5cf58d", "Timur Shakerzianov", "A plumber's hands fixing pipes under a sink"),
+    "carve": ("photo-1775590766345-c117265f0c1b", "Sasun Bughdaryan", "A mechanic using a wrench on a car engine"),
     "rack":  ("photo-1624397640148-949b1732bb0a", "Bill Mead", "An installer setting a solar panel on a roof under a blue sky"),
-    "anvil": ("photo-1773430272653-375174373c4f", "Troy Allen", "A crew building a wooden deck outdoors"),
+    "anvil": ("photo-1792799888905-8696bd32a11a", "Joel Muniz", "A technician in a blue shirt servicing an outdoor air conditioning unit"),
 }
 def nf_img(k, w, cls, eager=False):
     pid, who, alt = NF[k]
@@ -186,12 +186,10 @@ nf_body = f'''
       {nf_img("carve", 520, "nf-carve")}
       <div class="nf-center">
         {nf_img("hero", 1100, "nf-hero", eager=True)}
-        <div class="nf-card">
-          <p class="nf-code" aria-hidden="true">404</p>
-          <h1>This page is still on the bench</h1>
-          <p class="nf-msg">It doesn't exist or has moved.</p>
+        <div class="nf-notch"><div class="nf-card">
+          <h1 class="nf-code"><span aria-hidden="true">404</span><span class="sr-only">Page not found</span></h1>
           {HOME_DEMO}
-        </div>
+        </div></div>
       </div>
       {nf_img("rack", 520, "nf-rack")}
       {nf_img("anvil", 520, "nf-anvil")}
