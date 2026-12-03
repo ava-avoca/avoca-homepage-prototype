@@ -64,14 +64,15 @@ html.cr-intro .cr-title { visibility: hidden; }
 /* ---------- Values: tall coloured rows; the side column swaps to the hovered value ---------- */
 .cr-values { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 5vw; align-items: start;
   padding: 120px var(--nav-r, var(--pad)) 120px var(--nav-l, var(--pad)); }
-.cr-vrows { margin: 0; padding: 0; list-style: none; }
+.cr-vrows { margin: 0; padding: 0; list-style: none; container-type: inline-size; }
 .cr-vrow { --bg: var(--blue); --fg: #fff; background: var(--bg); color: var(--fg); }
 .cr-vrow[data-tone="sky"] { --bg: color-mix(in srgb, var(--sky) 45%, #fff); --fg: var(--ink); }
 .cr-vrow[data-tone="amber"] { --bg: var(--amber); --fg: var(--ink); }
 .cr-vrow[data-tone="navy"] { --bg: var(--ink); --fg: #fff; }
 .cr-vrow template { display: none; }
-.cr-vrow button { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; min-height: 9.5vw; padding: 1.6vw 2.6vw;
-  border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: 400 clamp(2.25rem, 3.9vw, 4.5rem)/.9 var(--display); text-transform: uppercase; }
+.cr-vrow button { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; padding: clamp(14px, 1.15vw, 22px) clamp(20px, 2.4vw, 40px);
+  border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: 400 clamp(2rem, 8.2cqw, 4.25rem)/.9 var(--display); text-transform: uppercase; }
+.cr-vrow button span { padding-top: .08em; }
 .cr-vrow button svg { width: 22px; height: 22px; flex: none; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
 .cr-vrow button[aria-pressed="true"] svg { transform: translateX(6px); }
 .cr-vrow button:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; }
@@ -211,7 +212,7 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-panel-copy, .cr-flip .cr-panel-copy { padding: 40px var(--pad) 64px; }
   .cr-values { grid-template-columns: 1fr; row-gap: 32px; padding: 72px var(--pad); }
   .cr-vside { position: static; order: -1; min-height: 9.5em; }
-  .cr-vrow button { min-height: 96px; padding: 20px; font-size: 2.5rem; }
+  .cr-vrow button { padding: 16px 20px; }
   .cr-team { margin: 80px var(--pad); }
   .cr-map { width: 112%; margin-left: -6%; }
   .cr-dot { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
