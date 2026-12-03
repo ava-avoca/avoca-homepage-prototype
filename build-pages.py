@@ -849,3 +849,61 @@ clp = clp.replace("</head>", '  <link rel="stylesheet" href="changelog.css?v={V}
 assert 'id="clPost"' in clp and "changelog-post.js" in clp
 open("changelog-post.html", "w").write(clp.replace("{V}", V))
 print("built changelog-post.html")
+
+# ---------------- Careers (about page): parkerici.org's home hero (giant condensed title + scattered photo collage with parallax)
+# and its dark "Our Model" block as our values (rippling rings, one per value). Copy + photos: data/careers.json.
+import json as _json
+_cr = _json.load(open("data/careers.json"))
+# slot geometry in vw, from the reference at 1440: desktop (left, top, width, height), mobile (or None = hidden), parallax
+_CR_TOP = [((44.93, 9.03, 16.18, 21.6), (0, 4.69, 40.3, 50.75), 1), ((64.44, .63, 15.21, 19.1), None, 0), ((83.13, 3.61, 23.89, 32.01), (55.64, 2.39, 53.54, 67.02), 1)]
+_CR_STRIP = [((-10.56, 1.53, 23.82, 22.15), (-40.99, 1.81, 82.7, 47.56), 0), ((15.49, 11.81, 21.04, 23.75), (6.37, 61.43, 47.9, 54.06), 1), ((38.75, 4.65, 39.72, 22.85), None, 0), ((80.69, 11.81, 39.51, 21.88), (61.16, 27.26, 79.75, 44.15), 1)]
+def _cr_photos(slots, photos, eager):
+    out = []
+    for (d, m, par), ph in zip(slots, photos):
+        st = "--dl:%svw;--dt:%svw;--dw:%svw;--dh:%svw" % d + (";--ml:%svw;--mt:%svw;--mw:%svw;--mh:%svw" % m if m else "")
+        out.append(f'<div class="cr-ph{"" if m else " cr-dt"}" style="{st}"><div class="cr-ph-in"{" data-par" if par else ""}><img src="{ph["src"]}" alt="" style="object-position:{ph["pos"]}" loading="{"eager" if eager else "lazy"}" decoding="async"></div></div>')
+    return "\n          ".join(out)
+_RIPPLE = '<svg viewBox="0 0 100 100" aria-hidden="true">' + "".join(f'<circle cx="50" cy="50" r="{r}" style="animation-delay:{dl}s"/>' for r, dl in ((49.5, 0), (33, -2.5), (16.5, -5))) + '</svg>'
+_CR_RINGS = ["blue", "orange", "amber", "sky"]
+_hv = _cr["hero"]; _vv = _cr["values"]
+_rings = "\n          ".join(f'<button type="button" class="cr-ring cr-ring-{i + 1}" data-c="{_CR_RINGS[i]}" data-i="{i}" aria-pressed="false"><span>{v["name"]}</span>{_RIPPLE}</button>' for i, v in enumerate(_vv["items"]))
+_vtexts = "".join(f'<template data-i="{i}"><h2>{v["name"]}</h2><p>{v["text"]}</p></template>' for i, v in enumerate(_vv["items"]))
+crhead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n</head>')
+careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<body class="cms">', '<body class="cms cr-body">') + f'''
+  <main class="cr-page">
+    <section class="cr-hero" aria-label="Careers">
+      <div class="cr-hero-in">
+        <div class="cr-cluster" aria-hidden="true">
+          {_cr_photos(_CR_TOP, _hv["photos_top"], True)}
+        </div>
+        <h1 class="cr-title"><span class="cr-dark">{"<br>".join(_hv["title_dark"])}</span><br>{"<br>".join(_hv["title_blue"])}</h1>
+        <p class="cr-lede">{_hv["lede"]}</p>
+      </div>
+      <div class="cr-strip" aria-hidden="true">
+          {_cr_photos(_CR_STRIP, _hv["photos_strip"], False)}
+      </div>
+    </section>
+    <section class="cr-values" data-ground="dark" aria-label="{_vv["heading"]}">
+      <div class="cr-values-in">
+        <div class="cr-rings" role="group" aria-label="Values">
+          {_rings}
+        </div>
+        <div class="cr-vcopy">
+          <div class="cr-vtext" id="crVText" aria-live="polite"><h2>{_vv["heading"]}</h2><p>{_vv["body"]}</p></div>
+          {_vtexts}
+          <a class="btn" data-variant="shift" data-tone="cream" href="{_vv["cta_href"]}"><span class="btn-label">{_vv["cta"]}</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+{footer}
+  <script src="btn.js?v=1"></script>
+  <script src="nav.js?v=1794969011"></script>
+  <script src="careers.js?v={{V}}"></script>
+  <script src="footer-mark.js?v=7"></script>
+  <script src="mobile.js?v=36"></script>
+</body>
+</html>
+'''
+open("careers.html", "w").write(careers.replace("{V}", V))
+print("built careers.html")

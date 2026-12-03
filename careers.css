@@ -1,0 +1,78 @@
+/* Careers (about page). Hero + values cloned from parkerici.org's home hero and its dark "Our Model" block. */
+.cr-body { background: var(--cream-2, #f8f6f2); color: var(--navy, #0d204f); color-scheme: light; }
+.cr-page { --pad: 2.78vw; overflow-x: clip; }
+
+/* ---------- Hero ---------- */
+.cr-hero { position: relative; overflow: clip; }
+.cr-hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 150px; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, var(--cream-2, #f8f6f2), transparent); }
+.cr-hero-in { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: end; column-gap: var(--pad);
+  min-height: calc(100svh - 112px); padding: 40px var(--pad) 70px; }
+.cr-cluster { position: absolute; top: 50%; left: 0; width: 100%; aspect-ratio: 1440 / 820; transform: translateY(-50%); }
+.cr-title { position: relative; z-index: 2; margin: 0; align-self: end;
+  font-family: "Special Gothic Condensed One", "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase;
+  font-size: 11.843vw; line-height: .84; white-space: nowrap; letter-spacing: -.005em; color: var(--blue, #0072ce); }
+.cr-title .cr-dark { color: var(--navy, #0d204f); }
+.cr-lede { position: relative; z-index: 2; margin: 0; max-width: 34ch; font-family: "Instrument Sans", sans-serif; font-weight: 500;
+  font-size: 2.22vw; line-height: 1.35; letter-spacing: -.01em; }
+.cr-strip { position: relative; height: 64.44svh; }
+
+/* photo slots: geometry in vw from data (desktop --d*, mobile --m*) */
+.cr-ph { position: absolute; left: var(--dl); top: var(--dt); width: var(--dw); height: var(--dh); }
+.cr-ph-in { width: 100%; height: 100%; background: var(--cream, #efe8dc); will-change: transform; }
+.cr-ph-in[data-par] { transform: translate3d(0, -30%, 0); }
+.cr-ph img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.88) contrast(1.04); }
+
+/* ---------- Values (dark) ---------- */
+.cr-values { position: relative; background: #000; color: #fff; overflow: hidden; }
+.cr-values-in { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--pad); align-items: center;
+  min-height: 100vh; padding: 64px var(--pad); }
+.cr-rings { position: relative; height: min(100vh - 128px, 64vw); }
+.cr-ring { --s: 26vw; position: absolute; left: var(--x); top: var(--y); width: var(--s); aspect-ratio: 1; transform: translate(-50%, -50%);
+  display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; color: var(--c);
+  font: 600 1.5rem/1.2 "Instrument Sans", sans-serif; transition: opacity .4s ease; }
+.cr-ring span { position: relative; z-index: 1; max-width: 60%; color: #fff; text-align: center; }
+.cr-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.cr-ring circle { fill: none; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke;
+  transform-box: fill-box; transform-origin: center; animation: cr-ripple 7.5s linear infinite; }
+@keyframes cr-ripple { 0% { opacity: 0; transform: scale(.02); } 10% { opacity: .55; } 75% { opacity: .55; } 100% { opacity: 0; transform: scale(1); } }
+.cr-ring-1 { --x: 42%; --y: 30%; --s: 30vw; --c: #0072ce; }
+.cr-ring-2 { --x: 18%; --y: 70%; --s: 25vw; --c: #f35920; }
+.cr-ring-3 { --x: 60%; --y: 78%; --s: 17vw; --c: #f59e0b; }
+.cr-ring-4 { --x: 86%; --y: 46%; --s: 20vw; --c: #7fbcf0; }
+.cr-rings.has-active .cr-ring:not([aria-pressed="true"]) { opacity: .35; }
+.cr-ring[aria-pressed="true"] circle { animation-duration: 3.75s; }
+.cr-ring:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.cr-vcopy { position: relative; z-index: 1; display: grid; gap: 24px; justify-items: start; }
+.cr-vcopy template { display: none; }
+.cr-vtext h2 { margin: 0 0 24px; font: 600 1.5rem/1.5 "Instrument Sans", sans-serif; }
+.cr-vtext p { margin: 0; max-width: 24ch; font: 500 2rem/1.35 "Instrument Sans", sans-serif; letter-spacing: -.01em; text-wrap: pretty; }
+.cr-vtext { animation: cr-in .45s cubic-bezier(.2, .7, .2, 1); }
+@keyframes cr-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* ---------- Mobile (reference: lg breakpoint 1024) ---------- */
+@media (max-width: 1023px) {
+  .cr-page { --pad: 20px; }
+  .cr-ph { left: var(--ml); top: var(--mt); width: var(--mw); height: var(--mh); }
+  .cr-dt { display: none; }
+  .cr-hero-in { grid-template-columns: 1fr; row-gap: 36px; min-height: auto; padding-top: 0; padding-bottom: 40px; }
+  .cr-cluster { position: relative; top: 0; transform: none; aspect-ratio: 402 / 250; margin: 0 calc(-1 * var(--pad)); width: auto; }
+  .cr-title { font-size: 23.88vw; white-space: normal; }
+  .cr-lede { font-size: 1.375rem; }
+  .cr-strip { height: 120vw; }
+  .cr-values-in { grid-template-columns: 1fr; min-height: 0; row-gap: 48px; }
+  .cr-rings { height: 150vw; }
+  .cr-vcopy { order: -1; }
+  .cr-ring { font-size: 1.125rem; }
+  .cr-ring-1 { --x: 40%; --y: 20%; --s: 66vw; }
+  .cr-ring-2 { --x: 72%; --y: 44%; --s: 54vw; }
+  .cr-ring-3 { --x: 28%; --y: 62%; --s: 46vw; }
+  .cr-ring-4 { --x: 64%; --y: 82%; --s: 50vw; }
+  .cr-vtext p { font-size: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cr-ring circle { animation: none; opacity: .55; }
+  .cr-ring circle:nth-child(2) { transform: scale(.66); }
+  .cr-ring circle:nth-child(3) { transform: scale(.33); }
+  .cr-ph-in[data-par] { transform: none; }
+}
