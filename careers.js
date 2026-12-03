@@ -76,68 +76,28 @@
     set();
   }
 
-  // ---- values: the home page's rings build. Four value tiles sit scattered; when the section is in view they fly
-  // in and become four rings. Then the list beside the rings opens one value at a time, and hovering a ring or a
-  // value lights the pair.
-  const vm = document.getElementById("crValuesRings");
-  if (vm && window.AvocaRings) {
-    const vals = JSON.parse(vm.dataset.values);
-    const list = vm.parentElement.querySelector(".cr-vlist");
-    const wide = matchMedia("(min-width: 1024px)").matches;
-    const RING_OF = ["blue", "orange", "navy", "gold"];        // outer -> inner, value 01 on the outer ring
-    const ANG = [0, 100, 200, 290];                           // where each value's node sits on its ring
-    const DOTS = wide ? [[-430, -215], [130, -260], [-250, 175], [430, 105]] : [[-300, -235], [210, -150], [-230, 150], [280, 215]];
-    const intro = {
-      items: [{ href: "", x: 0, y: 0, w: 1, h: 1, opacity: 0 }], // the library's before-screen needs one (invisible) piece
-      dots: {}, icons: {}, labels: {}, rings: {},
-      finale: { title: "", lines: [] },
+  // ---- values: hovering, focusing or tapping a row swaps the side column to that value
+  const vrows = [...document.querySelectorAll(".cr-vrow button")];
+  const vout = document.getElementById("crVText");
+  if (vrows.length && vout) {
+    const intro = vout.innerHTML;
+    let cur = -1;
+    const show = (i) => {
+      if (i === cur) return;
+      cur = i;
+      vrows.forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
+      vout.innerHTML = i > -1 ? vrows[i].nextElementSibling.innerHTML : intro;
+      vout.style.animation = "none"; void vout.offsetWidth; vout.style.animation = "";
     };
-    vals.forEach(([name, icon], i) => {
-      const a = ANG[i];
-      intro.dots[a] = [...DOTS[i], name];
-      intro.icons[a] = icon;
-      intro.labels[a] = name;
-      intro.rings[RING_OF[i]] = { dir: i % 2 ? 1 : -1, nodes: [{ a, tint: false, delay: i * 90 }] };
+    const list = vrows[0].closest(".cr-vrows");
+    vrows.forEach((b) => {
+      const i = +b.dataset.i;
+      b.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && show(i));
+      b.addEventListener("focus", () => show(i));
+      b.addEventListener("click", () => show(cur === i && !fine ? -1 : i));
     });
-    const FRAME1 = 2200; // all four tiles in, nothing moving yet
-    let settled = false, act = null;
-    const R = AvocaRings.mount(vm, {
-      intro, transparent: true, autoplay: false, speed: 1.4, order: "ombre", ringX: wide ? -300 : 0,
-      onTick: (t, total) => { if (!settled && t >= total - 1300) settle(); },
-    });
-    R.setShowLabels(true);
-    const logo = document.createElement("img");
-    logo.className = "rg-logo"; logo.src = "assets/avoca-spin-navy.svg"; logo.alt = "";
-    if (!wide) logo.style.left = "50%"; // rings are centred on small screens
-    vm.append(logo);
-    if (wide) vm.append(list); // beside the rings on desktop; below them (all open) on small screens
-    const setAct = (i) => {
-      act = i;
-      list.classList.toggle("has-act", i != null);
-      list.querySelectorAll(".rg-li").forEach((li) => li.classList.toggle("act", li.dataset.i === String(i)));
-      if (settled) R.focusRing(i != null ? RING_OF[i] : null);
-    };
-    function settle() {
-      settled = true;
-      list.classList.add("in"); logo.classList.add("in");
-      setAct(0);
-    }
-    list.addEventListener("mouseover", (e) => { const li = e.target.closest(".rg-li"); if (li && settled) setAct(+li.dataset.i); });
-    list.addEventListener("mouseleave", () => settled && setAct(0));
-    list.addEventListener("focusin", (e) => { const li = e.target.closest(".rg-li"); if (li && settled) setAct(+li.dataset.i); });
-    list.addEventListener("click", (e) => { const li = e.target.closest(".rg-li"); if (li && settled) setAct(+li.dataset.i); });
-    vm.addEventListener("mousemove", (e) => {
-      if (!settled || R.isPlaying() || e.target.closest(".rg-list")) return;
-      const r = R.ringAt(e.clientX, e.clientY);
-      if (r) setAct(RING_OF.indexOf(r));
-    });
-    vm.addEventListener("mouseleave", () => settled && setAct(0));
-    if (reduce) R.seek(R.duration);
-    else {
-      R.seek(FRAME1);
-      const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); R.play(FRAME1); } }, { threshold: 0.45 });
-      io.observe(vm);
-    }
+    list.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && !list.contains(document.activeElement) && show(-1));
+    list.addEventListener("focusout", (e) => !list.contains(e.relatedTarget) && show(-1));
   }
 
   // ---- team: a dotted map of the lower 48. Small dots are customers; the blue squares are the team, clustered at the

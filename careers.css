@@ -61,23 +61,26 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-panel .cr-h2 { font-size: clamp(3.5rem, 5.75vw, 7rem); white-space: nowrap; }
 .cr-join { padding: 120px 0; }
 
-/* ---------- Values: the home page's rings build (features/rings-lib.js + .rg-list styles from styles.css) ---------- */
-.cr-values { position: relative; background: var(--cream-2, #f8f6f2); color: var(--navy); overflow: hidden; padding: 64px var(--nav-r, var(--pad)) 80px var(--nav-l, var(--pad)); }
-.cr-vstage { position: relative; }
-#crValuesRings { position: relative; width: min(100%, calc((100svh - 64px) * 1500 / 840)); margin: 0 auto; }
-/* rings drawn smaller than the home page's: the svg scales down around its own centre; the list keeps its size */
-#crValuesRings .ar-stage > svg, #crValuesRings .ar-labels { scale: .78; transform-origin: 30% 50%; } /* the rings' centre (ringX -300) */
-@media (max-width: 1023px) { #crValuesRings .ar-stage > svg, #crValuesRings .ar-labels { transform-origin: 50% 50%; } }
-.cr-vlist-title { margin: 0 0 4px; font: 400 clamp(3rem, 4vw, 4.5rem)/.85 var(--display); text-transform: uppercase; color: var(--ink); }
-#crValuesRings .ar-card, #crValuesRings .ar-btn { display: none; }
-#crValuesRings .ar-dot-label { white-space: nowrap; }
-#crValuesRings .rg-list { left: 58%; right: auto; top: 50%; translate: 0 -50%; width: min(380px, 36%); gap: 30px; display: grid; }
-#crValuesRings .rg-li { cursor: pointer; }
-/* small screens: the list sits under the rings with every value open */
-.cr-vstage > .cr-vlist { position: static; display: grid; gap: 28px; width: auto; translate: none; opacity: 1; pointer-events: auto; margin-top: 8px; }
-.cr-vstage > .cr-vlist .rg-li { opacity: 1 !important; }
-.cr-vstage > .cr-vlist .rg-box { grid-template-rows: 1fr; }
-.cr-vstage > .cr-vlist .rg-box-in { opacity: 1; transform: none; }
+/* ---------- Values: tall coloured rows; the side column swaps to the hovered value ---------- */
+.cr-values { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 5vw; align-items: start;
+  padding: 120px var(--nav-r, var(--pad)) 120px var(--nav-l, var(--pad)); }
+.cr-vrows { margin: 0; padding: 0; list-style: none; }
+.cr-vrow { --bg: var(--blue); --fg: #fff; background: var(--bg); color: var(--fg); }
+.cr-vrow[data-tone="sky"] { --bg: color-mix(in srgb, var(--sky) 45%, #fff); --fg: var(--ink); }
+.cr-vrow[data-tone="amber"] { --bg: var(--amber); --fg: var(--ink); }
+.cr-vrow[data-tone="navy"] { --bg: var(--ink); --fg: #fff; }
+.cr-vrow template { display: none; }
+.cr-vrow button { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; min-height: 9.5vw; padding: 1.6vw 2.6vw;
+  border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: 400 clamp(2.25rem, 3.9vw, 4.5rem)/.9 var(--display); text-transform: uppercase; }
+.cr-vrow button svg { width: 22px; height: 22px; flex: none; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.cr-vrow button[aria-pressed="true"] svg { transform: translateX(6px); }
+.cr-vrow button:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; }
+.cr-vside { position: sticky; top: 120px; padding-top: 8px; }
+.cr-vside h2 { margin: 0 0 24px; font: 600 1.75rem/1.2 var(--sans); color: var(--ink); }
+.cr-vtext h3 { margin: 0 0 12px; font: 600 1.25rem/1.3 var(--sans); color: var(--blue); }
+.cr-vtext p { margin: 0; max-width: 32ch; font: 500 clamp(1.25rem, 1.8vw, 1.75rem)/1.35 var(--sans); letter-spacing: -.01em; color: var(--ink); text-wrap: pretty; }
+.cr-vtext { animation: cr-in .45s cubic-bezier(.2, .7, .2, 1); }
+@keyframes cr-in { from { opacity: 0; transform: translateY(8px); } }
 
 /* ---------- Team: scattered squares that grow into photos near the pointer ---------- */
 .cr-team { position: relative; margin: 140px var(--nav-r, var(--pad)) 120px var(--nav-l, var(--pad)); }
@@ -206,8 +209,9 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-panel-img { aspect-ratio: 4 / 3; }
   .cr-flip .cr-panel-img { order: 0; }
   .cr-panel-copy, .cr-flip .cr-panel-copy { padding: 40px var(--pad) 64px; }
-  .cr-values { padding-top: 80px; }
-    #crValuesRings { width: 170%; margin-left: -35%; }
+  .cr-values { grid-template-columns: 1fr; row-gap: 32px; padding: 72px var(--pad); }
+  .cr-vside { position: static; order: -1; min-height: 9.5em; }
+  .cr-vrow button { min-height: 96px; padding: 20px; font-size: 2.5rem; }
   .cr-team { margin: 80px var(--pad); }
   .cr-map { width: 112%; margin-left: -6%; }
   .cr-dot { width: 44px; height: 44px; margin: -22px 0 0 -22px; }

@@ -1,44 +1,44 @@
 {
   "hero": {
     "title_top": [
-      "Built for"
+      "Help the"
     ],
     "title_bottom": [
-      "the",
-      "builders"
+      "trades",
+      "win"
     ],
     "lede": "We build AI tools for the service pros running a $1 trillion+ industry.",
     "cta": "View open roles",
     "photos_top": [
       {
-        "src": "assets/about/photo-03.avif",
+        "src": "assets/placeholders/unsplash-1433086966358-54859d0ed716.jpg",
         "pos": "50% 40%"
       },
       {
-        "src": "assets/about/photo-04.avif",
-        "pos": "50% 30%"
+        "src": "assets/placeholders/unsplash-1441974231531-c6227db76b6e.jpg",
+        "pos": "50% 50%"
       },
       {
-        "src": "assets/about/photo-12.avif",
+        "src": "assets/placeholders/unsplash-1426604966848-d7adac402bff.jpg",
         "pos": "60% 50%"
       }
     ],
     "photos_strip": [
       {
-        "src": "assets/about/photo-09.avif",
-        "pos": "50% 30%"
+        "src": "assets/placeholders/unsplash-1469474968028-56623f02e42e.jpg",
+        "pos": "50% 50%"
       },
       {
-        "src": "assets/about/photo-07.avif",
-        "pos": "40% 30%"
+        "src": "assets/placeholders/unsplash-1470071459604-3b5ec3a7fe05.jpg",
+        "pos": "50% 50%"
       },
       {
-        "src": "assets/about/photo-10.avif",
-        "pos": "50% 35%"
+        "src": "assets/placeholders/unsplash-1472214103451-9374bd1c798e.jpg",
+        "pos": "50% 50%"
       },
       {
-        "src": "assets/about/photo-02.avif",
-        "pos": "50% 30%"
+        "src": "assets/placeholders/unsplash-1447752875215-b2761acb3c5d.jpg",
+        "pos": "50% 50%"
       }
     ]
   },

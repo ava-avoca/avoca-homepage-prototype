@@ -890,17 +890,10 @@ _backers = f"""    <section class="cr-backers" aria-labelledby="crBackers">
       </div>
     </section>
 """
-# values: the home page's rings build (features/rings-lib.js). Four tiles, one per value, converge into four rings;
-# the list beside them opens the active value. Icons are 24px line icons, also keyed in rings-lib's ICONS.
-_V_ICONS = ["chats", "bolt24", "team", "trend"]
-_V_SVG = {
-  "chats": '<path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/>',
-  "bolt24": '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
-  "team": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/>',
-  "trend": '<path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
-}
-_vlist = "".join(f'<div class="rg-li" data-i="{i}" tabindex="0"><div class="rg-li-head"><span class="rg-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_V_SVG[_V_ICONS[i]]}</svg></span><h3>{_e(v["name"])}</h3></div><div class="rg-box"><div><div class="rg-box-in"><p class="rg-desc">{_e(v["text"])}</p></div></div></div></div>' for i, v in enumerate(_vv["items"]))
-_vdata = _e(_json.dumps([[v["name"], _V_ICONS[i]] for i, v in enumerate(_vv["items"])]))
+# values: tall coloured rows (as on the reference's focus areas). Hover, focus or tap a row and the column beside it
+# swaps to that value; it returns to the intro when the pointer leaves.
+_V_TONES = ["sky", "blue", "amber", "navy"]
+_vrows = "".join(f'<li class="cr-vrow" data-tone="{_V_TONES[i % 4]}"><button type="button" data-i="{i}" aria-pressed="false" aria-controls="crVText"><span>{_e(v["name"])}</span>{_ARR}</button><template><h3>{_e(v["name"])}</h3><p>{_e(v["text"])}</p></template></li>' for i, v in enumerate(_vv["items"]))
 _tm = _cr["team"]
 _map = _json.load(open("data/careers-map.json"))  # python3 make-us-map.py rebuilds it
 _jn = _cr["join"]
@@ -915,7 +908,7 @@ _depts = {}
 for r in _roles: _depts.setdefault(r["department"], []).append(r)
 _rl = _cr["roles"]
 _rolelist = "".join(f"""<div class="cr-dept"><h3>{_e(d)} <span>{len(rs)}</span></h3><ul>{"".join(f'<li><a href="{_e(r["url"])}" target="_blank" rel="noopener"><span class="cr-role-t">{_e(r["title"])}</span><span class="cr-role-l">{_e(r["location"])}</span>{_ARR}</a></li>' for r in rs)}</ul></div>""" for d, rs in _depts.items()) or f'<p class="cr-empty">{_e(_rl["empty"])}</p>'
-crhead = head.replace("</head>", '  <link rel="stylesheet" href="features/rings-lib.css?v={V}" />\n  <link rel="stylesheet" href="careers.css?v={V}" />\n  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("cr-intro");setTimeout(function(){document.documentElement.classList.remove("cr-intro")},2500)}</script>\n</head>')
+crhead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("cr-intro");setTimeout(function(){document.documentElement.classList.remove("cr-intro")},2500)}</script>\n</head>')
 careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<body class="cms">', '<body class="cms cr-body">') + f"""
   <main class="cr-page">
     <section class="cr-hero" aria-label="Careers">
@@ -932,10 +925,11 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
     </section>
 {_backers}    <div class="cr-stack">
 {_panel(_cr["who"])}{_panel(_cr["how"], flip=True)}    </div>
-    <section class="cr-values" aria-label="{_e(_vv["heading"])}">
-      <div class="cr-vstage">
-        <div id="crValuesRings" data-values="{_vdata}"></div>
-        <aside class="rg-list rg-points cr-vlist" aria-labelledby="crValuesTitle"><h2 class="cr-vlist-title" id="crValuesTitle">{_e(_vv["heading"])}</h2>{_vlist}</aside>
+    <section class="cr-values" aria-labelledby="crValuesTitle">
+      <ul class="cr-vrows" role="list">{_vrows}</ul>
+      <div class="cr-vside">
+        <h2 id="crValuesTitle">{_e(_vv["heading"])}</h2>
+        <div class="cr-vtext" id="crVText" aria-live="polite"><p>{_e(_vv["body"])}</p></div>
       </div>
     </section>
     <section class="cr-team" aria-label="{_e(_tm["title"])}">
@@ -979,7 +973,6 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
 {{footer}}
   <script src="btn.js?v=1"></script>
   <script src="nav.js?v=1794969011"></script>
-  <script src="features/rings-lib.js?v={{V}}"></script>
   <script src="assets/vendor/gsap.min.js?v={{V}}"></script>
   <script src="assets/vendor/SplitText.min.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
