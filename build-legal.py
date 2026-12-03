@@ -6,7 +6,7 @@ Legal pages live one folder down, so every relative URL from the shared chrome i
 import re, json, glob, os, html
 src = open("index.html").read()
 L = src.split("\n")
-V = "4"
+V = "5"
 
 def block(start_pat, end_pat):
     i = next(k for k, l in enumerate(L) if re.search(start_pat, l))
@@ -164,7 +164,42 @@ pw_form = f'<form class="ux-form" action="#" onsubmit="return false"><label clas
 open("password.html", "w").write(status("Password Required | Avoca", "Password required", "Enter the password to see this page.", pw_form, icon=LOCK, tone="muted", redirect=False))
 err_actions = f'<div class="ux-actions">{btn("Try again", "javascript:location.reload()")}{btn("Back to home", "index.html", "navy")}</div>'
 open("error.html", "w").write(status("Something went wrong | Avoca", "Something went wrong", "We hit an unexpected error, so try again.", err_actions, icon=ALERT, tone="alert", redirect=False))
-open("404.html", "w").write(status("Page not found | Avoca", "404", "This page doesn't exist or has moved.", HOME_DEMO, icon="", redirect=False))
+# 404: a builder's shop wall. Pegboard ground, tape-measure edge, the builder at center, tools hung around the edges.
+# Photos: Unsplash License (free, no attribution required; credited anyway). id -> (photo id, photographer, alt)
+NF = {
+    "hero":  ("photo-1473621038790-b778b4750efe", "Clark Young", "A man working at a bench inside a tool shed"),
+    "plane": ("photo-1761544775537-c024e7707477", "Minh Đức", "Hand planes and chisels hung on a dark workshop wall"),
+    "carve": ("photo-1759523121247-76be6b3490b2", "Sander Hallaste", "Gloved hands carving wood with a chisel"),
+    "rack":  ("photo-1426927308491-6380b6a9936f", "Barn Images", "Hand tools hanging in a tool rack"),
+    "anvil": ("photo-1511306162219-1c5a469ab86c", "Nicolas Hoizey", "A blacksmith working at an anvil in a garage"),
+}
+def nf_img(k, w, cls, eager=False):
+    pid, who, alt = NF[k]
+    src = f"https://images.unsplash.com/{pid}?w={w}&q=72&auto=format&fit=crop"
+    return f'<figure class="nf-ph {cls}"><img src="{src}" srcset="{src} 1x, https://images.unsplash.com/{pid}?w={w * 2}&q=60&auto=format&fit=crop 2x" alt="{html.escape(alt, quote=True)}"{"" if eager else " loading=" + chr(34) + "lazy" + chr(34)} decoding="async"></figure>'
+credits = ", ".join(dict.fromkeys(v[1] for v in NF.values()))
+nf_body = f'''
+  <main class="nf">
+    <div class="nf-tape" aria-hidden="true"></div>
+    <div class="nf-wall">
+      {nf_img("plane", 520, "nf-plane")}
+      {nf_img("carve", 520, "nf-carve")}
+      <div class="nf-center">
+        {nf_img("hero", 1100, "nf-hero", eager=True)}
+        <div class="nf-card">
+          <p class="nf-code" aria-hidden="true">404</p>
+          <h1>This page is still on the bench</h1>
+          <p class="nf-msg">It doesn't exist or has moved.</p>
+          {HOME_DEMO}
+        </div>
+      </div>
+      {nf_img("rack", 520, "nf-rack")}
+      {nf_img("anvil", 520, "nf-anvil")}
+    </div>
+    <p class="nf-credit">Photos: {html.escape(credits)} on <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
+  </main>
+'''
+open("404.html", "w").write(page("Page not found | Avoca", "This page doesn't exist or has moved.", nf_body, "legal.js?v=" + V))
 print("built", len(docs) + 1, "legal pages + thank-you, success, unqualified, raffle-success, password, error, 404")
 
 # ---------- site index: every page on avoca.ai's sitemap (data/site-index.json) and its state in this prototype ----------
