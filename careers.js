@@ -25,38 +25,20 @@
   addEventListener("resize", align);
   document.fonts && document.fonts.ready.then(align);
 
-  // ---- 01/02: one pinned stage. Scrolling morphs the photo frame from the left half, through a centered box,
-  // to the right half; the photos crossfade inside it and the copy hands over from one side to the other.
-  const stack = document.getElementById("crStack");
-  if (stack) {
-    const frame = stack.querySelector(".cr-frame");
-    const [imgA, imgB] = frame.querySelectorAll("img");
-    const [copyA, copyB] = [...stack.querySelectorAll(".cr-panel-copy")];
-    const clamp = (v) => Math.min(1, Math.max(0, v));
-    const ease = (v) => (v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2);
-    const lerp = (a, b, k) => a + (b - a) * k;
-    // frame edges (top, right, bottom, left, in %): left half -> centered box -> right half
-    const A = [0, 50, 0, 0], MID = [16, 33, 16, 33], B = [0, 0, 0, 50];
+  // ---- 01/02 panels: each sticks; as the next slides over it, it dims and eases back slightly
+  const panels = [...document.querySelectorAll(".cr-stack .cr-panel")];
+  if (panels.length > 1 && !reduce) {
     let raf = 0;
     const set = () => {
       raf = 0;
-      if (getComputedStyle(frame).display === "none") {
-        [copyA, copyB].forEach((c) => { c.style.opacity = ""; c.style.transform = ""; });
-        return;
-      }
-      const r = stack.getBoundingClientRect();
-      const raw = clamp(-r.top / (r.height - innerHeight));
-      const p = reduce ? (raw < .5 ? 0 : 1) : clamp((raw - .12) / .76); // hold each state a little at both ends
-      const k1 = ease(clamp(p / .5)), k2 = ease(clamp((p - .5) / .5));
-      const edge = A.map((a, n) => (p < .5 ? lerp(a, MID[n], k1) : lerp(MID[n], B[n], k2)));
-      ["--t", "--r", "--b", "--l"].forEach((v, n) => frame.style.setProperty(v, edge[n].toFixed(3) + "%"));
-      const x = ease(clamp((p - .3) / .4));
-      imgA.style.opacity = String(1 - x); imgB.style.opacity = String(x);
-      imgA.style.transform = `scale(${(1 + x * .08).toFixed(4)})`; imgB.style.transform = `scale(${(1.08 - x * .08).toFixed(4)})`;
-      const outA = ease(clamp(p / .32)), inB = ease(clamp((p - .68) / .32));
-      copyA.style.opacity = String(1 - outA); copyA.style.transform = `translateY(${(-outA * 40).toFixed(1)}px)`;
-      copyB.style.opacity = String(inB); copyB.style.transform = `translateY(${((1 - inB) * 40).toFixed(1)}px)`;
-      copyA.style.visibility = outA > .99 ? "hidden" : ""; copyB.style.visibility = inB < .01 ? "hidden" : "";
+      if (getComputedStyle(panels[0]).position !== "sticky") return panels.forEach((p) => { p.style.removeProperty("--dim"); p.style.transform = ""; });
+      panels.forEach((p, i) => {
+        const next = panels[i + 1];
+        if (!next) return;
+        const k = Math.min(1, Math.max(0, 1 - next.getBoundingClientRect().top / innerHeight));
+        p.style.setProperty("--dim", (k * 0.45).toFixed(3));
+        p.style.transform = `scale(${(1 - k * 0.04).toFixed(4)})`;
+      });
     };
     addEventListener("scroll", () => raf || (raf = requestAnimationFrame(set)), { passive: true });
     addEventListener("resize", set);

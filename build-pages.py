@@ -920,11 +920,8 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
           {_cr_photos(_CR_STRIP, _hv["photos_strip"], False)}
       </div>
     </section>
-{_backers}    <div class="cr-stack" id="crStack">
-      <div class="cr-stage">
-        <div class="cr-frame" aria-hidden="true"><img src="{_cr["who"]["img"]}" alt="" loading="lazy" decoding="async"><img src="{_cr["how"]["img"]}" alt="" loading="lazy" decoding="async"></div>
-{_panel(_cr["who"])}{_panel(_cr["how"], flip=True)}      </div>
-    </div>
+{_backers}    <div class="cr-stack">
+{_panel(_cr["who"])}{_panel(_cr["how"], flip=True)}    </div>
     <section class="cr-values" data-ground="dark" aria-label="{_e(_vv["heading"])}">
       <div class="cr-values-in">
         <div class="cr-rings" role="group" aria-label="Values">
