@@ -3,14 +3,14 @@ html:has(.cr-body) { scroll-behavior: smooth; }
 .cr-body { background: var(--cream-2, #f8f6f2); color: var(--navy, #0d204f); color-scheme: light; }
 .cr-page { --pad: 2.78vw; --ink: var(--navy, #0d204f); --blue: #0072ce; --amber: #f59e0b; --orange: #f35920; --sky: #7fbcf0;
   --display: "Special Gothic Condensed One", "Arial Narrow", sans-serif; --sans: "Instrument Sans", sans-serif; overflow-x: clip; }
-.cr-wrap { padding: 0 5vw 0 10.7vw; }
+.cr-wrap { padding: 0 var(--nav-r, var(--pad)) 0 var(--nav-l, var(--pad)); } /* same edges as the nav, hero and journey */
 
 /* ---------- Hero ---------- */
 .cr-hero { position: relative; overflow: clip; }
 .cr-hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 150px; z-index: 1; pointer-events: none;
   background: linear-gradient(to bottom, var(--cream-2, #f8f6f2), transparent); }
 .cr-hero-in { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; column-gap: var(--pad);
-  min-height: calc(100svh - 112px); padding: 40px var(--nav-r, var(--pad)) 70px 40px; }
+  min-height: calc(100svh - 112px); padding: 40px var(--nav-r, var(--pad)) 70px var(--nav-l, 40px); }
 .cr-cluster { position: absolute; top: 50%; left: 0; width: 100%; aspect-ratio: 1440 / 820; transform: translateY(-50%); }
 .cr-title { position: relative; z-index: 2; margin: 0; align-self: end; font-family: var(--display); font-weight: 400; text-transform: uppercase;
   font-size: 6.4vw; line-height: .86; letter-spacing: -.005em; white-space: nowrap; color: var(--ink); }
@@ -116,6 +116,9 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-ms li { display: flex; align-items: center; gap: 12px; font: 600 1rem/1.3 var(--sans); color: color-mix(in srgb, var(--ink) 40%, transparent); transition: color .25s ease; }
 .cr-ms li::before { content: ""; width: 11px; height: 11px; flex: none; background: color-mix(in srgb, var(--ink) 14%, transparent); transition: background-color .25s ease; }
 .cr-ms li.on { color: var(--ink); }
+.cr-ms time { font: 500 .875rem/1 var(--sans); color: color-mix(in srgb, var(--ink) 55%, transparent); }
+.cr-ms time::before { content: "\00B7"; margin-right: 8px; }
+.cr-ms-skel { display: inline-block; width: 72px; height: 10px; }
 .cr-ms li.on::before { background: var(--orange); }
 .cr-join-copy { position: sticky; top: 120px; }
 .cr-join-copy h2 { margin: 0 0 20px; max-width: 22ch; font: 600 clamp(1.5rem, 2vw, 2.125rem)/1.2 var(--sans); letter-spacing: -.02em; color: var(--ink); }
@@ -148,6 +151,7 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-bf-head[aria-expanded="true"] .cr-bf-lead { grid-template-rows: 1fr; opacity: 1; }
 .cr-bf-head[aria-expanded="true"] .cr-bf-lead > span { padding-top: 16px; }
 .cr-bf-more { display: none; }
+.cr-benefits .cr-split-grid { grid-template-columns: minmax(0, 34vw) 1fr; column-gap: 7vw; }
 .cr-bf-copy { position: sticky; top: 120px; max-width: 34rem; }
 .cr-bf-copy h2 { margin: 0 0 8px; padding-bottom: 20px; border-bottom: 1px solid var(--ink); font: 600 1.5rem/1.2 var(--sans); color: var(--ink); }
 .cr-bf-out { animation: cr-in .45s cubic-bezier(.2, .7, .2, 1); }
@@ -162,6 +166,7 @@ html.cr-intro .cr-title { visibility: hidden; }
 
 /* ---------- Open roles ---------- */
 .cr-roles { padding: 120px 0 160px; scroll-margin-top: 72px; }
+.cr-roles .cr-h2 { margin-bottom: 40px; font-size: clamp(3rem, 4.6vw, 5rem); }
 .cr-rolelist { display: grid; gap: 64px; }
 .cr-dept h3 { display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px; font: 600 1.5rem/1.3 var(--sans); }
 .cr-dept h3 span { font-size: 1rem; color: var(--blue); }

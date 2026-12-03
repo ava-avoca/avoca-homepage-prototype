@@ -951,7 +951,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
         <div class="cr-join-copy">
           <h2 id="crJoinTitle"><em>{_e(_jn["stat"])}</em> {_e(_jn["stat_label"])}</h2>
           <p>{_e(_jn["body"])}</p>
-          <ol class="cr-ms">{"".join(f'<li data-at="{m["at"]}">{_e(m["label"])}</li>' for m in _jn["milestones"])}</ol>
+          <ol class="cr-ms">{"".join(f'<li data-at="{m["at"]}"><span>{_e(m["label"])}</span>' + (f'<time>{_e(m["date"])}</time>' if m.get("date") else '<i class="cr-skel cr-ms-skel" aria-label="Date to come"></i>') + '</li>' for m in _jn["milestones"])}</ol>
         </div>
       </div>
     </section>

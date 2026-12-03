@@ -130,19 +130,22 @@
     "stat": "300",
     "stat_label": "employees and counting",
     "body": "We're defining the AI front office for a $1 trillion+ industry. We work in person in New York and Santa Barbara, with lunch on us and benefits built to support the best work of your career.",
-    "milestones_note": "Orange squares: 'at' is the employee number when it happened. Placeholders until confirmed.",
+    "milestones_note": "Orange squares: 'at' is the employee number when it happened (placeholders until confirmed). Dates: YC batch from ycombinator.com/companies/avoca; Series B from the Apr 27, 2026 announcement; Series A date not public yet (empty shows a skeleton).",
     "milestones": [
       {
         "label": "Got into Y Combinator",
-        "at": 5
+        "at": 5,
+        "date": "Winter 2023"
       },
       {
         "label": "Raised our Series A",
-        "at": 90
+        "at": 90,
+        "date": ""
       },
       {
         "label": "Raised our Series B",
-        "at": 200
+        "at": 200,
+        "date": "April 2026"
       }
     ]
   },
