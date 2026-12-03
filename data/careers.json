@@ -47,8 +47,8 @@
     "title": "Who we are",
     "lead": "We're building Avoca to help home service pros win every job and grow on their own terms.",
     "body": "Our founders, Tyson and Apurva, grew up answering phones for their moms' businesses. They learned early that for small businesses, a missed call is a lost job.",
-    "img": "assets/about/photo-05.avif",
-    "alt": "The Avoca team together in the office"
+    "img": "assets/placeholders/unsplash-1506905925346-21bda4d32df4.jpg",
+    "alt": "Placeholder: mountain ridge above clouds"
   },
   "backers": {
     "title": "Who's backing us",
@@ -93,8 +93,8 @@
     "title": "How we work",
     "lead": "We know the stakes. Fast pace is a given.",
     "body": "We meet customers where they are: flying out to their call centers and showing up at industry conferences.",
-    "img": "assets/about/how-we-work.avif",
-    "alt": "Avoca team visiting a customer"
+    "img": "assets/placeholders/unsplash-1501785888041-af3ef285b470.jpg",
+    "alt": "Placeholder: lake below mountains"
   },
   "values": {
     "heading": "Our values",
@@ -141,6 +141,11 @@
       "photo-16",
       "photo-17",
       "photo-18"
+    ],
+    "map_note": "Our team works from New York and Santa Barbara, for customers across the country.",
+    "offices": [
+      "New York HQ",
+      "Santa Barbara"
     ]
   },
   "band": {

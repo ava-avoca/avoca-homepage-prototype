@@ -76,52 +76,97 @@
     set();
   }
 
-  // ---- values: swap the right column to the active value; back to the intro when the pointer leaves
-  const rings = document.querySelector(".cr-rings");
-  const out = document.getElementById("crVText");
-  if (rings && out) {
-    const intro = out.innerHTML;
-    const tpl = [...document.querySelectorAll(".cr-vcopy template")];
-    let cur = -1;
-    const show = (i) => {
-      if (i === cur) return;
-      cur = i;
-      rings.classList.toggle("has-active", i > -1);
-      rings.querySelectorAll(".cr-ring").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
-      out.innerHTML = i > -1 ? tpl[i].innerHTML : intro;
-      out.style.animation = "none"; void out.offsetWidth; out.style.animation = "";
+  // ---- values: the home page's rings build. Four value tiles sit scattered; when the section is in view they fly
+  // in and become four rings. Then the list beside the rings opens one value at a time, and hovering a ring or a
+  // value lights the pair.
+  const vm = document.getElementById("crValuesRings");
+  if (vm && window.AvocaRings) {
+    const vals = JSON.parse(vm.dataset.values);
+    const list = vm.parentElement.querySelector(".cr-vlist");
+    const wide = matchMedia("(min-width: 1024px)").matches;
+    const RING_OF = ["blue", "orange", "navy", "gold"];        // outer -> inner, value 01 on the outer ring
+    const ANG = [0, 100, 200, 290];                           // where each value's node sits on its ring
+    const DOTS = wide ? [[-430, -215], [130, -260], [-250, 175], [430, 105]] : [[-300, -235], [210, -150], [-230, 150], [280, 215]];
+    const intro = {
+      items: [{ href: "", x: 0, y: 0, w: 1, h: 1, opacity: 0 }], // the library's before-screen needs one (invisible) piece
+      dots: {}, icons: {}, labels: {}, rings: {},
+      finale: { title: "", lines: [] },
     };
-    rings.querySelectorAll(".cr-ring").forEach((b) => {
-      const i = +b.dataset.i;
-      b.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && show(i));
-      b.addEventListener("focus", () => show(i));
-      b.addEventListener("click", () => show(cur === i && !fine ? -1 : i));
+    vals.forEach(([name, icon], i) => {
+      const a = ANG[i];
+      intro.dots[a] = [...DOTS[i], name];
+      intro.icons[a] = icon;
+      intro.labels[a] = name;
+      intro.rings[RING_OF[i]] = { dir: i % 2 ? 1 : -1, nodes: [{ a, tint: false, delay: i * 90 }] };
     });
-    rings.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && !rings.contains(document.activeElement) && show(-1));
-    rings.addEventListener("focusout", (e) => !rings.contains(e.relatedTarget) && show(-1));
+    const FRAME1 = 2200; // all four tiles in, nothing moving yet
+    let settled = false, act = null;
+    const R = AvocaRings.mount(vm, {
+      intro, transparent: true, autoplay: false, speed: 1.4, order: "ombre", ringX: wide ? -300 : 0,
+      onTick: (t, total) => { if (!settled && t >= total - 1300) settle(); },
+    });
+    R.setShowLabels(true);
+    const logo = document.createElement("img");
+    logo.className = "rg-logo"; logo.src = "assets/avoca-spin-navy.svg"; logo.alt = "";
+    if (!wide) logo.style.left = "50%"; // rings are centred on small screens
+    vm.append(logo);
+    if (wide) vm.append(list); // beside the rings on desktop; below them (all open) on small screens
+    const setAct = (i) => {
+      act = i;
+      list.classList.toggle("has-act", i != null);
+      list.querySelectorAll(".rg-li").forEach((li) => li.classList.toggle("act", li.dataset.i === String(i)));
+      if (settled) R.focusRing(i != null ? RING_OF[i] : null);
+    };
+    function settle() {
+      settled = true;
+      list.classList.add("in"); logo.classList.add("in");
+      setAct(0);
+    }
+    list.addEventListener("mouseover", (e) => { const li = e.target.closest(".rg-li"); if (li && settled) setAct(+li.dataset.i); });
+    list.addEventListener("mouseleave", () => settled && setAct(0));
+    list.addEventListener("focusin", (e) => { const li = e.target.closest(".rg-li"); if (li && settled) setAct(+li.dataset.i); });
+    list.addEventListener("click", (e) => { const li = e.target.closest(".rg-li"); if (li && settled) setAct(+li.dataset.i); });
+    vm.addEventListener("mousemove", (e) => {
+      if (!settled || R.isPlaying() || e.target.closest(".rg-list")) return;
+      const r = R.ringAt(e.clientX, e.clientY);
+      if (r) setAct(RING_OF.indexOf(r));
+    });
+    vm.addEventListener("mouseleave", () => settled && setAct(0));
+    if (reduce) R.seek(R.duration);
+    else {
+      R.seek(FRAME1);
+      const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); R.play(FRAME1); } }, { threshold: 0.45 });
+      io.observe(vm);
+    }
   }
 
-  // ---- team: ~72 squares scattered around the title; near the pointer they grow into team photos.
-  // On touch (no hover) a slow wandering point does the same while the section is on screen.
-  const dots = document.getElementById("crDots");
-  if (dots) {
-    const photos = dots.dataset.photos.split(",");
-    let seed = 7;
+  // ---- team: a dotted map of the lower 48. Small dots are customers; the blue squares are the team, clustered at the
+  // New York HQ and in Santa Barbara. Near the pointer the team squares grow into team photos (a wandering point
+  // does it on touch screens).
+  const map = document.getElementById("crMap");
+  if (map) {
+    const M = JSON.parse(document.getElementById("crMapData").textContent);
+    const photos = map.dataset.photos.split(",");
+    let seed = 11;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    // keep a clear zone around the title + button (measured, so it holds on narrow screens too)
-    const sb = dots.getBoundingClientRect(), cb = dots.nextElementSibling.getBoundingClientRect();
-    const padX = 64 / sb.width, padY = 48 / sb.height;
-    const cx0 = (cb.left - sb.left) / sb.width - padX, cx1 = (cb.right - sb.left) / sb.width + padX;
-    const cy0 = (cb.top - sb.top) / sb.height - padY, cy1 = (cb.bottom - sb.top) / sb.height + padY;
-    const N = sb.width < 700 ? 44 : 72, gap = sb.width < 700 ? .09 : .07, ar = sb.width / sb.height;
-    const pts = [];
-    for (let tries = 0; pts.length < N && tries < 5000; tries++) {
-      const x = .02 + rnd() * .96, y = .02 + rnd() * .96;
-      if (x > cx0 && x < cx1 && y > cy0 && y < cy1) continue;
-      if (pts.some((p) => Math.hypot((p.x - x) * ar, p.y - y) < gap)) continue;
-      pts.push({ x, y });
-    }
-    const els = pts.map((p, i) => {
+    // land + customers, drawn once into one SVG
+    const svg = map.querySelector(".cr-map-land"), VH = 1000 / M.aspect;
+    svg.innerHTML = M.dots.map(([x, y]) => {
+      const cust = rnd() < 0.42, s = cust ? 5.2 : 3.6;
+      return `<rect class="${cust ? "c" : "l"}" x="${(x * 1000 - s / 2).toFixed(1)}" y="${(y * VH - s / 2).toFixed(1)}" width="${s}" height="${s}"/>`;
+    }).join("");
+    // team clusters: more at the HQ
+    const cluster = ([cx, cy], n, rx) => {
+      const out = [];
+      for (let t = 0; out.length < n && t < 4000; t++) {
+        const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * rx;
+        const p = { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r * M.aspect };
+        if (!out.some((q) => Math.hypot(q.x - p.x, (q.y - p.y) / M.aspect) < rx * 0.34)) out.push(p);
+      }
+      return out;
+    };
+    const team = [...cluster(M.offices.nyc, 12, 0.05), ...cluster(M.offices.sb, 6, 0.032)];
+    const els = team.map((p, i) => {
       const d = document.createElement("div");
       d.className = "cr-dot";
       d.style.left = (p.x * 100).toFixed(3) + "%";
@@ -130,39 +175,43 @@
       img.alt = ""; img.loading = "lazy"; img.decoding = "async";
       img.src = `assets/about/${photos[i % photos.length]}.avif`;
       d.appendChild(img);
-      dots.appendChild(d);
-      return { d, p, s: .125 };
+      map.appendChild(d);
+      return { d, p, s: MIN };
     });
-    const R = 190, MIN = .125;
+    var MIN = 0.2;
+    els.forEach((o) => (o.s = MIN));
+    const R = 150;
     let mx = -1e4, my = -1e4, raf = 0, on = false, t0 = 0;
     const frame = (t) => {
       raf = 0;
-      const r = dots.getBoundingClientRect();
-      if (!fine && on) { // wandering point for touch screens
-        const k = (t - t0) / 1000;
-        mx = r.left + r.width * (.5 + .42 * Math.sin(k * .45));
-        my = r.top + r.height * (.5 + .4 * Math.sin(k * .7 + 1));
+      const r = map.getBoundingClientRect();
+      if (!fine && on) { // wandering point between the two offices on touch screens
+        const k = (t - t0) / 1000, w = (Math.sin(k * 0.35) + 1) / 2;
+        const a = M.offices.sb, b = M.offices.nyc;
+        mx = r.left + r.width * (a[0] + (b[0] - a[0]) * w);
+        my = r.top + r.height * (a[1] + (b[1] - a[1]) * w + 0.06 * Math.sin(k * 1.3));
       }
       let moving = false;
       for (const o of els) {
         const x = r.left + o.p.x * r.width, y = r.top + o.p.y * r.height;
         const f = Math.max(0, 1 - Math.hypot(x - mx, y - my) / R);
         const target = MIN + (1 - MIN) * f * f;
-        o.s += (target - o.s) * (reduce ? 1 : .18);
-        if (Math.abs(target - o.s) > .002) moving = true;
+        o.s += (target - o.s) * (reduce ? 1 : 0.18);
+        if (Math.abs(target - o.s) > 0.002) moving = true;
         o.d.style.transform = `scale(${o.s.toFixed(4)})`;
-        o.d.classList.toggle("is-on", o.s > .3);
+        o.d.classList.toggle("is-on", o.s > 0.4);
         o.d.style.zIndex = String(Math.round(o.s * 100));
       }
       if (moving || (!fine && on && !reduce)) raf = requestAnimationFrame(frame);
     };
     const kick = () => raf || (raf = requestAnimationFrame(frame));
-    const sec = dots.parentElement;
+    frame(0);
+    const sec = map.closest(".cr-team");
     if (fine) {
       sec.addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; kick(); });
       sec.addEventListener("pointerleave", () => { mx = my = -1e4; kick(); });
     } else if (!reduce) {
-      seen(sec, (v) => { on = v; if (v) { t0 = performance.now(); kick(); } }, "0px");
+      seen(map, (v) => { on = v; if (v) { t0 = performance.now(); kick(); } }, "0px");
     }
   }
 
