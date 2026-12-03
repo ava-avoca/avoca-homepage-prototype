@@ -202,8 +202,10 @@
   // side rail: contents ruler + subscribe
   const toc = p.toc || [];
   document.getElementById("csSide").innerHTML = `
+    <div class="bp-top"><div class="bp-facts">
     <a class="cs-back" href="blog.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>All articles</a>
     ${sideFacts}
+    </div></div>
     <div class="cs-stick">
       ${toc.length > 1 ? `<nav class="cs-toc" aria-label="On this page">${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</nav>` : ""}
       <form class="cs-form bp-sub" novalidate>
@@ -226,7 +228,11 @@
   const stick = post.querySelector(".cs-stick"), rule = post.querySelector(".cs-rule"), mainEl = post.querySelector(".cs-main");
   const align = () => {
     stick.style.marginTop = "0px";
+    const top = post.querySelector(".bp-top"); top.style.height = "";
     if (matchMedia("(max-width: 900px)").matches) return;
+    // the back link + facts stay stuck until they reach the intro divider: their track ends 40px above it
+    const iRule = art.querySelector(":scope > .bp-intro-rule");
+    if (iRule) top.style.height = Math.max(top.offsetHeight, iRule.getBoundingClientRect().top - top.getBoundingClientRect().top - 40) + "px";
     // the contents + subscribe start level with the article, below the divider under the hero visual (as on the customer story)
     // when the intro divider is there, the contents start level with the first section heading below it (flush with the article's sections)
     const anchor = art.querySelector(":scope > .bp-intro-rule + h2") || art;
