@@ -64,15 +64,14 @@
 @media (max-width: 1440px) { .nav .nav-trigger:nth-of-type(1) { width: 160px; } .nav .nav-trigger:nth-of-type(2) { width: 150px; } .nav .nav-trigger:nth-of-type(3) { width: 138px; } .nav .nav-customers { width: 128px; } }
 .nav .nav-item:focus-visible { outline: 1px dashed currentColor; outline-offset: 6px; }
 
-/* menu indicator: a line at rest, an outlined square on hover, a filled square for the open item */
+/* "+" closed, "–" for the open item */
 .ind { position: relative; width: 9px; height: 9px; flex: none; }
-.ind::before {
-  content: ""; position: absolute; left: 0; top: 50%; width: 9px; height: 1.2px;
-  background: currentColor; box-shadow: inset 0 0 0 1.2px currentColor; transform: translateY(-50%);
-  transition: height .3s var(--nav-ease), background-color .2s ease;
+.ind::before, .ind::after {
+  content: ""; position: absolute; left: 0; top: 50%;
+  width: 9px; height: 1.2px; margin-top: -.6px; background: currentColor;
 }
-.nav-trigger:is(:hover, :focus-visible) .ind::before { height: 9px; background-color: transparent; }
-.nav-trigger[aria-expanded="true"] .ind::before { height: 9px; background-color: currentColor; }
+.ind::after { transform: rotate(90deg); transition: transform .3s var(--nav-ease); }
+.nav-trigger[aria-expanded="true"] .ind::after { transform: rotate(180deg); }
 
 /* account buttons: outlined LOG IN, white BOOK A DEMO with chevron */
 .nav .nav-login, .nav .nav-demo {
