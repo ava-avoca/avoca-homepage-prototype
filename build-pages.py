@@ -942,9 +942,9 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
       </div>
     </section>
     <section class="cr-team" aria-labelledby="crTeamTitle">
-      <div class="cr-dots" id="crDots" aria-hidden="true" data-photos="{",".join(_tm["photos"])}" data-teams="{",".join(t["tone"] for t in _tm["teams"])}"></div>
-      <div class="cr-team-copy"><h2 id="crTeamTitle">{_e(_tm["title"])}</h2>{_btn(_tm["cta"], "#open-roles", "blue")}
-        <ul class="cr-team-key">{"".join(f'<li data-tone="{t["tone"]}">{_e(t["name"])}</li>' for t in _tm["teams"])}</ul></div>
+      <video class="cr-team-vid" id="crTeamVid" data-mux="{_tm["video"]}" muted loop playsinline preload="none" poster="https://image.mux.com/{_tm["video"]}/thumbnail.webp?width=1920&amp;time=1" aria-hidden="true"></video>
+      <div class="cr-team-copy"><h2 id="crTeamTitle">{_e(_tm["title"])}</h2>{_btn(_tm["cta"], "#open-roles", "blue")}</div>
+      <button class="cr-vid-btn" type="button" aria-label="Pause video" data-state="playing"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
     </section>
     <section class="cr-join" aria-labelledby="crJoinTitle">
       <h2 class="cr-h2" id="crJoinTitle">{_e(_jn["title"])}</h2>
@@ -978,6 +978,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="assets/vendor/gsap.min.js?v={{V}}"></script>
   <script src="assets/vendor/SplitText.min.js?v={{V}}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
   <script src="mobile.js?v=36"></script>

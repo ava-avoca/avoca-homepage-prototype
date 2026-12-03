@@ -85,20 +85,16 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-vtext { animation: cr-in .45s cubic-bezier(.2, .7, .2, 1); }
 @keyframes cr-in { from { opacity: 0; transform: translateY(8px); } }
 
-/* ---------- Team: scattered squares that grow into photos near the pointer ---------- */
-.cr-team { position: relative; display: grid; place-items: center; min-height: 640px; margin: 120px var(--nav-r, var(--pad)) 120px var(--nav-l, var(--pad)); }
-.cr-dots { position: absolute; inset: 0; pointer-events: none; }
-.cr-dot { --c: var(--blue); position: absolute; width: 80px; height: 80px; margin: -40px 0 0 -40px; overflow: hidden; background: var(--c); transform: scale(.125); will-change: transform; }
-.cr-dot img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .2s ease; }
-.cr-dot.is-on img { opacity: 1; }
-/* one shade of blue per team (dots and the key) */
-.cr-team [data-tone="navy"] { --c: var(--ink); } .cr-team [data-tone="blue"] { --c: var(--blue); }
-.cr-team [data-tone="cerulean"] { --c: #0b8fcc; } .cr-team [data-tone="sky"] { --c: var(--sky); }
-.cr-team-copy { position: relative; z-index: 1; display: grid; justify-items: center; gap: 28px; text-align: center; }
-.cr-team-copy h2 { margin: 0; font: 600 2rem/1.2 var(--sans); }
-.cr-team-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin: 4px 0 0; padding: 0; list-style: none; }
-.cr-team-key li { display: flex; align-items: center; gap: 8px; font: 500 .875rem/1 var(--sans); }
-.cr-team-key li::before { content: ""; width: 10px; height: 10px; background: var(--c); }
+/* ---------- Team: full-bleed Series B film under a black scrim ---------- */
+.cr-team { position: relative; display: grid; place-items: center; min-height: min(86svh, 820px); margin: 120px 0; overflow: hidden; background: #000; color: #fff; }
+.cr-team-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cr-team::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .45); pointer-events: none; }
+.cr-team-copy { position: relative; z-index: 1; display: grid; justify-items: center; gap: 28px; padding: 0 var(--pad); text-align: center; }
+.cr-team-copy h2 { margin: 0; font: 600 clamp(2rem, 3.4vw, 3.25rem)/1.1 var(--sans); color: #fff; }
+.cr-vid-btn { position: absolute; z-index: 2; right: var(--nav-r, var(--pad)); bottom: 24px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: #fff; color: var(--ink); cursor: pointer; }
+.cr-vid-btn svg { width: 14px; height: 14px; fill: currentColor; }
+.cr-vid-btn[data-state="playing"] .i-play, .cr-vid-btn[data-state="paused"] .i-pause { display: none; }
+.cr-vid-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 /* ---------- Our journey: one square per employee beside a short stat paragraph ---------- */
 .cr-join { padding: 120px var(--nav-r, var(--pad)) 120px var(--nav-l, var(--pad)); }
@@ -193,11 +189,8 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-values { grid-template-columns: 1fr; row-gap: 32px; padding: 72px var(--pad); }
   .cr-vside { position: static; order: -1; min-height: 9.5em; }
   .cr-vrow button { padding: 16px 20px; }
-  .cr-team { margin: 80px var(--pad); }
-  .cr-team { min-height: 600px; }
-  .cr-dot { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
-  .cr-team-copy h2 { font-size: 1.5rem; max-width: 12ch; }
-  .cr-team-key { max-width: 16rem; }
+  .cr-team { margin: 80px 0; min-height: 520px; }
+  .cr-team-copy h2 { max-width: 12ch; }
   .cr-join { padding: 72px var(--pad); }
   .cr-join > .cr-h2 { margin-bottom: 40px; }
   .cr-join-in { grid-template-columns: 1fr; row-gap: 48px; }

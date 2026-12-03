@@ -121,45 +121,7 @@
   "team": {
     "title": "Meet the Avoca team",
     "cta": "Join them",
-    "teams_note": "Square colour is the team. Teams are placeholders until the roster maps each photo to a team.",
-    "teams": [
-      {
-        "name": "Engineering",
-        "tone": "navy"
-      },
-      {
-        "name": "Product",
-        "tone": "blue"
-      },
-      {
-        "name": "Sales",
-        "tone": "cerulean"
-      },
-      {
-        "name": "Customer Success",
-        "tone": "sky"
-      }
-    ],
-    "photos": [
-      "photo-01",
-      "photo-02",
-      "photo-03",
-      "photo-04",
-      "photo-05",
-      "photo-06",
-      "photo-07",
-      "photo-08",
-      "photo-09",
-      "photo-10",
-      "photo-11",
-      "photo-12",
-      "photo-13",
-      "photo-14",
-      "photo-15",
-      "photo-16",
-      "photo-17",
-      "photo-18"
-    ]
+    "video": "lG01KBOdvm7Egvhb023A3aN6EPoXQj6MZ2W02puurqz02Fw"
   },
   "band": {
     "img": "assets/about/come-join-us.avif",

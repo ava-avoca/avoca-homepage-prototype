@@ -1,4 +1,4 @@
-// Careers: hero intro + parallax, panels, values rows, team squares, journey grid, benefits tabs.
+// Careers: hero intro + parallax, panels, values rows, team film, journey grid, benefits tabs.
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -100,71 +100,24 @@
     list.addEventListener("focusout", (e) => !list.contains(e.relatedTarget) && show(-1));
   }
 
-  // ---- team: squares scattered around the title, one shade of blue per team; near the pointer they grow into team photos.
-  // On touch (no hover) a slow wandering point does the same while the section is on screen.
-  const dots = document.getElementById("crDots");
-  if (dots) {
-    const photos = dots.dataset.photos.split(","), teams = dots.dataset.teams.split(",");
-    let seed = 7;
-    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    // keep a clear zone around the title, button and key (measured, so it holds on narrow screens too)
-    const sb = dots.getBoundingClientRect(), cb = dots.nextElementSibling.getBoundingClientRect();
-    const padX = 64 / sb.width, padY = 48 / sb.height;
-    const cx0 = (cb.left - sb.left) / sb.width - padX, cx1 = (cb.right - sb.left) / sb.width + padX;
-    const cy0 = (cb.top - sb.top) / sb.height - padY, cy1 = (cb.bottom - sb.top) / sb.height + padY;
-    const N = sb.width < 700 ? 44 : 72, gap = sb.width < 700 ? .09 : .07, ar = sb.width / sb.height;
-    const pts = [];
-    for (let tries = 0; pts.length < N && tries < 5000; tries++) {
-      const x = .02 + rnd() * .96, y = .02 + rnd() * .96;
-      if (x > cx0 && x < cx1 && y > cy0 && y < cy1) continue;
-      if (pts.some((p) => Math.hypot((p.x - x) * ar, p.y - y) < gap)) continue;
-      pts.push({ x, y });
-    }
-    const MIN = .125, R = 190;
-    const els = pts.map((p, i) => {
-      const d = document.createElement("div");
-      d.className = "cr-dot";
-      d.dataset.tone = teams[i % teams.length];
-      d.style.left = (p.x * 100).toFixed(3) + "%";
-      d.style.top = (p.y * 100).toFixed(3) + "%";
-      const img = new Image();
-      img.alt = ""; img.loading = "lazy"; img.decoding = "async";
-      img.src = `assets/about/${photos[i % photos.length]}.avif`;
-      d.appendChild(img);
-      dots.appendChild(d);
-      return { d, p, s: MIN };
-    });
-    let mx = -1e4, my = -1e4, raf = 0, on = false, t0 = 0;
-    const frame = (t) => {
-      raf = 0;
-      const r = dots.getBoundingClientRect();
-      if (!fine && on) {
-        const k = (t - t0) / 1000;
-        mx = r.left + r.width * (.5 + .42 * Math.sin(k * .45));
-        my = r.top + r.height * (.5 + .4 * Math.sin(k * .7 + 1));
-      }
-      let moving = false;
-      for (const o of els) {
-        const x = r.left + o.p.x * r.width, y = r.top + o.p.y * r.height;
-        const f = Math.max(0, 1 - Math.hypot(x - mx, y - my) / R);
-        const target = MIN + (1 - MIN) * f * f;
-        o.s += (target - o.s) * (reduce ? 1 : .18);
-        if (Math.abs(target - o.s) > .002) moving = true;
-        o.d.style.transform = `scale(${o.s.toFixed(4)})`;
-        o.d.classList.toggle("is-on", o.s > .3);
-        o.d.style.zIndex = String(Math.round(o.s * 100));
-      }
-      if (moving || (!fine && on && !reduce)) raf = requestAnimationFrame(frame);
+  // ---- team: the Series B film (Mux HLS) plays muted while the section is on screen; the button pauses it,
+  // and reduced motion waits for the button
+  const tv = document.getElementById("crTeamVid");
+  if (tv) {
+    const src = `https://stream.mux.com/${tv.dataset.mux}.m3u8`, btn = tv.parentElement.querySelector(".cr-vid-btn");
+    let loaded = false, want = !reduce, inView = false;
+    const load = () => {
+      if (loaded) return; loaded = true;
+      if (window.Hls && Hls.isSupported()) { const hls = new Hls({ startLevel: -1 }); hls.loadSource(src); hls.attachMedia(tv); }
+      else tv.src = src;
     };
-    const kick = () => raf || (raf = requestAnimationFrame(frame));
-    frame(0);
-    const sec = dots.parentElement;
-    if (fine) {
-      sec.addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; kick(); });
-      sec.addEventListener("pointerleave", () => { mx = my = -1e4; kick(); });
-    } else if (!reduce) {
-      seen(sec, (v) => { on = v; if (v) { t0 = performance.now(); kick(); } }, "0px");
-    }
+    const apply = () => { if (want && inView) { load(); tv.play().catch(() => {}); } else tv.pause(); };
+    const sync = () => { const on = !tv.paused; btn.dataset.state = on ? "playing" : "paused"; btn.setAttribute("aria-label", on ? "Pause video" : "Play video"); };
+    tv.addEventListener("playing", () => { tv.classList.add("on"); sync(); });
+    tv.addEventListener("pause", sync);
+    btn.addEventListener("click", () => { want = tv.paused; apply(); });
+    seen(tv, (v) => { inView = v; apply(); }, "200px 0px");
+    sync();
   }
 
   // ---- our journey: one square per employee; they pop in down the columns when the grid scrolls into view
