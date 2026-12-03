@@ -119,8 +119,27 @@
     ]
   },
   "team": {
-    "title": "The pros we work for",
-    "cta": "Read their stories",
+    "title": "Meet the Avoca team",
+    "cta": "Join them",
+    "teams_note": "Square colour is the team. Teams are placeholders until the roster maps each photo to a team.",
+    "teams": [
+      {
+        "name": "Engineering",
+        "tone": "navy"
+      },
+      {
+        "name": "Product",
+        "tone": "blue"
+      },
+      {
+        "name": "Sales",
+        "tone": "cerulean"
+      },
+      {
+        "name": "Customer Success",
+        "tone": "sky"
+      }
+    ],
     "photos": [
       "photo-01",
       "photo-02",
@@ -140,49 +159,6 @@
       "photo-16",
       "photo-17",
       "photo-18"
-    ],
-    "map_note": "Plumbers, HVAC techs, electricians and pest pros across the country run their front office on Avoca. Hover a pin to meet a few.",
-    "offices": [
-      "New York HQ",
-      "Santa Barbara"
-    ],
-    "customers_note": "Pins on the team map. Only customers whose home base is known are placed; add lat/lon for more (slug must match data/customers.json).",
-    "customers": [
-      {
-        "slug": "brody-pennell-customer-service-legacy",
-        "name": "Brody Pennell",
-        "place": "Los Angeles, CA",
-        "lat": 34.05,
-        "lon": -118.24
-      },
-      {
-        "slug": "genz-ryan-outbound",
-        "name": "Genz-Ryan",
-        "place": "Burnsville, MN",
-        "lat": 44.77,
-        "lon": -93.28
-      },
-      {
-        "slug": "shipley-energy-complexity",
-        "name": "Shipley Energy",
-        "place": "York, PA",
-        "lat": 39.96,
-        "lon": -76.73
-      },
-      {
-        "slug": "sila-services",
-        "name": "Sila Services",
-        "place": "King of Prussia, PA",
-        "lat": 40.09,
-        "lon": -75.4
-      },
-      {
-        "slug": "viking-pest-control",
-        "name": "Viking Pest Control",
-        "place": "Bridgewater, NJ",
-        "lat": 40.59,
-        "lon": -74.62
-      }
     ]
   },
   "band": {

@@ -86,41 +86,19 @@ html.cr-intro .cr-title { visibility: hidden; }
 @keyframes cr-in { from { opacity: 0; transform: translateY(8px); } }
 
 /* ---------- Team: scattered squares that grow into photos near the pointer ---------- */
-.cr-team { position: relative; margin: 96px var(--nav-r, var(--pad)) 120px var(--nav-l, var(--pad)); }
-/* the copy sits in the map's open bottom-right corner (past Florida); the map shifts up and left to make room */
-.cr-team-copy { position: absolute; right: 0; bottom: 0; z-index: 120; display: grid; justify-items: start; gap: 16px; max-width: 320px; text-align: left; }
-.cr-team-copy h2 { margin: 0; font: 600 2rem/1.2 var(--sans); }
-.cr-team-copy p { margin: 0 0 12px; max-width: 40ch; font: 500 1.125rem/1.45 var(--sans); color: color-mix(in srgb, var(--navy) 75%, transparent); }
-.cr-map { position: relative; width: 86%; aspect-ratio: var(--ar); margin: 0 auto 0 -1%; }
-/* customer hotspots: an amber pin with a ripple; hover, focus or tap opens the customer card */
-.cr-hot { position: absolute; z-index: 150; width: 0; height: 0; }
-.cr-hot-pin { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; padding: 0; border: 3px solid #fff; background: var(--amber); cursor: pointer; }
-.cr-hot-pin::after { content: ""; position: absolute; inset: -9px; border: 1.5px solid var(--amber); opacity: 0; animation: cr-hot 2.4s ease-out infinite; pointer-events: none; }
-@keyframes cr-hot { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.6); } }
-.cr-hot-pin:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-.cr-hot-card { position: absolute; left: 22px; top: 50%; width: 240px; padding: 18px 18px 16px; background: #fff; color: var(--ink);
-  border: 1px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); translate: 0 -50%;
-  opacity: 0; visibility: hidden; transform: translateX(-6px); transition: opacity .2s ease, transform .3s cubic-bezier(.2, .7, .2, 1), visibility 0s .3s; }
-.cr-hot[data-side="left"] .cr-hot-card { left: auto; right: 22px; transform: translateX(6px); }
-.cr-hot:is(:hover, :focus-within, .open) { z-index: 210; }
-.cr-hot:is(:hover, :focus-within, .open) .cr-hot-card { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.cr-hot-logo { height: 32px; margin-bottom: 12px; }
-.cr-hot-logo img { height: 100%; width: auto; max-width: 160px; object-fit: contain; object-position: left center; }
-.cr-hot-name { margin: 0; font: 600 1rem/1.25 var(--sans); }
-.cr-hot-place { margin: 2px 0 10px; font: 500 .8125rem/1.3 var(--sans); color: color-mix(in srgb, var(--navy) 65%, transparent); }
-.cr-hot-story { margin: 0 0 12px; font: 500 .875rem/1.4 var(--sans); }
-.cr-hot-card a { font: 600 .875rem/1 var(--sans); color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .cr-hot-pin::after { animation: none; } }
-.cr-map-land { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.cr-map-land .l { fill: color-mix(in srgb, var(--navy) 16%, transparent); }
-.cr-map-land .c { fill: var(--navy); }
-.cr-map-tag { position: absolute; z-index: 101; translate: 28px -50%; font: 600 .875rem/1 var(--sans); color: var(--blue); white-space: nowrap; pointer-events: none; }
-.cr-map-tag[data-side="left"] { translate: -30% 58px; } /* Santa Barbara: under its cluster (the map runs to the page edge) */
-.cr-map-tag[data-side="right"] { translate: -50% -92px; } /* New York: above its cluster */
-.cr-dot { position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px; overflow: hidden; background: var(--blue);
-  transform: scale(.2); will-change: transform; }
+.cr-team { position: relative; display: grid; place-items: center; min-height: 640px; margin: 120px var(--nav-r, var(--pad)) 120px var(--nav-l, var(--pad)); }
+.cr-dots { position: absolute; inset: 0; pointer-events: none; }
+.cr-dot { --c: var(--blue); position: absolute; width: 80px; height: 80px; margin: -40px 0 0 -40px; overflow: hidden; background: var(--c); transform: scale(.125); will-change: transform; }
 .cr-dot img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .2s ease; }
 .cr-dot.is-on img { opacity: 1; }
+/* one shade of blue per team (dots and the key) */
+.cr-team [data-tone="navy"] { --c: var(--ink); } .cr-team [data-tone="blue"] { --c: var(--blue); }
+.cr-team [data-tone="cerulean"] { --c: #0b8fcc; } .cr-team [data-tone="sky"] { --c: var(--sky); }
+.cr-team-copy { position: relative; z-index: 1; display: grid; justify-items: center; gap: 28px; text-align: center; }
+.cr-team-copy h2 { margin: 0; font: 600 2rem/1.2 var(--sans); }
+.cr-team-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin: 4px 0 0; padding: 0; list-style: none; }
+.cr-team-key li { display: flex; align-items: center; gap: 8px; font: 500 .875rem/1 var(--sans); }
+.cr-team-key li::before { content: ""; width: 10px; height: 10px; background: var(--c); }
 
 /* ---------- Our journey: one square per employee beside a short stat paragraph ---------- */
 .cr-join { padding: 120px var(--nav-r, var(--pad)) 120px var(--nav-l, var(--pad)); }
@@ -216,13 +194,10 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-vside { position: static; order: -1; min-height: 9.5em; }
   .cr-vrow button { padding: 16px 20px; }
   .cr-team { margin: 80px var(--pad); }
-  .cr-team-copy { position: static; justify-items: center; text-align: center; max-width: none; margin-bottom: 40px; }
-  .cr-map { width: 112%; margin-left: -6%; }
-  .cr-hot-card { width: 200px; }
-  .cr-dot { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
-  .cr-map-tag { font-size: .75rem; translate: 14px -50%; }
-  .cr-map-tag[data-side="left"] { translate: -6px 14px; }
-  .cr-team-copy h2 { font-size: 1.5rem; }
+  .cr-team { min-height: 600px; }
+  .cr-dot { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+  .cr-team-copy h2 { font-size: 1.5rem; max-width: 12ch; }
+  .cr-team-key { max-width: 16rem; }
   .cr-join { padding: 72px var(--pad); }
   .cr-join > .cr-h2 { margin-bottom: 40px; }
   .cr-join-in { grid-template-columns: 1fr; row-gap: 48px; }

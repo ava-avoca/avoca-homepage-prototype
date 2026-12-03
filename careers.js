@@ -1,4 +1,4 @@
-// Careers: hero parallax, values rings, team dots, 100-square grid, quote ring, benefits accordion.
+// Careers: hero intro + parallax, panels, values rows, team squares, journey grid, benefits tabs.
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -100,92 +100,70 @@
     list.addEventListener("focusout", (e) => !list.contains(e.relatedTarget) && show(-1));
   }
 
-  // ---- team: a dotted map of the lower 48. Small dots are customers; the blue squares are the team, clustered at the
-  // New York HQ and in Santa Barbara. Near the pointer the team squares grow into team photos (a wandering point
-  // does it on touch screens).
-  const map = document.getElementById("crMap");
-  if (map) {
-    const M = JSON.parse(document.getElementById("crMapData").textContent);
-    const photos = map.dataset.photos.split(",");
-    let seed = 11;
+  // ---- team: squares scattered around the title, one shade of blue per team; near the pointer they grow into team photos.
+  // On touch (no hover) a slow wandering point does the same while the section is on screen.
+  const dots = document.getElementById("crDots");
+  if (dots) {
+    const photos = dots.dataset.photos.split(","), teams = dots.dataset.teams.split(",");
+    let seed = 7;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    // land + customers, drawn once into one SVG
-    const svg = map.querySelector(".cr-map-land"), VH = 1000 / M.aspect;
-    svg.innerHTML = M.dots.map(([x, y]) => {
-      const cust = rnd() < 0.42, s = cust ? 5.2 : 3.6;
-      return `<rect class="${cust ? "c" : "l"}" x="${(x * 1000 - s / 2).toFixed(1)}" y="${(y * VH - s / 2).toFixed(1)}" width="${s}" height="${s}"/>`;
-    }).join("");
-    // team clusters: more at the HQ
-    const cluster = ([cx, cy], n, rx) => {
-      const out = [];
-      for (let t = 0; out.length < n && t < 4000; t++) {
-        const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * rx;
-        const p = { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r * M.aspect };
-        if (!out.some((q) => Math.hypot(q.x - p.x, (q.y - p.y) / M.aspect) < rx * 0.34)) out.push(p);
-      }
-      return out;
-    };
-    const team = [...cluster(M.offices.nyc, 12, 0.05), ...cluster(M.offices.sb, 6, 0.032)];
-    const els = team.map((p, i) => {
+    // keep a clear zone around the title, button and key (measured, so it holds on narrow screens too)
+    const sb = dots.getBoundingClientRect(), cb = dots.nextElementSibling.getBoundingClientRect();
+    const padX = 64 / sb.width, padY = 48 / sb.height;
+    const cx0 = (cb.left - sb.left) / sb.width - padX, cx1 = (cb.right - sb.left) / sb.width + padX;
+    const cy0 = (cb.top - sb.top) / sb.height - padY, cy1 = (cb.bottom - sb.top) / sb.height + padY;
+    const N = sb.width < 700 ? 44 : 72, gap = sb.width < 700 ? .09 : .07, ar = sb.width / sb.height;
+    const pts = [];
+    for (let tries = 0; pts.length < N && tries < 5000; tries++) {
+      const x = .02 + rnd() * .96, y = .02 + rnd() * .96;
+      if (x > cx0 && x < cx1 && y > cy0 && y < cy1) continue;
+      if (pts.some((p) => Math.hypot((p.x - x) * ar, p.y - y) < gap)) continue;
+      pts.push({ x, y });
+    }
+    const MIN = .125, R = 190;
+    const els = pts.map((p, i) => {
       const d = document.createElement("div");
       d.className = "cr-dot";
+      d.dataset.tone = teams[i % teams.length];
       d.style.left = (p.x * 100).toFixed(3) + "%";
       d.style.top = (p.y * 100).toFixed(3) + "%";
       const img = new Image();
       img.alt = ""; img.loading = "lazy"; img.decoding = "async";
       img.src = `assets/about/${photos[i % photos.length]}.avif`;
       d.appendChild(img);
-      map.appendChild(d);
+      dots.appendChild(d);
       return { d, p, s: MIN };
     });
-    var MIN = 0.2;
-    els.forEach((o) => (o.s = MIN));
-    const R = 150;
     let mx = -1e4, my = -1e4, raf = 0, on = false, t0 = 0;
     const frame = (t) => {
       raf = 0;
-      const r = map.getBoundingClientRect();
-      if (!fine && on) { // wandering point between the two offices on touch screens
-        const k = (t - t0) / 1000, w = (Math.sin(k * 0.35) + 1) / 2;
-        const a = M.offices.sb, b = M.offices.nyc;
-        mx = r.left + r.width * (a[0] + (b[0] - a[0]) * w);
-        my = r.top + r.height * (a[1] + (b[1] - a[1]) * w + 0.06 * Math.sin(k * 1.3));
+      const r = dots.getBoundingClientRect();
+      if (!fine && on) {
+        const k = (t - t0) / 1000;
+        mx = r.left + r.width * (.5 + .42 * Math.sin(k * .45));
+        my = r.top + r.height * (.5 + .4 * Math.sin(k * .7 + 1));
       }
       let moving = false;
       for (const o of els) {
         const x = r.left + o.p.x * r.width, y = r.top + o.p.y * r.height;
         const f = Math.max(0, 1 - Math.hypot(x - mx, y - my) / R);
         const target = MIN + (1 - MIN) * f * f;
-        o.s += (target - o.s) * (reduce ? 1 : 0.18);
-        if (Math.abs(target - o.s) > 0.002) moving = true;
+        o.s += (target - o.s) * (reduce ? 1 : .18);
+        if (Math.abs(target - o.s) > .002) moving = true;
         o.d.style.transform = `scale(${o.s.toFixed(4)})`;
-        o.d.classList.toggle("is-on", o.s > 0.4);
+        o.d.classList.toggle("is-on", o.s > .3);
         o.d.style.zIndex = String(Math.round(o.s * 100));
       }
       if (moving || (!fine && on && !reduce)) raf = requestAnimationFrame(frame);
     };
     const kick = () => raf || (raf = requestAnimationFrame(frame));
     frame(0);
-    const sec = map.closest(".cr-team");
-    // customer hotspots: while one is open, the team squares stay small so they don't cover its card
-    let onHot = false;
-    map.querySelectorAll(".cr-hot").forEach((h) => {
-      h.addEventListener("pointerenter", () => { onHot = true; mx = my = -1e4; kick(); });
-      h.addEventListener("pointerleave", () => { onHot = false; });
-      h.querySelector(".cr-hot-pin").addEventListener("click", (e) => {
-        if (fine) return;
-        const open = !h.classList.contains("open");
-        map.querySelectorAll(".cr-hot.open").forEach((o) => o.classList.remove("open"));
-        h.classList.toggle("open", open);
-        e.stopPropagation();
-      });
-    });
-    document.addEventListener("click", (e) => { if (!e.target.closest(".cr-hot")) map.querySelectorAll(".cr-hot.open").forEach((o) => o.classList.remove("open")); });
+    const sec = dots.parentElement;
     if (fine) {
-      sec.addEventListener("pointermove", (e) => { if (onHot) return; mx = e.clientX; my = e.clientY; kick(); });
+      sec.addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; kick(); });
       sec.addEventListener("pointerleave", () => { mx = my = -1e4; kick(); });
     } else if (!reduce) {
-      seen(map, (v) => { on = v; if (v) { t0 = performance.now(); kick(); } }, "0px");
+      seen(sec, (v) => { on = v; if (v) { t0 = performance.now(); kick(); } }, "0px");
     }
   }
 

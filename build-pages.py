@@ -895,29 +895,6 @@ _backers = f"""    <section class="cr-backers" aria-labelledby="crBackers">
 _V_TONES = ["b1", "b2", "b3", "b4"]  # blue ombre, light to dark
 _vrows = "".join(f'<li class="cr-vrow" data-tone="{_V_TONES[i % 4]}"><button type="button" data-i="{i}" aria-pressed="false" aria-controls="crVText"><span>{_e(v["name"])}</span>{_ARR}</button><template><h3>{_e(v["name"])}</h3><p>{_e(v["text"])}</p></template></li>' for i, v in enumerate(_vv["items"]))
 _tm = _cr["team"]
-_map = _json.load(open("data/careers-map.json"))  # python3 make-us-map.py rebuilds it
-def _albers(lon, lat, lon0=-96, lat0=37.5, p1=29.5, p2=45.5):  # same projection as make-us-map.py
-    import math
-    r = math.radians
-    n = (math.sin(r(p1)) + math.sin(r(p2))) / 2
-    c = math.cos(r(p1)) ** 2 + 2 * n * math.sin(r(p1))
-    rho = lambda la: math.sqrt(c - 2 * n * math.sin(r(la))) / n
-    t = n * r(lon - lon0)
-    x, y = rho(lat) * math.sin(t), rho(lat0) - rho(lat) * math.cos(t)
-    x0, x1, y0, y1 = _map["bounds"]
-    return (x - x0) / (x1 - x0) * 100, (y1 - y) / (y1 - y0) * 100
-_cust = {c["slug"]: c for c in _json.load(open("data/customers.json"))}
-def _hotspot(i, h):
-    c = _cust.get(h["slug"], {})
-    x, y = _albers(h["lon"], h["lat"])
-    story = (c.get("title") or "").split("|", 1)[-1].strip()
-    logo = f'<img src="{_e(c["logo"])}" alt="" loading="lazy" decoding="async">' if c.get("logo") else ""
-    return (f'<div class="cr-hot" style="left:{x:.2f}%;top:{y:.2f}%" data-side="{"left" if x > 62 else "right"}">'
-            f'<button type="button" class="cr-hot-pin" aria-describedby="crHot{i}" aria-label="{_e(h["name"])}, {_e(h["place"])}"></button>'
-            f'<div class="cr-hot-card" id="crHot{i}" role="tooltip"><div class="cr-hot-logo">{logo}</div><p class="cr-hot-name">{_e(h["name"])}</p>'
-            f'<p class="cr-hot-place">{_e(h["place"])}</p>{f"<p class=cr-hot-story>{_e(story)}</p>" if story else ""}'
-            f'<a href="customer.html?slug={_e(h["slug"])}">Read the story</a></div></div>')
-_hots = "".join(_hotspot(i, h) for i, h in enumerate(_tm.get("customers", [])))
 _jn = _cr["join"]
 _bf = _cr["benefits"]
 _BF_TONES = ["blue", "sky", "amber", "orange", "navy", "cream"]
@@ -954,15 +931,10 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
         <div class="cr-vtext" id="crVText" aria-live="polite"><p>{_e(_vv["body"])}</p></div>
       </div>
     </section>
-    <section class="cr-team" aria-label="{_e(_tm["title"])}">
-      <div class="cr-team-copy"><h2>{_e(_tm["title"])}</h2><p>{_e(_tm["map_note"])}</p>{_btn(_tm["cta"], "customers.html", "blue")}</div>
-      <div class="cr-map" id="crMap" data-photos="{",".join(_tm["photos"])}" style="--ar:{_map["aspect"]}">
-        <svg class="cr-map-land" aria-hidden="true" viewBox="0 0 1000 {round(1000 / _map["aspect"], 2)}" preserveAspectRatio="none"></svg>
-        <span class="cr-map-tag" style="left:{_map["offices"]["nyc"][0] * 100}%;top:{_map["offices"]["nyc"][1] * 100}%" data-side="right">{_e(_tm["offices"][0])}</span>
-        <span class="cr-map-tag" style="left:{_map["offices"]["sb"][0] * 100}%;top:{_map["offices"]["sb"][1] * 100}%" data-side="left">{_e(_tm["offices"][1])}</span>
-        {_hots}
-      </div>
-      <script type="application/json" id="crMapData">{_json.dumps(_map, separators=(",", ":"))}</script>
+    <section class="cr-team" aria-labelledby="crTeamTitle">
+      <div class="cr-dots" id="crDots" aria-hidden="true" data-photos="{",".join(_tm["photos"])}" data-teams="{",".join(t["tone"] for t in _tm["teams"])}"></div>
+      <div class="cr-team-copy"><h2 id="crTeamTitle">{_e(_tm["title"])}</h2>{_btn(_tm["cta"], "#open-roles", "blue")}
+        <ul class="cr-team-key">{"".join(f'<li data-tone="{t["tone"]}">{_e(t["name"])}</li>' for t in _tm["teams"])}</ul></div>
     </section>
     <section class="cr-join" aria-labelledby="crJoinTitle">
       <h2 class="cr-h2" id="crJoinTitle">{_e(_jn["title"])}</h2>
