@@ -6,7 +6,7 @@ Legal pages live one folder down, so every relative URL from the shared chrome i
 import re, json, glob, os, html
 src = open("index.html").read()
 L = src.split("\n")
-V = "13"
+V = "14"
 
 def block(start_pat, end_pat):
     i = next(k for k, l in enumerate(L) if re.search(start_pat, l))
@@ -176,40 +176,55 @@ pw_form = f'<form class="ux-form" action="#" onsubmit="return false"><label clas
 open("password.html", "w").write(status("Password Required | Avoca", "Password required", "Enter the password to see this page.", pw_form, icon=LOCK, tone="muted", redirect=False))
 err_actions = f'<div class="ux-actions">{btn("Try again", "javascript:location.reload()")}{btn("Back to home", "index.html", "navy")}</div>'
 open("error.html", "w").write(status("Something went wrong | Avoca", "Something went wrong", "We hit an unexpected error, so try again.", err_actions, icon=ALERT, tone="alert", redirect=False))
-# 404: a builder's wall. White pegboard ground, tape-measure edge, a tradesperson at center, other trades hung around the edges.
-# Photos: Unsplash License (free, no attribution required; credited anyway). id -> (photo id, photographer, alt)
-NF = {  # one trade per photo: roofing, electrical, auto, energy, HVAC
-    "hero":  ("photo-1633759593085-1eaeb724fc88", "Zohair Mirza", "A roofer tearing off shingles on a house roof under a blue sky"),
-    "plane": ("photo-1660330589827-da8ab7dd3c02", "Raze Solar", "An electrician in a navy hoodie working on an electrical meter"),
-    "carve": ("photo-1775590766345-c117265f0c1b", "Sasun Bughdaryan", "A mechanic using a wrench on a car engine"),
-    "rack":  ("photo-1624397640148-949b1732bb0a", "Bill Mead", "An installer setting a solar panel on a roof under a blue sky"),
-    "anvil": ("photo-1792799888905-8696bd32a11a", "Joel Muniz", "A technician in a blue shirt servicing an outdoor air conditioning unit"),
-}
-def nf_img(k, w, cls, eager=False):
-    pid, who, alt = NF[k]
-    src = f"https://images.unsplash.com/{pid}?w={w}&q=72&auto=format&fit=crop"
-    return f'<figure class="nf-ph {cls}"><img src="{src}" srcset="{src} 1x, https://images.unsplash.com/{pid}?w={w * 2}&q=60&auto=format&fit=crop 2x" alt="{html.escape(alt, quote=True)}"{"" if eager else " loading=" + chr(34) + "lazy" + chr(34)} decoding="async"></figure>'
-credits = ", ".join(dict.fromkeys(v[1] for v in NF.values()))
-nf_body = f'''
+# 404: a full-page takeover. A leaky pipe drips into a catch bucket, the wrench slips and knocks it over, and the bucket becomes the 0.
+# The scene is drawn and animated by 404.js (a 3D bucket on an SVG stage); this is only the stage.
+WRENCH = ("M-32.7,-15L-2,-15A15,15 0 0 1 -2,15L-32.7,15A36,36 0 0 0 33.6,13L234.4,11A26,26 0 1 0 234.4,-11L33.6,-13A36,36 0 0 0 -32.7,-15Z"
+          "M271,0A13,13 0 1 0 245,0A13,13 0 1 0 271,0Z")
+nf_body = f"""<body class="nf-body">
   <main class="nf">
-    <div class="nf-tape" aria-hidden="true"></div>
-    <div class="nf-wall">
-      {nf_img("plane", 520, "nf-plane")}
-      {nf_img("carve", 520, "nf-carve")}
-      <div class="nf-center">
-        {nf_img("hero", 1100, "nf-hero", eager=True)}
-        <div class="nf-notch"><div class="nf-card">
-          <h1 class="nf-code"><span aria-hidden="true">404</span><span class="sr-only">Page not found</span></h1>
-          <a class="nf-home" href="index.html">Back home<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
-        </div></div>
-      </div>
-      {nf_img("rack", 520, "nf-rack")}
-      {nf_img("anvil", 520, "nf-anvil")}
-    </div>
-    <p class="nf-credit">Photos: {html.escape(credits)} on <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
+    <a class="nf-brand" href="index.html" aria-label="Avoca home"><span class="nf-logo-i"></span><span class="nf-logo-w"></span></a>
+    <h1 class="sr-only">Page not found</h1>
+    <svg class="nf-scene" viewBox="0 0 1600 1000" aria-hidden="true">
+      <defs><clipPath id="nfMouth"><path id="nfMouthClip"/></clipPath></defs>
+      <g id="nfWorld">
+        <path id="nfPuddle" class="w-pool"/>
+        <text id="nfD1" class="nf-4">4</text>
+        <g id="nfBucket">
+          <path id="bHandleB" class="b-handle"/>
+          <path id="bBody" class="b-body"/>
+          <path id="bRib" class="b-line"/>
+          <path id="bRimO" class="b-body"/>
+          <path id="bMouth" class="b-in"/>
+          <g clip-path="url(#nfMouth)">
+            <path id="bFloor" class="b-floor"/>
+            <path id="bWater" class="w-water"/>
+            <path id="bPool" class="w-water"/>
+            <path id="bRings" class="w-ring"/>
+          </g>
+          <path id="bRimI" class="b-line"/>
+        </g>
+        <path id="nfStream" class="w-pool"/>
+        <text id="nfD2" class="nf-4">4</text>
+        <path id="nfMarks" class="nf-marks"/>
+        <g id="nfWrench"><path class="nf-wrench" fill-rule="evenodd" d="{WRENCH}"/></g>
+        <g id="nfPipe">
+          <path class="p-rod" d="M240,-4000V-17M1400,-4000V-17"/>
+          <rect class="p-pipe" x="-6000" y="-17" width="14000" height="34"/>
+          <rect class="p-pipe" x="226" y="-24" width="28" height="48"/><rect class="p-pipe" x="1386" y="-24" width="28" height="48"/>
+          <rect class="p-pipe" x="834" y="-26" width="52" height="52"/>
+          <path class="p-rod" d="M847,-26V26M873,-26V26"/>
+        </g>
+        <path id="nfDrops" class="w-drop"/>
+      </g>
+    </svg>
+    <a class="nf-home" href="index.html">Back home<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
   </main>
-'''
-open("404.html", "w").write(page("Page not found | Avoca", "This page doesn't exist or has moved.", nf_body, "legal.js?v=" + V))
+  <script src="404.js?v={V}"></script>
+</body>
+</html>
+"""
+nf_head = head.replace("{TITLE}", "Page not found | Avoca").replace("{DESC}", "This page doesn't exist or has moved.").replace("{ROBOTS}", "noindex").replace("</head>", f'  <link rel="stylesheet" href="404.css?v={V}" />\n</head>')
+open("404.html", "w").write(root(nf_head + "\n" + nf_body))
 print("built", len(docs) + 1, "legal pages + thank-you, success, unqualified, raffle-success, password, error, 404")
 
 # ---------- site index: every page on avoca.ai's sitemap (data/site-index.json) and its state in this prototype ----------
