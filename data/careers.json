@@ -10,34 +10,34 @@
     "cta": "View open roles",
     "photos_top": [
       {
-        "src": "assets/placeholders/unsplash-1604079628040-94301bb21b91.jpg",
-        "pos": "50% 50%"
+        "src": "",
+        "pos": ""
       },
       {
-        "src": "assets/placeholders/unsplash-1618005182384-a83a8bd57fbe.jpg",
-        "pos": "50% 50%"
+        "src": "",
+        "pos": ""
       },
       {
-        "src": "assets/placeholders/unsplash-1620121692029-d088224ddc74.jpg",
-        "pos": "50% 50%"
+        "src": "",
+        "pos": ""
       }
     ],
     "photos_strip": [
       {
-        "src": "assets/placeholders/unsplash-1558591710-4b4a1ae0f04d.jpg",
-        "pos": "50% 50%"
+        "src": "",
+        "pos": ""
       },
       {
-        "src": "assets/placeholders/unsplash-1567095761054-7a02e69e5c43.jpg",
-        "pos": "50% 50%"
+        "src": "",
+        "pos": ""
       },
       {
-        "src": "assets/placeholders/unsplash-1618005198919-d3d4b5a92ead.jpg",
-        "pos": "50% 50%"
+        "src": "",
+        "pos": ""
       },
       {
-        "src": "assets/placeholders/unsplash-1771230825735-d1f8005f0f38.jpg",
-        "pos": "50% 50%"
+        "src": "",
+        "pos": ""
       }
     ]
   },
@@ -46,8 +46,8 @@
     "title": "Who we are",
     "lead": "We're building Avoca to help home service pros win every job and grow on their own terms.",
     "body": "Our founders, Tyson and Apurva, grew up answering phones for their moms' businesses. They learned early that for small businesses, a missed call is a lost job.",
-    "img": "assets/placeholders/unsplash-1773761193222-4ad3b5ac23dc.jpg",
-    "alt": "Placeholder: abstract swirl of blue, pink and orange"
+    "img": "",
+    "alt": ""
   },
   "backers": {
     "title": "Who's backing us",
@@ -92,8 +92,8 @@
     "title": "How we work",
     "lead": "We know the stakes. Fast pace is a given.",
     "body": "We meet customers where they are: flying out to their call centers and showing up at industry conferences.",
-    "img": "assets/placeholders/unsplash-1760292343776-e8e35bb469c6.jpg",
-    "alt": "Placeholder: abstract colorful organic shapes"
+    "img": "",
+    "alt": ""
   },
   "values": {
     "heading": "Our values",

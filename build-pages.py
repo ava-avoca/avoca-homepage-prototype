@@ -865,7 +865,7 @@ def _cr_photos(slots, photos, eager):
     out = []
     for (d, m, par), ph in zip(slots, photos):
         st = "--dl:%svw;--dt:%svw;--dw:%svw;--dh:%svw" % d + (";--ml:%svw;--mt:%svw;--mw:%svw;--mh:%svw" % m if m else "")
-        out.append(f'<div class="cr-ph{"" if m else " cr-dt"}" style="{st}"><div class="cr-ph-in"{" data-par" if par else ""}><img src="{ph["src"]}" alt="" style="object-position:{ph["pos"]}" loading="{"eager" if eager else "lazy"}" decoding="async"></div></div>')
+        out.append(f'<div class="cr-ph{"" if m else " cr-dt"}" style="{st}"><div class="cr-ph-in{"" if ph["src"] else " cr-skel"}"{" data-par" if par else ""}>{f'<img src="{ph["src"]}" alt="" style="object-position:{ph["pos"]}" loading="{"eager" if eager else "lazy"}" decoding="async">' if ph["src"] else ""}</div></div>')
     return "\n          ".join(out)
 _RIPPLE = '<svg viewBox="0 0 100 100" aria-hidden="true">' + "".join(f'<circle cx="50" cy="50" r="49.5" style="animation-delay:{dl}s"/>' for dl in (0, -2.5, -5)) + '</svg>'
 _CR_RINGS = ["blue", "orange", "amber", "sky"]
@@ -875,7 +875,7 @@ def _btn(label, href, tone="navy"):
     return f'<a class="btn" data-variant="shift" data-tone="{tone}" href="{href}"><span class="btn-label">{_e(label)}</span></a>'
 def _panel(sec, flip=False):
     return f"""      <section class="cr-panel{" cr-flip" if flip else ""}" aria-labelledby="cr-{sec["num"]}">
-        <div class="cr-panel-img"><img src="{sec["img"]}" alt="{_e(sec["alt"])}" loading="lazy" decoding="async"></div>
+        <div class="cr-panel-img{"" if sec["img"] else " cr-skel"}">{f'<img src="{sec["img"]}" alt="{_e(sec["alt"])}" loading="lazy" decoding="async">' if sec["img"] else ""}</div>
         <div class="cr-panel-copy">
           <h2 class="cr-h2" id="cr-{sec["num"]}">{_e(sec["title"])}</h2>
           <div class="cr-split-copy"><h3>{_e(sec["lead"])}</h3><p>{_e(sec["body"])}</p></div>
