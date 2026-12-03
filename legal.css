@@ -68,15 +68,22 @@
 /* ---------- status pages: thank-you / success / 404 ---------- */
 .ux-wrap { min-height: calc(100vh - 180px); }
 .ux-center { min-height: calc(100vh - 180px); display: flex; align-items: center; justify-content: center; padding: 96px 24px; }
-.ux-card { width: min(520px, 100%); text-align: center; display: grid; justify-items: center; gap: 16px; padding: 48px 40px; background: var(--cream-2); border: 1px solid var(--rule); }
-.ux-icon { width: 56px; height: 56px; display: grid; place-items: center; background: var(--blue); color: #fff; }
-.ux-icon:empty { display: none; }
+/* the status card: navy rule + the one hard shadow, same as the demo card */
+.ux-card { width: min(520px, 100%); text-align: center; display: grid; justify-items: center; gap: 16px; padding: 48px 40px; background: var(--cream-2); border: 1px solid var(--navy); box-shadow: var(--shadow-hard); }
+.ux-icon { width: 56px; height: 56px; display: grid; place-items: center; background: var(--blue); color: var(--cream); }
+.ux-icon[data-tone="muted"] { background: var(--navy); }
+.ux-icon[data-tone="alert"] { background: var(--earth-rust); }
 .ux-icon svg { width: 26px; height: 26px; }
 .ux-card h1 { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 56px; line-height: .92; text-transform: uppercase; }
-.ux-msg { margin: 0; font-size: 18px; line-height: 1.5; color: var(--text-muted); }
+.ux-msg { margin: 0; max-width: 36ch; font-size: 18px; line-height: 1.5; color: var(--text-muted); }
 .ux-redirect { margin: 8px 0 0; font-size: 14px; color: var(--text-faint); }
 .ux-redirect a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
-.ux-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+.ux-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+.ux-form { width: 100%; display: grid; gap: 12px; margin-top: 8px; }
+.ux-field input { all: unset; box-sizing: border-box; width: 100%; height: 52px; padding: 0 16px; font: 500 16px/1 var(--font-sans); color: var(--navy); background: var(--white); border: 1px solid var(--rule); border-bottom-color: var(--navy); text-align: left; }
+.ux-field input::placeholder { color: var(--text-faint); }
+.ux-field input:focus { border-color: var(--navy); }
+.ux-form .btn { width: 100%; }
 
 html.scroll-ready:has(body.legal-body) { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html:has(body.legal-body) { scroll-behavior: auto; } .lg-arrow { transition: none; } }
