@@ -134,7 +134,7 @@ html:has(.cr-body) { scroll-behavior: smooth; }
 .cr-bf-lead { margin: 0 0 16px; font: 600 1.125rem/1.4 var(--sans); }
 .cr-bf dl { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin: 0; }
 .cr-bf dt { font: 600 1rem/1.4 var(--sans); }
-.cr-bf dd { margin: 4px 0 0; font: 500 1rem/1.4 var(--sans); opacity: .85; }
+.cr-bf dd { margin: 4px 0 0; font: 500 1rem/1.4 var(--sans); }
 .cr-bf-copy { position: sticky; top: 120px; }
 .cr-bf-copy h3 { color: var(--ink); }
 
