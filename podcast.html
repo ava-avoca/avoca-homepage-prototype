@@ -39,35 +39,32 @@
 </head>
 <body class="cms pd-body">
   <main class="pd-page" id="podPage">
-    <section class="pd-hero" aria-label="Trade Secrets">
-      <div class="pd-bg" id="pdBg" aria-hidden="true"></div>
-      <div class="pd-scrim" aria-hidden="true"></div>
-      <header class="pd-bar pd-in" data-g="top">
+    <div class="pd-bg" id="pdBg" aria-hidden="true"></div>
+    <header class="pd-bar pd-in" data-g="top">
+      <div class="pd-bar-l">
         <a class="pd-brand" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon.svg" width="30" height="30" alt=""><span>Trade Secrets:<br>From the Ground Up</span></a>
-        <a class="pd-explore" href="index.html">Explore Avoca<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.8 3.8L13 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-      </header>
-      <div class="pd-copy">
-        <h1 class="pd-in" data-g="content">From the Ground Up</h1>
-        <p class="pd-dek pd-in" data-g="content">Avoca co-founder Tyson Chen sits down with the operators behind the best service businesses and asks how they actually did it. The early bets that paid off, the decisions that didn't age well, the systems they wish they'd built sooner.</p>
-        <div class="pd-subs pd-in" data-g="content" id="pdSubs"></div>
+        <div class="pd-seasons" role="tablist" aria-label="Season" id="pdSeasons"></div>
       </div>
-      <div class="pd-foot">
-        <div class="pd-arrows pd-in" data-g="content"><button type="button" class="pd-arrow" data-d="-1" aria-label="Previous episode"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.2 3.8L3 8l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" class="pd-arrow" data-d="1" aria-label="Next episode"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.8 3.8L13 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
-        <p class="pd-now pd-in" data-g="content" id="pdNow" aria-live="polite"></p>
-        <a class="pd-cue pd-in" data-g="content" href="#pdFilm">Watch the episode<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.8 8.8L8 13l4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <a class="pd-explore" href="index.html">Explore Avoca<svg viewBox="0 0 16 16" aria-hidden="true" data-lt="arrow-right"><path d="M3 8h10M8.8 3.8L13 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </header>
+    <section class="pd-copy" id="pdCopy" aria-live="polite">
+      <p class="pd-epn pd-in" data-g="content" id="pdEpn"></p>
+      <h1 class="pd-in" data-g="content" id="pdTitle"></h1>
+      <p class="pd-dek pd-in" data-g="content" id="pdDek"></p>
+      <div class="pd-acts pd-in" data-g="content">
+        <button type="button" class="btn pd-cta" data-variant="shift" data-tone="cream" id="pdPlay"><svg class="btn-ico" viewBox="0 0 256 256" aria-hidden="true" data-lt="play"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><span class="btn-label">Play episode</span></button>
+        <span class="pd-len" id="pdLen"></span>
       </div>
+      <div class="pd-follow pd-in" data-g="content"><span>Follow</span><div id="pdSubs"></div><p class="pd-meta" id="pdMeta"></p></div>
     </section>
-    <section class="pd-film" id="pdFilm" aria-label="Episode video">
-      <div class="pd-stage"><div class="pd-player" id="pdPlayer"></div></div>
+    <section class="pd-strip" aria-label="Episodes">
+      <div class="pd-arrows pd-in" data-g="content"><button type="button" class="pd-arrow" data-d="-1" aria-label="Previous episode"><svg viewBox="0 0 16 16" aria-hidden="true" data-lt="arrow-right" data-lt-flip><path d="M13 8H3M7.2 3.8L3 8l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" class="pd-arrow" data-d="1" aria-label="Next episode"><svg viewBox="0 0 16 16" aria-hidden="true" data-lt="arrow-right"><path d="M3 8h10M8.8 3.8L13 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+      <ol class="pd-eps" id="pdEps"></ol>
     </section>
-    <section class="pd-info bp" data-frame="on">
-      <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
-      <div class="cms-wrap pd-info-in" id="pdInfo" aria-live="polite"></div>
-    </section>
-    <section class="pd-eps-sec bp" data-frame="on">
-      <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
-      <div class="cms-wrap"><div class="pd-eps-head"><h2>All episodes</h2><span id="pdCount"></span></div><ol class="pd-eps" id="pdEps"></ol></div>
-    </section>
+    <div class="pd-film" id="pdFilm" role="dialog" aria-modal="true" aria-label="Episode video" hidden>
+      <div class="pd-film-bar"><p id="pdFilmTitle"></p><button type="button" class="pd-close" id="pdClose" aria-label="Close video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+      <div class="pd-player" id="pdPlayer"></div>
+    </div>
   </main>
 
   <footer class="site-ft">
@@ -97,6 +94,8 @@
   </footer>
   <script src="btn.js?v=1"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
+  <script src="lottie-icons.js?v=85"></script>
   <script src="data/podcast.js?v=85"></script>
   <script src="podcast.js?v=85"></script>
   <script src="footer-mark.js?v=7"></script>

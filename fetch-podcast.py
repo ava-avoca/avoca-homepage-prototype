@@ -4,7 +4,7 @@ Usage: python3 fetch-podcast.py && python3 build-pages.py"""
 import json, re, urllib.parse, urllib.request
 Q = '''*[_type == "mediaItem" && !(_id in path("drafts.**")) && isTradeSecrets == true] | order(episodeNumber asc){
  title, "slug": slug.current, tagline, summary, episodeNumber, guestName, publishedDate, duration,
- "company": featuredCustomer->title, youtubeId, muxPlaybackId, links { youtube, spotify, "apple": podcast }
+ "company": featuredCustomer->title, youtubeId, muxPlaybackId, hoverMuxPlaybackId, links { youtube, spotify, "apple": podcast }
 }'''
 url = "https://neepyjvo.apicdn.sanity.io/v2024-01-01/data/query/production?" + urllib.parse.urlencode({"query": Q})
 eps = json.load(urllib.request.urlopen(url))["result"]

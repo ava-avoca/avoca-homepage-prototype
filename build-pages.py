@@ -19,6 +19,7 @@ EARLY_CTL = '''      <div class="ch-early-ctl">
 nav = block(r'<nav class="nav" id="siteNav"', r"^      </nav>")
 nav = nav.replace('<a class="brand" href="#"', '<a class="brand" href="index.html"').replace('class="nav-link nav-item nav-customers">', 'class="nav-link nav-item nav-customers" href="customers.html">').replace('href="#" class="nav-link nav-item nav-customers"', 'class="nav-link nav-item nav-customers" href="customers.html"')
 mmenu = block(r'<div class="m-menu" id="mMenu"', r"^  </div>")
+nav, mmenu = (x.replace("https://www.avoca.ai/events", "events.html") for x in (nav, mmenu))  # the events page is built here now
 ticker = block(r'<div class="ticker st-ticker"', r"^    </div>")
 cta = block(r'<section class="cta"', r"^  </section>")
 footer = block(r'<footer class="site-ft[^"]*">', r"</footer>")
@@ -241,49 +242,104 @@ ptail = f"""
 {footer}
   <script src="btn.js?v=1"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
+  <script src="lottie-icons.js?v={{V}}"></script>
   <script src="data/podcast.js?v={{V}}"></script>
   <script src="podcast.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
 </body>
 </html>
 """
-ARR_R = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8.8 3.8L13 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
-ARR_L = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.2 3.8L3 8l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+ARR_R = '<svg viewBox="0 0 16 16" aria-hidden="true" data-lt="arrow-right"><path d="M3 8h10M8.8 3.8L13 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+ARR_L = '<svg viewBox="0 0 16 16" aria-hidden="true" data-lt="arrow-right" data-lt-flip><path d="M13 8H3M7.2 3.8L3 8l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+CLOSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+# Laid out like linear.app/quality: one screen. The episode's clip loops top right and fades into the ground, the episode
+# copy sits bottom left, a strip of episode cards runs along the bottom (the current one larger), Play opens the full episode
+# over the page. Season tabs sit beside the show name and switch the strip.
 podcast = phead.replace("{TITLE}", "Trade Secrets: From the Ground Up | Avoca Podcast") + "\n" + f"""<body class="cms pd-body">
   <main class="pd-page" id="podPage">
-    <section class="pd-hero" aria-label="Trade Secrets">
-      <div class="pd-bg" id="pdBg" aria-hidden="true"></div>
-      <div class="pd-scrim" aria-hidden="true"></div>
-      <header class="pd-bar pd-in" data-g="top">
+    <div class="pd-bg" id="pdBg" aria-hidden="true"></div>
+    <header class="pd-bar pd-in" data-g="top">
+      <div class="pd-bar-l">
         <a class="pd-brand" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon.svg" width="30" height="30" alt=""><span>Trade Secrets:<br>From the Ground Up</span></a>
-        <a class="pd-explore" href="index.html">Explore Avoca{ARR_R}</a>
-      </header>
-      <div class="pd-copy">
-        <h1 class="pd-in" data-g="content">From the Ground Up</h1>
-        <p class="pd-dek pd-in" data-g="content">Avoca co-founder Tyson Chen sits down with the operators behind the best service businesses and asks how they actually did it. The early bets that paid off, the decisions that didn't age well, the systems they wish they'd built sooner.</p>
-        <div class="pd-subs pd-in" data-g="content" id="pdSubs"></div>
+        <div class="pd-seasons" role="tablist" aria-label="Season" id="pdSeasons"></div>
       </div>
-      <div class="pd-foot">
-        <div class="pd-arrows pd-in" data-g="content"><button type="button" class="pd-arrow" data-d="-1" aria-label="Previous episode">{ARR_L}</button><button type="button" class="pd-arrow" data-d="1" aria-label="Next episode">{ARR_R}</button></div>
-        <p class="pd-now pd-in" data-g="content" id="pdNow" aria-live="polite"></p>
-        <a class="pd-cue pd-in" data-g="content" href="#pdFilm">Watch the episode<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.8 8.8L8 13l4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <a class="pd-explore" href="index.html">Explore Avoca{ARR_R}</a>
+    </header>
+    <section class="pd-copy" id="pdCopy" aria-live="polite">
+      <p class="pd-epn pd-in" data-g="content" id="pdEpn"></p>
+      <h1 class="pd-in" data-g="content" id="pdTitle"></h1>
+      <p class="pd-dek pd-in" data-g="content" id="pdDek"></p>
+      <div class="pd-acts pd-in" data-g="content">
+        <button type="button" class="btn pd-cta" data-variant="shift" data-tone="cream" id="pdPlay"><svg class="btn-ico" viewBox="0 0 256 256" aria-hidden="true" data-lt="play"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><span class="btn-label">Play episode</span></button>
+        <span class="pd-len" id="pdLen"></span>
       </div>
+      <div class="pd-follow pd-in" data-g="content"><span>Follow</span><div id="pdSubs"></div><p class="pd-meta" id="pdMeta"></p></div>
     </section>
-    <section class="pd-film" id="pdFilm" aria-label="Episode video">
-      <div class="pd-stage"><div class="pd-player" id="pdPlayer"></div></div>
+    <section class="pd-strip" aria-label="Episodes">
+      <div class="pd-arrows pd-in" data-g="content"><button type="button" class="pd-arrow" data-d="-1" aria-label="Previous episode">{ARR_L}</button><button type="button" class="pd-arrow" data-d="1" aria-label="Next episode">{ARR_R}</button></div>
+      <ol class="pd-eps" id="pdEps"></ol>
     </section>
-    <section class="pd-info bp" data-frame="on">
-      {FRAME}
-      <div class="cms-wrap pd-info-in" id="pdInfo" aria-live="polite"></div>
-    </section>
-    <section class="pd-eps-sec bp" data-frame="on">
-      {FRAME}
-      <div class="cms-wrap"><div class="pd-eps-head"><h2>All episodes</h2><span id="pdCount"></span></div><ol class="pd-eps" id="pdEps"></ol></div>
-    </section>
+    <div class="pd-film" id="pdFilm" role="dialog" aria-modal="true" aria-label="Episode video" hidden>
+      <div class="pd-film-bar"><p id="pdFilmTitle"></p><button type="button" class="pd-close" id="pdClose" aria-label="Close video">{CLOSE}</button></div>
+      <div class="pd-player" id="pdPlayer"></div>
+    </div>
   </main>
 """ + ptail
 open("podcast.html", "w").write(podcast.replace("{V}", V))
 print("built podcast.html")
+
+# ---------------- Events: the podcast's linear.app/quality layout. Year tabs beside the name, one card per event, Subscribe as
+# the CTA. Data: data/events.js (python3 fetch-events.py). Uses podcast.css for the shared layout, events.css for the rest.
+ehead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V}" />\n  <link rel="stylesheet" href="events.css?v={V}" />\n</head>')
+etail = f"""
+{footer}
+  <script src="btn.js?v=1"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
+  <script src="lottie-icons.js?v={{V}}"></script>
+  <script src="data/events.js?v={{V}}"></script>
+  <script src="events.js?v={{V}}"></script>
+  <script src="footer-mark.js?v=7"></script>
+</body>
+</html>
+"""
+events = ehead.replace("{TITLE}", "Events | Avoca") + "\n" + f"""<body class="cms pd-body ev-body">
+  <main class="pd-page" id="evPage">
+    <div class="pd-bg" id="pdBg" aria-hidden="true"></div>
+    <header class="pd-bar pd-in" data-g="top">
+      <div class="pd-bar-l">
+        <a class="pd-brand" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon.svg" width="30" height="30" alt=""><span>Avoca<br>Events</span></a>
+        <div class="pd-seasons" role="tablist" aria-label="Year" id="pdSeasons"></div>
+      </div>
+      <a class="pd-explore" href="index.html">Explore Avoca{ARR_R}</a>
+    </header>
+    <section class="pd-copy" id="pdCopy" aria-live="polite">
+      <p class="pd-epn pd-in" data-g="content" id="pdEpn"></p>
+      <h1 class="pd-in" data-g="content" id="pdTitle"></h1>
+      <p class="pd-dek pd-in" data-g="content" id="pdDek"></p>
+      <div class="pd-acts pd-in" data-g="content">
+        <button type="button" class="btn pd-cta" data-variant="shift" data-tone="cream" id="evRecap" hidden><svg class="btn-ico" viewBox="0 0 256 256" aria-hidden="true" data-lt="play"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><span class="btn-label">Watch the recap</span></button>
+        <form class="ev-sub" id="evSub" novalidate>
+          <label class="ev-email" hidden><input type="email" placeholder="Work email" aria-label="Work email" autocomplete="email"></label>
+          <button type="submit" class="ev-subbtn">Subscribe</button>
+          <p class="ev-msg" role="status" hidden></p>
+        </form>
+        <a class="ev-more" id="evMore" target="_blank" rel="noopener"></a>
+      </div>
+      <p class="pd-meta pd-in" data-g="content" id="pdMeta"></p>
+    </section>
+    <section class="pd-strip" aria-label="Events">
+      <div class="pd-arrows pd-in" data-g="content"><button type="button" class="pd-arrow" data-d="-1" aria-label="Previous event">{ARR_L}</button><button type="button" class="pd-arrow" data-d="1" aria-label="Next event">{ARR_R}</button></div>
+      <ol class="pd-eps" id="pdEps"></ol>
+    </section>
+    <div class="pd-film" id="pdFilm" role="dialog" aria-modal="true" aria-label="Event recap" hidden>
+      <div class="pd-film-bar"><p id="pdFilmTitle"></p><button type="button" class="pd-close" id="pdClose" aria-label="Close video">{CLOSE}</button></div>
+      <div class="pd-player" id="pdPlayer"></div>
+    </div>
+  </main>
+""" + etail
+open("events.html", "w").write(events.replace("{V}", V))
+print("built events.html")
 
 # ---------------- Demo (Book a Demo): standalone like the Figma (logo, no nav/footer), industries ticker at the foot ----------------
 # reuses: the closing CTA's step-2 fields (single source: index.html), the customer logos, the industries ticker, customer stories (data/customers.js)

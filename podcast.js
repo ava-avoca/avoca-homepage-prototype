@@ -1,108 +1,181 @@
-/* Podcast (podcast.html), laid out like avoca.ai/media and rebuilt in the new system:
- *  1. hero: the current episode's Mux preview loops behind the show intro; arrows step through episodes
- *  2. film: the full YouTube episode, inset between the rails, grows to fill the screen as it scrolls up (as on /attract)
- *     and starts playing (muted, YouTube's own controls for sound) once it's full screen; pauses when it leaves
- *  3. the episode's details, then every episode; picking one swaps everything and brings the film up
- * ?episode=<slug> opens an episode and stays in sync (as /media). Entrance: /media's on-load waterfall, in CSS. */
+/* Podcast (podcast.html), laid out like linear.app/quality:
+ *  - the current episode's Mux preview clip (hoverMuxPlaybackId, as on the current /media) loops top right; the copy (episode, title, summary, Play, Follow, date · length) bottom left
+ *  - a strip of episode cards along the bottom; picking one (or the arrows / ← →) swaps everything in place
+ *  - Season tabs beside the show name switch the strip; a season with no episodes yet shows a skeleton "Coming soon" card
+ *  - Play (or P) opens the full YouTube episode over the page; Esc or × closes it
+ * ?episode=<slug> opens an episode and stays in sync. Season comes from the slug ("…-s2-e1"), default 1. */
 (() => {
   const D = window.AVOCA_PODCAST, page = document.getElementById("podPage");
   if (!D || !page || !D.episodes?.length) return;
-  const eps = D.episodes, RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
   const thumb = (e, w) => (e.muxPlaybackId ? `https://image.mux.com/${e.muxPlaybackId}/thumbnail.webp?width=${w}&time=8` : "");
   const date = (d) => (d ? new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "");
-  const meta = (e) => [date(e.publishedDate), e.duration].filter(Boolean).join(" · ");
+  const two = (n) => String(n).padStart(2, "0");
+  const co = (e) => (e.company || e.name || "").split(" | ")[0].trim(); // the company, without the customer story's " | tagline"
   const ico = (k) => { const i = D.icons?.[k]; return i ? `<svg viewBox="${i.vb}" aria-hidden="true"><path fill="currentColor" d="${i.d}"/></svg>` : ""; };
   const CH = [["youtube", "YouTube"], ["spotify", "Spotify"], ["apple", "Apple Podcasts"]];
-  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>';
+  const SEASONS = [1, 2];
+  const eps = D.episodes.map((e) => ({ ...e, season: e.season ?? +((e.slug || "").match(/-s(\d+)-e\d+/)?.[1] ?? 1) }));
+  const $ = (id) => document.getElementById(id);
 
-  // show-level subscribe row (hero)
-  document.getElementById("pdSubs").innerHTML = `<a class="btn" data-variant="shift" data-tone="cream" data-size="lg" href="${esc(D.show.youtube)}" target="_blank" rel="noopener">Like &amp; Subscribe</a>`
-    + CH.filter(([k]) => D.show[k]).map(([k, n]) => `<a class="pd-ch" href="${esc(D.show[k])}" target="_blank" rel="noopener" aria-label="Listen on ${n}">${ico(k)}</a>`).join("");
-  document.getElementById("pdCount").textContent = `${eps.length} episodes`;
+  // show-level Follow row
+  $("pdSubs").innerHTML = CH.filter(([k]) => D.show[k]).map(([k, n]) => `<a class="pd-ch" href="${esc(D.show[k])}" target="_blank" rel="noopener" aria-label="Follow on ${n}">${ico(k)}</a>`).join("");
 
-  // ---------- 1. hero background: the episode's preview clip ----------
-  const bg = document.getElementById("pdBg");
+  // ---------- background clip ----------
+  const bg = $("pdBg");
   let hls = null;
   function heroClip(e) {
     hls?.destroy(); hls = null;
     bg.innerHTML = `<img src="${thumb(e, 1920)}" alt="">${RM ? "" : '<video muted loop playsinline preload="none"></video>'}`;
-    const v = bg.querySelector("video"); if (!v || !e.muxPlaybackId) return;
-    const src = `https://stream.mux.com/${e.muxPlaybackId}.m3u8`;
+    // the short muted preview clip the current site plays on thumbnail hover (/media); the full episode stream if there isn't one
+    const clip = e.hoverMuxPlaybackId || e.muxPlaybackId;
+    const v = bg.querySelector("video"); if (!v || !clip) return;
+    const src = `https://stream.mux.com/${clip}.m3u8`;
     v.addEventListener("playing", () => v.classList.add("on"), { once: true });
-    if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src;
-    else if (window.Hls?.isSupported()) { hls = new Hls({ capLevelToPlayerSize: true }); hls.loadSource(src); hls.attachMedia(v); }
+    // hls.js first: desktop Chrome now says it "maybe" plays HLS natively, then fails (MEDIA_ERR_SRC_NOT_SUPPORTED); native only where hls.js can't run (iOS Safari)
+    if (window.Hls?.isSupported()) { hls = new Hls({ capLevelToPlayerSize: true }); hls.loadSource(src); hls.attachMedia(v); }
+    else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src;
     v.play().catch(() => {});
   }
 
-  // ---------- 2. film: grows with scroll, plays when full ----------
-  const film = document.getElementById("pdFilm"), player = document.getElementById("pdPlayer");
-  let cur = 0, full = false;
-  const yt = (cmd) => player.querySelector("iframe")?.contentWindow?.postMessage(JSON.stringify({ event: "command", func: cmd, args: [] }), "*");
-  function filmFor(e) {
-    full = false;
-    player.innerHTML = `<img class="pd-poster" src="${thumb(e, 1920)}" alt="">
-      <button type="button" class="pd-play" aria-label="Play episode ${e.episodeNumber}: ${esc(e.name)}">${PLAY}</button>`;
-    player.querySelector(".pd-play").addEventListener("click", () => startFilm(true));
+  // description: two lines then …; when it's cut off, clicking it (or Enter / Space) shows the whole thing, again to fold it
+  const dek = $("pdDek");
+  function fitDek() {
+    dek.classList.remove("open");
+    const cut = !dek.hidden && dek.scrollHeight > dek.clientHeight + 1;
+    dek.classList.toggle("more", cut);
+    if (cut) { dek.tabIndex = 0; dek.setAttribute("role", "button"); dek.setAttribute("aria-expanded", "false"); }
+    else { dek.removeAttribute("tabindex"); dek.removeAttribute("role"); dek.removeAttribute("aria-expanded"); }
   }
-  function startFilm(sound) {
-    const e = eps[cur];
-    if (!e.youtubeId) return;
-    if (!player.querySelector("iframe")) {
-      player.insertAdjacentHTML("beforeend", `<iframe src="https://www.youtube-nocookie.com/embed/${e.youtubeId}?enablejsapi=1&autoplay=1&mute=${sound ? 0 : 1}&rel=0&modestbranding=1&playsinline=1" title="${esc(e.title)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`);
-      player.classList.add("live");
-    } else yt("playVideo");
-  }
-  let frame = 0;
-  function track() {
-    frame = 0;
-    const r = film.getBoundingClientRect(), small = matchMedia("(max-width: 760px)").matches;
-    // grows over the scroll from "film top at the bottom of the screen" to "film top at the top"; full for the sticky stretch after
-    const p = small || RM ? 1 : Math.min(1, Math.max(0, 1 - r.top / innerHeight));
-    const eased = p * p * (3 - 2 * p);
-    film.style.setProperty("--pd-film-p", eased.toFixed(4));
-    const onScreen = r.top < innerHeight * 0.1 && r.bottom > innerHeight * 0.9;
-    const isFull = small ? r.top > -r.height * 0.1 && r.bottom < innerHeight * 1.1 && r.top < innerHeight * 0.4 : eased > 0.985 && onScreen;
-    if (isFull && !full) { full = true; startFilm(false); }
-    else if (!isFull && full && (r.bottom < innerHeight * 0.35 || r.top > innerHeight * 0.65)) { full = false; yt("pauseVideo"); }
-  }
-  addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(track); }, { passive: true });
-  addEventListener("resize", () => { if (!frame) frame = requestAnimationFrame(track); });
+  const toggleDek = () => { if (!dek.classList.contains("more")) return; const open = dek.classList.toggle("open"); dek.setAttribute("aria-expanded", String(open)); };
+  dek.addEventListener("click", toggleDek);
+  dek.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggleDek(); } });
+  addEventListener("resize", () => { if (!dek.classList.contains("open")) fitDek(); });
+  document.fonts?.ready.then(() => { if (!dek.classList.contains("open")) fitDek(); }); // re-measure once the web font is in
 
-  // ---------- 3. episode details + picker ----------
-  const info = document.getElementById("pdInfo"), list = document.getElementById("pdEps");
-  function renderInfo(e) {
-    const who = [e.guestName, e.company !== e.name && e.company].filter(Boolean).map(esc).join(", ");
-    info.innerHTML = `<div class="pd-info-l"><p class="pd-epn">Episode ${e.episodeNumber}</p><h2>${esc(e.name)}</h2>
-        <p class="pd-meta">${who}${meta(e) ? `<span>${esc(meta(e))}</span>` : ""}</p></div>
-      <div class="pd-info-r">${e.summary ? `<p class="pd-sum">${esc(e.summary)}</p>` : ""}
-        <div class="pd-also"><span>Also listen on</span><nav>${CH.filter(([k]) => e.links?.[k]).map(([k, n]) => `<a href="${esc(e.links[k])}" target="_blank" rel="noopener">${ico(k)}${n}</a>`).join("")}</nav></div></div>`;
+  // ---------- copy ----------
+  const copy = $("pdCopy");
+  function renderCopy(e, animate) {
+    $("pdEpn").textContent = `Season ${e.season} · Episode ${two(e.episodeNumber)}`;
+    $("pdTitle").textContent = co(e);
+    $("pdDek").textContent = e.summary || "";
+    $("pdDek").hidden = !e.summary;
+    fitDek();
+    // the length sits beside Play episode; the Follow row ends with the date
+    $("pdLen").textContent = e.duration || "";
+    $("pdMeta").innerHTML = e.publishedDate ? "<i>·</i>" + esc(date(e.publishedDate)) : "";
+    $("pdPlay").setAttribute("aria-label", `Play episode ${e.episodeNumber}: ${e.name}`);
+    if (animate && !RM) { copy.classList.remove("swap"); void copy.offsetWidth; copy.classList.add("swap"); }
   }
-  list.innerHTML = eps.map((e, i) => `<li><button type="button" class="pd-ep" data-i="${i}">
-      <span class="pd-ep-img"><img src="${thumb(e, 640)}" alt="" loading="lazy"><span class="pd-num">${String(e.episodeNumber).padStart(2, "0")}</span><span class="pd-live">Now playing</span></span>
-      <b>${esc(e.name)}</b><span class="pd-ep-meta">${esc([e.guestName, e.duration].filter(Boolean).join(" · "))}</span></button></li>`).join("");
-  function select(i, opts = {}) {
-    cur = (i + eps.length) % eps.length; const e = eps[cur];
-    list.querySelectorAll(".pd-ep").forEach((b) => { const on = +b.dataset.i === cur; b.classList.toggle("on", on); b.setAttribute("aria-current", on ? "true" : "false"); });
-    document.getElementById("pdNow").innerHTML = `<span>Episode ${e.episodeNumber}</span>${esc(e.name)}`;
-    heroClip(e); filmFor(e); renderInfo(e);
-    if (opts.push) { const u = new URL(location.href); u.searchParams.set("episode", e.slug); history.replaceState(null, "", u); }
-    if (opts.watch) {
-      // bring the film up to its full-screen spot; it starts once it's there
-      const top = film.getBoundingClientRect().top + scrollY;
-      scrollTo({ top: matchMedia("(max-width: 760px)").matches ? top - 24 : top, behavior: RM ? "auto" : "smooth" });
+
+  // ---------- season tabs + strip ----------
+  const tabs = $("pdSeasons"), list = $("pdEps");
+  let loaded = false; // the first alignment is instant (no slide on load); after that the strip scrolls smoothly
+  let season = 1, cur = 0;
+  tabs.innerHTML = SEASONS.map((s) => `<button type="button" class="pd-season" role="tab" data-s="${s}" aria-selected="false">Season ${s}</button>`).join("");
+  const inSeason = () => eps.map((e, i) => i).filter((i) => eps[i].season === season);
+  function renderStrip() {
+    tabs.querySelectorAll(".pd-season").forEach((b) => b.setAttribute("aria-selected", String(+b.dataset.s === season)));
+    const idx = inSeason();
+    list.innerHTML = idx.length
+      ? idx.map((i) => { const e = eps[i]; return `<li><button type="button" class="pd-ep" data-i="${i}" aria-label="Episode ${e.episodeNumber}: ${esc(e.name)}">
+          <span class="pd-ep-img"><img src="${thumb(e, 480)}" alt="" loading="lazy"></span>
+          <span class="pd-ep-n">Episode ${two(e.episodeNumber)}</span><b>${esc(e.name)}</b></button></li>`; }).join("")
+      : `<li><div class="pd-ep soon" aria-label="Season ${season} coming soon"><span class="pd-ep-img">Coming soon</span><span class="pd-ep-n">Season ${season}</span><b>Coming soon</b></div></li>`;
+    markOn();
+  }
+  // the strip's scroll eases on the same curve and timing as the card resize (--pd-move / --pd-ease), instead of the browser's smooth scroll
+  let glideRaf = 0;
+  function glide(to) {
+    cancelAnimationFrame(glideRaf);
+    if (RM || !loaded) { list.scrollLeft = to; return; }
+    const from = list.scrollLeft, d = to - from, t0 = performance.now(), dur = 600;
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // ease-in-out cubic ~ cubic-bezier(.65, 0, .35, 1)
+    const step = (now) => { const t = Math.min(1, (now - t0) / dur); list.scrollLeft = from + d * ease(t); if (t < 1) glideRaf = requestAnimationFrame(step); };
+    glideRaf = requestAnimationFrame(step);
+  }
+  function markOn(flush) {
+    let on = null;
+    list.querySelectorAll(".pd-ep[data-i]").forEach((b) => { const is = +b.dataset.i === cur; b.classList.toggle("on", is); b.setAttribute("aria-current", is ? "true" : "false"); if (is) on = b; });
+    const idx = inSeason(), k = idx.indexOf(cur);
+    page.querySelectorAll(".pd-arrow").forEach((b) => { b.disabled = !idx.length || (k < 0 ? false : (+b.dataset.d < 0 ? k === 0 : k === idx.length - 1)); });
+    if (on) {
+      // card k starts at k x (card + gap) (final widths, not mid-transition); stay at the start while the current card fits, else put it on the inset
+      const cs = getComputedStyle(list), card = parseFloat(cs.getPropertyValue("--pd-card")), cardOn = parseFloat(cs.getPropertyValue("--pd-card-on")), gap = parseFloat(cs.getPropertyValue("--pd-gap"));
+      const k = [...list.children].indexOf(on.parentElement), pad = parseFloat(cs.paddingLeft);
+      // c = how many cards fit between the insets; show the window of c cards that contains the current one, starting on a card edge:
+      // from the start while it fits, else the current card on the inset, but never past the last full window (no empty tail)
+      const n = list.children.length, c = Math.max(1, Math.floor((list.clientWidth - pad * 2 - cardOn) / (card + gap)) + 1);
+      // a picked card (click / arrows / ← →) goes flush with the left arrow; on load the window above, so the strip starts full
+      const left = (flush ? k : k <= c - 1 ? 0 : Math.min(k, Math.max(0, n - c))) * (card + gap);
+      if (Math.abs(list.scrollLeft - left) > 1) glide(left);
     }
-    track();
   }
-  list.addEventListener("click", (ev) => { const b = ev.target.closest(".pd-ep"); if (b) select(+b.dataset.i, { push: true, watch: true }); });
-  page.querySelectorAll(".pd-arrow").forEach((b) => b.addEventListener("click", () => select(cur + +b.dataset.d, { push: true })));
+
+  function select(i, opts = {}) {
+    cur = Math.max(0, Math.min(eps.length - 1, i)); const e = eps[cur];
+    if (e.season !== season) { season = e.season; renderStrip(); } else markOn(opts.flush);
+    heroClip(e); renderCopy(e, opts.animate);
+    if (opts.push) { const u = new URL(location.href); u.searchParams.set("episode", e.slug); history.replaceState(null, "", u); }
+  }
+  function step(d) {
+    const idx = inSeason(); if (!idx.length) return;
+    const k = idx.indexOf(cur), next = k < 0 ? idx[0] : idx[Math.max(0, Math.min(idx.length - 1, k + d))];
+    if (next !== cur || k < 0) select(next, { push: true, animate: true, flush: true });
+  }
+  list.addEventListener("click", (ev) => { const b = ev.target.closest(".pd-ep[data-i]"); if (b && +b.dataset.i !== cur) select(+b.dataset.i, { push: true, animate: true, flush: true }); });
+  page.querySelectorAll(".pd-arrow").forEach((b) => b.addEventListener("click", () => step(+b.dataset.d)));
+  tabs.addEventListener("click", (ev) => {
+    const b = ev.target.closest(".pd-season"); if (!b || +b.dataset.s === season) return;
+    season = +b.dataset.s; renderStrip();
+    const first = inSeason()[0]; if (first != null) select(first, { push: true, animate: true });
+  });
+
+  // ---------- film overlay ----------
+  const film = $("pdFilm"), player = $("pdPlayer");
+  let opener = null;
+  function openFilm() {
+    const e = eps[cur]; if (!e.youtubeId) return;
+    opener = document.activeElement;
+    $("pdFilmTitle").innerHTML = `<span>Episode ${two(e.episodeNumber)}</span>${esc(e.name)}`;
+    player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${e.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${esc(e.title || e.name)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    film.hidden = false; film.classList.remove("in"); void film.offsetWidth; film.classList.add("in");
+    document.documentElement.style.overflow = "hidden";
+    bg.querySelector("video")?.pause();
+    $("pdClose").focus();
+  }
+  function closeFilm() {
+    if (film.hidden) return;
+    film.hidden = true; player.innerHTML = ""; document.documentElement.style.overflow = "";
+    bg.querySelector("video")?.play().catch(() => {});
+    opener?.focus?.();
+  }
+  $("pdPlay").addEventListener("click", openFilm);
+  $("pdClose").addEventListener("click", closeFilm);
+  addEventListener("keydown", (ev) => {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.target.closest?.("input, textarea, [contenteditable]")) return;
+    if (!film.hidden) { if (ev.key === "Escape") closeFilm(); return; }
+    if (ev.key === "p" || ev.key === "P") { ev.preventDefault(); openFilm(); }
+    else if (ev.key === "ArrowRight") step(1);
+    else if (ev.key === "ArrowLeft") step(-1);
+  });
+
   const q = new URLSearchParams(location.search).get("episode");
-  select(Math.max(0, eps.findIndex((e) => e.slug === q)));
+  const start = Math.max(0, eps.findIndex((e) => e.slug === q));
+  season = eps[start].season; renderStrip(); select(start);
+
+  // ---------- cards: after the first (instant) alignment, the ones on screen rise in left to right; the rest just sit there ----------
+  loaded = true;
+  if (!RM) {
+    const vis = [...list.children].filter((li) => { const x = li.offsetLeft - list.offsetLeft - list.scrollLeft; return x + li.offsetWidth > 0 && x < list.clientWidth; });
+    vis.forEach((li, k) => { li.style.animationDelay = (0.55 + k * 0.08).toFixed(2) + "s"; li.classList.add("pd-rise"); li.addEventListener("animationend", () => li.classList.remove("pd-rise"), { once: true }); });
+  }
 
   // ---------- entrance waterfall (from the current /media page): items rise and sharpen, all landing at 1.8s ----------
   const END = 1.8, G = { top: [0, 0, -8], content: [0.18, 0.05, 16] }, n = {};
   page.querySelectorAll(".pd-in").forEach((el) => {
-    const g = el.dataset.g, [start, step, y] = G[g], k = (n[g] = (n[g] ?? -1) + 1), s = g === "top" ? 0 : start + k * step;
+    const g = el.dataset.g, [s0, stp, y] = G[g], k = (n[g] = (n[g] ?? -1) + 1), s = g === "top" ? 0 : s0 + k * stp;
     el.style.setProperty("--pd-y", y + "px"); el.style.animationDelay = s + "s"; el.style.animationDuration = (g === "top" ? 0.55 : Math.max(0.35, END - s)) + "s";
   });
   page.classList.add("pd-ready");

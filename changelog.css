@@ -11,7 +11,7 @@
 .cl-hero h1 { margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(64px, 8.4vw, 136px); line-height: .82; letter-spacing: -.005em; color: var(--navy); }
 .cl-hero-side { grid-column: 9 / span 4; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-bottom: 6px; }
 .cl-hero-side p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--text-muted); max-width: 30ch; }
-.cl-hero-side .btn svg { width: 14px; height: 14px; margin-left: 8px; }
+.cl-hero-side .btn svg:not(.btn-ico) { width: 14px; height: 14px; margin-left: 8px; }
 
 /* ---------- latest ---------- */
 .cl-latest { padding: 96px 0; }
