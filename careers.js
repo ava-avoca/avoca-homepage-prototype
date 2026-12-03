@@ -120,12 +120,26 @@
     sync();
   }
 
-  // ---- our journey: one square per employee; they pop in down the columns when the grid scrolls into view
+  // ---- our journey: one square per employee; they light up in order as the grid scrolls past (all lit with reduced motion)
   const g = document.getElementById("crGrid100");
   if (g) {
     const n = parseInt(g.dataset.n, 10) || 100;
-    g.innerHTML = Array.from({ length: n }, (_, i) => `<i style="transition-delay:${reduce ? 0 : (Math.floor(i / 10) * 26 + (i % 10) * 8)}ms"></i>`).join("");
-    seen(g, (v) => v && g.classList.add("is-in"));
+    g.innerHTML = "<i></i>".repeat(n);
+    const sq = [...g.children];
+    let lit = 0, raf = 0;
+    const set = () => {
+      raf = 0;
+      const r = g.getBoundingClientRect();
+      // 0 when the grid's top reaches 70% down the screen, 1 when its bottom reaches 55%
+      const k = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .7 - r.top) / (r.height + innerHeight * .15)));
+      const to = Math.round(k * n);
+      if (to === lit) return;
+      for (let i = Math.min(lit, to); i < Math.max(lit, to); i++) sq[i].classList.toggle("on", to > lit);
+      lit = to;
+    };
+    addEventListener("scroll", () => raf || (raf = requestAnimationFrame(set)), { passive: true });
+    addEventListener("resize", set);
+    set();
   }
 
   // ---- benefits: at most one tab open; its items (titles, lines, tags) show in the right column

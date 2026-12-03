@@ -947,11 +947,10 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
       <button class="cr-vid-btn" type="button" aria-label="Pause video" data-state="playing"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
     </section>
     <section class="cr-join" aria-labelledby="crJoinTitle">
-      <h2 class="cr-h2" id="crJoinTitle">{_e(_jn["title"])}</h2>
       <div class="cr-join-in">
         <div class="cr-grid100" id="crGrid100" aria-hidden="true" data-n="{_e(_jn["stat"])}"></div>
         <div class="cr-join-copy">
-          <h3><em>{_e(_jn["stat"])}</em> {_e(_jn["stat_label"])}</h3>
+          <h2 id="crJoinTitle"><em>{_e(_jn["stat"])}</em> {_e(_jn["stat_label"])}</h2>
           <p>{_e(_jn["body"])}</p>
         </div>
       </div>
