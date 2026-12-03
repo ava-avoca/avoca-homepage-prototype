@@ -46,24 +46,24 @@
             "src": "assets/l-sila.svg"
           },
           {
-            "name": "TurnPoint",
-            "src": ""
+            "name": "Granite Comfort",
+            "src": "assets/l-granite.svg"
           },
           {
             "name": "Apex Service Partners",
             "src": "assets/l-apex.svg"
           },
           {
-            "name": "Authority Brands",
-            "src": ""
+            "name": "Omnia",
+            "src": "assets/l-omnia.svg"
           },
           {
             "name": "Brody Pennell",
             "src": "assets/customers/brody-dark.svg"
           },
           {
-            "name": "Milestone",
-            "src": ""
+            "name": "Window Nation",
+            "src": "assets/l-windownation.svg"
           }
         ],
         "cred": "70+ PE-backed service companies run on Avoca.",
@@ -98,7 +98,8 @@
             "src": "assets/placeholders/unsplash-1595351298020-038700609878.jpg",
             "pos": "50% 50%"
           }
-        ]
+        ],
+        "logos_note": "Placeholder: logos from our customer library fill the slots for TurnPoint, Authority Brands, Milestone, GBI Pools, Rescue Air and My Plumber Plus until their files arrive."
       },
       "problem": {
         "title": "Every add-on comes with its own front office",
@@ -273,16 +274,16 @@
             "src": "assets/customers/topflight-logo.svg"
           },
           {
-            "name": "GBI Pools",
-            "src": ""
+            "name": "Genz-Ryan",
+            "src": "assets/l-genzryan.svg"
           },
           {
-            "name": "Rescue Air",
-            "src": ""
+            "name": "Straightaway",
+            "src": "assets/l-straightaway.svg"
           },
           {
-            "name": "My Plumber Plus",
-            "src": ""
+            "name": "Call Dad",
+            "src": "assets/customers/calldad-logo.svg"
           },
           {
             "name": "Aire Serv Granbury",
@@ -321,7 +322,8 @@
             "src": "assets/placeholders/unsplash-1779031242515-205111711b23.jpg",
             "pos": "50% 50%"
           }
-        ]
+        ],
+        "logos_note": "Placeholder: logos from our customer library fill the slots for TurnPoint, Authority Brands, Milestone, GBI Pools, Rescue Air and My Plumber Plus until their files arrive."
       },
       "problem": {
         "title": "The phones are the bottleneck",
@@ -579,8 +581,8 @@
             "src": "assets/l-sila.svg"
           },
           {
-            "name": "TurnPoint",
-            "src": ""
+            "name": "Granite Comfort",
+            "src": "assets/l-granite.svg"
           },
           {
             "name": "Apex Service Partners",
@@ -591,8 +593,8 @@
             "src": "assets/l-shipley.svg"
           },
           {
-            "name": "Milestone",
-            "src": ""
+            "name": "Window Nation",
+            "src": "assets/l-windownation.svg"
           },
           {
             "name": "Brody Pennell",
@@ -639,7 +641,8 @@
             "src": "assets/placeholders/unsplash-1609881583302-61548332039c.jpg",
             "pos": "50% 50%"
           }
-        ]
+        ],
+        "logos_note": "Placeholder: logos from our customer library fill the slots for TurnPoint, Authority Brands, Milestone, GBI Pools, Rescue Air and My Plumber Plus until their files arrive."
       },
       "problem": {
         "title": "At your scale, the front office is the bottleneck",
