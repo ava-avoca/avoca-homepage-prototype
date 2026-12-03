@@ -15,6 +15,7 @@
 .sg-seg a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
 .sg-page .sg-title { grid-column: 1 / span 8; white-space: normal; font-size: clamp(3.5rem, 6.2vw, 7.5rem); line-height: .86; text-wrap: balance; }
 .sg-title .sg-hi { color: var(--blue); }
+@media (min-width: 1024px) { .sg-page .sg-title:has(br) { white-space: nowrap; font-size: clamp(3.25rem, 5.3vw, 6.5rem); text-wrap: initial; } }
 .sg-lede { grid-column: 9 / -1; }
 .sg-lede p { max-width: 32ch; font-size: clamp(1.0625rem, 1.3vw, 1.375rem); line-height: 1.35; }
 .sg-lede p b { font-weight: 600; color: var(--blue-ink); }

@@ -8,7 +8,7 @@
       "meta": "One playbook for calls, texts and leads across every brand you own and every one you buy. See how Sila runs 40+ brands on Avoca.",
       "hero": {
         "eyebrow": "For PE-backed service platforms",
-        "title": "One front office for every brand you own, and every one you buy",
+        "title": "The AI workforce for\nPE-backed service platforms",
         "sub": "Avoca answers, books and follows up on every call, text and lead across your portfolio. Build the playbook once, roll it out brand by brand, and see every brand's booking rate side by side.",
         "cta": {
           "label": "Talk to our platform team",
@@ -72,23 +72,19 @@
         ],
         "cred": "70+ PE-backed service companies run on Avoca.",
         "badges": [],
-        "title_hi": "One front office",
+        "title_hi": "The AI workforce",
         "photos": [
           {
-            "src": "assets/customers/sila-poster.jpg",
-            "name": "Sila Services"
+            "src": "assets/placeholders/unsplash-1779031242515-205111711b23.jpg",
+            "name": "Placeholder: workshop photo (about page pack)"
           },
           {
-            "src": "assets/customers/brody-poster.jpg",
-            "name": "Brody Pennell"
+            "src": "assets/placeholders/unsplash-1786480390442-ae9ce7db4c7e.jpg",
+            "name": "Placeholder: workshop photo (about page pack)"
           },
           {
-            "src": "assets/customers/milestone.jpg",
-            "name": "Milestone"
-          },
-          {
-            "src": "",
-            "name": "Apex Service Partners"
+            "src": "assets/placeholders/unsplash-1761544775659-aaa6fa2e5b3d.jpg",
+            "name": "Placeholder: workshop photo (about page pack)"
           }
         ]
       },
@@ -346,20 +342,16 @@
         "title_hi": "Too big to miss calls.",
         "photos": [
           {
-            "src": "assets/customers/aireserv-poster.jpg",
-            "name": "Aire Serv Granbury"
+            "src": "assets/placeholders/unsplash-1609881583302-61548332039c.jpg",
+            "name": "Placeholder: workshop photo (about page pack)"
           },
           {
-            "src": "assets/customers/topflight-poster.jpg",
-            "name": "Top Flight Electric"
+            "src": "assets/placeholders/unsplash-1788296817269-8df0458ab799.jpg",
+            "name": "Placeholder: workshop photo (about page pack)"
           },
           {
-            "src": "assets/customers/gbi-van.jpg",
-            "name": "GBI Pools"
-          },
-          {
-            "src": "assets/customers/lodi-poster.jpg",
-            "name": "Lodi Garage Door"
+            "src": "assets/placeholders/unsplash-1547609434-b732edfee020.jpg",
+            "name": "Placeholder: workshop photo (about page pack)"
           }
         ]
       },
@@ -459,7 +451,7 @@
           },
           {
             "name": "Rescue Air & Plumbing",
-            "img": "",
+            "img": "assets/placeholders/unsplash-1788296817269-8df0458ab799.jpg",
             "big": "",
             "label": "",
             "quote": "If you want to sleep at night knowing every call is going to be captured and booked into your CRM, Avoca is the clear winner.",
@@ -652,20 +644,16 @@
         "title_hi": "AI for the contact center",
         "photos": [
           {
-            "src": "https://cdn.sanity.io/images/neepyjvo/production/1285d3f8b2de680665ab60c1481541030a6cbba8-2412x1410.png?w=1000&auto=format",
-            "name": "Shipley Energy"
+            "src": "assets/placeholders/unsplash-1595351298020-038700609878.jpg",
+            "name": "Placeholder: workshop photo (about page pack)"
           },
           {
-            "src": "assets/customers/sila-poster.jpg",
-            "name": "Sila Services"
+            "src": "assets/placeholders/unsplash-1771523350488-32af5ba560e6.jpg",
+            "name": "Placeholder: workshop photo (about page pack)"
           },
           {
-            "src": "assets/customers/milestone.jpg",
-            "name": "Milestone"
-          },
-          {
-            "src": "assets/customers/hlbowman-poster.jpg",
-            "name": "HL Bowman"
+            "src": "assets/placeholders/unsplash-1759523146335-0069847ceb16.jpg",
+            "name": "Placeholder: workshop photo (about page pack)"
           }
         ]
       },

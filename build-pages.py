@@ -1002,6 +1002,7 @@ for P in _sg:
     H = P["hero"]
     t = _e(H["title"]); hi = _e(H.get("title_hi", ""))
     title = t.replace(hi, f'<span class="sg-hi">{hi}</span>', 1) if hi and hi in t else t
+    title = title.replace("\n", "<br>")
     seg = "".join(f'<a href="{o["slug"]}.html"{" aria-current=page" if o is P else ""}>{_e(o["nav"])}</a>' for o in _sg)
     photos = [ph for ph in H["photos"] if ph["src"]][:3]
     strip = "".join(f'<div class="sg-ph sg-ph-{k}"><div class="sg-ph-in" data-par="{(.06, .12, .03)[k]}"><img src="{ph["src"]}" alt="" loading="{"eager" if k < 2 else "lazy"}" decoding="async"></div></div>' for k, ph in enumerate(photos))
