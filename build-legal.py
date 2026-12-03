@@ -6,7 +6,7 @@ Legal pages live one folder down, so every relative URL from the shared chrome i
 import re, json, glob, os, html
 src = open("index.html").read()
 L = src.split("\n")
-V = "15"
+V = "16"
 
 def block(start_pat, end_pat):
     i = next(k for k, l in enumerate(L) if re.search(start_pat, l))
@@ -224,7 +224,7 @@ nf_body = f"""<body class="nf-body">
 </html>
 """
 nf_head = head.replace("{TITLE}", "Page not found | Avoca").replace("{DESC}", "This page doesn't exist or has moved.").replace("{ROBOTS}", "noindex").replace("</head>", f'  <link rel="stylesheet" href="404.css?v={V}" />\n</head>')
-open("404.html", "w").write(root(nf_head + "\n" + nf_body))
+open("404-bucket.html", "w").write(root(nf_head + "\n" + nf_body))  # earlier take, kept for reference
 # 404, the walk-on (variant): a tradesman carries a bucket in, sets it down, it tips toward us and the 404 rises out of the spill.
 # Drawn and animated by 404-walk.js; it builds the man and reuses the bucket parts and colors from 404.css.
 nw_body = f"""<body class="nf-body">
@@ -265,6 +265,35 @@ nw_body = f"""<body class="nf-body">
 </html>
 """
 open("404-walk.html", "w").write(root(nf_head + "\n" + nw_body))
+
+# 404: "Wrong address", an Avoca van runner (Chrome's offline game, our own van). The message and buttons are plain HTML;
+# 404-van.js draws the game on a reserved canvas and leaves the page alone without JS or with reduced motion.
+vr_body = f"""<body class="nf-body vr-body">
+  <main class="vr">
+    <a class="nf-brand" href="index.html" aria-label="Avoca home"><span class="nf-logo-i"></span><span class="nf-logo-w"></span></a>
+    <section class="vr-hero">
+      <h1 class="vr-title"><span class="vr-404">404.</span> Wrong address.</h1>
+      <p class="vr-line">Dispatch sent you somewhere that isn't on the route. <span class="vr-k-desk">Press space to drive while we reroute you.</span><span class="vr-k-touch">Tap the van to drive while we reroute you.</span></p>
+      <div class="vr-stage">
+        <canvas class="vr-canvas" role="img" aria-label="Mini game: drive the Avoca van over traffic cones. Press space to start."></canvas>
+        <p class="vr-msg" aria-live="polite"></p>
+        <div class="vr-over" hidden>
+          <p class="vr-over-t">Flat tire</p>
+          <button class="vr-restart" type="button" aria-label="Roll again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button>
+          <p class="vr-over-s"><span class="vr-k-desk">Space to roll again.</span><span class="vr-k-touch">Tap to roll again.</span></p>
+        </div>
+      </div>
+      <p class="vr-hint"><span class="vr-k-desk"><kbd>Space</kbd> to jump, <kbd>&darr;</kbd> to fold the ladder</span><span class="vr-k-touch">Tap the van to jump</span></p>
+      <div class="vr-actions">{btn("Back to Home", "index.html", "navy")}{btn("Book a Demo", "demo.html")}</div>
+    </section>
+  </main>
+  <script src="404-van.js?v={V}"></script>
+</body>
+</html>
+"""
+vr_head = head.replace("{TITLE}", "Page not found | Avoca").replace("{DESC}", "This page doesn't exist or has moved.").replace("{ROBOTS}", "noindex").replace("</head>", f'  <link rel="stylesheet" href="404.css?v={V}" />\n  <link rel="stylesheet" href="404-van.css?v={V}" />\n</head>')
+open("404.html", "w").write(root(vr_head + "\n" + vr_body))
+
 print("built", len(docs) + 1, "legal pages + thank-you, success, unqualified, raffle-success, password, error, 404")
 
 # ---------- site index: every page on avoca.ai's sitemap (data/site-index.json) and its state in this prototype ----------

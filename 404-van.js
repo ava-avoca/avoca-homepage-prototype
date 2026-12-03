@@ -1,0 +1,321 @@
+/* 404, "Wrong address": an Avoca van runner. Mechanics and constants follow Chrome's offline game (Chromium's BSD-licensed
+   dino_game: speed, jump physics, obstacle gaps, scoring); no Chromium code or art is copied. The sprites are our own pixel
+   maps, drawn in token colors read at runtime. Space / Up / tap to start and jump, Down folds the ladder (Chrome's duck). */
+(() => {
+  const cv = document.querySelector(".vr-canvas");
+  if (!cv) return;
+  const ctx = cv.getContext("2d"), stage = cv.closest(".vr-stage"), body = document.body;
+  const overEl = stage.querySelector(".vr-over"), msgEl = stage.querySelector(".vr-msg");
+  const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const TOUCH = matchMedia("(pointer: coarse)").matches;
+
+  // Chrome's numbers, per 60 fps frame (scaled by dt / 16.67 so 120 Hz screens run at the same speed)
+  const W = 600, H = 150, GROUND = 137, X0 = 50;
+  const CFG = { speed: 6, accel: .001, max: 13, mobile: TOUCH ? 1.2 : 1, gravity: .6, jumpV: -10, minJump: 30, maxJumpY: 30, drop: -5,
+                dropK: 3, gapK: .6, maxGapK: 1.5, clearMs: 3000, scoreK: .025, flashAt: 100, nightAt: 700, nightMs: 12000, overheadAt: 8.5 };
+
+  // ---------- colors from the tokens
+  let C = {};
+  function readColors() {
+    const s = getComputedStyle(document.documentElement), v = n => s.getPropertyValue(n).trim();
+    C = { blue: v("--blue"), navy: v("--navy"), deep: v("--ombre-3"), cream: v("--cream"), glass: v("--ombre-1"), ink: v("--text-muted"), warn: v("--earth-ochre") };
+  }
+  // sprite keys -> color, by day and by night (after hours the scenery turns cream on navy)
+  const pal = night => ({ b: C.blue, n: night ? C.deep : C.navy, c: C.cream, g: C.glass, X: night ? C.cream : C.ink, C: night ? C.navy : C.cream });
+
+  // ---------- pixel maps
+  const grid = (w, h) => ({ w, h, px: Array.from({ length: h }, () => Array(w).fill("")) });
+  const put = (g, x, y, c) => { if (x >= 0 && y >= 0 && x < g.w && y < g.h) g.px[y][x] = c; };
+  const rect = (g, x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) put(g, x + i, y + j, c); };
+  const map = (g, x, y, rows, key) => rows.forEach((r, j) => [...r].forEach((ch, i) => { if (key[ch]) put(g, x + i, y + j, key[ch]); }));
+  function seg(g, x0, y0, x1, y1, c) { // Bresenham
+    const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1; let e = dx + dy;
+    for (;;) { put(g, x0, y0, c); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } }
+  }
+  const disc = (g, cx, cy, r, c) => { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r + r * .6) put(g, cx + x, cy + y, c); };
+
+  const A_MARK = ["....X....", "...XXX...", "...X.X...", "..XX.XX..", "..X...X..", ".XXXXXXX.", ".X.....X.", "XX.....XX"];
+  const WHEEL = [["..NNNN..", ".NNNNNN.", "NNNCCNNN", "NNCNNCNN", "NNCNNCNN", "NNNCCNNN", ".NNNNNN.", "..NNNN.."],
+                 ["..NNNN..", ".NNNNNN.", "NNCNNCNN", "NNNCCNNN", "NNNCCNNN", "NNCNNCNN", ".NNNNNN.", "..NNNN.."]];
+  const FLAT = ["........", "........", "........", ".NNNNNN.", "NNNCCNNN", "NNCNNCNN", "NNNNNNNN", "NNNNNNNN"];
+  function van(oy, frame, flat) { // the van itself: 46 wide, 26 tall from oy
+    return g => {
+      rect(g, 3, oy, 29, 1, "n"); for (const x of [5, 17, 29]) put(g, x, oy + 1, "n");            // roof rack
+      rect(g, 0, oy + 2, 36, 19, "b");                                                           // cargo box
+      for (let y = 2; y <= 6; y++) rect(g, 36, oy + y, 1 + (y - 2) * 2, 1, "b");                 // sloped cab
+      rect(g, 36, oy + 7, 9, 14, "b");
+      for (let y = 4; y <= 10; y++) for (let x = 38; x <= Math.min(43, 34 + (y - 2) * 2); x++) put(g, x, oy + y, "g"); // cab window
+      rect(g, 35, oy + 4, 1, 15, "n");                                                           // door seam
+      map(g, 13, oy + 6, A_MARK, { X: "c" });                                                    // the A mark
+      rect(g, 0, oy + 19, 46, 2, "n"); rect(g, 44, oy + 15, 2, 4, "n");                          // skirt, bumper
+      rect(g, 43, oy + 12, 2, 2, "c");                                                           // headlight
+      const key = { N: "n", C: "c" };
+      map(g, 5, oy + 18, flat ? FLAT : WHEEL[frame], key);
+      map(g, 31, oy + 18, WHEEL[frame], key);
+    };
+  }
+  function ladderUp(g) { // raised on the rack
+    seg(g, 4, 12, 32, 3, "n"); seg(g, 4, 9, 32, 0, "n");
+    for (let x = 7; x <= 30; x += 4) { const y = Math.round(12 - (x - 4) * 9 / 28); seg(g, x, y - 3, x, y, "n"); }
+    seg(g, 29, 5, 29, 12, "n");
+  }
+  function ladderFlat(g) { rect(g, 2, 0, 32, 1, "n"); rect(g, 2, 2, 32, 1, "n"); for (let x = 3; x < 34; x += 4) put(g, x, 1, "n"); }
+  const build = (w, h, ...fns) => { const g = grid(w, h); fns.forEach(f => f(g)); return g; };
+
+  const CONE = ["....X....", "...XXX...", "...XXX...", "...CCC...", "..XCCCX..", "..XXXXX..", "..XXXXX..", ".XXXXXXX.", ".XCCCCCX.", ".XCCCCCX.", ".XXXXXXX.", "XXXXXXXXX", "XXXXXXXXX"];
+  const HYDRANT = ["....XXXX....", "...XXXXXX...", "..XXXXXXXX..", "..XXXXXXXX..", "....XXXX....", "...XXXXXX...", "...XXXXXX...", "XXXXXXXXXXXX", "XXXXCXXCXXXX",
+                   "XXXXXXXXXXXX", "...XXXXXX...", "...XXXXXX...", "...XXCCXX...", "...XXXXXX...", "...XXXXXX...", "...XXXXXX...", "...XXXXXX...", "...XXXXXX...", "..XXXXXXXX..", "..XXXXXXXX.."];
+  const CLOUD = ["........XXXX..........", ".....XXX....XX........", "....X.........XXXX....", "..XX..............XX..", ".X..................X.", "XXXXXXXXXXXXXXXXXXXXXX"];
+  const SP = {
+    vanS0: build(46, 39, ladderUp, van(13, 0)), vanS1: build(46, 39, ladderUp, van(13, 1)), vanSx: build(46, 39, ladderUp, van(13, 0, true)),
+    vanD0: build(46, 29, ladderFlat, van(3, 0)), vanD1: build(46, 29, ladderFlat, van(3, 1)), vanDx: build(46, 29, ladderFlat, van(3, 0, true)),
+    cone: build(9, 13, g => map(g, 0, 0, CONE, { X: "X", C: "C" })),
+    hydrant: build(12, 20, g => map(g, 0, 0, HYDRANT, { X: "X", C: "C" })),
+    ac: build(24, 20, g => {
+      rect(g, 0, 0, 24, 18, "X"); rect(g, 2, 2, 20, 14, "C");
+      for (let y = -6; y <= 6; y++) for (let x = -6; x <= 6; x++) { const d = Math.hypot(x, y); if (Math.abs(d - 5) < .8 || d < 1.2) put(g, 9 + x, 9 + y, "X"); }
+      for (let x = 17; x <= 20; x += 2) rect(g, x, 4, 1, 11, "X");
+      rect(g, 2, 18, 3, 2, "X"); rect(g, 19, 18, 3, 2, "X");
+    }),
+    horse: build(28, 22, g => { // "Road Work" sawhorse: striped board on A legs
+      rect(g, 0, 0, 28, 8, "X");
+      for (let y = 1; y < 7; y++) for (let x = 1; x < 27; x++) if ((x + y) % 8 >= 4) put(g, x, y, "C");
+      seg(g, 5, 8, 1, 21, "X"); seg(g, 6, 8, 2, 21, "X"); seg(g, 8, 8, 12, 21, "X"); seg(g, 9, 8, 13, 21, "X");
+      seg(g, 19, 8, 15, 21, "X"); seg(g, 18, 8, 14, 21, "X"); seg(g, 22, 8, 26, 21, "X"); seg(g, 21, 8, 25, 21, "X");
+    }),
+    beam: build(36, 8, g => { rect(g, 0, 0, 36, 8, "X"); for (let y = 1; y < 7; y++) for (let x = 1; x < 35; x++) if ((x - y + 40) % 8 >= 4) put(g, x, y, "C"); }),
+    branch: build(44, 14, g => {
+      seg(g, 0, 1, 20, 4, "X"); seg(g, 0, 2, 20, 5, "X"); seg(g, 20, 4, 43, 3, "X"); seg(g, 20, 5, 43, 4, "X");
+      for (const [cx, cy, r] of [[7, 7, 4], [15, 9, 4], [23, 8, 5], [32, 9, 4], [39, 7, 4]]) disc(g, cx, cy, r, "X");
+      for (const [x, y] of [[14, 8], [23, 7], [31, 10], [8, 6], [38, 8]]) put(g, x, y, "C");
+    }),
+    cloud: build(22, 6, g => map(g, 0, 0, CLOUD, { X: "X" })),
+  };
+  // collision boxes: a few small ones per sprite, so near misses stay fair
+  const BOX = {
+    S: [[1, 15, 35, 18], [36, 17, 9, 16], [4, 33, 36, 6], [6, 6, 12, 7], [18, 1, 14, 7]],
+    D: [[2, 0, 32, 3], [1, 5, 35, 18], [36, 7, 9, 16], [4, 23, 36, 6]],
+    cone: [[3, 0, 3, 6], [1, 6, 7, 7]], hydrant: [[3, 0, 6, 20], [0, 7, 12, 3]], ac: [[0, 0, 24, 20]],
+    horse: [[0, 0, 28, 8], [2, 8, 24, 14]], beam: [[0, 0, 36, 8]], branch: [[2, 1, 40, 12]],
+  };
+
+  // sprites are rendered once per theme to small canvases, then drawn scaled with nearest-neighbour
+  const cache = {};
+  function img(name, night) {
+    const k = name + (night ? "N" : "D");
+    if (cache[k]) return cache[k];
+    const g = SP[name], c = document.createElement("canvas"), x = c.getContext("2d"), P = pal(night);
+    c.width = g.w; c.height = g.h;
+    g.px.forEach((row, y) => row.forEach((ch, i) => { if (ch) { x.fillStyle = P[ch]; x.fillRect(i, y, 1, 1); } }));
+    return (cache[k] = c);
+  }
+
+  // ---------- pixel font for the counter
+  const FONT = { 0: ["111", "101", "101", "101", "111"], 1: ["010", "110", "010", "010", "111"], 2: ["111", "001", "111", "100", "111"], 3: ["111", "001", "111", "001", "111"],
+    4: ["101", "101", "111", "001", "001"], 5: ["111", "100", "111", "001", "111"], 6: ["111", "100", "111", "101", "111"], 7: ["111", "001", "001", "001", "001"],
+    8: ["111", "101", "111", "101", "111"], 9: ["111", "101", "111", "001", "111"], M: ["10001", "11011", "10101", "10001", "10001"], I: ["111", "010", "010", "010", "111"],
+    H: ["101", "101", "111", "101", "101"], " ": ["0", "0", "0", "0", "0"] };
+  const textW = (s, k) => [...s].reduce((a, ch) => a + (FONT[ch][0].length + 1) * k, -k);
+  function text(s, x, y, k, color) {
+    ctx.fillStyle = color;
+    for (const ch of s) { const f = FONT[ch]; f.forEach((r, j) => [...r].forEach((b, i) => { if (b === "1") ctx.fillRect(x + i * k, y + j * k, k, k); })); x += (f[0].length + 1) * k; }
+  }
+
+  // ---------- canvas size: 600x150 logical, sharp at any width and pixel ratio
+  let K = 1;
+  function size() {
+    const w = stage.clientWidth, dpr = Math.max(1, devicePixelRatio || 1);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(w * dpr * H / W);
+    K = cv.width / W;
+    ctx.setTransform(K, 0, 0, K, 0, 0); ctx.imageSmoothingEnabled = false;
+  }
+  const snap = v => Math.round(v * K) / K;
+  const draw = (name, x, y, night) => { const c = img(name, night); ctx.drawImage(c, snap(x), snap(y), c.width, c.height); };
+
+  // ---------- state
+  let hi = +(localStorage.getItem("avoca-van-hi") || 0), S;
+  function reset() {
+    S = { mode: "idle", ms: 0, speed: CFG.speed, dist: 0, y: GROUND - 39, vy: 0, jump: false, reachedMin: false, cut: false, drop: false, duck: false, down: false,
+          obs: [], hist: [], clouds: [{ x: 120, y: 38 }, { x: 410, y: 22 }], gx: 0, score: 0, flashUntil: 0, nightUntil: 0, night: false, crashMs: 0, crashDuck: false };
+    overEl.hidden = true; setNight(false);
+  }
+  function setNight(on) {
+    if (S) S.night = on;
+    body.classList.toggle("vr-night", on);
+    msgEl.textContent = on ? "After hours. Avo's still answering." : "";
+  }
+
+  // ---------- the van
+  function startJump() {
+    if (S.jump || S.duck) return;
+    S.jump = true; S.reachedMin = false; S.cut = false; S.drop = false;
+    S.vy = CFG.jumpV - S.speed / 10;
+  }
+  function endJump() { if (S.jump) S.cut = true; }
+  function updateVan(f) {
+    if (!S.jump) { S.duck = S.down; return; }
+    const g0 = GROUND - 39;
+    S.y += S.vy * f * (S.drop ? CFG.dropK : 1);
+    S.vy += CFG.gravity * f;
+    if (S.y < g0 - CFG.minJump || S.drop) S.reachedMin = true;
+    if (S.y < CFG.maxJumpY || S.drop || (S.cut && S.reachedMin)) { if (S.reachedMin && S.vy < CFG.drop) S.vy = CFG.drop; }
+    if (S.y >= g0) { S.y = g0; S.jump = false; S.vy = 0; S.drop = false; S.duck = S.down; }
+  }
+  const vanRect = () => (S.duck && !S.jump ? { sp: "D", x: X0, y: GROUND - 29 } : { sp: "S", x: X0, y: S.y });
+
+  // ---------- obstacles (Chrome's spacing: gap = width * speed + minGap * 0.6, up to 1.5x)
+  const TYPES = {
+    cone: { w: 9, h: 13, minGap: 120, multi: 4 }, hydrant: { w: 12, h: 20, minGap: 120 }, ac: { w: 24, h: 20, minGap: 120 }, horse: { w: 28, h: 22, minGap: 120 },
+    beam: { w: 36, h: 8, minGap: 150, over: true }, branch: { w: 44, h: 14, minGap: 150, over: true },
+  };
+  const rnd = (a, b) => Math.floor(a + Math.random() * (b - a + 1));
+  function spawn() {
+    const cats = ["cone", "big"]; if (S.speed >= CFG.overheadAt) cats.push("over");
+    let cat;
+    for (let i = 0; i < 10; i++) { cat = cats[rnd(0, cats.length - 1)]; const h = S.hist; if (!(h.length >= 2 && h[0] === cat && h[1] === cat)) break; }
+    S.hist.unshift(cat); S.hist.length = Math.min(S.hist.length, 2);
+    const k = cat === "cone" ? "cone" : cat === "big" ? ["hydrant", "ac", "horse"][rnd(0, 2)] : ["beam", "branch"][rnd(0, 1)];
+    const T = TYPES[k], n = T.multi && S.speed > T.multi ? rnd(1, 3) : 1, w = T.w * n + (n - 1);
+    // overhead: low enough to fold the ladder for, or high enough to stay under (on touch, only the high one: no ducking there)
+    const bottom = T.over ? (TOUCH || Math.random() < .4 ? GROUND - 66 : GROUND - 34) : GROUND;
+    // gaps use Chrome's cactus widths (17 small, 25 large) as a floor: our cone is slimmer, and a slim gap can't be landed and re-jumped
+    const minGap = Math.round(Math.max(w, (T.multi ? 17 : 25) * n) * S.speed + T.minGap * CFG.gapK);
+    S.obs.push({ k, x: W, y: bottom - T.h, w, h: T.h, n, over: !!T.over, gap: rnd(minGap, Math.round(minGap * CFG.maxGapK)) });
+  }
+  function boxes(name, x, y, n = 1, step = 0) { const out = []; for (let i = 0; i < n; i++) for (const b of BOX[name]) out.push([x + i * step + b[0], y + b[1], b[2], b[3]]); return out; }
+  const hit = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+  function collides() {
+    const v = vanRect(), vb = boxes(v.sp, v.x, v.y);
+    for (const o of S.obs) {
+      if (o.x > X0 + 50 || o.x + o.w < X0) continue;
+      const ob = boxes(o.k, o.x, o.y, o.n, TYPES[o.k].w + 1);
+      if (vb.some(a => ob.some(b => hit(a, b)))) return true;
+    }
+    return false;
+  }
+
+  // review hook: ?bot drives by itself (jumps the ground gear, folds the ladder for low beams) so long runs can be checked
+  const BOT = new URLSearchParams(location.search).has("bot");
+  function autopilot() {
+    const o = S.obs.find(o => o.x + o.w > X0 && (o.over || o.x > X0 + 30));
+    const near = o && o.x - (X0 + 46) < S.speed * (o.over ? 6 : 11);
+    S.down = !!(near && o.over && o.y + o.h > GROUND - 40);
+    if (near && !o.over && !S.jump) startJump();
+  }
+
+  // ---------- step
+  function update(dt) {
+    const f = dt / (1000 / 60);
+    S.ms += dt;
+    if (S.mode !== "run") return;
+    if (BOT) autopilot();
+    updateVan(f);
+    if (S.speed < CFG.max) S.speed = Math.min(CFG.max, S.speed + CFG.accel * f);
+    const v = S.speed * CFG.mobile * f;
+    S.dist += v; S.gx = (S.gx + v) % 30;
+    for (const o of S.obs) o.x -= v;
+    S.obs = S.obs.filter(o => o.x + o.w > -4);
+    for (const c of S.clouds) c.x -= .2 * f;
+    if (S.clouds[0] && S.clouds[0].x < -30) S.clouds.shift();
+    const lc = S.clouds[S.clouds.length - 1];
+    if (!lc || lc.x < W - rnd(100, 400)) S.clouds.push({ x: W + 10, y: rnd(14, 52) });
+    if (S.ms > CFG.clearMs) { const last = S.obs[S.obs.length - 1]; if (!last || last.x + last.w + last.gap < W) spawn(); }
+    const score = Math.round(S.dist * CFG.scoreK);
+    if (score > S.score) {
+      if (Math.floor(score / CFG.flashAt) > Math.floor(S.score / CFG.flashAt)) S.flashUntil = S.ms + 1000;
+      if (Math.floor(score / CFG.nightAt) > Math.floor(S.score / CFG.nightAt)) { setNight(true); S.nightUntil = S.ms + CFG.nightMs; }
+      S.score = score;
+    }
+    if (S.night && S.ms > S.nightUntil) setNight(false);
+    if (collides()) crash();
+  }
+  function crash() {
+    S.mode = "over"; S.crashMs = S.ms; S.crashDuck = S.duck && !S.jump;
+    if (S.score > hi) { hi = S.score; try { localStorage.setItem("avoca-van-hi", hi); } catch (e) {} }
+    setTimeout(() => { if (S.mode === "over") overEl.hidden = false; }, 700);
+  }
+
+  // ---------- frame
+  const pad = n => String(Math.min(99999, n)).padStart(5, "0");
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+    const night = S.night, ink = night ? C.cream : C.ink;
+    ctx.globalAlpha = night ? .5 : .55;
+    for (const c of S.clouds) draw("cloud", c.x, c.y, night);
+    ctx.globalAlpha = 1;
+    // the road: a curb line, lane dashes and a little grit
+    ctx.fillStyle = ink;
+    ctx.fillRect(0, GROUND + 1, W, 1);
+    for (let x = -S.gx; x < W; x += 30) ctx.fillRect(snap(x), GROUND + 7, 14, 1);
+    for (let i = 0; i < 14; i++) { const x = ((i * 97 + 13) - S.gx * 1.0 % 600 + 1200) % 600; ctx.fillRect(snap(x), GROUND + 3 + (i % 3) * 3, 1 + (i % 2), 1); }
+    for (const o of S.obs) {
+      if (o.k === "beam") { ctx.fillStyle = ink; for (const cx of [o.x + 3, o.x + 32]) for (let y = 0; y < o.y; y += 3) ctx.fillRect(snap(cx), y, 1, 2); }
+      for (let i = 0; i < o.n; i++) draw(o.k, o.x + i * (TYPES[o.k].w + 1), o.y, night);
+    }
+    // the van, with headlights after hours and hazards when it's over
+    const v = S.mode === "over" ? (S.crashDuck ? { sp: "D", x: X0, y: GROUND - 29 } : { sp: "S", x: X0, y: S.y }) : vanRect();
+    const spin = S.mode === "run" ? Math.floor(S.dist / 7) % 2 : 0;
+    if (night) {
+      const hy = v.y + (v.sp === "S" ? 25 : 15);
+      ctx.globalAlpha = .2; ctx.fillStyle = C.cream;
+      ctx.beginPath(); ctx.moveTo(v.x + 45, hy); ctx.lineTo(v.x + 190, hy - 14); ctx.lineTo(v.x + 190, GROUND); ctx.lineTo(v.x + 45, hy + 3); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    draw("van" + v.sp + (S.mode === "over" ? "x" : spin), v.x, v.y, night);
+    if (S.mode === "over" && Math.floor((S.ms - S.crashMs) / 260) % 2 === 0) {
+      const oy = v.sp === "S" ? 13 : 3;
+      ctx.fillStyle = C.warn; ctx.fillRect(v.x - 1, v.y + oy + 11, 2, 3); ctx.fillRect(v.x + 44, v.y + oy + 15, 2, 3); ctx.fillRect(v.x + 43, v.y + oy + 12, 2, 2);
+    }
+    // counter: HI 00320  MI 00042, flashing at every 100 (hidden until the first drive)
+    if (S.mode === "idle" && !hi) return;
+    const k = 2, mi = "MI " + pad(S.score), hs = hi ? "HI " + pad(hi) + "  " : "";
+    const show = !(S.ms < S.flashUntil && Math.floor(S.ms / 250) % 2 === 1);
+    let x = W - 8 - textW(hs + mi, k);
+    if (hs) { ctx.globalAlpha = .7; text(hs, x, 8, k, ink); ctx.globalAlpha = 1; x += textW(hs, k) + k; }
+    if (show) text(mi, x, 8, k, ink);
+  }
+
+  // ---------- loop, pausing when the tab is hidden or the game scrolls away
+  let last = null, raf = 0, visible = true;
+  function loop(now) {
+    raf = 0;
+    const dt = last == null ? 16.67 : Math.min(50, now - last); last = now;
+    update(dt); render();
+    if (visible && !document.hidden) raf = requestAnimationFrame(loop);
+  }
+  const kick = () => { if (!raf && !REDUCE && visible && !document.hidden) { last = null; raf = requestAnimationFrame(loop); } };
+  document.addEventListener("visibilitychange", kick);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; kick(); }).observe(cv);
+
+  // ---------- input: Space / Up / tap starts and jumps, Down folds the ladder
+  const onControl = () => { const a = document.activeElement; return a && a.closest && a.closest("a, button, input, textarea, select"); };
+  function press() {
+    if (S.mode === "idle") { S.mode = "run"; S.ms = 0; body.classList.add("vr-playing"); startJump(); return; }
+    if (S.mode === "run") return startJump();
+    if (S.mode === "over" && S.ms - S.crashMs > 700) { reset(); S.mode = "run"; body.classList.add("vr-playing"); }
+  }
+  addEventListener("keydown", e => {
+    if (REDUCE) return;
+    if (e.code === "Space" || e.code === "ArrowUp") {
+      if (onControl() && S.mode !== "run") return;
+      e.preventDefault(); if (!e.repeat) press();
+    } else if (e.code === "ArrowDown" && S.mode === "run") {
+      e.preventDefault(); S.down = true;
+      if (S.jump) { S.drop = true; S.vy = 1; } else S.duck = true;
+    }
+  });
+  addEventListener("keyup", e => {
+    if (e.code === "Space" || e.code === "ArrowUp") endJump();
+    else if (e.code === "ArrowDown") { S.down = false; if (!S.jump) S.duck = false; }
+  });
+  cv.addEventListener("pointerdown", e => { if (REDUCE) return; e.preventDefault(); press(); });
+  cv.addEventListener("pointerup", endJump);
+  overEl.querySelector(".vr-restart").addEventListener("click", () => { if (S.mode === "over") { reset(); S.mode = "run"; } });
+
+  // a list of the broken links people actually hit
+  (window.dataLayer = window.dataLayer || []).push({ event: "not_found_view", path: location.pathname, referrer: document.referrer });
+
+  readColors(); reset(); size(); render();
+  addEventListener("resize", () => { size(); render(); });
+  if (!REDUCE) kick();
+})();

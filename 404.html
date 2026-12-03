@@ -25,49 +25,30 @@
   <link rel="stylesheet" href="/layout.css" />
   <link rel="stylesheet" href="/mast-b.css?v=7" />
   <meta name="robots" content="noindex" />
-  <link rel="stylesheet" href="/customers.css?v=15" />
-  <link rel="stylesheet" href="/legal.css?v=15" />
-  <link rel="stylesheet" href="/404.css?v=15" />
+  <link rel="stylesheet" href="/customers.css?v=16" />
+  <link rel="stylesheet" href="/legal.css?v=16" />
+  <link rel="stylesheet" href="/404.css?v=16" />
+  <link rel="stylesheet" href="/404-van.css?v=16" />
 </head>
-<body class="nf-body">
-  <main class="nf">
+<body class="nf-body vr-body">
+  <main class="vr">
     <a class="nf-brand" href="/index.html" aria-label="Avoca home"><span class="nf-logo-i"></span><span class="nf-logo-w"></span></a>
-    <h1 class="sr-only">Page not found</h1>
-    <svg class="nf-scene" viewBox="0 0 1600 1000" aria-hidden="true">
-      <defs><clipPath id="nfMouth"><path id="nfMouthClip"/></clipPath></defs>
-      <g id="nfWorld">
-        <path id="nfPuddle" class="w-pool"/>
-        <text id="nfD1" class="nf-4">4</text>
-        <g id="nfBucket">
-          <path id="bHandleB" class="b-handle"/>
-          <path id="bBody" class="b-body"/>
-          <path id="bRib" class="b-line"/>
-          <path id="bRimO" class="b-body"/>
-          <path id="bMouth" class="b-in"/>
-          <g clip-path="url(#nfMouth)">
-            <path id="bFloor" class="b-floor"/>
-            <path id="bWater" class="w-water"/>
-            <path id="bPool" class="w-water"/>
-            <path id="bRings" class="w-ring"/>
-          </g>
-          <path id="bRimI" class="b-line"/>
-        </g>
-        <path id="nfStream" class="w-pool"/>
-        <text id="nfD2" class="nf-4">4</text>
-        <path id="nfMarks" class="nf-marks"/>
-        <g id="nfWrench"><path class="nf-wrench" fill-rule="evenodd" d="M-32.7,-15L-2,-15A15,15 0 0 1 -2,15L-32.7,15A36,36 0 0 0 33.6,13L234.4,11A26,26 0 1 0 234.4,-11L33.6,-13A36,36 0 0 0 -32.7,-15ZM271,0A13,13 0 1 0 245,0A13,13 0 1 0 271,0Z"/></g>
-        <g id="nfPipe">
-          <path class="p-rod" d="M240,-4000V-17M1400,-4000V-17"/>
-          <rect class="p-pipe" x="-6000" y="-17" width="14000" height="34"/>
-          <rect class="p-pipe" x="226" y="-24" width="28" height="48"/><rect class="p-pipe" x="1386" y="-24" width="28" height="48"/>
-          <rect class="p-pipe" x="834" y="-26" width="52" height="52"/>
-          <path class="p-rod" d="M847,-26V26M873,-26V26"/>
-        </g>
-        <path id="nfDrops" class="w-drop"/>
-      </g>
-    </svg>
-    <a class="nf-home" href="/index.html">Back home<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    <section class="vr-hero">
+      <h1 class="vr-title"><span class="vr-404">404.</span> Wrong address.</h1>
+      <p class="vr-line">Dispatch sent you somewhere that isn't on the route. <span class="vr-k-desk">Press space to drive while we reroute you.</span><span class="vr-k-touch">Tap the van to drive while we reroute you.</span></p>
+      <div class="vr-stage">
+        <canvas class="vr-canvas" role="img" aria-label="Mini game: drive the Avoca van over traffic cones. Press space to start."></canvas>
+        <p class="vr-msg" aria-live="polite"></p>
+        <div class="vr-over" hidden>
+          <p class="vr-over-t">Flat tire</p>
+          <button class="vr-restart" type="button" aria-label="Roll again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button>
+          <p class="vr-over-s"><span class="vr-k-desk">Space to roll again.</span><span class="vr-k-touch">Tap to roll again.</span></p>
+        </div>
+      </div>
+      <p class="vr-hint"><span class="vr-k-desk"><kbd>Space</kbd> to jump, <kbd>&darr;</kbd> to fold the ladder</span><span class="vr-k-touch">Tap the van to jump</span></p>
+      <div class="vr-actions"><a class="btn" data-variant="shift" data-tone="navy" data-size="md" href="/index.html"><span class="btn-label">Back to Home</span></a><a class="btn" data-variant="shift" data-tone="blue" data-size="md" href="/demo.html"><span class="btn-label">Book a Demo</span></a></div>
+    </section>
   </main>
-  <script src="/404.js?v=15"></script>
+  <script src="/404-van.js?v=16"></script>
 </body>
 </html>
