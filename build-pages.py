@@ -979,3 +979,172 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
 """.replace("{footer}", footer)
 open("careers.html", "w").write(careers.replace("{V}", V))
 print("built careers.html")
+
+# ---------------- Segment pages (Figma 2347:13655 "AI workforce for PE-backed platforms"): one template, three buyers.
+# private-equity.html, mid-sized.html, enterprise.html from data/segments.json (copy doc: "Segment pages: Private Equity,
+# Mid-sized, Enterprise (v1)"). Sections: hero (title, CTAs, segment switcher, customer cards, logo run) -> problem cards ->
+# pillars (list + proof panel) -> proof strip -> featured story carousel -> rollout steps -> under the hood -> FAQ -> closing CTA.
+_sg = _json.load(open("data/segments.json"))["pages"]
+_SGI = {  # 24px line icons, drawn in our stroke style
+  "layers": '<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>',
+  "plug": '<path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0V8Z"/><path d="M12 17v4"/>',
+  "chart": '<path d="M4 4v16h16"/><path d="M8 16v-4M12 16V8M16 16v-7"/>',
+  "trend": '<path d="M3 17 9 11l4 4 8-8"/><path d="M15 7h6v6"/>',
+  "phone": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/>',
+  "bolt": '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/>',
+  "megaphone": '<path d="M3 10v4h3l9 5V5L6 10H3Z"/><path d="M18 9a3 3 0 0 1 0 6"/>',
+  "star": '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>',
+  "wave": '<path d="M2 12h3l3-7 4 14 4-10 2 3h4"/>',
+  "flag": '<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',
+  "lock": '<rect x="5" y="10" width="14" height="10"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  "rocket": '<path d="M12 2c4 3 5 7 4 12H8C7 9 8 5 12 2Z"/><path d="M8 14l-3 3v3l3-2M16 14l3 3v3l-3-2"/><circle cx="12" cy="9" r="1.5"/>',
+  "plus": '<path d="M12 5v14M5 12h14"/>',
+  "shield": '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>',
+  "headset": '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6"/><rect x="17" y="14" width="4" height="6"/>',
+  "code": '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
+  "house": '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+  "ear": '<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0"/><path d="M10 10a2 2 0 0 1 4 0"/>',
+  "wrench": '<path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 1-2-2Z"/>',
+  "moon": '<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10Z"/>',
+  "sliders": '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><rect x="14" y="4" width="4" height="4"/><rect x="8" y="10" width="4" height="4"/><rect x="16" y="16" width="4" height="4"/>',
+  "search": '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',
+  "key": '<circle cx="8" cy="14" r="4"/><path d="m11 11 9-9M17 5l2 2M15 7l2 2"/>',
+  "chat": '<path d="M4 5h16v11H9l-5 4V5Z"/>',
+}
+def _sgi(n): return f'<svg class="sg-ico" viewBox="0 0 24 24" aria-hidden="true">{_SGI[n]}</svg>'
+def _sgbtn(label, href, tone="navy", outline=False):
+    return f'<a class="btn{" sg-btn-ol" if outline else ""}" data-variant="shift" data-tone="{tone}" href="{href}"><span class="btn-label">{_e(label)}</span></a>'
+def _sglogo(l, cls=""):
+    return f'<img class="{cls}" src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy">' if l["src"] else f'<span class="sg-skel sg-logo-skel {cls}" role="img" aria-label="{_e(l["name"])} logo"></span>'
+def _sgviz(it):  # small diagrams on the problem cards
+    v = it["viz"]
+    if v == "scatter":
+        pos = [(14, 22), (52, 48), (22, 74), (60, 16)]
+        return '<div class="sg-viz sg-viz-scatter">' + "".join(f'<span style="left:{x}%;top:{y}%"{" class=hot" if i == 1 else ""}><i></i>{_e(t)}</span>' for i, ((x, y), t) in enumerate(zip(pos, it.get("tags", [])))) + '<b style="left:82%;top:12%"></b><b class="sm" style="left:86%;top:66%"></b></div>'
+    if v == "bars":
+        return '<div class="sg-viz sg-viz-bars">' + "".join(f'<span style="--w:{w}%"{" class=hot" if i == 1 else ""}><i></i></span>' for i, w in enumerate((34, 72, 44, 56))) + '</div>'
+    return '<div class="sg-viz sg-viz-reset"><span></span><span></span><span></span><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3v4h4"/></svg></div>'
+def _sgproof(p):
+    if p.get("skeleton"): return f'<div class="sg-pf sg-pf-skel"><div class="sg-skel"></div><p class="sg-pf-cap">{_e(p["skeleton"])}</p></div>'
+    if p.get("logos"): return '<div class="sg-pf sg-pf-logos">' + "".join(f'<span><img src="{s}" alt="" loading="lazy"></span>' for s in p["logos"]) + '</div>'
+    big = f'<p class="sg-pf-big">{_e(p["big"])}</p><p class="sg-pf-label">{_e(p["label"])}</p>' if p.get("big") else ""
+    q = f'<blockquote>“{_e(p["quote"])}”</blockquote>' if p.get("quote") else ""
+    by = f'<p class="sg-pf-by">{_e(p["by"])}</p>' if p.get("by") else ""
+    note = f'<p class="sg-pf-note">{_e(p["note"])}</p>' if p.get("note") else ""
+    logo = f'<img class="sg-pf-logo" src="{p["logo"]}" alt="" loading="lazy">' if p.get("logo") else ""
+    return f'<div class="sg-pf">{logo}<div class="sg-pf-main">{big}{q}</div><div class="sg-pf-foot">{by}{note}</div></div>'
+def _sgfaq_ld(P):
+    return _json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in P["faq"]]}, ensure_ascii=False)
+for P in _sg:
+    H = P["hero"]
+    seg = "".join(f'<a href="{o["slug"]}.html" title="{_e(o["nav"])}"{" aria-current=page" if o is P else ""}><img src="assets/nav/{o["icon"]}.svg" alt="{_e(o["nav"])}" width="20" height="20"></a>' for o in _sg)
+    cards = "".join(f'<{"a href=" + chr(34) + c["href"] + chr(34) if c["href"] else "div"} class="sg-card{"" if c["img"] else " sg-skel"}">' + (f'<img class="sg-card-ph" src="{c["img"]}" alt="" loading="eager" decoding="async">' if c["img"] else "") + (f'<img class="sg-card-logo" src="{c["logo"]}" alt="{_e(c["name"])}">' if c["logo"] else f'<span class="sg-card-name">{_e(c["name"])}</span>') + f'</{"a" if c["href"] else "div"}>' for c in H["cards"])
+    run = "".join(_sglogo(l) for l in H["logos"])
+    badges = f'<ul class="sg-badges">{"".join(f"<li>{_e(b)}</li>" for b in H["badges"])}</ul>' if H["badges"] else ""
+    cred = f'<p class="sg-cred">{_e(H["cred"])}</p>' if H["cred"] else ""
+    prob = "".join(f'<li class="sg-pcard">{_sgviz(it)}<div class="sg-pcard-t"><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></div></li>' for it in P["problem"]["items"])
+    pil = P["pillars"]["items"]
+    pills = "".join(f'<li class="sg-pil{" is-on" if i == 0 else ""}"><button type="button" class="sg-pil-head" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="sgPil{i}" data-i="{i}"><span class="sg-pil-ico">{_sgi(it["icon"])}</span><span class="sg-pil-t">{_e(it["title"])}</span></button><div class="sg-pil-body" id="sgPil{i}"><div><p>{_e(it["text"])}</p><div class="sg-pil-proof-m">{_sgproof(it["proof"])}</div></div></div></li>' for i, it in enumerate(pil))
+    panels = "".join(f'<div class="sg-pil-panel{" is-on" if i == 0 else ""}" data-i="{i}"{"" if i == 0 else " aria-hidden=true"}>{_sgproof(it["proof"])}</div>' for i, it in enumerate(pil))
+    proof = "".join(f'<li><i></i><b>{_e(s["big"])}</b><span>{_e(s["label"])}</span>' + (f'<em>{_e(s["src"])}</em>' if s["src"] else "") + '</li>' for s in P["proof"])
+    S = P["story"]
+    slides = "".join(f'''<figure class="sg-slide{" is-on" if i == 0 else ""}" data-i="{i}"{"" if i == 0 else " aria-hidden=true"}>
+          <div class="sg-slide-card"><p class="sg-slide-name">{_e(s["name"])}</p>{f'<div class="sg-slide-stat"><b>{_e(s["big"])}</b><span>{_e(s["label"])}</span></div>' if s["big"] else ""}<i class="sg-slide-bar"><i></i></i><blockquote>“{_e(s["quote"])}”</blockquote><figcaption>{_e(s["by"])}</figcaption>{f'<a class="sg-slide-link" href="{s["href"]}">Read the story {_ARR}</a>' if s["href"] else ""}</div>
+          <div class="sg-slide-media{"" if s["img"] else " sg-skel"}">{f'<img src="{s["img"]}" alt="" loading="lazy" decoding="async">' if s["img"] else ""}</div>
+        </figure>''' for i, s in enumerate(S["slides"]))
+    dots = "".join(f'<button type="button" role="tab" aria-selected="{"true" if i == 0 else "false"}" aria-label="{_e(s["name"])}" data-i="{i}"></button>' for i, s in enumerate(S["slides"])) if len(S["slides"]) > 1 else ""
+    R = P["rollout"]
+    steps = "".join(f'<li><span class="sg-step-ico">{_sgi(st["icon"])}</span><h3><em>{i + 1:02d}</em> {_e(st["title"])}</h3><p>{_e(st["text"])}</p></li>' for i, st in enumerate(R["steps"]))
+    HD = P["hood"]
+    hood = "".join(f'<li><span class="sg-hood-ico">{_sgi(h["icon"])}</span><h3>{_e(h["title"])}</h3><p>{_e(h["text"])}</p></li>' for h in HD["items"])
+    faq = "".join(f'<details class="sg-faq-i"><summary><span>{_e(f["q"])}</span><i class="sg-ind" aria-hidden="true"></i></summary><p>{_e(f["a"])}</p></details>' for f in P["faq"])
+    C = P["close"]
+    close = cta.replace("<h2>Never Miss a Moment</h2>", f'<h2>{_e(C["title"])}</h2>\n      <p class="sg-close-body">{_e(C["body"])}</p>' + (f'\n      <p class="sg-close-alt"><a href="{C["link"]["href"]}">{_e(C["link"]["label"])} {_ARR}</a></p>' if C.get("link") else "")).replace('data-size="lg">Book a Demo</button>', f'data-size="lg">{_e(C["button"])}</button>')
+    sghead = head.replace("</head>", f'  <link rel="stylesheet" href="segments.css?v={{V}}" />\n  <script type="application/ld+json">{_sgfaq_ld(P)}</script>\n</head>')
+    sghead = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(P["meta"])}"', sghead)
+    sghead = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(P["seo_title"])} | Avoca"', sghead)
+    sghead = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(P["meta"])}"', sghead)
+    pg = sghead.replace("{TITLE}", f'{_e(P["seo_title"])} | Avoca') + "\n" + top.replace('<body class="cms">', f'<body class="cms sg-body" data-seg="{P["slug"]}">') + f"""
+  <main class="sg-page">
+    <section class="sg-hero" aria-labelledby="sgTitle">
+      <div class="sg-wrap sg-hero-in">
+        <div class="sg-hero-l">
+          <h1 class="sg-title" id="sgTitle">{_e(H["title"])}</h1>
+          <div class="sg-ctas">{_sgbtn(H["cta"]["label"], H["cta"]["href"])}{_sgbtn(H["cta2"]["label"], H["cta2"]["href"], "cream", True)}</div>
+        </div>
+        <div class="sg-hero-r">
+          <nav class="sg-seg" aria-label="Avoca for teams of every size">{seg}</nav>
+          <p class="sg-sub"><b>{_e(H["eyebrow"])}</b><span aria-hidden="true"> · </span>{_e(H["sub"])}</p>
+        </div>
+      </div>
+      <div class="sg-wrap sg-cards">{cards}</div>
+      <div class="sg-wrap sg-logos">
+        <div class="sg-run" aria-label="Customers"><div class="sg-run-in">{run}</div><div class="sg-run-in" aria-hidden="true">{run.replace(' alt="', ' data-alt="').replace(' aria-label="', ' data-label="')}</div></div>
+        <div class="sg-logos-foot">{cred}{badges}</div>
+      </div>
+    </section>
+    <section class="sg-sec sg-problem" aria-labelledby="sgProbTitle">
+      <div class="sg-wrap">
+        <div class="sg-head sg-head-row"><h2 class="sg-h2" id="sgProbTitle">{_e(P["problem"]["title"])}</h2>{_sgbtn(H["cta"]["label"], H["cta"]["href"], "cream", True)}</div>
+        <ul class="sg-pcards">{prob}</ul>
+      </div>
+    </section>
+    <div class="sg-stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <section class="sg-sec sg-proof" aria-label="Results">
+      <div class="sg-wrap"><ul class="sg-proof-list">{proof}</ul></div>
+    </section>
+    <section class="sg-sec sg-pillars" aria-labelledby="sgPilTitle">
+      <div class="sg-wrap">
+        <div class="sg-head sg-head-c"><h2 class="sg-h2" id="sgPilTitle">{_e(P["pillars"]["title"])}</h2></div>
+        <div class="sg-pil-grid">
+          <ul class="sg-pil-list">{pills}</ul>
+          <div class="sg-pil-side" aria-live="polite">{panels}</div>
+        </div>
+      </div>
+    </section>
+    <section class="sg-sec sg-story" aria-labelledby="sgStoryTitle">
+      <div class="sg-wrap">
+        <div class="sg-head sg-head-c"><h2 class="sg-h2" id="sgStoryTitle">{_e(S["title"])}</h2><p>{_e(S["body"])}</p></div>
+        <div class="sg-car" id="sgCar" role="region" aria-roledescription="carousel" aria-label="Customer stories">
+          {slides}
+          {f'<div class="sg-car-nav"><button type="button" class="sg-car-btn" data-d="-1" aria-label="Previous story"><svg viewBox="0 0 17 17" aria-hidden="true"><path d="M13.5 8.5h-10M8.5 3.5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="sg-car-dots" role="tablist" aria-label="Choose a story">{dots}</div><button type="button" class="sg-car-btn" data-d="1" aria-label="Next story"><svg viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>' if dots else ""}
+        </div>
+      </div>
+    </section>
+    <section class="sg-sec sg-roll" aria-labelledby="sgRollTitle">
+      <div class="sg-wrap">
+        <div class="sg-head sg-head-c"><h2 class="sg-h2" id="sgRollTitle">{_e(R["title"])}</h2></div>
+        <ol class="sg-steps">{steps}</ol>
+        {f'<p class="sg-roll-note">{_e(R["note"])}</p>' if R["note"] else ""}
+      </div>
+    </section>
+    <section class="sg-sec sg-hood" aria-labelledby="sgHoodTitle">
+      <div class="sg-wrap">
+        <div class="sg-head sg-head-row"><h2 class="sg-h2" id="sgHoodTitle">{_e(HD["title"])}</h2><a class="sg-xlink" href="{HD["link"]["href"]}">{_e(HD["link"]["label"])} {_ARR}</a></div>
+        <ul class="sg-hood-list" data-n="{len(HD["items"])}">{hood}</ul>
+      </div>
+    </section>
+    <section class="sg-sec sg-faq" aria-labelledby="sgFaqTitle">
+      <div class="sg-wrap sg-faq-grid">
+        <h2 class="sg-h2" id="sgFaqTitle">Questions</h2>
+        <div class="sg-faq-list">{faq}</div>
+      </div>
+    </section>
+  </main>
+{close}
+{footer}
+  <script src="btn.js?v=1"></script>
+  <script src="nav.js?v=1794969011"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
+  <script src="lottie-icons.js?v={{V}}"></script>
+  <script src="segments.js?v={{V}}"></script>
+  <script src="cta-form.js?v=2"></script>
+  <script src="sky.js?v=1"></script>
+  <script src="stripes.js"></script>
+  <script src="footer-mark.js?v=7"></script>
+  <script src="mobile.js?v=36"></script>
+</body>
+</html>
+"""
+    open(f'{P["slug"]}.html', "w").write(pg.replace("{V}", V).replace("{{V}}", V))
+    print(f'built {P["slug"]}.html')
