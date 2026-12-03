@@ -22,14 +22,6 @@
       {
         "src": "assets/about/photo-12.avif",
         "pos": "60% 50%"
-      },
-      {
-        "src": "assets/about/photo-09.avif",
-        "pos": "50% 30%"
-      },
-      {
-        "src": "assets/about/photo-14.avif",
-        "pos": "50% 40%"
       }
     ],
     "photos_strip": [
