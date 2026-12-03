@@ -49,7 +49,16 @@
   const par = [...document.querySelectorAll(".cr-ph-in[data-par]")];
   if (par.length && !reduce) {
     let raf = 0;
-    const set = () => { raf = 0; const y = Math.min(scrollY, innerHeight * 2) * 0.1; par.forEach((el) => (el.style.transform = `translate3d(0, calc(-30% + ${y}px), 0)`)); };
+    // as on the reference: one progress for the whole hero (0 as it enters at the bottom, 1 as it leaves the top), -30% -> +30%
+    const hero = document.querySelector(".cr-hero");
+    const set = () => {
+      raf = 0;
+      const r = hero.getBoundingClientRect();
+      const k = Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height + innerHeight)));
+      const t = (-30 + 60 * k).toFixed(2) + "%";
+      par.forEach((el) => (el.style.transform = `translate3d(0, ${t}, 0)`));
+    };
+    addEventListener("resize", () => raf || (raf = requestAnimationFrame(set)));
     addEventListener("scroll", () => raf || (raf = requestAnimationFrame(set)), { passive: true });
     set();
   }
