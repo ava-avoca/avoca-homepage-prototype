@@ -1,13 +1,12 @@
 /* 404, "Wrong address": Google-plain page, Avoca van runner on a reserved canvas (404-van.js). Night = "after hours". */
-.vr-body { overflow: auto; background: var(--cream);
-  background-image: linear-gradient(color-mix(in srgb, var(--navy) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--navy) 6%, transparent) 1px, transparent 1px);
-  background-size: 48px 48px; background-position: -1px -1px; transition: background-color .6s var(--ease-settle), color .6s var(--ease-settle); }
+.vr-body { overflow: auto; background: var(--cream); transition: background-color .6s var(--ease-settle), color .6s var(--ease-settle); }
+/* the site's bounding lines: two rails at the content width */
+.vr-rails { position: fixed; top: 0; bottom: 0; left: 50%; width: var(--fw); transform: translateX(-50%); border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); pointer-events: none; }
 .vr { min-height: 100svh; display: flex; flex-direction: column; color: var(--navy); }
 .vr-hero { flex: 1; display: grid; place-items: center; padding: 88px 24px 8px; text-align: center; }
-.vr-title { margin: 0; display: grid; justify-items: center; gap: 4px; font-weight: 500; }
-/* big but thin: Instrument Sans at its lightest allowed weight, tight */
-.vr-404 { font: 500 clamp(120px, min(28vw, 30svh), 360px)/.8 var(--font-sans); letter-spacing: -.07em; color: var(--blue); margin-left: -.07em; }
-.vr-sub { font: 500 clamp(16px, 1.4vw, 20px)/1.3 var(--font-sans); color: var(--text-muted); }
+.vr-head { display: grid; justify-items: center; gap: 20px; }
+.vr-pill { margin: 0; display: inline-flex; align-items: center; padding: 7px 16px 6px; border-radius: 999px; background: var(--blue); color: var(--cream); font: 600 14px/1 var(--font-sans); letter-spacing: .04em; }
+.vr-title { margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(56px, 7vw, 104px); line-height: .9; letter-spacing: -.01em; }
 .vr-stage { position: relative; width: 100%; height: 300px; }
 .vr-canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .vr-msg { position: absolute; left: 24px; top: 8px; margin: 0; font: 600 13px/1 var(--font-sans); color: var(--cream); }
@@ -26,8 +25,9 @@
 @media (pointer: coarse) { .vr-k-desk { display: none; } .vr-k-touch { display: inline; } }
 /* after hours: the page goes dark, the van keeps driving with its headlights on */
 .vr-body.vr-night { background-color: var(--navy-deep); }
+.vr-night .vr-rails { border-color: color-mix(in srgb, var(--cream) 14%, transparent); }
 .vr-night .vr, .vr-night .vr-over-t { color: var(--cream); }
-.vr-night .vr-sub, .vr-night .vr-over-s, .vr-night .vr-hint { color: color-mix(in srgb, var(--cream) 70%, transparent); }
+.vr-night .vr-over-s, .vr-night .vr-hint { color: color-mix(in srgb, var(--cream) 70%, transparent); }
 .vr-night .nf-logo-i, .vr-night .nf-logo-w { background: var(--cream); }
 .vr-night .vr-restart:hover { background: var(--cream); color: var(--navy); }
 /* reduced motion: the van stays parked, no game */
