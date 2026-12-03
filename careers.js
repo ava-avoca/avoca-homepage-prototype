@@ -215,18 +215,38 @@
     }
   }
 
-  // ---- 03: 100 squares (one per person) pop in when the block scrolls into view; one keeps a halo
+  // ---- come join us: a scroll timeline. The section pins; scrolling through it fills the 100 squares (one per
+  // person) in reading order. Squares flagged as moments light up amber, and each one brings its card up on the
+  // right, stacking on the ones before it.
+  const join = document.getElementById("crJoin");
   const g = document.getElementById("crGrid100");
-  if (g) {
-    g.innerHTML = Array.from({ length: 100 }, (_, i) => `<i style="transition-delay:${reduce ? 0 : ((i % 10) + Math.floor(i / 10)) * 22}ms"></i>`).join("");
-    const sq = g.children;
-    let hi = 0, timer = 0;
-    seen(g, (v) => {
-      if (v) g.classList.add("is-in");
-      clearInterval(timer);
-      if (v && !reduce) timer = setInterval(() => { sq[hi].classList.remove("is-hi"); hi = (hi + 37) % 100; sq[hi].classList.add("is-hi"); }, 1400);
-    });
-    sq[23].classList.add("is-hi"); hi = 23;
+  if (join && g) {
+    const moments = g.dataset.moments.split(",").map(Number);
+    g.innerHTML = Array.from({ length: 100 }, (_, i) => `<i${moments.includes(i + 1) ? ' class="is-m"' : ""}></i>`).join("");
+    const sq = [...g.children];
+    const cards = [...document.querySelectorAll(".cr-tl-card")];
+    const count = document.getElementById("crTlCount");
+    let lit = -1, raf = 0;
+    const set = () => {
+      raf = 0;
+      const r = join.getBoundingClientRect(), span = r.height - innerHeight;
+      const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
+      const n = Math.round(p * 100);
+      if (n === lit) return;
+      lit = n;
+      sq.forEach((el, i) => el.classList.toggle("on", i < n));
+      count.textContent = String(Math.max(1, n));
+      const shown = cards.filter((c) => +c.dataset.at <= Math.max(1, n));
+      cards.forEach((c) => {
+        const k = shown.indexOf(c), depth = shown.length - 1 - k;
+        c.classList.toggle("in", k > -1);
+        c.classList.toggle("top", k > -1 && depth === 0);
+        c.style.setProperty("--d", k > -1 ? depth : 0);
+      });
+    };
+    addEventListener("scroll", () => raf || (raf = requestAnimationFrame(set)), { passive: true });
+    addEventListener("resize", set);
+    set();
   }
 
   // ---- quotes: a ring of squares; quotes rotate every 7s, dots jump between them

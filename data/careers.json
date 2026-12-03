@@ -158,7 +158,52 @@
     "stat": "100",
     "stat_label": "people and growing",
     "lead": "Defining the AI front office for a $1 trillion+ industry.",
-    "body": "We're in Union Square together every day. Lunch on us, and benefits built to support the best work of your career."
+    "body": "We're in Union Square together every day. Lunch on us, and benefits built to support the best work of your career.",
+    "timeline_note": "PLACEHOLDER: dates are blank (shown as skeletons) and each moment's 'at' (which of the 100 squares it lands on) is a guess. Fill in real dates and headcounts.",
+    "timeline": [
+      {
+        "at": 1,
+        "date": "",
+        "title": "Avoca starts",
+        "text": "Tyson and Apurva set out to answer every call for the trades."
+      },
+      {
+        "at": 4,
+        "date": "",
+        "title": "Backed by Y Combinator",
+        "text": "Our first investors bet on AI for the front office."
+      },
+      {
+        "at": 12,
+        "date": "",
+        "title": "First hires join",
+        "text": "A small team ships the first version to service pros."
+      },
+      {
+        "at": 30,
+        "date": "",
+        "title": "Union Square HQ",
+        "text": "The team moves in together in New York."
+      },
+      {
+        "at": 50,
+        "date": "",
+        "title": "Santa Barbara team",
+        "text": "A second home on the West Coast."
+      },
+      {
+        "at": 75,
+        "date": "",
+        "title": "$125M raised",
+        "text": "To help service pros get more from every opportunity."
+      },
+      {
+        "at": 100,
+        "date": "",
+        "title": "100 people and growing",
+        "text": "And still hiring. Your square is next."
+      }
+    ]
   },
   "quotes": [
     {
