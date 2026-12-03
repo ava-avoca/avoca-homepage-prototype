@@ -951,7 +951,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
       </div>
     </section>
     <section class="cr-team" aria-label="{_e(_tm["title"])}">
-      <div class="cr-team-copy"><h2>{_e(_tm["title"])}</h2><p>{_e(_tm["map_note"])}</p>{_btn(_tm["cta"], "#open-roles", "blue")}</div>
+      <div class="cr-team-copy"><h2>{_e(_tm["title"])}</h2><p>{_e(_tm["map_note"])}</p>{_btn(_tm["cta"], "customers.html", "blue")}</div>
       <div class="cr-map" id="crMap" data-photos="{",".join(_tm["photos"])}" style="--ar:{_map["aspect"]}">
         <svg class="cr-map-land" aria-hidden="true" viewBox="0 0 1000 {round(1000 / _map["aspect"], 2)}" preserveAspectRatio="none"></svg>
         <span class="cr-map-tag" style="left:{_map["offices"]["nyc"][0] * 100}%;top:{_map["offices"]["nyc"][1] * 100}%" data-side="right">{_e(_tm["offices"][0])}</span>

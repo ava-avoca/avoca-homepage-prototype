@@ -1,11 +1,11 @@
 {
   "hero": {
     "title_top": [
-      "Help the"
+      "Building for"
     ],
     "title_bottom": [
-      "trades",
-      "win"
+      "the people who",
+      "keep homes running"
     ],
     "lede": "We build AI tools for the service pros running a $1 trillion+ industry.",
     "cta": "View open roles",
@@ -120,8 +120,8 @@
     ]
   },
   "team": {
-    "title": "Meet the Avoca team",
-    "cta": "Join them",
+    "title": "The pros we work for",
+    "cta": "Read their stories",
     "photos": [
       "photo-01",
       "photo-02",
@@ -142,7 +142,7 @@
       "photo-17",
       "photo-18"
     ],
-    "map_note": "Our team works from New York and Santa Barbara, for customers across the country.",
+    "map_note": "Plumbers, HVAC techs, electricians and pest pros across the country run their front office on Avoca. Hover a pin to meet a few.",
     "offices": [
       "New York HQ",
       "Santa Barbara"
