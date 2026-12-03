@@ -1,12 +1,11 @@
 {
   "hero": {
     "title_dark": [
-      "Avoca",
-      "Careers"
+      "Avoca"
     ],
     "title_blue": [
-      "Come build",
-      "with us"
+      "Build the",
+      "future"
     ],
     "lede": "We build AI tools for the service pros running a $1 trillion+ industry.",
     "cta": "View open roles",
