@@ -7,7 +7,11 @@
 .si-stat[data-status="built"] b { color: var(--blue); }
 .si-stat[data-status="template"] b { color: var(--earth-rust); }
 
-.si-body { padding: 48px 0 120px; }
+/* same frame as the legal documents: contents rail on the left, the list in the middle */
+.si-page .lg-layout { grid-template-columns: 220px minmax(0, 1fr); gap: 56px; }
+.si-page .lg-toc span { color: var(--text-faint); }
+.si-toc-h2 { margin-top: 28px !important; }
+.si-group { scroll-margin-top: 80px; }
 .si-bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; background: var(--cream); border-bottom: 1px solid var(--navy); }
 .si-filters { display: flex; flex-wrap: wrap; gap: 6px; }
 .si-f { all: unset; cursor: pointer; padding: 9px 14px; font: 500 14px/1 var(--font-sans); color: var(--navy); border: 1px solid var(--rule); background: var(--cream-2); transition: border-color .2s, background-color .2s, color .2s; }
@@ -18,7 +22,7 @@
 .si-search input::placeholder { color: var(--text-faint); }
 .si-search input:focus { border-color: var(--navy); }
 
-.si-part { display: flex; align-items: baseline; gap: 12px; margin: 64px 0 0; font-family: var(--font-display); font-weight: 400; font-size: 40px; line-height: .95; text-transform: uppercase; }
+.si-part { display: flex; align-items: baseline; gap: 12px; margin: 56px 0 0; font-family: var(--font-display); font-weight: 400; font-size: 40px; line-height: .95; text-transform: uppercase; }
 .si-part span, .si-count { font-family: var(--font-sans); font-weight: 500; font-size: 14px; color: var(--text-faint); }
 .si-group { margin-top: 40px; }
 .si-gh { display: flex; align-items: baseline; gap: 10px; padding-bottom: 12px; }

@@ -105,7 +105,7 @@ def doc_page(slug, title_html, sub_html, toc, body_html, contact_html, meta_titl
         {toc_html}
         <div class="lg-main">
           <div class="lg-body">{body_html}</div>
-          {contact}
+          {contact.replace('class="lg-contact"', 'class="lg-contact" id="contact"', 1) if contact else ""}
           {others(slug)}
         </div>
       </div>
@@ -120,9 +120,9 @@ for slug, d in docs.items():
     open(f"legal/{slug}.html", "w").write(out)
 
 # subject rights: DataSubject request form embed (auto-resizes via postMessage, handled in legal.js)
-iframe = '<div class="lg-dsar-wrap"><iframe class="lg-dsar" title="Data subject rights request" src="https://my.datasubject.com/Lv65TThgA6/68582" width="100%" height="0" loading="lazy"></iframe></div>'
+iframe = '<div class="lg-dsar-wrap" id="request"><iframe class="lg-dsar" title="Data subject rights request" src="https://my.datasubject.com/Lv65TThgA6/68582" width="100%" height="0" loading="lazy"></iframe></div>'
 contact = '<p><strong>Contact:</strong> <a href="mailto:privacy@avoca.ai">privacy@avoca.ai</a> | 55 5th Ave Floor 17, New York, NY 10003</p>'
-open("legal/subject-rights.html", "w").write(doc_page("subject-rights", "Avoca, Subject Rights", "Request your data from Avoca.", [], iframe, contact,
+open("legal/subject-rights.html", "w").write(doc_page("subject-rights", "Avoca, Subject Rights", "Request your data from Avoca.", [{"id": "request", "label": "Request form"}, {"id": "contact", "label": "Contact"}], iframe, contact,
     "Subject Rights | Avoca", "Avoca, Inc. Subject Rights: request your data from Avoca."))
 
 # ---------- utility pages ----------
@@ -285,6 +285,12 @@ total = len(allrows) + mx_count
 stat = lambda n, l, s="": f'<div class="si-stat"{f" data-status={chr(34)}{s}{chr(34)}" if s else ""}><b>{n}</b><span>{l}</span></div>'
 filters = "".join(f'<button type="button" class="si-f{" on" if k == "all" else ""}" data-f="{k}">{l}</button>' for k, l in (("all", "All"), ("built", "Built"), ("template", "Template only"), ("todo", "Not built")))
 import datetime as _dt
+def _toc_li(k, n): return f'<li><a href="#g-{re.sub(r"[^a-z]+", "-", k.lower()).strip("-")}">{html.escape(k)} <span>{n}</span></a></li>'
+si_toc = ('<aside class="lg-toc"><p class="lg-toc-h">On the sitemap</p><nav aria-label="Sitemap sections"><ul>'
+          + "".join(_toc_li(k, len(groups[k])) for k in ("Core pages", "Products", "Industries")) + _toc_li("Product × industry", mx_count)
+          + "".join(_toc_li(k, len(groups[k])) for k in ("Customers", "Blog", "Changelog", "Integrations"))
+          + '</ul></nav><p class="lg-toc-h si-toc-h2">Off the sitemap</p><nav aria-label="Off-sitemap sections"><ul>'
+          + "".join(_toc_li(k, len(groups[k])) for k in ("Legal", "Utility", "Campaign")) + "</ul></nav></aside>")
 snap = _dt.date.fromisoformat(SI["snapshot"]).strftime("%b %-d, %Y")
 body = f'''
   <main class="legal-page si-page">
@@ -296,9 +302,11 @@ body = f'''
         <div class="si-stats">{stat(total, "Pages")}{stat(tally["built"], "Built", "built")}{stat(tally["template"], "Template only", "template")}{stat(tally["todo"], "Not built", "todo")}</div>
       </div>
     </section>
-    <section class="si-body bp" data-frame="on">
+    <section class="lg-doc si-body bp" data-frame="on">
       {FRAME}
-      <div class="cms-wrap">
+      <div class="cms-wrap lg-layout">
+        {si_toc}
+        <div class="lg-main">
         <div class="si-bar"><div class="si-filters" role="group" aria-label="Filter by status">{filters}</div>
           <label class="si-search"><input type="search" placeholder="Search pages" aria-label="Search pages" autocomplete="off"></label></div>
         <h2 class="si-part">On the sitemap <span>{len(SI["sitemap"])}</span></h2>
@@ -308,6 +316,7 @@ body = f'''
         <h2 class="si-part">Off the sitemap, still needed <span>{len(off_rows)}</span></h2>
         {"".join(group(k, groups[k]) for k in ("Legal", "Utility", "Campaign"))}
         <p class="si-empty" hidden>No pages match.</p>
+        </div>
       </div>
     </section>
   </main>
