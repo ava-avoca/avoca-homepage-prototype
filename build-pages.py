@@ -933,13 +933,9 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
 {_backers}    <div class="cr-stack">
 {_panel(_cr["who"])}{_panel(_cr["how"], flip=True)}    </div>
     <section class="cr-values" aria-label="{_e(_vv["heading"])}">
-      <header class="cr-values-head">
-        <h2 class="cr-h2">{_e(_vv["heading"])}</h2>
-        <div><p>{_e(_vv["body"])}</p>{_btn(_vv["cta"], "#open-roles", "navy")}</div>
-      </header>
       <div class="cr-vstage">
         <div id="crValuesRings" data-values="{_vdata}"></div>
-        <aside class="rg-list rg-points cr-vlist" aria-label="Values">{_vlist}</aside>
+        <aside class="rg-list rg-points cr-vlist" aria-labelledby="crValuesTitle"><h2 class="cr-vlist-title" id="crValuesTitle">{_e(_vv["heading"])}</h2>{_vlist}</aside>
       </div>
     </section>
     <section class="cr-team" aria-label="{_e(_tm["title"])}">
