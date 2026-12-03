@@ -55,7 +55,7 @@
         <div class="bl-side">
           ${side.map((p) => `<a class="bl-side-item" href="${url(p)}">
             <span class="bl-side-img"><img loading="lazy" src="${img(p.thumb, 640)}" alt=""></span>
-            <span class="bl-side-txt"><b>${esc(p.title)}</b>${meta(p)}</span>
+            <span class="bl-side-txt"><b>${esc(p.title)}</b></span>
           </a>`).join("")}
         </div>
       </div>`;

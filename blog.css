@@ -196,7 +196,7 @@ main .bl-head h1 { font-size: clamp(36px, 3.2vw, 52px); }
 
 /* lead story v3: copy sits inside the image, bottom-left, over a black scrim (no navy washes on footage);
    the image fills the row so it matches the two-post stack beside it */
-.bl-lead { position: relative; display: block; overflow: hidden; background: var(--navy); min-height: 520px; }
+.bl-lead { position: relative; display: block; overflow: hidden; background: var(--navy); min-height: 440px; }
 .bl-lead-img { position: absolute; inset: 0; aspect-ratio: auto; }
 .bl-lead::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.45) 38%, rgba(0,0,0,0) 66%); pointer-events: none; }
 .bl-lead-txt { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 40px; color: var(--cream); row-gap: 14px; }
