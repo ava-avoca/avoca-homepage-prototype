@@ -45,7 +45,7 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-num { margin: 0 0 16px; font: 600 1rem/1 var(--sans); color: var(--blue); }
 .cr-h2 { margin: 0 0 48px; font: 400 7.5rem/.78 var(--display); text-transform: uppercase; color: var(--ink); }
 .cr-split-copy { max-width: 30rem; }
-.cr-split-copy h3 { margin: 0 0 24px; padding-bottom: 24px; border-bottom: 1px solid var(--ink); font: 600 2rem/1.15 var(--sans); color: var(--blue); text-wrap: balance; }
+.cr-split-copy h3 { margin: 0 0 24px; padding-bottom: 24px; border-bottom: 1px solid var(--ink); font: 600 1.5rem/1.2 var(--sans); color: var(--blue); text-wrap: balance; }
 .cr-split-copy p { margin: 0; font: 500 1.25rem/1.45 var(--sans); }
 .cr-split-copy p + p { margin-top: 16px; }
 .cr-split-grid { display: grid; grid-template-columns: 46.8vw 1fr; column-gap: 3vw; align-items: start; }
@@ -188,7 +188,7 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-benefits { padding: 64px 0; }
   .cr-h2, .cr-panel .cr-h2 { font-size: 4rem; margin-bottom: 32px; }
   .cr-split-grid { grid-template-columns: 1fr; row-gap: 32px; }
-  .cr-split-copy h3 { font-size: 1.5rem; }
+  .cr-split-copy h3 { font-size: 1.25rem; }
   .cr-split-copy p { font-size: 1.125rem; }
   .cr-backers { padding: 40px var(--pad) 64px; }
   .cr-backers-in { grid-template-columns: 1fr; row-gap: 24px; }
