@@ -455,3 +455,6 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
    at 72px too, so the space above and below the nav row is even */
 .nav.float .nav-panels { top: 72px; }
 @media (min-width: 761px) { body[data-era="new"] .nav.float .nav-panels { top: 90px; } }
+/* spotlight hover block: more room around the card's content (20px instead of 10px), and the Solutions stack spaces out to match */
+.np-spot::before, .np-spot-item::before { inset: -20px; }
+.np-spot-stack { gap: 72px; }
