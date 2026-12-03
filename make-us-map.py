@@ -41,7 +41,7 @@ def place(lon, lat):
     x, y = albers(lon, lat)
     return [round((x - x0) / W, 4), round((y1 - y) / H, 4)]
 
-json.dump({"aspect": round(W / H, 4), "dots": dots,
+json.dump({"aspect": round(W / H, 4), "dots": dots, "bounds": [x0, x1, y0, y1],
            "offices": {"nyc": place(-74.0, 40.71), "sb": place(-119.70, 34.42)}},
           open("data/careers-map.json", "w"), separators=(",", ":"))
 print(len(dots), "dots, aspect", round(W / H, 3))

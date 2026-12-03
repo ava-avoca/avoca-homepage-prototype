@@ -167,8 +167,22 @@
     const kick = () => raf || (raf = requestAnimationFrame(frame));
     frame(0);
     const sec = map.closest(".cr-team");
+    // customer hotspots: while one is open, the team squares stay small so they don't cover its card
+    let onHot = false;
+    map.querySelectorAll(".cr-hot").forEach((h) => {
+      h.addEventListener("pointerenter", () => { onHot = true; mx = my = -1e4; kick(); });
+      h.addEventListener("pointerleave", () => { onHot = false; });
+      h.querySelector(".cr-hot-pin").addEventListener("click", (e) => {
+        if (fine) return;
+        const open = !h.classList.contains("open");
+        map.querySelectorAll(".cr-hot.open").forEach((o) => o.classList.remove("open"));
+        h.classList.toggle("open", open);
+        e.stopPropagation();
+      });
+    });
+    document.addEventListener("click", (e) => { if (!e.target.closest(".cr-hot")) map.querySelectorAll(".cr-hot.open").forEach((o) => o.classList.remove("open")); });
     if (fine) {
-      sec.addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; kick(); });
+      sec.addEventListener("pointermove", (e) => { if (onHot) return; mx = e.clientX; my = e.clientY; kick(); });
       sec.addEventListener("pointerleave", () => { mx = my = -1e4; kick(); });
     } else if (!reduce) {
       seen(map, (v) => { on = v; if (v) { t0 = performance.now(); kick(); } }, "0px");
@@ -181,28 +195,6 @@
     const n = parseInt(g.dataset.n, 10) || 100;
     g.innerHTML = Array.from({ length: n }, (_, i) => `<i style="transition-delay:${reduce ? 0 : (Math.floor(i / 10) * 26 + (i % 10) * 8)}ms"></i>`).join("");
     seen(g, (v) => v && g.classList.add("is-in"));
-  }
-
-  // ---- quotes: a ring of squares; quotes rotate every 7s, dots jump between them
-  const ring = document.getElementById("crQRing");
-  if (ring) {
-    const N = 44;
-    ring.innerHTML = Array.from({ length: N }, (_, i) => {
-      const a = (i / N) * Math.PI * 2;
-      return `<i style="transform:translate(${(Math.cos(a) * 50).toFixed(2)}cqw, ${(Math.sin(a) * 50).toFixed(2)}cqw)"></i>`;
-    }).join("");
-    ring.style.containerType = "inline-size";
-    const qs = [...document.querySelectorAll(".cr-quote")];
-    const qd = [...document.querySelectorAll(".cr-qdot")];
-    let q = 0, timer = 0;
-    const go = (i) => {
-      q = (i + qs.length) % qs.length;
-      qs.forEach((el, k) => (el.hidden = k !== q));
-      qd.forEach((b, k) => b.setAttribute("aria-pressed", String(k === q)));
-    };
-    const start = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(q + 1), 7000); };
-    qd.forEach((b, k) => b.addEventListener("click", () => { go(k); start(); }));
-    seen(ring.parentElement, (v) => (v ? start() : clearInterval(timer)), "0px");
   }
 
   // ---- benefits: one row open at a time
