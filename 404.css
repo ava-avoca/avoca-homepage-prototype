@@ -34,3 +34,30 @@
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 600px) { .nf-brand { top: 20px; left: 20px; } }
 @media (prefers-reduced-motion: reduce) { .nf-home { transition: none; } }
+
+/* ---------- 404, the walk-on (404-walk.js): an illustrated yard, flat two-tone cel shading, navy linework ---------- */
+.nw-scene .nw-sky { fill: color-mix(in srgb, var(--ombre-1) 72%, var(--cream)); }
+.nw-scene .nw-cloud { fill: var(--cream); }
+.nw-scene .nw-hill-far { fill: color-mix(in srgb, var(--blue) 30%, var(--cream)); }
+.nw-scene .nw-hill { fill: #dcc6a0; }
+.nw-scene .nw-shadow { fill: color-mix(in srgb, var(--navy) 14%, var(--cream)); }
+.nw-scene .m-ink { fill: none; stroke: var(--navy); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.nw-scene .m-line { fill: none; stroke: var(--navy); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.nw-scene .m-sole { fill: none; stroke: var(--navy); stroke-width: 5; stroke-linecap: round; }
+.nw-scene .m-skin { fill: #ebbd94; } .nw-scene .m-skin-s { fill: #c98f68; }
+.nw-scene .m-shirt { fill: #fbf7ee; } .nw-scene .m-shirt-s { fill: #d8c6a4; }
+.nw-scene .m-pant { fill: #1d3a78; } .nw-scene .m-pant-s { fill: var(--navy); }
+.nw-scene .m-boot { fill: #8f6238; } .nw-scene .m-boot-s { fill: #63432a; }
+.nw-scene .m-belt { fill: #a87a4b; } .nw-scene .m-belt-s { fill: #7a5434; }
+.nw-scene .m-cap { fill: var(--blue); } .nw-scene .m-cap-s { fill: var(--ombre-3); }
+.nw-scene .m-steel { fill: #9aa6ba; } .nw-scene .m-steel-s { fill: #5f6c84; }
+.nw-scene .m-hair { fill: #4a3424; }
+/* the far arm and leg sit in shade */
+.nw-scene .is-far .m-pant { fill: var(--navy); } .nw-scene .is-far .m-pant-s { fill: #091738; }
+.nw-scene .is-far .m-skin { fill: #c98f68; } .nw-scene .is-far .m-skin-s { fill: #a8714f; }
+.nw-scene .is-far .m-shirt { fill: #d8c6a4; } .nw-scene .is-far .m-shirt-s { fill: #bba682; }
+.nw-scene .is-far .m-boot { fill: #63432a; } .nw-scene .is-far .m-boot-s { fill: #4a311e; }
+.nw-scene .b-body, .nw-scene .b-in, .nw-scene .b-line, .nw-scene .w-water { stroke-width: 2.4; }
+.nw-scene .b-handle { stroke-width: 2.6; }
+.nw-scene .b-floor { stroke-width: 2; }
+.nw-scene .w-drop { stroke-width: 2; }

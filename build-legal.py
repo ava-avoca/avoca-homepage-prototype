@@ -6,7 +6,7 @@ Legal pages live one folder down, so every relative URL from the shared chrome i
 import re, json, glob, os, html
 src = open("index.html").read()
 L = src.split("\n")
-V = "14"
+V = "15"
 
 def block(start_pat, end_pat):
     i = next(k for k, l in enumerate(L) if re.search(start_pat, l))
@@ -225,6 +225,46 @@ nf_body = f"""<body class="nf-body">
 """
 nf_head = head.replace("{TITLE}", "Page not found | Avoca").replace("{DESC}", "This page doesn't exist or has moved.").replace("{ROBOTS}", "noindex").replace("</head>", f'  <link rel="stylesheet" href="404.css?v={V}" />\n</head>')
 open("404.html", "w").write(root(nf_head + "\n" + nf_body))
+# 404, the walk-on (variant): a tradesman carries a bucket in, sets it down, it tips toward us and the 404 rises out of the spill.
+# Drawn and animated by 404-walk.js; it builds the man and reuses the bucket parts and colors from 404.css.
+nw_body = f"""<body class="nf-body">
+  <main class="nf nw">
+    <a class="nf-brand" href="index.html" aria-label="Avoca home"><span class="nf-logo-i"></span><span class="nf-logo-w"></span></a>
+    <h1 class="sr-only">Page not found</h1>
+    <svg class="nf-scene nw-scene" viewBox="0 0 1600 1000" aria-hidden="true">
+      <defs><clipPath id="nfMouth"><path id="nfMouthClip"/></clipPath><clipPath id="nwDigClip"><rect id="nwDigRect" x="-6000" y="-5000" width="14000" height="6000"/></clipPath></defs>
+      <rect id="nwSky" class="nw-sky" x="-6000" y="-5000" width="14000" height="5000"/>
+      <path id="nwClouds" class="nw-cloud"/>
+      <path id="nwHillsFar" class="nw-hill-far"/><path id="nwHills" class="nw-hill"/>
+      <path id="nwShadowMan" class="nw-shadow"/><path id="nwShadowBk" class="nw-shadow"/>
+      <path id="nwTongue" class="w-pool"/><path id="nwPool" class="w-pool"/><path id="nwRings" class="w-ring"/>
+      <g id="nwManBack"></g>
+      <g id="nfBucket">
+        <path id="bHandleB" class="b-handle"/>
+        <path id="bBody" class="b-body"/>
+        <path id="bRib" class="b-line"/>
+        <path id="bRimO" class="b-body"/>
+        <path id="bMouth" class="b-in"/>
+        <g clip-path="url(#nfMouth)">
+          <path id="bFloor" class="b-floor"/>
+          <path id="bWater" class="w-water"/>
+          <path id="bPool" class="w-water"/>
+          <path id="bRings" class="w-ring"/>
+        </g>
+        <path id="bRimI" class="b-line"/>
+      </g>
+      <path id="nfStream" class="w-pool"/>
+      <g id="nwManFront"></g>
+      <g clip-path="url(#nwDigClip)"><text id="nwD0" class="nf-4">4</text><text id="nwD1" class="nf-4">0</text><text id="nwD2" class="nf-4">4</text></g>
+      <path id="nfDrops" class="w-drop"/>
+    </svg>
+    <a class="nf-home" href="index.html">Back home<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+  </main>
+  <script src="404-walk.js?v={V}"></script>
+</body>
+</html>
+"""
+open("404-walk.html", "w").write(root(nf_head + "\n" + nw_body))
 print("built", len(docs) + 1, "legal pages + thank-you, success, unqualified, raffle-success, password, error, 404")
 
 # ---------- site index: every page on avoca.ai's sitemap (data/site-index.json) and its state in this prototype ----------

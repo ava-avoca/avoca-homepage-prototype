@@ -6,11 +6,16 @@
   if (doc) {
     const top = doc.querySelector(".bp-top"), stick = doc.querySelector(".cs-stick"), rule = doc.querySelector(".cs-rule"), art = doc.querySelector(".lg-body");
     const align = () => {
-      stick.style.marginTop = "0px"; top.style.height = ""; rule.style.marginTop = "";
+      const head = doc.querySelector(".bp-head");
+      stick.style.marginTop = "0px"; top.style.height = ""; rule.style.marginTop = ""; head.style.paddingTop = "";
       if (matchMedia("(max-width: 900px)").matches) return;
-      // the directory can run taller than the title: push the divider down so it never cuts through the list
+      // the rail can run taller than the title: push the divider down so it never cuts through it. With no
+      // description under the title, the title rides down with it and sits on the divider (bottom-aligned)
       const need = top.querySelector(".bp-facts").getBoundingClientRect().bottom + 56 - rule.getBoundingClientRect().top;
-      if (need > 0) rule.style.marginTop = parseFloat(getComputedStyle(rule).marginTop) + need + "px";
+      if (need > 0) {
+        if (head.querySelector(".bp-dek")) rule.style.marginTop = parseFloat(getComputedStyle(rule).marginTop) + need + "px";
+        else head.style.paddingTop = need + "px";
+      }
       top.style.height = Math.max(top.offsetHeight, rule.getBoundingClientRect().top - top.getBoundingClientRect().top - 40) + "px";
       stick.style.marginTop = Math.max(0, art.getBoundingClientRect().top - stick.getBoundingClientRect().top) + "px";
     };
