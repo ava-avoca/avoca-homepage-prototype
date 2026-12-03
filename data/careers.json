@@ -200,35 +200,30 @@
           {
             "title": "Medical",
             "text": "Four Cigna plans, including one that costs you $0 a paycheck. No referrals needed.",
-            "tags": [
-              "4 plans",
-              "$0 option",
-              "No referrals"
-            ]
+            "tag": {
+              "text": "$0 option",
+              "icon": "dollar"
+            }
           },
           {
             "title": "Dental & vision",
             "text": "100% paid for you, 80% for your family.",
-            "tags": [
-              "100% for you",
-              "80% for family"
-            ]
+            "tag": {
+              "text": "100% paid for you",
+              "icon": "check"
+            }
           },
           {
             "title": "Fertility",
             "text": "IVF covered, with no lifetime limit, on our Buy Up plan.",
-            "tags": [
-              "IVF",
-              "No lifetime limit"
-            ]
+            "tag": {
+              "text": "No lifetime limit",
+              "icon": "infinity"
+            }
           },
           {
             "title": "Disability & life",
-            "text": "Short- and long-term disability fully paid. Optional life insurance up to $500K.",
-            "tags": [
-              "Disability paid",
-              "Life up to $500K"
-            ]
+            "text": "Short- and long-term disability fully paid. Optional life insurance up to $500K."
           }
         ]
       },
@@ -239,26 +234,18 @@
           {
             "title": "401(k)",
             "text": "Pre-tax or Roth, with no waiting period.",
-            "tags": [
-              "Pre-tax or Roth",
-              "Day one"
-            ]
+            "tag": {
+              "text": "Day one",
+              "icon": "calendar"
+            }
           },
           {
             "title": "Equity",
-            "text": "Every full-time employee gets meaningful equity.",
-            "tags": [
-              "Every full-timer"
-            ]
+            "text": "Every full-time employee gets meaningful equity."
           },
           {
             "title": "Pre-tax accounts",
-            "text": "HSA, healthcare FSA, and dependent care FSA (up to $7,500 a household).",
-            "tags": [
-              "HSA",
-              "FSA",
-              "Dependent care"
-            ]
+            "text": "HSA, healthcare FSA, and dependent care FSA (up to $7,500 a household)."
           }
         ]
       },
@@ -268,28 +255,19 @@
         "items": [
           {
             "title": "Flexible PTO",
-            "text": "Vacation, sick and personal days, planned with your manager.",
-            "tags": [
-              "Vacation",
-              "Sick",
-              "Personal"
-            ]
+            "text": "Vacation, sick and personal days, planned with your manager."
           },
           {
             "title": "12 company holidays",
-            "text": "Including Juneteenth, the Friday after Thanksgiving, Christmas Eve and New Year's Eve.",
-            "tags": [
-              "12 days"
-            ]
+            "text": "Including Juneteenth, the Friday after Thanksgiving, Christmas Eve and New Year's Eve."
           },
           {
             "title": "Parental leave",
             "text": "8 weeks at full pay for every new parent (birth, adoption or foster), plus 6–8 weeks of fully paid recovery for birthing parents.",
-            "tags": [
-              "8 weeks",
-              "Full pay",
-              "Birth, adoption, foster"
-            ]
+            "tag": {
+              "text": "Full pay",
+              "icon": "check"
+            }
           }
         ]
       },
@@ -299,28 +277,23 @@
         "items": [
           {
             "title": "Meals",
-            "text": "Free lunch every office day, and up to $30 for dinner after 6:30 PM.",
-            "tags": [
-              "Free lunch",
-              "$30 dinner"
-            ]
+            "text": "Free lunch every office day, and up to $30 for dinner after 6:30 PM."
           },
           {
             "title": "Wellness",
             "text": "Up to $100 a month for the gym, classes or a massage, starting day one.",
-            "tags": [
-              "$100 a month",
-              "Day one"
-            ]
+            "tag": {
+              "text": "Day one",
+              "icon": "calendar"
+            }
           },
           {
             "title": "Support",
             "text": "Free, confidential 24/7 help for you and your household, including counseling sessions.",
-            "tags": [
-              "24/7",
-              "Confidential",
-              "Counseling"
-            ]
+            "tag": {
+              "text": "24/7",
+              "icon": "clock"
+            }
           }
         ]
       },
@@ -330,24 +303,15 @@
         "items": [
           {
             "title": "Top-tier tools",
-            "text": "Every tool you need, fully covered.",
-            "tags": [
-              "Fully covered"
-            ]
+            "text": "Every tool you need, fully covered."
           },
           {
             "title": "Desk setup",
-            "text": "$150 to set up your workspace when you join.",
-            "tags": [
-              "$150"
-            ]
+            "text": "$150 to set up your workspace when you join."
           },
           {
             "title": "In-office culture",
-            "text": "In the office together every day.",
-            "tags": [
-              "In person"
-            ]
+            "text": "In the office together every day."
           }
         ]
       },
@@ -357,20 +321,15 @@
         "items": [
           {
             "title": "Pre-tax commuting",
-            "text": "Pay for transit and parking pre-tax, up to $350 a month.",
-            "tags": [
-              "Transit",
-              "Parking",
-              "Up to $350 a month"
-            ]
+            "text": "Pay for transit and parking pre-tax, up to $350 a month."
           },
           {
             "title": "Late-night rides",
             "text": "Working past 9 PM? Your Uber home is on us.",
-            "tags": [
-              "After 9 PM",
-              "On us"
-            ]
+            "tag": {
+              "text": "On us",
+              "icon": "check"
+            }
           }
         ]
       }
