@@ -25,8 +25,8 @@
     ],
     "photos_strip": [
       {
-        "src": "assets/about/photo-05.avif",
-        "pos": "50% 50%"
+        "src": "assets/about/photo-09.avif",
+        "pos": "50% 30%"
       },
       {
         "src": "assets/about/photo-07.avif",
@@ -47,8 +47,8 @@
     "title": "Who we are",
     "lead": "We're building Avoca to help home service pros win every job and grow on their own terms.",
     "body": "Our founders, Tyson and Apurva, grew up answering phones for their moms' businesses. They learned early that for small businesses, a missed call is a lost job.",
-    "img": "assets/about/founders.avif",
-    "alt": "Avoca founders Tyson Chen and Apurva Shrivastava"
+    "img": "assets/about/photo-05.avif",
+    "alt": "The Avoca team together in the office"
   },
   "backers": {
     "title": "Who's backing us",

@@ -25,6 +25,19 @@
   addEventListener("resize", align);
   document.fonts && document.fonts.ready.then(align);
 
+  // ---- hero title intro (GSAP SplitText): each word rises out of its own mask, staggered
+  const title = document.querySelector(".cr-title");
+  if (title && window.gsap && window.SplitText && !reduce) {
+    gsap.registerPlugin(SplitText);
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+      const split = SplitText.create(title, { type: "words", wordsClass: "cr-w", mask: "words", aria: "auto" });
+      gsap.set(split.words, { yPercent: 115 });
+      document.documentElement.classList.remove("cr-intro");
+      gsap.to(split.words, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: 0.09, delay: 0.15,
+        onComplete: () => split.revert() });
+    });
+  } else document.documentElement.classList.remove("cr-intro");
+
   // ---- 01/02 panels: each sticks; as the next slides over it, it dims and eases back slightly
   const panels = [...document.querySelectorAll(".cr-stack .cr-panel")];
   if (panels.length > 1 && !reduce) {

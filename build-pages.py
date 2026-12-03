@@ -905,7 +905,7 @@ _depts = {}
 for r in _roles: _depts.setdefault(r["department"], []).append(r)
 _rl = _cr["roles"]
 _rolelist = "".join(f"""<div class="cr-dept"><h3>{_e(d)} <span>{len(rs)}</span></h3><ul>{"".join(f'<li><a href="{_e(r["url"])}" target="_blank" rel="noopener"><span class="cr-role-t">{_e(r["title"])}</span><span class="cr-role-l">{_e(r["location"])}</span>{_ARR}</a></li>' for r in rs)}</ul></div>""" for d, rs in _depts.items()) or f'<p class="cr-empty">{_e(_rl["empty"])}</p>'
-crhead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n</head>')
+crhead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("cr-intro");setTimeout(function(){document.documentElement.classList.remove("cr-intro")},2500)}</script>\n</head>')
 careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<body class="cms">', '<body class="cms cr-body">') + f"""
   <main class="cr-page">
     <section class="cr-hero" aria-label="Careers">
@@ -971,6 +971,8 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
 {{footer}}
   <script src="btn.js?v=1"></script>
   <script src="nav.js?v=1794969011"></script>
+  <script src="assets/vendor/gsap.min.js?v={{V}}"></script>
+  <script src="assets/vendor/SplitText.min.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
   <script src="mobile.js?v=36"></script>

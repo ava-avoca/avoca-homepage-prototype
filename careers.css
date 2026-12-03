@@ -15,6 +15,10 @@ html:has(.cr-body) { scroll-behavior: smooth; }
 .cr-title { position: relative; z-index: 2; margin: 0; align-self: end; font-family: var(--display); font-weight: 400; text-transform: uppercase;
   font-size: 11vw; line-height: .796; letter-spacing: -.005em; white-space: nowrap; color: var(--ink); }
 .cr-title .cr-top { color: var(--blue); }
+/* intro: hidden until GSAP splits the words (the head script lifts this after 2.5s if GSAP never runs) */
+html.cr-intro .cr-title { visibility: hidden; }
+/* word masks: pad past the tight line box so caps aren't clipped at rest */
+.cr-title [class$="-mask"] { padding: .1em .04em .02em; margin: -.1em -.04em -.02em; }
 .cr-lede { position: relative; z-index: 2; display: grid; justify-items: start; gap: 32px; }
 .cr-lede p { margin: 0; max-width: 30ch; font-family: var(--sans); font-weight: 500; font-size: clamp(1.125rem, 1.6vw, 1.75rem); line-height: 1.25; letter-spacing: -.01em; }
 .cr-strip { position: relative; height: 64.44svh; }
@@ -54,7 +58,7 @@ html:has(.cr-body) { scroll-behavior: smooth; }
 .cr-panel-copy { display: flex; flex-direction: column; justify-content: center; padding: 72px var(--nav-r, var(--pad)) 64px 5vw; }
 .cr-flip .cr-panel-img { order: 2; }
 .cr-flip .cr-panel-copy { padding: 72px 5vw 64px var(--nav-l, var(--pad)); }
-.cr-panel .cr-h2 { font-size: clamp(5rem, 9vw, 10rem); }
+.cr-panel .cr-h2 { font-size: clamp(4rem, 7vw, 8.5rem); white-space: nowrap; }
 .cr-join { padding: 120px 0; }
 
 /* ---------- Values (dark) ---------- */
