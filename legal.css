@@ -31,7 +31,7 @@
 .lg-body li { margin-bottom: 6px; }
 .lg-body li::marker { color: var(--text-faint); }
 .lg-body h2, .lg-body h3 { margin: 28px 0 8px; font-weight: 600; letter-spacing: -.01em; color: var(--navy); }
-.lg-body h2 { font-size: 22px; } .lg-body h3 { font-size: 18px; }
+.lg-body h2 { font-size: 26px; } .lg-body h3 { font-size: 22px; }
 .lg-body [id] { scroll-margin-top: 32px; }
 
 /* numbered sections (1.) and subsections (1.1.) */
@@ -49,7 +49,7 @@
 .lg-body ol.legal__subsections ol.legal__subsections > li::before { content: "(" counter(lg-sub2, lower-alpha) ")"; }
 .lg-body .legal__all-caps { text-transform: uppercase; font-weight: 600; color: var(--navy); }
 .lg-body .legal__schedule { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--rule); }
-.lg-body .legal__schedule-title { margin: 0 0 8px; font-size: 22px; font-weight: 600; text-align: center; color: var(--navy); }
+.lg-body .legal__schedule-title { margin: 0 0 8px; font-size: 26px; font-weight: 600; text-align: center; color: var(--navy); }
 .lg-body table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
 .lg-body th, .lg-body td { border: 1px solid var(--rule); padding: 10px 14px; text-align: left; vertical-align: top; line-height: 1.55; }
 .lg-body th { background: var(--cream-2); font-weight: 600; color: var(--navy); }
@@ -189,5 +189,5 @@ html.scroll-ready:has(body.legal-body) { scroll-behavior: smooth; }
 @media (max-width: 900px) { .legal-page .cms-wrap { width: calc(100% - 48px); } }
 
 /* heading steps: section titles clearly above body (16px) */
-.lg-body h3 { font-size: 20px; }
+.lg-body h3 { font-size: 22px; } /* ≥1.25× the 17px body */
 .lg-others h2 { font-size: 22px; font-weight: 600; letter-spacing: -.01em; text-transform: none; color: var(--navy); }
