@@ -989,6 +989,11 @@ print("built careers.html")
 # featured story (full-bleed photo, white quote card) -> rollout (numbered rows) -> under the hood -> FAQ -> closing CTA.
 _sg = _json.load(open("data/segments.json"))["pages"]
 _SG_TONES = ["b1", "b2", "b3", "b4"]
+# hero photo band under the title: seven slots in vw (left, top, width, height), desktop then mobile (None = hidden), parallax flag.
+# Same slot format and parallax as the about page's strip (_cr_photos + careers.js).
+_SG_STRIP = [((-6, 3, 22, 26), (-18, 2, 58, 44), 1), ((19, 0, 16, 20), None, 0), ((38, 9, 26, 30), (46, 12, 62, 46), 1),
+             ((67, 1, 15, 19), None, 0), ((85, 7, 22, 28), (54, 66, 52, 40), 1), ((8, 33, 18, 22), (4, 58, 44, 34), 0),
+             ((69, 27, 14, 18), None, 1)]
 def _sgbtn(label, href, tone="navy"):
     return f'<a class="btn" data-variant="shift" data-tone="{tone}" href="{href}"><span class="btn-label">{_e(label)}</span></a>'
 def _sgproof(p):
@@ -1033,16 +1038,13 @@ for P in _sg:
     pg = sghead.replace("{TITLE}", f'{_e(P["seo_title"])} | Avoca') + "\n" + top.replace('<body class="cms">', f'<body class="cms cr-body sg-body" data-seg="{P["slug"]}">') + f"""
   <main class="cr-page sg-page">
     <section class="cr-hero sg-hero" aria-labelledby="sgTitle">
-      <div class="cr-hero-in">
-        <div class="cr-cluster" aria-hidden="true">
-          {_cr_photos(_CR_TOP, photos[:3], True)}
-        </div>
+      <div class="sg-hero-in">
         <nav class="sg-seg" aria-label="Avoca for teams of every size">{seg}</nav>
         <h1 class="cr-title sg-title" id="sgTitle">{title}</h1>
         <div class="cr-lede sg-lede"><p><b>{_e(H["eyebrow"])}.</b> {_e(H["sub"])}</p><div class="sg-ctas">{_sgbtn(H["cta"]["label"], cta1)}{_sgbtn(H["cta2"]["label"], H["cta2"]["href"], "cream")}</div></div>
       </div>
-      <div class="cr-strip" aria-hidden="true">
-          {_cr_photos(_CR_STRIP, photos[3:7], False)}
+      <div class="cr-strip sg-strip" aria-hidden="true">
+          {_cr_photos(_SG_STRIP, photos, True)}
       </div>
     </section>
     <section class="cr-backers sg-logos" aria-labelledby="sgLogos">
@@ -1120,7 +1122,7 @@ for P in _sg:
 # -> numbers -> partner quote (full-bleed photo, white card) -> who we partner with (photo grid) -> closing CTA.
 _pt = _json.load(open("data/partners.json"))
 _PH = _pt["hero"]
-_ptstrip = "".join(f'<div class="sg-ph sg-ph-{k}"><div class="sg-ph-in" data-par="{(.06, .12, .03)[k]}"><img src="{ph["src"]}" alt="" style="object-position:{ph["pos"]}" loading="{"eager" if k < 2 else "lazy"}" decoding="async"></div></div>' for k, ph in enumerate(_PH["photos"][:3]))
+_ptstrip = _cr_photos(_SG_STRIP, _PH["photos"], True)  # the segment heroes' photo band (about page slots + parallax)
 _ptlogos = "".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy"></li>' for l in _pt["logos"]["items"])
 _ptwhy = "".join(f'<li><span class="sg-num">{i + 1:02d}</span><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></li>' for i, it in enumerate(_pt["why"]["items"]))
 def _pt_cta(c):
@@ -1147,12 +1149,14 @@ pthead = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="
 pthead = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(_pt["meta"])}"', pthead)
 partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" + top.replace('<body class="cms">', '<body class="cms cr-body sg-body pt-body">') + f"""
   <main class="cr-page sg-page pt-page">
-    <section class="sg-hero" aria-labelledby="ptTitle">
+    <section class="cr-hero sg-hero" aria-labelledby="ptTitle">
       <div class="sg-hero-in">
         <h1 class="cr-title sg-title" id="ptTitle"><span class="sg-hi">{_e(_PH["title_top"])}</span><br>{_e(_PH["title_bottom"])}</h1>
         <div class="cr-lede sg-lede"><p><b>{_e(_PH["eyebrow"])}.</b> {_e(_PH["sub"])}</p><div class="sg-ctas">{_sgbtn(_PH["cta"]["label"], _PH["cta"]["href"])}{_sgbtn(_PH["cta2"]["label"], _PH["cta2"]["href"], "cream")}</div></div>
       </div>
-      <div class="sg-strip" aria-hidden="true">{_ptstrip}</div>
+      <div class="cr-strip sg-strip" aria-hidden="true">
+          {_ptstrip}
+      </div>
     </section>
     <section class="cr-backers sg-logos" aria-labelledby="ptLogos">
       <div class="cr-backers-in">
@@ -1201,6 +1205,7 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
+  <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
   <script src="partners.js?v={{V}}"></script>
   <script src="sky.js?v=1"></script>

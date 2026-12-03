@@ -1,0 +1,17 @@
+// Become a Partner: the Strategic and Alliance buttons open the partner application (Google Form) in a dialog, as on the
+// live page. segments.js handles the rest (edges, photo parallax, tier rows).
+(() => {
+  const dlg = document.getElementById("ptModal");
+  if (!dlg) return;
+  const frame = dlg.querySelector("iframe");
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-form]");
+    if (b) {
+      if (!dlg.showModal) return window.open(b.dataset.form.replace("embedded=true&", ""), "_blank", "noopener");
+      if (frame.src !== b.dataset.form) frame.src = b.dataset.form;
+      dlg.showModal();
+      return;
+    }
+    if (e.target.closest("[data-close]") || e.target === dlg) dlg.close(); // the close button, or a click on the backdrop
+  });
+})();
