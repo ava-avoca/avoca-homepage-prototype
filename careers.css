@@ -9,7 +9,7 @@ html:has(.cr-body) { scroll-behavior: smooth; }
 .cr-hero { position: relative; overflow: clip; }
 .cr-hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 150px; z-index: 1; pointer-events: none;
   background: linear-gradient(to bottom, var(--cream-2, #f8f6f2), transparent); }
-.cr-hero-in { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: end; column-gap: var(--pad);
+.cr-hero-in { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; column-gap: var(--pad);
   min-height: calc(100svh - 112px); padding: 40px var(--nav-r, var(--pad)) 70px 40px; }
 .cr-cluster { position: absolute; top: 50%; left: 0; width: 100%; aspect-ratio: 1440 / 820; transform: translateY(-50%); }
 .cr-title { position: relative; z-index: 2; margin: 0; align-self: end; font-family: var(--display); font-weight: 400; text-transform: uppercase;
@@ -19,7 +19,8 @@ html:has(.cr-body) { scroll-behavior: smooth; }
 html.cr-intro .cr-title { visibility: hidden; }
 /* word masks: pad past the tight line box so caps aren't clipped at rest */
 .cr-title [class$="-mask"] { padding: .1em .04em .02em; margin: -.1em -.04em -.02em; }
-.cr-lede { position: relative; z-index: 2; display: grid; justify-items: start; gap: 32px; }
+.cr-title { grid-column: 1 / span 8; }
+.cr-lede { grid-column: 9 / -1; position: relative; z-index: 2; display: grid; justify-items: start; gap: 32px; }
 .cr-lede p { margin: 0; max-width: 30ch; font-family: var(--sans); font-weight: 500; font-size: clamp(1.125rem, 1.6vw, 1.75rem); line-height: 1.25; letter-spacing: -.01em; }
 .cr-strip { position: relative; height: 64.44svh; }
 
@@ -180,6 +181,7 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-wrap { padding: 0 var(--pad); }
   .cr-ph { left: var(--ml); top: var(--mt); width: var(--mw); height: var(--mh); }
   .cr-dt { display: none; }
+  .cr-hero-in > .cr-title, .cr-hero-in > .cr-lede { grid-column: 1 / -1; }
   .cr-hero-in { grid-template-columns: 1fr; row-gap: 36px; min-height: auto; padding-top: 0; padding-bottom: 40px; padding-left: var(--nav-l, var(--pad)); }
   .cr-cluster { position: relative; top: 0; transform: none; aspect-ratio: 402 / 250; margin: 0 calc(-1 * var(--pad)); width: auto; }
   .cr-title { font-size: 12.4vw; white-space: normal; }
