@@ -10,33 +10,33 @@
     "cta": "View open roles",
     "photos_top": [
       {
-        "src": "assets/placeholders/unsplash-1433086966358-54859d0ed716.jpg",
-        "pos": "50% 40%"
-      },
-      {
-        "src": "assets/placeholders/unsplash-1441974231531-c6227db76b6e.jpg",
+        "src": "assets/placeholders/unsplash-1736018545810-3de4c7ec25fa.jpg",
         "pos": "50% 50%"
       },
       {
-        "src": "assets/placeholders/unsplash-1426604966848-d7adac402bff.jpg",
-        "pos": "60% 50%"
+        "src": "assets/placeholders/unsplash-1768407683383-10485f1851da.jpg",
+        "pos": "50% 50%"
+      },
+      {
+        "src": "assets/placeholders/unsplash-1794204761992-70c23b3b1fc1.jpg",
+        "pos": "50% 50%"
       }
     ],
     "photos_strip": [
       {
-        "src": "assets/placeholders/unsplash-1469474968028-56623f02e42e.jpg",
+        "src": "assets/placeholders/unsplash-1790378338489-8d3b1d99751c.jpg",
         "pos": "50% 50%"
       },
       {
-        "src": "assets/placeholders/unsplash-1470071459604-3b5ec3a7fe05.jpg",
+        "src": "assets/placeholders/unsplash-1784050982988-0c114c9dd6ac.jpg",
         "pos": "50% 50%"
       },
       {
-        "src": "assets/placeholders/unsplash-1472214103451-9374bd1c798e.jpg",
+        "src": "assets/placeholders/unsplash-1787733514399-930c32637402.jpg",
         "pos": "50% 50%"
       },
       {
-        "src": "assets/placeholders/unsplash-1447752875215-b2761acb3c5d.jpg",
+        "src": "assets/placeholders/unsplash-1790498094999-dd347d3b43b5.jpg",
         "pos": "50% 50%"
       }
     ]
@@ -46,8 +46,8 @@
     "title": "Who we are",
     "lead": "We're building Avoca to help home service pros win every job and grow on their own terms.",
     "body": "Our founders, Tyson and Apurva, grew up answering phones for their moms' businesses. They learned early that for small businesses, a missed call is a lost job.",
-    "img": "assets/placeholders/unsplash-1506905925346-21bda4d32df4.jpg",
-    "alt": "Placeholder: mountain ridge above clouds"
+    "img": "assets/placeholders/unsplash-1792883124298-4f238f657c00.jpg",
+    "alt": "Placeholder: silhouette against a teal and yellow sky"
   },
   "backers": {
     "title": "Who's backing us",
@@ -92,8 +92,8 @@
     "title": "How we work",
     "lead": "We know the stakes. Fast pace is a given.",
     "body": "We meet customers where they are: flying out to their call centers and showing up at industry conferences.",
-    "img": "assets/placeholders/unsplash-1501785888041-af3ef285b470.jpg",
-    "alt": "Placeholder: lake below mountains"
+    "img": "assets/placeholders/unsplash-1792705800938-92e1a8f48605.jpg",
+    "alt": "Placeholder: green and yellow water ripples"
   },
   "values": {
     "heading": "Our values",
