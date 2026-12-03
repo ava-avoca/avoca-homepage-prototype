@@ -3,13 +3,13 @@
 /* the site's bounding lines: two rails at the content width */
 .vr-rails { position: fixed; top: 0; bottom: 0; left: 50%; width: var(--fw); transform: translateX(-50%); border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); pointer-events: none; }
 .vr { min-height: 100svh; display: flex; flex-direction: column; color: var(--navy); }
-.vr-hero { flex: 1; display: grid; place-items: center; padding: 88px 24px 8px; text-align: center; }
-.vr-head { display: grid; justify-items: center; gap: 20px; }
-.vr-pill { display: inline-flex; align-items: center; gap: 7px; padding: 9px 18px; border-radius: 999px; background: var(--blue); }
-.vr-pill .nf-logo-i, .vr-night .vr-pill .nf-logo-i, .vr-boost .vr-pill .nf-logo-i { width: 20px; height: 20px; background: var(--cream); }
-.vr-pill .nf-logo-w, .vr-night .vr-pill .nf-logo-w, .vr-boost .vr-pill .nf-logo-w { width: 60px; height: 12px; background: var(--cream); }
+.vr-hero { flex: 1; display: grid; place-items: start center; padding: clamp(40px, 8vh, 80px) 24px 8px; text-align: center; }
+.vr-head { display: grid; justify-items: center; gap: 14px; }
+.vr-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; background: var(--blue); }
+.vr-pill .nf-logo-i, .vr-body .vr-pill .nf-logo-i { width: 16px; height: 16px; background: var(--cream); }
+.vr-pill .nf-logo-w, .vr-body .vr-pill .nf-logo-w { width: 50px; height: 10px; background: var(--cream); }
 .vr-dim { opacity: .3; }
-.vr-title { margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(56px, 7vw, 104px); line-height: .9; letter-spacing: -.01em; }
+.vr-title { margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(40px, 4.6vw, 68px); line-height: .9; letter-spacing: -.01em; }
 .vr-stage { position: relative; width: 100%; height: 300px; }
 .vr-canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .vr-msg { position: absolute; left: 24px; top: 8px; margin: 0; font: 600 13px/1 var(--font-sans); color: var(--cream); }
@@ -35,14 +35,21 @@
 .vr-night .vr-restart:hover { background: var(--cream); color: var(--navy); }
 /* reduced motion: the van stays parked, no game */
 @media (prefers-reduced-motion: reduce) { .vr-hint, .vr-k-desk, .vr-k-touch { display: none; } .vr-canvas { cursor: default; } .vr-body { transition: none; } }
-@media (max-width: 699px) { .vr-stage { height: 240px; } .vr-hero { padding-top: 88px; } }
-/* agent boost: the van flies and the sky turns light brand blue (wins over after hours) */
-.vr-body.vr-boost { background-color: var(--ombre-1); }
-.vr-boost .vr, .vr-boost .vr-over-t { color: var(--navy); }
-.vr-boost .vr-over-s, .vr-boost .vr-hint { color: var(--text-muted); }
-.vr-boost .nf-logo-i { background: var(--navy); }
-.vr-boost .nf-logo-w { background: var(--navy); }
-.vr-boost .vr-rails { border-color: color-mix(in srgb, var(--navy) 18%, transparent); }
-.vr-boost .vr-msg { color: var(--navy); }
+@media (max-width: 699px) { .vr-stage { height: 240px; } .vr-hero { padding-top: 40px; } }
+/* agent boosts: the van flies and the sky changes with the agent (wins over after hours).
+   Outbound: navy. Speed to Lead: brand blue. AI CSR: light brand blue */
 .vr-msg { color: var(--navy); }
 .vr-night .vr-msg { color: var(--cream); }
+.vr-body.vr-p-out { background-color: var(--navy); }
+.vr-body.vr-p-lead { background-color: var(--blue); }
+.vr-body.vr-p-csr { background-color: var(--ombre-1); }
+.vr-p-out .vr, .vr-p-lead .vr, .vr-p-out .vr-msg, .vr-p-lead .vr-msg { color: var(--cream); }
+.vr-p-out .vr-rails, .vr-p-lead .vr-rails { border-color: color-mix(in srgb, var(--cream) 18%, transparent); }
+.vr-p-out .vr-hint, .vr-p-lead .vr-hint { color: color-mix(in srgb, var(--cream) 70%, transparent); }
+.vr-p-lead .vr-pill { background: var(--navy); }
+.vr-p-csr .vr, .vr-p-csr .vr-msg { color: var(--navy); }
+.vr-p-csr .vr-hint { color: var(--text-muted); }
+.vr-p-csr .vr-rails { border-color: color-mix(in srgb, var(--navy) 18%, transparent); }
+/* keep both buttons readable on the dark and blue skies */
+:is(.vr-night, .vr-p-out, .vr-p-lead) .vr-actions .btn[data-tone="navy"] { --btn-bg: var(--cream); --btn-fg: var(--navy); }
+.vr-p-lead .vr-actions .btn[data-tone="blue"] { --btn-bg: var(--navy); --btn-fg: var(--cream); }

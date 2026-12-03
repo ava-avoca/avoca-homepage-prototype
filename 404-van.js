@@ -20,8 +20,9 @@
     const s = getComputedStyle(document.documentElement), v = n => s.getPropertyValue(n).trim();
     C = { blue: v("--blue"), navy: v("--navy"), deep: v("--ombre-3"), cream: v("--cream"), glass: v("--ombre-1"), ink: v("--text-muted"), warn: v("--earth-ochre") };
   }
-  // sprite keys -> color, by day and by night (after hours the scenery turns cream on navy)
-  const pal = night => ({ b: C.blue, n: night ? C.deep : C.navy, c: C.cream, g: C.glass, X: night ? C.cream : C.ink, C: night ? C.navy : C.cream });
+  // sprite keys -> color per theme: D day, N dark (after hours, Outbound's navy sky), B brand blue (Speed to Lead: the van turns cream)
+  const pal = t => t === "B" ? { b: C.cream, n: C.navy, c: C.blue, g: C.glass, X: C.cream, C: C.blue }
+    : { b: C.blue, n: t === "N" ? C.deep : C.navy, c: C.cream, g: C.glass, X: t === "N" ? C.cream : C.ink, C: t === "N" ? C.navy : C.cream };
 
   // ---------- pixel maps
   const grid = (w, h) => ({ w, h, px: Array.from({ length: h }, () => Array(w).fill("")) });
@@ -90,9 +91,14 @@
       for (const [x, y] of [[14, 8], [23, 7], [31, 10], [8, 6], [38, 8]]) put(g, x, y, "C");
     }),
     cloud: build(22, 6, g => map(g, 0, 0, CLOUD, { X: "X" })),
-    // an Avo agent box: a lidded blue crate with a cream spark; collecting one gives the van wings for a while
-    agent: build(14, 14, g => { rect(g, 0, 0, 14, 14, "n"); rect(g, 1, 1, 12, 12, "b"); rect(g, 1, 1, 12, 3, "g"); rect(g, 0, 4, 14, 1, "n");
-      rect(g, 6, 6, 2, 6, "c"); rect(g, 4, 8, 6, 2, "c"); }),
+    // agent boxes: a lidded blue crate marked with its agent (Outbound arrow, AI CSR incoming call, Speed to Lead bolt)
+    ...Object.fromEntries(Object.entries({
+      out: ["....C...", "....CC..", "CCCCCCC.", "CCCCCCC.", "....CC..", "....C..."],
+      csr: ["...CC...", "...CC...", ".CCCCCC.", "..CCCC..", "...CC...", "C......C", "CCCCCCCC"],
+      lead: [".....CC.", "....CC..", "...CC...", "..CCCCC.", "....CC..", "...CC...", "..C....."],
+    }).map(([k, icon]) => ["agent_" + k, build(14, 14, g => { rect(g, 0, 0, 14, 14, "n"); rect(g, 1, 1, 12, 12, "b"); rect(g, 1, 1, 12, 3, "g"); rect(g, 0, 4, 14, 1, "n");
+      map(g, 3, 6, icon, { C: "c" }); })])),
+    missile: build(12, 5, g => map(g, 0, 0, ["NN..........", "gNNNNNNNNN..", "ggcccccccNNN", "gNNNNNNNNN..", "NN.........."], { N: "n", c: "c", g: "g" })),
     // the boost wing: rooted on the roof, swept back, two flap frames
     wing0: build(22, 9, g => map(g, 0, 0, ["....................NN", "................NNNNcN", "............NNNNccccN.", "........NNNNccccccNN..", "....NNNNccccccccNN....",
       "..NNccccccccccNN......", ".NccccccccccNN........", "NccNccNccNNN..........", "NNNNNNNNN............."].map(r => [...r.padEnd(22, ".")].reverse().join("")), { N: "n", c: "c" })),
@@ -109,10 +115,10 @@
 
   // sprites are rendered once per theme to small canvases, then drawn scaled with nearest-neighbour
   const cache = {};
-  function img(name, night) {
-    const k = name + (night ? "N" : "D");
+  function img(name, theme) {
+    const k = name + theme;
     if (cache[k]) return cache[k];
-    const g = SP[name], c = document.createElement("canvas"), x = c.getContext("2d"), P = pal(night);
+    const g = SP[name], c = document.createElement("canvas"), x = c.getContext("2d"), P = pal(theme);
     c.width = g.w; c.height = g.h;
     g.px.forEach((row, y) => row.forEach((ch, i) => { if (ch) { x.fillStyle = P[ch]; x.fillRect(i, y, 1, 1); } }));
     return (cache[k] = c);
@@ -122,7 +128,7 @@
   const FONT = { 0: ["111", "101", "101", "101", "111"], 1: ["010", "110", "010", "010", "111"], 2: ["111", "001", "111", "100", "111"], 3: ["111", "001", "111", "001", "111"],
     4: ["101", "101", "111", "001", "001"], 5: ["111", "100", "111", "001", "111"], 6: ["111", "100", "111", "101", "111"], 7: ["111", "001", "001", "001", "001"],
     8: ["111", "101", "111", "101", "111"], 9: ["111", "101", "111", "001", "111"], M: ["10001", "11011", "10101", "10001", "10001"], I: ["111", "010", "010", "010", "111"],
-    H: ["101", "101", "111", "101", "101"], " ": ["0", "0", "0", "0", "0"] };
+    H: ["101", "101", "111", "101", "101"], "+": ["000", "010", "111", "010", "000"], " ": ["0", "0", "0", "0", "0"] };
   const textW = (s, k) => [...s].reduce((a, ch) => a + (FONT[ch][0].length + 1) * k, -k);
   function text(s, x, y, k, color) {
     ctx.fillStyle = color;
@@ -139,15 +145,17 @@
     ctx.setTransform(K, 0, 0, K, 0, 0); ctx.imageSmoothingEnabled = false;
   }
   const snap = v => Math.round(v * K) / K;
-  const draw = (name, x, y, night, sc = 1) => { const c = img(name, night); ctx.drawImage(c, snap(x), snap(y), c.width * sc, c.height * sc); };
+  const draw = (name, x, y, theme, sc = 1) => { const c = img(name, theme); ctx.drawImage(c, snap(x), snap(y), c.width * sc, c.height * sc); };
 
   // ---------- state
   let hi = +(localStorage.getItem("avoca-van-hi") || 0), S;
   function reset() {
     S = { mode: "idle", ms: 0, speed: CFG.speed, dist: 0, y: GROUND - 39, vy: 0, jump: false, reachedMin: false, cut: false, drop: false, duck: false, down: false,
           obs: [], hist: [], clouds: [{ x: 120, y: 38 }, { x: 410, y: 22 }], gx: 0, score: 0, flashUntil: 0, nightUntil: 0, night: false, crashMs: 0, crashDuck: false,
-          agents: [], nextAgent: 9000, fly: false, flyEnd: 0, grace: false };
-    overEl.hidden = true; setNight(false); body.classList.remove("vr-boost");
+          agents: [], nextAgent: 9000, nextKind: 0, fly: false, flyEnd: 0, grace: false, power: null, bonus: 0, missiles: [], fx: [], pops: [], lastShot: 0, lines: [] };
+    const q = new URLSearchParams(location.search).get("agent"); // review hook: ?agent=out|lead|csr sends that box first, early
+    if (KINDS.includes(q)) { S.nextAgent = 3500; S.nextKind = KINDS.indexOf(q); }
+    overEl.hidden = true; setNight(false); clearPower();
   }
   function setNight(on) {
     if (S) S.night = on;
@@ -164,9 +172,9 @@
   function endJump() { if (S.jump) S.cut = true; }
   function updateVan(f) {
     if (S.fly) { // agent boost: cruise above the traffic with a gentle bob, then glide back down
-      const to = GROUND - 39 - 64 + 3 * Math.sin(S.ms / 170);
+      const to = GROUND - 39 - (S.power === "lead" ? 14 : 64) + (S.power === "lead" ? 1 : 3) * Math.sin(S.ms / 170);
       S.y += (to - S.y) * Math.min(1, .1 * f); S.duck = false;
-      if (S.ms > S.flyEnd) { S.fly = false; S.jump = true; S.vy = 0; S.reachedMin = true; S.cut = false; S.grace = true; body.classList.remove("vr-boost"); setNight(S.night); }
+      if (S.ms > S.flyEnd) { S.fly = false; S.jump = true; S.vy = 0; S.reachedMin = true; S.cut = false; S.grace = true; clearPower(); setNight(S.night); }
       return;
     }
     if (!S.jump) { S.duck = S.down; return; }
@@ -230,9 +238,13 @@
     if (BOT) autopilot();
     updateVan(f);
     if (S.speed < CFG.max) S.speed = Math.min(CFG.max, S.speed + CFG.accel * f);
-    const v = S.speed * CFG.mobile * f;
+    const v = S.speed * CFG.mobile * f * (S.power === "lead" ? 2.2 : 1); // Speed to Lead: turbo
     S.dist += v; S.gx = (S.gx + v) % 30;
-    for (const o of S.obs) o.x -= v;
+    for (const o of S.obs) if (!o.lift) o.x -= v;
+    if (S.fly) powers(f, v);
+    for (const p of S.fx) { p.x += p.vx * f; p.y += p.vy * f; if (!p.trail) p.vy += .25 * f; }
+    S.fx = S.fx.filter(p => S.ms < p.end && p.y < GROUND + 2);
+    S.pops = S.pops.filter(p => S.ms < p.end);
     S.obs = S.obs.filter(o => o.x + o.w > -4);
     for (const c of S.clouds) c.x -= .2 * f;
     if (S.clouds[0] && S.clouds[0].x < -30) S.clouds.shift();
@@ -242,14 +254,14 @@
     for (const a of S.agents) a.x -= v;
     S.agents = S.agents.filter(a => a.x > -20);
     if (S.ms > S.nextAgent && !S.fly) {
-      if (!S.obs.some(o => o.x > W - 140)) { S.agents.push({ x: W, y: GROUND - 39 - 44 }); S.nextAgent = S.ms + rnd(16000, 28000); }
+      if (!S.obs.some(o => o.x > W - 140)) { S.agents.push({ x: W, y: GROUND - 39 - 44, kind: KINDS[S.nextKind++ % KINDS.length] }); S.nextAgent = S.ms + rnd(16000, 28000); }
     }
     if (!S.fly) {
       const vr = vanRect(), vb = boxes(vr.sp, vr.x, vr.y);
-      S.agents = S.agents.filter(a => { const got = vb.some(b => hit(b, [a.x, a.y, 14, 14])); if (got) boost(); return !got; });
+      S.agents = S.agents.filter(a => { const got = vb.some(b => hit(b, [a.x, a.y, 14, 14])); if (got) boost(a.kind); return !got; });
     }
     if (S.ms > CFG.clearMs) { const last = S.obs[S.obs.length - 1]; if (!last || last.x + last.w + last.gap < W) spawn(); }
-    const score = Math.round(S.dist * CFG.scoreK);
+    const score = Math.round(S.dist * CFG.scoreK) + S.bonus;
     if (score > S.score) {
       if (Math.floor(score / CFG.flashAt) > Math.floor(S.score / CFG.flashAt)) S.flashUntil = S.ms + 1000;
       if (Math.floor(score / CFG.nightAt) > Math.floor(S.score / CFG.nightAt)) { setNight(true); S.nightUntil = S.ms + CFG.nightMs; }
@@ -258,9 +270,60 @@
     if (S.night && S.ms > S.nightUntil) setNight(false);
     if (collides()) crash();
   }
-  function boost() {
-    S.fly = true; S.flyEnd = S.ms + 6000; S.jump = false; S.vy = 0; S.drop = false;
-    body.classList.add("vr-boost"); msgEl.textContent = "Agent boost. Clear skies for six seconds.";
+  // ---------- agent boosts: every box flies the van for six seconds, and each agent adds its own power
+  const POWER = {
+    out: { theme: "N", msg: "Outbound agent. Missiles armed." },          // homing missiles take out the gear ahead
+    lead: { theme: "B", msg: "Speed to Lead. Turbo for six seconds." },   // double speed, so the miles pile up
+    csr: { theme: "D", msg: "AI CSR. Every call gets picked up." },       // a tractor beam lifts the gear off the road
+  };
+  const KINDS = ["out", "lead", "csr"];
+  function boost(kind) {
+    S.fly = true; S.flyEnd = S.ms + 6000; S.jump = false; S.vy = 0; S.drop = false; S.power = kind; S.lastShot = S.ms;
+    body.classList.add("vr-boost", "vr-p-" + kind); msgEl.textContent = POWER[kind].msg;
+  }
+  function clearPower() {
+    if (S) { S.power = null; S.missiles = []; }
+    body.classList.remove("vr-boost", ...KINDS.map(k => "vr-p-" + k));
+  }
+  const vanBox = () => [X0, S.y + 10, 46, 29];
+  function smash(o, pts = 10) { // the gear bursts into flat pixel chunks and the van banks the miles
+    S.obs = S.obs.filter(x => x !== o);
+    const cx = o.x + o.w / 2, cy = o.y + o.h / 2;
+    for (let i = 0; i < 22; i++) S.fx.push({ x: cx, y: cy, vx: (Math.random() - .3) * 6, vy: -1 - Math.random() * 5, s: 2 + (i % 3), c: i % 2 ? "ink" : "pop", end: S.ms + 1000 });
+    S.fx.push({ ring: true, x: cx, y: cy, vx: 0, vy: 0, start: S.ms, end: S.ms + 300 });
+    S.bonus += pts; S.pops.push({ x: cx - 8, y: cy - 10, t: "+" + pts, start: S.ms, end: S.ms + 700 });
+  }
+  function fire(target) {
+    S.missiles.push({ x: X0 + 30, y: S.y + 24, vx: 7, t: target || null }); S.lastShot = S.ms;
+    if (target) target.locked = true;
+  }
+  function powers(f, v) {
+    const vb = vanBox();
+    if (S.power === "out") {
+      const next = S.obs.find(o => !o.locked && o.x > X0 + 30 && o.x < W - 10);
+      if (next && S.ms - S.lastShot > 380) fire(next);
+      for (const m of S.missiles) {
+        m.vx = Math.min(16, m.vx + .6 * f); m.x += m.vx * f;
+        S.fx.push({ trail: true, x: m.x - 2, y: m.y - 1 + Math.random() * 2, vx: -1, vy: 0, s: 2, end: S.ms + 220 });
+        if (m.t) { const ty = m.t.y + m.t.h / 2 - 2; m.y += (ty - m.y) * Math.min(1, .18 * f); if (m.x + 22 >= m.t.x) { if (S.obs.includes(m.t)) smash(m.t); m.dead = true; } }
+        else { const o = S.obs.find(o => hit([m.x, m.y - 5, 24, 10], [o.x, o.y, o.w, o.h])); if (o) { smash(o); m.dead = true; } }
+      }
+      S.missiles = S.missiles.filter(m => !m.dead && m.x < W + 20);
+    }
+    if (S.power === "csr") { // the beam reaches down and ahead; whatever it catches floats up into the van
+      for (const o of S.obs) if (!o.lift && o.x < X0 + 92 && o.x + o.w > X0 - 6) o.lift = true;
+      for (const o of S.obs.filter(o => o.lift)) {
+        o.x += (X0 + 23 - o.w / 2 - o.x) * Math.min(1, .2 * f); o.y -= 2.6 * f;
+        if (o.y + o.h < vb[1] + vb[3] + 4) smash(o);
+      }
+    }
+    if (S.power === "lead") {
+      if (Math.random() < .5 * f) S.lines.push({ x: W, y: rnd(10, GROUND - 6), w: rnd(16, 60) });
+    }
+    for (const l of S.lines) l.x -= v * 1.6;
+    S.lines = S.lines.filter(l => l.x + l.w > 0);
+    // anything left in the van's path gets rammed
+    for (const o of S.obs.slice()) if (!o.lift && hit(vb, [o.x, o.y, o.w, o.h])) smash(o, 5);
   }
   function crash() {
     S.mode = "over"; S.crashMs = S.ms; S.crashDuck = S.duck && !S.jump;
@@ -272,9 +335,11 @@
   const pad = n => String(Math.min(99999, n)).padStart(5, "0");
   function render() {
     ctx.clearRect(0, 0, W, H);
-    const night = S.night && !S.fly, ink = night ? C.cream : C.ink;
-    ctx.globalAlpha = night ? .5 : .55;
-    for (const c of S.clouds) draw("cloud", c.x, c.y, night);
+    const night = S.night && !S.fly, th = S.fly && S.power ? POWER[S.power].theme : night ? "N" : "D", dark = th !== "D", ink = dark ? C.cream : C.ink;
+    ctx.globalAlpha = dark ? .5 : .55;
+    for (const c of S.clouds) draw("cloud", c.x, c.y, th);
+    ctx.fillStyle = ink; ctx.globalAlpha = .45; // turbo streaks
+    for (const l of S.lines) ctx.fillRect(snap(l.x), snap(l.y), l.w, 1);
     ctx.globalAlpha = 1;
     // the road: a curb line, lane dashes and a little grit
     ctx.fillStyle = ink;
@@ -283,13 +348,26 @@
     for (let i = 0; i < 14; i++) { const x = ((i * 97 + 13) - S.gx * 1.0 % 600 + 1200) % 600; ctx.fillRect(snap(x), GROUND + 3 + (i % 3) * 3, 1 + (i % 2), 1); }
     for (const o of S.obs) {
       if (o.k === "beam") { ctx.fillStyle = ink; for (const cx of [o.x + 3, o.x + 32]) for (let y = 0; y < o.y; y += 3) ctx.fillRect(snap(cx), y, 1, 2); }
-      for (let i = 0; i < o.n; i++) draw(o.k, o.x + i * (TYPES[o.k].w + 1), o.y, night);
+      for (let i = 0; i < o.n; i++) draw(o.k, o.x + i * (TYPES[o.k].w + 1), o.y, th);
     }
+    if (S.fly && S.power === "csr") { // the tractor beam: a flat, see-through wedge from the van to the road
+      const bx = X0, by = S.y + 10 + 27;
+      ctx.globalAlpha = .22 + .06 * (Math.floor(S.ms / 90) % 2); ctx.fillStyle = C.blue;
+      ctx.beginPath(); ctx.moveTo(bx + 12, by); ctx.lineTo(bx + 34, by); ctx.lineTo(bx + 92, GROUND); ctx.lineTo(bx - 6, GROUND); ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    for (const m of S.missiles) draw("missile", m.x, m.y - 5, th, 2);
+    for (const p of S.fx) {
+      if (p.ring) { const r = 6 + (S.ms - p.start) / 10; ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.strokeRect(snap(p.x - r), snap(p.y - r), 2 * r, 2 * r); continue; }
+      if (p.trail) { ctx.globalAlpha = .5; ctx.fillStyle = ink; ctx.fillRect(snap(p.x), snap(p.y), p.s, p.s); ctx.globalAlpha = 1; continue; }
+      ctx.fillStyle = p.c === "ink" ? ink : dark ? C.glass : C.blue; ctx.fillRect(snap(p.x), snap(p.y), p.s, p.s);
+    }
+    for (const p of S.pops) text(p.t, snap(p.x), snap(p.y - (S.ms - p.start) / 40), 1, ink);
     for (const a of S.agents) { // flat pixel halo that pulses (no blur)
       const r = Math.floor(S.ms / 160) % 2 ? 3 : 5, x = snap(a.x), y = snap(a.y);
-      ctx.fillStyle = night ? C.glass : C.blue; ctx.globalAlpha = .5;
+      ctx.fillStyle = dark ? C.glass : C.blue; ctx.globalAlpha = .5;
       ctx.fillRect(x - r, y - r, 14 + 2 * r, 1); ctx.fillRect(x - r, y + 13 + r, 14 + 2 * r, 1); ctx.fillRect(x - r, y - r, 1, 14 + 2 * r); ctx.fillRect(x + 13 + r, y - r, 1, 14 + 2 * r);
-      ctx.globalAlpha = 1; draw("agent", a.x, a.y + (Math.floor(S.ms / 300) % 2), night);
+      ctx.globalAlpha = 1; draw("agent_" + a.kind, a.x, a.y + (Math.floor(S.ms / 300) % 2), th);
     }
     // the van, with headlights after hours and hazards when it's over
     const v = S.mode === "over" ? (S.crashDuck ? { sp: "D", x: X0, y: GROUND - 29 } : { sp: "S", x: X0, y: S.y }) : S.fly ? { sp: "D", x: X0, y: S.y + 10 } : vanRect(); // flying: ladder stowed for the wing
@@ -301,8 +379,8 @@
       ctx.globalAlpha = 1;
     }
     const ending = S.fly && S.flyEnd - S.ms < 1200 && Math.floor(S.ms / 120) % 2;
-    draw("van" + v.sp + (S.mode === "over" ? "x" : spin), v.x, v.y, night);
-    if (S.fly && !ending) draw("wing" + (Math.floor(S.ms / 110) % 2), v.x - 2, v.y - 14, night, 2);
+    draw("van" + v.sp + (S.mode === "over" ? "x" : spin), v.x, v.y, th);
+    if (S.fly && !ending) draw("wing" + (Math.floor(S.ms / 110) % 2), v.x - 2, v.y - 14, th, 2);
     if (S.mode === "over" && Math.floor((S.ms - S.crashMs) / 260) % 2 === 0) {
       const oy = v.sp === "S" ? 13 : 3;
       ctx.fillStyle = C.warn; ctx.fillRect(v.x - 1, v.y + oy + 11, 2, 3); ctx.fillRect(v.x + 44, v.y + oy + 15, 2, 3); ctx.fillRect(v.x + 43, v.y + oy + 12, 2, 2);
@@ -332,7 +410,7 @@
   const onControl = () => { const a = document.activeElement; return a && a.closest && a.closest("a, button, input, textarea, select"); };
   function press() {
     if (S.mode === "idle") { S.mode = "run"; S.ms = 0; body.classList.add("vr-playing"); startJump(); return; }
-    if (S.mode === "run") return startJump();
+    if (S.mode === "run") return S.power === "out" ? fire() : startJump();
     if (S.mode === "over" && S.ms - S.crashMs > 700) { reset(); S.mode = "run"; body.classList.add("vr-playing"); }
   }
   addEventListener("keydown", e => {
