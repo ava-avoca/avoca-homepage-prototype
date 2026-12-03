@@ -12,7 +12,7 @@
   // Chrome's numbers, per 60 fps frame (scaled by dt / 16.67 so 120 Hz screens run at the same speed)
   let W = 600; const H = 150, GROUND = 137, X0 = 50; // W follows the window: the road runs edge to edge
   const CFG = { speed: 6, accel: .001, max: 13, mobile: TOUCH ? 1.2 : 1, gravity: .6, jumpV: -10, minJump: 30, maxJumpY: 30, drop: -5,
-                dropK: 3, gapK: .6, maxGapK: 1.5, clearMs: 3000, scoreK: .025, flashAt: 100, nightAt: 700, nightMs: 12000, overheadAt: 8.5 };
+                dropK: 3, gapK: .6, maxGapK: 1.5, scoreK: .025, flashAt: 100, nightAt: 700, nightMs: 12000, overheadAt: 8.5 };
 
   // ---------- colors from the tokens
   let C = {};
@@ -155,7 +155,7 @@
           agents: [], nextAgent: 9000, nextKind: 0, fly: false, flyEnd: 0, grace: false, power: null, bonus: 0, missiles: [], fx: [], pops: [], lastShot: 0, lines: [] };
     const q = new URLSearchParams(location.search).get("agent"); // review hook: ?agent=out|lead|csr sends that box first, early
     if (KINDS.includes(q)) { S.nextAgent = 3500; S.nextKind = KINDS.indexOf(q); }
-    overEl.hidden = true; setNight(false); clearPower();
+    overEl.hidden = true; setNight(false); clearPower(); fill();
   }
   function setNight(on) {
     if (S) S.night = on;
@@ -193,7 +193,7 @@
     beam: { w: 36, h: 8, minGap: 150, over: true }, branch: { w: 44, h: 14, minGap: 150, over: true },
   };
   const rnd = (a, b) => Math.floor(a + Math.random() * (b - a + 1));
-  function spawn() {
+  function spawn(x = W) {
     const cats = ["cone", "big"]; if (S.speed >= CFG.overheadAt) cats.push("over");
     let cat;
     for (let i = 0; i < 10; i++) { cat = cats[rnd(0, cats.length - 1)]; const h = S.hist; if (!(h.length >= 2 && h[0] === cat && h[1] === cat)) break; }
@@ -204,7 +204,13 @@
     const bottom = T.over ? (TOUCH || Math.random() < .4 ? GROUND - 66 : GROUND - 34) : GROUND;
     // gaps use Chrome's cactus widths (17 small, 25 large) as a floor: our cone is slimmer, and a slim gap can't be landed and re-jumped
     const minGap = Math.round(Math.max(w, (T.multi ? 17 : 25) * n) * S.speed + T.minGap * CFG.gapK);
-    S.obs.push({ k, x: W, y: bottom - T.h, w, h: T.h, n, over: !!T.over, gap: rnd(minGap, Math.round(minGap * CFG.maxGapK)) });
+    const o = { k, x, y: bottom - T.h, w, h: T.h, n, over: !!T.over, gap: rnd(minGap, Math.round(minGap * CFG.maxGapK)) };
+    S.obs.push(o); return o;
+  }
+  // the road ahead is already busy before the first press: the first piece sits about halfway out, the rest at Chrome's spacing
+  function fill() {
+    let x = Math.max(X0 + 170, W * .5);
+    while (x < W) { const o = spawn(x); x = o.x + o.w + o.gap; }
   }
   function boxes(name, x, y, n = 1, step = 0) { const out = []; for (let i = 0; i < n; i++) for (const b of BOX[name]) out.push([x + i * step + b[0], y + b[1], b[2], b[3]]); return out; }
   const hit = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
@@ -234,6 +240,7 @@
   function update(dt) {
     const f = dt / (1000 / 60);
     S.ms += dt;
+    if (S.mode === "intro" && S.ms > INTRO.end) S.mode = "idle";
     if (S.mode !== "run") return;
     if (BOT) autopilot();
     updateVan(f);
@@ -260,7 +267,7 @@
       const vr = vanRect(), vb = boxes(vr.sp, vr.x, vr.y);
       S.agents = S.agents.filter(a => { const got = vb.some(b => hit(b, [a.x, a.y, 14, 14])); if (got) boost(a.kind); return !got; });
     }
-    if (S.ms > CFG.clearMs) { const last = S.obs[S.obs.length - 1]; if (!last || last.x + last.w + last.gap < W) spawn(); }
+    const lastO = S.obs[S.obs.length - 1]; if (!lastO || lastO.x + lastO.w + lastO.gap < W) spawn();
     const score = Math.round(S.dist * CFG.scoreK) + S.bonus;
     if (score > S.score) {
       if (Math.floor(score / CFG.flashAt) > Math.floor(S.score / CFG.flashAt)) S.flashUntil = S.ms + 1000;
@@ -331,6 +338,30 @@
     setTimeout(() => { if (S.mode === "over") overEl.hidden = false; }, 700);
   }
 
+  // ---------- intro: a big pixel 404 drops onto the road block by block, holds, then bursts as the van and the road gear roll in
+  const INTRO = { hold: 1300, end: 2100 }, IK = 9;
+  let blocks = [];
+  function buildIntro() {
+    const x0 = Math.round((W - textW("404", IK)) / 2), y0 = GROUND - 5 * IK;
+    blocks = []; let cx = 0;
+    for (const ch of "404") {
+      FONT[ch].forEach((r, j) => [...r].forEach((b, i) => { if (b === "1") blocks.push({ x: x0 + (cx + i) * IK, y: y0 + j * IK, d: (cx + i) * 30 + (4 - j) * 22 + Math.random() * 90,
+        vx: (Math.random() - .35) * 5, vy: -2 - Math.random() * 4 }); }));
+      cx += FONT[ch][0].length + 1;
+    }
+  }
+  const easeOut = t => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
+  function renderIntro(ink) {
+    const t = S.ms;
+    for (const b of blocks) {
+      let x = b.x, y = b.y, a = 1;
+      if (t < INTRO.hold) { const p = (t - b.d) / 380; if (p <= 0) continue; y = b.y - 90 * (1 - easeOut(p)); }
+      else { const u = (t - INTRO.hold) / 16.67; x += b.vx * u; y += b.vy * u + .25 * u * u; a = Math.max(0, 1 - (t - INTRO.hold) / 650); }
+      ctx.globalAlpha = a; ctx.fillStyle = ink; ctx.fillRect(snap(x), snap(y), IK - 1, IK - 1);
+    }
+    ctx.globalAlpha = 1;
+  }
+
   // ---------- frame
   const pad = n => String(Math.min(99999, n)).padStart(5, "0");
   function render() {
@@ -346,10 +377,13 @@
     ctx.fillRect(0, GROUND + 1, W, 1);
     for (let x = -S.gx; x < W; x += 30) ctx.fillRect(snap(x), GROUND + 7, 14, 1);
     for (let i = 0; i < 14; i++) { const x = ((i * 97 + 13) - S.gx * 1.0 % 600 + 1200) % 600; ctx.fillRect(snap(x), GROUND + 3 + (i % 3) * 3, 1 + (i % 2), 1); }
+    const intro = S.mode === "intro", rv = intro ? easeOut((S.ms - INTRO.hold) / (INTRO.end - INTRO.hold)) : 1;
+    ctx.save(); ctx.translate(snap((1 - rv) * W * .6), 0); // intro: the gear slides in from the right
     for (const o of S.obs) {
       if (o.k === "beam") { ctx.fillStyle = ink; for (const cx of [o.x + 3, o.x + 32]) for (let y = 0; y < o.y; y += 3) ctx.fillRect(snap(cx), y, 1, 2); }
       for (let i = 0; i < o.n; i++) draw(o.k, o.x + i * (TYPES[o.k].w + 1), o.y, th);
     }
+    ctx.restore();
     if (S.fly && S.power === "csr") { // the tractor beam: a flat, see-through wedge from the van to the road
       const bx = X0, by = S.y + 10 + 27;
       ctx.globalAlpha = .22 + .06 * (Math.floor(S.ms / 90) % 2); ctx.fillStyle = C.blue;
@@ -369,9 +403,10 @@
       ctx.fillRect(x - r, y - r, 14 + 2 * r, 1); ctx.fillRect(x - r, y + 13 + r, 14 + 2 * r, 1); ctx.fillRect(x - r, y - r, 1, 14 + 2 * r); ctx.fillRect(x + 13 + r, y - r, 1, 14 + 2 * r);
       ctx.globalAlpha = 1; draw("agent_" + a.kind, a.x, a.y + (Math.floor(S.ms / 300) % 2), th);
     }
+    ctx.save(); ctx.translate(snap(-(1 - rv) * (X0 + 60)), 0); // intro: the van drives in from the left
     // the van, with headlights after hours and hazards when it's over
     const v = S.mode === "over" ? (S.crashDuck ? { sp: "D", x: X0, y: GROUND - 29 } : { sp: "S", x: X0, y: S.y }) : S.fly ? { sp: "D", x: X0, y: S.y + 10 } : vanRect(); // flying: ladder stowed for the wing
-    const spin = S.mode === "run" ? Math.floor(S.dist / 7) % 2 : 0;
+    const spin = S.mode === "run" ? Math.floor(S.dist / 7) % 2 : intro && rv < 1 ? Math.floor(S.ms / 60) % 2 : 0;
     if (night && !S.fly) {
       const hy = v.y + (v.sp === "S" ? 25 : 15);
       ctx.globalAlpha = .2; ctx.fillStyle = C.cream;
@@ -385,6 +420,8 @@
       const oy = v.sp === "S" ? 13 : 3;
       ctx.fillStyle = C.warn; ctx.fillRect(v.x - 1, v.y + oy + 11, 2, 3); ctx.fillRect(v.x + 44, v.y + oy + 15, 2, 3); ctx.fillRect(v.x + 43, v.y + oy + 12, 2, 2);
     }
+    ctx.restore();
+    if (intro) return renderIntro(th === "D" ? C.navy : C.cream);
     // counter: HI 00320  MI 00042, flashing at every 100 (hidden until the first drive)
     if (S.mode === "idle" && !hi) return;
     const k = 2, mi = "MI " + pad(S.score), hs = hi ? "HI " + pad(hi) + "  " : "";
@@ -409,7 +446,7 @@
   // ---------- input: Space / Up / tap starts and jumps, Down folds the ladder
   const onControl = () => { const a = document.activeElement; return a && a.closest && a.closest("a, button, input, textarea, select"); };
   function press() {
-    if (S.mode === "idle") { S.mode = "run"; S.ms = 0; body.classList.add("vr-playing"); startJump(); return; }
+    if (S.mode === "idle" || S.mode === "intro") { S.mode = "run"; S.ms = 0; body.classList.add("vr-playing"); startJump(); return; }
     if (S.mode === "run") return S.power === "out" ? fire() : startJump();
     if (S.mode === "over" && S.ms - S.crashMs > 700) { reset(); S.mode = "run"; body.classList.add("vr-playing"); }
   }
@@ -434,7 +471,7 @@
   // a list of the broken links people actually hit
   (window.dataLayer = window.dataLayer || []).push({ event: "not_found_view", path: location.pathname, referrer: document.referrer });
 
-  readColors(); reset(); size(); render();
-  addEventListener("resize", () => { size(); render(); });
+  readColors(); size(); reset(); buildIntro(); if (!REDUCE) S.mode = "intro"; render();
+  addEventListener("resize", () => { size(); buildIntro(); render(); });
   if (!REDUCE) kick();
 })();
