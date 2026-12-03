@@ -78,21 +78,29 @@ NAV_ORDER = [("privacy-policy", "Privacy Policy"), ("call-info-extension-privacy
 SHORT = dict(NAV_ORDER)  # page H1: the short name, without the "Avoca, " prefix the source titles carry
 ARROW = '<svg class="lg-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
 
-DOC_ICO = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z M9.5 1.5V5H13" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>'
 BACK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
 
-def directory(current):
-    """the side rail's directory: every legal document, the open one marked"""
-    rows = "".join((f'<li><span class="lg-dir-on" aria-current="page"><span class="ic">{DOC_ICO}</span>{l}</span></li>' if s == current else
-                    f'<li><a href="/legal/{s}.html"><span class="ic">{DOC_ICO}</span>{l}</a></li>') for s, l in NAV_ORDER)
-    return f'<div class="cs-group lg-dir"><p class="cs-eb">Legal</p><ul>{rows}</ul></div>'
+def _ico(d): return f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>'
+I_CAL, I_CLK, I_TAG = _ico("M2.5 3.5h11v10h-11zM2.5 6.5h11M5.5 2v3M10.5 2v3"), _ico("M8 14.2A6.2 6.2 0 1 1 8 1.8a6.2 6.2 0 0 1 0 12.4zM8 4.6V8l2.4 1.6"), _ico("M2 2h6l6 6-6 6-6-6zM5 5h.01")
+DOC_TYPE = {"privacy-policy": "Policy", "call-info-extension-privacy": "Policy", "terms-and-conditions": "Terms", "terms-conditions-product": "Terms",
+            "referrals-terms-and-conditions": "Terms", "auto-campaign-terms": "Terms", "terms-conditions-master-customer-agreement": "Agreement",
+            "data-processing-agreement": "Agreement", "subject-rights": "Request form"}
+
+def facts(slug, sub_html, body_html):
+    """the side rail's facts, as on a blog post: the date the document states, reading time, document type"""
+    row = lambda ic, t: f'<li><span class="ic">{ic}</span>{t}</li>'
+    m = re.search(r"(Effective Date|Last [Uu]pdated)(?: on)?:?\s*([A-Z][a-z]+ \d{1,2}, \d{4})", re.sub(r"<[^>]+>", "", sub_html or ""))
+    words = len(re.sub(r"<[^>]+>", " ", body_html).split())
+    out = ""
+    if m: out += f'<div class="cs-group"><p class="cs-eb">{"Effective" if m.group(1).startswith("Eff") else "Last updated"}</p><ul>{row(I_CAL, m.group(2))}{row(I_CLK, f"{max(1, round(words / 230))} min read") if words > 120 else ""}</ul></div>'
+    if slug in DOC_TYPE: out += f'<div class="cs-group"><p class="cs-eb">Type</p><ul>{row(I_TAG, DOC_TYPE[slug])}</ul></div>'
+    return out
 
 def doc_page(slug, title_html, sub_html, toc, body_html, contact_html, meta_title, desc):
     """same frame as a blog post / customer story: back link + directory and the title above the divider,
     contents rail on the left and the document in the middle column below it"""
     body_html = re.sub(r'href="/legal/([\w-]+)"', r'href="/legal/\1.html"', body_html)  # in-text links to sibling documents resolve locally too
     toc_html = f'<nav class="cs-toc" aria-label="On this page">{"".join(f'<a href="#{t["id"]}">{html.escape(t["label"])}</a>' for t in toc)}</nav>' if toc else ""
-    sub = f'<p class="bp-dek lg-date">{sub_html}</p>' if sub_html else ""
     contact = f'<div class="lg-contact" id="contact">{contact_html}</div>' if contact_html else ""
     body = f'''
   <main class="cms-story legal-doc">
@@ -101,14 +109,13 @@ def doc_page(slug, title_html, sub_html, toc, body_html, contact_html, meta_titl
         <aside class="cs-side">
           <div class="bp-top"><div class="bp-facts">
             <a class="cs-back" href="/site-index.html">{BACK}All pages</a>
-            {directory(slug)}
+            {facts(slug, sub_html, body_html)}
           </div></div>
           <div class="cs-stick">{toc_html}</div>
         </aside>
         <div class="cs-main">
           <header class="bp-head">
             <h1 class="cs-title bp-display">{html.escape(SHORT.get(slug, html.unescape(title_html)))}</h1>
-            {sub}
           </header>
           <div class="cs-rule" aria-hidden="true"><i></i><i></i></div>
           <article class="lg-body">{body_html}</article>
