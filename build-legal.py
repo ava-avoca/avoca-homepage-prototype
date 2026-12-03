@@ -95,7 +95,6 @@ def doc_page(slug, title_html, sub_html, toc, body_html, contact_html, meta_titl
     <section class="lg-head bp" data-frame="on">
       {FRAME}
       <div class="cms-wrap">
-        <span class="lg-eyebrow">Legal</span>
         <h1>{html.escape(SHORT.get(slug, html.unescape(title_html)))}</h1>
         {sub}
       </div>
@@ -257,7 +256,6 @@ body = f'''
     <section class="lg-head bp" data-frame="on">
       {FRAME}
       <div class="cms-wrap">
-        <span class="lg-eyebrow">Migration</span>
         <h1>Site index</h1>
         <p class="lg-date">Every page on avoca.ai, and where it stands in this prototype. Sitemap snapshot {snap}.</p>
         <div class="si-stats">{stat(total, "Pages")}{stat(tally["built"], "Built", "built")}{stat(tally["template"], "Template only", "template")}{stat(tally["todo"], "Not built", "todo")}</div>
