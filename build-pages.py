@@ -932,7 +932,10 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
     </section>
     <section class="cr-team" aria-label="A word from the team">
       <video class="cr-team-vid" id="crTeamVid" data-mux="{_tm["video"]}" muted loop playsinline preload="none" poster="https://image.mux.com/{_tm["video"]}/thumbnail.webp?width=1920&amp;time=1" aria-hidden="true"></video>
-      <figure class="cr-team-quote"><blockquote>{_e(_tm["quote"]["text"])}</blockquote><figcaption><b>{_e(_tm["quote"]["name"])}</b> {_e(_tm["quote"]["role"])}</figcaption></figure>
+      <div class="cr-team-quote" id="crQuotes" role="region" aria-roledescription="carousel" aria-label="Team quotes">
+        <div class="cr-q-stack">{"".join(f'<figure class="cr-q{" is-on" if i == 0 else ""}" id="crQ{i}" role="tabpanel"{"" if i == 0 else " aria-hidden=\"true\""}><blockquote>{_e(q["text"])}</blockquote><figcaption><b>{_e(q["name"])}</b> {_e(q["role"])}</figcaption></figure>' for i, q in enumerate(_tm["quotes"]))}</div>
+        <div class="cr-q-tabs" role="tablist" aria-label="Choose a quote">{"".join(f'<button type="button" role="tab" aria-controls="crQ{i}" aria-selected="{str(i == 0).lower()}" aria-label="Quote {i + 1}: {_e(q["name"])}"></button>' for i, q in enumerate(_tm["quotes"]))}</div>
+      </div>
       <button class="cr-vid-btn" type="button" aria-label="Pause video" data-state="playing"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
     </section>
     <section class="cr-join" aria-labelledby="crJoinTitle">

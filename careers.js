@@ -121,6 +121,27 @@
     sync();
   }
 
+  // ---- team quotes: tabs under the card switch quotes; swipe on touch; arrow keys move between tabs
+  const qBox = document.getElementById("crQuotes");
+  if (qBox) {
+    const qs = [...qBox.querySelectorAll(".cr-q")], tabs = [...qBox.querySelectorAll('[role="tab"]')];
+    let qi = 0;
+    const showQ = (i, focus) => {
+      qi = (i + qs.length) % qs.length;
+      qs.forEach((q, k) => { q.classList.toggle("is-on", k === qi); q.toggleAttribute("aria-hidden", k !== qi); });
+      tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === qi)); t.tabIndex = k === qi ? 0 : -1; });
+      if (focus) tabs[qi].focus();
+    };
+    tabs.forEach((t, k) => {
+      t.addEventListener("click", () => showQ(k));
+      t.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); showQ(qi + (e.key === "ArrowRight" ? 1 : -1), true); } });
+    });
+    let sx = null;
+    qBox.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") sx = e.clientX; });
+    qBox.addEventListener("pointerup", (e) => { if (sx != null && Math.abs(e.clientX - sx) > 40) showQ(qi + (e.clientX < sx ? 1 : -1)); sx = null; });
+    showQ(0);
+  }
+
   // ---- our journey: one square per employee; they light up in order as the grid scrolls past (all lit with reduced motion)
   const g = document.getElementById("crGrid100");
   if (g) {

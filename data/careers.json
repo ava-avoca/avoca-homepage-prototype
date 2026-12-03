@@ -10,34 +10,34 @@
     "cta": "View open roles",
     "photos_top": [
       {
-        "src": "",
-        "pos": ""
+        "src": "assets/placeholders/unsplash-1795016479661-122b9a55919e.jpg",
+        "pos": "50% 50%"
       },
       {
-        "src": "",
-        "pos": ""
+        "src": "assets/placeholders/unsplash-1761544775659-aaa6fa2e5b3d.jpg",
+        "pos": "50% 50%"
       },
       {
-        "src": "",
-        "pos": ""
+        "src": "assets/placeholders/unsplash-1786480390442-ae9ce7db4c7e.jpg",
+        "pos": "50% 50%"
       }
     ],
     "photos_strip": [
       {
-        "src": "",
-        "pos": ""
+        "src": "assets/placeholders/unsplash-1609881583302-61548332039c.jpg",
+        "pos": "50% 50%"
       },
       {
-        "src": "",
-        "pos": ""
+        "src": "assets/placeholders/unsplash-1547609434-b732edfee020.jpg",
+        "pos": "50% 50%"
       },
       {
-        "src": "",
-        "pos": ""
+        "src": "assets/placeholders/unsplash-1788296817269-8df0458ab799.jpg",
+        "pos": "50% 50%"
       },
       {
-        "src": "",
-        "pos": ""
+        "src": "assets/placeholders/unsplash-1595351298020-038700609878.jpg",
+        "pos": "50% 50%"
       }
     ]
   },
@@ -46,8 +46,8 @@
     "title": "Who we are",
     "lead": "We're building Avoca to help home service pros win every job and grow on their own terms.",
     "body": "Our founders, Tyson and Apurva, grew up answering phones for their moms' businesses. They learned early that for small businesses, a missed call is a lost job.",
-    "img": "",
-    "alt": ""
+    "img": "assets/placeholders/unsplash-1771523350488-32af5ba560e6.jpg",
+    "alt": "Placeholder: hands shaping clay on a pottery wheel"
   },
   "backers": {
     "title": "Who's backing us",
@@ -92,8 +92,8 @@
     "title": "How we work",
     "lead": "We know the stakes. Fast pace is a given.",
     "body": "We meet customers where they are: flying out to their call centers and showing up at industry conferences.",
-    "img": "",
-    "alt": ""
+    "img": "assets/placeholders/unsplash-1759523146335-0069847ceb16.jpg",
+    "alt": "Placeholder: people carving wood at a workshop table"
   },
   "values": {
     "heading": "Our values",
@@ -120,11 +120,23 @@
   },
   "team": {
     "video": "lG01KBOdvm7Egvhb023A3aN6EPoXQj6MZ2W02puurqz02Fw",
-    "quote": {
-      "text": "The people at Avoca are the reason I'm here. Not the market, not the tech stack, the people.",
-      "name": "Rong Ye",
-      "role": "Software Engineering"
-    }
+    "quotes": [
+      {
+        "text": "The people at Avoca are the reason I'm here. Not the market, not the tech stack, the people.",
+        "name": "Rong Ye",
+        "role": "Software Engineering"
+      },
+      {
+        "text": "Real trust, real ownership, and a team that celebrates wins together.",
+        "name": "Rafi Derringer",
+        "role": "Strategic Account Executive"
+      },
+      {
+        "text": "I've never been around a more brilliant team, and I genuinely learn something new every day.",
+        "name": "Nina Udeagha",
+        "role": "Technical Account Manager"
+      }
+    ]
   },
   "join": {
     "stat": "300",
@@ -287,5 +299,46 @@
     "photo-16",
     "photo-17",
     "photo-18"
-  ]
+  ],
+  "photo_collection": {
+    "note": "Placeholder mood set: ambient brown / muted blue craft and workshop shots from Unsplash (free licence), in the spirit of 'unglazed ceramic pots in workshop'. Swap for Avoca photos when ready.",
+    "photos": [
+      {
+        "id": "1795016479661-122b9a55919e",
+        "by": "Cuong Duyen Ceramics"
+      },
+      {
+        "id": "1761544775659-aaa6fa2e5b3d",
+        "by": "Minh Đức"
+      },
+      {
+        "id": "1786480390442-ae9ce7db4c7e",
+        "by": "Darin Wicentowich"
+      },
+      {
+        "id": "1609881583302-61548332039c",
+        "by": "Earl Wilcox"
+      },
+      {
+        "id": "1547609434-b732edfee020",
+        "by": "Will Suddreth"
+      },
+      {
+        "id": "1788296817269-8df0458ab799",
+        "by": "HENG YIN"
+      },
+      {
+        "id": "1595351298020-038700609878",
+        "by": "Sander Hallaste"
+      },
+      {
+        "id": "1771523350488-32af5ba560e6",
+        "by": "Tuan Nguyen"
+      },
+      {
+        "id": "1759523146335-0069847ceb16",
+        "by": "Sander Hallaste"
+      }
+    ]
+  }
 }
