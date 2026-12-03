@@ -316,4 +316,4 @@ main .bl-head h1 { font-size: clamp(36px, 3.2vw, 52px); }
 .bp-intro-rule i:first-child { left: calc(var(--l, 0px) - 11.5px); } .bp-intro-rule i:last-child { right: calc(var(--r, 0px) - 11.5px); }
 @media (max-width: 760px) { .cms-story .bp-body > .bp-intro-rule { margin: 48px 0; } }
 /* display title (flagship posts): the brand's condensed all-caps H1 face */
-.cms-story.blog-post .cs-title.bp-display { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(56px, 5.6vw, 96px); line-height: .9; letter-spacing: -.005em; }
+.cms-story.blog-post .cs-title.bp-display { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 4vw, 64px); line-height: .92; letter-spacing: -.005em; }
