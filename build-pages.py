@@ -1062,17 +1062,17 @@ for P in _sg:
         <ul class="cr-logos" data-n="{len(H["logos"])}">{logos}</ul>
       </div>
     </section>
-    <section class="sg-sec sg-problem" aria-labelledby="sgProb">
-      <div class="cr-wrap">
-        <h2 class="sg-h2" id="sgProb">{_e(P["problem"]["title"])}</h2>
-        <ol class="sg-cols">{prob}</ol>
-      </div>
-    </section>
     <section class="cr-values sg-pillars" aria-labelledby="sgPil">
       <ul class="cr-vrows" role="list">{rows}</ul>
       <div class="cr-vside sg-side">
         <h2 id="sgPil">{_e(P["pillars"]["title"])}</h2>
         <div class="cr-vtext sg-side-out" id="sgSide" aria-live="polite">{side0}</div>
+      </div>
+    </section>
+    <section class="sg-sec sg-problem" aria-labelledby="sgProb">
+      <div class="cr-wrap">
+        <h2 class="sg-h2" id="sgProb">{_e(P["problem"]["title"])}</h2>
+        <ol class="sg-cols">{prob}</ol>
       </div>
     </section>
 {f"""    <section class="sg-sec sg-nums" aria-label="Results">
