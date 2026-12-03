@@ -1041,7 +1041,7 @@ for P in _sg:
       <div class="sg-hero-in">
         <nav class="sg-seg" aria-label="Avoca for teams of every size">{seg}</nav>
         <h1 class="cr-title sg-title" id="sgTitle">{title}</h1>
-        <div class="cr-lede sg-lede"><p><b>{_e(H["eyebrow"])}.</b> {_e(H["sub"])}</p><div class="sg-ctas">{_sgbtn(H["cta"]["label"], cta1)}{_sgbtn(H["cta2"]["label"], H["cta2"]["href"], "cream")}</div></div>
+        <div class="cr-lede sg-lede"><p>{f'<b>{_e(H["eyebrow"])}.</b> ' if H["eyebrow"] else ""}{_e(H["sub"])}</p><div class="sg-ctas">{_sgbtn(H["cta"]["label"], cta1)}{_sgbtn(H["cta2"]["label"], H["cta2"]["href"], "cream")}</div></div>
       </div>
       <div class="cr-strip sg-strip" aria-hidden="true">
           {_cr_photos(_SG_STRIP, photos, True)}

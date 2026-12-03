@@ -7,9 +7,9 @@
       "seo_title": "AI Front Office for PE-Backed Home Services Platforms",
       "meta": "One playbook for calls, texts and leads across every brand you own and every one you buy. See how Sila runs 40+ brands on Avoca.",
       "hero": {
-        "eyebrow": "For PE-backed service platforms",
+        "eyebrow": "",
         "title": "The AI workforce for\nPE-backed services",
-        "sub": "Avoca answers, books and follows up on every call, text and lead across your portfolio. Build the playbook once, roll it out brand by brand, and see every brand's booking rate side by side.",
+        "sub": "Answer, book and follow up on every call across your portfolio. One playbook, rolled out brand by brand.",
         "cta": {
           "label": "Talk to our platform team",
           "href": "demo.html"
@@ -292,7 +292,7 @@
       "hero": {
         "eyebrow": "For growing service businesses",
         "title": "Too big to miss calls. Too small for a call center",
-        "sub": "Avoca answers on the first ring, books straight into your CRM and follows up on every lead, so your CSRs handle the calls that need a person and you stop covering the phones on Saturday.",
+        "sub": "Avoca answers on the first ring and books into your CRM, so your CSRs take only the calls that need a person.",
         "cta": {
           "label": "Book a demo",
           "href": "demo.html"
@@ -602,7 +602,7 @@
       "hero": {
         "eyebrow": "Avoca Enterprise",
         "title": "AI for the contact center you already run",
-        "sub": "Avoca takes first-ring, overflow and after-hours calls across every location, books into your CRM and scores every conversation, with the security, controls and dedicated deployment team your operations and IT leaders expect.",
+        "sub": "Avoca covers first-ring, overflow and after-hours calls at every location, with the security and controls IT expects.",
         "cta": {
           "label": "Talk to our enterprise team",
           "href": "demo.html"
