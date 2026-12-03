@@ -859,7 +859,8 @@ _cr = _json.load(open("data/careers.json"))
 _roles = _json.load(open("data/careers-roles.json"))
 _e = _html.escape
 # slot geometry in vw, from the reference at 1440: desktop (left, top, width, height), mobile (or None = hidden), parallax
-_CR_TOP = [((44.93, 9.03, 16.18, 21.6), (0, 4.69, 40.3, 50.75), 1), ((64.44, .63, 15.21, 19.1), None, 0), ((83.13, 3.61, 23.89, 32.01), (55.64, 2.39, 53.54, 67.02), 1)]
+_CR_TOP = [((44.93, 9.03, 16.18, 21.6), (0, 4.69, 40.3, 50.75), 1), ((64.44, .63, 15.21, 19.1), None, 0), ((83.13, 3.61, 23.89, 32.01), (55.64, 2.39, 53.54, 67.02), 1),
+           ((3.2, 11.5, 13.2, 10.4), None, 1), ((19.6, 7.5, 10.4, 12.8), None, 1)]  # two on the left, above the title
 _CR_STRIP = [((-10.56, 1.53, 23.82, 22.15), (-40.99, 1.81, 82.7, 47.56), 0), ((15.49, 11.81, 21.04, 23.75), (6.37, 61.43, 47.9, 54.06), 1), ((38.75, 4.65, 39.72, 22.85), None, 0), ((80.69, 11.81, 39.51, 21.88), (61.16, 27.26, 79.75, 44.15), 1)]
 def _cr_photos(slots, photos, eager):
     out = []
@@ -873,23 +874,23 @@ _hv, _vv = _cr["hero"], _cr["values"]
 _ARR = '<svg viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
 def _btn(label, href, tone="navy"):
     return f'<a class="btn" data-variant="shift" data-tone="{tone}" href="{href}"><span class="btn-label">{_e(label)}</span></a>'
-def _split(sec, flip=False, extra=""):
-    return f"""    <section class="cr-split{" cr-flip" if flip else ""}" aria-labelledby="cr-{sec["num"]}">
-      <div class="cr-wrap">
-        <p class="cr-num">{sec["num"]}</p>
-        <h2 class="cr-h2" id="cr-{sec["num"]}">{_e(sec["title"])}</h2>
-        <div class="cr-split-grid">
-          <div class="cr-split-img"><img src="{sec["img"]}" alt="{_e(sec["alt"])}" loading="lazy" decoding="async"></div>
+def _panel(sec, flip=False):
+    return f"""      <section class="cr-panel{" cr-flip" if flip else ""}" aria-labelledby="cr-{sec["num"]}">
+        <div class="cr-panel-img"><img src="{sec["img"]}" alt="{_e(sec["alt"])}" loading="lazy" decoding="async"></div>
+        <div class="cr-panel-copy">
+          <p class="cr-num">{sec["num"]}</p>
+          <h2 class="cr-h2" id="cr-{sec["num"]}">{_e(sec["title"])}</h2>
           <div class="cr-split-copy"><h3>{_e(sec["lead"])}</h3><p>{_e(sec["body"])}</p></div>
         </div>
-{extra}      </div>
-    </section>
+      </section>
 """
 _bk = _cr["backers"]
-_backers = f"""        <div class="cr-backers">
-          <div class="cr-backers-head"><h3>{_e(_bk["title"])}</h3><p>{_e(_bk["body"])}</p></div>
-          <ul class="cr-logos">{"".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy"></li>' for l in _bk["logos"])}</ul>
-        </div>
+_backers = f"""    <section class="cr-backers" aria-labelledby="crBackers">
+      <div class="cr-backers-in">
+        <div class="cr-backers-head"><h2 id="crBackers">{_e(_bk["title"])}</h2><p>{_e(_bk["body"])}</p></div>
+        <ul class="cr-logos">{"".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy"></li>' for l in _bk["logos"])}</ul>
+      </div>
+    </section>
 """
 _rings = "\n          ".join(f'<button type="button" class="cr-ring cr-ring-{i + 1}" data-i="{i}" aria-pressed="false"><span>{_e(v["name"])}</span>{_RIPPLE}</button>' for i, v in enumerate(_vv["items"]))
 _vtexts = "".join(f'<template data-i="{i}"><h2>{_e(v["name"])}</h2><p>{_e(v["text"])}</p></template>' for i, v in enumerate(_vv["items"]))
@@ -920,7 +921,9 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
           {_cr_photos(_CR_STRIP, _hv["photos_strip"], False)}
       </div>
     </section>
-{_split(_cr["who"], extra=_backers)}{_split(_cr["how"], flip=True)}    <section class="cr-values" data-ground="dark" aria-label="{_e(_vv["heading"])}">
+{_backers}    <div class="cr-stack">
+{_panel(_cr["who"])}{_panel(_cr["how"], flip=True)}    </div>
+    <section class="cr-values" data-ground="dark" aria-label="{_e(_vv["heading"])}">
       <div class="cr-values-in">
         <div class="cr-rings" role="group" aria-label="Values">
           {_rings}

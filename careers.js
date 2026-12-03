@@ -7,6 +7,44 @@
     io.observe(el);
   };
 
+  // ---- line the page's edges up with the nav: logo's left edge, the Book a Demo button's right edge
+  const page = document.querySelector(".cr-page");
+  const align = () => {
+    const brand = document.querySelector(".nav .brand");
+    if (!page || !brand) return;
+    const top = brand.getBoundingClientRect();
+    // rightmost visible control on the nav's top row
+    const edge = [...document.querySelectorAll(".nav a, .nav button")].reduce((m, a) => {
+      const r = a.getBoundingClientRect();
+      return r.width && r.height && r.top < top.bottom + 20 && r.bottom > top.top - 20 && r.right <= innerWidth ? Math.max(m, r.right) : m;
+    }, 0);
+    page.style.setProperty("--nav-l", Math.round(top.left) + "px");
+    if (edge) page.style.setProperty("--nav-r", Math.max(16, Math.round(innerWidth - edge)) + "px");
+  };
+  align();
+  addEventListener("resize", align);
+  document.fonts && document.fonts.ready.then(align);
+
+  // ---- 01/02 panels: each sticks; as the next slides over it, it dims and eases back slightly
+  const panels = [...document.querySelectorAll(".cr-stack .cr-panel")];
+  if (panels.length > 1 && !reduce) {
+    let raf = 0;
+    const set = () => {
+      raf = 0;
+      if (getComputedStyle(panels[0]).position !== "sticky") return panels.forEach((p) => { p.style.removeProperty("--dim"); p.style.transform = ""; });
+      panels.forEach((p, i) => {
+        const next = panels[i + 1];
+        if (!next) return;
+        const k = Math.min(1, Math.max(0, 1 - next.getBoundingClientRect().top / innerHeight));
+        p.style.setProperty("--dim", (k * 0.45).toFixed(3));
+        p.style.transform = `scale(${(1 - k * 0.04).toFixed(4)})`;
+      });
+    };
+    addEventListener("scroll", () => raf || (raf = requestAnimationFrame(set)), { passive: true });
+    addEventListener("resize", set);
+    set();
+  }
+
   // ---- hero parallax: flagged photos start lifted 30% and sink at a tenth of scroll speed (as on the reference)
   const par = [...document.querySelectorAll(".cr-ph-in[data-par]")];
   if (par.length && !reduce) {
