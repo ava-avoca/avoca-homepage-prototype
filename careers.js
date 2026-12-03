@@ -175,36 +175,12 @@
     }
   }
 
-  // ---- come join us: a scroll timeline. The section pins; scrolling through it fills the 100 squares (one per
-  // person) in reading order. Squares flagged as moments light up amber, and the matching moment in the list on the
-  // right lights up (the latest one in blue).
-  const join = document.getElementById("crJoin");
+  // ---- our journey: one square per employee; they pop in down the columns when the grid scrolls into view
   const g = document.getElementById("crGrid100");
-  if (join && g) {
-    const moments = g.dataset.moments.split(",").map(Number);
-    g.innerHTML = Array.from({ length: 100 }, (_, i) => `<i${moments.includes(i + 1) ? ' class="is-m"' : ""}></i>`).join("");
-    const sq = [...g.children];
-    const items = [...document.querySelectorAll(".cr-tl-item")];
-    const count = document.getElementById("crTlCount");
-    let lit = -1, raf = 0;
-    const set = () => {
-      raf = 0;
-      const r = join.getBoundingClientRect(), span = r.height - innerHeight;
-      const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
-      const n = Math.round(p * 100);
-      if (n === lit) return;
-      lit = n;
-      sq.forEach((el, i) => el.classList.toggle("on", i < n));
-      count.textContent = String(Math.max(1, n));
-      const reached = items.filter((c) => +c.dataset.at <= Math.max(1, n));
-      items.forEach((c) => {
-        c.classList.toggle("in", reached.includes(c));
-        c.classList.toggle("now", c === reached[reached.length - 1]);
-      });
-    };
-    addEventListener("scroll", () => raf || (raf = requestAnimationFrame(set)), { passive: true });
-    addEventListener("resize", set);
-    set();
+  if (g) {
+    const n = parseInt(g.dataset.n, 10) || 100;
+    g.innerHTML = Array.from({ length: n }, (_, i) => `<i style="transition-delay:${reduce ? 0 : (Math.floor(i / 10) * 26 + (i % 10) * 8)}ms"></i>`).join("");
+    seen(g, (v) => v && g.classList.add("is-in"));
   }
 
   // ---- quotes: a ring of squares; quotes rotate every 7s, dots jump between them

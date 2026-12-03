@@ -99,28 +99,17 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-dot img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .2s ease; }
 .cr-dot.is-on img { opacity: 1; }
 
-/* ---------- Our journey: a pinned scroll timeline. 100 squares fill as you scroll; moments light up in the list on the right ---------- */
-.cr-join { height: calc((var(--steps) + 1) * 70svh); padding: 0; }
-.cr-tl { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: 1fr minmax(0, 480px); column-gap: var(--pad);
-  align-items: center; padding: 72px var(--nav-r, var(--pad)) 56px var(--nav-l, var(--pad)); }
-.cr-tl-left .cr-h2 { margin-bottom: 20px; font-size: clamp(3.5rem, 5.75vw, 7rem); white-space: nowrap; }
-.cr-tl-count { margin: 0 0 40px; font: 600 1.5rem/1.2 var(--sans); color: var(--ink); }
-.cr-tl-count b { color: var(--blue); font-variant-numeric: tabular-nums; }
-.cr-grid100 { display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(10, 1fr); width: min(36vw, 62svh); height: min(56svh, 600px); align-items: center; }
-.cr-grid100 i { width: 6px; height: 6px; background: color-mix(in srgb, var(--navy) 14%, transparent); transition: background-color .25s ease, transform .35s cubic-bezier(.2, .7, .2, 1); }
-.cr-grid100 i.on { background: var(--blue); }
-.cr-grid100 i.is-m { transform: scale(1.5); }
-.cr-grid100 i.is-m.on { background: var(--amber); box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 28%, transparent); }
-.cr-tl-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 22px; }
-.cr-tl-item { padding-left: 20px; border-left: 2px solid color-mix(in srgb, var(--navy) 14%, transparent); opacity: .22;
-  transition: opacity .45s ease, border-color .45s ease; }
-.cr-tl-item.in { opacity: 1; border-left-color: var(--navy); }
-.cr-tl-item.now { border-left-color: var(--amber); }
-.cr-tl-date { margin: 0 0 6px; font: 600 .8125rem/1 var(--sans); color: var(--blue); }
-.cr-skel { display: inline-block; width: 64px; height: .9em; vertical-align: middle; background: color-mix(in srgb, var(--navy) 12%, transparent); }
-.cr-tl-item h3 { margin: 0 0 4px; font: 600 1.25rem/1.2 var(--sans); letter-spacing: -.01em; color: var(--ink); transition: color .45s ease; }
-.cr-tl-item.now h3 { color: var(--blue); }
-.cr-tl-item p { margin: 0; font: 500 1rem/1.45 var(--sans); color: color-mix(in srgb, var(--navy) 75%, transparent); }
+/* ---------- Our journey: one square per employee beside a short stat paragraph ---------- */
+.cr-join { padding: 120px var(--nav-r, var(--pad)) 120px var(--nav-l, var(--pad)); }
+.cr-join > .cr-h2 { margin: 0 0 72px; font-size: clamp(3.5rem, 5.75vw, 7rem); }
+.cr-join-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 6vw; align-items: start; }
+.cr-grid100 { display: grid; grid-template-columns: repeat(10, 1fr); row-gap: 28px; }
+.cr-grid100 i { width: 7px; height: 7px; background: var(--blue); transform: scale(0); transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+.cr-grid100.is-in i { transform: scale(1); }
+.cr-join-copy { position: sticky; top: 120px; }
+.cr-join-copy h3 { margin: 0 0 28px; max-width: 12ch; font: 600 clamp(2rem, 2.8vw, 3rem)/1.15 var(--sans); letter-spacing: -.02em; color: var(--ink); }
+.cr-join-copy h3 em { font-style: normal; color: var(--blue); }
+.cr-join-copy p { margin: 0; max-width: 44ch; font: 500 clamp(1.125rem, 1.5vw, 1.375rem)/1.55 var(--sans); color: var(--ink); text-wrap: pretty; }
 
 /* ---------- Quotes: a ring of squares on black ---------- */
 .cr-quotes { position: relative; display: grid; place-items: center; min-height: 100vh; padding: 96px var(--pad); background: #000; color: #fff; overflow: hidden; }
@@ -190,14 +179,6 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-lede p { font-size: 1.375rem; }
   .cr-strip { height: 120vw; }
   .cr-benefits { padding: 64px 0; }
-  .cr-tl { grid-template-columns: 1fr; align-content: center; row-gap: 32px; padding: 64px var(--pad) 32px; }
-  .cr-tl-left .cr-h2 { font-size: 3.5rem; }
-  .cr-tl-count { margin-bottom: 24px; font-size: 1.125rem; }
-  .cr-tl-list { gap: 10px; }
-  .cr-tl-item { padding-left: 14px; }
-  .cr-tl-item:not(.now) p, .cr-tl-item:not(.now) .cr-tl-date { display: none; }
-  .cr-tl-item h3 { font-size: 1rem; }
-  .cr-tl-item p { font-size: .9375rem; }
   .cr-h2, .cr-panel .cr-h2 { font-size: 4rem; margin-bottom: 32px; }
   .cr-split-grid { grid-template-columns: 1fr; row-gap: 32px; }
   .cr-split-copy h3 { font-size: 1.5rem; }
@@ -219,8 +200,12 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-map-tag { font-size: .75rem; translate: 14px -50%; }
   .cr-map-tag[data-side="left"] { translate: -6px 14px; }
   .cr-team-copy h2 { font-size: 1.5rem; max-width: 12ch; }
-  .cr-grid100 { width: min(100%, 38svh); height: 28svh; }
-  .cr-grid100 i { width: 5px; height: 5px; }
+  .cr-join { padding: 72px var(--pad); }
+  .cr-join > .cr-h2 { margin-bottom: 40px; }
+  .cr-join-in { grid-template-columns: 1fr; row-gap: 48px; }
+  .cr-join-copy { position: static; order: -1; }
+  .cr-grid100 { row-gap: 20px; }
+  .cr-grid100 i { width: 6px; height: 6px; }
   .cr-qring { width: 92vw; }
   .cr-qstage { max-width: 64vw; }
   .cr-quote blockquote { font-size: 1.125rem; }
@@ -237,7 +222,7 @@ html.cr-intro .cr-title { visibility: hidden; }
   html:has(.cr-body) { scroll-behavior: auto; }
   .cr-ph-in[data-par] { transform: none; }
   .cr-qring { animation: none; }
-  .cr-grid100 i, .cr-tl-item, .cr-tl-item h3 { transition: none; }
+  .cr-grid100 i { transform: none; transition: none; }
 }
 
 /* one display face everywhere: the condensed font ships a single weight, so never let a heading's weight fake a bold */
