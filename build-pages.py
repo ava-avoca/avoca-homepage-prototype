@@ -851,9 +851,8 @@ open("changelog-post.html", "w").write(clp.replace("{V}", V))
 print("built changelog-post.html")
 
 # ---------------- Careers (about page): parkerici.org's home page, section by section, with the live careers copy.
-# hero (giant condensed title + photo collage with parallax) -> 01/02 split sections -> values (dark, rippling rings) ->
-# team (dots that grow into photos near the cursor) -> photo band -> 03 (100-dot grid) -> quotes (dotted circle) ->
-# benefits (colored stacked rows) -> open roles (Ashby, via python3 fetch-careers.py). Copy + photos: data/careers.json.
+# hero -> backers -> who/how panels -> values -> team film with a quote -> journey (300 squares) -> benefits -> open roles
+# (Ashby, via python3 fetch-careers.py). Copy + photos: data/careers.json.
 import json as _json, html as _html
 _cr = _json.load(open("data/careers.json"))
 _roles = _json.load(open("data/careers-roles.json"))
@@ -941,9 +940,9 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
         <div class="cr-vtext" id="crVText" aria-live="polite"><p>{_e(_vv["body"])}</p></div>
       </div>
     </section>
-    <section class="cr-team" aria-labelledby="crTeamTitle">
+    <section class="cr-team" aria-label="A word from the team">
       <video class="cr-team-vid" id="crTeamVid" data-mux="{_tm["video"]}" muted loop playsinline preload="none" poster="https://image.mux.com/{_tm["video"]}/thumbnail.webp?width=1920&amp;time=1" aria-hidden="true"></video>
-      <div class="cr-team-copy"><h2 id="crTeamTitle">{_e(_tm["title"])}</h2>{_btn(_tm["cta"], "#open-roles", "blue")}</div>
+      <figure class="cr-team-quote"><blockquote>{_e(_tm["quote"]["text"])}</blockquote><figcaption><b>{_e(_tm["quote"]["name"])}</b> {_e(_tm["quote"]["role"])}</figcaption></figure>
       <button class="cr-vid-btn" type="button" aria-label="Pause video" data-state="playing"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
     </section>
     <section class="cr-join" aria-labelledby="crJoinTitle">

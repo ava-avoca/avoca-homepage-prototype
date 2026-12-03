@@ -119,13 +119,12 @@
     ]
   },
   "team": {
-    "title": "Meet the Avoca team",
-    "cta": "Join them",
-    "video": "lG01KBOdvm7Egvhb023A3aN6EPoXQj6MZ2W02puurqz02Fw"
-  },
-  "band": {
-    "img": "assets/about/come-join-us.avif",
-    "pos": "50% 30%"
+    "video": "lG01KBOdvm7Egvhb023A3aN6EPoXQj6MZ2W02puurqz02Fw",
+    "quote": {
+      "text": "The people at Avoca are the reason I'm here. Not the market, not the tech stack, the people.",
+      "name": "Rong Ye",
+      "role": "Software Engineering"
+    }
   },
   "join": {
     "stat": "300",
@@ -147,23 +146,6 @@
       }
     ]
   },
-  "quotes": [
-    {
-      "text": "The people at Avoca are the reason I'm here. Not the market, not the tech stack, the people.",
-      "name": "Rong Ye",
-      "role": "Software Engineering"
-    },
-    {
-      "text": "Real trust, real ownership, and a team that celebrates wins together.",
-      "name": "Rafi Derringer",
-      "role": "Strategic Account Executive"
-    },
-    {
-      "text": "I've never been around a more brilliant team, and I genuinely learn something new every day.",
-      "name": "Nina Udeagha",
-      "role": "Technical Account Manager"
-    }
-  ],
   "benefits": {
     "title": "Top-notch benefits",
     "body": "Everything you need to do your best work and live a great life outside of it. Pick a group to see the details.",
