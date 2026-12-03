@@ -164,14 +164,14 @@ pw_form = f'<form class="ux-form" action="#" onsubmit="return false"><label clas
 open("password.html", "w").write(status("Password Required | Avoca", "Password required", "Enter the password to see this page.", pw_form, icon=LOCK, tone="muted", redirect=False))
 err_actions = f'<div class="ux-actions">{btn("Try again", "javascript:location.reload()")}{btn("Back to home", "index.html", "navy")}</div>'
 open("error.html", "w").write(status("Something went wrong | Avoca", "Something went wrong", "We hit an unexpected error, so try again.", err_actions, icon=ALERT, tone="alert", redirect=False))
-# 404: a builder's shop wall. Pegboard ground, tape-measure edge, the builder at center, tools hung around the edges.
+# 404: a builder's wall. White pegboard ground, tape-measure edge, a tradesperson at center, other trades hung around the edges.
 # Photos: Unsplash License (free, no attribution required; credited anyway). id -> (photo id, photographer, alt)
 NF = {
-    "hero":  ("photo-1473621038790-b778b4750efe", "Clark Young", "A man working at a bench inside a tool shed"),
-    "plane": ("photo-1761544775537-c024e7707477", "Minh Đức", "Hand planes and chisels hung on a dark workshop wall"),
-    "carve": ("photo-1759523121247-76be6b3490b2", "Sander Hallaste", "Gloved hands carving wood with a chisel"),
-    "rack":  ("photo-1426927308491-6380b6a9936f", "Barn Images", "Hand tools hanging in a tool rack"),
-    "anvil": ("photo-1511306162219-1c5a469ab86c", "Nicolas Hoizey", "A blacksmith working at an anvil in a garage"),
+    "hero":  ("photo-1633759593085-1eaeb724fc88", "Zohair Mirza", "A roofer tearing off shingles on a house roof under a blue sky"),
+    "plane": ("photo-1660330589827-da8ab7dd3c02", "Raze Solar", "An electrician in a navy hoodie working on an electrical meter"),
+    "carve": ("photo-1676210134190-3f2c0d5cf58d", "Timur Shakerzianov", "A plumber's hands fixing pipes under a sink"),
+    "rack":  ("photo-1624397640148-949b1732bb0a", "Bill Mead", "An installer setting a solar panel on a roof under a blue sky"),
+    "anvil": ("photo-1773430272653-375174373c4f", "Troy Allen", "A crew building a wooden deck outdoors"),
 }
 def nf_img(k, w, cls, eager=False):
     pid, who, alt = NF[k]
