@@ -134,7 +134,6 @@ PIN = ico("M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11zM12 12.5a2.
 TICKET = ico("M3 8V6h18v2a2.5 2.5 0 0 0 0 5v5H3v-5a2.5 2.5 0 0 0 0-5zM14 6v12")
 ALERT = ico("M12 4l9 16H3zM12 10v4.5M12 17.2v.1", "2")
 def btn(label, href, tone="blue"): return f'<a class="btn" data-variant="shift" data-tone="{tone}" data-size="md" href="{href}"><span class="btn-label">{label}</span></a>'
-HOME_DEMO = f'<div class="ux-actions">{btn("Back to home", "index.html")}{btn("Book a demo", "demo.html", "navy")}</div>'
 
 def status(title, heading, msg, extra="", icon=CHECK, tone="", redirect=True, robots="noindex"):
     r = '<p class="ux-redirect" data-redirect="index.html" data-seconds="10">Redirecting <a href="index.html">home</a> in <b>10</b> seconds...</p>' if redirect else ""
@@ -188,7 +187,7 @@ nf_body = f'''
         {nf_img("hero", 1100, "nf-hero", eager=True)}
         <div class="nf-notch"><div class="nf-card">
           <h1 class="nf-code"><span aria-hidden="true">404</span><span class="sr-only">Page not found</span></h1>
-          {HOME_DEMO}
+          <a class="nf-home" href="index.html">Back home<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
         </div></div>
       </div>
       {nf_img("rack", 520, "nf-rack")}

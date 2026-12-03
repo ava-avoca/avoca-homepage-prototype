@@ -113,9 +113,15 @@
 /* the card sits in a notch cut out of the photo: the white pegboard wraps it on top and right */
 .nf-notch { position: absolute; left: -1px; bottom: -1px; padding: 28px 28px 0 0; background: inherit; background-color: var(--white);
   background-image: radial-gradient(circle at center, var(--rule) 0 1.2px, transparent 1.6px); background-size: 20px 20px; }
-.nf-card { display: grid; justify-items: start; gap: 20px; padding: 32px 40px 40px; background: var(--cream-2); border: 1px solid var(--navy); box-shadow: var(--shadow-hard); }
-.nf-code { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 168px; line-height: .78; color: var(--blue); }
-.nf-card .ux-actions { justify-content: flex-start; margin: 0; }
+/* navy card, parchment type, blue hard shadow; the way home shows on hover (always on touch) */
+.nf-card { display: grid; justify-items: start; gap: 14px; padding: 36px 44px 28px; background: var(--navy); color: var(--cream); border: 1px solid var(--navy); box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--blue); }
+.nf-home { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--cream); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
+  opacity: 0; transform: translateY(4px); transition: opacity .25s, transform .25s cubic-bezier(.16,1,.3,1); }
+.nf-home svg { width: 12px; height: 12px; }
+.nf-card:is(:hover, :focus-within) .nf-home { opacity: 1; transform: none; }
+@media (hover: none) { .nf-home { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .nf-home { transition: none; } }
+.nf-code { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 168px; line-height: .78; color: var(--cream); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .nf-credit { margin: 0; padding: 0 48px 28px; font-size: 12px; color: var(--text-faint); }
 .nf-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
@@ -134,7 +140,6 @@
   .nf-plane, .nf-carve, .nf-rack, .nf-anvil { grid-row: auto; grid-column: auto; aspect-ratio: 1; }
   .nf-hero { height: 280px; }
   .nf-notch { margin-top: -96px; padding: 18px 18px 0 0; max-width: 82%; }
-  .nf-card .ux-actions { flex-direction: column; align-items: stretch; }
   .nf-card { padding: 24px 24px 28px; }
   .nf-code { font-size: 112px; }
 }
