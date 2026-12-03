@@ -14,10 +14,6 @@
           "label": "Talk to our platform team",
           "href": "demo.html"
         },
-        "cta2": {
-          "label": "Read the Sila story",
-          "href": "customer.html?slug=sila-services"
-        },
         "cards": [
           {
             "name": "Sila Services",
@@ -109,15 +105,15 @@
         "items": [
           {
             "title": "The playbook stops at the phone.",
-            "text": "Each brand you buy has its own CSRs, scripts, answering service and CRM setup. You can standardize pricing and procurement in a quarter. The front office takes years."
+            "text": "Each brand you buy has its own CSRs, scripts and CRM. The front office is the last thing to standardize."
           },
           {
             "title": "Booking rate is the lever nobody can see.",
-            "text": "It swings brand to brand and month to month, and it only shows up when revenue misses plan."
+            "text": "It swings brand to brand and only shows up when revenue misses plan."
           },
           {
             "title": "Turnover resets the work.",
-            "text": "When a good CSR leaves, the brand's booking rate leaves with them, and the hiring and training start over."
+            "text": "When a good CSR leaves, the brand's booking rate leaves too."
           }
         ]
       },
@@ -126,7 +122,7 @@
         "items": [
           {
             "title": "One playbook, every brand.",
-            "text": "What works at one brand becomes the starting point for the next: call flows, scripts, transfer rules and Coach rubrics. Each brand keeps its own name, voice, hours, service area and pricing.",
+            "text": "Call flows, scripts and transfer rules carry from brand to brand. Each keeps its own name and voice.",
             "proof": {
               "big": "40+",
               "label": "brands on one playbook at Sila",
@@ -137,7 +133,7 @@
           },
           {
             "title": "Plug in acquisitions fast.",
-            "text": "New brands typically take live calls within about three weeks of setup, starting from your playbook instead of a blank page. Native integrations with ServiceTitan (Certified App), Housecall Pro, FieldRoutes and PestPac, so brands on different systems still run one playbook.",
+            "text": "New brands take live calls in about three weeks, on ServiceTitan, Housecall Pro, FieldRoutes or PestPac.",
             "proof": {
               "quote": "We can buy three, four, or five more locations and not worry about plugging them into what we already have.",
               "by": "Lawrence Castillo, President and Operating Partner, Brody Pennell",
@@ -146,14 +142,14 @@
           },
           {
             "title": "See the whole portfolio.",
-            "text": "The Portfolio dashboard puts every brand side by side, grouped by region: calls, booked jobs, booking rate. Enterprise Coach shows call quality for every brand in one place. Portfolio-level API keys and scheduled data export feed your own BI.",
+            "text": "Calls, booked jobs and booking rate for every brand, side by side, with export to your BI.",
             "proof": {
               "skeleton": "Portfolio dashboard"
             }
           },
           {
             "title": "Value creation you can measure.",
-            "text": "More booked jobs from the calls you already pay for, nights and weekends covered, and outbound campaigns that fill slow weeks and sell memberships, without adding seats.",
+            "text": "More booked jobs from the calls you already pay for, without adding seats.",
             "proof": {
               "big": "32%",
               "label": "of AI-booked jobs at PE-backed customers came in at nights or weekends",
@@ -162,28 +158,6 @@
           }
         ]
       },
-      "proof": [
-        {
-          "big": "40+",
-          "label": "brands on one playbook",
-          "src": "Sila"
-        },
-        {
-          "big": "$100M+",
-          "label": "in revenue booked through Avoca this year",
-          "src": "Sila"
-        },
-        {
-          "big": "90+",
-          "label": "multi-brand groups on Avoca",
-          "src": ""
-        },
-        {
-          "big": "3 weeks",
-          "label": "typical time for a new brand to take live calls",
-          "src": ""
-        }
-      ],
       "story": {
         "title": "One playbook across 40+ brands",
         "body": "Sila piloted Avoca at one brand. Within a month, booking rates were above its third-party answering services, so it moved to an accelerated rollout.",
@@ -196,15 +170,6 @@
             "quote": "We had such an outstanding improvement to the business through Avoca's Responder that we just doubled down… We went to an accelerated rollout because within a month of running that trial, we were seeing booking rates that were well above our third parties.",
             "by": "Keith Chisholm, CTO, Sila Services",
             "href": "customer.html?slug=sila-services"
-          },
-          {
-            "name": "Brody Pennell",
-            "img": "assets/customers/brody-poster.jpg",
-            "big": "",
-            "label": "",
-            "quote": "We can buy three, four, or five more locations and not worry about plugging them into what we already have.",
-            "by": "Lawrence Castillo, President and Operating Partner, Brody Pennell",
-            "href": "customer.html?slug=brody-pennell-platform-consolidation"
           }
         ]
       },
@@ -213,43 +178,22 @@
         "steps": [
           {
             "title": "Pilot one brand",
-            "text": "We connect your CRM, load that brand's services, fees and service area, and measure booking rate against today's setup. Most platforms know within a month."
+            "text": "We connect its CRM and measure booking rate against today's setup."
           },
           {
             "title": "Lock in the playbook",
-            "text": "What works becomes the starting point for every brand: call flows, transfer rules, outbound campaigns, Coach rubrics."
+            "text": "What works becomes the starting point for every brand."
           },
           {
             "title": "Roll out brand by brand",
-            "text": "Each brand starts from the playbook with its own name and rules, and typically takes live calls within about three weeks of setup."
+            "text": "Each brand keeps its own name and rules, and takes live calls in about three weeks."
           },
           {
             "title": "Add every acquisition",
             "text": "Avoca becomes a line in the 100-day plan, not a project."
           }
         ],
-        "note": "A dedicated platform team runs it with you: an implementation manager, deployment engineers and an account manager who knows every brand."
-      },
-      "hood": {
-        "title": "Under the hood",
-        "items": [
-          {
-            "title": "SOC 2 Type 2",
-            "text": "And single sign-on, with role defaults set once for the platform."
-          },
-          {
-            "title": "Human backup",
-            "text": "Trained CSRs behind the agent for the calls AI shouldn't take."
-          },
-          {
-            "title": "API, webhooks and data export",
-            "text": "At the brand, enterprise or portfolio level."
-          }
-        ],
-        "link": {
-          "label": "Security and contact center detail",
-          "href": "enterprise.html"
-        }
+        "note": ""
       },
       "faq": [
         {
@@ -259,14 +203,6 @@
         {
           "q": "Our brands run on different CRMs. Does that work?",
           "a": "Yes. Each brand connects its own system: ServiceTitan, Housecall Pro, FieldRoutes, PestPac and more. The playbook and reporting sit above them."
-        },
-        {
-          "q": "How fast can we add a new acquisition?",
-          "a": "New brands typically take live calls within about three weeks of setup. Each one starts from your playbook, so most of the work is connecting its CRM and loading its services and service area."
-        },
-        {
-          "q": "Can we see results across the whole portfolio?",
-          "a": "Yes. The Portfolio dashboard shows every brand side by side, grouped by region, and data export sends it to your BI on a schedule."
         },
         {
           "q": "Do we have to replace our CSRs?",
