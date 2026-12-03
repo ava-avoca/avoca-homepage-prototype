@@ -172,7 +172,8 @@
       <div class="cs-group"><p class="cs-eb">Published</p><ul>${row(I_CAL, date(p.date))}${p.readMin ? row(I_CLK, `${p.readMin} min read`) : ""}</ul></div>
       <div class="cs-group"><p class="cs-eb">Topic</p><ul><li><a class="bp-topic" href="blog.html?topic=${encodeURIComponent(p.topic)}"><span class="ic">${topicIco(p.topic)}</span>${esc(p.category)}</a></li></ul></div>`;
   const lead = document.getElementById("bpLead");
-  if (p.img) lead.innerHTML = `<img src="${img(p.img, 1600)}" alt="" width="${p.imgW || 1600}" height="${p.imgH || 900}">`; else lead.remove();
+  lead.nextElementSibling?.classList.contains("cs-rule") && lead.nextElementSibling.remove(); // its divider goes too (it would cut through the sidebar facts)
+  lead.remove(); // blog posts open straight into the text: no lead image (the Sanity image still feeds the share/JSON-LD tags)
   const art = document.getElementById("csBody");
   art.innerHTML = p.html;
 
