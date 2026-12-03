@@ -226,7 +226,9 @@
     stick.style.marginTop = "0px";
     if (matchMedia("(max-width: 900px)").matches) return;
     // the contents + subscribe start level with the article, below the divider under the hero visual (as on the customer story)
-    stick.style.marginTop = Math.max(0, art.getBoundingClientRect().top - stick.getBoundingClientRect().top) + "px";
+    // when the intro divider is there, the contents start level with the first section heading below it (flush with the article's sections)
+    const anchor = art.querySelector(":scope > .bp-intro-rule + h2") || art;
+    stick.style.marginTop = Math.max(0, anchor.getBoundingClientRect().top - stick.getBoundingClientRect().top) + "px";
   };
   addEventListener("load", align); addEventListener("resize", align); align(); document.fonts?.ready.then(align);
   const links = [...post.querySelectorAll(".cs-toc a")];
