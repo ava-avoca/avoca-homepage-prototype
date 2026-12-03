@@ -300,8 +300,10 @@ main .bl-head h1 { font-size: clamp(36px, 3.2vw, 52px); }
 .bl-side-date { font-size: 13px; color: color-mix(in srgb, var(--navy) 60%, transparent); }
 @media (min-width: 901px) {
   .bl-hero-grid { align-items: start; }
-  .bl-lead { min-height: 0; aspect-ratio: 4 / 3; position: sticky; top: var(--bl-stick, 96px); }
+  .bl-lead { min-height: 0; aspect-ratio: 16 / 9; position: sticky; top: var(--bl-stick, 96px); }
   .bl-vid-btn { position: sticky; top: calc(var(--bl-stick, 96px) + 20px); }
   .bl-side-txt { gap: 10px; }
 }
 @media (max-width: 900px) { .bl-hero { padding-top: 88px; } .bl-head { margin-bottom: 48px; } }
+.bl-side-date { display: inline-flex; align-items: center; gap: 6px; }
+.bl-side-date svg { width: 14px; height: 14px; fill: currentColor; flex: none; }

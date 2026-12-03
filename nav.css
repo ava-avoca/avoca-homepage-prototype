@@ -444,7 +444,8 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
 /* desktop bar: logo | items | actions on a grid. Items take their own width with one equal gap between
    them (the old fixed-width slots left uneven gaps), and the group sits centred between logo and actions. */
 @media (min-width: 1181px) {
-  .nav-bar { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, auto) minmax(0, 1fr); column-gap: clamp(32px, 3.4vw, 64px); }
+  .nav-bar { display: grid; grid-template-columns: auto repeat(4, auto) minmax(0, 1fr); column-gap: clamp(32px, 3vw, 48px); } /* links sit left, right after the logo */
+  .nav .brand { width: auto; min-width: 150px; margin-right: clamp(8px, 1.5vw, 24px); }
   .nav .nav-trigger:nth-of-type(n), .nav .nav-customers { width: auto; }
   .nav .brand { justify-self: start; }
   .nav-actions { justify-self: end; }

@@ -1020,7 +1020,7 @@ body > .dd-list { display: block; }
 .nav.float .brand-set img { filter: brightness(0) invert(10%) sepia(40%) saturate(3600%) hue-rotate(213deg) brightness(.85); }
 .nav.float .nav-login { color: var(--navy); border-color: color-mix(in srgb, var(--navy) 60%, transparent); }
 .nav.float .nav-demo { background: var(--navy); color: var(--cream); }
-.nav.float .nav-demo:hover, .nav.float .nav-demo:focus-visible { box-shadow: 4px 4px 0 var(--blue); }
+.nav.float .nav-demo:hover, .nav.float .nav-demo:focus-visible { box-shadow: none; } /* hover = the shift dip only (buttons.css) */
 .nav.float .nav-burger i { background: var(--navy); }
 .hero.nav-floating { z-index: 60; }
 /* rings note v2: dot + title in one row above the rule, description below */
