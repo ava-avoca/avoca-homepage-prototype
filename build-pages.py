@@ -1012,6 +1012,15 @@ for P in _sg:
     title = title.replace("\n", "<br>")
     seg = "".join(f'<a href="{o["slug"]}.html"{" aria-current=page" if o is P else ""}>{_e(o["nav"])}</a>' for o in _sg)
     photos = H["photos"]  # seven: three around the title, four in the strip (the about page's slots and parallax)
+    strip = _cr_photos(_SG_STRIP, photos, True)
+    SP = H.get("spot")  # one strip photo opens a customer card with key stats on hover/focus
+    if SP:
+        stats = "".join(f'<li><b>{_e(s["big"])}</b><span>{_e(s["label"])}</span></li>' for s in SP["stats"])
+        card = f'<a class="sg-spot" href="{SP["href"]}" aria-label="{_e(SP["name"])}: {_e(SP["link"])}"><span class="sg-spot-dot" aria-hidden="true">{_e(SP["name"])}<i>+</i></span><span class="sg-spot-card"><img src="{SP["logo"]}" alt="{_e(SP["name"])}"><ul>{stats}</ul><span class="sg-spot-link">{_e(SP["link"])} {_ARR}</span></span></a>'
+        slots = strip.split("\n          ")  # one line per photo slot
+        k = SP["slot"]
+        slots[k] = slots[k].replace('<div class="cr-ph', '<div class="cr-ph sg-spot-ph', 1)[:-len("</div></div>")] + card + "</div></div>"  # inside .cr-ph-in so it rides the parallax
+        strip = "\n          ".join(slots)
     logos = "".join(f'<li>{(f"<img src={chr(34)}{l["src"]}{chr(34)} alt={chr(34)}{_e(l["name"])}{chr(34)} loading=lazy>") if l["src"] else f"<span class={chr(34)}cr-skel sg-logo-skel{chr(34)} role=img aria-label={chr(34)}{_e(l["name"])} logo to come{chr(34)}></span>"}</li>' for l in H["logos"])
     badges = f'<ul class="sg-badges">{"".join(f"<li>{_e(b)}</li>" for b in H["badges"])}</ul>' if H["badges"] else ""
     prob = "".join(f'<li><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></li>' for i, it in enumerate(P["problem"]["items"]))
@@ -1043,8 +1052,8 @@ for P in _sg:
         <h1 class="cr-title sg-title" id="sgTitle">{title}</h1>
         <div class="cr-lede sg-lede"><p>{f'<b>{_e(H["eyebrow"])}.</b> ' if H["eyebrow"] else ""}{_e(H["sub"])}</p><div class="sg-ctas">{_sgbtn(H["cta"]["label"], cta1)}{_sgbtn(H["cta2"]["label"], H["cta2"]["href"], "cream") if H.get("cta2") else ""}</div></div>
       </div>
-      <div class="cr-strip sg-strip" aria-hidden="true">
-          {_cr_photos(_SG_STRIP, photos, True)}
+      <div class="cr-strip sg-strip">
+          {strip}
       </div>
     </section>
     <section class="cr-backers sg-logos" aria-labelledby="sgLogos">

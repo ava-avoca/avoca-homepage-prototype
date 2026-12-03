@@ -99,7 +99,28 @@
             "pos": "50% 50%"
           }
         ],
-        "logos_note": "Placeholder: logos from our customer library fill the slots for TurnPoint, Authority Brands, Milestone, GBI Pools, Rescue Air and My Plumber Plus until their files arrive."
+        "logos_note": "Placeholder: logos from our customer library fill the slots for TurnPoint, Authority Brands, Milestone, GBI Pools, Rescue Air and My Plumber Plus until their files arrive.",
+        "spot": {
+          "slot": 2,
+          "name": "Sila Services",
+          "logo": "assets/l-sila.svg",
+          "stats": [
+            {
+              "big": "40+",
+              "label": "brands on one playbook"
+            },
+            {
+              "big": "$100M+",
+              "label": "booked through Avoca this year"
+            },
+            {
+              "big": "100,000+",
+              "label": "jobs booked"
+            }
+          ],
+          "href": "customer.html?slug=sila-services",
+          "link": "Read the story"
+        }
       },
       "problem": {
         "title": "Every add-on comes with its own front office",

@@ -169,3 +169,25 @@
   .sg-hood-list li { grid-template-columns: 1fr; row-gap: 6px; }
   .sg-quote { right: calc(var(--pad) + 8px); left: var(--pad); width: auto; }
 }
+
+/* ---------- Hero spot: one strip photo (the featured customer) opens a stat card on hover or focus ---------- */
+.sg-spot-ph { z-index: 3; }
+.sg-spot { position: absolute; inset: 0; display: block; color: var(--ink); text-decoration: none; }
+.sg-spot-dot { position: absolute; left: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; background: #fff; border: 1px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--blue); font: 600 .875rem/1 var(--sans); color: var(--ink); transition: opacity .2s; }
+.sg-spot-dot i { font-style: normal; font-weight: 500; color: var(--blue-ink); }
+.sg-spot-card { position: absolute; left: 20px; bottom: 20px; width: min(340px, calc(100% - 40px)); padding: 24px 24px 20px; background: #fff; border: 1px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--blue); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .25s, transform .35s cubic-bezier(.2, .7, .2, 1); }
+.sg-spot-card img { display: block; height: 30px; width: auto; margin-bottom: 18px; filter: none; object-fit: contain; }
+.sg-spot-card ul { margin: 0; padding: 0; list-style: none; }
+.sg-spot-card li { display: grid; grid-template-columns: 8rem 1fr; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
+.sg-spot-card b { font: 500 1.625rem/1 var(--sans); letter-spacing: -.03em; color: var(--blue-ink); }
+.sg-spot-card li span { font: 500 .9375rem/1.3 var(--sans); }
+.sg-spot-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font: 600 .9375rem/1 var(--sans); color: var(--blue-ink); }
+.sg-spot-link .cr-arr { width: 16px; height: 16px; }
+.sg-spot:is(:hover, :focus-visible) .sg-spot-card { opacity: 1; transform: none; }
+.sg-spot:is(:hover, :focus-visible) .sg-spot-dot { opacity: 0; }
+.sg-spot:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .sg-spot-card { transition: opacity .2s; transform: none; } }
+@media (hover: none), (max-width: 1023px) { .sg-spot-card, .sg-spot-dot { display: none; } }
+.sg-spot-ph .cr-ph-in { position: relative; }
