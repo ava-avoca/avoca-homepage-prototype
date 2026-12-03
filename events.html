@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Events | Avoca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://stream.mux.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Special+Gothic+Condensed+One&family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet" />
+  <meta name="description" content="Avoca is the AI front office for service businesses: answer every call, follow up on every lead and fill the board." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/" />
+  <meta property="og:title" content="Avoca | AI For Service Businesses" />
+  <meta name="twitter:title" content="Avoca | AI For Service Businesses" />
+  <meta property="og:description" content="The AI front office for service businesses: answer every call, follow up on every lead and fill the board." />
+  <meta property="og:image" content="https://avoca-homepage-prototype.vercel.app/assets/og.jpg?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://avoca-homepage-prototype.vercel.app/assets/og.jpg?v=2" />
+  <link rel="icon" href="assets/logo-icon.svg" />
+  <script src="tokens-live.js?v=1"></script>
+    <link rel="stylesheet" href="buttons.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=1794973406" />
+  <link rel="stylesheet" href="stack.css?v=1" />
+  <link rel="stylesheet" href="product/product.css?v=76" />
+  <link rel="stylesheet" href="nav.css?v=1794972017" />
+  <link rel="stylesheet" href="mobile.css?v=42" />
+  <link rel="stylesheet" href="ind-bento.css?v=29" />
+  <link rel="stylesheet" href="ind-grid.css?v=3" />
+  <link rel="stylesheet" href="layout.css" />
+  <link rel="stylesheet" href="mast-b.css?v=7" />
+  <link rel="stylesheet" href="customers.css?v=88" />
+  <link rel="stylesheet" href="podcast.css?v=88" />
+  <link rel="stylesheet" href="events.css?v=88" />
+</head>
+<body class="cms pd-body ev-body">
+  <main class="pd-page" id="evPage">
+    <div class="pd-bg" id="pdBg" aria-hidden="true"></div>
+    <header class="pd-bar pd-in" data-g="top">
+      <div class="pd-bar-l">
+        <a class="pd-brand" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon.svg" width="30" height="30" alt=""><span>Avoca<br>Events</span></a>
+        <div class="pd-seasons" role="tablist" aria-label="Year" id="pdSeasons"></div>
+      </div>
+      <a class="pd-explore" href="index.html">Explore Avoca<svg viewBox="0 0 16 16" aria-hidden="true" data-lt="arrow-right"><path d="M3 8h10M8.8 3.8L13 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </header>
+    <section class="pd-copy" id="pdCopy" aria-live="polite">
+      <p class="pd-epn pd-in" data-g="content" id="pdEpn"></p>
+      <h1 class="pd-in" data-g="content" id="pdTitle"></h1>
+      <p class="pd-dek pd-in" data-g="content" id="pdDek"></p>
+      <div class="pd-acts pd-in" data-g="content">
+        <button type="button" class="btn pd-cta" data-variant="shift" data-tone="cream" id="evRecap" hidden><svg class="btn-ico" viewBox="0 0 256 256" aria-hidden="true" data-lt="play"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><span class="btn-label">Watch the recap</span></button>
+        <form class="ev-sub" id="evSub" novalidate>
+          <label class="ev-email" hidden><input type="email" placeholder="Work email" aria-label="Work email" autocomplete="email"></label>
+          <button type="submit" class="ev-subbtn">Subscribe</button>
+          <p class="ev-msg" role="status" hidden></p>
+        </form>
+        <a class="ev-more" id="evMore" target="_blank" rel="noopener"></a>
+      </div>
+      <p class="pd-meta pd-in" data-g="content" id="pdMeta"></p>
+    </section>
+    <section class="pd-strip" aria-label="Events">
+      <div class="pd-arrows pd-in" data-g="content"><button type="button" class="pd-arrow" data-d="-1" aria-label="Previous event"><svg viewBox="0 0 16 16" aria-hidden="true" data-lt="arrow-right" data-lt-flip><path d="M13 8H3M7.2 3.8L3 8l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><button type="button" class="pd-arrow" data-d="1" aria-label="Next event"><svg viewBox="0 0 16 16" aria-hidden="true" data-lt="arrow-right"><path d="M3 8h10M8.8 3.8L13 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+      <ol class="pd-eps" id="pdEps"></ol>
+    </section>
+    <div class="pd-film" id="pdFilm" role="dialog" aria-modal="true" aria-label="Event recap" hidden>
+      <div class="pd-film-bar"><p id="pdFilmTitle"></p><button type="button" class="pd-close" id="pdClose" aria-label="Close video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+      <div class="pd-player" id="pdPlayer"></div>
+    </div>
+  </main>
+
+  <footer class="site-ft">
+    <div class="ft-in">
+      <div class="ft-top">
+        <div class="ft-brand"><img loading="lazy" decoding="async" src="assets/logo-icon.svg" width="30" height="30" alt=""><img loading="lazy" decoding="async" src="assets/logo-wordmark.svg" width="81" height="16" alt="Avoca"><p>The AI workforce for service businesses</p></div>
+        <div class="ft-col"><h4>Products</h4><a href="https://www.avoca.ai/inbound">Inbound</a><a href="https://www.avoca.ai/outbound">Outbound</a><a href="https://www.avoca.ai/speed-to-lead">Speed to Lead</a><a href="https://www.avoca.ai/google-lsa">Google LSA</a><a href="https://www.avoca.ai/simple-scheduler">Simple Scheduler</a><a href="https://www.avoca.ai/coach">Analytics &amp; Coach</a><a href="https://www.avoca.ai/web-chat">Web Chat</a></div><div class="ft-col"><h4>Resources</h4><a href="blog.html">Blog</a><a href="podcast.html">Podcast</a><a href="https://www.avoca.ai/customers">Customers</a><a href="https://www.avoca.ai/industries-we-serve">Industries</a><a href="https://www.avoca.ai/refer">Referral Program</a></div><div class="ft-col"><h4>Company</h4><a href="https://www.avoca.ai/careers">Careers</a><a href="https://www.avoca.ai/partnership-program">Partnerships</a><a href="https://www.avoca.ai/careers#open-roles">Open Roles</a><a href="demo.html">Book a Demo</a><a href="talk.html">Talk to our AI</a></div><div class="ft-col"><h4>Legal</h4><a href="https://www.avoca.ai/legal/terms-and-conditions">Terms &amp; Conditions</a><a href="https://www.avoca.ai/legal/privacy-policy">Privacy Policy</a><a href="https://www.avoca.ai/legal/avo-messaging">Avo Messaging Terms and Enrollment</a><a href="https://trust.avoca.ai/">Trust &amp; Safety</a></div>
+      </div>
+      <div class="bm" aria-hidden="true">
+    <svg class="bm-svg" viewBox="-0.6 -0.6 82.4 17.24" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id="bmStroke" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="81.2" y2="0">
+          <stop class="bm-s0" offset="0" stop-color="#a9c3e8" stop-opacity=".9"/>
+          <stop class="bm-s1" offset=".38" stop-color="#a9c3e8" stop-opacity=".55"/>
+          <stop class="bm-s2" offset=".5" stop-color="#a9c3e8" stop-opacity="0"/>
+          <stop offset="1" stop-color="#a9c3e8" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M3.30003 15.8792C3.931 14.2017 5.54849 12.9998 7.44639 12.9998C9.3443 12.9998 10.9618 14.2017 11.5927 15.8792H14.9178L9.52459 0.86625C9.37937 0.470644 9.00379 0.205234 8.58314 0.205234H6.33468C5.91403 0.205234 5.53348 0.470644 5.39327 0.86625L0 15.8792H3.30003ZM5.18292 10.3808L7.44639 3.83078L9.36434 9.37427L9.97025 11.1369C9.18905 10.8215 8.33776 10.6462 7.44639 10.6462C6.55503 10.6462 5.70872 10.8215 4.92753 11.1369L5.18793 10.3858L5.18292 10.3808Z M35.159 15.003C33.9321 14.3169 32.9606 13.3604 32.2445 12.1436C31.5284 10.9267 31.1678 9.5446 31.1678 8.00725C31.1678 6.4699 31.5284 5.11284 32.2445 3.89097C32.9606 2.6741 33.9321 1.71763 35.159 1.03158C36.3858 0.345528 37.7329 0 39.1951 0C40.6573 0 42.0245 0.345528 43.2413 1.03158C44.4582 1.71763 45.4246 2.6741 46.1357 3.89097C46.8468 5.10783 47.2024 6.47991 47.2024 8.00725C47.2024 9.53459 46.8468 10.9267 46.1357 12.1436C45.4246 13.3604 44.4582 14.3169 43.2313 15.003C42.0044 15.689 40.6573 16.0346 39.1951 16.0346C37.7329 16.0346 36.3858 15.689 35.159 15.003ZM41.684 12.5893C42.4001 12.1636 42.9609 11.5527 43.3665 10.7615C43.7721 9.97026 43.9724 9.04887 43.9724 8.00227C43.9724 6.95567 43.7721 6.03924 43.3665 5.25304C42.9609 4.46683 42.4001 3.86592 41.684 3.44528C40.9679 3.02463 40.1365 2.81932 39.1951 2.81932C38.2537 2.81932 37.4174 3.02964 36.6963 3.44528C35.9752 3.86091 35.4043 4.46683 35.0037 5.25304C34.5981 6.03924 34.3978 6.95567 34.3978 8.00227C34.3978 9.04887 34.5981 9.97026 35.0037 10.7615C35.4093 11.5527 35.9702 12.1636 36.6963 12.5893C37.4224 13.0149 38.2537 13.2302 39.1951 13.2302C40.1365 13.2302 40.9679 13.0149 41.684 12.5893Z M50.0418 3.8858C50.7379 2.66894 51.6843 1.71748 52.8911 1.03644C54.093 0.355396 55.4451 0.0148858 56.9374 0.0148858C58.685 0.0148858 60.2173 0.465577 61.5344 1.36195C62.8514 2.25832 63.7678 3.50022 64.2936 5.08765H61.7847C61.1788 5.08765 60.5979 4.82723 60.2324 4.3465C59.9369 3.9559 59.5814 3.64542 59.1708 3.40505C58.5198 3.02948 57.7686 2.8442 56.9173 2.8442C56.0059 2.8442 55.1947 3.05453 54.4836 3.48519C53.7725 3.91084 53.2217 4.51176 52.8261 5.29295C52.4305 6.07415 52.2301 6.98055 52.2301 8.02715C52.2301 9.07375 52.4305 9.97012 52.8261 10.7513C53.2217 11.5325 53.7775 12.1435 54.4836 12.5691C55.1897 12.9948 56.0059 13.2101 56.9173 13.2101C57.7686 13.2101 58.5198 13.0198 59.1708 12.6392C59.5814 12.3988 59.9369 12.0834 60.2324 11.6928C60.5979 11.212 61.1838 10.9466 61.7898 10.9466H64.2986C63.7728 12.549 62.8614 13.791 61.5494 14.6823C60.2424 15.5737 58.7051 16.0194 56.9374 16.0194C55.4401 16.0194 54.093 15.6789 52.8911 14.9978C51.6893 14.3168 50.7379 13.3703 50.0418 12.1585C49.3457 10.9466 49.0002 9.56951 49.0002 8.03216C49.0002 6.49481 49.3457 5.11269 50.0418 3.89583V3.8858Z M69.5816 15.8792C70.2125 14.2017 71.83 12.9998 73.7279 12.9998C75.6258 12.9998 77.2432 14.2017 77.8742 15.8792H81.1993L75.806 0.86625C75.6608 0.470644 75.2852 0.205234 74.8646 0.205234H72.6161C72.1955 0.205234 71.8149 0.470644 71.6747 0.86625L66.2815 15.8792H69.5816ZM71.4644 10.3808L73.7279 3.83078L75.6458 9.37427L75.9913 10.3808L76.2517 11.1369C75.4705 10.8215 74.6193 10.6462 73.7279 10.6462C72.8365 10.6462 71.9902 10.8215 71.209 11.1369L71.4694 10.3858L71.4644 10.3808Z M29.8657 0.220279L24.3672 15.2182C24.222 15.6138 23.8464 15.8742 23.4258 15.8742H21.0121C20.5915 15.8742 20.2159 15.6138 20.0707 15.2182L14.5722 0.220279H17.2213C17.647 0.220279 18.0275 0.490711 18.1677 0.896332L22.239 12.6693L26.2902 0.896332C26.4304 0.490711 26.811 0.220279 27.2366 0.220279H29.8657Z" fill="rgba(245,242,237,.045)" stroke="url(#bmStroke)" stroke-width=".14" stroke-linejoin="round"/>
+    </svg>
+  </div>
+      <div class="ft-bot">
+        <span>© 2026 Avoca AI</span>
+        <nav aria-label="Social"><a href="https://linkedin.com/company/avoca-ai">LinkedIn</a><a href="https://x.com/getavoca">X</a><a href="https://youtube.com/@avoca-ai">YouTube</a><a href="https://instagram.com/avoca.ai">Instagram</a><a href="https://www.facebook.com/profile.php?id=61576039259389">Facebook</a></nav>
+      </div>
+    </div>
+  </footer>
+  <script src="btn.js?v=1"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
+  <script src="lottie-icons.js?v=88"></script>
+  <script src="data/events.js?v=88"></script>
+  <script src="events.js?v=88"></script>
+  <script src="footer-mark.js?v=7"></script>
+</body>
+</html>

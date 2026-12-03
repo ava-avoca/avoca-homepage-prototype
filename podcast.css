@@ -1,106 +1,140 @@
-/* ================= Podcast (podcast.html): full-page like avoca.ai/media, rebuilt in the new system.
-   Deep-navy ground, display type, square controls, black scrims on footage (never navy), hard edges. ================= */
+/* ================= Podcast (podcast.html): laid out like linear.app/quality, in the Avoca system.
+   One screen: the episode's clip loops top right and fades into the deep-navy ground, the copy sits bottom left,
+   a strip of episode cards runs along the bottom. Square corners, black scrims on footage, no glow. ================= */
 body.pd-body { background: var(--navy-deep); color: var(--cream); }
-body.pd-body .bp { border-bottom-color: color-mix(in srgb, var(--cream) 12%, transparent); }
-body.pd-body .bp-frame { border-color: color-mix(in srgb, var(--cream) 12%, transparent); }
-body.pd-body .bp-frame i { background: var(--navy-deep); box-shadow: none; }
-body.pd-body .bp-frame i::after { background: color-mix(in srgb, var(--cream) 30%, transparent); }
 .pd-page a:not(.btn) { color: inherit; }
-.pd-page { --pd-x: max(24px, calc((100vw - min(1488px, 100vw - 48px)) / 2 + 69px)); } /* content inset = the site's rails + 69px */
+.pd-page { --pd-x: max(24px, calc((100vw - min(1488px, 100vw - 48px)) / 2 + 69px)); /* content inset = the site's rails + 69px */
+  --pd-dim: color-mix(in srgb, var(--cream) 62%, var(--navy-deep)); --pd-line: color-mix(in srgb, var(--cream) 22%, transparent);
+  --pd-ground: color-mix(in srgb, var(--navy-deep) 75%, #000); /* deep navy, a step darker than the site's: what the footage fades into */
+  background: var(--pd-ground);
+  position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 24px; padding: 36px 0 40px;
+  overflow: hidden; isolation: isolate; box-sizing: border-box; }
 
-/* ---------- 1. hero ---------- */
-.pd-hero { position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; overflow: hidden; isolation: isolate; }
-.pd-bg { position: absolute; inset: 0; z-index: -2; background: var(--navy-deep); }
-.pd-bg img, .pd-bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
+/* ---------- background clip: top right, faded out to the left and the bottom (mask on the footage, black scrim for the copy) ---------- */
+/* like linear.app/quality: the footage fills most of the screen (a little in from the left and bottom) and eases into the black ground
+   toward the left, right and bottom edges; a light black scrim behind the copy and the strip */
+.pd-bg { position: absolute; z-index: -1; top: 0; left: 7%; right: 0; bottom: 6%; pointer-events: none; background: var(--pd-ground);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.5) 13%, #000 29%, #000 77%, rgba(0,0,0,.3) 100%), linear-gradient(to top, transparent 0%, rgba(0,0,0,.5) 12%, #000 30%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.5) 13%, #000 29%, #000 77%, rgba(0,0,0,.3) 100%), linear-gradient(to top, transparent 0%, rgba(0,0,0,.5) 12%, #000 30%);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+.pd-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0,0,0,.48) 0%, rgba(0,0,0,0) 30%), linear-gradient(90deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,.24) 40%, rgba(0,0,0,0) 68%); }
+/* both sides of the screen fade into the deep-navy ground, over the footage (painted after .pd-bg, under the copy) */
+.pd-page::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pd-ground) 92%, transparent) 0%, color-mix(in srgb, var(--pd-ground) 45%, transparent) 10%, transparent 25%, transparent 76%, color-mix(in srgb, var(--pd-ground) 45%, transparent) 91%, color-mix(in srgb, var(--pd-ground) 92%, transparent) 100%); }
+.pd-bg img, .pd-bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 30%; }
+.pd-bg img { transition: opacity .5s ease; }
 .pd-bg video { opacity: 0; transition: opacity .8s ease; } .pd-bg video.on { opacity: 1; }
-.pd-scrim { position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.62) 38%, rgba(0,0,0,.12) 70%, rgba(0,0,0,.05) 100%),
-              linear-gradient(0deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,0) 32%), linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 22%); }
-.pd-bar { display: flex; align-items: center; justify-content: space-between; padding: 36px var(--pd-x) 0; }
-.pd-brand { display: inline-flex; align-items: center; gap: 14px; font-size: 15px; font-weight: 500; line-height: 1.15; }
+
+/* ---------- top bar: brand | show name | season tabs ............ Explore Avoca ---------- */
+.pd-bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 var(--pd-x); }
+.pd-bar-l { display: flex; align-items: center; gap: 48px; min-width: 0; }
+.pd-brand { display: inline-flex; align-items: center; gap: 14px; font-size: 15px; font-weight: 500; line-height: 1.15; flex: none; }
 .pd-brand img { filter: brightness(0) invert(95%) sepia(6%) saturate(250%) hue-rotate(350deg); }
 .pd-brand span { padding-left: 14px; border-left: 1px solid color-mix(in srgb, var(--cream) 35%, transparent); }
-.pd-explore { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; }
-.pd-explore svg { width: 15px; height: 15px; transition: translate .3s var(--ease-out); }
-.pd-explore:hover svg { translate: 3px 0; }
-.pd-copy { align-self: center; padding: 48px var(--pd-x); max-width: 760px; box-sizing: content-box; }
-.pd-eb { margin: 0 0 16px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--cream); }
-.pd-copy h1 { margin: 0 0 20px; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(52px, 5.4vw, 92px); line-height: .9; letter-spacing: .005em; }
-.pd-dek { margin: 0 0 32px; max-width: 580px; font-size: 18px; line-height: 1.6; color: var(--cream); }
-.pd-subs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.pd-ch { width: 56px; height: 56px; display: grid; place-items: center; background: color-mix(in srgb, var(--cream) 12%, rgba(0,0,0,.4)); border: 1px solid color-mix(in srgb, var(--cream) 22%, transparent); transition: background-color .2s, border-color .2s; }
-.pd-ch svg { width: 20px; height: 20px; }
-.pd-ch:hover, .pd-ch:focus-visible { background: var(--blue); border-color: var(--blue); }
-.pd-foot { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; padding: 0 var(--pd-x) 40px; }
-.pd-arrows { display: flex; gap: 8px; }
-.pd-arrow { all: unset; cursor: pointer; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--cream) 35%, transparent); transition: background-color .2s, border-color .2s; }
-.pd-arrow svg { width: 16px; height: 16px; }
+/* season / year tabs: plain text beside the show name, the current one underlined */
+.pd-seasons { display: flex; align-items: center; gap: 28px; }
+.pd-season { all: unset; cursor: pointer; padding: 6px 0; font-size: 14px; font-weight: 500; color: var(--pd-dim);
+  text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1.5px; text-underline-offset: 6px;
+  transition: color .2s, text-decoration-color .2s; }
+.pd-season:hover { color: var(--cream); text-decoration-color: color-mix(in srgb, var(--cream) 35%, transparent); }
+.pd-season[aria-selected="true"] { color: var(--cream); text-decoration-color: var(--cream); }
+.pd-season:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+.pd-explore { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; flex: none; }
+.pd-explore svg { width: 15px; height: 15px; }
+
+/* ---------- copy: bottom left, ~5 of 12 columns ---------- */
+.pd-copy { align-self: center; padding: 0 var(--pd-x) 8svh; max-width: 600px; box-sizing: content-box; }
+.pd-epn { margin: 0 0 12px; font-size: 13px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ombre-1); }
+.pd-copy h1 { margin: 0 0 16px; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(36px, 3.4vw, 56px); line-height: .94; letter-spacing: .005em; text-wrap: balance; }
+.pd-dek { margin: 0 0 28px; max-width: 520px; font-size: 17px; font-weight: 500; line-height: 1.55; color: color-mix(in srgb, var(--cream) 82%, var(--navy-deep)); text-wrap: pretty; transition: color .2s;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; } /* two lines max, then … */
+.pd-dek[hidden] { display: none; }
+.pd-dek.more { cursor: pointer; }
+.pd-dek.more:hover { color: var(--cream); }
+.pd-dek.more:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+.pd-dek.open { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+.pd-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-bottom: 20px; }
+/* CTA: default 44px button, tighter sides */
+.pd-cta { --btn-h: 52px; --btn-px: 28px; --btn-fs: 16px; }
+.pd-follow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; font-weight: 500; color: var(--pd-dim); }
+.pd-follow .pd-meta { gap: 4px 10px; }
+.pd-len { font-size: 15px; font-weight: 500; color: var(--pd-dim); }
+.pd-len:empty { display: none; }
+#pdSubs { display: flex; gap: 2px; }
+.pd-ch { width: 32px; height: 32px; display: grid; place-items: center; color: var(--pd-dim); transition: color .2s; }
+.pd-ch svg { width: 18px; height: 18px; }
+.pd-ch:hover, .pd-ch:focus-visible { color: var(--cream); }
+.pd-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0; font-size: 14px; font-weight: 500; color: var(--pd-dim); }
+.pd-meta i { font-style: normal; opacity: .6; }
+
+/* ---------- episode strip: arrows above, small 16:9 cards that sit on a common baseline; the current one grows ---------- */
+.pd-strip { min-width: 0; }
+.pd-arrows { display: flex; gap: 6px; padding: 0 var(--pd-x); margin-bottom: 24px; }
+.pd-arrow { all: unset; cursor: pointer; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--pd-line); transition: background-color .2s, border-color .2s; }
+.pd-arrow svg { width: 14px; height: 14px; }
 .pd-arrow:hover, .pd-arrow:focus-visible { background: var(--blue); border-color: var(--blue); }
-.pd-now { margin: 0; font-size: 15px; } .pd-now span { margin-right: 12px; color: var(--ombre-1); }
-.pd-cue { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; }
-.pd-cue svg { width: 15px; height: 15px; animation: pdCue 1.8s ease-in-out infinite; }
-@keyframes pdCue { 50% { translate: 0 4px; } }
+.pd-arrow:disabled { opacity: .35; cursor: default; background: none; border-color: var(--pd-line); }
+/* every card is exactly its thumbnail wide (--pd-card, the current one --pd-card-on), so card N starts at N x (card + gap) and the strip
+   can put any card's left edge on the copy's inset (the page script scrolls it there); the trailing spacer lets the last cards reach it too */
+.pd-eps { --pd-move: .6s; --pd-ease: cubic-bezier(.65, 0, .35, 1); /* card resize + strip scroll share this (podcast.js / events.js) */ --pd-card: 160px; --pd-card-on: 200px; --pd-gap: 28px; list-style: none; margin: 0; padding: 8px var(--pd-x) 8px; display: flex; align-items: flex-end; gap: var(--pd-gap);
+  overflow-x: auto; scrollbar-width: none; }
+.pd-eps::after { content: ""; flex: none; width: max(0px, calc(100vw - var(--pd-x) - var(--pd-card-on) - var(--pd-gap))); height: 1px; }
+.pd-eps::-webkit-scrollbar { display: none; }
+/* cards are 16:9 at two sizes (current = 1.25x); each slot is as tall as the current card's, cards sit on its bottom, so the strip
+   (and the arrows above it) never changes height. 44px = 10px gap + 14px number + 2px + 18px name */
+.pd-eps li { flex: none; min-height: calc(var(--pd-card-on) * 9 / 16 + 44px); display: flex; align-items: flex-end; }
+.pd-ep { all: unset; cursor: pointer; display: block; color: var(--cream); }
+.pd-ep-img { position: relative; display: block; width: var(--pd-card); aspect-ratio: 16 / 9; margin-bottom: 10px; overflow: hidden; background: var(--navy);
+  transform-origin: 0 100%; transition: width var(--pd-move) var(--pd-ease), outline-color var(--pd-move) var(--pd-ease); }
+.pd-ep-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: .7; transition: opacity var(--pd-move) var(--pd-ease); }
+.pd-ep:hover .pd-ep-img img, .pd-ep.on .pd-ep-img img { opacity: 1; }
+.pd-ep.on .pd-ep-img { width: var(--pd-card-on); outline: 1.5px solid var(--cream-2); outline-offset: 3px; }
+.pd-ep:focus-visible .pd-ep-img { outline: 1.5px solid var(--cream); outline-offset: 3px; }
+.pd-ep-n { display: block; margin-bottom: 2px; font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--pd-dim); }
+.pd-ep b { display: block; width: 0; min-width: 100%; font-weight: 500; font-size: 14px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: color-mix(in srgb, var(--cream) 80%, var(--navy-deep)); }
+.pd-ep.on b { color: var(--cream); }
+.pd-ep.on .pd-ep-n { color: var(--ombre-1); }
+/* a season with no episodes yet: skeleton card, never a stand-in image */
+.pd-ep.soon { cursor: default; }
+.pd-ep.soon .pd-ep-img { background: color-mix(in srgb, var(--cream) 6%, var(--navy-deep)); border: 1px dashed var(--pd-line); box-sizing: border-box; display: grid; place-items: center; font-size: 12px; font-weight: 500; color: var(--pd-dim); }
 
-/* ---------- 2. film: grows from inset (16:9 between the rails) to the full screen as --pd-film-p runs 0 -> 1 ---------- */
-.pd-film { --pd-film-p: 0; --pd-inset: var(--pd-x); --pd-h0: calc((100vw - var(--pd-inset) * 2) * 9 / 16); position: relative; z-index: 2; height: 160svh; }
-.pd-stage { position: sticky; top: 0; height: 100svh; display: flex; justify-content: center; align-items: flex-start; }
-.pd-player { position: relative; overflow: hidden; background: #000;
-  width: calc(100% - var(--pd-inset) * 2 * (1 - var(--pd-film-p)));
-  height: calc(var(--pd-h0) + (100svh - var(--pd-h0)) * var(--pd-film-p));
-  margin-top: calc(48px * (1 - var(--pd-film-p))); }
-.pd-player img, .pd-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; display: block; }
-.pd-player iframe { z-index: 2; }
-.pd-play { all: unset; cursor: pointer; position: absolute; z-index: 1; left: 50%; top: 50%; translate: -50% -50%; width: 84px; height: 84px; display: grid; place-items: center;
-  background: var(--cream-2); color: var(--navy); transition: background-color .2s, color .2s; }
-.pd-play svg { width: 28px; height: 28px; margin-left: 4px; }
-.pd-play:hover, .pd-play:focus-visible { background: var(--blue); color: #fff; }
-.pd-player.live .pd-play { display: none; }
-
-/* ---------- 3. episode details + all episodes ---------- */
-.pd-info { padding: 64px 0; }
-.pd-info-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: start; }
-.pd-epn { margin: 0 0 10px; font-size: 13px; color: var(--ombre-1); }
-.pd-info h2 { margin: 0 0 12px; font-weight: 500; font-size: clamp(30px, 2.6vw, 42px); letter-spacing: -.02em; }
-.pd-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-size: 15px; color: color-mix(in srgb, var(--cream) 80%, var(--navy)); }
-.pd-meta span { color: color-mix(in srgb, var(--cream) 62%, var(--navy)); }
-.pd-sum { margin: 0 0 24px; font-size: 17px; line-height: 1.65; color: color-mix(in srgb, var(--cream) 85%, var(--navy)); }
-.pd-also { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; font-size: 14px; color: color-mix(in srgb, var(--cream) 65%, var(--navy)); }
-.pd-also nav { display: flex; flex-wrap: wrap; gap: 8px; }
-.pd-also a { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; color: var(--cream); border: 1px solid color-mix(in srgb, var(--cream) 22%, transparent); transition: border-color .2s, background-color .2s; }
-.pd-also a svg { width: 15px; height: 15px; }
-.pd-also a:hover { border-color: var(--cream); background: color-mix(in srgb, var(--cream) 6%, transparent); }
-.pd-eps-sec { padding: 72px 0 120px; }
-.pd-eps-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 28px; }
-.pd-eps-head h2 { margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(36px, 3vw, 48px); line-height: .95; }
-.pd-eps-head span { font-size: 14px; color: color-mix(in srgb, var(--cream) 65%, var(--navy)); }
-.pd-eps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 16px; }
-.pd-ep { all: unset; cursor: pointer; display: grid; gap: 10px; width: 100%; color: var(--cream); }
-.pd-ep-img { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--navy); outline: 2px solid transparent; outline-offset: 4px; transition: outline-color .25s; }
-.pd-ep-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: scale .7s var(--ease-out); }
-.pd-ep:hover .pd-ep-img img { scale: 1.03; }
-.pd-num { position: absolute; left: 0; bottom: 0; padding: 6px 10px; font-size: 13px; background: var(--navy-deep); color: var(--cream); }
-.pd-live { position: absolute; right: 0; top: 0; padding: 6px 10px; font-size: 12px; background: var(--blue); color: #fff; opacity: 0; transition: opacity .25s; }
-.pd-ep.on .pd-ep-img { outline-color: var(--blue); }
-.pd-ep.on .pd-live { opacity: 1; }
-.pd-ep b { font-weight: 500; font-size: 18px; }
-.pd-ep-meta { font-size: 14px; color: color-mix(in srgb, var(--cream) 62%, var(--navy)); }
-.pd-ep:focus-visible .pd-ep-img { outline-color: var(--cream); }
+/* ---------- film: the full episode over the page (Play / P), title top left, close top right (Esc) ---------- */
+.pd-film { position: fixed; inset: 0; z-index: 100; background: #000; display: grid; grid-template-rows: auto 1fr; }
+.pd-film[hidden] { display: none; }
+.pd-film-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 32px; }
+.pd-film-bar p { margin: 0; font-size: 15px; font-weight: 500; color: var(--cream); }
+.pd-film-bar p span { margin-right: 10px; color: var(--ombre-1); }
+.pd-close { all: unset; cursor: pointer; width: 40px; height: 40px; display: grid; place-items: center; color: var(--cream); border: 1px solid var(--pd-line); transition: background-color .2s, border-color .2s; }
+.pd-close svg { width: 16px; height: 16px; }
+.pd-close:hover, .pd-close:focus-visible { background: var(--blue); border-color: var(--blue); }
+.pd-player { position: relative; margin: 0 32px 32px; background: #000; }
+.pd-player iframe, .pd-player video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.pd-player video { object-fit: contain; background: #000; }
+.pd-film.in { animation: pdFilm .35s var(--ease-out) both; }
+@keyframes pdFilm { from { opacity: 0; } }
 
 /* ---------- entrance: /media's waterfall (rise + blur clearing); timings per item from podcast.js ---------- */
 .pd-ready .pd-in { animation-name: pdIn; animation-timing-function: cubic-bezier(.33, 1, .68, 1); animation-fill-mode: backwards; }
 @keyframes pdIn { from { opacity: 0; transform: translateY(var(--pd-y, 16px)); filter: blur(4px); } }
-@media (prefers-reduced-motion: reduce) { .pd-ready .pd-in, .pd-cue svg { animation: none; } }
+/* strip cards: the same rise + blur clearing, one after another left to right (delays from the page script) */
+.pd-eps li.pd-rise { animation: pdIn .9s cubic-bezier(.33, 1, .68, 1) backwards; --pd-y: 20px; }
+/* swapping episodes: the copy re-rises quickly */
+.pd-copy.swap > * { animation: pdSwap .45s cubic-bezier(.33, 1, .68, 1) backwards; }
+.pd-copy.swap > :nth-child(2) { animation-delay: .03s; } .pd-copy.swap > :nth-child(3) { animation-delay: .06s; } .pd-copy.swap > :nth-child(n+4) { animation-delay: .09s; }
+@keyframes pdSwap { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .pd-eps li.pd-rise, .pd-ready .pd-in, .pd-copy.swap > *, .pd-film.in { animation: none; } .pd-ep-img { transition: none; } }
 
-/* ---------- tablet / phone: no growing track, the film is simply full width ---------- */
-@media (max-width: 1000px) {
-  .pd-info-in { grid-template-columns: 1fr; gap: 24px; }
-  .pd-eps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+/* ---------- tablet / phone ---------- */
 @media (max-width: 760px) {
-  .pd-film { height: auto; }
-  .pd-stage { position: static; height: auto; display: block; }
-  .pd-player { width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 0; }
-  .pd-foot { grid-template-columns: auto 1fr; } .pd-cue { display: none; }
-  .pd-eps { grid-template-columns: 1fr; }
+  .pd-page { --pd-x: 20px; padding-top: 24px; }
+  .pd-copy { min-width: 0; box-sizing: border-box; } .pd-dek { max-width: 100%; }
+  .pd-bg { left: 0; bottom: auto; width: 100%; height: 44svh; -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 50%); mask-image: linear-gradient(to top, transparent 0%, #000 50%); }
+  .pd-page::after { display: none; }
+  .pd-bg::after { background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 30%, rgba(0,0,0,.6) 100%); }
+  .pd-copy { max-width: none; align-self: start; padding-top: calc(44svh - 150px); }
+  .pd-bar { flex-wrap: wrap; } .pd-bar-l { flex-wrap: wrap; gap: 14px; } .pd-explore { display: none; }
   .pd-brand span { font-size: 13px; }
+  .pd-dek { font-size: 16px; }
+  .pd-eps { --pd-card: 128px; --pd-card-on: 160px; --pd-gap: 20px; }
+  .pd-film-bar { padding: 14px 16px; } .pd-player { margin: 0; align-self: center; aspect-ratio: 16 / 9; }
 }

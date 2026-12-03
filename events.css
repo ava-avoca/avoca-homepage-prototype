@@ -1,0 +1,36 @@
+/* ================= Events (events.html): podcast.css's linear.app/quality layout, plus what events need:
+   the Subscribe CTA that opens into an email field, the details / register link, and an "Upcoming" tag on cards. ================= */
+.ev-body .pd-bg img { object-position: 50% 40%; }
+
+/* Watch the recap (the main CTA, where there's a recap) + Subscribe as a small text button beside it;
+   Subscribe's first press opens the email field before it, the second submits */
+#evRecap[hidden] { display: none; }
+.ev-subbtn { all: unset; cursor: pointer; align-self: center; font-size: 15px; font-weight: 500; color: var(--cream);
+  text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--cream) 35%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 6px; transition: text-decoration-color .2s; }
+.ev-subbtn:hover { text-decoration-color: var(--cream); }
+.ev-subbtn:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+.ev-sub:has(.ev-email:not([hidden])) .ev-subbtn { margin-left: 8px; }
+.ev-sub { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+.ev-email { display: flex; }
+.ev-email[hidden] { display: none; }
+.ev-email input { all: unset; box-sizing: border-box; width: 260px; height: 100%; min-height: 52px; padding: 0 16px; font-size: 16px; font-weight: 500;
+  color: var(--cream); background: rgba(0,0,0,.35); border: 1px solid var(--pd-line); transition: border-color .2s; }
+.ev-email input::placeholder { color: var(--pd-dim); }
+.ev-email input:focus-visible { border-color: var(--cream); }
+.ev-sub.bad .ev-email input { border-color: #ff8a7a; }
+.ev-msg { flex-basis: 100%; margin: 4px 0 0; font-size: 14px; font-weight: 500; color: var(--pd-dim); }
+.ev-sub.bad .ev-msg { color: #ff8a7a; }
+.ev-sub.done .ev-msg { flex-basis: auto; margin: 0; align-self: center; color: var(--cream); }
+
+.ev-more { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; }
+.ev-more:empty { display: none; }
+.ev-more svg { width: 14px; height: 14px; }
+
+/* card tag + no-thumbnail skeleton */
+.ev-tag { position: absolute; left: 0; top: 0; padding: 4px 7px; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; background: var(--blue); color: #fff; }
+.pd-ep-img.ev-skel { background: color-mix(in srgb, var(--cream) 6%, var(--navy-deep)); }
+.pd-bg.ev-skel { background: var(--navy-deep); }
+
+@media (max-width: 760px) {
+  .ev-email input { width: min(260px, calc(100vw - 40px)); }
+}
