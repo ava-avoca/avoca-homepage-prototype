@@ -100,8 +100,20 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-join { padding: 120px var(--nav-r, var(--pad)) 120px var(--nav-l, var(--pad)); }
 .cr-join-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 6vw; align-items: start; }
 .cr-grid100 { display: grid; grid-template-columns: repeat(10, 1fr); row-gap: 28px; }
-.cr-grid100 i { width: 7px; height: 7px; background: color-mix(in srgb, var(--ink) 14%, transparent); transition: background-color .25s ease, transform .25s ease; }
+.cr-grid100 i { position: relative; width: 7px; height: 7px; background: color-mix(in srgb, var(--ink) 14%, transparent); transition: background-color .25s ease, transform .25s ease; }
 .cr-grid100 i.on { background: var(--blue); transform: scale(1.15); }
+.cr-grid100 { position: relative; }
+/* photo that grows out of a square near the pointer */
+.cr-grid100 i b { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; background: center / cover no-repeat var(--blue);
+  transform: scale(0); pointer-events: none; will-change: transform; }
+/* milestones: orange squares (bigger), and a list beside the copy that lights as each one is reached */
+.cr-grid100 i.ms { width: 11px; height: 11px; margin: -2px; }
+.cr-grid100 i.ms.on { background: var(--orange); transform: scale(1.2); }
+.cr-ms { display: grid; gap: 12px; margin: 36px 0 0; padding: 0; list-style: none; }
+.cr-ms li { display: flex; align-items: center; gap: 12px; font: 600 1rem/1.3 var(--sans); color: color-mix(in srgb, var(--ink) 40%, transparent); transition: color .25s ease; }
+.cr-ms li::before { content: ""; width: 11px; height: 11px; flex: none; background: color-mix(in srgb, var(--ink) 14%, transparent); transition: background-color .25s ease; }
+.cr-ms li.on { color: var(--ink); }
+.cr-ms li.on::before { background: var(--orange); }
 .cr-join-copy { position: sticky; top: 120px; }
 .cr-join-copy h2 { margin: 0 0 20px; max-width: 22ch; font: 600 clamp(1.5rem, 2vw, 2.125rem)/1.2 var(--sans); letter-spacing: -.02em; color: var(--ink); }
 .cr-join-copy h2 em { font-style: normal; color: var(--blue); }
@@ -134,12 +146,12 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-bf-head[aria-expanded="true"] .cr-bf-lead > span { padding-top: 16px; }
 .cr-bf-more { display: none; }
 .cr-bf-copy { position: sticky; top: 120px; max-width: 34rem; }
-.cr-bf-copy h3 { margin: 0 0 8px; padding-bottom: 20px; border-bottom: 1px solid var(--ink); font: 600 1.5rem/1.2 var(--sans); color: var(--ink); }
+.cr-bf-copy h2 { margin: 0 0 8px; padding-bottom: 20px; border-bottom: 1px solid var(--ink); font: 600 1.5rem/1.2 var(--sans); color: var(--ink); }
 .cr-bf-out { animation: cr-in .45s cubic-bezier(.2, .7, .2, 1); }
 .cr-bf-intro { margin: 20px 0 0; font: 500 1.25rem/1.45 var(--sans); }
 .cr-bf-items { margin: 0; padding: 0; list-style: none; }
 .cr-bf-items > li { padding: 20px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
-.cr-bf-items h4 { margin: 0 0 6px; font: 600 1.125rem/1.3 var(--sans); }
+.cr-bf-items h3 { margin: 0 0 6px; font: 600 1.125rem/1.3 var(--sans); }
 .cr-bf-items p { margin: 0; font: 500 1rem/1.45 var(--sans); color: color-mix(in srgb, var(--ink) 78%, transparent); }
 .cr-tag { display: inline-flex; margin-top: 12px; align-items: center; gap: 6px; padding: 5px 10px 5px 8px; background: var(--ink); color: #fff; font: 600 .75rem/1 var(--sans); letter-spacing: .02em; text-transform: uppercase; }
 .cr-tag svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: square; stroke-linejoin: miter; }
@@ -209,7 +221,7 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-bf-out .cr-bf-items { display: none; }
   .cr-benefits .cr-split-grid { row-gap: 32px; }
   .cr-bf-copy { position: static; order: -1; max-width: none; }
-  .cr-bf-copy h3 { margin: 0; }
+  .cr-bf-copy h2 { margin: 0; }
   .cr-dept a { grid-template-columns: 1fr 20px; gap: 4px 16px; }
   .cr-role-l { grid-row: 2; }
   .cr-dept a .cr-arr { grid-row: 1 / 3; grid-column: 2; }

@@ -130,7 +130,22 @@
   "join": {
     "stat": "300",
     "stat_label": "employees and counting",
-    "body": "We're defining the AI front office for a $1 trillion+ industry. We work in person in New York and Santa Barbara, with lunch on us and benefits built to support the best work of your career."
+    "body": "We're defining the AI front office for a $1 trillion+ industry. We work in person in New York and Santa Barbara, with lunch on us and benefits built to support the best work of your career.",
+    "milestones_note": "Orange squares: 'at' is the employee number when it happened. Placeholders until confirmed.",
+    "milestones": [
+      {
+        "label": "Got into Y Combinator",
+        "at": 5
+      },
+      {
+        "label": "Raised our Series A",
+        "at": 90
+      },
+      {
+        "label": "Raised our Series B",
+        "at": 200
+      }
+    ]
   },
   "quotes": [
     {
@@ -299,5 +314,25 @@
   "roles": {
     "title": "Open roles",
     "empty": "No open roles right now. Check back soon."
-  }
+  },
+  "about_photos": [
+    "photo-01",
+    "photo-02",
+    "photo-03",
+    "photo-04",
+    "photo-05",
+    "photo-06",
+    "photo-07",
+    "photo-08",
+    "photo-09",
+    "photo-10",
+    "photo-11",
+    "photo-12",
+    "photo-13",
+    "photo-14",
+    "photo-15",
+    "photo-16",
+    "photo-17",
+    "photo-18"
+  ]
 }

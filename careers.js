@@ -56,6 +56,7 @@
     addEventListener("scroll", () => raf || (raf = requestAnimationFrame(set)), { passive: true });
     addEventListener("resize", set);
     set();
+
   }
 
   // ---- hero parallax: flagged photos start lifted 30% and sink at a tenth of scroll speed (as on the reference)
@@ -124,8 +125,9 @@
   const g = document.getElementById("crGrid100");
   if (g) {
     const n = parseInt(g.dataset.n, 10) || 100;
-    g.innerHTML = "<i></i>".repeat(n);
-    const sq = [...g.children];
+    const ms = (g.dataset.ms || "").split(",").filter(Boolean).map(Number); // employee numbers of the milestones (1-based)
+    g.innerHTML = Array.from({ length: n }, (_, i) => (ms.includes(i + 1) ? '<i class="ms"></i>' : "<i></i>")).join("");
+    const sq = [...g.children], msLi = [...document.querySelectorAll(".cr-ms li")];
     let lit = 0, raf = 0;
     const set = () => {
       raf = 0;
@@ -136,10 +138,40 @@
       if (to === lit) return;
       for (let i = Math.min(lit, to); i < Math.max(lit, to); i++) sq[i].classList.toggle("on", to > lit);
       lit = to;
+      msLi.forEach((li) => li.classList.toggle("on", +li.dataset.at <= lit));
     };
     addEventListener("scroll", () => raf || (raf = requestAnimationFrame(set)), { passive: true });
     addEventListener("resize", set);
     set();
+
+    // near the pointer, squares grow into team photos (each square keeps one photo)
+    const photos = (g.dataset.photos || "").split(",").filter(Boolean);
+    if (fine && photos.length && !reduce) {
+      const R = 95, grow = new Map(); // i -> current scale
+      let px = -1e4, py = -1e4, hraf = 0;
+      const tick = () => {
+        hraf = 0;
+        const gr = g.getBoundingClientRect();
+        let moving = false;
+        sq.forEach((el, i) => {
+          const x = gr.left + el.offsetLeft + 3.5, y = gr.top + el.offsetTop + 3.5;
+          const f = Math.max(0, 1 - Math.hypot(x - px, y - py) / R), target = f * f;
+          const cur = grow.get(i) || 0;
+          if (!target && !cur) return;
+          let b = el.firstElementChild;
+          if (!b) { b = document.createElement("b"); b.style.backgroundImage = `url(assets/about/${photos[i % photos.length]}.avif)`; el.appendChild(b); }
+          const s = Math.abs(target - cur) < .003 ? target : cur + (target - cur) * .2;
+          if (s !== target) moving = true;
+          s ? grow.set(i, s) : grow.delete(i);
+          b.style.transform = `scale(${s.toFixed(4)})`;
+          el.style.zIndex = s ? String(1 + Math.round(s * 100)) : "";
+        });
+        if (moving) hraf = requestAnimationFrame(tick);
+      };
+      const kick = () => hraf || (hraf = requestAnimationFrame(tick));
+      g.parentElement.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; kick(); });
+      g.parentElement.addEventListener("pointerleave", () => { px = py = -1e4; kick(); });
+    }
   }
 
   // ---- benefits: at most one tab open; its items (titles, lines, tags) show in the right column

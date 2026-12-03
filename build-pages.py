@@ -910,7 +910,7 @@ def _bf_tag(t):
     return (f'<span class="cr-tag"><svg viewBox="0 0 16 16" aria-hidden="true">{_BF_ICO[t["icon"]]}</svg>{_e(t["text"])}</span>')
 def _bf_items(g):
     return '<ul class="cr-bf-items">' + "".join(
-        f'<li><h4>{_e(it["title"])}</h4><p>{_e(it["text"])}</p>{_bf_tag(it.get("tag"))}</li>'
+        f'<li><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p>{_bf_tag(it.get("tag"))}</li>'
         for it in g["items"]) + '</ul>'
 _benefits = "\n          ".join(f"""<li class="cr-bf" data-tone="{_BF_TONES[i % 6]}"><button type="button" class="cr-bf-head" aria-expanded="false" aria-controls="crBf{i}" data-i="{i}"><span class="cr-bf-name"><span>{_e(g["name"])}</span><span class="cr-bf-lead"><span>{_e(g["lead"])}</span></span></span>{_ARR}</button><div class="cr-bf-body" id="crBf{i}"><div><div class="cr-bf-more">{_bf_items(g)}</div></div></div></li>""" for i, g in enumerate(_bf["groups"]))
 _depts = {}
@@ -948,10 +948,11 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
     </section>
     <section class="cr-join" aria-labelledby="crJoinTitle">
       <div class="cr-join-in">
-        <div class="cr-grid100" id="crGrid100" aria-hidden="true" data-n="{_e(_jn["stat"])}"></div>
+        <div class="cr-grid100" id="crGrid100" aria-hidden="true" data-n="{_e(_jn["stat"])}" data-ms="{",".join(str(m["at"]) for m in _jn["milestones"])}" data-photos="{",".join(_cr["about_photos"])}"></div>
         <div class="cr-join-copy">
           <h2 id="crJoinTitle"><em>{_e(_jn["stat"])}</em> {_e(_jn["stat_label"])}</h2>
           <p>{_e(_jn["body"])}</p>
+          <ol class="cr-ms">{"".join(f'<li data-at="{m["at"]}">{_e(m["label"])}</li>' for m in _jn["milestones"])}</ol>
         </div>
       </div>
     </section>
@@ -960,7 +961,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
         <ul class="cr-bf-list">
           {_benefits}
         </ul>
-        <div class="cr-bf-copy"><h3 id="crBfTitle">{_e(_bf["title"])}</h3><div class="cr-bf-out" id="crBfOut" aria-live="polite"><p class="cr-bf-intro">{_e(_bf["body"])}</p></div><p class="cr-bf-note">{_e(_bf["note"])}</p></div>
+        <div class="cr-bf-copy"><h2 id="crBfTitle">{_e(_bf["title"])}</h2><div class="cr-bf-out" id="crBfOut" aria-live="polite"><p class="cr-bf-intro">{_e(_bf["body"])}</p></div><p class="cr-bf-note">{_e(_bf["note"])}</p></div>
       </div>
     </section>
     <section class="cr-roles" id="open-roles" aria-labelledby="crRolesTitle">
