@@ -158,6 +158,7 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-bf-copy { position: sticky; top: 120px; max-width: 34rem; }
 .cr-bf-copy h3 { margin: 0 0 8px; padding-bottom: 20px; border-bottom: 1px solid var(--ink); font: 600 1.5rem/1.2 var(--sans); color: var(--ink); }
 .cr-bf-out { animation: cr-in .45s cubic-bezier(.2, .7, .2, 1); }
+.cr-bf-intro { margin: 20px 0 0; font: 500 1.25rem/1.45 var(--sans); }
 .cr-bf-items { margin: 0; padding: 0; list-style: none; }
 .cr-bf-items > li { padding: 20px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
 .cr-bf-items h4 { margin: 0 0 6px; font: 600 1.125rem/1.3 var(--sans); }

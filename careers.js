@@ -197,16 +197,17 @@
     seen(g, (v) => v && g.classList.add("is-in"));
   }
 
-  // ---- benefits: one tab open at a time; its items (titles, lines, tags) show in the right column
+  // ---- benefits: at most one tab open; its items (titles, lines, tags) show in the right column
   const heads = [...document.querySelectorAll(".cr-bf-head")];
   const bfOut = document.getElementById("crBfOut");
+  const bfIntro = bfOut && bfOut.innerHTML;
+  // starts with every tab closed and a short intro on the right; clicking the open tab again closes it and brings the intro back
   const openBf = (h) => {
     heads.forEach((o) => o.setAttribute("aria-expanded", String(o === h)));
     if (bfOut) {
-      bfOut.innerHTML = h.nextElementSibling.querySelector(".cr-bf-more").innerHTML;
+      bfOut.innerHTML = h ? h.nextElementSibling.querySelector(".cr-bf-more").innerHTML : bfIntro;
       bfOut.style.animation = "none"; void bfOut.offsetWidth; bfOut.style.animation = "";
     }
   };
-  heads.forEach((h) => h.addEventListener("click", () => h.getAttribute("aria-expanded") !== "true" && openBf(h)));
-  if (heads[0]) heads[0].setAttribute("aria-expanded", "true");
+  heads.forEach((h) => h.addEventListener("click", () => openBf(h.getAttribute("aria-expanded") === "true" ? null : h)));
 })();

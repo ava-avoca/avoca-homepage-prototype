@@ -979,7 +979,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
         <ul class="cr-bf-list">
           {_benefits}
         </ul>
-        <div class="cr-bf-copy"><h3 id="crBfTitle">{_e(_bf["title"])}</h3><div class="cr-bf-out" id="crBfOut" aria-live="polite">{_bf_items(_bf["groups"][0])}</div><p class="cr-bf-note">{_e(_bf["note"])}</p></div>
+        <div class="cr-bf-copy"><h3 id="crBfTitle">{_e(_bf["title"])}</h3><div class="cr-bf-out" id="crBfOut" aria-live="polite"><p class="cr-bf-intro">{_e(_bf["body"])}</p></div><p class="cr-bf-note">{_e(_bf["note"])}</p></div>
       </div>
     </section>
     <section class="cr-roles" id="open-roles" aria-labelledby="crRolesTitle">
