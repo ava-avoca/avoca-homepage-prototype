@@ -307,9 +307,10 @@ main .bl-head h1 { font-size: clamp(36px, 3.2vw, 52px); }
 @media (max-width: 900px) { .bl-hero { padding-top: 88px; } .bl-head { margin-bottom: 48px; } }
 .bl-side-date { display: inline-flex; align-items: center; gap: 6px; }
 .bl-side-date svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
-/* pause/play sits flush in the lead story's top-left corner (and stays there while the lead sticks) */
-.bl-vid-btn { justify-self: start; margin: 0; }
-@media (min-width: 901px) { .bl-vid-btn { top: var(--bl-stick, 96px); } }
+/* pause/play: top-right of the lead story, inset 20px (16px on mobile), and it rides along while the lead sticks */
+.bl-vid-btn { justify-self: end; margin: 20px; }
+@media (min-width: 901px) { .bl-vid-btn { top: calc(var(--bl-stick, 96px) + 20px); } }
+@media (max-width: 900px) { .bl-vid-btn { margin: 16px; } }
 /* blog posts: a hairline closes the intro, above the first section heading */
 .cms-story .bp-body > .bp-intro-rule { margin: 72px 0; }
 .cms-story .bp-body > .bp-intro-rule + h2 { margin-top: 0; }
