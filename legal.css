@@ -72,7 +72,8 @@
 .lg-card:hover .lg-arrow { transform: translateX(4px); }
 
 /* ---------- legal documents on the blog-post frame (title + rail rules mirrored from blog.css, without its body styles) ---------- */
-.legal-doc .cs-title.bp-display { margin: 0 0 20px; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 4vw, 64px); line-height: .92; letter-spacing: -.005em; text-wrap: balance; }
+.legal-doc .cs-title.bp-display { margin: 0 0 20px; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(88px, 10.5vw, 168px); line-height: .86; letter-spacing: -.01em; text-wrap: balance; }
+@media (max-width: 900px) { .legal-doc .cs-title.bp-display { font-size: clamp(56px, 15vw, 96px); line-height: .88; } }
 .legal-doc .bp-dek { font-size: 18px; line-height: 1.6; color: color-mix(in srgb, var(--navy) 75%, transparent); }
 .legal-doc .bp-facts { display: flex; flex-direction: column; gap: 36px; }
 @media (min-width: 901px) { .legal-doc .bp-facts { position: sticky; top: 110px; } }
