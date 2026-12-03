@@ -6,7 +6,7 @@ Legal pages live one folder down, so every relative URL from the shared chrome i
 import re, json, glob, os, html
 src = open("index.html").read()
 L = src.split("\n")
-V = "3"
+V = "4"
 
 def block(start_pat, end_pat):
     i = next(k for k, l in enumerate(L) if re.search(start_pat, l))
@@ -73,7 +73,9 @@ def page(title, desc, body, js, robots="noindex"):
 docs = {os.path.basename(f)[:-5]: json.load(open(f)) for f in glob.glob("data/legal/*.json")}
 NAV_ORDER = [("privacy-policy", "Privacy Policy"), ("call-info-extension-privacy", "Call Info Extension Privacy Policy"), ("terms-and-conditions", "Terms of Use"),
              ("terms-conditions-product", "Product-Specific Terms"), ("terms-conditions-master-customer-agreement", "Master Customer Agreement"),
-             ("data-processing-agreement", "Data Processing Agreement"), ("referrals-terms-and-conditions", "Referral Program Terms"), ("subject-rights", "Subject Rights")]
+             ("data-processing-agreement", "Data Processing Agreement"), ("referrals-terms-and-conditions", "Referral Program Terms"), ("auto-campaign-terms", "Dial In, Drive Out Promotion Terms"),
+             ("subject-rights", "Subject Rights")]
+SHORT = dict(NAV_ORDER)  # page H1: the short name, without the "Avoca, " prefix the source titles carry
 ARROW = '<svg class="lg-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
 
 def others(current):
@@ -93,7 +95,8 @@ def doc_page(slug, title_html, sub_html, toc, body_html, contact_html, meta_titl
     <section class="lg-head bp" data-frame="on">
       {FRAME}
       <div class="cms-wrap">
-        <h1>{title_html}</h1>
+        <span class="lg-eyebrow">Legal</span>
+        <h1>{html.escape(SHORT.get(slug, html.unescape(title_html)))}</h1>
         {sub}
       </div>
     </section>
@@ -118,7 +121,7 @@ for slug, d in docs.items():
     open(f"legal/{slug}.html", "w").write(out)
 
 # subject rights: DataSubject request form embed (auto-resizes via postMessage, handled in legal.js)
-iframe = '<iframe class="lg-dsar" title="Data subject rights request" src="https://my.datasubject.com/Lv65TThgA6/68582" width="100%" height="0" loading="lazy"></iframe>'
+iframe = '<div class="lg-dsar-wrap"><iframe class="lg-dsar" title="Data subject rights request" src="https://my.datasubject.com/Lv65TThgA6/68582" width="100%" height="0" loading="lazy"></iframe></div>'
 contact = '<p><strong>Contact:</strong> <a href="mailto:privacy@avoca.ai">privacy@avoca.ai</a> | 55 5th Ave Floor 17, New York, NY 10003</p>'
 open("legal/subject-rights.html", "w").write(doc_page("subject-rights", "Avoca, Subject Rights", "Request your data from Avoca.", [], iframe, contact,
     "Subject Rights | Avoca", "Avoca, Inc. Subject Rights: request your data from Avoca."))
@@ -196,7 +199,7 @@ for u in SI["sitemap"]:
         matrix.setdefault(seg[1], set()).add(seg[0])
     elif seg[0] == "industries":
         f = f"industry-{IND_ALIAS.get(seg[1], seg[1])}.html"
-        groups["Industries"].append((nice(seg[1]), u, f if exists(f) else None, "built" if exists(f) else "template", ""))
+        groups["Industries"].append((nice(seg[1]), u, f if exists(f) else None, "built" if exists(f) else "template", "" if exists(f) else "Home page + its own hero video"))
     elif seg[0] == "customers":
         ok = seg[1] in CUST
         groups["Customers"].append((CUST.get(seg[1]) or nice(seg[1]), u, f"customer.html?slug={seg[1]}" if ok else None, "built" if ok else "template", "" if ok else "Story not in data/customers.js"))

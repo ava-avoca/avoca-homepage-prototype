@@ -17,10 +17,11 @@
   // ---- Subject Rights: the DataSubject form posts its height so the iframe never scrolls ----
   const dsar = document.querySelector(".lg-dsar");
   if (dsar) {
+    setTimeout(() => dsar.parentElement.classList.add("is-loaded"), 8000); // never leave the skeleton up if the form stays silent
     addEventListener("message", (e) => {
       if (e.origin !== "https://my.datasubject.com" || e.source !== dsar.contentWindow) return;
       const h = Number(e.data);
-      if (Number.isFinite(h) && h > 0) dsar.style.height = h + "px";
+      if (Number.isFinite(h) && h > 0) { dsar.style.height = h + "px"; dsar.parentElement.classList.add("is-loaded"); }
     });
   }
 

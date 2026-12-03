@@ -39,7 +39,8 @@
 .lg-body ol.legal__sections > li { list-style: none; counter-increment: lg-sec; position: relative; padding: 0 0 0 40px; margin: 0 0 36px; }
 .lg-body ol.legal__sections > li::before { content: counter(lg-sec) "."; position: absolute; left: 0; font-weight: 600; color: var(--navy); }
 .lg-body p + ol.legal__sections { margin-top: 32px; }
-.lg-body ol.legal__sections > li > strong, .lg-body ol.legal__subsections > li > strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+/* section + subsection lead-ins: semibold navy, no underline, so only links read as links */
+.lg-body ol.legal__sections > li > strong, .lg-body ol.legal__subsections > li > strong, .lg-body ol.legal__subsections > li > u:first-child { font-weight: 600; color: var(--navy); text-decoration: none; }
 .lg-body ol.legal__subsections { list-style: none; counter-reset: lg-sub; padding: 0; margin: 14px 0 0; }
 .lg-body ol.legal__subsections > li { list-style: none; counter-increment: lg-sub; position: relative; padding-left: 52px; margin: 0 0 14px; }
 .lg-body ol.legal__subsections > li::before { content: counter(lg-sec) "." counter(lg-sub) "."; position: absolute; left: 0; font-weight: 600; color: var(--navy); }
@@ -53,6 +54,11 @@
 .lg-body th, .lg-body td { border: 1px solid var(--rule); padding: 10px 14px; text-align: left; vertical-align: top; line-height: 1.55; }
 .lg-body th { background: var(--cream-2); font-weight: 600; color: var(--navy); }
 .lg-dsar { display: block; width: 100%; min-height: 320px; border: 0; background: transparent; }
+/* skeleton while the DataSubject form loads; legal.js marks it loaded when the form reports its height */
+.lg-dsar-wrap { position: relative; }
+.lg-dsar-wrap:not(.is-loaded)::before { content: ""; position: absolute; inset: 0; min-height: 320px; background: linear-gradient(var(--cream-2) 0 0) 0 0 / 100% 52px no-repeat, linear-gradient(var(--cream-2) 0 0) 0 68px / 100% 52px no-repeat, linear-gradient(var(--cream-2) 0 0) 0 136px / 100% 120px no-repeat, linear-gradient(var(--navy) 0 0) 0 272px / 180px 48px no-repeat; opacity: .9; animation: lg-pulse 1.4s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes lg-pulse { to { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .lg-dsar-wrap::before { animation: none; } }
 
 /* contact + other documents */
 .lg-contact { margin-top: 8px; padding: 22px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 15px; }
