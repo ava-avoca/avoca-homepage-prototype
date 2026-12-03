@@ -58,10 +58,14 @@
         <div class="bl-side">
           ${side.map((p) => `<a class="bl-side-item" href="${url(p)}">
             <span class="bl-side-img"><img loading="lazy" src="${img(p.thumb, 640)}" alt=""></span>
-            <span class="bl-side-txt"><b>${esc(p.title)}</b></span>
+            <span class="bl-side-txt"><b>${esc(p.title)}</b>${p.excerpt ? `<span class="bl-side-ex">${esc(p.excerpt)}</span>` : ""}<span class="bl-side-date">${date(p.date)}</span></span>
           </a>`).join("")}
         </div>
       </div>`;
+    // the lead story sticks under the nav while the side posts scroll past it
+    const navEl = document.querySelector(".nav, header nav, header");
+    const stickTop = () => document.documentElement.style.setProperty("--bl-stick", Math.max(0, Math.round(navEl?.getBoundingClientRect().bottom || 0)) + 24 + "px");
+    stickTop(); addEventListener("scroll", stickTop, { passive: true }); addEventListener("resize", stickTop);
     // lead story video (Mux HLS): plays muted on load, starts on the 1080p rendition; reduced motion waits for the button
     const lv = document.querySelector(".bl-lead-img video");
     if (lv) {

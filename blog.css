@@ -293,3 +293,15 @@ main .bl-head h1 { font-size: clamp(36px, 3.2vw, 52px); }
   .bl-side-item:first-child:not(:last-child) { padding-bottom: 16px; }
   .bl-side-item + .bl-side-item { padding-top: 16px; }
 }
+/* hero v4: more air around the title block; lead story is 16:9 and sticks under the nav while the side posts (with description + date) scroll */
+.bl-hero { padding-top: 136px; }
+.bl-head { margin-bottom: 80px; }
+.bl-side-ex { font-size: 15px; line-height: 1.5; color: color-mix(in srgb, var(--navy) 70%, transparent); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.bl-side-date { font-size: 13px; color: color-mix(in srgb, var(--navy) 60%, transparent); }
+@media (min-width: 901px) {
+  .bl-hero-grid { align-items: start; }
+  .bl-lead { min-height: 0; aspect-ratio: 16 / 9; position: sticky; top: var(--bl-stick, 96px); }
+  .bl-vid-btn { position: sticky; top: calc(var(--bl-stick, 96px) + 20px); }
+  .bl-side-txt { gap: 10px; }
+}
+@media (max-width: 900px) { .bl-hero { padding-top: 88px; } .bl-head { margin-bottom: 48px; } }
