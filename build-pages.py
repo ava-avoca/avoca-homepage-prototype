@@ -925,7 +925,7 @@ def _bf_items(g):
     return '<ul class="cr-bf-items">' + "".join(
         f'<li><h4>{_e(it["title"])}</h4><p>{_e(it["text"])}</p><ul class="cr-tags">{"".join(f"<li>{_e(t)}</li>" for t in it["tags"])}</ul></li>'
         for it in g["items"]) + '</ul>'
-_benefits = "\n          ".join(f"""<li class="cr-bf" data-tone="{_BF_TONES[i % 6]}"><button type="button" class="cr-bf-head" aria-expanded="false" aria-controls="crBf{i}" data-i="{i}"><span>{_e(g["name"])}</span>{_ARR}</button><div class="cr-bf-body" id="crBf{i}"><div><p class="cr-bf-lead">{_e(g["lead"])}</p><div class="cr-bf-more">{_bf_items(g)}</div></div></div></li>""" for i, g in enumerate(_bf["groups"]))
+_benefits = "\n          ".join(f"""<li class="cr-bf" data-tone="{_BF_TONES[i % 6]}"><button type="button" class="cr-bf-head" aria-expanded="false" aria-controls="crBf{i}" data-i="{i}"><span class="cr-bf-name"><span>{_e(g["name"])}</span><span class="cr-bf-lead"><span>{_e(g["lead"])}</span></span></span>{_ARR}</button><div class="cr-bf-body" id="crBf{i}"><div><div class="cr-bf-more">{_bf_items(g)}</div></div></div></li>""" for i, g in enumerate(_bf["groups"]))
 _depts = {}
 for r in _roles: _depts.setdefault(r["department"], []).append(r)
 _rl = _cr["roles"]
