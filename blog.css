@@ -274,3 +274,6 @@ main .bl-head h1 { font-size: clamp(36px, 3.2vw, 52px); }
 .bl-lead-img img, .bl-side-img img, .bl-card-img img { filter: sepia(.22) saturate(1.05) contrast(1.1) brightness(.94); }
 .bl-lead-img::after, .bl-side-img::after, .bl-card-img::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .22; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* lead story video: sits over the still, fades in once it's actually playing; the grain + scrim stay on top */
+.bl-lead-img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s var(--ease-out); }
+.bl-lead-img video.on { opacity: 1; }
