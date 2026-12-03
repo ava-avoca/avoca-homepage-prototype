@@ -161,8 +161,8 @@
   document.head.appendChild(ld);
 
   document.getElementById("csTitle").textContent = p.title;
-  // flagship posts get the all-caps display face for their title
-  if (["avoca-raises-125m-series-b-1b-valuation"].includes(p.slug)) document.getElementById("csTitle").classList.add("bp-display");
+  // every post title uses the all-caps display face
+  document.getElementById("csTitle").classList.add("bp-display");
   const dek = document.getElementById("bpDek"); if (p.excerpt) dek.textContent = p.excerpt; else dek.remove();
   const byline = p.authors.length ? p.authors.map((a) => esc(a.name)).join(", ") : "Avoca team";
   // the facts live in the sidebar as icon lists (same as the customer story's Company / Avoca products groups)
