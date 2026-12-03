@@ -191,3 +191,37 @@
 @media (prefers-reduced-motion: reduce) { .sg-spot-card { transition: opacity .2s; transform: none; } }
 @media (hover: none), (max-width: 1023px) { .sg-spot-card, .sg-spot-dot { display: none; } }
 .sg-spot-ph .cr-ph-in { position: relative; }
+
+/* ---------- Problem -> solution field: grey problem dots fall through the line and land as coloured solutions (segments.js);
+   the heading under them introduces the product rows ---------- */
+.sg-flow { position: relative; height: 200svh; }
+.sg-flow-stage { position: sticky; top: 0; height: 100svh; min-height: 640px; padding: 0 var(--nav-r, var(--pad)) 0 var(--nav-l, var(--pad)); }
+.sg-flow-frame { position: relative; height: 100%; border-inline: 1px solid var(--ink); }
+.sg-flow-dots { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.sg-fl { position: absolute; display: flex; align-items: center; gap: 12px; white-space: nowrap; will-change: top; }
+.sg-fl-sq { flex: none; width: var(--sq, 20px); height: var(--sq, 20px); background: #d6d1c8; transition: background-color .35s; }
+.sg-fl :is(.sg-fl-p, .sg-fl-s) { font: 500 .9375rem/1.2 var(--sans); transition: opacity .35s; }
+.sg-fl-p { color: var(--muted); }
+.sg-fl-s { position: absolute; left: calc(var(--sq, 20px) + 12px); color: var(--ink); opacity: 0; }
+.sg-fl.is-sol .sg-fl-p { opacity: 0; }
+.sg-fl.is-sol .sg-fl-s { opacity: 1; }
+.sg-fl.is-sol[data-tone="navy"] .sg-fl-sq { background: var(--navy); }
+.sg-fl.is-sol[data-tone="blue"] .sg-fl-sq { background: var(--blue); }
+.sg-fl.is-sol[data-tone="sky"] .sg-fl-sq { background: #5b9bea; }
+.sg-fl.is-sol[data-tone="orange"] .sg-fl-sq { background: #f35920; }
+.sg-fl.is-sol[data-tone="amber"] .sg-fl-sq { background: #f59e0b; }
+.sg-fl-amb .sg-fl-sq { background: #e2ddd4; }
+.sg-flow-line { position: absolute; left: 0; right: 0; top: 46%; margin: 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); }
+.sg-flow-head { position: absolute; left: 0; right: 0; bottom: 7%; padding: 0 24px; text-align: center; }
+.sg-flow-head h2 { margin: 0 0 20px; font: 500 clamp(2.25rem, 3.6vw, 4rem)/1.05 var(--sans); letter-spacing: -.03em; color: var(--ink); }
+.sg-flow-head p { margin: 0 auto; max-width: 48ch; font: 500 clamp(1.0625rem, 1.3vw, 1.375rem)/1.4 var(--sans); color: var(--ink); }
+.sg-flow + .sg-pillars { border-top: 0; }
+@media (max-width: 1023px) {
+  .sg-flow-stage { padding: 0 var(--pad); }
+  .sg-fl { white-space: normal; max-width: 44%; align-items: flex-start; }
+  .sg-fl :is(.sg-fl-p, .sg-fl-s) { font-size: .8125rem; }
+  .sg-fl-sq { width: 14px; height: 14px; }
+  .sg-fl-s { left: 26px; right: 0; }
+  .sg-fl[data-mh], .sg-fl-amb { display: none; }
+  .sg-flow-head { bottom: 5%; }
+}

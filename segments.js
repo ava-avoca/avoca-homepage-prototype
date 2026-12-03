@@ -52,4 +52,30 @@
     box.addEventListener("pointerup", (e) => { if (sx != null && Math.abs(e.clientX - sx) > 40) showQ(qi + (e.clientX < sx ? 1 : -1)); sx = null; });
     if (tabs.length) showQ(0);
   }
+  // ---- problem -> solution field: as the section scrolls, each dot falls at its x and turns into a solution below the line
+  const flow = document.querySelector(".sg-flow");
+  if (flow) {
+    const dots = [...flow.querySelectorAll(".sg-fl")], LINE = 46, n = dots.length;
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const place = (p) => {
+      const m = !wide.matches;
+      dots.forEach((el, i) => {
+        const [x, a, z] = (m ? el.dataset.m : el.dataset.d).split(",").map(Number);
+        const t0 = (i / n) * 0.55, t = Math.min(1, Math.max(0, (p - t0) / 0.35));
+        const y = a + (z - a) * ease(t);
+        el.style.left = x + "%"; el.style.top = y + "%";
+        el.classList.toggle("is-sol", y > LINE);
+      });
+    };
+    let raf = 0;
+    const tick = () => {
+      raf = 0;
+      const r = flow.getBoundingClientRect(), span = r.height - innerHeight;
+      place(reduce ? 1 : Math.min(1, Math.max(0, -r.top / span)));
+    };
+    const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    addEventListener("scroll", req, { passive: true });
+    addEventListener("resize", req);
+    tick();
+  }
 })();

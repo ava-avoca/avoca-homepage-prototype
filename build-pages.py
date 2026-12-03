@@ -989,6 +989,21 @@ print("built careers.html")
 # featured story (full-bleed photo, white quote card) -> rollout (numbered rows) -> under the hood -> FAQ -> closing CTA.
 _sg = _json.load(open("data/segments.json"))["pages"]
 _SG_TONES = ["b1", "b2", "b3", "b4"]
+# Problem -> solution dot field: desktop (x, y-start, y-end) in % of the stage, mobile likewise; dots fall at their x as
+# the section scrolls, and switch from a grey problem to a coloured solution as they cross the line (46%).
+_SG_FLOW_D = [(54, 36, 62), (8, 34, 70), (22, 30, 62), (66, 28, 70), (74, 24, 62), (38, 20, 54), (6, 12, 54), (70, 10, 54)]
+_SG_FLOW_AMB = [(90, 16, 74, 8), (47, 6, 72, 6), (95, 40, 58, 10), (30, 4, 72, 6), (60, 38, 50, 8)]
+_SG_FLOW_TONES = ["navy", "blue", "orange", "sky", "amber", "blue", "navy", "orange"]
+def _sgflow(F):
+    out = []
+    for i, it in enumerate(F["items"]):
+        x, a, z = _SG_FLOW_D[i % len(_SG_FLOW_D)]
+        r = i // 2
+        mx, ma, mz = (4 if i % 2 == 0 else 52), 26 - r * 8 + (i % 2) * 3, 64 - r * 7  # first to fall lands lowest, so a column never crosses itself
+        out.append(f'<li class="sg-fl" data-tone="{_SG_FLOW_TONES[i % 8]}" data-d="{x},{a},{z}" data-m="{mx},{ma},{mz}"{" data-mh" if i > 5 else ""} style="left:{x}%;top:{a}%"><i class="sg-fl-sq"></i><span class="sg-fl-p">{_e(it["p"])}</span><span class="sg-fl-s">{_e(it["s"])}</span></li>')
+    for x, a, z, s in _SG_FLOW_AMB:
+        out.append(f'<li class="sg-fl sg-fl-amb" aria-hidden="true" data-tone="sky" data-d="{x},{a},{z}" data-m="{x},{a},{z}" style="left:{x}%;top:{a}%;--sq:{s}px"><i class="sg-fl-sq"></i></li>')
+    return "".join(out)
 # hero photo band under the title: seven slots in vw (left, top, width, height), desktop then mobile (None = hidden), parallax flag.
 # Same slot format and parallax as the about page's strip (_cr_photos + careers.js).
 _SG_STRIP = [((-6, 3, 22, 26), (-18, 2, 58, 44), 1), ((19, 0, 16, 20), None, 0), ((38, 9, 26, 30), (46, 12, 62, 46), 1),
@@ -1062,20 +1077,29 @@ for P in _sg:
         <ul class="cr-logos" data-n="{len(H["logos"])}">{logos}</ul>
       </div>
     </section>
-    <section class="cr-values sg-pillars" aria-labelledby="sgPil">
+{f"""    <section class="sg-flow" aria-labelledby="sgFlow">
+      <div class="sg-flow-stage">
+        <div class="sg-flow-frame">
+          <ul class="sg-flow-dots" role="list" aria-label="Problems Avoca solves">{_sgflow(P["flow"])}</ul>
+          <hr class="sg-flow-line">
+          <div class="sg-flow-head"><h2 id="sgFlow">{_e(P["flow"]["title"])}</h2><p>{_e(P["flow"]["sub"])}</p></div>
+        </div>
+      </div>
+    </section>
+""" if P.get("flow") else ""}    <section class="cr-values sg-pillars" aria-labelledby="sgPil">
       <ul class="cr-vrows" role="list">{rows}</ul>
       <div class="cr-vside sg-side">
         <h2 id="sgPil">{_e(P["pillars"]["title"])}</h2>
         <div class="cr-vtext sg-side-out" id="sgSide" aria-live="polite">{side0}</div>
       </div>
     </section>
-    <section class="sg-sec sg-problem" aria-labelledby="sgProb">
+{"" if P.get("flow") else f"""    <section class="sg-sec sg-problem" aria-labelledby="sgProb">
       <div class="cr-wrap">
         <h2 class="sg-h2" id="sgProb">{_e(P["problem"]["title"])}</h2>
         <ol class="sg-cols">{prob}</ol>
       </div>
     </section>
-{f"""    <section class="sg-sec sg-nums" aria-label="Results">
+"""}{f"""    <section class="sg-sec sg-nums" aria-label="Results">
       <div class="cr-wrap"><ul class="sg-num-list">{nums}</ul></div>
     </section>
 """ if nums else ""}    <section class="cr-team sg-story" aria-labelledby="sgStory">

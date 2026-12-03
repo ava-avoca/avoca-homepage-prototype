@@ -239,6 +239,44 @@
         "title": "Put the front office in your next 100-day plan",
         "body": "Send us your brands, CRMs and call volumes. We'll show you where the booking-rate upside is, brand by brand.",
         "button": "Talk to our platform team"
+      },
+      "flow": {
+        "title": "How Avoca helps PE platforms win",
+        "sub": "Every acquisition brings its own scripts, staffing, policies and standards.",
+        "items": [
+          {
+            "p": "Every brand runs its own scripts",
+            "s": "One playbook, every brand"
+          },
+          {
+            "p": "Calls missed after hours",
+            "s": "Every call answered, 24/7"
+          },
+          {
+            "p": "Turnover resets training",
+            "s": "Training that stays when CSRs leave"
+          },
+          {
+            "p": "Booking rate nobody can see",
+            "s": "Booking rate for every brand"
+          },
+          {
+            "p": "Acquisitions take months to plug in",
+            "s": "Live calls in about three weeks"
+          },
+          {
+            "p": "A different CRM at every brand",
+            "s": "ServiceTitan, Housecall Pro, FieldRoutes"
+          },
+          {
+            "p": "Third-party answering services",
+            "s": "$100M+ booked at Sila"
+          },
+          {
+            "p": "Overflow on the busiest days",
+            "s": "Overflow covered"
+          }
+        ]
       }
     },
     {
