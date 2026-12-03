@@ -214,86 +214,187 @@
   ],
   "benefits": {
     "title": "Top-notch benefits",
-    "body": "Everything you need to do your best work and live a great life outside of it.",
+    "note": "For US full-time employees.",
     "groups": [
       {
         "name": "Health & Insurance",
-        "lead": "Covered from day one.",
+        "lead": "Covered from your first full month.",
         "items": [
-          [
-            "Medical, Vision, Dental",
-            "Comprehensive coverage, multiple plan options."
-          ],
-          [
-            "Disability & Life",
-            "Short and long-term disability fully covered."
-          ]
+          {
+            "title": "Medical",
+            "text": "Four Cigna plans, including one that costs you $0 a paycheck. No referrals needed.",
+            "tags": [
+              "4 plans",
+              "$0 option",
+              "No referrals"
+            ]
+          },
+          {
+            "title": "Dental & vision",
+            "text": "100% paid for you, 80% for your family.",
+            "tags": [
+              "100% for you",
+              "80% for family"
+            ]
+          },
+          {
+            "title": "Fertility",
+            "text": "IVF covered, with no lifetime limit, on our Buy Up plan.",
+            "tags": [
+              "IVF",
+              "No lifetime limit"
+            ]
+          },
+          {
+            "title": "Disability & life",
+            "text": "Short- and long-term disability fully paid. Optional life insurance up to $500K.",
+            "tags": [
+              "Disability paid",
+              "Life up to $500K"
+            ]
+          }
         ]
       },
       {
         "name": "Financial",
-        "lead": "Build wealth alongside the company.",
+        "lead": "Build your future from the start.",
         "items": [
-          [
-            "401(k)",
-            "Pre-tax or Roth from day one. No waiting period."
-          ],
-          [
-            "Equity",
-            "Every full-time employee gets meaningful equity."
-          ]
+          {
+            "title": "401(k)",
+            "text": "Pre-tax or Roth, with no waiting period.",
+            "tags": [
+              "Pre-tax or Roth",
+              "Day one"
+            ]
+          },
+          {
+            "title": "Equity",
+            "text": "Every full-time employee gets meaningful equity.",
+            "tags": [
+              "Every full-timer"
+            ]
+          },
+          {
+            "title": "Pre-tax accounts",
+            "text": "HSA, healthcare FSA, and dependent care FSA (up to $7,500 a household).",
+            "tags": [
+              "HSA",
+              "FSA",
+              "Dependent care"
+            ]
+          }
         ]
       },
       {
         "name": "Time Off",
-        "lead": "Recharge whenever you need to.",
+        "lead": "Rest is part of the job.",
         "items": [
-          [
-            "Flexible PTO",
-            "Unlimited time off plus 10 company holidays."
-          ],
-          [
-            "Parental Leave",
-            "Paid time to bond with your new addition."
-          ]
+          {
+            "title": "Flexible PTO",
+            "text": "Vacation, sick and personal days, planned with your manager.",
+            "tags": [
+              "Vacation",
+              "Sick",
+              "Personal"
+            ]
+          },
+          {
+            "title": "12 company holidays",
+            "text": "Including Juneteenth, the Friday after Thanksgiving, Christmas Eve and New Year's Eve.",
+            "tags": [
+              "12 days"
+            ]
+          },
+          {
+            "title": "Parental leave",
+            "text": "8 weeks at full pay for every new parent (birth, adoption or foster), plus 6–8 weeks of fully paid recovery for birthing parents.",
+            "tags": [
+              "8 weeks",
+              "Full pay",
+              "Birth, adoption, foster"
+            ]
+          }
         ]
       },
       {
-        "name": "Day-to-day",
-        "lead": "We feed you while you focus.",
+        "name": "Day-to-Day",
+        "lead": "Fed, healthy and looked after.",
         "items": [
-          [
-            "Meals Covered",
-            "Free lunch daily. $30 dinner after 6:30 PM."
-          ]
+          {
+            "title": "Meals",
+            "text": "Free lunch every office day, and up to $30 for dinner after 6:30 PM.",
+            "tags": [
+              "Free lunch",
+              "$30 dinner"
+            ]
+          },
+          {
+            "title": "Wellness",
+            "text": "Up to $100 a month for the gym, classes or a massage, starting day one.",
+            "tags": [
+              "$100 a month",
+              "Day one"
+            ]
+          },
+          {
+            "title": "Support",
+            "text": "Free, confidential 24/7 help for you and your household, including counseling sessions.",
+            "tags": [
+              "24/7",
+              "Confidential",
+              "Counseling"
+            ]
+          }
         ]
       },
       {
         "name": "Work",
-        "lead": "Everything you need to ship great work.",
+        "lead": "Everything you need to do your best work.",
         "items": [
-          [
-            "Top-Tier Tools",
-            "Every tool you need, fully covered."
-          ],
-          [
-            "In-Office Culture",
-            "High trust, high ownership. We have each other's backs."
-          ]
+          {
+            "title": "Top-tier tools",
+            "text": "Every tool you need, fully covered.",
+            "tags": [
+              "Fully covered"
+            ]
+          },
+          {
+            "title": "Desk setup",
+            "text": "$150 to set up your workspace when you join.",
+            "tags": [
+              "$150"
+            ]
+          },
+          {
+            "title": "In-office culture",
+            "text": "In the office together every day.",
+            "tags": [
+              "In person"
+            ]
+          }
         ]
       },
       {
         "name": "Commute",
-        "lead": "Get here and home, hassle-free.",
+        "lead": "Getting here is the easy part.",
         "items": [
-          [
-            "Pre-Tax Benefits",
-            "Transit and parking covered."
-          ],
-          [
-            "Late-Night Rides",
-            "Uber home on us."
-          ]
+          {
+            "title": "Pre-tax commuting",
+            "text": "Pay for transit and parking pre-tax, up to $350 a month.",
+            "tags": [
+              "Transit",
+              "Parking",
+              "Up to $350 a month"
+            ]
+          },
+          {
+            "title": "Late-night rides",
+            "text": "Working past 9 PM? Your Uber home is on us.",
+            "tags": [
+              "After 9 PM",
+              "On us"
+            ]
+          }
         ]
       }
     ]

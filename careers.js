@@ -197,11 +197,16 @@
     seen(g, (v) => v && g.classList.add("is-in"));
   }
 
-  // ---- benefits: one row open at a time
+  // ---- benefits: one tab open at a time; its items (titles, lines, tags) show in the right column
   const heads = [...document.querySelectorAll(".cr-bf-head")];
-  heads.forEach((h) => h.addEventListener("click", () => {
-    const open = h.getAttribute("aria-expanded") !== "true";
-    heads.forEach((o) => o.setAttribute("aria-expanded", String(o === h && open)));
-  }));
+  const bfOut = document.getElementById("crBfOut");
+  const openBf = (h) => {
+    heads.forEach((o) => o.setAttribute("aria-expanded", String(o === h)));
+    if (bfOut) {
+      bfOut.innerHTML = h.nextElementSibling.querySelector(".cr-bf-more").innerHTML;
+      bfOut.style.animation = "none"; void bfOut.offsetWidth; bfOut.style.animation = "";
+    }
+  };
+  heads.forEach((h) => h.addEventListener("click", () => h.getAttribute("aria-expanded") !== "true" && openBf(h)));
   if (heads[0]) heads[0].setAttribute("aria-expanded", "true");
 })();

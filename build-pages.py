@@ -921,7 +921,11 @@ _hots = "".join(_hotspot(i, h) for i, h in enumerate(_tm.get("customers", [])))
 _jn = _cr["join"]
 _bf = _cr["benefits"]
 _BF_TONES = ["blue", "sky", "amber", "orange", "navy", "cream"]
-_benefits = "\n          ".join(f"""<li class="cr-bf" data-tone="{_BF_TONES[i % 6]}"><button type="button" class="cr-bf-head" aria-expanded="false" aria-controls="crBf{i}"><span>{_e(g["name"])}</span>{_ARR}</button><div class="cr-bf-body" id="crBf{i}"><div><p class="cr-bf-lead">{_e(g["lead"])}</p><dl>{"".join(f"<div><dt>{_e(a)}</dt><dd>{_e(b)}</dd></div>" for a, b in g["items"])}</dl></div></div></li>""" for i, g in enumerate(_bf["groups"]))
+def _bf_items(g):
+    return '<ul class="cr-bf-items">' + "".join(
+        f'<li><h4>{_e(it["title"])}</h4><p>{_e(it["text"])}</p><ul class="cr-tags">{"".join(f"<li>{_e(t)}</li>" for t in it["tags"])}</ul></li>'
+        for it in g["items"]) + '</ul>'
+_benefits = "\n          ".join(f"""<li class="cr-bf" data-tone="{_BF_TONES[i % 6]}"><button type="button" class="cr-bf-head" aria-expanded="false" aria-controls="crBf{i}" data-i="{i}"><span>{_e(g["name"])}</span>{_ARR}</button><div class="cr-bf-body" id="crBf{i}"><div><p class="cr-bf-lead">{_e(g["lead"])}</p><div class="cr-bf-more">{_bf_items(g)}</div></div></div></li>""" for i, g in enumerate(_bf["groups"]))
 _depts = {}
 for r in _roles: _depts.setdefault(r["department"], []).append(r)
 _rl = _cr["roles"]
@@ -975,7 +979,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
         <ul class="cr-bf-list">
           {_benefits}
         </ul>
-        <div class="cr-split-copy cr-bf-copy"><h3 id="crBfTitle">{_e(_bf["title"])}</h3><p>{_e(_bf["body"])}</p></div>
+        <div class="cr-bf-copy"><h3 id="crBfTitle">{_e(_bf["title"])}</h3><div class="cr-bf-out" id="crBfOut" aria-live="polite">{_bf_items(_bf["groups"][0])}</div><p class="cr-bf-note">{_e(_bf["note"])}</p></div>
       </div>
     </section>
     <section class="cr-roles" id="open-roles" aria-labelledby="crRolesTitle">
