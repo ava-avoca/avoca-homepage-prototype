@@ -900,3 +900,6 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-qa-bars .cp-qa-bar.is-them .cp-qa-hb i { background: color-mix(in srgb, var(--cream) 35%, var(--navy)); }
 .cp-qa-bars .cp-qa-sub, .cp-qsec .cp-qa-bars .cp-qa-note, .cp-qa-bars .cp-qa-bar.is-them em, .cp-qa-bars .cp-qa-bar.is-them span { color: color-mix(in srgb, var(--cream) 65%, var(--navy)); }
 .cp-qsec .cp-qa-bars .cp-qa-verdict { border-top-color: var(--navy); }
+/* booking-rate box: the gains, Avoca's bars and rates in the core brand blue */
+.cp-qa-bars .cp-qa-delta, .cp-qa-bars .cp-qa-bar.is-us em { color: var(--blue); }
+.cp-qa-bars .cp-qa-bar.is-us .cp-qa-hb i { background: var(--blue); }
