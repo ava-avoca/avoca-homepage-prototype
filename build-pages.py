@@ -490,11 +490,15 @@ CP_BX = "".join([
 ])
 CP_LOGOS = [("l-granite.svg", "Granite Comfort"), ("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
             ("l-lodi.svg", "Lodi"), ("l-omnia.svg", "Omnia"), ("l-sila.svg", "Sila"), ("l-straightaway.svg", "Straightaway")]
-chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap" />\n  <link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <link rel="stylesheet" href="compare-v.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')
+chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap" />\n  <link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')
 ctail = f"""
+{cta}
 {footer}
   <script src="btn.js?v=1"></script>
   <script src="nav.js?v=1794969011"></script>
+  <script src="cta-form.js?v=2"></script>
+  <script src="sky.js?v=1"></script>
+  <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
   <script src="mobile.js?v=36"></script>
 </body>
@@ -515,125 +519,84 @@ def _cpmark(n, color=False):
     if CP_LOGO.get(n) and n in CP_MONO:  # white-on-navy on hover (CSS mask of the same file)
         return f'<span class="cp-mark cp-mk-mono" style="--mk:url({CP_LOGO[n]}?v=2)" aria-hidden="true"><img src="{CP_LOGO[n]}?v=2" alt="" width="22" height="22"></span>'
     return f'<img class="cp-mark" src="{CP_LOGO[n]}?v=2" alt="" width="22" height="22">' if CP_LOGO.get(n) else f'<span class="cp-mark" aria-hidden="true">{_h.escape(n[0])}</span>'
-CV_QM = '<svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64L0 216zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-136z"/></svg>'
-def _cvq(text, who, role=""):  # the site quote: a rule on the left, the quote mark on it, name over role
-    return (f'<figure class="cv-quote"><span class="cv-qm">{CV_QM}</span><blockquote>{_h.escape(text)}</blockquote>'
-            f'<figcaption><b>{_h.escape(who)}</b>{f"<span>{_h.escape(role)}</span>" if role else ""}</figcaption></figure>')
-def _cvwhy(k):
-    if k["kind"] == "rules":
-        vis = (f'<p class="cv-k">{_h.escape(k["rules_label"])}</p><ul class="cv-ticks">{"".join(f"<li>{CHK}{_h.escape(x)}</li>" for x in k["rules"])}</ul>'
-               f'<p class="cv-k">{_h.escape(k["team_label"])}</p><ul class="cv-ticks">{"".join(f"<li>{CHK}{_h.escape(x)}</li>" for x in k["team"])}</ul>')
-    elif k["kind"] == "rate":
-        vis = (f'<p class="cv-k">{_h.escape(k["label"])} · {_h.escape(k["who"])}</p><div class="cv-ft"><span class="cv-from"><b>{k["from"]}</b>On Broccoli</span>'
-               f'<span class="cv-to"><b>{k["to"]}</b>On Avoca</span></div><p class="cv-delta">{_h.escape(k["delta"])}</p>')
-    else:
-        vis = (f'<p class="cv-k">{_h.escape(k["label"])}</p><p class="cv-big"><b>{_h.escape(k["num"])}</b>{_h.escape(k["num_label"])}</p>'
-               f'<p class="cv-k">{_h.escape(k["group"])} · {_h.escape(k["group_tag"])}</p><p class="cv-big"><b>{_h.escape(k["group_num"])}</b>{_h.escape(k["group_label"])}</p>')
-    return f'<li class="cv-why-card"><div class="cv-why-vis">{vis}</div><h3>{_h.escape(k["title"])}</h3><p>{_h.escape(k["text"])}</p></li>'
-def _cvques(i, x):
-    ev = ""
-    if x.get("quotes"): ev += '<div class="cv-qs">' + "".join(_cvq(t, w) for t, w in x["quotes"]) + "</div>"
-    if x.get("rates"):
-        ev += f'<p class="cv-k">{_h.escape(x["lede"])}</p><div class="cv-rates">' + "".join(
-            f'<div class="cv-rate"><p class="cv-k">{_h.escape(n)} <em>{_h.escape(d)}</em></p><div class="cv-ft"><span class="cv-from"><b>{a}</b>On Broccoli</span><span class="cv-to"><b>{b}</b>On Avoca</span></div></div>'
-            for n, a, b, d in x["rates"]) + "</div>"
-    if x.get("match"):
-        ev += '<div class="cv-rates">' + "".join(f'<div class="cv-rate{" is-us" if not j else ""}"><p class="cv-k">{_h.escape(l)}</p><p class="cv-mv">{_h.escape(v)}</p>{f"<p class=\"cv-small\">{_h.escape(n)}</p>" if n else ""}</div>' for j, (l, v, n) in enumerate(x["match"])) + "</div>"
-    if x.get("team"):
-        ev += '<ul class="cv-team">' + "".join(f'<li><b>{_h.escape(a)}</b><span>{_h.escape(b)}</span></li>' for a, b in x["team"]) + "</ul>"
-    foot = f'<p class="cv-small">{_h.escape(x["foot"])}</p>' if x.get("foot") else ""
-    return (f'<article class="cv-qrow"><div class="cv-qhead"><span class="cv-n">0{i}</span><h3>{_h.escape(x["q"])}</h3></div>'
-            f'<div class="cv-qbody">{ev}<p class="cv-verdict"><span>{_h.escape(x["them"])}</span> <b>{_h.escape(x["us"])}</b></p>{foot}</div></article>')
 for cf in sorted(glob.glob("data/compare/[!_]*.json")):
     c = _j.load(open(cf)); comp = c["competitorName"]; h = c["hero"]
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in c["faqs"] if not f["a"].startswith("TBC")]}
-    K = c["calc"]; T = c["table"]; CL = c["close"]
-    switcher = f"""<nav class="cp-crumb" aria-label="Comparisons"><a class="cp-crumb-us" href="index.html" aria-label="Avoca"><img src="assets/logo-icon.svg" width="22" height="22" alt=""><img class="cp-crumb-word" src="assets/logo-wordmark.svg" width="81" height="16" alt=""></a><i aria-hidden="true">/</i>
-          <div class="cp-pick"><button type="button" class="cp-pick-btn" aria-expanded="false" aria-controls="cpMenu">{_cpmark(comp)}{_h.escape(comp)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
-            <ul class="cp-menu" id="cpMenu" hidden>{"".join((f'<li><a href="{u}"{' aria-current="page"' if n == comp else ''}>{_cpmark(n, True)}<span class="cp-nm">{_h.escape(n)}</span></a></li>' if u else f'<li><span class="cp-soon" aria-disabled="true">{_cpmark(n, True)}<span class="cp-nm">{_h.escape(n)}</span><em>Soon</em></span></li>') for n, u in CP_ALL)}</ul></div></nav>"""
-    btns = lambda a, b, tone="navy": (f'<a class="btn" data-variant="shift" data-tone="{tone}" data-size="lg" href="{a[1]}"><span class="btn-label">{_h.escape(a[0])}</span></a>'
-                                     f'<a class="btn" data-variant="shift" data-tone="cream" data-size="lg" href="{b[1]}"><span class="btn-label">{_h.escape(b[0])}</span></a>')
-    rows = "".join(f'<tbody><tr class="cv-grp"><th colspan="3" scope="colgroup">{_h.escape(g["name"])}</th></tr>' + "".join(
-        f'<tr><th scope="row">{_h.escape(r[0])}</th><td class="cv-us" data-l="Avoca">{CHK}<span>{_h.escape(r[1])}</span></td><td data-l="{_h.escape(comp)}">{_h.escape(r[2])}</td></tr>' for r in g["rows"]) + "</tbody>" for g in T["groups"])
     body = f"""
-  <main class="cv" id="comparePage">
-    <section class="cv-hero">
-      <div class="cv-wrap">
-        {switcher}
-        <h1 class="cv-title"><span>{_h.escape(h['title_top'])}</span> <span class="cv-hi">{_h.escape(h['title_bottom'])}</span></h1>
-        <div class="cv-hero-row">
-          <p class="cv-lede">{_h.escape(h['sub'])}</p>
-          <div class="cv-btns">{btns(h['cta'], h['cta2'])}</div>
-        </div>
-        <div class="cv-stat">
-          <div class="cv-stat-copy"><b>{_h.escape(h['stat']['num'])}</b><p>{_h.escape(h['stat']['label'])}</p></div>
-          <figure class="cv-chart" aria-hidden="true">
-            <svg viewBox="0 0 400 160" preserveAspectRatio="none"><path class="cv-chart-fill" d="M0 150 C120 148 200 140 260 124 S350 60 400 8 L400 160 L0 160Z"/><path class="cv-chart-line" d="M0 150 C120 148 200 140 260 124 S350 60 400 8"/></svg>
-            <figcaption><span>{_h.escape(h['stat']['from'])}</span><span>{_h.escape(h['stat']['to'])}</span></figcaption>
-          </figure>
-        </div>
-        <div class="cv-logos"><p class="cv-k">{_h.escape(h['logos_title'])}</p><ul>{"".join(f'<li><img src="assets/{f}" alt="{a}" loading="lazy"></li>' for f, a in CP_LOGOS)}</ul></div>
-      </div>
-    </section>
-    <section class="cv-sec">
-      <div class="cv-wrap">
-        <div class="cv-head"><h2 class="cv-h2">{_h.escape(c['why']['title'])}</h2><p>{_h.escape(c['why']['body'])}</p></div>
-        <ul class="cv-why">{"".join(_cvwhy(k) for k in c['why']['cards'])}</ul>
-      </div>
-    </section>
-    <section class="cv-sec">
-      <div class="cv-wrap">
-        <div class="cv-head"><h2 class="cv-h2">{_h.escape(c['questions']['title'])}</h2></div>
-        <div class="cv-qlist">{"".join(_cvques(i, x) for i, x in enumerate(c['questions']['items'], 1))}</div>
-      </div>
-    </section>
-    <section class="cv-sec" id="calculator">
-      <div class="cv-wrap cv-calc" data-bookable="{K['bookable']}" data-lift="{K['lift']}">
-        <div class="cv-calc-copy"><h2 class="cv-h2">{_h.escape(K['title'])}</h2><p>{_h.escape(K['body'])}</p></div>
-        <div class="cv-calc-box">
-          <div class="cv-calc-in">
-            <label class="cv-field"><span>Monthly call volume</span><input type="number" inputmode="numeric" min="0" step="50" value="{K['calls']}" data-k="calls"></label>
-            <label class="cv-field"><span>Average ticket price</span><span class="cv-dollar"><i>$</i><input type="number" inputmode="numeric" min="0" step="50" value="{K['ticket']}" data-k="ticket"></span></label>
+  <main class="cp" id="comparePage">
+    <section class="cp-hero bp" data-frame="off">
+      {FRAME}
+      <div class="cms-wrap cp-hero-in">
+        <div class="cp-hero-top">
+          <div class="cp-hero-copy">
+            <nav class="cp-crumb" aria-label="Comparisons"><a class="cp-crumb-us" href="index.html" aria-label="Avoca"><img src="assets/logo-icon.svg" width="22" height="22" alt=""><img class="cp-crumb-word" src="assets/logo-wordmark.svg" width="81" height="16" alt=""></a><i aria-hidden="true">/</i>
+              <div class="cp-pick"><button type="button" class="cp-pick-btn" aria-expanded="false" aria-controls="cpMenu">{_cpmark(comp)}{_h.escape(comp)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+                <ul class="cp-menu" id="cpMenu" hidden>{"".join((f'<li><a href="{u}"{' aria-current="page"' if n == comp else ''}>{_cpmark(n, True)}<span class="cp-nm">{_h.escape(n)}</span></a></li>' if u else f'<li><span class="cp-soon" aria-disabled="true">{_cpmark(n, True)}<span class="cp-nm">{_h.escape(n)}</span><em>Soon</em></span></li>') for n, u in CP_ALL)}</ul></div></nav>
+            <h1>{_br(h['headline'])}</h1>
+            <p class="cp-sub">{_t(h['subheading'])}</p>
+            {f'<a class="cp-textlink" href="{h["link"][1]}">{_h.escape(h["link"][0])}{ARW}</a>' if h.get("link") else ""}
           </div>
-          <div class="cv-calc-out" aria-live="polite"><p class="cv-k">{_h.escape(K['result_label'])}</p><p class="cv-calc-num">+$<b data-out="year">0</b></p><p class="cv-small">That's $<span data-out="month">0</span> a month.</p></div>
+          <div class="cp-ctas cp-hero-slot"><div class="cp-hero-card">{CP_HFORM.replace("__CTA__", _h.escape(h['primary'][0]))}</div></div>
         </div>
-        <p class="cv-small cv-calc-foot">{_h.escape(K['foot'])}</p>
+        <div class="cp-hero-visual cp-visual" role="img" aria-label="{_h.escape(h.get('visual', 'Product UI'))}"><span>{_h.escape(h.get('visual', 'Product UI'))}</span></div>
+        <div class="cp-logos" aria-label="Operators running on Avoca"><div class="v3-logo-track"><div class="v3-logo-run">{"".join(f'<img src="assets/{f}" alt="{a}">' for f, a in CP_LOGOS)}</div><div class="v3-logo-run" aria-hidden="true">{"".join(f'<img src="assets/{f}" alt="">' for f, a in CP_LOGOS)}</div></div></div>
       </div>
     </section>
-    <section class="cv-sec" id="compare">
-      <div class="cv-wrap">
-        <div class="cv-head"><h2 class="cv-h2">{_h.escape(T['title'])}</h2><p>{_h.escape(T['body'])}</p></div>
-        <div class="cv-table-wrap"><table class="cv-table"><thead><tr><th scope="col"><span class="sr">What to compare</span></th><th scope="col" class="cv-us">Avoca</th><th scope="col">{_h.escape(comp)}</th></tr></thead>{rows}</table></div>
-        <p class="cv-small">{_h.escape(T['asof'])}</p>
+    <section class="cp-sec bp" data-frame="on" id="compare">
+      {FRAME}
+      <div class="cms-wrap"><h2 class="cp-h2">{_br(c['glance']['title'])}</h2>{_table(c['glance'], comp)}</div>
+    </section>
+    <section class="cp-sec bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap"><div class="cp-head"><h2 class="cp-h2">{_h.escape(c['cost']['title'])}</h2><p class="cp-note">{_h.escape(c['cost']['note'])}</p></div>{_table(c['cost'], comp)}</div>
+    </section>
+    <section hidden data-hidden="why: hidden for now" class="cp-sec bp" data-frame="on">
+      {FRAME}
+      <div class="cms-wrap">
+        <div class="cp-why-head{'' if c['why'].get('lede') else ' no-lede'}"><h2 class="cp-h2">{_h.escape(c['why']['title'])}</h2>{f"<p>{_h.escape(c['why']['lede'])}</p>" if c['why'].get('lede') else ''}</div>
+        <div class="cp-rows">{"".join(f'<article class="cp-row"><div class="cp-row-txt">{f'<span class="cp-n cp-prod">{CP_PICON.get(r["product"], "")}{_h.escape(r["product"])}</span>' if r.get("product") else f'<span class="cp-n">0{i}</span>'}<h3>{_h.escape(r["title"])}</h3><p>{_t(r["body"])}</p></div><div class="cp-visual{' cp-has-mo' if CP_MOMENT.get(r.get("product")) else ''}" role="img" aria-label="{_h.escape(r["visual"])}"{f' data-moment="{CP_MOMENT[r["product"]]}" data-label="{_h.escape(r["product"])}"' if CP_MOMENT.get(r.get("product")) else ''}><span>Placeholder</span></div></article>' for i, r in enumerate(c['why']['rows'], 1))}</div>
       </div>
     </section>
-    <section class="cv-sec">
-      <div class="cv-wrap">
-        <div class="cv-head"><h2 class="cv-h2">{_h.escape(c['quotes']['title'])}</h2></div>
-        <div class="cv-quotes">{"".join(_cvq(t, w, r) for t, w, r in c['quotes']['items'])}</div>
-      </div>
+    <section class="ch-early cp-answer-film" aria-label="{_h.escape(c['shortAnswer']['title'])}">
+      <video muted loop playsinline preload="none" data-hls="https://stream.mux.com/3yc3sJt01zvU3fjuxkWrO4lT1Guec1LGyCm01hWv00eikk.m3u8" poster="https://image.mux.com/3yc3sJt01zvU3fjuxkWrO4lT1Guec1LGyCm01hWv00eikk/thumbnail.webp?width=1920&time=4" aria-hidden="true"></video>
+      <div class="ch-early-scrim" aria-hidden="true"></div>
+      <div class="ch-early-copy"><h2>{_br(c['shortAnswer']['title'])}</h2><p>{_t(c['shortAnswer']['body'])}</p>{f'<a class="cp-textlink" href="{c["shortAnswer"]["link"][1]}">{_h.escape(c["shortAnswer"]["link"][0])}{ARW}</a>' if c['shortAnswer'].get('link') else ''}</div>
     </section>
-    <section class="cv-sec">
-      <div class="cv-wrap cv-faq-in">
-        <div><h2 class="cv-h2">{_h.escape(c['faqs_title'])}</h2>
-          {f'<nav class="cv-related" aria-label="Other comparisons"><p class="cv-k">Compare Avoca with other tools</p>{"".join(f"<a href=\"{u}\">{_h.escape(l)}{ARW}</a>" for l, u in c["related"])}</nav>' if c.get("related") else ""}</div>
-        <div class="cv-faq">{"".join(f'<details{" open" if not i else ""}><summary><span>{_h.escape(f["q"])}</span><i aria-hidden="true"></i></summary><p>{_t(f["a"])}</p></details>' for i, f in enumerate(c['faqs']))}</div>
-      </div>
-    </section>
-    <section class="cv-sec cv-close">
-      <div class="cv-wrap">
-        <h2 class="cv-h2">{_h.escape(CL['title'])}</h2><p>{_h.escape(CL['body'])}</p>
-        <div class="cv-btns">{btns(CL['cta'], CL['cta2'])}</div>
-        <p class="cv-small cv-foot">{_h.escape(c['foot'])}</p>
+    <section class="cp-band" aria-labelledby="cpBandH">
+      <div class="cms-wrap">
+        <h2 class="cp-band-h" id="cpBandH">The AI partner for 1,000+ businesses <span>of every size and trade.</span></h2>
+        <div class="cp-bento cp-bx">{CP_BX}</div>
+        <div class="cp-band-platform"><h2 class="cp-h2">{_h.escape(c['platform']['title'])}</h2>
+        <div class="cp-cards">{"".join(f'<a class="cp-card" href="{x["href"]}"><b>{_h.escape(x["title"])}</b><span>{_h.escape(x["body"])}</span>{ARW}</a>' for x in c['platform']['cards'])}</div></div>
+      <div class="cp-faq-in cp-band-faq">
+          <div><h2 class="cp-h2">Frequently asked questions</h2>
+            {f'<nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p>{"".join(f"<a href=\"{u}\">{_h.escape(l)}{ARW}</a>" for l, u in c["related"])}</nav>' if c.get("related") else ""}</div>
+          <div class="cp-faq">{"".join(f'<details{" open" if not i else ""}><summary><span>{_h.escape(f["q"])}</span><i aria-hidden="true"></i></summary><p>{_t(f["a"])}</p></details>' for i, f in enumerate(c['faqs']))}</div>
+        </div>
       </div>
     </section>
   </main>
   <script type="application/ld+json">{_j.dumps(faq_ld)}</script>
   <script>
-    // competitor switcher (breadcrumb dropdown): hover (or click/tap, Enter) to open; Esc, outside click or picking closes; arrows move focus
+    // hero form: when step 2 opens the card runs past the hero row; push the content below down by the overflow
+    (() => {{ const card = document.querySelector(".cp-hero-card"), top = document.querySelector(".cp-hero-top"); if (!card || !top) return;
+      // overflow from where the card will end up (its set top + its height), not its mid-transition position, so the
+      // content below moves once, straight to its final place
+      const fit = () => {{ top.style.marginBottom = ""; if (innerWidth <= 900) return;
+        const slotTop = card.parentElement.getBoundingClientRect().top, cardBottom = slotTop + (parseFloat(card.style.top) || 0) + card.offsetHeight;
+        const over = cardBottom - top.getBoundingClientRect().bottom; top.style.marginBottom = over > 0 ? over + "px" : ""; }};
+      // step 2: the card's top lines up with the breadcrumb (logo row); step 1 stays where it is
+      const steps = card.querySelector(".cta-steps"), crumb = document.querySelector(".cp-crumb");
+      const place = () => {{ if (innerWidth <= 900 || !steps || steps.dataset.step !== "2") {{ card.style.top = ""; fit(); return; }}
+        const slot = card.parentElement.getBoundingClientRect().top; card.style.top = (crumb.getBoundingClientRect().top - slot) + "px"; fit(); }};
+      if (steps) new MutationObserver(place).observe(steps, {{ attributes: true, attributeFilter: ["data-step"] }});
+      card.addEventListener("transitionend", (e) => {{ if (e.propertyName === "top") fit(); }});
+      new ResizeObserver(fit).observe(card); addEventListener("resize", () => {{ fit(); place(); }}); }})();
+    // competitor switcher (Framer's breadcrumb dropdown): hover (or click/tap, Enter) to open; Esc, outside click or picking closes; arrows move focus
     (() => {{ const b = document.querySelector(".cp-pick-btn"), m = document.getElementById("cpMenu"); if (!b) return;
       const links = () => [...m.querySelectorAll("a")];
       const set = (o, focus = true) => {{ m.hidden = !o; b.setAttribute("aria-expanded", String(o)); if (o && focus) (m.querySelector("[aria-current]") || links()[0])?.focus(); }};
+      // hover opens it on mouse/trackpad (a short grace period so moving into the menu doesn't close it); click/tap and keyboard still toggle
       const pick = b.closest(".cp-pick"); let t = 0;
       if (matchMedia("(hover: hover) and (pointer: fine)").matches) {{
         pick.addEventListener("pointerenter", () => {{ clearTimeout(t); set(true, false); }});
@@ -643,17 +606,15 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
       document.addEventListener("click", (e) => {{ if (!m.hidden && !e.target.closest(".cp-pick")) set(false); }});
       document.addEventListener("keydown", (e) => {{ if (m.hidden) return; if (e.key === "Escape") {{ set(false); b.focus(); }}
         if (/^Arrow(Up|Down|Left|Right)$/.test(e.key)) {{ e.preventDefault(); const L = links(), i = L.indexOf(document.activeElement), d = /Down|Right/.test(e.key) ? 1 : -1; L[(i + d + L.length) % L.length].focus(); }} }}); }})();
-    // revenue calculator: calls x bookable share x lift x ticket, monthly rounded to the nearest $1,000 (as on staging)
-    (() => {{ const k = document.querySelector(".cv-calc"); if (!k) return;
-      const f = (n) => Math.round(n).toLocaleString("en-US"), v = (n) => Math.max(0, +k.querySelector(`[data-k="${{n}}"]`).value || 0);
-      const run = () => {{ const mo = Math.round(v("calls") * +k.dataset.bookable * +k.dataset.lift * v("ticket") / 1000) * 1000;
-        k.querySelector('[data-out="month"]').textContent = f(mo); k.querySelector('[data-out="year"]').textContent = f(mo * 12); }};
-      k.addEventListener("input", run); run(); }})();
   </script>
+  <script src="data/customers.js?v={V}"></script>
+  <script>
+</script>
 """
     ch = re.sub(r'<meta name="description" content="[^"]*" />', lambda m: f'<meta name="description" content="{_h.escape(c["seo"]["metaDescription"], quote=True)}" />', chead.replace("{TITLE}", _h.escape(c["seo"]["seoTitle"])))
+    # per-comparison share image if one exists (assets/og-<slug>.jpg, 1200×630); otherwise the site default
     if __import__("os").path.exists(f"assets/og-{c['slug']}.jpg"): ch = ch.replace("assets/og.jpg?v=2", f"assets/og-{c['slug']}.jpg?v=1")
-    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
+    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="stack.js?v={V}"></script>\n  <script src="cp-moments.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
     open(f"compare-{c['slug']}.html", "w").write(page.replace("{V}", V))
     print(f"built compare-{c['slug']}.html")
 
