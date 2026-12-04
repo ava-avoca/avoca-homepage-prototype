@@ -277,6 +277,13 @@
             "p": "Overflow on the busiest days",
             "s": "Overflow covered"
           }
+        ],
+        "stuck": [
+          "Spam and robocalls",
+          "Wrong numbers",
+          "Solicitor calls",
+          "Hang-ups before hello",
+          "Duplicate inquiries"
         ]
       }
     },

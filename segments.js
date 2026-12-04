@@ -55,36 +55,47 @@
     box.addEventListener("pointerup", (e) => { if (sx != null && Math.abs(e.clientX - sx) > 40) showQ(qi + (e.clientX < sx ? 1 : -1)); sx = null; });
     if (tabs.length) showQ(0);
   }
-  // ---- problem -> solution field: no pinning; as the section scrolls past, each dot drifts down its column (a light parallax)
-  // from its start to its end, and turns into a solution once it is below the line
+  // ---- credibility line under the hero photos: a gradient wipe reveals it as it scrolls up the screen
+  const cred = document.querySelector(".sg-cred[data-reveal]");
+  if (cred) {
+    let rr = 0;
+    const rv = () => { rr = 0; const r = cred.getBoundingClientRect(); const v = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .95 - r.top) / (innerHeight * .45))); cred.style.setProperty("--rv", v.toFixed(3)); };
+    addEventListener("scroll", () => { if (!rr) rr = requestAnimationFrame(rv); }, { passive: true });
+    rv();
+  }
+  // ---- problem -> solution field: no pinning. The main dots drift down their columns over the section's whole pass through
+  // the viewport (0% = its top enters at the bottom, 100% = its bottom leaves at the top) and turn into solutions below the
+  // line. The small ambient dots float on their own the whole time, like particles in an ether.
   const flow = document.querySelector(".sg-flow");
   if (flow) {
     const dots = [...flow.querySelectorAll(".sg-fl")], LINE = 44;
-    const place = (p) => {
+    const seed = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+    const amb = dots.map((el, i) => el.classList.contains("sg-fl-amb") ? { ph: seed(i) * 6.28, ph2: seed(i + 9) * 6.28, sp: .12 + seed(i + 3) * .18, r: 10 + seed(i + 5) * 18 } : null);
+    let p = 0, on = true;
+    const place = (t) => {
       const m = !wide.matches, h = flow.offsetHeight;
-      dots.forEach((el) => {
+      dots.forEach((el, i) => {
         const src = m ? el.dataset.m : el.dataset.d;
         if (!src) return;
         const [x, a, z] = src.split(",").map(Number), d = +(el.dataset.z || 0);
         // offset parallax: on top of the drift, each dot leads or lags by its depth, centred mid-scroll
-        const oy = d * 140 * (p - 0.5), ox = d * 28 * (p - 0.5);
+        let oy = d * 140 * (p - 0.5), ox = d * 28 * (p - 0.5);
+        const f = amb[i];
+        if (f && !reduce) { ox += Math.sin(t * f.sp + f.ph) * f.r; oy += Math.cos(t * f.sp * .8 + f.ph2) * f.r * .8; }
         const y = a + (z - a) * p + (oy / h) * 100;
         el.style.left = x + "%"; el.style.top = a + "%";
-        el.style.transform = `translate3d(${ox}px, ${((y - a) / 100) * h}px, 0)`;
+        el.style.transform = `translate3d(${ox.toFixed(1)}px, ${(((y - a) / 100) * h).toFixed(1)}px, 0)`;
         el.classList.toggle("is-sol", y > LINE);
       });
     };
-    let raf = 0;
-    const tick = () => {
-      raf = 0;
+    const loop = (now) => {
       const r = flow.getBoundingClientRect();
-      // 0 when the line enters at the bottom of the screen, 1 when it reaches the top quarter: the dots cross it mid-screen
-      const line = r.top + r.height * LINE / 100;
-      place(reduce ? 1 : Math.min(1, Math.max(0, (innerHeight - line) / (innerHeight * 0.75))));
+      p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+      place(now / 1000);
+      if (on && !reduce) requestAnimationFrame(loop);
     };
-    const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    addEventListener("scroll", req, { passive: true });
-    addEventListener("resize", req);
-    tick();
+    new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) requestAnimationFrame(loop); }).observe(flow);
+    addEventListener("resize", () => requestAnimationFrame(loop));
+    requestAnimationFrame(loop);
   }
 })();

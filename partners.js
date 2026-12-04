@@ -1,5 +1,5 @@
 // Become a Partner: the Strategic and Alliance buttons open the partner application (Google Form) in a dialog, as on the
-// live page. segments.js handles the rest (edges, photo parallax, tier rows).
+// live page. careers.js / segments.js handle the hero photo band and nav-edge alignment.
 (() => {
   const dlg = document.getElementById("ptModal");
   if (!dlg) return;

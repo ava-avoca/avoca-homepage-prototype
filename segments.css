@@ -13,9 +13,9 @@
 .sg-seg a:hover { color: var(--ink); }
 .sg-seg a[aria-current] { color: var(--ink); border-color: var(--blue); }
 .sg-seg a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
-.sg-page .sg-title { grid-column: 1 / span 8; white-space: normal; font-size: clamp(3.5rem, 6.2vw, 7.5rem); line-height: .94; text-wrap: balance; }
+.sg-page .sg-title { grid-column: 1 / span 8; white-space: normal; font-size: clamp(3.5rem, 6.2vw, 7.5rem); line-height: 1.02; text-wrap: balance; }
 .sg-title .sg-hi { color: var(--blue); }
-@media (min-width: 1024px) { .sg-page .sg-title:has(br) { white-space: nowrap; font-size: clamp(3.25rem, 5.3vw, 6.5rem); text-wrap: initial; } }
+@media (min-width: 1024px) { .sg-page .sg-title:has(br) { white-space: nowrap; font-size: clamp(3rem, 4.7vw, 5.75rem); text-wrap: initial; } }
 .sg-lede { grid-column: 9 / -1; }
 .sg-lede p { max-width: 32ch; font-size: clamp(1.0625rem, 1.3vw, 1.375rem); line-height: 1.35; }
 .sg-lede p b { font-weight: 600; color: var(--blue-ink); }
@@ -33,7 +33,7 @@
 
 /* ---------- Shared section rhythm ---------- */
 .sg-sec { padding: 120px 0; }
-.sg-page .sg-h2 { max-width: 20ch; margin: 0 0 56px; font: 500 clamp(2.25rem, 3.6vw, 4rem)/1.05 var(--sans); letter-spacing: -.03em; color: var(--ink); }
+.sg-page .sg-h2 { max-width: 20ch; margin: 0 0 56px; font: 500 clamp(2rem, 2.8vw, 3rem)/1.1 var(--sans); letter-spacing: -.03em; color: var(--ink); }
 .sg-num { display: block; margin-bottom: 20px; font: 600 1rem/1 var(--sans); color: var(--blue-ink); }
 
 /* problem: three numbered columns under a navy rule */
@@ -46,7 +46,7 @@
 .sg-pillars { border-top: 0; }
 .sg-row button span { max-width: 22ch; }
 .sg-row-m { display: none; }
-.sg-side h2 { max-width: 26ch; font-size: clamp(1.75rem, 2.3vw, 2.25rem) !important; line-height: 1.12 !important; }
+.sg-side h2 { max-width: 26ch; font-size: clamp(1.5rem, 1.8vw, 1.75rem) !important; line-height: 1.12 !important; }
 .sg-side-out h3 { margin: 0 0 12px; font: 600 1.25rem/1.3 var(--sans); color: var(--blue-ink); }
 .sg-side-out > p { margin: 0; max-width: 36ch; font: 500 clamp(1.125rem, 1.4vw, 1.375rem)/1.45 var(--sans); color: var(--ink); text-wrap: pretty; }
 .sg-page .sg-pf { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--ink); }
@@ -80,7 +80,7 @@
 .sg-st-bg.cr-skel { background: #1a2440; }
 .sg-story::before { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 60%; background: linear-gradient(#000, transparent); opacity: .55; pointer-events: none; }
 .sg-st-title { position: absolute; z-index: 2; top: 64px; left: var(--nav-l, var(--pad)); right: var(--nav-r, var(--pad)); max-width: 14ch; margin: 0;
-  font: 500 clamp(2.25rem, 3.6vw, 4rem)/1.05 var(--sans); letter-spacing: -.03em; color: #fff; }
+  font: 500 clamp(2rem, 2.8vw, 3rem)/1.1 var(--sans); letter-spacing: -.03em; color: #fff; }
 .sg-quote { left: auto; right: calc(var(--nav-r, var(--pad)) + 8px); width: min(32rem, calc(100% - 2 * var(--pad) - 8px)); }
 .sg-story { min-height: min(92svh, 860px); }
 .sg-q-name { margin: 0 0 14px; font: 500 1.125rem/1.2 var(--sans); color: var(--ink); }
@@ -147,7 +147,7 @@
   .sg-page .sg-title { font-size: 12.4vw; }
   .sg-hero .cr-strip.sg-strip { height: 108vw; }
   .sg-sec { padding: 72px 0; }
-  .sg-page .sg-h2 { font-size: 2.25rem; margin-bottom: 36px; }
+  .sg-page .sg-h2 { font-size: 1.875rem; margin-bottom: 36px; }
   .sg-cols { grid-template-columns: 1fr; row-gap: 40px; }
   .sg-pillars .sg-side { min-height: 0; }
   .sg-pillars .sg-side-out { display: none; }
@@ -212,7 +212,7 @@
 .sg-fl-amb .sg-fl-sq { margin: 0; background: #ddd7cd; }
 .sg-flow-line { position: absolute; left: 0; right: 0; top: 44%; margin: 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
 .sg-flow-head { position: absolute; left: 0; right: 0; bottom: 64px; padding: 0 var(--pad); text-align: center; }
-.sg-flow-head h2 { margin: 0 0 20px; font: 500 clamp(2.25rem, 3.6vw, 4rem)/1.05 var(--sans); letter-spacing: -.03em; color: var(--ink); }
+.sg-flow-head h2 { margin: 0 0 20px; font: 500 clamp(2rem, 2.8vw, 3rem)/1.1 var(--sans); letter-spacing: -.03em; color: var(--ink); }
 .sg-flow-head p { margin: 0 auto; max-width: 48ch; font: 500 clamp(1.0625rem, 1.3vw, 1.375rem)/1.4 var(--sans); color: var(--ink); }
 .sg-side-out > p.sg-side-sub { max-width: 40ch; }
 @media (max-width: 1023px) {
@@ -235,3 +235,19 @@
 @keyframes sgMarq { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .sg-marq-track { animation: none; } }
 @media (max-width: 1023px) { .sg-logos .sg-marq { margin-top: 8px; } .sg-marq-run { gap: 48px; padding-right: 48px; } .sg-marq-run img { height: 32px; } }
+
+/* Logo carousel: header centred, stacked above the marquee */
+.sg-logos .cr-backers-in:has(.sg-marq) { display: block; padding-top: 0; border-top: 0; }
+.sg-logos .cr-backers-in:has(.sg-marq) .cr-backers-head { max-width: 40ch; margin: 0 auto 40px; text-align: center; }
+.sg-logos .cr-backers-in:has(.sg-marq) .cr-backers-head p { margin-inline: auto; }
+/* problems that never make it over the line */
+.sg-fl-stuck .sg-fl-t { opacity: .75; }
+/* logo carousel: no title, just the credibility line, pulled up into the empty space under the hero photos and
+   revealed by a gradient wipe as it scrolls in (--rv 0..1, segments.js) */
+.sg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sg-page .sg-logos:has(.sg-cred) { position: relative; z-index: 2; margin-top: -14vw; }
+.sg-logos .cr-backers-head p.sg-cred { max-width: 26ch; margin: 0 auto; font: 500 clamp(1.75rem, 2.6vw, 2.75rem)/1.2 var(--sans); letter-spacing: -.02em; color: var(--ink); text-wrap: balance;
+  --rv: 0; -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--rv) * 140% - 40%), transparent calc(var(--rv) * 140%));
+  mask-image: linear-gradient(100deg, #000 calc(var(--rv) * 140% - 40%), transparent calc(var(--rv) * 140%)); }
+@media (max-width: 1023px) { .sg-page .sg-logos:has(.sg-cred) { margin-top: 0; } }
+.sg-logos .cr-backers-in:has(.sg-cred) .cr-backers-head { margin-bottom: 64px; }

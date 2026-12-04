@@ -996,17 +996,26 @@ _SG_FLOW_D = [(2, 12, 60), (13.5, 28, 72), (25, 6, 56), (36.5, 22, 68), (48, 14,
 _SG_FLOW_M = [(4, 6, 50), (52, 12, 54), (4, 20, 60), (52, 26, 64), (4, 32, 70), (52, 38, 74)]
 _SG_FLOW_AMB = [(7, 4, 40, 5), (19, 36, 70, 4), (31, 16, 48, 6), (44, 2, 34, 4), (53, 40, 70, 5), (66, 20, 46, 4), (77, 38, 72, 6),
                 (88, 6, 50, 5), (94, 30, 64, 4), (97, 10, 26, 6), (10, 46, 72, 4), (57, 4, 22, 6), (40, 50, 74, 4), (91, 52, 70, 6)]
+# problems that never make it over the line: they drift with the rest but stop just above it (desktop only)
+_SG_FLOW_STUCK = [(7.75, 0, 34), (30.75, 0, 30), (53.75, 2, 36), (76.75, -2, 32), (89, 4, 38)]
 _SG_FLOW_TONES = ["navy", "blue", "orange", "sky", "amber", "blue", "navy", "orange"]
 # depth per dot (-1 far .. 1 near): near dots run ahead of the drift and far ones lag, so the field reads in layers.
 # Labeled dots stay shallow so neighbouring labels never meet; the unlabeled ones go deep.
 _SG_FLOW_Z = [.3, -.25, .35, -.3, .2, -.35, .3, -.2]
 _SG_FLOW_AMBZ = [-.9, .8, -.6, 1, -1, .7, -.5, .9, -.8, .6, -.7, 1, .8, -.9]
+# the homepage product accordion (Drive More Traffic ... Take the Wheel), shown under the flow section's heading.
+# Same markup as index.html minus its own "Win The Customer" header; styled by feat-sg.css, driven by features.js + stack.js.
+_SG_FEAT = re.sub(r'\s*<header class="ft-intro ft-top">.*?</header>', "", block(r'<section class="feat bp"', r'^  </section>'), flags=re.S)
+_SG_FEAT_JS = src[src.index('  <script>\n    // product stack (React'):src.index('</script>', src.index('// product stack (React')) + 9]
 def _sgflow(F):
     out = []
     for i, it in enumerate(F["items"][:len(_SG_FLOW_D)]):
         x, a, z = _SG_FLOW_D[i]
         m = _SG_FLOW_M[i] if i < len(_SG_FLOW_M) else None
         out.append(f'<li class="sg-fl" data-tone="{_SG_FLOW_TONES[i % 8]}" data-z="{_SG_FLOW_Z[i]}" data-d="{x},{a},{z}"' + (f' data-m="{m[0]},{m[1]},{m[2]}"' if m else ' data-mh') + f' style="left:{x}%;top:{a}%"><i class="sg-fl-sq"></i><span class="sg-fl-t"><span class="sg-fl-p">{_e(it["p"])}</span><span class="sg-fl-s">{_e(it["s"])}</span></span></li>')
+    for k, t in enumerate(F.get("stuck", [])[:len(_SG_FLOW_STUCK)]):
+        x, a, z = _SG_FLOW_STUCK[k]
+        out.append(f'<li class="sg-fl sg-fl-stuck" data-z="0" data-d="{x},{a},{z}" data-mh style="left:{x}%;top:{a}%"><i class="sg-fl-sq"></i><span class="sg-fl-t"><span class="sg-fl-p">{_e(t)}</span></span></li>')
     for k, (x, a, z, s) in enumerate(_SG_FLOW_AMB):
         out.append(f'<li class="sg-fl sg-fl-amb" aria-hidden="true" data-tone="sky" data-z="{_SG_FLOW_AMBZ[k]}" data-d="{x},{a},{z}" data-m="{x},{a},{z}" style="left:{x}%;top:{a}%;--sq:{s}px"><i class="sg-fl-sq"></i></li>')
     return "".join(out)
@@ -1062,7 +1071,7 @@ for P in _sg:
     faq = "".join(f'<details class="sg-faq-i"><summary><span>{_e(f["q"])}</span><i class="sg-ind" aria-hidden="true"></i></summary><p>{_e(f["a"])}</p></details>' for f in P["faq"])
     C = P["close"]
     close = cta.replace('<section class="cta"', '<section class="cta" id="talk"', 1).replace("<h2>Never Miss a Moment</h2>", f'<h2>{_e(C["title"])}</h2>\n      <p class="sg-close-body">{_e(C["body"])}</p>' + (f'\n      <p class="sg-close-alt"><a href="{C["link"]["href"]}">{_e(C["link"]["label"])} {_ARR}</a></p>' if C.get("link") else "")).replace('data-size="lg">Book a Demo</button>', f'data-size="lg">{_e(C["button"])}</button>')
-    sghead = head.replace("</head>", f'  <link rel="stylesheet" href="careers.css?v={{V}}" />\n  <link rel="stylesheet" href="segments.css?v={{V}}" />\n  <script type="application/ld+json">{_sgfaq_ld(P)}</script>\n</head>')
+    sghead = head.replace("</head>", f'  <link rel="stylesheet" href="careers.css?v={{V}}" />\n  <link rel="stylesheet" href="segments.css?v={{V}}" />\n  <link rel="stylesheet" href="feat-sg.css?v={{V}}" />\n  <script type="application/ld+json">{_sgfaq_ld(P)}</script>\n</head>')
     sghead = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(P["meta"])}"', sghead)
     sghead = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(P["seo_title"])} | Avoca"', sghead)
     sghead = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(P["meta"])}"', sghead)
@@ -1081,7 +1090,7 @@ for P in _sg:
     </section>
     <section class="cr-backers sg-logos" aria-labelledby="sgLogos">
       <div class="cr-backers-in">
-        <div class="cr-backers-head"><h2 id="sgLogos">Who runs on Avoca</h2>{f'<p>{_e(H["cred"])}</p>' if H["cred"] else ""}{badges}</div>
+        <div class="cr-backers-head"><h2 id="sgLogos" class="sg-sr">Who runs on Avoca</h2>{f'<p class="sg-cred" data-reveal>{_e(H["cred"])}</p>' if H["cred"] else ""}{badges}</div>
         <div class="sg-marq"><div class="sg-marq-track"><ul class="sg-marq-run">{logos}</ul><ul class="sg-marq-run" aria-hidden="true">{logos_dup}</ul></div></div>
       </div>
     </section>
@@ -1097,6 +1106,7 @@ for P in _sg:
       <hr class="sg-flow-line">
       <div class="sg-flow-head"><h2 id="sgFlow">{_e(P["flow"]["title"])}</h2>{f'<p>{_e(P["flow"]["sub"])}</p>' if P["flow"].get("sub") else ""}</div>
     </section>
+{_SG_FEAT}
 """ if P.get("flow") else ""}{"" if P.get("flow") else f"""    <section class="sg-sec sg-problem" aria-labelledby="sgProb">
       <div class="cr-wrap">
         <h2 class="sg-h2" id="sgProb">{_e(P["problem"]["title"])}</h2>
@@ -1142,6 +1152,7 @@ for P in _sg:
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
+{('  <script src="stack.js?v=6"></script>\n  <script src="features.js?v=24"></script>\n' + _SG_FEAT_JS) if P.get("flow") else ""}
   <script src="cta-form.js?v=2"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>

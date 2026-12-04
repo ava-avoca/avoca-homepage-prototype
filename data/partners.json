@@ -85,7 +85,7 @@
     ]
   },
   "tiers": {
-    "title": "Partnership tiers",
+    "title": "Compare partnership tiers",
     "body": "Choose the model that fits your business.",
     "items": [
       {
@@ -205,12 +205,52 @@
         "text": "Bundle Avoca into PE and franchise ecosystems through deep partnerships.",
         "img": "assets/partners/type-enterprise.jpg"
       }
-    ]
+    ],
+    "body": "Find your fit before you pick a tier."
   },
   "close": {
     "title": "Ready to grow together?",
     "body": "Join the partners already earning revenue and delivering more value with Avoca.",
     "button": "Become a partner",
     "href": "#tiers"
+  },
+  "steps": {
+    "title": "How it works",
+    "items": [
+      {
+        "title": "Pick a tier",
+        "text": "Affiliate, Strategic or Alliance, based on how you want to work with us."
+      },
+      {
+        "title": "Sign up or apply",
+        "text": "Affiliates sign up on the referral page. Strategic and Alliance partners apply through our form."
+      },
+      {
+        "title": "Refer and earn",
+        "text": "Send us businesses and earn cash, rev share or custom rewards."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions",
+    "body": "The short answers.",
+    "items": [
+      {
+        "q": "Which tier is right for me?",
+        "a": "Affiliate suits individuals, creators and small consultants. Strategic fits coaching, consulting, agencies and niche SaaS. Alliance is for associations, distributors, enterprise SaaS and PE groups."
+      },
+      {
+        "q": "Is there a commitment?",
+        "a": "Not for Affiliates. Strategic partners commit to one referral a month and one co-marketing campaign a quarter. Alliance partners commit to two referrals a month and co-selling."
+      },
+      {
+        "q": "What support do partners get?",
+        "a": "Affiliates get written training. Strategic partners get live training and full support. Alliance partners get full team training and full support."
+      },
+      {
+        "q": "Can I refer without applying?",
+        "a": "Yes. The Affiliate tier has no requirements, so you can sign up on the referral page and start referring."
+      }
+    ]
   }
 }
