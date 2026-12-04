@@ -10,14 +10,17 @@
   const rows = [...document.querySelectorAll(".sg-row button")];
   const out = document.getElementById("sgSide");
   if (rows.length && out) {
-    let cur = 0;
+    // with a default intro (no row pressed at load) the side column shows it until a row is hovered, and goes back to it on leave
+    const intro = rows.some((b) => b.getAttribute("aria-pressed") === "true") ? null : out.innerHTML;
+    let cur = intro === null ? 0 : -1;
     const show = (i) => {
       if (i === cur) return;
       cur = i;
       rows.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
-      out.innerHTML = rows[i].parentElement.querySelector("template").innerHTML;
+      out.innerHTML = i < 0 ? intro : rows[i].parentElement.querySelector("template").innerHTML;
       out.style.animation = "none"; void out.offsetWidth; out.style.animation = "";
     };
+    if (intro !== null) rows[0].closest("ul").addEventListener("pointerleave", () => wide.matches && show(-1));
     rows.forEach((b, i) => {
       b.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && wide.matches && show(i));
       b.addEventListener("focus", () => wide.matches && show(i));
@@ -52,26 +55,29 @@
     box.addEventListener("pointerup", (e) => { if (sx != null && Math.abs(e.clientX - sx) > 40) showQ(qi + (e.clientX < sx ? 1 : -1)); sx = null; });
     if (tabs.length) showQ(0);
   }
-  // ---- problem -> solution field: as the section scrolls, each dot falls at its x and turns into a solution below the line
+  // ---- problem -> solution field: no pinning; as the section scrolls past, each dot drifts down its column (a light parallax)
+  // from its start to its end, and turns into a solution once it is below the line
   const flow = document.querySelector(".sg-flow");
   if (flow) {
-    const dots = [...flow.querySelectorAll(".sg-fl")], LINE = 46, n = dots.length;
-    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const dots = [...flow.querySelectorAll(".sg-fl")], LINE = 44;
     const place = (p) => {
-      const m = !wide.matches;
-      dots.forEach((el, i) => {
-        const [x, a, z] = (m ? el.dataset.m : el.dataset.d).split(",").map(Number);
-        const t0 = (i / n) * 0.55, t = Math.min(1, Math.max(0, (p - t0) / 0.35));
-        const y = a + (z - a) * ease(t);
-        el.style.left = x + "%"; el.style.top = y + "%";
+      const m = !wide.matches, h = flow.offsetHeight;
+      dots.forEach((el) => {
+        const src = m ? el.dataset.m : el.dataset.d;
+        if (!src) return;
+        const [x, a, z] = src.split(",").map(Number), y = a + (z - a) * p;
+        el.style.left = x + "%"; el.style.top = a + "%";
+        el.style.transform = `translate3d(0, ${((y - a) / 100) * h}px, 0)`;
         el.classList.toggle("is-sol", y > LINE);
       });
     };
     let raf = 0;
     const tick = () => {
       raf = 0;
-      const r = flow.getBoundingClientRect(), span = r.height - innerHeight;
-      place(reduce ? 1 : Math.min(1, Math.max(0, -r.top / span)));
+      const r = flow.getBoundingClientRect();
+      // 0 when the line enters at the bottom of the screen, 1 when it reaches the top quarter: the dots cross it mid-screen
+      const line = r.top + r.height * LINE / 100;
+      place(reduce ? 1 : Math.min(1, Math.max(0, (innerHeight - line) / (innerHeight * 0.75))));
     };
     const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
     addEventListener("scroll", req, { passive: true });

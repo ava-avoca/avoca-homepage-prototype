@@ -989,18 +989,20 @@ print("built careers.html")
 # featured story (full-bleed photo, white quote card) -> rollout (numbered rows) -> under the hood -> FAQ -> closing CTA.
 _sg = _json.load(open("data/segments.json"))["pages"]
 _SG_TONES = ["b1", "b2", "b3", "b4"]
-# Problem -> solution dot field: desktop (x, y-start, y-end) in % of the stage, mobile likewise; dots fall at their x as
-# the section scrolls, and switch from a grey problem to a coloured solution as they cross the line (46%).
-_SG_FLOW_D = [(54, 36, 62), (8, 34, 70), (22, 30, 62), (66, 28, 70), (74, 24, 62), (38, 20, 54), (6, 12, 54), (70, 10, 54)]
-_SG_FLOW_AMB = [(90, 16, 74, 8), (47, 6, 72, 6), (95, 40, 58, 10), (30, 4, 72, 6), (60, 38, 50, 8)]
+# Problem -> solution dot field, full page width, no pinning: each dot drifts down its own column with a light parallax as
+# the section scrolls past (segments.js) and turns from a grey problem into a coloured solution when it crosses the line
+# (44%). Columns: (x, y-start, y-end) in % of the section; neighbours never cross. Mobile uses two columns of three.
+_SG_FLOW_D = [(2, 12, 60), (13.5, 28, 72), (25, 6, 56), (36.5, 22, 68), (48, 14, 58), (59.5, 32, 74), (71, 8, 54), (82.5, 24, 66)]
+_SG_FLOW_M = [(4, 6, 50), (52, 12, 54), (4, 20, 60), (52, 26, 64), (4, 32, 70), (52, 38, 74)]
+_SG_FLOW_AMB = [(7, 4, 40, 5), (19, 36, 70, 4), (31, 16, 48, 6), (44, 2, 34, 4), (53, 40, 70, 5), (66, 20, 46, 4), (77, 38, 72, 6),
+                (88, 6, 50, 5), (94, 30, 64, 4), (97, 10, 26, 6), (10, 46, 72, 4), (57, 4, 22, 6), (40, 50, 74, 4), (91, 52, 70, 6)]
 _SG_FLOW_TONES = ["navy", "blue", "orange", "sky", "amber", "blue", "navy", "orange"]
 def _sgflow(F):
     out = []
-    for i, it in enumerate(F["items"]):
-        x, a, z = _SG_FLOW_D[i % len(_SG_FLOW_D)]
-        r = i // 2
-        mx, ma, mz = (4 if i % 2 == 0 else 52), 26 - r * 8 + (i % 2) * 3, 64 - r * 7  # first to fall lands lowest, so a column never crosses itself
-        out.append(f'<li class="sg-fl" data-tone="{_SG_FLOW_TONES[i % 8]}" data-d="{x},{a},{z}" data-m="{mx},{ma},{mz}"{" data-mh" if i > 5 else ""} style="left:{x}%;top:{a}%"><i class="sg-fl-sq"></i><span class="sg-fl-p">{_e(it["p"])}</span><span class="sg-fl-s">{_e(it["s"])}</span></li>')
+    for i, it in enumerate(F["items"][:len(_SG_FLOW_D)]):
+        x, a, z = _SG_FLOW_D[i]
+        m = _SG_FLOW_M[i] if i < len(_SG_FLOW_M) else None
+        out.append(f'<li class="sg-fl" data-tone="{_SG_FLOW_TONES[i % 8]}" data-d="{x},{a},{z}"' + (f' data-m="{m[0]},{m[1]},{m[2]}"' if m else ' data-mh') + f' style="left:{x}%;top:{a}%"><i class="sg-fl-sq"></i><span class="sg-fl-t"><span class="sg-fl-p">{_e(it["p"])}</span><span class="sg-fl-s">{_e(it["s"])}</span></span></li>')
     for x, a, z, s in _SG_FLOW_AMB:
         out.append(f'<li class="sg-fl sg-fl-amb" aria-hidden="true" data-tone="sky" data-d="{x},{a},{z}" data-m="{x},{a},{z}" style="left:{x}%;top:{a}%;--sq:{s}px"><i class="sg-fl-sq"></i></li>')
     return "".join(out)
@@ -1040,8 +1042,9 @@ for P in _sg:
     badges = f'<ul class="sg-badges">{"".join(f"<li>{_e(b)}</li>" for b in H["badges"])}</ul>' if H["badges"] else ""
     prob = "".join(f'<li><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></li>' for i, it in enumerate(P["problem"]["items"]))
     pil = P["pillars"]["items"]
-    rows = "".join(f'<li class="cr-vrow sg-row" data-tone="{_SG_TONES[i % 4]}"><button type="button" data-i="{i}" aria-pressed="{"true" if i == 0 else "false"}" aria-controls="sgSide"><span>{_e(it["title"].rstrip("."))}</span>{_ARR}</button><template><p>{_e(it["text"])}</p></template><div class="sg-row-m"><p>{_e(it["text"])}</p></div></li>' for i, it in enumerate(pil))
-    side0 = f'<p>{_e(pil[0]["text"])}</p>'
+    rows = "".join(f'<li class="cr-vrow sg-row" data-tone="{_SG_TONES[i % 4]}"><button type="button" data-i="{i}" aria-pressed="{"true" if i == 0 and not P["pillars"].get("sub") else "false"}" aria-controls="sgSide"><span>{_e(it["title"].rstrip("."))}</span>{_ARR}</button><template><p>{_e(it["text"])}</p></template><div class="sg-row-m"><p>{_e(it["text"])}</p></div></li>' for i, it in enumerate(pil))
+    PS = P["pillars"].get("sub", "")
+    side0 = f'<p class="sg-side-sub">{_e(PS)}</p>' if PS else f'<p>{_e(pil[0]["text"])}</p>'
     nums = "".join(f'<li><b>{_e(s["big"])}</b><span>{_e(s["label"])}</span>' + (f'<em>{_e(s["src"])}</em>' if s["src"] else "") + '</li>' for s in P.get("proof", []))
     S = P["story"]
     bgs = "".join(f'<div class="sg-st-bg{" is-on" if i == 0 else ""}{"" if s["img"] else " cr-skel"}" data-i="{i}">' + (f'<img src="{s["img"]}" alt="" loading="lazy" decoding="async">' if s["img"] else "") + '</div>' for i, s in enumerate(S["slides"]))
@@ -1077,23 +1080,19 @@ for P in _sg:
         <ul class="cr-logos" data-n="{len(H["logos"])}">{logos}</ul>
       </div>
     </section>
-{f"""    <section class="sg-flow" aria-labelledby="sgFlow">
-      <div class="sg-flow-stage">
-        <div class="sg-flow-frame">
-          <ul class="sg-flow-dots" role="list" aria-label="Problems Avoca solves">{_sgflow(P["flow"])}</ul>
-          <hr class="sg-flow-line">
-          <div class="sg-flow-head"><h2 id="sgFlow">{_e(P["flow"]["title"])}</h2><p>{_e(P["flow"]["sub"])}</p></div>
-        </div>
-      </div>
-    </section>
-""" if P.get("flow") else ""}    <section class="cr-values sg-pillars" aria-labelledby="sgPil">
+    <section class="cr-values sg-pillars" aria-labelledby="sgPil">
       <ul class="cr-vrows" role="list">{rows}</ul>
       <div class="cr-vside sg-side">
         <h2 id="sgPil">{_e(P["pillars"]["title"])}</h2>
         <div class="cr-vtext sg-side-out" id="sgSide" aria-live="polite">{side0}</div>
       </div>
     </section>
-{"" if P.get("flow") else f"""    <section class="sg-sec sg-problem" aria-labelledby="sgProb">
+{f"""    <section class="sg-flow" aria-labelledby="sgFlow">
+      <ul class="sg-flow-dots" role="list" aria-label="Problems Avoca solves">{_sgflow(P["flow"])}</ul>
+      <hr class="sg-flow-line">
+      <div class="sg-flow-head"><h2 id="sgFlow">{_e(P["flow"]["title"])}</h2>{f'<p>{_e(P["flow"]["sub"])}</p>' if P["flow"].get("sub") else ""}</div>
+    </section>
+""" if P.get("flow") else ""}{"" if P.get("flow") else f"""    <section class="sg-sec sg-problem" aria-labelledby="sgProb">
       <div class="cr-wrap">
         <h2 class="sg-h2" id="sgProb">{_e(P["problem"]["title"])}</h2>
         <ol class="sg-cols">{prob}</ol>

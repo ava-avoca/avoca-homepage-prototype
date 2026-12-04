@@ -140,7 +140,7 @@
         ]
       },
       "pillars": {
-        "title": "Standardize the front office without flattening the brands",
+        "title": "Front-office complexity compounds as service platforms scale",
         "items": [
           {
             "title": "One playbook, every brand.",
@@ -178,7 +178,8 @@
               "note": "Dec 2025 to Nov 2026"
             }
           }
-        ]
+        ],
+        "sub": "Every acquisition brings its own scripts, staffing, policies and standards."
       },
       "story": {
         "title": "One playbook across 40+ brands",
@@ -242,7 +243,7 @@
       },
       "flow": {
         "title": "How Avoca helps PE platforms win",
-        "sub": "Every acquisition brings its own scripts, staffing, policies and standards.",
+        "sub": "",
         "items": [
           {
             "p": "Every brand runs its own scripts",
