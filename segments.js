@@ -52,18 +52,99 @@
       l.innerHTML = [...l.textContent].map((c) => (c === " " ? " " : "<i>" + c.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</i>")).join("");
       ch.push(...l.querySelectorAll("i"));
     });
-    let rr = 0;
-    const rv = () => {
-      rr = 0;
+    // smooth: the fill front eases toward the scroll position every frame, and each letter blends over a soft window of
+    // letters (not on/off), so the ink rolls across the line like a gradient
+    const W = 6;
+    let cur = -1, goal = 0, raf = 0;
+    const target = () => {
       const r = cred.getBoundingClientRect();
       // 0 when the line's top is at 90% of the screen, 1 when it reaches 35%
       const v = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .9 - r.top) / (innerHeight * .55)));
-      const n = Math.round(v * ch.length);
-      ch.forEach((c, k) => c.classList.toggle("is-on", k < n));
+      return v * (ch.length + W);
     };
-    addEventListener("scroll", () => { if (!rr) rr = requestAnimationFrame(rv); }, { passive: true });
-    addEventListener("resize", () => { if (!rr) rr = requestAnimationFrame(rv); });
-    rv();
+    const paint = (x) => ch.forEach((c, k) => {
+      const f = Math.min(1, Math.max(0, (x - k) / W));
+      if (c._f !== f) { c._f = f; c.style.setProperty("--f", f.toFixed(3)); }
+    });
+    const step = () => {
+      raf = 0;
+      cur = cur < 0 || reduce ? goal : cur + (goal - cur) * .14;
+      if (Math.abs(goal - cur) < .02) cur = goal;
+      paint(cur);
+      if (cur !== goal) raf = requestAnimationFrame(step);
+    };
+    const kick = () => { goal = target(); if (!raf) raf = requestAnimationFrame(step); };
+    addEventListener("scroll", kick, { passive: true });
+    addEventListener("resize", kick);
+    kick();
+  }
+  // ---- product scenes (.sg-anim): the scene for the open product steps in beat by beat (data-s in, data-x out, data-f flags),
+  // holds, then replays. Switching products restarts from the first beat; reduced motion shows the finished scene.
+  const anim = document.querySelector(".sg-feat3 .sg-anim");
+  if (anim) {
+    const items = [...document.querySelectorAll(".sg-feat3 .ft-item:not([hidden])")];
+    const scenes = [...anim.querySelectorAll(".sg-a")];
+    let cur = -1, timers = [], vis = true;
+    const beat = (s, k) => {
+      s.querySelectorAll("[data-s]").forEach((e) => e.classList.toggle("in", +e.dataset.s <= k));
+      s.querySelectorAll("[data-x]").forEach((e) => e.classList.toggle("out", +e.dataset.x <= k));
+      s.querySelectorAll("[data-f]").forEach((e) => e.classList.toggle("on", +e.dataset.f <= k));
+    };
+    const play = (i) => {
+      timers.forEach(clearTimeout); timers = [];
+      scenes.forEach((s, k) => s.classList.toggle("is-on", k === i));
+      const s = scenes[i]; if (!s) return;
+      const max = Math.max(...[...s.querySelectorAll("[data-s],[data-x],[data-f]")].map((e) => +(e.dataset.s || e.dataset.x || e.dataset.f)));
+      if (reduce) return beat(s, max);
+      const T = +s.dataset.t || 750;
+      beat(s, 0);
+      for (let k = 1; k <= max; k++) timers.push(setTimeout(() => beat(s, k), 500 + k * T));
+      timers.push(setTimeout(() => { if (vis) play(i); else cur = -1; }, 500 + (max + 5) * T));
+    };
+    const sync = () => { const j = Math.max(0, items.findIndex((x) => x.classList.contains("on"))); if (j !== cur) { cur = j; play(j); } };
+    items.forEach((x) => new MutationObserver(sync).observe(x, { attributes: true, attributeFilter: ["class"] }));
+    // only loop while it's on screen; coming back starts the scene over
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && cur < 0) sync(); }).observe(anim);
+    sync();
+  }
+  // ---- rollout field (careers.js builds and fills the squares): near the pointer the squares bulge, and the one under it pops up
+  // the running totals at that moment (data-calls / data-rev are the totals at the last square)
+  const rg = document.querySelector(".sg-roll .cr-grid100");
+  if (rg && fine && !reduce) {
+    const sq = [...rg.querySelectorAll("i")], N = sq.length, calls = +rg.dataset.calls || 0, rev = +rg.dataset.rev || 0;
+    const tip = document.createElement("div");
+    tip.className = "sg-roll-tip"; tip.hidden = true; rg.appendChild(tip);
+    const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(Math.round(n)));
+    const R = 120, days = +rg.dataset.days || 0;
+    let px = -1e4, py = -1e4, rr = 0;
+    const tick = () => {
+      rr = 0;
+      const gr = rg.getBoundingClientRect(), x0 = px - gr.left, y0 = py - gr.top;
+      let best = -1, bd = 1e9;
+      const d = sq.map((el, i) => {
+        const v = Math.hypot(el.offsetLeft + el.offsetWidth / 2 - x0, el.offsetTop + el.offsetHeight / 2 - y0);
+        if (v < bd) { bd = v; best = i; }
+        return v;
+      });
+      const hit = calls && bd <= 28;
+      // one focal point: the square under the pointer grows; its neighbours only lift a little
+      sq.forEach((el, i) => {
+        const f = Math.max(0, 1 - d[i] / R);
+        el.style.scale = hit && i === best ? "2.4" : f ? String(1 + f * f * f * .9) : "";
+        el.classList.toggle("is-hot", hit && i === best);
+      });
+      if (!hit) { tip.hidden = true; return; }
+      const k = (best + 1) / N, el = sq[best], at = best + 1;
+      const day = days ? Math.max(1, Math.round(k * days)) : 0;
+      tip.classList.toggle("is-ms", el.classList.contains("ms"));
+      tip.innerHTML = (day ? `<span class="rt-tag">Day ${day}</span>` : "") +
+        `<span class="rt-main"><b>${fmt(calls * k)}</b><span>calls answered</span></span>` +
+        `<span class="rt-sub"><b>$${fmt(rev * k)}</b> revenue booked</span>`;
+      tip.style.left = el.offsetLeft + el.offsetWidth / 2 + "px"; tip.style.top = el.offsetTop + "px";
+      tip.hidden = false;
+    };
+    rg.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; if (!rr) rr = requestAnimationFrame(tick); });
+    rg.addEventListener("pointerleave", () => { px = py = -1e4; tick(); });
   }
   // ---- problem -> solution field: no pinning. The main dots drift down their columns over the section's whole pass through
   // the viewport (0% = its top enters at the bottom, 100% = its bottom leaves at the top) and turn into solutions below the
@@ -94,7 +175,11 @@
         const y = a + (z - a) * p + (oy / h) * 100;
         el.style.left = x + "%"; el.style.top = a + "%";
         el.style.transform = `translate3d(${(ox + wx).toFixed(1)}px, ${(((y - a) / 100) * h + wy).toFixed(1)}px, 0)`;
-        el.classList.toggle("is-sol", y > LINE);
+        // which side of the line a dot is on follows where its label's middle is drawn (wander included), with a few px of hysteresis so a dot
+        // drifting right at the line doesn't flicker between problem and solution
+        const vy = (y / 100) * h + wy + el.offsetHeight / 2, ly = (LINE / 100) * h, sol = el.classList.contains("is-sol");
+        if (!sol && vy > ly + 3) el.classList.add("is-sol");
+        else if (sol && vy < ly - 3) el.classList.remove("is-sol");
       });
     };
     const loop = (now) => {

@@ -183,26 +183,23 @@
   .sg-quote { right: calc(var(--pad) + 8px); left: var(--pad); width: auto; }
 }
 
-/* ---------- Hero spot: one strip photo (the featured customer) opens a stat card on hover or focus ---------- */
+/* ---------- Hero spot: one strip photo (the featured customer) always shows a card with its headline stat ---------- */
 .sg-spot-ph { z-index: 3; }
 .sg-spot { position: absolute; inset: 0; display: block; color: var(--ink); text-decoration: none; }
-.sg-spot-dot { position: absolute; left: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; background: #fff; border: 1px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--blue); font: 600 .875rem/1 var(--sans); color: var(--ink); transition: opacity .2s; }
-.sg-spot-dot i { font-style: normal; font-weight: 500; color: var(--blue-ink); }
-.sg-spot-card { position: absolute; left: 20px; bottom: 20px; width: min(340px, calc(100% - 40px)); padding: 24px 24px 20px; background: #fff; border: 1px solid var(--ink);
-  box-shadow: 8px 8px 0 var(--blue); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .25s, transform .35s cubic-bezier(.2, .7, .2, 1); }
-.sg-spot-card img { display: block; height: 30px; width: auto; margin-bottom: 18px; filter: none; object-fit: contain; }
-.sg-spot-card ul { margin: 0; padding: 0; list-style: none; }
-.sg-spot-card li { display: grid; grid-template-columns: 8rem 1fr; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
-.sg-spot-card b { font: 500 1.625rem/1 var(--sans); letter-spacing: -.03em; color: var(--blue-ink); }
-.sg-spot-card li span { font: 500 .9375rem/1.3 var(--sans); }
-.sg-spot-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font: 600 .9375rem/1 var(--sans); color: var(--blue-ink); }
+.sg-spot-card { position: absolute; left: 20px; bottom: 20px; display: grid; justify-items: start; width: min(300px, calc(100% - 40px)); padding: 22px 24px 20px; background: #fff; border: 1px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--blue); transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.sg-spot-card b { font: 500 clamp(2.25rem, 3vw, 3rem)/1 var(--sans); letter-spacing: -.04em; color: var(--blue-ink); }
+.sg-spot-label { margin-top: 8px; font: 500 1rem/1.35 var(--sans); }
+.sg-spot-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font: 600 .9375rem/1 var(--sans); color: var(--blue-ink); }
 .sg-spot-link .cr-arr { width: 16px; height: 16px; }
-.sg-spot:is(:hover, :focus-visible) .sg-spot-card { opacity: 1; transform: none; }
-.sg-spot:is(:hover, :focus-visible) .sg-spot-dot { opacity: 0; }
+.sg-spot:is(:hover, :focus-visible) .sg-spot-card { transform: translate(-2px, -2px); }
 .sg-spot:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
-@media (prefers-reduced-motion: reduce) { .sg-spot-card { transition: opacity .2s; transform: none; } }
-@media (hover: none), (max-width: 1023px) { .sg-spot-card, .sg-spot-dot { display: none; } }
+@media (max-width: 1023px) {
+  .sg-spot-card { left: 10px; bottom: 10px; width: min(170px, calc(100% - 20px)); padding: 12px 14px; box-shadow: 4px 4px 0 var(--blue); }
+  .sg-spot-card b { font-size: 1.5rem; }
+  .sg-spot-label { margin-top: 4px; font-size: .8125rem; }
+  .sg-spot-link { display: none; }
+}
 .sg-spot-ph .cr-ph-in { position: relative; }
 
 /* ---------- Problem -> solution field: small dots across the full page width drift down with a light parallax as the
@@ -265,8 +262,7 @@
   font-synthesis: none; text-transform: uppercase; letter-spacing: 0; color: var(--ink); }
 .sg-cred-l { display: block; white-space: nowrap; }
 .sg-cred-l + .sg-cred-l { padding-left: 1.15em; }
-.sg-cred i { font-style: normal; color: #d9d5ce; transition: color .25s linear; }
-.sg-cred i.is-on { color: var(--ink); }
+.sg-cred i { font-style: normal; color: color-mix(in srgb, var(--ink) calc(var(--f, 0) * 100%), #d9d5ce); }
 @media (max-width: 1023px) { .sg-page .sg-logos:has(.sg-cred) { padding-top: 40px; } .sg-logos .cr-backers-head p.sg-cred { font-size: 9.4vw !important; } .sg-cred-l + .sg-cred-l { padding-left: .6em; } }
 
 /* story: the customer's loop film plays behind the quote (careers.js runs it); the poster photo shows until it starts */
@@ -274,3 +270,206 @@
 .sg-story .sg-vid-btn { left: var(--nav-l, var(--pad)); right: auto; }
 /* the product section's blueprint corner squares stop at its own edge, never over the story film */
 .sg-page .feat .bp-frame :is(.bl, .br) { display: none; }
+
+/* pillars side column: the rule sits under the heading; the row's blue title then runs straight into its proof, no second rule */
+.sg-pillars .sg-side h2 { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid var(--ink); }
+.sg-page .sg-side-out .sg-pf { margin-top: 16px; padding-top: 0; border-top: 0; }
+.sg-page .sg-side-out .sg-pf:first-child { margin-top: 0; }
+@media (max-width: 1023px) { .sg-pillars .sg-side h2 { padding-bottom: 0; border-bottom: 0; } }
+
+/* pillars side column, one layout for every row: blue title / stat (number + label) / quote / source row (logo, then who or where from),
+   all on the heading's measure */
+.sg-pillars .sg-side { --side-w: 30rem; }
+.sg-pillars .sg-side h2, .sg-page .sg-side-out { max-width: var(--side-w); }
+.sg-page .sg-side-out .sg-pf-big { margin: 0 0 8px; font-size: 3.5rem; }
+.sg-page .sg-side-out .sg-pf-label { max-width: none; font: 500 1.125rem/1.4 var(--sans); }
+.sg-page .sg-side-out .sg-pf blockquote { max-width: none; margin-top: 0; font: 500 1.25rem/1.4 var(--sans); }
+.sg-page .sg-side-out .sg-pf-label + blockquote { margin-top: 20px; }
+.sg-page .sg-side-out .sg-pf-skel { width: 100%; }
+.sg-page .sg-pf-src { display: flex; align-items: center; gap: 14px; margin-top: 20px; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
+.sg-page .sg-pf-src :is(.sg-pf-by, .sg-pf-note) { margin: 0; }
+.sg-page .sg-pf-src .sg-pf-note { margin-top: 2px; }
+.sg-page .sg-pf-logo { flex: none; height: 24px; width: auto; max-width: 96px; object-fit: contain; }
+@media (max-width: 1023px) { .sg-row-m .sg-pf-src { border-color: color-mix(in srgb, currentColor 30%, transparent); } }
+
+/* rollout: the about page's team timeline (careers.css .cr-join / .cr-grid100 / .cr-ms, run by careers.js); each step lights up */
+.sg-roll-ms { gap: 24px; margin-top: 40px; }
+.sg-roll-ms li { align-items: flex-start; }
+.sg-roll-ms li::before { margin-top: 6px; }
+.sg-roll-ms h3 { margin: 0 0 6px; font: 600 1.25rem/1.3 var(--sans); color: inherit; }
+.sg-roll-ms p { margin: 0; max-width: 40ch; font: 500 1rem/1.45 var(--sans); color: inherit; }
+.sg-page .sg-roll .cr-join-copy > p { margin-top: 0; }
+.sg-roll-key { display: flex; align-items: baseline; max-width: 40ch; gap: 10px; margin: 0 0 8px !important; font: 500 .9375rem/1.4 var(--sans) !important; color: color-mix(in srgb, var(--ink) 65%, transparent) !important; }
+.sg-roll-key::before { content: ""; width: 7px; height: 7px; flex: none; background: var(--blue); transform: translateY(-1px); }
+/* rollout field hover: squares bulge near the pointer (scale, set in segments.js) and a card pops up with the totals at that square */
+.sg-roll .cr-grid100 i { transition: background-color .25s ease, transform .25s ease, scale .12s ease-out; }
+.sg-roll-tip { position: absolute; z-index: 2; display: grid; gap: 4px; padding: 12px 14px; background: #fff; border: 1px solid var(--ink); box-shadow: 4px 4px 0 var(--blue);
+  transform: translate(-50%, calc(-100% - 18px)); pointer-events: none; white-space: nowrap; font: 500 .875rem/1.3 var(--sans); color: var(--ink); }
+.sg-roll-tip b { font: 600 1.125rem/1 var(--sans); letter-spacing: -.02em; color: var(--blue-ink); }
+.sg-roll-tip em { margin-top: 4px; font: 500 .75rem/1 var(--sans); font-style: normal; color: color-mix(in srgb, var(--ink) 55%, transparent); }
+.sg-roll-tip[hidden] { display: none; }
+/* the problem -> solution line reads as a threshold: a crisp navy rule with a label on each side at the left edge */
+.sg-flow-line { border-top-color: var(--ink) !important; }
+.sg-flow-cap { position: absolute; left: var(--nav-l, var(--pad)); z-index: 1; margin: 0; font: 600 .75rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.sg-flow-cap.is-p { top: calc(44% - 28px); color: color-mix(in srgb, var(--ink) 45%, transparent); }
+.sg-flow-cap.is-s { top: calc(44% + 16px); color: var(--blue-ink); }
+
+/* ---------- side column: fills the rows' height, heading at the top, source line at the bottom; big stats in the wide numeral face ---------- */
+@media (min-width: 1024px) {
+  .sg-pillars { align-items: stretch; }
+  .sg-pillars .sg-side { position: static; display: flex; flex-direction: column; }
+  .sg-pillars .sg-side-out { flex: 1; display: flex; flex-direction: column; }
+  .sg-pillars .sg-side-out .sg-pf { flex: 1; display: flex; flex-direction: column; }
+  .sg-pillars .sg-side-out .sg-pf-src { margin-top: auto; }
+  .sg-pillars .sg-side-out .sg-pf > :not(.sg-pf-src):nth-last-child(2) { margin-bottom: 40px; }
+}
+.sg-page .sg-pf-big, .sg-page .sg-side-out .sg-pf-big { font-family: var(--font-num); font-weight: 400; letter-spacing: -.02em; line-height: .95; }
+.sg-page .sg-side-out .sg-pf-big { margin-bottom: 14px; font-size: clamp(3rem, 4.4vw, 4.5rem); }
+
+/* ---------- skeleton proof: a wireframe portfolio dashboard (title bar, three KPI tiles, per-brand rows) until the real screenshot lands ---------- */
+.sg-page .sg-pf-skel.sg-dash { display: flex; flex-direction: column; gap: 18px; padding: 22px; aspect-ratio: auto; background: var(--cream-2, #f8f6f2); border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); box-sizing: border-box; }
+.sg-dash .cr-skel { display: block; }
+.sg-dash-top { display: flex; justify-content: space-between; align-items: center; }
+.sg-dash-top i:first-child { width: 42%; height: 14px; } .sg-dash-top i:last-child { width: 18%; height: 22px; }
+.sg-dash-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.sg-dash-kpi span { display: grid; gap: 10px; padding: 14px; border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
+.sg-dash-kpi i { width: 60%; height: 8px; } .sg-dash-kpi b { width: 80%; height: 22px; }
+.sg-dash-rows { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.sg-dash-rows li { display: grid; grid-template-columns: 26% 1fr; gap: 14px; align-items: center; }
+.sg-dash-rows li > i { height: 10px; } .sg-dash-rows b { height: 14px; }
+@media (max-width: 1023px) { .sg-page .sg-row-m .sg-pf-skel.sg-dash { background: color-mix(in srgb, #fff 85%, transparent); } }
+.sg-page .sg-pf-skel.sg-dash { gap: 12px; padding: 16px; } .sg-pillars .sg-side-out .sg-pf > .sg-dash { margin-bottom: 20px; }
+.sg-dash-kpi span { gap: 8px; padding: 10px 12px; } .sg-dash-rows { gap: 9px; }
+
+/* ---------- flow: below the line is brand mode (navy), so crossing the divider reads as entering Avoca ---------- */
+.sg-flow { background: linear-gradient(to bottom, transparent 44%, var(--navy) 44%); }
+.sg-flow-line { border-top-color: var(--navy) !important; }
+.sg-flow-cap.is-s { color: #8ec0f5; }
+.sg-fl.is-sol .sg-fl-s { color: #fff; }
+.sg-fl.is-sol[data-tone="navy"] .sg-fl-sq { background: #fff; }
+.sg-fl.is-sol[data-tone="blue"] .sg-fl-sq { background: #5b9bea; }
+.sg-fl-amb.is-sol .sg-fl-sq { background: color-mix(in srgb, #fff 35%, transparent); }
+.sg-flow-head :is(h2, p) { color: #fff; }
+.sg-fl-t > span { transition-duration: .2s; } .sg-fl-sq { transition-duration: .2s; }
+
+/* flow captions as tags: square-cornered chips either side of the line */
+.sg-flow-cap { padding: 7px 10px 6px; font-size: .6875rem; line-height: 1; }
+.sg-flow-cap.is-p { top: calc(44% - 40px); color: var(--ink); background: transparent; border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); }
+.sg-flow-cap.is-s { top: calc(44% + 14px); color: #fff; background: var(--blue); border: 1px solid var(--blue); }
+.sg-flow-cap { left: 0; }
+
+/* tighter run from the coloured rows into the problem field */
+.sg-pillars { padding-bottom: 40px; }
+.sg-flow { height: max(84svh, 760px); }
+@media (max-width: 1023px) { .sg-flow { height: max(110svh, 760px); } }
+
+/* story title: display face, uppercase, one line */
+.sg-st-title { max-width: none; white-space: nowrap; font: 400 clamp(2.5rem, 6.2vw, 7rem)/.9 var(--display) !important; text-transform: uppercase; letter-spacing: -.005em; }
+@media (max-width: 1023px) { .sg-st-title { font-size: 9vw !important; } }
+@media (max-width: 1023px) { .sg-st-title { white-space: nowrap !important; font-size: 7vw !important; } }
+.sg-pillars .sg-side h2 { font-weight: 600 !important; }
+
+
+/* hero eyebrow: just the page's segment name (replaces the segment tabs) */
+.sg-eyebrow { margin-top: 0; font: 600 .875rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--blue-ink); }
+.sg-seg.sg-eyebrow { margin-bottom: clamp(18px, 1.6vw, 28px); } .sg-hero-in:has(.sg-eyebrow) { padding-top: clamp(88px, 11vw, 180px); }
+
+/* hero spot card: full width along the photo's bottom edge, no shadow, big stat in the expanded numeral face */
+.sg-spot-card { left: 0; right: 0; bottom: 0; width: auto !important; box-shadow: none !important; border: 0; padding: clamp(18px, 1.8vw, 28px) clamp(20px, 2vw, 32px); }
+.sg-spot-card b { font: 400 clamp(2rem, 3vw, 3.25rem)/.95 var(--font-num); letter-spacing: -.02em; }
+.sg-spot:is(:hover, :focus-visible) .sg-spot-card { transform: none; }
+.sg-spot:is(:hover, :focus-visible) .sg-spot-link { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1023px) { .sg-spot-card { padding: 12px 14px; } .sg-spot-card b { font-size: 1.375rem; } }
+.sg-spot-card { left: 10px; right: 10px; bottom: 10px; }
+.sg-spot-card .sg-spot-label { margin-top: 14px; }
+.sg-spot-card .sg-spot-link { margin-top: 22px; }
+@media (max-width: 1023px) { .sg-spot-card { left: 6px; right: 6px; bottom: 6px; } .sg-spot-card .sg-spot-label { margin-top: 8px; } }
+
+/* proof quotes: the homepage story quote (rule down the left, quote mark sitting on the rule), no typed quote marks */
+.sg-page .sg-pf blockquote.sg-pf-q { position: relative; padding: 2px 0 2px 32px; border-left: 3px solid color-mix(in srgb, var(--navy) 30%, transparent); }
+.sg-page .sg-pf blockquote.sg-pf-q::before, .sg-page .sg-pf blockquote.sg-pf-q::after { content: none; }
+.sg-qmark { position: absolute; left: -11.5px; top: 10px; width: 20px; padding: 6px 0; background: var(--cream); color: var(--ombre-3); }
+.sg-qmark svg { display: block; width: 20px; height: 16px; }
+.sg-pillars .sg-side-out .sg-pf:first-child { margin-top: 0; }
+@media (max-width: 1023px) {
+  .sg-row-m .sg-pf blockquote.sg-pf-q { border-left-color: color-mix(in srgb, currentColor 35%, transparent); }
+  .sg-row-m .sg-qmark { background: none; left: -10px; top: -22px; color: currentColor; }
+}
+.sg-st-title { font-size: clamp(2.25rem, 4.2vw, 4.75rem) !important; }
+@media (max-width: 1023px) { .sg-st-title { font-size: 7vw !important; } }
+.sg-logos .cr-backers-head p.sg-cred { font-size: clamp(2.5rem, 7.4vw, 9rem) !important; }
+@media (max-width: 1023px) { .sg-logos .cr-backers-head p.sg-cred { font-size: 8.4vw !important; } }
+.sg-st-title { font-size: clamp(2rem, 3.4vw, 3.75rem) !important; }
+@media (max-width: 1023px) { .sg-st-title { font-size: 6vw !important; } }
+
+/* story card: just the stat (expanded numeral face) and a few words about it; no customer name line */
+.sg-q-name { display: none; }
+.sg-q-stat b { margin-bottom: 8px; font: 400 clamp(2.5rem, 3.4vw, 3.5rem)/.95 var(--font-num); letter-spacing: -.02em; }
+.sg-q-stat { font: 500 .9375rem/1.35 var(--sans); color: var(--muted); }
+.sg-roll-key::before { content: none; }
+
+/* FAQ: heading on the left, accordion on the right */
+@media (min-width: 1024px) {
+  .sg-faq .cr-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: clamp(40px, 6vw, 120px); align-items: start; }
+  .sg-faq .sg-h2 { position: sticky; top: 120px; margin: 0; }
+}
+.sg-faq-head p { max-width: 30ch; margin: 16px 0 0; font: 500 1.125rem/1.45 var(--sans); color: color-mix(in srgb, var(--ink) 70%, transparent); }
+@media (min-width: 1024px) { .sg-faq .sg-h2 { position: static; } .sg-faq-head { position: sticky; top: 120px; } }
+@media (max-width: 1023px) { .sg-faq-head { margin-bottom: 28px; } .sg-faq-head .sg-h2 { margin-bottom: 0; } }
+
+/* rollout tooltip, design pass: roomier card, one focal number (calls, expanded face), day + phase above, revenue as a quiet second line;
+   on a milestone (orange) square the shadow turns orange */
+.sg-roll-tip { gap: 0; min-width: 230px; padding: 18px 22px 16px; box-shadow: 6px 6px 0 var(--blue); transform: translate(-50%, calc(-100% - 26px)); }
+.sg-roll-tip.is-ms { box-shadow: 6px 6px 0 #f35920; }
+.sg-roll-tip .rt-head { margin-bottom: 12px; font: 600 .6875rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+.sg-roll-tip.is-ms .rt-head { color: #c2410c; }
+.sg-roll-tip .rt-main { display: grid; gap: 6px; }
+.sg-roll-tip .rt-main b { font: 400 2.25rem/.95 var(--font-num); letter-spacing: -.02em; color: var(--blue-ink); }
+.sg-roll-tip .rt-main span { font: 500 .9375rem/1.2 var(--sans); color: var(--ink); }
+.sg-roll-tip .rt-sub { margin-top: 14px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); font: 500 .875rem/1.2 var(--sans); color: color-mix(in srgb, var(--ink) 70%, transparent); }
+.sg-roll-tip .rt-sub b { font: 600 .875rem/1 var(--sans); letter-spacing: 0; color: var(--ink); }
+.sg-roll-tip em { margin-top: 12px; font-size: .6875rem; }
+.sg-roll .cr-grid100 i.is-hot { position: relative; z-index: 1; }
+.sg-roll-tip { min-width: 250px; } .sg-roll-tip .rt-head { margin-bottom: 16px; } .sg-roll-tip .rt-main b { line-height: 1.05; padding-top: .1em; }
+.sg-q-stat { margin-bottom: 24px; padding-bottom: 24px; } .sg-q-stat b { margin-bottom: 14px; }
+
+/* hero spot card: no text link; a blue square with an up-right arrow appears top right on hover (always shown on touch) */
+.sg-spot-card { position: absolute; }
+.sg-spot-go { position: absolute; top: clamp(14px, 1.4vw, 22px); right: clamp(14px, 1.4vw, 22px); display: grid; place-items: center; width: 40px; height: 40px; background: var(--blue); color: #fff;
+  opacity: 0; translate: -4px 4px; transition: opacity .25s ease, translate .3s cubic-bezier(.2, .7, .2, 1); }
+.sg-spot-go svg { width: 16px; height: 16px; }
+.sg-spot:is(:hover, :focus-visible) .sg-spot-go { opacity: 1; translate: 0 0; }
+@media (hover: none) { .sg-spot-go { opacity: 1; translate: 0 0; width: 28px; height: 28px; } .sg-spot-go svg { width: 12px; height: 12px; } }
+@media (max-width: 1023px) { .sg-spot-go { top: 10px; right: 10px; } }
+/* side column proof sits at the bottom, just above its source line */
+@media (min-width: 1024px) {
+  .sg-pillars .sg-side-out .sg-pf { justify-content: flex-end; }
+  .sg-pillars .sg-side-out .sg-pf-src { margin-top: 32px; }
+  .sg-pillars .sg-side-out .sg-pf > :not(.sg-pf-src):nth-last-child(2) { margin-bottom: 0; }
+}
+/* side intro uses the standard description type; softer divider under the heading */
+.sg-page .sg-side-out > p.sg-side-sub { max-width: 36ch; font: 500 1.125rem/1.45 var(--sans); color: #5b6478; }
+.sg-pillars .sg-side h2 { border-bottom-color: color-mix(in srgb, var(--ink) 22%, transparent); }
+/* tighter gap between the logo grid and the coloured rows */
+.sg-page .sg-logos { padding-bottom: 104px; }
+.sg-page .sg-logos + .sg-pillars { padding-top: 96px; }
+@media (max-width: 1023px) { .sg-page .sg-logos { padding-bottom: 64px; } .sg-page .sg-logos + .sg-pillars { padding-top: 64px; } }
+/* bigger proof quotes */
+.sg-page .sg-side-out .sg-pf blockquote.sg-pf-q { font-size: clamp(1.375rem, 1.75vw, 1.625rem); line-height: 1.35; }
+.sg-page .sg-row-m .sg-pf blockquote.sg-pf-q { font-size: 1.375rem; line-height: 1.35; }
+/* tooltip: day as its own tag sitting on top of the box; orange stat on milestone squares */
+.sg-roll-tip { padding-top: 20px; }
+.sg-roll-tip .rt-tag { position: absolute; left: -1px; bottom: calc(100% + 6px); padding: 6px 10px; background: var(--navy); color: #fff; font: 600 .6875rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.sg-roll-tip.is-ms .rt-tag { background: #f35920; }
+.sg-roll-tip.is-ms .rt-main b { color: #f35920; }
+/* FAQ uses the rollout's two columns: heading under the squares, questions under the rollout text */
+@media (min-width: 1024px) { .sg-faq .cr-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 6vw; } }
+/* story card: quote only, in the standard quote treatment (rule + mark) */
+.sg-quote blockquote.sg-pf-q { position: relative; margin-left: 0; padding: 2px 0 2px 32px; border-left: 3px solid color-mix(in srgb, var(--navy) 30%, transparent); }
+.sg-quote blockquote.sg-pf-q::before, .sg-quote blockquote.sg-pf-q::after { content: none; }
+.sg-quote .sg-qmark { background: #fff; }
+/* story card: "Read the story" becomes a tag sitting on the card's top-right edge */
+.sg-quote .sg-q-link { position: absolute; right: -1px; bottom: calc(100% + 6px); margin: 0; gap: 8px; padding: 8px 12px; background: var(--blue); color: #fff;
+  font: 600 .75rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
+.sg-quote .sg-q-link:hover { text-decoration: none; background: var(--navy); }
+.sg-quote .sg-q-link .cr-arr, .sg-quote .sg-q-link .lt-ico { width: 14px; height: 14px; }

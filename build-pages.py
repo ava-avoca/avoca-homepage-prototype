@@ -1007,6 +1007,54 @@ _SG_FLOW_AMBZ = [-.9, .8, -.6, 1, -1, .7, -.5, .9, -.8, .6, -.7, 1, .8, -.9]
 # Same markup as index.html minus its own "Win The Customer" header; styled by feat-sg.css, driven by features.js + stack.js.
 _SG_FEAT = re.sub(r'\s*<header class="ft-intro ft-top">.*?</header>', "", block(r'<section class="feat bp"', r'^  </section>'), flags=re.S)
 _SG_FEAT_JS = src[src.index('  <script>\n    // product stack (React'):src.index('</script>', src.index('// product stack (React')) + 9]
+# product scenes for .sg-feat3 (fictional brands, no figures): data-s="k" steps in at beat k, data-x="k" steps out, data-f="k" flags
+_SG_ANIM_ON = False
+_SGA_BR = ["Northline Plumbing", "Brightwire Electric", "Summit Roofing", "Coolpoint HVAC"]
+_SG_ANIM = {
+    2: '<div class="sg-a sga-call-scene" data-t="850" role="img" aria-label="Avoca answers an after-hours call and books the job">'
+       '<div class="sga-top"><span class="sga-chip">Sat · 9:42 PM</span><span class="sga-chip is-ghost">Office closed</span></div>'
+       '<div class="sga-card sga-call"><span class="sga-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="#fff"/></svg></span><div class="sga-who"><b class="sga-swap"><span data-x="1">Incoming call</span><span data-s="1">Avoca answered</span></b><small>Northline Plumbing</small></div>'
+       '<span class="sga-wave" data-s="1"><i></i><i></i><i></i><i></i><i></i></span></div>'
+       '<p class="sga-msg is-them" data-s="2">Our water heater is leaking.</p>'
+       '<p class="sga-msg is-us" data-s="3">I can get a tech out tomorrow at 8 AM. Does that work?</p>'
+       '<p class="sga-msg is-them" data-s="4">Yes, please.</p>'
+       '<div class="sga-card sga-book" data-s="5"><span class="sga-check"></span><div class="sga-who"><b>Job booked</b><small>Sun 8:00 AM · Water heater repair</small></div><span class="sga-chip is-blue">Synced to CRM</span></div>'
+       '</div>',
+    4: '<div class="sg-a sga-std-scene" data-t="650" role="img" aria-label="One playbook rolled out to every brand and each new acquisition">'
+       '<div class="sga-card sga-play"><small class="sga-k">Playbook</small><ol><li>Greet</li><li>Qualify</li><li>Book</li><li>QA rubric</li></ol></div>'
+       '<ul class="sga-brands">' + "".join(f'<li class="in"><span>{b}</span><span class="sga-sq" data-f="{2*k+1}"><i></i><i></i><i></i><i></i></span><em class="sga-live" data-s="{2*k+2}">Live</em></li>' for k, b in enumerate(_SGA_BR))
+       + '<li class="is-new" data-s="9"><span>New acquisition</span><span class="sga-sq" data-f="10"><i></i><i></i><i></i><i></i></span><em class="sga-live" data-s="11">Live</em></li></ul>'
+       '</div>',
+    5: '<div class="sg-a sga-view-scene" data-t="800" role="img" aria-label="Every brand in one view, with Avo flagging what changed">'
+       '<div class="sga-card sga-dash"><div class="sga-dh"><b>All brands</b><span class="sga-chip is-ghost">This week</span></div>'
+       '<ul class="sga-bars">' + "".join(f'<li{" class=is-flag data-f=3" if b == "Summit Roofing" else ""}><span>{b}</span><i data-f="1" style="--w:{w}%"></i></li>' for b, w in zip(_SGA_BR, (86, 72, 38, 64)))
+       + '</ul></div>'
+       '<div class="sga-card sga-avo" data-s="4"><span class="sga-avo-tag">Avo</span><p>Summit Roofing booked fewer jobs this week. Most missed calls came after 6 PM.</p></div>'
+       '</div>',
+}
+def _sgfeat(P):
+    # P["products"] (optional): show only these, in order, each driving one stage of the product animation ("stage" = the homepage
+    # item it stands in for, so the stack still builds up and melds from one to the next). The other items stay in the markup,
+    # hidden, because product.js reads every item's icon; features.js steps through the visible ones only.
+    PR = P.get("products")
+    if not PR: return _SG_FEAT
+    by = {x["stage"]: x for x in PR}
+    def item(m):
+        li = m.group(0); i = int(re.search(r'data-i="(\d+)"', li).group(1)); x = by.get(i)
+        if not x: return li.replace('<li class="ft-item"', '<li class="ft-item" hidden', 1)
+        li = li.replace('<li class="ft-item"', f'<li class="ft-item" data-sys="{i}"', 1)
+        li = re.sub(r'<span class="ft-title">.*?</span>', f'<span class="ft-title">{_e(x["title"])}</span>', li, count=1, flags=re.S)
+        return re.sub(r'<div class="ft-inner">.*?</div>\s*</div>\s*(?=</li>)', f'<div class="ft-inner"><p>{_e(x["text"])}</p></div></div>\n          ', li, count=1, flags=re.S)
+    # until the product animation is ready, the panel shows an animated skeleton (the live stack stays in the markup, hidden)
+    skel = '<div class="sg-feat-skel cr-skel" role="img" aria-label="Product animation to come"><i></i><i></i><i></i><i></i><i></i></div>'
+    # small product scenes, one per product (keyed by stage), that step in when their item opens (segments.js runs them);
+    # a product without one keeps the skeleton
+    sc = [_SG_ANIM[x["stage"]] for x in PR if x["stage"] in _SG_ANIM]
+    if _SG_ANIM_ON and len(sc) == len(PR): skel = '<div class="sg-anim">' + "".join(sc) + '</div>'
+    # for now: a blank square in the panel (set _SG_ANIM_ON to bring the product scenes back)
+    if not _SG_ANIM_ON: skel = '<div class="sg-blank" role="img" aria-label="Product animation coming soon"><span class="sg-blank-sq"><i></i><i></i><i></i><i></i></span><span class="sg-blank-t">Coming soon</span></div>'
+    return (re.sub(r'<li class="ft-item".*?</li>', item, _SG_FEAT, flags=re.S).replace('<section class="feat bp"', '<section class="feat bp sg-feat3"', 1)
+            .replace('<div class="ft-panel">', '<div class="ft-panel">' + skel, 1))
 def _sgcred(t):
     # the credibility line: big display type on two lines (split at "|", else at the word nearest the middle), second line indented;
     # segments.js fills it letter by letter as it scrolls in
@@ -1039,12 +1087,16 @@ _SG_STRIP = [((-6, 3, 22, 26), (-18, 2, 58, 44), 1), ((19, 0, 16, 20), None, 0),
              ((69, 27, 14, 18), None, 1)]
 def _sgbtn(label, href, tone="navy"):
     return f'<a class="btn" data-variant="shift" data-tone="{tone}" href="{href}"><span class="btn-label">{_e(label)}</span></a>'
+_SG_QMARK = '<svg viewBox="0 0 448 512"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64L0 216zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-136z"/></svg>'
 def _sgproof(p):
-    if p.get("skeleton"): return f'<div class="sg-pf"><div class="cr-skel sg-pf-skel" role="img" aria-label="{_e(p["skeleton"])}: image to come"></div><p class="sg-pf-by">{_e(p["skeleton"])}</p></div>'
+    if p.get("skeleton"): return f'<div class="sg-pf"><div class="sg-pf-skel sg-dash" role="img" aria-label="{_e(p["skeleton"])}: image to come"><div class="sg-dash-top"><i class="cr-skel"></i><i class="cr-skel"></i></div><div class="sg-dash-kpi">{"<span><i class=cr-skel></i><b class=cr-skel></b></span>" * 3}</div><ul class="sg-dash-rows">{"".join(f"<li><i class=cr-skel></i><span><b class=cr-skel style=width:{w}%></b></span></li>" for w in (92, 78, 64, 51))}</ul></div><div class="sg-pf-src"><div><p class="sg-pf-by">{_e(p["skeleton"])}</p></div></div></div>'
     if p.get("logos"): return '<div class="sg-pf"><ul class="sg-pf-logos">' + "".join(f'<li><img src="{s}" alt="" loading="lazy"></li>' for s in p["logos"]) + '</ul></div>'
     big = f'<p class="sg-pf-big">{_e(p["big"])}</p><p class="sg-pf-label">{_e(p["label"])}</p>' if p.get("big") else ""
-    q = f'<blockquote>{_e(p["quote"])}</blockquote>' if p.get("quote") else ""
-    foot = (f'<p class="sg-pf-by">{_e(p["by"])}</p>' if p.get("by") else "") + (f'<p class="sg-pf-note">{_e(p["note"])}</p>' if p.get("note") else "")
+    # the homepage quote treatment: a rule down the left with the quote mark sitting on it
+    q = f'<blockquote class="sg-pf-q"><span class="sg-qmark" aria-hidden="true">{_SG_QMARK}</span>{_e(p["quote"])}</blockquote>' if p.get("quote") else ""
+    # every proof ends on the same source row: the customer's logo (if any), then who said it or where the number comes from
+    src = (f'<p class="sg-pf-by">{_e(p["by"])}</p>' if p.get("by") else "") + (f'<p class="sg-pf-note">{_e(p["note"])}</p>' if p.get("note") else "")
+    foot = f'<div class="sg-pf-src">' + (f'<img class="sg-pf-logo" src="{p["logo"]}" alt="" loading="lazy">' if p.get("logo") else "") + f'<div>{src}</div></div>' if (src or p.get("logo")) else ""
     return f'<div class="sg-pf">{big}{q}{foot}</div>'
 def _sgfaq_ld(P):
     return _json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in P["faq"]]}, ensure_ascii=False)
@@ -1056,36 +1108,47 @@ for P in _sg:
     seg = "".join(f'<a href="{o["slug"]}.html"{" aria-current=page" if o is P else ""}>{_e(o["nav"])}</a>' for o in _sg)
     photos = H["photos"]  # seven: three around the title, four in the strip (the about page's slots and parallax)
     strip = _cr_photos(_SG_STRIP, photos, True)
-    SP = H.get("spot")  # one strip photo opens a customer card with key stats on hover/focus
+    SP = H.get("spot")  # one strip photo carries an always-on card with the customer's headline stat (its first one; the logo lives in the photo)
     if SP:
-        stats = "".join(f'<li><b>{_e(s["big"])}</b><span>{_e(s["label"])}</span></li>' for s in SP["stats"])
-        card = f'<a class="sg-spot" href="{SP["href"]}" aria-label="{_e(SP["name"])}: {_e(SP["link"])}"><span class="sg-spot-dot" aria-hidden="true">{_e(SP["name"])}<i>+</i></span><span class="sg-spot-card"><img src="{SP["logo"]}" alt="{_e(SP["name"])}"><ul>{stats}</ul><span class="sg-spot-link">{_e(SP["link"])} {_ARR}</span></span></a>'
+        st = SP["stats"][0]
+        card = f'<a class="sg-spot" href="{SP["href"]}" aria-label="{_e(SP["name"])}: {_e(st["big"])} {_e(st["label"])}. {_e(SP["link"])}"><span class="sg-spot-card"><b>{_e(st["big"])}</b><span class="sg-spot-label">{_e(st["label"])}</span><span class="sg-spot-go" aria-hidden="true"><svg viewBox="0 0 16 16" data-lt="arrow-right" data-lt-rot="-45"><path d="M3 8h10M8.8 3.8L13 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></span></a>'
         slots = strip.split("\n          ")  # one line per photo slot
         k = SP["slot"]
         slots[k] = slots[k].replace('<div class="cr-ph', '<div class="cr-ph sg-spot-ph', 1)[:-len("</div></div>")] + card + "</div></div>"  # inside .cr-ph-in so it rides the parallax
         strip = "\n          ".join(slots)
-    logos = "".join(f'<li>{(f"<img src={chr(34)}{l["src"]}{chr(34)} alt={chr(34)}{_e(l["name"])}{chr(34)} loading=lazy>") if l["src"] else f"<span class={chr(34)}cr-skel sg-logo-skel{chr(34)} role=img aria-label={chr(34)}{_e(l["name"])} logo to come{chr(34)}></span>"}</li>' for l in H["logos"][:7])
+    logos = "".join(f'<li>{(f"<img src={chr(34)}{l["src"]}{chr(34)} alt={chr(34)}{_e(l["name"])}{chr(34)} loading=lazy>") if l["src"] else f"<span class={chr(34)}cr-skel sg-logo-skel{chr(34)} role=img aria-label={chr(34)}{_e(l["name"])} logo to come{chr(34)}></span>"}</li>' for l in H["logos"][:8])
     badges = f'<ul class="sg-badges">{"".join(f"<li>{_e(b)}</li>" for b in H["badges"])}</ul>' if H["badges"] else ""
     prob = "".join(f'<li><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></li>' for i, it in enumerate(P["problem"]["items"]))
     pil = P["pillars"]["items"]
     # coloured rows, like the careers benefits tabs: click opens a row, its one line shows inside the coloured box and the
     # right column swaps to that row's proof; clicking it again (or another row) closes it. On mobile the proof opens in the box too.
     open0 = not P["pillars"].get("sub")
-    rows = "".join(f'<li class="cr-vrow sg-row" data-tone="{_SG_TONES[i % 4]}"><button type="button" data-i="{i}" aria-expanded="{"true" if i == 0 and open0 else "false"}" aria-controls="sgSide sgRowM{i}"><span class="sg-row-name"><span>{_e(it["title"].rstrip("."))}</span><span class="sg-row-lead"><span>{_e(it["text"])}</span></span></span>{_ARR}</button><template><h3>{_e(it["title"].rstrip("."))}</h3>{_sgproof(it["proof"]) if it.get("proof") else ""}</template><div class="sg-row-m" id="sgRowM{i}">{_sgproof(it["proof"]) if it.get("proof") else ""}</div></li>' for i, it in enumerate(pil))
+    rows = "".join(f'<li class="cr-vrow sg-row" data-tone="{_SG_TONES[i % 4]}"><button type="button" data-i="{i}" aria-expanded="{"true" if i == 0 and open0 else "false"}" aria-controls="sgSide sgRowM{i}"><span class="sg-row-name"><span>{_e(it["title"].rstrip("."))}</span><span class="sg-row-lead"><span>{_e(it["text"])}</span></span></span>{_ARR}</button><template>{_sgproof(it["proof"]) if it.get("proof") else ""}</template><div class="sg-row-m" id="sgRowM{i}">{_sgproof(it["proof"]) if it.get("proof") else ""}</div></li>' for i, it in enumerate(pil))
     PS = P["pillars"].get("sub", "")
     side0 = f'<p class="sg-side-sub">{_e(PS)}</p>' if PS else f'<h3>{_e(pil[0]["title"].rstrip("."))}</h3>{_sgproof(pil[0]["proof"]) if pil[0].get("proof") else ""}'
     nums = "".join(f'<li><b>{_e(s["big"])}</b><span>{_e(s["label"])}</span>' + (f'<em>{_e(s["src"])}</em>' if s["src"] else "") + '</li>' for s in P.get("proof", []))
     S = P["story"]
     bgs = "".join(f'<div class="sg-st-bg{" is-on" if i == 0 else ""}{"" if s["img"] else " cr-skel"}" data-i="{i}">' + (f'<img src="{s["img"]}" alt="" loading="lazy" decoding="async">' if s["img"] else "") + '</div>' for i, s in enumerate(S["slides"]))
-    quotes = "".join(f'<figure class="cr-q sg-q{" is-on" if i == 0 else ""}" id="sgQ{i}" role="tabpanel"{"" if i == 0 else " aria-hidden=true"}><p class="sg-q-name">{_e(s["name"])}</p>' + (f'<p class="sg-q-stat"><b>{_e(s["big"])}</b> {_e(s["label"])}</p>' if s["big"] else "") + f'<blockquote>{_e(s["quote"])}</blockquote><figcaption>{_e(s["by"])}</figcaption>' + (f'<a class="sg-q-link" href="{s["href"]}">Read the story {_ARR}</a>' if s["href"] else "") + '</figure>' for i, s in enumerate(S["slides"]))
+    quotes = "".join(f'<figure class="cr-q sg-q{" is-on" if i == 0 else ""}" id="sgQ{i}" role="tabpanel"{"" if i == 0 else " aria-hidden=true"}><p class="sg-q-name">{_e(s["name"])}</p>' + f'<blockquote class="sg-pf-q"><span class="sg-qmark" aria-hidden="true">{_SG_QMARK}</span>{_e(s["quote"])}</blockquote><figcaption>{_e(s["by"])}</figcaption>' + (f'<a class="sg-q-link" href="{s["href"]}">Read the story {_ARR}</a>' if s["href"] else "") + '</figure>' for i, s in enumerate(S["slides"]))
     tabs = f'<div class="cr-q-tabs" role="tablist" aria-label="Choose a story">{"".join(f"<button type=button role=tab aria-controls=sgQ{i} aria-selected={chr(34)}{str(i == 0).lower()}{chr(34)} aria-label={chr(34)}{_e(s['name'])}{chr(34)}></button>" for i, s in enumerate(S["slides"]))}</div>' if len(S["slides"]) > 1 else ""
     R = P["rollout"]
     steps = "".join(f'<li><span class="sg-num">{i + 1:02d}</span><h3>{_e(st["title"])}</h3><p>{_e(st["text"])}</p></li>' for i, st in enumerate(R["steps"]))
+    # rollout as the about page's team timeline: a field of squares fills blue as it scrolls (careers.js), each step is an orange
+    # milestone square spaced evenly through it, and the steps beside it light up as they're reached
+    _ND = 600  # enough squares that the field runs well past a screen, so it fills as you scroll down beside the pinned steps
+    # rollout.at (optional): where each step lands in the field, 0..1; PE weights it so most calls come before the wider rollout
+    _ns = len(R["steps"]); _fr = R.get("at") or [k / max(1, _ns - 1) for k in range(_ns)]
+    _at = [round(1 + f * (_ND - 1)) for f in _fr[:_ns]]
+    rms = ",".join(str(a) for a in _at)
+    # rollout.tally (optional): running totals at the last square; hovering a square shows its share (segments.js)
+    _T = R.get("tally")
+    rtally = f' data-calls="{_T["calls"]}" data-rev="{_T["revenue"]}" data-days="{_T.get("days", 0)}"' + (' data-ph="1"' if _T.get("placeholder") else "") if _T else ""
+    rsteps = "".join(f'<li data-at="{_at[i]}"><div><h3>{_e(st["title"])}</h3><p>{_e(st["text"])}</p></div></li>' for i, st in enumerate(R["steps"]))
     HD = P.get("hood")
     hood = "".join(f'<li><h3>{_e(h["title"])}</h3><p>{_e(h["text"])}</p></li>' for h in HD["items"]) if HD else ""
     faq = "".join(f'<details class="sg-faq-i"><summary><span>{_e(f["q"])}</span><i class="sg-ind" aria-hidden="true"></i></summary><p>{_e(f["a"])}</p></details>' for f in P["faq"])
     C = P["close"]
-    close = cta.replace('<section class="cta"', '<section class="cta" id="talk"', 1).replace("<h2>Never Miss a Moment</h2>", f'<h2>{_e(C["title"])}</h2>\n      <p class="sg-close-body">{_e(C["body"])}</p>' + (f'\n      <p class="sg-close-alt"><a href="{C["link"]["href"]}">{_e(C["link"]["label"])} {_ARR}</a></p>' if C.get("link") else "")).replace('data-size="lg">Book a Demo</button>', f'data-size="lg">{_e(C["button"])}</button>')
+    close = cta.replace('<section class="cta"', '<section class="cta" id="talk"', 1).replace("<h2>Never Miss a Moment</h2>", f'<h2>{_e(C["title"])}</h2>' + (f'\n      <p class="sg-close-body">{_e(C["body"])}</p>' if C.get("body") else "") + (f'\n      <p class="sg-close-alt"><a href="{C["link"]["href"]}">{_e(C["link"]["label"])} {_ARR}</a></p>' if C.get("link") else "")).replace('data-size="lg">Book a Demo</button>', f'data-size="lg">{_e(C["button"])}</button>')
     sghead = head.replace("</head>", f'  <link rel="stylesheet" href="careers.css?v={{V}}" />\n  <link rel="stylesheet" href="segments.css?v={{V}}" />\n  <link rel="stylesheet" href="feat-sg.css?v={{V}}" />\n  <script type="application/ld+json">{_sgfaq_ld(P)}</script>\n</head>')
     sghead = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(P["meta"])}"', sghead)
     sghead = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(P["seo_title"])} | Avoca"', sghead)
@@ -1095,7 +1158,7 @@ for P in _sg:
   <main class="cr-page sg-page">
     <section class="cr-hero sg-hero" aria-labelledby="sgTitle">
       <div class="sg-hero-in">
-        <nav class="sg-seg" aria-label="Avoca for teams of every size">{seg}</nav>
+        <p class="sg-seg sg-eyebrow">{_e(P["nav"])}</p>
         <h1 class="cr-title sg-title" id="sgTitle">{title}</h1>
         <div class="cr-lede sg-lede"><p>{f'<b>{_e(H["eyebrow"])}.</b> ' if H["eyebrow"] else ""}{_e(H["sub"])}</p><div class="sg-ctas">{_sgbtn(H["cta"]["label"], cta1)}{_sgbtn(H["cta2"]["label"], H["cta2"]["href"], "cream") if H.get("cta2") else ""}</div></div>
       </div>
@@ -1106,7 +1169,7 @@ for P in _sg:
     <section class="cr-backers sg-logos" aria-labelledby="sgLogos">
       <div class="cr-backers-in">
         <div class="cr-backers-head"><h2 id="sgLogos" class="sg-sr">Who runs on Avoca</h2>{_sgcred(H["cred"]) if H["cred"] else ""}{badges}</div>
-        <ul class="sg-bento" data-n="{min(len(H["logos"]), 7)}">{logos}</ul>
+        <ul class="sg-bento" data-n="{min(len(H["logos"]), 8)}">{logos}</ul>
       </div>
     </section>
     <section class="cr-values sg-pillars" aria-labelledby="sgPil">
@@ -1118,10 +1181,10 @@ for P in _sg:
     </section>
 {f"""    <section class="sg-flow" aria-labelledby="sgFlow">
       <ul class="sg-flow-dots" role="list" aria-label="Problems Avoca solves">{_sgflow(P["flow"])}</ul>
-      <hr class="sg-flow-line">
+      <hr class="sg-flow-line"><p class="sg-flow-cap is-p" aria-hidden="true">Before</p><p class="sg-flow-cap is-s" aria-hidden="true">With Avoca</p>
       <div class="sg-flow-head"><h2 id="sgFlow">{_e(P["flow"]["title"])}</h2>{f'<p>{_e(P["flow"]["sub"])}</p>' if P["flow"].get("sub") else ""}</div>
     </section>
-{_SG_FEAT}
+{_sgfeat(P)}
 """ if P.get("flow") else ""}{"" if P.get("flow") else f"""    <section class="sg-sec sg-problem" aria-labelledby="sgProb">
       <div class="cr-wrap">
         <h2 class="sg-h2" id="sgProb">{_e(P["problem"]["title"])}</h2>
@@ -1141,11 +1204,15 @@ for P in _sg:
         {tabs}
       </div>
     </section>
-    <section class="sg-sec sg-roll" aria-labelledby="sgRoll">
-      <div class="cr-wrap">
-        <h2 class="sg-h2" id="sgRoll">{_e(R["title"])}</h2>
-        <ol class="sg-rows">{steps}</ol>
-        {f'<p class="sg-roll-note">{_e(R["note"])}</p>' if R["note"] else ""}
+    <section class="cr-join sg-roll" aria-labelledby="sgRoll">
+      <div class="cr-join-in">
+        <div class="cr-grid100" id="crGrid100" aria-hidden="true" data-n="{_ND}" data-ms="{rms}"{rtally}></div>
+        <div class="cr-join-copy">
+          <h2 id="sgRoll">{_e(R["title"])}</h2>
+          {f'<p class="sg-roll-key">{_e(R["dots"])}</p>' if R.get("dots") else ""}
+          {f'<p>{_e(R["note"])}</p>' if R["note"] else ""}
+          <ol class="cr-ms sg-roll-ms">{rsteps}</ol>
+        </div>
       </div>
     </section>
 {f"""    <section class="sg-sec sg-hood" aria-labelledby="sgHood">
@@ -1156,7 +1223,7 @@ for P in _sg:
     </section>
 """ if HD else ""}    <section class="sg-sec sg-faq" aria-labelledby="sgFaq">
       <div class="cr-wrap">
-        <h2 class="sg-h2" id="sgFaq">Questions</h2>
+        <div class="sg-faq-head"><h2 class="sg-h2" id="sgFaq">FAQ</h2>{f'<p>{_e(P["faq_sub"])}</p>' if P.get("faq_sub") else ""}</div>
         <div class="sg-faq-list">{faq}</div>
       </div>
     </section>
@@ -1169,7 +1236,7 @@ for P in _sg:
   <script src="lottie-icons.js?v={{V}}"></script>
 {'  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>' + chr(10) if P["story"].get("video") else ""}  <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
-{('  <script src="stack.js?v=6"></script>\n  <script src="features.js?v=24"></script>\n' + _SG_FEAT_JS) if P.get("flow") else ""}
+{('  <script src="stack.js?v=6"></script>\n  <script src="features.js?v=25"></script>\n' + _SG_FEAT_JS) if P.get("flow") else ""}
   <script src="cta-form.js?v=2"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
