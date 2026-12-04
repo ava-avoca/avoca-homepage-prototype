@@ -417,12 +417,12 @@ def _br(s):
     if sep: return f"{_h.escape(a)}:<br>{_h.escape(b)}"
     a, sep, b = str(s).partition(". ")
     return f"{_h.escape(a)}.<br>{_h.escape(b)}" if sep and b else _h.escape(s)
-def _cp_houses(counts=(1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 6, 8)):
-    W, B, R, G, C = 28, 18, 11, 3, 8  # house width, body height, roof height, gap between stacked houses, gap between columns
+def _cp_houses(counts=(1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7, 8, 9, 11, 13)):
+    W, B, R, G, C = 18, 11, 7, 2, 5  # house width, body height, roof height, gap between stacked houses, gap between columns
     H = max(counts) * (B + R + G)
     out = []
     for ci, n in enumerate(counts):
-        x = ci * (W + C); tone = "a" if ci < 5 else "b" if ci < len(counts) - 3 else "c"
+        x = ci * (W + C); tone = "a" if ci < 7 else "b" if ci < len(counts) - 6 else "c"
         for k in range(n):
             y = H - (k + 1) * (B + R + G) + G
             out.append(f'<path class="hs-{tone}" d="M{x} {y + R}L{x + W / 2} {y}L{x + W} {y + R}V{y + R + B}H{x}Z"/>')
@@ -430,7 +430,7 @@ def _cp_houses(counts=(1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 6, 8)):
 def _h1dim(s):
     # hero headline: one run of text, no break; with two sentences the first is dimmed (50%)
     a, sep, b = str(s).partition(". ")
-    return f'<span class="cp-h1-dim">{_h.escape(a)}.</span> {_h.escape(b)}' if sep and b else _h.escape(s)
+    return f'<span class="cp-h1-dim">{_h.escape(a)}.</span> <span class="cp-h1-fill">{_h.escape(b)}</span>' if sep and b else _h.escape(s)
 def _t(s):
     s = str(s or "")
     return f'<span class="cp-tbc">{_h.escape(s[4:].strip() or "TBC")}</span>' if s.startswith("TBC") else _h.escape(s)

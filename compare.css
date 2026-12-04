@@ -632,7 +632,7 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
    the competitor on the right, every piece in its own flat box. Replaces the striped placeholder visual and the logo marquee. */
 .cp-hb { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 8px; margin-top: 96px; }
 .cp-hb > div { border: 1px solid var(--rule); background: var(--cream-2); }
-.cp-hb-stat { display: grid; grid-template-rows: auto 1fr; gap: 40px; padding: 32px; }
+.cp-hb-stat { display: grid; grid-template-rows: auto 1fr; gap: 40px; padding: 48px 32px 32px 48px; }
 .cp-hb-copy b { display: block; font: 400 clamp(3.25rem, 4.6vw, 4.75rem)/.9 var(--font-num); letter-spacing: -.02em; color: var(--navy); }
 .cp-hb-copy p { max-width: 30ch; margin: 20px 0 0; font: 500 1.125rem/1.45 var(--font-sans); color: var(--navy); text-wrap: pretty; }
 .cp-chart { position: relative; align-self: end; margin: 0; }
@@ -651,6 +651,13 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 }
 
 .cp-h1-dim { opacity: .5; } /* hero headline: the competitor's sentence dimmed, Avoca's at full strength */
+/* Avoca's sentence fills navy left to right on load, over a faint base (the PE page's wipe, run once) */
+@property --cp-fill { syntax: "<number>"; inherits: false; initial-value: 0; }
+.cp-h1-fill { --cp-fill: 0; color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(100deg, var(--navy) calc(var(--cp-fill) * 140% - 40%), color-mix(in srgb, var(--navy) 14%, var(--cream)) calc(var(--cp-fill) * 140%));
+  animation: cp-fill 1.6s cubic-bezier(.4, 0, .2, 1) .35s forwards; }
+@keyframes cp-fill { to { --cp-fill: 1; } }
+@media (prefers-reduced-motion: reduce) { .cp-h1-fill { animation: none; --cp-fill: 1; } }
 /* hero bento: the houses (game-board pieces) pile up, light blue at the start, brand blue, deep blue today */
 .cp-houses svg { display: block; width: 100%; height: clamp(180px, 16vw, 240px); }
 .cp-houses .hs-a { fill: var(--ombre-1); }
