@@ -9,7 +9,7 @@ Editors write sentences; this script adds everything derived: headings with the 
 gains, the table's group headings and "as of" line, the related comparisons and the switcher list.
 Hand-kept local assets survive a re-fetch: a competitor's mark in assets/cmp and a customer's logo file in
 assets/cmp/switched stay in use when the name matches; otherwise the Sanity image URL is used."""
-import json, os, sys, urllib.parse, urllib.request
+import difflib, html, json, os, re, sys, urllib.parse, urllib.request
 from datetime import date
 
 Q = """{
@@ -31,6 +31,15 @@ GROUPS = {"leads": "Where Avoca leads", "closer": "Where it’s closer"}
 def num(x):  # 74.0 -> 74, 3.5 -> 3.5
     return int(x) if float(x).is_integer() else x
 
+def plain(s):  # some older testimonials hold HTML and their own curly quotes
+    return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip().strip("“”\"")
+
+def logo(c, old):  # the customer's local logo file when one matches by name, else its Sanity image
+    name = c["name"].split(" | ")[0].strip(); key = lambda n: re.sub(r"[^a-z]", "", n.lower()); k = key(name)
+    for n, l in old.items():
+        if key(n).startswith(k) or k.startswith(key(n)) or difflib.SequenceMatcher(None, key(n), k).ratio() >= .75: return l
+    return [c["logo"], name]
+
 def fill(s, **kw):
     for k, v in kw.items(): s = s.replace("{" + k + "}", str(v))
     return s
@@ -48,7 +57,7 @@ def page(p, S, pages, old):
             "stat": {"num": p["switched"]["count"], "label": fill(S["statLine"], competitor=comp, year=since.year),
                      "from": since.strftime("%b %Y"), "to": "Today"},
             "switched": {"title": fill(S["logosTitle"], competitor=comp),
-                         "logos": [oldlogos.get(c["name"]) or [c["logo"], c["name"]] for c in p.get("switchedCustomers") or [] if c]},
+                         "logos": [logo(c, oldlogos) for c in p.get("switchedCustomers") or [] if c]},
         },
         "whyRows": {"title": fill(S["whyTitle"], competitor=comp), "lede": p["whyIntro"],
                     "items": [{"title": r["title"], "text": r["text"], "tags": [[t["icon"], t["text"]] for t in r.get("tags") or []]} for r in p.get("whyRows") or []]},
@@ -88,7 +97,7 @@ def page(p, S, pages, old):
     quotes = p.get("operatorQuotes") or S.get("defaultQuotes") or []
     if quotes:
         out["operatorQuotes"] = {"title": S["quotesTitle"], "slides": [
-            {"name": t.get("company") or t["authorName"], "quote": t["quote"],
+            {"name": t.get("company") or t["authorName"], "quote": plain(t["quote"]),
              "by": ", ".join(x for x in (t["authorName"], t.get("authorTitle"), t.get("company") if t.get("authorTitle") else None) if x)} for t in quotes if t]}
     return out
 
