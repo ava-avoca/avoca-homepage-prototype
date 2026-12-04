@@ -417,6 +417,10 @@ def _br(s):
     if sep: return f"{_h.escape(a)}:<br>{_h.escape(b)}"
     a, sep, b = str(s).partition(". ")
     return f"{_h.escape(a)}.<br>{_h.escape(b)}" if sep and b else _h.escape(s)
+def _h1dim(s):
+    # hero headline: one run of text, no break; with two sentences the first is dimmed (50%)
+    a, sep, b = str(s).partition(". ")
+    return f'<span class="cp-h1-dim">{_h.escape(a)}.</span> {_h.escape(b)}' if sep and b else _h.escape(s)
 def _t(s):
     s = str(s or "")
     return f'<span class="cp-tbc">{_h.escape(s[4:].strip() or "TBC")}</span>' if s.startswith("TBC") else _h.escape(s)
@@ -532,14 +536,18 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
             <nav class="cp-crumb" aria-label="Comparisons"><a class="cp-crumb-us" href="index.html" aria-label="Avoca"><img src="assets/logo-icon.svg" width="22" height="22" alt=""><img class="cp-crumb-word" src="assets/logo-wordmark.svg" width="81" height="16" alt=""></a><i aria-hidden="true">/</i>
               <div class="cp-pick"><button type="button" class="cp-pick-btn" aria-expanded="false" aria-controls="cpMenu">{_cpmark(comp)}{_h.escape(comp)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
                 <ul class="cp-menu" id="cpMenu" hidden>{"".join((f'<li><a href="{u}"{' aria-current="page"' if n == comp else ''}>{_cpmark(n, True)}<span class="cp-nm">{_h.escape(n)}</span></a></li>' if u else f'<li><span class="cp-soon" aria-disabled="true">{_cpmark(n, True)}<span class="cp-nm">{_h.escape(n)}</span><em>Soon</em></span></li>') for n, u in CP_ALL)}</ul></div></nav>
-            <h1>{_br(h['headline'])}</h1>
+            <h1>{_h1dim(h['headline'])}</h1>
             <p class="cp-sub">{_t(h['subheading'])}</p>
             {f'<a class="cp-textlink" href="{h["link"][1]}">{_h.escape(h["link"][0])}{ARW}</a>' if h.get("link") else ""}
           </div>
           <div class="cp-ctas cp-hero-slot"><div class="cp-hero-card">{CP_HFORM.replace("__CTA__", _h.escape(h['primary'][0]))}</div></div>
         </div>
-        <div class="cp-hero-visual cp-visual" role="img" aria-label="{_h.escape(h.get('visual', 'Product UI'))}"><span>{_h.escape(h.get('visual', 'Product UI'))}</span></div>
-        <div class="cp-logos" aria-label="Operators running on Avoca"><div class="v3-logo-track"><div class="v3-logo-run">{"".join(f'<img src="assets/{f}" alt="{a}">' for f, a in CP_LOGOS)}</div><div class="v3-logo-run" aria-hidden="true">{"".join(f'<img src="assets/{f}" alt="">' for f, a in CP_LOGOS)}</div></div></div>
+        <div class="cp-hb">
+          <div class="cp-hb-stat"><div class="cp-hb-copy"><b>{_h.escape(h['stat']['num'])}</b><p>{_h.escape(h['stat']['label'])}</p></div>
+            <figure class="cp-chart" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="none"><path class="cp-chart-fill" d="M0 190 C110 188 190 180 250 160 S350 70 400 12 L400 200 L0 200Z"/><path class="cp-chart-line" d="M0 190 C110 188 190 180 250 160 S350 70 400 12"/></svg><i class="cp-chart-dot"></i>
+              <figcaption><span>{_h.escape(h['stat']['from'])}</span><span class="is-now">{_h.escape(h['stat']['to'])}</span></figcaption></figure></div>
+          <div class="cp-hb-logos"><p class="cp-hb-k">{_h.escape(h['switched']['title'])}</p>{"".join(f'<div class="cp-hb-logo"><img src="assets/cmp/switched/{l[0]}" alt="{_h.escape(l[1])}"{' class="is-light"' if len(l) > 2 else ''} loading="lazy"></div>' for l in h['switched']['logos'])}</div>
+        </div>
       </div>
     </section>
     <section class="cp-sec bp" data-frame="on" id="compare">
