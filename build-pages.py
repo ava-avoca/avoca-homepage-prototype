@@ -1069,9 +1069,12 @@ for P in _sg:
     badges = f'<ul class="sg-badges">{"".join(f"<li>{_e(b)}</li>" for b in H["badges"])}</ul>' if H["badges"] else ""
     prob = "".join(f'<li><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></li>' for i, it in enumerate(P["problem"]["items"]))
     pil = P["pillars"]["items"]
-    rows = "".join(f'<li class="cr-vrow sg-row" data-tone="{_SG_TONES[i % 4]}"><button type="button" data-i="{i}" aria-pressed="{"true" if i == 0 and not P["pillars"].get("sub") else "false"}" aria-controls="sgSide"><span>{_e(it["title"].rstrip("."))}</span>{_ARR}</button><template><p>{_e(it["text"])}</p></template><div class="sg-row-m"><p>{_e(it["text"])}</p></div></li>' for i, it in enumerate(pil))
+    # coloured rows, like the careers benefits tabs: click opens a row, its one line shows inside the coloured box and the
+    # right column swaps to that row's proof; clicking it again (or another row) closes it. On mobile the proof opens in the box too.
+    open0 = not P["pillars"].get("sub")
+    rows = "".join(f'<li class="cr-vrow sg-row" data-tone="{_SG_TONES[i % 4]}"><button type="button" data-i="{i}" aria-expanded="{"true" if i == 0 and open0 else "false"}" aria-controls="sgSide sgRowM{i}"><span class="sg-row-name"><span>{_e(it["title"].rstrip("."))}</span><span class="sg-row-lead"><span>{_e(it["text"])}</span></span></span>{_ARR}</button><template><h3>{_e(it["title"].rstrip("."))}</h3>{_sgproof(it["proof"]) if it.get("proof") else ""}</template><div class="sg-row-m" id="sgRowM{i}">{_sgproof(it["proof"]) if it.get("proof") else ""}</div></li>' for i, it in enumerate(pil))
     PS = P["pillars"].get("sub", "")
-    side0 = f'<p class="sg-side-sub">{_e(PS)}</p>' if PS else f'<p>{_e(pil[0]["text"])}</p>'
+    side0 = f'<p class="sg-side-sub">{_e(PS)}</p>' if PS else f'<h3>{_e(pil[0]["title"].rstrip("."))}</h3>{_sgproof(pil[0]["proof"]) if pil[0].get("proof") else ""}'
     nums = "".join(f'<li><b>{_e(s["big"])}</b><span>{_e(s["label"])}</span>' + (f'<em>{_e(s["src"])}</em>' if s["src"] else "") + '</li>' for s in P.get("proof", []))
     S = P["story"]
     bgs = "".join(f'<div class="sg-st-bg{" is-on" if i == 0 else ""}{"" if s["img"] else " cr-skel"}" data-i="{i}">' + (f'<img src="{s["img"]}" alt="" loading="lazy" decoding="async">' if s["img"] else "") + '</div>' for i, s in enumerate(S["slides"]))

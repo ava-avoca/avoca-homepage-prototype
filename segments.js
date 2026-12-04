@@ -6,31 +6,20 @@
 
   // (edges and hero parallax come from careers.js, which this page also loads)
 
-  // ---- what Avoca does: hover, focus or click a row and the side column shows it (desktop); tap opens it in place (mobile)
+  // ---- what Avoca does: click a row to open it (its line shows inside the coloured box; on desktop the side column shows
+  // its proof, on mobile the proof opens in the box). One open at a time; clicking the open row closes it and brings back the intro.
   const rows = [...document.querySelectorAll(".sg-row button")];
   const out = document.getElementById("sgSide");
   if (rows.length && out) {
-    // with a default intro (no row pressed at load) the side column shows it until a row is hovered, and goes back to it on leave
-    const intro = rows.some((b) => b.getAttribute("aria-pressed") === "true") ? null : out.innerHTML;
-    let cur = intro === null ? 0 : -1;
-    const show = (i) => {
-      if (i === cur) return;
-      cur = i;
-      rows.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
-      out.innerHTML = i < 0 ? intro : rows[i].parentElement.querySelector("template").innerHTML;
-      out.style.animation = "none"; void out.offsetWidth; out.style.animation = "";
+    const PS = out.querySelector(".sg-side-sub");
+    const intro = PS ? out.innerHTML : null;
+    const open = (i) => {
+      rows.forEach((b, k) => { b.setAttribute("aria-expanded", String(k === i)); b.parentElement.classList.toggle("is-open", k === i); });
+      const html = i < 0 ? intro : rows[i].parentElement.querySelector("template").innerHTML;
+      if (html != null) { out.innerHTML = html; out.style.animation = "none"; void out.offsetWidth; out.style.animation = ""; }
     };
-    if (intro !== null) rows[0].closest("ul").addEventListener("pointerleave", () => wide.matches && show(-1));
-    rows.forEach((b, i) => {
-      b.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && wide.matches && show(i));
-      b.addEventListener("focus", () => wide.matches && show(i));
-      b.addEventListener("click", () => {
-        if (wide.matches) return show(i);
-        const li = b.parentElement, open = !li.classList.contains("is-open");
-        li.classList.toggle("is-open", open);
-        b.setAttribute("aria-expanded", String(open));
-      });
-    });
+    rows.forEach((b, i) => b.addEventListener("click", () => open(b.getAttribute("aria-expanded") === "true" ? (intro === null ? i : -1) : i)));
+    rows.forEach((b, i) => { if (b.getAttribute("aria-expanded") === "true") b.parentElement.classList.add("is-open"); });
   }
 
   // ---- featured story: tabs under the card switch the quote and the photo behind it; arrow keys and swipe too
