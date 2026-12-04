@@ -651,6 +651,9 @@ def _cpmark(n, color=False):
     return f'<img class="cp-mark" src="{CP_LOGO[n]}?v=2" alt="" width="22" height="22">' if CP_LOGO.get(n) else f'<span class="cp-mark" aria-hidden="true">{_h.escape(n[0])}</span>'
 for cf in sorted(glob.glob("data/compare/[!_]*.json")):
     c = _j.load(open(cf)); comp = c["competitorName"]; h = c["hero"]
+    # sections hidden on the current design; a page fetched from Sanity (fetch-compare.py) doesn't carry them
+    for k, v in {"glance": {"title": "", "columns": [], "rows": []}, "cost": {"title": "", "note": "", "columns": [], "rows": []},
+                 "why": {"title": "", "rows": []}, "shortAnswer": {"title": "", "body": ""}, "platform": {"title": "", "cards": []}}.items(): c.setdefault(k, v)
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in c["faqs"] if not f["a"].startswith("TBC")]}
     body = f"""
   <main class="cp" id="comparePage">
@@ -672,7 +675,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
           <div class="cp-hb-stat"><div class="cp-hb-copy"><b>{_h.escape(h['stat']['num'])}</b><p>{_h.escape(h['stat']['label'])}</p></div>
             <figure class="cp-chart cp-houses" aria-hidden="true">{CP_HOUSES}
               <figcaption><span>{_h.escape(h['stat']['from'])}</span><span class="is-now">{_h.escape(h['stat']['to'])}</span></figcaption></figure></div>
-          <div class="cp-hb-logos"><p class="cp-hb-k">{_h.escape(h['switched']['title'])}</p>{"".join(f'<div class="cp-hb-logo"><img src="assets/cmp/switched/{l[0]}" alt="{_h.escape(l[1])}"{' class="is-light"' if len(l) > 2 else ''} loading="lazy"></div>' for l in h['switched']['logos'])}</div>
+          <div class="cp-hb-logos"><p class="cp-hb-k">{_h.escape(h['switched']['title'])}</p>{"".join(f'<div class="cp-hb-logo"><img src="{l[0] if l[0].startswith("http") else "assets/cmp/switched/" + l[0]}" alt="{_h.escape(l[1])}"{' class="is-light"' if len(l) > 2 else ''} loading="lazy"></div>' for l in h['switched']['logos'])}</div>
         </div>
       </div>
     </section>
