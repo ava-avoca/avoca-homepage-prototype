@@ -1064,8 +1064,7 @@ for P in _sg:
         k = SP["slot"]
         slots[k] = slots[k].replace('<div class="cr-ph', '<div class="cr-ph sg-spot-ph', 1)[:-len("</div></div>")] + card + "</div></div>"  # inside .cr-ph-in so it rides the parallax
         strip = "\n          ".join(slots)
-    logos = "".join(f'<li>{(f"<img src={chr(34)}{l["src"]}{chr(34)} alt={chr(34)}{_e(l["name"])}{chr(34)} loading=lazy>") if l["src"] else f"<span class={chr(34)}cr-skel sg-logo-skel{chr(34)} role=img aria-label={chr(34)}{_e(l["name"])} logo to come{chr(34)}></span>"}</li>' for l in H["logos"])
-    logos_dup = re.sub(r' alt="[^"]*"', ' alt=""', logos.replace(' role=img', ''))  # second copy for the seamless loop
+    logos = "".join(f'<li>{(f"<img src={chr(34)}{l["src"]}{chr(34)} alt={chr(34)}{_e(l["name"])}{chr(34)} loading=lazy>") if l["src"] else f"<span class={chr(34)}cr-skel sg-logo-skel{chr(34)} role=img aria-label={chr(34)}{_e(l["name"])} logo to come{chr(34)}></span>"}</li>' for l in H["logos"][:7])
     badges = f'<ul class="sg-badges">{"".join(f"<li>{_e(b)}</li>" for b in H["badges"])}</ul>' if H["badges"] else ""
     prob = "".join(f'<li><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></li>' for i, it in enumerate(P["problem"]["items"]))
     pil = P["pillars"]["items"]
@@ -1107,7 +1106,7 @@ for P in _sg:
     <section class="cr-backers sg-logos" aria-labelledby="sgLogos">
       <div class="cr-backers-in">
         <div class="cr-backers-head"><h2 id="sgLogos" class="sg-sr">Who runs on Avoca</h2>{_sgcred(H["cred"]) if H["cred"] else ""}{badges}</div>
-        <div class="sg-marq"><div class="sg-marq-track"><ul class="sg-marq-run">{logos}</ul><ul class="sg-marq-run" aria-hidden="true">{logos_dup}</ul></div></div>
+        <ul class="sg-bento" data-n="{min(len(H["logos"]), 7)}">{logos}</ul>
       </div>
     </section>
     <section class="cr-values sg-pillars" aria-labelledby="sgPil">

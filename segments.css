@@ -236,35 +236,35 @@
 }
 
 
-/* ---------- Logos: a slow carousel in the right column, two copies of the run looping, faded at both edges ---------- */
-.sg-logos .sg-marq { position: relative; min-width: 0; align-self: center; overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
-.sg-marq-track { display: flex; width: max-content; animation: sgMarq 40s linear infinite; }
-.sg-marq:hover .sg-marq-track { animation-play-state: paused; }
-.sg-marq-run { display: flex; align-items: center; gap: 80px; margin: 0; padding: 0 80px 0 0; list-style: none; }
-.sg-marq-run li { flex: none; display: flex; align-items: center; height: 72px; }
-.sg-marq-run img { display: block; height: 40px; width: auto; max-width: 150px; object-fit: contain; }
-.sg-marq-run .sg-logo-skel { display: block; width: 120px; height: 24px; }
-@keyframes sgMarq { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .sg-marq-track { animation: none; } }
-@media (max-width: 1023px) { .sg-logos .sg-marq { margin-top: 8px; } .sg-marq-run { gap: 48px; padding-right: 48px; } .sg-marq-run img { height: 32px; } }
+/* ---------- Logos: a bento grid under the credibility line (up to 7: the first tile runs two columns wide) ---------- */
+.sg-logos .cr-backers-in:has(.sg-bento) { display: block; padding-top: 0; border-top: 0; }
+.sg-bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 0; list-style: none;
+  background: rgba(13, 32, 79, .15); border: 1px solid rgba(13, 32, 79, .15); }
+.sg-bento[data-n="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sg-bento li { display: grid; place-items: center; height: clamp(112px, 10vw, 160px); background: var(--cream-2, #f8f6f2); }
+.sg-bento[data-n="7"] li:first-child { grid-column: span 2; }
+.sg-bento img { display: block; max-width: 56%; max-height: 44px; object-fit: contain; }
+.sg-bento[data-n="7"] li:first-child img { max-height: 64px; }
+.sg-bento .sg-logo-skel { display: block; width: 120px; height: 24px; }
+@media (max-width: 1023px) {
+  .sg-bento, .sg-bento[data-n="6"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sg-bento li { height: 96px; }
+  .sg-bento img { max-width: 66%; max-height: 32px; }
+  .sg-bento[data-n="7"] li:first-child img { max-height: 44px; }
+}
 
-/* Logo carousel: header centred, stacked above the marquee */
-.sg-logos .cr-backers-in:has(.sg-marq) { display: block; padding-top: 0; border-top: 0; }
-.sg-logos .cr-backers-in:has(.sg-marq) .cr-backers-head { max-width: 40ch; margin: 0 auto 40px; text-align: center; }
-.sg-logos .cr-backers-in:has(.sg-marq) .cr-backers-head p { margin-inline: auto; }
 /* problems that never make it over the line */
 .sg-fl-stuck .sg-fl-t { opacity: .75; }
 /* logo carousel: no title, just the credibility line, pulled up into the empty space under the hero photos and
    revealed by a gradient wipe as it scrolls in (--rv 0..1, segments.js) */
 .sg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* credibility line: display caps on two lines, the second indented; letters fill grey -> ink as it scrolls in (segments.js) */
-.sg-page .sg-logos:has(.sg-cred) { position: relative; z-index: 2; padding-top: clamp(120px, 12vw, 220px); }
-.sg-logos .cr-backers-in:has(.sg-cred) .cr-backers-head { max-width: none; margin: 0 0 clamp(64px, 6vw, 104px); text-align: left; }
+.sg-page .sg-logos:has(.sg-cred) { position: relative; z-index: 2; padding-top: clamp(32px, 3vw, 56px); }
+.sg-logos .cr-backers-in:has(.sg-cred) .cr-backers-head { max-width: none; margin: 0 0 clamp(40px, 4vw, 64px); text-align: left; }
 .sg-logos .cr-backers-head p.sg-cred { display: block; max-width: none; margin: 0; font: 400 clamp(2.75rem, 8.6vw, 10.5rem)/.9 var(--display) !important;
   font-synthesis: none; text-transform: uppercase; letter-spacing: 0; color: var(--ink); }
 .sg-cred-l { display: block; white-space: nowrap; }
 .sg-cred-l + .sg-cred-l { padding-left: 1.15em; }
 .sg-cred i { font-style: normal; color: #d9d5ce; transition: color .25s linear; }
 .sg-cred i.is-on { color: var(--ink); }
-@media (max-width: 1023px) { .sg-page .sg-logos:has(.sg-cred) { padding-top: 96px; } .sg-logos .cr-backers-head p.sg-cred { font-size: 9.4vw !important; } .sg-cred-l + .sg-cred-l { padding-left: .6em; } }
+@media (max-width: 1023px) { .sg-page .sg-logos:has(.sg-cred) { padding-top: 40px; } .sg-logos .cr-backers-head p.sg-cred { font-size: 9.4vw !important; } .sg-cred-l + .sg-cred-l { padding-left: .6em; } }

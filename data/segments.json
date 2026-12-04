@@ -64,6 +64,10 @@
           {
             "name": "Window Nation",
             "src": "assets/l-windownation.svg"
+          },
+          {
+            "name": "Shipley Energy",
+            "src": "assets/l-shipley.svg"
           }
         ],
         "cred": "70+ PE-backed service companies run on Avoca.",
