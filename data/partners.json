@@ -209,12 +209,6 @@
     ],
     "body": "Find your fit."
   },
-  "close": {
-    "title": "Ready to grow together?",
-    "body": "Join the partners already earning revenue and delivering more value with Avoca.",
-    "button": "Become a partner",
-    "href": "#tiers"
-  },
   "steps": {
     "title": "How it works",
     "items": [
@@ -255,6 +249,8 @@
         "q": "Can I refer without applying?",
         "a": "Yes. The Affiliate tier has no requirements, so you can sign up on the referral page and start referring."
       }
-    ]
+    ],
+    "button": "Become a partner",
+    "href": "#tiers"
   }
 }

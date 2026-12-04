@@ -1200,12 +1200,6 @@ _pttypes = "".join(f'<li><div class="pt-type-img"><img src="{it["img"]}" alt="" 
 _ptsteps = "".join(f'<li class="pt-step">' + (f'<img class="pt-step-img" src="{it["img"]}" alt="" loading="lazy" decoding="async">' if it.get("img") else '<span class="pt-step-img cr-skel"></span>') + f'<span class="pt-step-n">{i + 1}</span><div class="pt-step-box"><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></div></li>' for i, it in enumerate(_pt["steps"]["items"]))
 _PLUS = '<svg class="pt-pm" viewBox="0 0 16 16" aria-hidden="true"><path class="pt-pm-v" d="M8 2v12"/><path d="M2 8h12"/></svg>'
 _ptfaq = "".join(f'<li><details{" open" if i == 0 else ""}><summary><span>{_e(f["q"])}</span>{_PLUS}</summary><p>{_e(f["a"])}</p></details></li>' for i, f in enumerate(_pt["faq"]["items"]))
-_C = _pt["close"]
-_ptclose = cta[:cta.index("<h2>")].replace('<section class="cta" aria-label="Book a demo">', '<section class="cta pt-close" aria-label="Become a partner">') + f"""<h2>{_e(_C["title"])}</h2>
-      <p class="sg-close-body">{_e(_C["body"])}</p>
-      <a class="btn" data-variant="shift" data-tone="navy" data-size="lg" href="{_C["href"]}"><span class="btn-label">{_e(_C["button"])}</span></a>
-    </div>
-    """ + cta[cta.index('<div class="stripes'):]
 pthead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="partners.css?v={V}" />\n</head>')
 pthead = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(_pt["meta"])}"', pthead)
 pthead = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(_pt["seo_title"])} | Avoca"', pthead)
@@ -1262,12 +1256,12 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
     </section>
     <section class="sg-sec pt-faq" aria-labelledby="ptFaq">
       <div class="cr-wrap pt-faq-in">
-        <div class="pt-head"><h2 class="sg-h2" id="ptFaq">{_e(_pt["faq"]["title"])}</h2><p>{_e(_pt["faq"]["body"])}</p></div>
+        <div class="pt-head"><h2 class="sg-h2" id="ptFaq">{_e(_pt["faq"]["title"])}</h2><p>{_e(_pt["faq"]["body"])}</p><a class="btn" data-variant="shift" data-tone="navy" data-size="lg" href="{_pt["faq"]["href"]}"><span class="btn-label">{_e(_pt["faq"]["button"])}</span></a></div>
         <ul class="pt-faq-list">{_ptfaq}</ul>
       </div>
     </section>
   </main>
-{_ptclose}
+
 {footer}
   <dialog class="pt-modal" id="ptModal" aria-labelledby="ptModalTitle">
     <div class="pt-modal-bar"><h2 id="ptModalTitle">Partner application</h2><button type="button" class="pt-modal-x" aria-label="Close" data-close><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>

@@ -100,6 +100,7 @@
 .pt-faq-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 48px var(--pad); align-items: start; }
 .pt-faq .pt-head { display: block; margin: 0; }
 .pt-faq .pt-head > p { margin-top: 16px; }
+.pt-faq .pt-head .btn { margin-top: 32px; } /* the page's closing action, in place of a full CTA band */
 .pt-faq-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
 .pt-faq-list li { border-bottom: 1px solid var(--ink); }
 .pt-faq-list summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; cursor: pointer; list-style: none;
@@ -110,10 +111,6 @@
 .pt-pm-v { transition: transform .25s ease; transform-origin: 50% 50%; }
 .pt-faq-list details[open] .pt-pm-v { transform: scaleY(0); }
 .pt-faq-list details p { margin: 0; padding: 0 48px 28px 0; max-width: 60ch; font: 500 1.0625rem/1.55 var(--sans); color: var(--muted); }
-
-/* ---------- Closing CTA: the sky block, one button ---------- */
-.pt-close .cta-in > .btn { margin: 0 auto; }
-.pt-close .cta-in { display: grid; justify-items: center; }
 
 /* ---------- Application dialog: flat card, hard shadow ---------- */
 .pt-modal { width: min(720px, calc(100vw - 32px)); height: min(86vh, 900px); padding: 0; border: 1px solid var(--navy, #0d204f); background: #fff; color: var(--navy, #0d204f);
