@@ -5,7 +5,9 @@
   const sec = document.getElementById("features");
   if (!sec) return;
   const scroller = sec.querySelector(".ft-scroll");
-  const items = [...sec.querySelectorAll(".ft-item")];
+  // a page can show fewer products (hidden items stay for product.js); data-sys says which stage of the animation each one drives
+  const items = [...sec.querySelectorAll(".ft-item:not([hidden])")];
+  const stage = (k) => (items[k] && items[k].dataset.sys !== undefined ? +items[k].dataset.sys : k);
   const panel = sec.querySelector(".ft-panel");
   const N = items.length;
   const mobile = matchMedia("(max-width: 760px)");
@@ -43,7 +45,7 @@
     shown = k;
     if (k < 0 || k >= N) return;
     activate(k);
-    window.AvocaSys && window.AvocaSys.set(k);
+    window.AvocaSys && window.AvocaSys.set(stage(k));
   }
   function release() {
     clearTimeout(quiet);
@@ -53,9 +55,11 @@
       lockY = null; onScroll();
     }, QUIET);
   }
+  // a section with its own short product list (.sg-feat3) doesn't pin or step with the scroll: clicking a title opens it
+  const clickOnly = sec.classList.contains("sg-feat3");
   function onScroll() {
     ticking = false;
-    if (mobile.matches) return;
+    if (mobile.matches || clickOnly) return;
     if (lockY !== null) return;                       // held: wheel input is swallowed below, so nothing fights the scroll
     const want = stageNow();
     // only hold for hand scrolling (wheel / trackpad / touch / keys); a jump (nav link, scrollTo) passes straight through
@@ -81,6 +85,7 @@
 
   // clicking a product goes straight to it (one transition, no walking through the steps in between)
   items.forEach((it, i) => it.querySelector(".ft-head").addEventListener("click", () => {
+    if (clickOnly) { show(i); return; }
     if (mobile.matches) return;
     const { top, total } = band();
     lockY = null; clearTimeout(quiet); jumping = true;
@@ -94,13 +99,14 @@
   const mio = new IntersectionObserver(([e]) => {
     clearInterval(auto);
     if (!mobile.matches || !e.isIntersecting) return;
-    let k = 0; window.AvocaSys && window.AvocaSys.set(0);
-    auto = setInterval(() => { k = (k + 1) % (N + 2); window.AvocaSys && window.AvocaSys.set(Math.min(k, N - 1)); }, 3200);
+    let k = 0; window.AvocaSys && window.AvocaSys.set(stage(0));
+    auto = setInterval(() => { k = (k + 1) % (N + 2); window.AvocaSys && window.AvocaSys.set(stage(Math.min(k, N - 1))); }, 3200);
   }, { threshold: 0.4 });
   mio.observe(panel);
   mobile.addEventListener("change", () => { sizePanel(); onScroll(); });
 
   sizePanel();
   activate(0);
+  if (clickOnly) show(0);
   onScroll();
 })();

@@ -64,6 +64,14 @@
           {
             "name": "Window Nation",
             "src": "assets/l-windownation.svg"
+          },
+          {
+            "name": "Shipley Energy",
+            "src": "assets/l-shipley.svg"
+          },
+          {
+            "name": "Milestone",
+            "src": ""
           }
         ],
         "cred": "70+ PE-backed service companies run on Avoca.",
@@ -79,8 +87,9 @@
             "pos": "50% 50%"
           },
           {
-            "src": "assets/placeholders/unsplash-1786480390442-ae9ce7db4c7e.jpg",
-            "pos": "50% 50%"
+            "src": "assets/segments/sila-crew.jpg",
+            "pos": "0% 50%",
+            "alt": "Sila Services technicians unloading a Lennox unit from a truck"
           },
           {
             "src": "assets/placeholders/unsplash-1609881583302-61548332039c.jpg",
@@ -106,12 +115,12 @@
           "logo": "assets/l-sila.svg",
           "stats": [
             {
-              "big": "40+",
-              "label": "brands on one playbook"
-            },
-            {
               "big": "$100M+",
               "label": "booked through Avoca this year"
+            },
+            {
+              "big": "40+",
+              "label": "brands on one playbook"
             },
             {
               "big": "100,000+",
@@ -189,12 +198,13 @@
             "name": "Sila Services",
             "img": "assets/customers/sila-poster.jpg",
             "big": "$100M+",
-            "label": "in revenue booked through Avoca this year, across 100,000+ jobs",
+            "label": "booked this year",
             "quote": "We had such an outstanding improvement to the business through Avoca's Responder that we just doubled down… We went to an accelerated rollout because within a month of running that trial, we were seeing booking rates that were well above our third parties.",
             "by": "Keith Chisholm, CTO, Sila Services",
             "href": "customer.html?slug=sila-services"
           }
-        ]
+        ],
+        "video": "y6i7zoryusYRIUq00o3n2lfUXuP012GEC583OOOJw3Mm4"
       },
       "rollout": {
         "title": "From pilot brand to platform standard",
@@ -216,7 +226,20 @@
             "text": "Avoca becomes a line in the 100-day plan, not a project."
           }
         ],
-        "note": ""
+        "note": "",
+        "dots": "Each square is a successful call. The agent warms up on one brand before it rolls out nationwide.",
+        "at": [
+          0,
+          0.55,
+          0.8,
+          1
+        ],
+        "tally": {
+          "calls": 100000,
+          "revenue": 240000,
+          "days": 180,
+          "placeholder": true
+        }
       },
       "faq": [
         {
@@ -236,56 +259,67 @@
           "a": "Avoca is SOC 2 Type 2, supports single sign-on (Okta, Microsoft Entra, Google), and lets you choose when the agent says it's a digital assistant."
         }
       ],
+      "faq_sub": "What operating partners ask before rolling Avoca out across a portfolio.",
       "close": {
         "title": "Put the front office in your next 100-day plan",
-        "body": "Send us your brands, CRMs and call volumes. We'll show you where the booking-rate upside is, brand by brand.",
+        "body": "",
         "button": "Talk to our platform team"
       },
       "flow": {
         "title": "How Avoca helps PE platforms win",
-        "sub": "",
+        "sub": "One AI front office for every brand you own and every one you buy.",
         "items": [
           {
-            "p": "Every brand runs its own scripts",
+            "p": "Scripts differ by brand",
             "s": "One playbook, every brand"
           },
           {
-            "p": "Calls missed after hours",
-            "s": "Every call answered, 24/7"
+            "p": "After hours goes to voicemail",
+            "s": "Answered 24/7"
           },
           {
             "p": "Turnover resets training",
-            "s": "Training that stays when CSRs leave"
+            "s": "Training that stays"
           },
           {
-            "p": "Booking rate nobody can see",
-            "s": "Booking rate for every brand"
+            "p": "Booking rates vary by CSR",
+            "s": "One rubric, every call"
           },
           {
-            "p": "Acquisitions take months to plug in",
-            "s": "Live calls in about three weeks"
+            "p": "Months to onboard a brand",
+            "s": "Live in weeks, not months"
           },
           {
-            "p": "A different CRM at every brand",
-            "s": "ServiceTitan, Housecall Pro, FieldRoutes"
+            "p": "A different CRM per brand",
+            "s": "Plugs into the CRMs you run"
           },
           {
-            "p": "Third-party answering services",
-            "s": "$100M+ booked at Sila"
+            "p": "Leads wait hours",
+            "s": "Called back in seconds"
           },
           {
-            "p": "Overflow on the busiest days",
-            "s": "Overflow covered"
+            "p": "Headcount grows with brands",
+            "s": "Scale without new hires"
           }
-        ],
-        "stuck": [
-          "Spam and robocalls",
-          "Wrong numbers",
-          "Solicitor calls",
-          "Hang-ups before hello",
-          "Duplicate inquiries"
         ]
-      }
+      },
+      "products": [
+        {
+          "title": "Grow revenue.",
+          "text": "Every call answered 24/7, through after hours, weekends, peak season and campaign spikes.",
+          "stage": 2
+        },
+        {
+          "title": "Standardize.",
+          "text": "One playbook and one QA rubric, rolled out to every brand and each new acquisition.",
+          "stage": 4
+        },
+        {
+          "title": "One view.",
+          "text": "Every brand's calls, bookings and revenue in one view, with Avo flagging what changed.",
+          "stage": 5
+        }
+      ]
     },
     {
       "slug": "mid-sized",
@@ -535,7 +569,8 @@
             "text": "Change greetings, hours and settings in the dashboard, and see every call, recording and booking."
           }
         ],
-        "note": ""
+        "note": "",
+        "dots": "Each square is a successful call."
       },
       "hood": {
         "title": "Under the hood",
@@ -842,7 +877,8 @@
             "text": "A dedicated account team, A/B tests on scripts and flows, and regular business reviews."
           }
         ],
-        "note": ""
+        "note": "",
+        "dots": "Each square is a successful call."
       },
       "hood": {
         "title": "Security and control",
