@@ -632,7 +632,9 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
    the competitor on the right, every piece in its own flat box. Replaces the striped placeholder visual and the logo marquee. */
 .cp-hb { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 8px; margin-top: 96px; }
 .cp-hb > div { border: 1px solid var(--rule); background: var(--cream-2); }
-.cp-hb-stat { display: grid; grid-template-rows: auto 1fr; gap: 40px; padding: 48px 32px 32px 48px; }
+.cp-hb-stat { display: grid; padding: 48px 32px 32px 48px; }
+.cp-hb-stat > * { grid-area: 1 / 1; } /* copy and houses share one cell: the houses rise up beside the copy instead of stacking under it */
+.cp-hb-copy { position: relative; z-index: 1; align-self: start; }
 .cp-hb-copy b { display: block; font: 400 clamp(3.25rem, 4.6vw, 4.75rem)/.9 var(--font-num); letter-spacing: -.02em; color: var(--navy); }
 .cp-hb-copy p { max-width: 30ch; margin: 20px 0 0; font: 500 1.125rem/1.45 var(--font-sans); color: var(--navy); text-wrap: pretty; }
 .cp-chart { position: relative; align-self: end; margin: 0; }
@@ -642,12 +644,13 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-hb-logos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 0 !important; background: none !important; }
 .cp-hb-k { grid-column: 1 / -1; display: flex; align-items: center; margin: 0; padding: 20px 24px; border: 1px solid var(--navy); background: var(--navy);
   font: 600 1.0625rem/1.4 var(--font-sans); color: #fff; text-wrap: balance; }
-.cp-hb-logo { display: grid; place-items: center; min-height: 84px; padding: 16px 24px; border: 1px solid var(--rule); background: var(--cream-2); }
+.cp-hb-logo { display: grid; place-items: center; min-height: 68px; padding: 12px 24px; border: 1px solid var(--rule); background: var(--cream-2); }
 .cp-hb-logo img { display: block; max-width: min(140px, 100%); max-height: 40px; width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: .65; }
 .cp-hb-logo img.is-light { filter: brightness(0); opacity: .45; } /* white-on-transparent marks: to flat dark grey so they read on cream */
 @media (max-width: 900px) {
   .cp-hb { grid-template-columns: 1fr; margin-top: 40px; }
-  .cp-hb-stat { padding: 28px 24px; }
+  .cp-hb-stat { gap: 32px; padding: 28px 24px; }
+  .cp-hb-stat > * { grid-area: auto; } /* too narrow to share a cell: houses go back under the copy */
 }
 
 .cp-h1-dim { opacity: .5; } /* hero headline: the competitor's sentence dimmed, Avoca's at full strength */
