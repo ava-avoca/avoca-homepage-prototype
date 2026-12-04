@@ -806,3 +806,13 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 /* Why rows: the active row keeps full strength, the others' text and arrows dim */
 .cp-pillars .cr-vrow button > * { transition: opacity .25s ease; }
 .cp-pillars .cr-vrows:has(button[aria-pressed="true"]) .cr-vrow button[aria-pressed="false"] > * { opacity: .4; }
+/* question boxes: the Broccoli / Avoca strip runs to the box edges and fills navy from the bottom when the box is hovered */
+.cp-qsec .cp-qa-verdict { position: relative; isolation: isolate; margin: 0 -40px -40px; padding: 24px 40px 32px; }
+.cp-qsec .cp-qa-verdict::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--navy); transform: scaleY(0); transform-origin: bottom; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.cp-qsec .cp-qa-verdict :is(p, a, svg) { transition: color .25s ease; }
+.cp-qsec .cp-qa:hover .cp-qa-verdict::before { transform: scaleY(1); }
+.cp-qsec .cp-qa:hover .cp-qa-verdict .is-them { color: color-mix(in srgb, var(--cream) 70%, var(--navy)); }
+.cp-qsec .cp-qa:hover .cp-qa-verdict .is-us { color: var(--cream); }
+.cp-qsec .cp-qa:hover .cp-qa-verdict .is-us svg, .cp-qsec .cp-qa:hover .cp-qa-link { color: var(--ombre-1); }
+@media (max-width: 900px) { .cp-qsec .cp-qa-verdict { margin: 0 -24px -28px; padding: 20px 24px 24px; } }
+@media (prefers-reduced-motion: reduce) { .cp-qsec .cp-qa-verdict::before { transition: none; } }
