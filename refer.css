@@ -55,12 +55,12 @@ body.rf-body .nav.float::before, body.rf-body .nav.float.on-dark:not(.open)::bef
 .rf-rw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pad); margin: 0; padding: 0; list-style: none; }
 .rf-rw { display: flex; flex-direction: column; border: 1px solid var(--ink); background: var(--cream-2); color: var(--ink); box-shadow: 8px 8px 0 var(--ink); }
 .rf-rw[data-tone="b2"] { --bg: var(--blue); --fg: #fff; }
-.rf-rw[data-tone="b3"] { --bg: var(--navy); --fg: #fff; box-shadow: 8px 8px 0 var(--blue); } /* the signed deal: navy fill, blue hard shadow */
-.rf-rw-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 28px; background: var(--bg); color: var(--fg); }
+.rf-rw[data-tone="b3"] { --bg: var(--navy); --fg: #fff; box-shadow: 8px 8px 0 color-mix(in srgb, var(--navy) 30%, var(--cream)); } /* the signed deal: navy fill, grey hard shadow */
+.rf-rw-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 48px 28px; background: var(--bg); color: var(--fg); }
 .rf-rw-head h3 { margin: 0 0 8px; font: 600 1.5rem/1.2 var(--sans); letter-spacing: -.01em; }
 .rf-rw-head p { margin: 0; font: 500 1rem/1.3 var(--sans); }
 .rf-rw-head b { font: 400 clamp(4rem, 7vw, 7.5rem)/.8 var(--display); letter-spacing: -.01em; }
-.rf-rw-text { margin: 0; padding: 28px; font: 500 1.0625rem/1.5 var(--sans); }
+.rf-rw-text { margin: 0; padding: 40px 28px; font: 500 1.0625rem/1.5 var(--sans); }
 
 /* ---------- Partner logos: the terms link under the heading ---------- */
 .rf-terms { font: 600 1rem/1 var(--sans); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
