@@ -75,19 +75,79 @@
   "items": [
    {
     "title": "Built around your rules",
-    "text": "Avoca builds the agent around your service fees, emergency rules, job types and tags."
+    "text": "Avoca builds the agent around your service fees, emergency rules, job types and tags.",
+    "tags": [
+     [
+      "fee",
+      "Your service fees"
+     ],
+     [
+      "siren",
+      "Your emergency rules"
+     ],
+     [
+      "tag",
+      "Your job types and tags"
+     ]
+    ]
    },
    {
     "title": "Backed by a real team",
-    "text": "After launch, an implementation manager, a customer success manager and engineers make your changes for you."
+    "text": "After launch, an implementation manager, a customer success manager and engineers make your changes for you.",
+    "tags": [
+     [
+      "user",
+      "Implementation manager"
+     ],
+     [
+      "heart",
+      "Customer success manager"
+     ],
+     [
+      "wrench",
+      "Engineers"
+     ]
+    ]
    },
    {
     "title": "More booked jobs",
-    "text": "One home services business went from 75% on Broccoli to 89% on Avoca. The typical switcher books 3.5 more jobs per 100 bookable calls."
+    "text": "One home services business went from 75% on Broccoli to 89% on Avoca. The typical switcher books 3.5 more jobs per 100 bookable calls.",
+    "tags": [
+     [
+      "trend",
+      "75% → 89% booking rate"
+     ],
+     [
+      "up",
+      "+14 points"
+     ],
+     [
+      "building",
+      "Home services company"
+     ]
+    ]
    },
    {
     "title": "Proven at scale",
-    "text": "Sila Services booked $100M+ through Avoca in 2026 across 40+ brands, in one dashboard. 80+ other groups run 650+ locations on Avoca."
+    "text": "Sila Services booked $100M+ through Avoca in 2026 across 40+ brands, in one dashboard. 80+ other groups run 650+ locations on Avoca.",
+    "tags": [
+     [
+      "phone",
+      "10M+ calls handled by Avoca’s AI"
+     ],
+     [
+      "trend",
+      "$100M+ booked by Sila Services in 2026"
+     ],
+     [
+      "building",
+      "40+ brands"
+     ],
+     [
+      "wrench",
+      "HVAC, plumbing and electrical"
+     ]
+    ]
    }
   ]
  },

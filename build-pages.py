@@ -508,12 +508,28 @@ def _cpqs(c):
       <h2 class="cp-h2" id="cpQsH">{e(q["title"])}</h2>
       <div class="cp-qas">{"".join(box(it) for it in q["items"])}</div>
     </div></section>'''
+CP_TAGI = {  # line icons for the Why rows' tags (24 grid, stroke)
+    "fee": '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M12 6.5v11M14.5 9h-3.25a1.75 1.75 0 000 3.5h1.5a1.75 1.75 0 010 3.5H9.5"/>',
+    "siren": '<path d="M7 18v-6a5 5 0 0110 0v6"/><path d="M5 18h14v3H5z"/><path d="M12 2v2M4.5 5.5L6 7M19.5 5.5L18 7"/>',
+    "tag": '<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+    "user": '<circle cx="10" cy="8" r="4"/><path d="M3 21a7 7 0 0114 0"/><path d="M16 11l2 2 4-4"/>',
+    "heart": '<path d="M12 20s-8-4.5-8-10.5A4.5 4.5 0 0112 6.7a4.5 4.5 0 018 2.8C20 15.5 12 20 12 20z"/>',
+    "wrench": '<path d="M15 4.5a4.5 4.5 0 004.5 6.1L11 19a2.1 2.1 0 01-3-3l8.4-8.5A4.5 4.5 0 0115 4.5z"/>',
+    "trend": '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+    "up": '<path d="M12 20V5M6 11l6-6 6 6"/>',
+    "phone": '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/>',
+    "building": '<path d="M4 21V5l8-3v19M12 9h8v12M2 21h20M8 8v.01M8 12v.01M8 16v.01M16 13v.01M16 17v.01"/>',
+}
+def _cptags(it):
+    t = it.get("tags")
+    if not t: return ""
+    return '<ul class="cp-tags">' + "".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{CP_TAGI.get(k, "")}</svg>{_h.escape(v)}</li>' for k, v in t) + '</ul>'
 def _cpwhy(c):
     # why businesses choose Avoca: the PE page's coloured rows (careers.css .cr-values, segments.js) with the lede in the side column until a row is hovered
     w = c.get("whyRows")
     if not w: return ""
     arr = '<svg class="cr-arr" data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
-    rows = "".join(f'<li class="cr-vrow sg-row" data-tone="b{i % 4 + 1}"><button type="button" data-i="{i}" aria-pressed="false" aria-controls="sgSide"><span>{_h.escape(it["title"])}</span>{arr}</button><template><p>{_h.escape(it["text"])}</p></template><div class="sg-row-m"><p>{_h.escape(it["text"])}</p></div></li>' for i, it in enumerate(w["items"]))
+    rows = "".join(f'<li class="cr-vrow sg-row" data-tone="b{i % 4 + 1}"><button type="button" data-i="{i}" aria-pressed="false" aria-controls="sgSide"><span>{_h.escape(it["title"])}</span>{arr}</button><template><p>{_h.escape(it["text"])}</p>{_cptags(it)}</template><div class="sg-row-m"><p>{_h.escape(it["text"])}</p>{_cptags(it)}</div></li>' for i, it in enumerate(w["items"]))
     return f'''<section class="cr-values sg-pillars cp-pillars" aria-labelledby="cpWhyH"><div class="cms-wrap cp-pillars-in">
       <ul class="cr-vrows" role="list">{rows}</ul>
       <div class="cr-vside sg-side">
