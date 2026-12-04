@@ -9,6 +9,7 @@
 /* ---------- What partners get: the branded tab rows (segments.css .sg-pillars), then the numbers under one rule ---------- */
 .pt-page .pt-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
 .pt-results { padding-top: 0; } /* the numbers sit right under the tab rows */
+.pt-page .sg-logos { padding-bottom: 0; } /* the tab rows sit as far under the logos as the numbers sit under the rows */
 .pt-page .pt-nums em { line-height: 1.35; }
 
 /* ---------- Who we partner with: photo grid, three across ---------- */
