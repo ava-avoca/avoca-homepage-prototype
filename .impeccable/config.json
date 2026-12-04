@@ -98,6 +98,24 @@
         ],
         "createdAt": "2026-12-02T16:51:42.713Z",
         "reason": "false positive: the brand's one shadow is --shadow-hard (8px 8px 0 navy, zero blur; tokens.css), a hard offset, not a glow; the soft navy glows were removed"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "careers.html"
+        ],
+        "createdAt": "2026-12-03T15:06:54.455Z",
+        "reason": "user asked (2026-12-03) to reduce the hero lede's line spacing; 1.25 on a two-line 24px+ intro line, not body text"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "partners.html"
+        ],
+        "createdAt": "2026-12-03T21:00:56.198Z",
+        "reason": "Claude: FAQ rows use horizontal hairline rules (editorial list), not a boxed container; text flush-left to the rule is the intended VIS pattern, same as sg-cols/sg-num-list"
       }
     ]
   }

@@ -4,7 +4,7 @@
  *   <svg data-lt="arrow-right" data-lt-rot="-45"> -> rotated (an up-right arrow)
  * The Lottie keeps the svg's classes (e.g. .btn-ico) and its rendered box, so it lays out exactly like the static icon it replaces;
  * the static svg stays until the Lottie is ready (and if it can't load). Hover / focus on the parent link or button plays to the
- * halfway frame and holds there (the hover state); leaving plays the second half back to rest; quick in / out never jumps.
+ * halfway frame and holds there (the hover state); leaving snaps straight back to rest (frame 0).
  * Content rendered later calls window.LtIcons.mount(el). Needs lottie-web (lottie_light) on the page. */
 (() => {
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -30,13 +30,11 @@
       anim.addEventListener("DOMLoaded", () => { anim.goToAndStop(0, true); svg.replaceWith(box); });
       const host = svg.closest("a, button");
       if (!host || RM) return;
-      const MID = Math.round((anim.totalFrames - 1) / 2), END = anim.totalFrames - 1;
-      const at = () => anim.firstFrame + anim.currentFrame;
+      const MID = Math.round((anim.totalFrames - 1) / 2);
       let over = false;
-      // re-entering mid-animation heads to the hover state from where it is (backwards if already past it); from rest otherwise
-      const enter = () => { if (host.disabled || over) return; over = true; const f = Math.round(at()); anim.playSegments(f > 0 && f < END && f !== MID ? [f, MID] : [0, MID], true); };
-      // leaving before the hover state is reached carries on forward through it and out
-      const leave = () => { if (!over) return; over = false; const f = Math.round(at()); if (f > 0) anim.playSegments([Math.min(f, END), END], true); };
+      const enter = () => { if (host.disabled || over) return; over = true; anim.playSegments([0, MID], true); };
+      // leaving snaps back to rest, no return animation
+      const leave = () => { if (!over) return; over = false; anim.stop(); anim.goToAndStop(0, true); };
       host.addEventListener("pointerenter", enter); host.addEventListener("pointerleave", leave);
       host.addEventListener("focus", enter); host.addEventListener("blur", leave);
     }).catch(() => { delete svg.dataset.ltDone; });

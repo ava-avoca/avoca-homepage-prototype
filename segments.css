@@ -1,0 +1,253 @@
+/* Segment pages (Private Equity, Mid-sized, Enterprise): the about page's system (careers.css) carries the type, colours,
+   rows and quote card; this file only adds what these pages need. Structure after ramp.com/pe-partnerships. */
+.sg-page { --muted: #4d566b; --blue-ink: #005fae; }
+.sg-page h2, .sg-page h3 { text-wrap: balance; }
+
+/* ---------- Hero: display title over the first eight columns, lede + CTAs in the last four; a band of seven photos
+   underneath in the about page's strip format, with its parallax (careers.js) ---------- */
+.sg-hero-in { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--pad); align-items: end;
+  padding: 72px var(--nav-r, var(--pad)) clamp(96px, 9vw, 160px) var(--nav-l, var(--pad)); }
+.sg-seg { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 28px; margin-bottom: clamp(64px, 7vw, 120px); }
+.sg-seg a { padding-bottom: 6px; font: 600 .9375rem/1 var(--sans); color: color-mix(in srgb, var(--ink) 60%, transparent); text-decoration: none;
+  border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+.sg-seg a:hover { color: var(--ink); }
+.sg-seg a[aria-current] { color: var(--ink); border-color: var(--blue); }
+.sg-seg a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.sg-page .sg-title { grid-column: 1 / span 8; white-space: normal; font-size: clamp(3.5rem, 6.2vw, 7.5rem); line-height: 1.02; text-wrap: balance; }
+.sg-title .sg-hi { color: var(--blue); }
+@media (min-width: 1024px) { .sg-page .sg-title:has(br) { white-space: nowrap; font-size: clamp(3rem, 4.7vw, 5.75rem); text-wrap: initial; } }
+.sg-lede { grid-column: 9 / -1; }
+.sg-lede p { max-width: 32ch; font-size: clamp(1.0625rem, 1.3vw, 1.375rem); line-height: 1.35; }
+.sg-lede p b { font-weight: 600; color: var(--blue-ink); }
+.sg-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.sg-hero .cr-strip.sg-strip { height: 58vw; }
+
+/* ---------- Customers: the backers block, with skeleton cells for logos still to come ---------- */
+.sg-logos .cr-backers-head p { margin-bottom: 0; }
+.sg-page .sg-logos { padding-top: 40px; }
+.sg-logos .cr-logos[data-n="6"] { grid-template-columns: repeat(3, 1fr); }
+.sg-logos .cr-logos li:last-child:nth-child(4n + 3) { grid-column: span 2; }
+.sg-logo-skel { display: block; width: 46%; height: 26px; }
+.sg-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+.sg-badges li { padding: 8px 12px; font: 600 .875rem/1 var(--sans); border: 1px solid var(--ink); }
+
+/* ---------- Shared section rhythm ---------- */
+.sg-sec { padding: 120px 0; }
+.sg-page .sg-h2 { max-width: 20ch; margin: 0 0 56px; font: 500 clamp(2rem, 2.8vw, 3rem)/1.1 var(--sans); letter-spacing: -.03em; color: var(--ink); }
+.sg-num { display: block; margin-bottom: 20px; font: 600 1rem/1 var(--sans); color: var(--blue-ink); }
+
+/* problem: three numbered columns under a navy rule */
+.sg-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 4vw; margin: 0; padding: 0; list-style: none; }
+.sg-cols li { padding-top: 28px; border-top: 1px solid var(--ink); }
+.sg-cols h3 { margin: 0 0 14px; font: 600 1.5rem/1.2 var(--sans); letter-spacing: -.01em; color: var(--ink); }
+.sg-cols p { margin: 0; max-width: 36ch; font: 500 1.125rem/1.5 var(--sans); }
+
+/* ---------- What Avoca does: the values rows; the side column carries the open row's copy and proof ---------- */
+.sg-pillars { border-top: 0; }
+.sg-row button span { max-width: 22ch; }
+.sg-row-m { display: none; }
+.sg-side h2 { max-width: 26ch; font-size: clamp(1.5rem, 1.8vw, 1.75rem) !important; line-height: 1.12 !important; }
+.sg-side-out h3 { margin: 0 0 12px; font: 600 1.25rem/1.3 var(--sans); color: var(--blue-ink); }
+.sg-side-out > p { margin: 0; max-width: 36ch; font: 500 clamp(1.125rem, 1.4vw, 1.375rem)/1.45 var(--sans); color: var(--ink); text-wrap: pretty; }
+.sg-page .sg-pf { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--ink); }
+.sg-page .sg-pf-big { margin: 0 0 12px; font: 500 clamp(3rem, 5vw, 5rem)/1 var(--sans); letter-spacing: -.04em; color: var(--blue); white-space: nowrap; }
+.sg-page .sg-pf-label { margin: 0; max-width: 30ch; font: 600 1.125rem/1.35 var(--sans); color: var(--ink); }
+.sg-page .sg-pf blockquote { margin: 20px 0 0; max-width: 34ch; font: 500 1.25rem/1.4 var(--sans); color: var(--ink); text-wrap: pretty; }
+.sg-page .sg-page .sg-pf blockquote:first-child { margin-top: 0; }
+.sg-page .sg-pf blockquote::before { content: "\201C"; } .sg-pf blockquote::after { content: "\201D"; }
+.sg-page .sg-pf-by { margin: 16px 0 0; font: 500 .9375rem/1.4 var(--sans); color: var(--muted); }
+.sg-page .sg-pf-note { margin: 4px 0 0; font: 500 .875rem/1.4 var(--sans); color: var(--muted); }
+.sg-page .sg-pf-skel { aspect-ratio: 16 / 10; }
+.sg-page .sg-pf-logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 0; padding: 0; list-style: none;
+  background: rgba(13, 32, 79, .15); border: 1px solid rgba(13, 32, 79, .15); }
+.sg-page .sg-pf-logos li { display: grid; place-items: center; height: 88px; background: var(--cream-2, #f8f6f2); }
+.sg-page .sg-pf-logos img { max-width: 62%; max-height: 30px; }
+
+/* ---------- Numbers: four big display figures under navy rules ---------- */
+.sg-nums { padding-top: 40px; }
+.sg-num-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--pad); margin: 0; padding: 0; list-style: none; }
+.sg-num-list li { display: grid; align-content: start; gap: 12px; padding-top: 20px; border-top: 1px solid var(--ink); }
+.sg-num-list b { font: 500 clamp(2.75rem, 4.4vw, 4.75rem)/1 var(--sans); letter-spacing: -.04em; color: var(--blue); white-space: nowrap; }
+.sg-num-list span { max-width: 24ch; font: 600 1.0625rem/1.35 var(--sans); color: var(--ink); }
+.sg-num-list em { font: 500 .875rem/1 var(--sans); font-style: normal; color: var(--muted); }
+
+/* ---------- Featured story: the team film block, with a customer photo per quote ---------- */
+.sg-story { margin: 0; }
+.sg-st-bgs { position: absolute; inset: 0; }
+.sg-st-bg { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+.sg-st-bg.is-on { opacity: 1; }
+.sg-st-bg img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.88) contrast(1.04); }
+.sg-st-bg.cr-skel { background: #1a2440; }
+.sg-story::before { content: ""; position: absolute; inset: 0 0 auto; z-index: 1; height: 60%; background: linear-gradient(#000, transparent); opacity: .55; pointer-events: none; }
+.sg-st-title { position: absolute; z-index: 2; top: 64px; left: var(--nav-l, var(--pad)); right: var(--nav-r, var(--pad)); max-width: 14ch; margin: 0;
+  font: 500 clamp(2rem, 2.8vw, 3rem)/1.1 var(--sans); letter-spacing: -.03em; color: #fff; }
+.sg-quote { left: auto; right: calc(var(--nav-r, var(--pad)) + 8px); width: min(32rem, calc(100% - 2 * var(--pad) - 8px)); }
+.sg-story { min-height: min(92svh, 860px); }
+.sg-q-name { margin: 0 0 14px; font: 500 1.125rem/1.2 var(--sans); color: var(--ink); }
+.sg-q-stat { margin: 0 0 16px; padding-bottom: 16px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); font: 600 1rem/1.35 var(--sans); color: var(--ink); }
+.sg-q-stat b { display: block; margin-bottom: 6px; font: 500 2.5rem/1 var(--sans); letter-spacing: -.04em; color: var(--blue); }
+.sg-quote blockquote::before { content: "\201C"; } .sg-quote blockquote::after { content: "\201D"; }
+.sg-quote figcaption { font: 500 .875rem/1.35 var(--sans); color: var(--muted); }
+.sg-q-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font: 600 .9375rem/1 var(--sans); color: var(--blue-ink); text-decoration: none; }
+.sg-q-link .cr-arr, .sg-xlink .cr-arr, .sg-close-alt .cr-arr { width: 16px; height: 16px; }
+.sg-q-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Rollout: numbered rows (as the open roles list) ---------- */
+.sg-rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.sg-rows li { display: grid; grid-template-columns: 6rem minmax(0, 1fr) minmax(0, 1.3fr); column-gap: var(--pad); align-items: baseline;
+  padding: 28px 0; border-bottom: 1px solid rgba(13, 32, 79, .15); }
+.sg-rows .sg-num { margin: 0; }
+.sg-rows h3 { margin: 0; font: 600 1.5rem/1.25 var(--sans); letter-spacing: -.01em; }
+.sg-rows p { margin: 0; max-width: 46ch; font: 500 1.125rem/1.5 var(--sans); }
+.sg-roll-note { max-width: 46ch; margin: 40px 0 0 calc(6rem + var(--pad)); font: 500 1.25rem/1.45 var(--sans); color: var(--ink); }
+
+/* ---------- Under the hood: heading left, list right (as the backers block) ---------- */
+.sg-hood { border-top: 1px solid var(--ink); }
+.sg-hood-in { display: grid; grid-template-columns: minmax(16rem, 1fr) 2.6fr; column-gap: 6vw; align-items: start; }
+.sg-hood-head h2 { margin: 0 0 16px; font: 600 1.5rem/1.3 var(--sans); color: var(--ink); }
+.sg-hood-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.sg-hood-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); column-gap: var(--pad); align-items: baseline; padding: 22px 0; border-bottom: 1px solid rgba(13, 32, 79, .15); }
+.sg-hood-list h3 { margin: 0; font: 600 1.125rem/1.3 var(--sans); }
+.sg-hood-list p { margin: 0; font: 500 1rem/1.45 var(--sans); color: var(--muted); }
+.sg-xlink { display: inline-flex; align-items: center; gap: 8px; font: 600 1rem/1.3 var(--sans); color: var(--blue-ink); text-decoration: none; }
+.sg-xlink:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- FAQ: rows with the nav's +/– ---------- */
+.sg-faq { padding-top: 40px; }
+.sg-faq-list { border-top: 1px solid var(--ink); }
+.sg-faq-i { border-bottom: 1px solid rgba(13, 32, 79, .15); }
+.sg-faq-i summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; list-style: none; cursor: pointer;
+  font: 600 1.25rem/1.3 var(--sans); color: var(--ink); transition: color .25s ease, padding .35s cubic-bezier(.2, .7, .2, 1); }
+.sg-faq-i summary::-webkit-details-marker { display: none; }
+.sg-faq-i summary:hover { color: var(--blue-ink); padding-left: 12px; }
+.sg-faq-i summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.sg-ind { position: relative; width: 12px; height: 12px; flex: none; }
+.sg-ind::before, .sg-ind::after { content: ""; position: absolute; left: 0; top: 50%; width: 12px; height: 1.5px; margin-top: -.75px; background: currentColor; }
+.sg-ind::after { transform: rotate(90deg); transition: transform .3s; }
+.sg-faq-i[open] .sg-ind::after { transform: rotate(180deg); }
+.sg-faq-i p { margin: 0; padding: 0 0 28px; max-width: 52ch; font: 500 1.125rem/1.55 var(--sans); color: var(--ink); }
+
+/* ---------- Closing CTA: the shared Book a Demo block with this page's title ---------- */
+.sg-body .cta { scroll-margin-top: 72px; }
+.sg-body .cta .sg-close-body { max-width: 34rem; margin: -8px auto 28px; font: 500 1.125rem/1.45 var(--sans); text-align: center; }
+.sg-body .cta .sg-close-alt { margin: 0 0 20px; text-align: center; }
+.sg-body .cta .sg-close-alt a { display: inline-flex; align-items: center; gap: 8px; font: 600 1rem/1 var(--sans); color: inherit; }
+
+/* type: the all-caps display face is for the H1 only; every other heading, row and figure is Instrument Sans Medium
+   (the !important beats careers.css's display rows and the site-wide "main h2, h3 600 !important") */
+.sg-page .sg-title { font-weight: 400 !important; font-synthesis: none; }
+.sg-page :is(h2, h3) { font-weight: 500 !important; }
+.sg-page .sg-row button { font-weight: 400 !important; font-synthesis: none; } /* display caps, as on the about page */
+
+/* ---------- Mobile ---------- */
+@media (max-width: 1023px) {
+  .sg-hero-in { grid-template-columns: 1fr; row-gap: 32px; padding: 40px var(--pad) 48px; }
+  .sg-seg { margin-bottom: 8px; }
+  .sg-page .sg-title, .sg-lede { grid-column: 1 / -1; }
+  .sg-page .sg-title { font-size: 12.4vw; }
+  .sg-hero .cr-strip.sg-strip { height: 108vw; }
+  .sg-sec { padding: 72px 0; }
+  .sg-page .sg-h2 { font-size: 1.875rem; margin-bottom: 36px; }
+  .sg-cols { grid-template-columns: 1fr; row-gap: 40px; }
+  .sg-pillars .sg-side { min-height: 0; }
+  .sg-pillars .sg-side-out { display: none; }
+  .sg-side h2 { margin: 0; }
+  .sg-row-m { display: block; padding: 0 20px 24px; font: 500 1.0625rem/1.45 var(--sans); }
+  .sg-row-m > p { margin: 0; }
+  .sg-row:not(.is-open) .sg-row-m { display: none; }
+  .sg-row-m .sg-pf { border-color: currentColor; }
+  .sg-row-m :is(.sg-pf-big, .sg-pf-label, blockquote, .sg-pf-by, .sg-pf-note) { color: inherit; }
+  .sg-row-m .sg-pf-big { font-size: 3rem; }
+  .sg-num-list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+  .sg-num-list b { font-size: 2.5rem; }
+  .sg-story { min-height: 720px; }
+  .sg-st-title { top: 40px; font-size: 2rem; }
+  .sg-rows li { grid-template-columns: 3rem minmax(0, 1fr); row-gap: 8px; }
+  .sg-rows p { grid-column: 2; }
+  .sg-roll-note { margin-left: 0; }
+  .sg-hood-in { grid-template-columns: 1fr; row-gap: 24px; }
+  .sg-hood-list li { grid-template-columns: 1fr; row-gap: 6px; }
+  .sg-quote { right: calc(var(--pad) + 8px); left: var(--pad); width: auto; }
+}
+
+/* ---------- Hero spot: one strip photo (the featured customer) opens a stat card on hover or focus ---------- */
+.sg-spot-ph { z-index: 3; }
+.sg-spot { position: absolute; inset: 0; display: block; color: var(--ink); text-decoration: none; }
+.sg-spot-dot { position: absolute; left: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; background: #fff; border: 1px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--blue); font: 600 .875rem/1 var(--sans); color: var(--ink); transition: opacity .2s; }
+.sg-spot-dot i { font-style: normal; font-weight: 500; color: var(--blue-ink); }
+.sg-spot-card { position: absolute; left: 20px; bottom: 20px; width: min(340px, calc(100% - 40px)); padding: 24px 24px 20px; background: #fff; border: 1px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--blue); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .25s, transform .35s cubic-bezier(.2, .7, .2, 1); }
+.sg-spot-card img { display: block; height: 30px; width: auto; margin-bottom: 18px; filter: none; object-fit: contain; }
+.sg-spot-card ul { margin: 0; padding: 0; list-style: none; }
+.sg-spot-card li { display: grid; grid-template-columns: 8rem 1fr; gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
+.sg-spot-card b { font: 500 1.625rem/1 var(--sans); letter-spacing: -.03em; color: var(--blue-ink); }
+.sg-spot-card li span { font: 500 .9375rem/1.3 var(--sans); }
+.sg-spot-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font: 600 .9375rem/1 var(--sans); color: var(--blue-ink); }
+.sg-spot-link .cr-arr { width: 16px; height: 16px; }
+.sg-spot:is(:hover, :focus-visible) .sg-spot-card { opacity: 1; transform: none; }
+.sg-spot:is(:hover, :focus-visible) .sg-spot-dot { opacity: 0; }
+.sg-spot:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .sg-spot-card { transition: opacity .2s; transform: none; } }
+@media (hover: none), (max-width: 1023px) { .sg-spot-card, .sg-spot-dot { display: none; } }
+.sg-spot-ph .cr-ph-in { position: relative; }
+
+/* ---------- Problem -> solution field: small dots across the full page width drift down with a light parallax as the
+   section scrolls by (segments.js); above the line they are grey problems, below it coloured solutions ---------- */
+.sg-flow { position: relative; height: max(110svh, 980px); overflow: hidden; }
+.sg-flow-dots { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.sg-fl { position: absolute; display: flex; align-items: flex-start; gap: 10px; will-change: transform; }
+.sg-fl-sq { flex: none; width: var(--sq, 10px); height: var(--sq, 10px); margin-top: .3em; background: #d1cbc0; transition: background-color .4s; }
+.sg-fl-t { position: relative; display: grid; width: 10.5vw; min-width: 120px; font: 500 .8125rem/1.3 var(--sans); }
+.sg-fl-t > span { grid-area: 1 / 1; transition: opacity .4s; }
+.sg-fl-p { color: var(--muted); }
+.sg-fl-s { color: var(--ink); opacity: 0; }
+.sg-fl.is-sol .sg-fl-p { opacity: 0; }
+.sg-fl.is-sol .sg-fl-s { opacity: 1; }
+.sg-fl.is-sol[data-tone="navy"] .sg-fl-sq { background: var(--navy); }
+.sg-fl.is-sol[data-tone="blue"] .sg-fl-sq { background: var(--blue); }
+.sg-fl.is-sol[data-tone="sky"] .sg-fl-sq { background: #5b9bea; }
+.sg-fl.is-sol[data-tone="orange"] .sg-fl-sq { background: #f35920; }
+.sg-fl.is-sol[data-tone="amber"] .sg-fl-sq { background: #f59e0b; }
+.sg-fl-amb .sg-fl-sq { margin: 0; background: #ddd7cd; }
+.sg-flow-line { position: absolute; left: 0; right: 0; top: 44%; margin: 0; border: 0; border-top: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); }
+.sg-flow-head { position: absolute; left: 0; right: 0; bottom: 64px; padding: 0 var(--pad); text-align: center; }
+.sg-flow-head h2 { margin: 0 0 20px; font: 500 clamp(2rem, 2.8vw, 3rem)/1.1 var(--sans); letter-spacing: -.03em; color: var(--ink); }
+.sg-flow-head p { margin: 0 auto; max-width: 48ch; font: 500 clamp(1.0625rem, 1.3vw, 1.375rem)/1.4 var(--sans); color: var(--ink); }
+.sg-side-out > p.sg-side-sub { max-width: 40ch; }
+@media (max-width: 1023px) {
+  .sg-flow { height: max(130svh, 900px); }
+  .sg-fl-t { width: 40vw; min-width: 0; }
+  .sg-fl[data-mh] { display: none; }
+  .sg-flow-head { bottom: 48px; }
+}
+
+
+/* ---------- Logos: a slow carousel in the right column, two copies of the run looping, faded at both edges ---------- */
+.sg-logos .sg-marq { position: relative; min-width: 0; align-self: center; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
+.sg-marq-track { display: flex; width: max-content; animation: sgMarq 40s linear infinite; }
+.sg-marq:hover .sg-marq-track { animation-play-state: paused; }
+.sg-marq-run { display: flex; align-items: center; gap: 80px; margin: 0; padding: 0 80px 0 0; list-style: none; }
+.sg-marq-run li { flex: none; display: flex; align-items: center; height: 72px; }
+.sg-marq-run img { display: block; height: 40px; width: auto; max-width: 150px; object-fit: contain; }
+.sg-marq-run .sg-logo-skel { display: block; width: 120px; height: 24px; }
+@keyframes sgMarq { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .sg-marq-track { animation: none; } }
+@media (max-width: 1023px) { .sg-logos .sg-marq { margin-top: 8px; } .sg-marq-run { gap: 48px; padding-right: 48px; } .sg-marq-run img { height: 32px; } }
+
+/* Logo carousel: header centred, stacked above the marquee */
+.sg-logos .cr-backers-in:has(.sg-marq) { display: block; padding-top: 0; border-top: 0; }
+.sg-logos .cr-backers-in:has(.sg-marq) .cr-backers-head { max-width: 40ch; margin: 0 auto 40px; text-align: center; }
+.sg-logos .cr-backers-in:has(.sg-marq) .cr-backers-head p { margin-inline: auto; }
+/* problems that never make it over the line */
+.sg-fl-stuck .sg-fl-t { opacity: .75; }
+/* logo carousel: no title, just the credibility line, pulled up into the empty space under the hero photos and
+   revealed by a gradient wipe as it scrolls in (--rv 0..1, segments.js) */
+.sg-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sg-page .sg-logos:has(.sg-cred) { position: relative; z-index: 2; margin-top: -14vw; }
+.sg-logos .cr-backers-head p.sg-cred { max-width: 26ch; margin: 0 auto; font: 500 clamp(1.75rem, 2.6vw, 2.75rem)/1.2 var(--sans); letter-spacing: -.02em; color: var(--ink); text-wrap: balance;
+  --rv: 0; -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--rv) * 140% - 40%), transparent calc(var(--rv) * 140%));
+  mask-image: linear-gradient(100deg, #000 calc(var(--rv) * 140% - 40%), transparent calc(var(--rv) * 140%)); }
+@media (max-width: 1023px) { .sg-page .sg-logos:has(.sg-cred) { margin-top: 0; } }
+.sg-logos .cr-backers-in:has(.sg-cred) .cr-backers-head { margin-bottom: 64px; }
