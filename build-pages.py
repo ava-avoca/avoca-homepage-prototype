@@ -427,6 +427,19 @@ def _cp_houses(counts=(1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7, 
             y = H - (k + 1) * (B + R + G) + G
             out.append(f'<path class="hs-{tone}" d="M{x} {y + R}L{x + W / 2} {y}L{x + W} {y + R}V{y + R + B}H{x}Z"/>')
     return f'<svg viewBox="0 0 {len(counts) * (W + C) - C} {H}" preserveAspectRatio="xMidYMax meet">{"".join(out)}</svg>'
+def _cpqs(c):
+    # navy band: "Questions to ask any AI partner" as four boxes (question, proof, Avoca's answer); falls back to the customer bento
+    q = c.get("questions")
+    if not q: return '<h2 class="cp-band-h" id="cpBandH">The AI partner for 1,000+ businesses <span>of every size and trade.</span></h2>\n        <div class="cp-bento cp-bx">' + CP_BX + '</div>'
+    e = _h.escape
+    def box(it):
+        out = f'<h3>{e(it["q"])}</h3><div class="cp-qa-proof">'
+        if it.get("quote"): out += f'<blockquote><p>“{e(it["quote"])}”</p><cite>{e(it["by"])}</cite></blockquote>'
+        if it.get("big"): out += f'<p class="cp-qa-big"><b>{e(it["big"])}</b><span>{e(it["bigLabel"])}</span></p>'
+        if it.get("rows"): out += '<dl>' + "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in it["rows"]) + '</dl>'
+        if it.get("note"): out += f'<p class="cp-qa-note">{e(it["note"])}</p>'
+        return f'<article class="cp-qa">{out}</div><p class="cp-qa-ans">{e(it["answer"])}</p></article>'
+    return f'<h2 class="cp-band-h" id="cpBandH">{e(q["title"])}</h2>\n        <div class="cp-qas">{"".join(box(it) for it in q["items"])}</div>'
 def _cpwhy(c):
     # why businesses choose Avoca: the PE page's coloured rows (careers.css .cr-values, segments.js) with the lede in the side column until a row is hovered
     w = c.get("whyRows")
@@ -597,8 +610,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
     </section>
     <section class="cp-band" aria-labelledby="cpBandH">
       <div class="cms-wrap">
-        <h2 class="cp-band-h" id="cpBandH">The AI partner for 1,000+ businesses <span>of every size and trade.</span></h2>
-        <div class="cp-bento cp-bx">{CP_BX}</div>
+        {_cpqs(c)}
         <div class="cp-band-platform"><h2 class="cp-h2">{_h.escape(c['platform']['title'])}</h2>
         <div class="cp-cards">{"".join(f'<a class="cp-card" href="{x["href"]}"><b>{_h.escape(x["title"])}</b><span>{_h.escape(x["body"])}</span>{ARW}</a>' for x in c['platform']['cards'])}</div></div>
       <div class="cp-faq-in cp-band-faq">

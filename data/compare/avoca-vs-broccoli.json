@@ -326,5 +326,61 @@
    "q": "How does pricing compare?",
    "a": "TBC: Avoca pricing line. Broccoli doesn't publish pricing."
   }
- ]
+ ],
+ "questions": {
+  "title": "Questions to ask any AI partner",
+  "items": [
+   {
+    "q": "Will the AI follow my rules?",
+    "quote": "I don’t know why my Broccoli AI agent booked this as an emergency call.",
+    "by": "HVAC operator using Broccoli",
+    "answer": "Avoca asks about the job before it books."
+   },
+   {
+    "q": "Will my booking rate go up?",
+    "big": "74% → 93%",
+    "bigLabel": "HVAC calls, one company that left Broccoli",
+    "rows": [
+     [
+      "Plumbing and water calls",
+      "76% → 87%"
+     ]
+    ],
+    "note": "Booked jobs ÷ bookable calls.",
+    "answer": "Typical switchers saw booking rates rise 3.5 points."
+   },
+   {
+    "q": "Do the numbers match ServiceTitan?",
+    "big": "99.8%",
+    "bigLabel": "of jobs Avoca’s AI booked also show in ServiceTitan",
+    "rows": [
+     [
+      "Broccoli vs ServiceTitan, one operator",
+      "17 points off"
+     ]
+    ],
+    "answer": "Avoca operators can trust what they see."
+   },
+   {
+    "q": "Will I get real support?",
+    "quote": "We never talk to anybody at Broccoli. It’s always through messaging.",
+    "by": "Plumbing company operator using Broccoli",
+    "rows": [
+     [
+      "Implementation manager",
+      "Through go-live"
+     ],
+     [
+      "Customer success manager",
+      "After go-live"
+     ],
+     [
+      "Engineers",
+      "After go-live"
+     ]
+    ],
+    "answer": "Avoca gives you a dedicated team."
+   }
+  ]
+ }
 }
