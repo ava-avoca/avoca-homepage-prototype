@@ -892,3 +892,11 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-qsec .cp-qa-quotes .cp-qa-proof { gap: 48px; }
 .cp-qsec .cp-qa-quotes blockquote { padding: 4px 0 4px 24px; }
 .cp-qsec .cp-qa-quotes blockquote p { margin-bottom: 16px; font-size: 1.125rem; line-height: 1.5; }
+/* booking-rate box on navy: the gains, Avoca's bars and rates in pop blue; Broccoli's bars muted; white verdict strip stays */
+.cp-qsec .cp-qa.cp-qa-bars { background: var(--navy); border-color: var(--navy); }
+.cp-qa-bars .cp-qa-delta, .cp-qa-bars .cp-qa-bar.is-us em { color: var(--ombre-1); }
+.cp-qa-bars .cp-qa-hb { background: color-mix(in srgb, var(--cream) 10%, var(--navy)); }
+.cp-qa-bars .cp-qa-bar.is-us .cp-qa-hb i { background: var(--ombre-1); }
+.cp-qa-bars .cp-qa-bar.is-them .cp-qa-hb i { background: color-mix(in srgb, var(--cream) 35%, var(--navy)); }
+.cp-qa-bars .cp-qa-sub, .cp-qsec .cp-qa-bars .cp-qa-note, .cp-qa-bars .cp-qa-bar.is-them em, .cp-qa-bars .cp-qa-bar.is-them span { color: color-mix(in srgb, var(--cream) 65%, var(--navy)); }
+.cp-qsec .cp-qa-bars .cp-qa-verdict { border-top-color: var(--navy); }
