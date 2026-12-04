@@ -875,3 +875,20 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-qsec .cp-qa-bars .cp-qa-verdict .is-them, .cp-qsec .cp-qa-bars:hover .cp-qa-verdict .is-them { color: #4d566b; }
 .cp-qsec .cp-qa-bars .cp-qa-verdict .is-us, .cp-qsec .cp-qa-bars:hover .cp-qa-verdict .is-us { color: var(--navy); }
 .cp-qsec .cp-qa-bars .cp-qa-verdict .is-us svg, .cp-qsec .cp-qa-bars .cp-qa-link, .cp-qsec .cp-qa-bars:hover .cp-qa-verdict .is-us svg, .cp-qsec .cp-qa-bars:hover .cp-qa-link { color: var(--blue); }
+/* ServiceTitan match as squares: Avoca's 500 with one miss, Broccoli's 100 with 17 off; the number sits under it, smaller */
+.cp-vs-grid { display: grid; gap: 2px; margin: 14px 0 6px; }
+.cp-vs-grid[data-n="500"] { grid-template-columns: repeat(25, 1fr); }
+.cp-vs-grid[data-n="100"] { grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.cp-vs-grid i { aspect-ratio: 1; background: var(--navy); }
+.cp-vs-grid i.off { background: none; box-shadow: inset 0 0 0 1.5px var(--blue); }
+.cp-qa-vs-c.is-us .cp-vs-grid i { background: var(--cream); }
+.cp-qa-vs-c.is-us .cp-vs-grid i.off { background: var(--navy); box-shadow: none; }
+.cp-vs-key { font: 500 .75rem/1.3 var(--font-sans); color: #4d566b; }
+.cp-qa-vs-c.is-us .cp-vs-key { color: color-mix(in srgb, var(--cream) 80%, var(--blue)); }
+.cp-vs-num { display: flex; align-items: baseline; gap: 8px; margin-top: 14px; }
+.cp-qa-vs-c .cp-vs-num b { font-size: clamp(1.75rem, 2.2vw, 2.25rem); }
+/* quotes box: more air between the heading, each quote and its source */
+.cp-qsec .cp-qa-quotes { gap: 48px; }
+.cp-qsec .cp-qa-quotes .cp-qa-proof { gap: 48px; }
+.cp-qsec .cp-qa-quotes blockquote { padding: 4px 0 4px 24px; }
+.cp-qsec .cp-qa-quotes blockquote p { margin-bottom: 16px; font-size: 1.125rem; line-height: 1.5; }

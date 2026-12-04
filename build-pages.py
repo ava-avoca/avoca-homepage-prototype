@@ -497,7 +497,12 @@ def _cpqs(c):
                 out += f'<div class="cp-qa-bars"><div class="cp-qa-bh"><b>{e(lab)}</b><span class="cp-qa-delta"><strong>{e(dl.split(" ", 1)[0])}</strong> {e(dl.split(" ", 1)[1] if " " in dl else "")}</span></div><div class="cp-qa-bar is-them"><span>On Broccoli</span><div class="cp-qa-hb" role="img" aria-label="{a}%"><i style="width:{a}%"></i></div><em>{a}%</em></div><div class="cp-qa-bar is-us"><span>On Avoca</span><div class="cp-qa-hb" role="img" aria-label="{b}%"><i style="width:{b}%"></i></div><em>{b}%</em></div></div>'
             return out + f'<p class="cp-qa-note">{e(it["note"])}</p>'
         if k == "versus":
-            return '<div class="cp-qa-vs">' + "".join(f'<div class="cp-qa-vs-c{" is-us" if i == 0 else ""}"><span class="cp-qa-who">{e(w)}</span><b>{e(n)}</b><span class="cp-qa-unit">{e(u)}</span><p>{e(t)}</p></div>' for i, (w, n, u, t) in enumerate(it["versus"])) + '</div>'
+            def grid(n, u):
+                # the stat as squares: a % match on 500 squares (one = 0.2%), points off on 100 (one = a point); the misses are hollow
+                v = float(n.rstrip("%"))
+                cells, off, key = (500, round((100 - v) * 5), "1 square = 0.2% of jobs") if n.endswith("%") else (100, round(v), "1 square = 1 point")
+                return f'<div class="cp-vs-grid" data-n="{cells}" role="img" aria-label="{e(n)} {e(u)}">' + "".join(f'<i{" class=off" if k >= cells - off else ""}></i>' for k in range(cells)) + f'</div><span class="cp-vs-key">{key}</span>'
+            return '<div class="cp-qa-vs">' + "".join(f'<div class="cp-qa-vs-c{" is-us" if i == 0 else ""}"><span class="cp-qa-who">{e(w)}</span>{grid(n, u)}<div class="cp-vs-num"><b>{e(n)}</b><span class="cp-qa-unit">{e(u)}</span></div><p>{e(t)}</p></div>' for i, (w, n, u, t) in enumerate(it["versus"])) + '</div>'
         if k == "team":
             return quotes(it) + '<dl>' + "".join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in it["rows"]) + '</dl>'
         return ""
