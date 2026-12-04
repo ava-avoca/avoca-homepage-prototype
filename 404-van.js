@@ -240,7 +240,7 @@
   function update(dt) {
     const f = dt / (1000 / 60);
     S.ms += dt;
-    if (S.mode === "intro" && S.ms > INTRO.end) S.mode = "idle";
+    if (S.mode === "intro" && introT() > INTRO.end) { S.mode = "idle"; introDone = true; }
     if (S.mode !== "run") return;
     if (BOT) autopilot();
     updateVan(f);
@@ -338,26 +338,27 @@
     setTimeout(() => { if (S.mode === "over") overEl.hidden = false; }, 700);
   }
 
-  // ---------- intro: a big pixel 404 drops onto the road block by block, holds, then bursts as the van and the road gear roll in
-  const INTRO = { hold: 1300, end: 2100 }, IK = 9;
-  let blocks = [];
+  // ---------- the 404: big pixel blocks drop onto the road one by one, hold, then fade back and stay behind the game
+  //      while the van and the road gear roll in (it stands in for the 404 in the headline)
+  const INTRO = { hold: 1300, end: 2100 }, IK = 10, FADED = .3;
+  let blocks = [], t0 = performance.now(), introDone = REDUCE;
+  const introT = () => introDone ? Infinity : performance.now() - t0;
   function buildIntro() {
     const x0 = Math.round((W - textW("404", IK)) / 2), y0 = GROUND - 5 * IK;
     blocks = []; let cx = 0;
     for (const ch of "404") {
-      FONT[ch].forEach((r, j) => [...r].forEach((b, i) => { if (b === "1") blocks.push({ x: x0 + (cx + i) * IK, y: y0 + j * IK, d: (cx + i) * 30 + (4 - j) * 22 + Math.random() * 90,
-        vx: (Math.random() - .35) * 5, vy: -2 - Math.random() * 4 }); }));
+      FONT[ch].forEach((r, j) => [...r].forEach((b, i) => { if (b === "1") blocks.push({ x: x0 + (cx + i) * IK, y: y0 + j * IK, d: (cx + i) * 30 + (4 - j) * 22 + Math.random() * 90 }); }));
       cx += FONT[ch][0].length + 1;
     }
   }
   const easeOut = t => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
-  function renderIntro(ink) {
-    const t = S.ms;
+  function render404(ink) {
+    const t = introT(), a = S.mode === "over" ? .1 : t < INTRO.hold ? 1 : 1 - (1 - FADED) * easeOut((t - INTRO.hold) / (INTRO.end - INTRO.hold)); // fainter under FLAT TIRE
+    ctx.fillStyle = ink; ctx.globalAlpha = a;
     for (const b of blocks) {
-      let x = b.x, y = b.y, a = 1;
+      let y = b.y;
       if (t < INTRO.hold) { const p = (t - b.d) / 380; if (p <= 0) continue; y = b.y - 90 * (1 - easeOut(p)); }
-      else { const u = (t - INTRO.hold) / 16.67; x += b.vx * u; y += b.vy * u + .25 * u * u; a = Math.max(0, 1 - (t - INTRO.hold) / 650); }
-      ctx.globalAlpha = a; ctx.fillStyle = ink; ctx.fillRect(snap(x), snap(y), IK - 1, IK - 1);
+      ctx.fillRect(snap(b.x), snap(y), IK - 1, IK - 1);
     }
     ctx.globalAlpha = 1;
   }
@@ -372,12 +373,13 @@
     ctx.fillStyle = ink; ctx.globalAlpha = .45; // turbo streaks
     for (const l of S.lines) ctx.fillRect(snap(l.x), snap(l.y), l.w, 1);
     ctx.globalAlpha = 1;
+    render404(th === "D" ? C.navy : C.cream);
     // the road: a curb line, lane dashes and a little grit
     ctx.fillStyle = ink;
     ctx.fillRect(0, GROUND + 1, W, 1);
     for (let x = -S.gx; x < W; x += 30) ctx.fillRect(snap(x), GROUND + 7, 14, 1);
     for (let i = 0; i < 14; i++) { const x = ((i * 97 + 13) - S.gx * 1.0 % 600 + 1200) % 600; ctx.fillRect(snap(x), GROUND + 3 + (i % 3) * 3, 1 + (i % 2), 1); }
-    const intro = S.mode === "intro", rv = intro ? easeOut((S.ms - INTRO.hold) / (INTRO.end - INTRO.hold)) : 1;
+    const intro = S.mode === "intro", rv = intro ? easeOut((introT() - INTRO.hold) / (INTRO.end - INTRO.hold)) : 1;
     ctx.save(); ctx.translate(snap((1 - rv) * W * .6), 0); // intro: the gear slides in from the right
     for (const o of S.obs) {
       if (o.k === "beam") { ctx.fillStyle = ink; for (const cx of [o.x + 3, o.x + 32]) for (let y = 0; y < o.y; y += 3) ctx.fillRect(snap(cx), y, 1, 2); }
@@ -421,7 +423,7 @@
       ctx.fillStyle = C.warn; ctx.fillRect(v.x - 1, v.y + oy + 11, 2, 3); ctx.fillRect(v.x + 44, v.y + oy + 15, 2, 3); ctx.fillRect(v.x + 43, v.y + oy + 12, 2, 2);
     }
     ctx.restore();
-    if (intro) return renderIntro(th === "D" ? C.navy : C.cream);
+    if (intro) return;
     // counter: HI 00320  MI 00042, flashing at every 100 (hidden until the first drive)
     if (S.mode === "idle" && !hi) return;
     const k = 2, mi = "MI " + pad(S.score), hs = hi ? "HI " + pad(hi) + "  " : "";
@@ -446,7 +448,7 @@
   // ---------- input: Space / Up / tap starts and jumps, Down folds the ladder
   const onControl = () => { const a = document.activeElement; return a && a.closest && a.closest("a, button, input, textarea, select"); };
   function press() {
-    if (S.mode === "idle" || S.mode === "intro") { S.mode = "run"; S.ms = 0; body.classList.add("vr-playing"); startJump(); return; }
+    if (S.mode === "idle" || S.mode === "intro") { introDone = true; S.mode = "run"; S.ms = 0; body.classList.add("vr-playing"); startJump(); return; }
     if (S.mode === "run") return S.power === "out" ? fire() : startJump();
     if (S.mode === "over" && S.ms - S.crashMs > 700) { reset(); S.mode = "run"; body.classList.add("vr-playing"); }
   }
@@ -471,7 +473,7 @@
   // a list of the broken links people actually hit
   (window.dataLayer = window.dataLayer || []).push({ event: "not_found_view", path: location.pathname, referrer: document.referrer });
 
-  readColors(); size(); reset(); buildIntro(); if (!REDUCE) S.mode = "intro"; render();
+  readColors(); size(); reset(); buildIntro(); if (!REDUCE) { S.mode = "intro"; t0 = performance.now(); } render();
   addEventListener("resize", () => { size(); buildIntro(); render(); });
   if (!REDUCE) kick();
 })();
