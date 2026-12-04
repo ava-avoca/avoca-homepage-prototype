@@ -640,8 +640,8 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-chart figcaption { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); font: 500 .875rem/1.2 var(--font-sans); color: var(--muted); }
 .cp-chart figcaption .is-now { color: var(--blue); }
 .cp-hb-logos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 0 !important; background: none !important; }
-.cp-hb-k { grid-column: 1 / -1; display: flex; align-items: center; margin: 0; padding: 20px 24px; border: 1px solid var(--rule); background: var(--cream-2);
-  font: 600 1.0625rem/1.4 var(--font-sans); color: var(--navy); text-wrap: balance; }
+.cp-hb-k { grid-column: 1 / -1; display: flex; align-items: center; margin: 0; padding: 20px 24px; border: 1px solid var(--navy); background: var(--navy);
+  font: 600 1.0625rem/1.4 var(--font-sans); color: #fff; text-wrap: balance; }
 .cp-hb-logo { display: grid; place-items: center; min-height: 84px; padding: 16px 24px; border: 1px solid var(--rule); background: var(--cream-2); }
 .cp-hb-logo img { display: block; max-width: min(140px, 100%); max-height: 40px; width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: .65; }
 .cp-hb-logo img.is-light { filter: brightness(0); opacity: .45; } /* white-on-transparent marks: to flat dark grey so they read on cream */
