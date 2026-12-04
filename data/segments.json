@@ -143,8 +143,8 @@
         "title": "Front-office complexity compounds as service platforms scale",
         "items": [
           {
-            "title": "One playbook, every brand.",
-            "text": "Call flows, scripts and transfer rules carry from brand to brand. Each keeps its own name and voice.",
+            "title": "M&A fragmentation",
+            "text": "Every acquisition brings its own scripts, staffing, policies and standards.",
             "proof": {
               "big": "40+",
               "label": "brands on one playbook at Sila",
@@ -154,8 +154,8 @@
             }
           },
           {
-            "title": "Plug in acquisitions fast.",
-            "text": "New brands take live calls in about three weeks, on ServiceTitan, Housecall Pro, FieldRoutes or PestPac.",
+            "title": "Revenue leakage",
+            "text": "Start with one high-impact workflow, like after-hours calls or speed to lead, and prove the lift.",
             "proof": {
               "quote": "We can buy three, four, or five more locations and not worry about plugging them into what we already have.",
               "by": "Lawrence Castillo, President and Operating Partner, Brody Pennell",
@@ -163,15 +163,15 @@
             }
           },
           {
-            "title": "See the whole portfolio.",
-            "text": "Calls, booked jobs and booking rate for every brand, side by side, with export to your BI.",
+            "title": "SG&A pressure",
+            "text": "Roll the winning call flows, booking rules and QA rubric to every brand and each new acquisition.",
             "proof": {
               "skeleton": "Portfolio dashboard"
             }
           },
           {
-            "title": "Value creation you can measure.",
-            "text": "More booked jobs from the calls you already pay for, without adding seats.",
+            "title": "Uneven conversion",
+            "text": "Conversion varies by CSR, and the gap widens across locations and brands.",
             "proof": {
               "big": "32%",
               "label": "of AI-booked jobs at PE-backed customers came in at nights or weekends",
