@@ -1,11 +1,19 @@
 /* Referral program: the partners page's system (careers.css + segments.css + partners.css) on the live /refer structure.
    This file adds the hero without a photo band, the submit section (steps + two-step form card) and the reward cards. */
 
-/* ---------- Hero: type only, no photo band ---------- */
+/* ---------- Top section: brand blue from the nav down through the hero, white nav and type ---------- */
+.rf-body .hero.hero-slim, .rf-hero { background: var(--blue); }
+.rf-body .hero-slim .banner { background: var(--navy); }
+body.rf-body .nav.float::before, body.rf-body .nav.float.on-dark:not(.open)::before { background: var(--blue); border-bottom-color: color-mix(in srgb, #fff 18%, transparent); }
+.rf-hero::before { display: none; } /* careers.css fades the cream page colour in under the nav; not on blue */
 .rf-hero .sg-hero-in { padding-bottom: 96px; }
+.rf-hero .cr-title { color: #fff; }
+.rf-hero .sg-title .sg-hi { color: var(--sky); }
+.rf-hero .cr-lede p { color: #fff; }
+.rf-hero .sg-lede p b { color: var(--sky); }
 
 /* ---------- Submit a referral: intro and steps left, form card right ---------- */
-.rf-submit { border-top: 1px solid var(--ink); scroll-margin-top: 72px; }
+.rf-submit { scroll-margin-top: 72px; }
 .rf-submit-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px var(--pad); align-items: start; }
 .rf-eyebrow { margin: 0 0 20px; font: 600 .875rem/1 var(--sans); letter-spacing: .02em; text-transform: uppercase; color: var(--blue-ink); }
 .rf-page .rf-intro .sg-h2 { margin-bottom: 20px; }
