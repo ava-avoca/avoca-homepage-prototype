@@ -1,6 +1,9 @@
 /* Become a Partner: the about page's visual system (careers.css) and the segment pages' sections (segments.css) on a
    partner-program structure. This file adds the section heads, steps, tier comparison, FAQ and the application dialog. */
 
+/* ---------- Hero: more air under the nav ---------- */
+.pt-page:not(.rf-page) .sg-hero-in { padding-top: clamp(120px, 10vw, 168px); }
+
 /* ---------- Section head: title left, one line of context right ---------- */
 .pt-head { display: flex; align-items: end; justify-content: space-between; gap: 24px 64px; flex-wrap: wrap; margin-bottom: 56px; }
 .pt-page .pt-head .sg-h2 { margin: 0; }
@@ -102,6 +105,7 @@
 
 /* ---------- Tablet / mobile ---------- */
 @media (max-width: 1023px) {
+  .pt-page:not(.rf-page) .sg-hero-in { padding-top: 72px; }
   .pt-head { margin-bottom: 36px; }
   .pt-page .pt-nums { grid-template-columns: 1fr; margin-top: 0; }
   .pt-type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
