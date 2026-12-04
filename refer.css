@@ -44,14 +44,12 @@ body.rf-body .nav.float::before, body.rf-body .nav.float.on-dark:not(.open)::bef
 .rf-back { padding: 0; border: 0; background: none; font: 600 1rem/1 var(--sans); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .rf-done p { margin: 0; font: 500 1.0625rem/1.5 var(--sans); color: var(--muted); }
 
-/* ---------- How the rewards work: two cards, the amount in the display face ---------- */
-.rf-rewards { background: var(--ink); color: #fff; }
-.rf-page .rf-rewards .sg-h2 { color: #fff; }
-.rf-rewards .pt-head > p { color: color-mix(in srgb, #fff 72%, transparent); }
+/* ---------- How the rewards work: a warmer parchment ground, one earth accent per card, the amount in the display face ---------- */
+.rf-rewards { background: color-mix(in srgb, var(--cream) 86%, var(--earth-ochre)); color: var(--ink); }
 .rf-rw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pad); margin: 0; padding: 0; list-style: none; }
-.rf-rw { display: flex; flex-direction: column; border: 1px solid #fff; background: var(--cream-2); color: var(--ink); }
-.rf-rw[data-tone="b2"] { --bg: var(--sky); --fg: var(--ink); }
-.rf-rw[data-tone="b3"] { --bg: var(--blue); --fg: #fff; }
+.rf-rw { display: flex; flex-direction: column; border: 1px solid var(--ink); background: var(--cream-2); color: var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+.rf-rw[data-tone="b2"] { --bg: var(--earth-ochre); --fg: var(--earth-espresso); }
+.rf-rw[data-tone="b3"] { --bg: var(--earth-rust); --fg: var(--cream-2); }
 .rf-rw-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 28px; background: var(--bg); color: var(--fg); }
 .rf-rw-head h3 { margin: 0 0 8px; font: 600 1.5rem/1.2 var(--sans); letter-spacing: -.01em; }
 .rf-rw-head p { margin: 0; font: 500 1rem/1.3 var(--sans); }
@@ -66,6 +64,7 @@ body.rf-body .nav.float::before, body.rf-body .nav.float.on-dark:not(.open)::bef
 @media (max-width: 1023px) {
   .rf-hero .sg-hero-in { padding-bottom: 56px; }
   .rf-submit-in, .rf-rw-grid { grid-template-columns: 1fr; }
+  .rf-rw { margin-right: 8px; }
   .rf-card { margin-right: 8px; padding: 32px 24px; }
   .rf-lead { margin-bottom: 32px; }
 }
