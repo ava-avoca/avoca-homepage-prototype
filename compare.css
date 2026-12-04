@@ -651,10 +651,10 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 }
 
 .cp-h1-dim { opacity: .5; } /* hero headline: the competitor's sentence dimmed, Avoca's at full strength */
-/* Avoca's sentence fills navy left to right on load, over a faint base (the PE page's wipe, run once) */
+/* Avoca's sentence starts the same grey as Broccoli's, then fills navy left to right on load (the PE page's wipe, run once) */
 @property --cp-fill { syntax: "<number>"; inherits: false; initial-value: 0; }
 .cp-h1-fill { --cp-fill: 0; color: transparent; -webkit-background-clip: text; background-clip: text;
-  background-image: linear-gradient(100deg, var(--navy) calc(var(--cp-fill) * 140% - 40%), color-mix(in srgb, var(--navy) 14%, var(--cream)) calc(var(--cp-fill) * 140%));
+  background-image: linear-gradient(100deg, var(--navy) calc(var(--cp-fill) * 140% - 40%), color-mix(in srgb, var(--navy) 50%, var(--cream)) calc(var(--cp-fill) * 140%));
   animation: cp-fill 1.6s cubic-bezier(.4, 0, .2, 1) .35s forwards; }
 @keyframes cp-fill { to { --cp-fill: 1; } }
 @media (prefers-reduced-motion: reduce) { .cp-h1-fill { animation: none; --cp-fill: 1; } }
