@@ -5,7 +5,7 @@
   const cv = document.querySelector(".vr-canvas");
   if (!cv) return;
   const ctx = cv.getContext("2d"), stage = cv.closest(".vr-stage"), body = document.body;
-  const overEl = stage.querySelector(".vr-over"), msgEl = stage.querySelector(".vr-msg");
+  const overEl = stage.querySelector(".vr-over"), msgEl = stage.querySelector(".vr-msg"), agentEl = document.querySelector(".vr-agent");
   const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const TOUCH = matchMedia("(pointer: coarse)").matches;
 
@@ -279,14 +279,21 @@
   }
   // ---------- agent boosts: every box flies the van for six seconds, and each agent adds its own power
   const POWER = {
-    out: { theme: "N", msg: "Outbound agent. Missiles armed." },          // homing missiles take out the gear ahead
-    lead: { theme: "B", msg: "Speed to Lead. Turbo for six seconds." },   // double speed, so the miles pile up
-    csr: { theme: "D", msg: "AI CSR. Every call gets picked up." },       // a tractor beam lifts the gear off the road
+    out: { name: "Outbound", theme: "N", msg: "Outbound agent. Missiles armed." },          // homing missiles take out the gear ahead
+    lead: { name: "Speed to Lead", theme: "B", msg: "Speed to Lead. Turbo for six seconds." },   // double speed, so the miles pile up
+    csr: { name: "AI CSR", theme: "D", msg: "AI CSR. Every call gets picked up." },       // a tractor beam lifts the gear off the road
   };
   const KINDS = ["out", "lead", "csr"];
   function boost(kind) {
     S.fly = true; S.flyEnd = S.ms + 6000; S.jump = false; S.vy = 0; S.drop = false; S.power = kind; S.lastShot = S.ms;
     body.classList.add("vr-boost", "vr-p-" + kind); msgEl.textContent = POWER[kind].msg;
+    if (agentEl) { agentEl.textContent = POWER[kind].name; fitAgent(); }
+  }
+  // the agent's name fills the top of the page while its boost runs (the headline steps aside)
+  function fitAgent() {
+    agentEl.style.fontSize = "100px";
+    const w = agentEl.scrollWidth || 1;
+    agentEl.style.fontSize = Math.min(innerWidth * .246, 100 * innerWidth * .86 / w) + "px";
   }
   function clearPower() {
     if (S) { S.power = null; S.missiles = []; }
@@ -353,6 +360,7 @@
   }
   const easeOut = t => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
   function render404(ink) {
+    if (S.fly) return; // a boost shows the agent's name up top instead
     const t = introT(), a = S.mode === "over" ? .1 : t < INTRO.hold ? 1 : 1 - (1 - FADED) * easeOut((t - INTRO.hold) / (INTRO.end - INTRO.hold)); // fainter under FLAT TIRE
     ctx.fillStyle = ink; ctx.globalAlpha = a;
     for (const b of blocks) {

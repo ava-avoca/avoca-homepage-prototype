@@ -3,7 +3,7 @@
 /* the site's bounding lines: two rails at the content width */
 .vr-rails { position: fixed; top: 0; bottom: 0; left: 50%; width: var(--fw); transform: translateX(-50%); border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); pointer-events: none; }
 .vr { min-height: 100svh; display: flex; flex-direction: column; color: var(--navy); }
-.vr-hero { flex: 1; display: grid; place-items: start center; padding: clamp(40px, 8vh, 80px) 24px 8px; text-align: center; }
+.vr-hero { position: relative; flex: 1; display: grid; place-items: start center; padding: clamp(40px, 8vh, 80px) 24px 8px; text-align: center; }
 .vr-head { display: grid; justify-items: center; gap: 14px; }
 .vr-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; background: var(--blue); }
 .vr-pill .nf-logo-i, .vr-body .vr-pill .nf-logo-i { width: 16px; height: 16px; background: var(--cream); }
@@ -53,3 +53,12 @@
 /* keep both buttons readable on the dark and blue skies */
 :is(.vr-night, .vr-p-out, .vr-p-lead) .vr-actions .btn[data-tone="navy"] { --btn-bg: var(--cream); --btn-fg: var(--navy); }
 .vr-p-lead .vr-actions .btn[data-tone="blue"] { --btn-bg: var(--navy); --btn-fg: var(--cream); }
+/* boost: the agent's name, huge and faint, takes over the top of the page; the headline steps aside */
+.vr-agent { position: absolute; left: 50%; top: 50%; z-index: -1; width: max-content; margin: 0; transform: translate(-50%, -46%); text-align: center; white-space: nowrap;
+  font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: .8; letter-spacing: -.01em; color: color-mix(in srgb, var(--cream) 7%, transparent);
+  pointer-events: none; opacity: 0; transition: opacity .4s var(--ease-settle); }
+.vr-boost .vr-agent { opacity: 1; }
+.vr-p-csr .vr-agent { color: color-mix(in srgb, var(--navy) 7%, transparent); }
+.vr-head { transition: opacity .3s var(--ease-settle); }
+.vr-boost .vr-head { opacity: 0; pointer-events: none; }
+.vr { position: relative; z-index: 0; }
