@@ -79,6 +79,8 @@ class H(http.server.SimpleHTTPRequestHandler):
             r = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
             rel = r.get("file", "")
             if not re.fullmatch(r"data/[\w/-]+\.json", rel) or ".." in rel: return self.send_json(400, {"error": "bad file"})
+            if rel.startswith("data/compare/"):  # fetched from Sanity on every build: an edit here would be overwritten
+                return self.send_json(409, {"error": "Competitor pages are edited in Sanity (Pages > Competitor), not here"})
             path = os.path.join(ROOT, rel); src = open(path).read(); done = 0
             for e in r.get("edits", []):
                 old, new, n = e.get("old"), e.get("new"), int(e.get("n", 0))

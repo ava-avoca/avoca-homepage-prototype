@@ -635,6 +635,12 @@ ctail = f"""
 </html>
 """
 # switcher list: data/compare/_competitors.json (names, with a page once one exists), plus any compare JSON not listed there
+# competitor pages come from Sanity (competitorPage + compareSettings): refresh data/compare first; offline, or with
+# NO_SANITY=1, the last fetched JSON is used as is
+if not __import__("os").environ.get("NO_SANITY"):
+    import subprocess as _sp, sys as _sys
+    try: _sp.run([_sys.executable, "fetch-compare.py"], check=True, timeout=30, capture_output=True)
+    except Exception as _e: print("compare: Sanity fetch skipped, using data/compare as saved:", getattr(_e, "stderr", b"").decode()[-200:] if isinstance(getattr(_e, "stderr", None), bytes) else _e)
 _cps = [_j.load(open(f)) for f in sorted(glob.glob("data/compare/[!_]*.json"))]
 _cpd = _j.load(open("data/compare/_competitors.json"))["competitors"]
 CP_LOGO = {x["name"]: x.get("logo") for x in _cpd}
