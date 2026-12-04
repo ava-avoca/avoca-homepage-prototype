@@ -816,3 +816,31 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-qsec .cp-qa:hover .cp-qa-verdict .is-us svg, .cp-qsec .cp-qa:hover .cp-qa-link { color: var(--ombre-1); }
 @media (max-width: 900px) { .cp-qsec .cp-qa-verdict { margin: 0 -24px -28px; padding: 20px 24px 24px; } }
 @media (prefers-reduced-motion: reduce) { .cp-qsec .cp-qa-verdict::before { transition: none; } }
+
+/* operator film fades to black at the bottom, then black opens into navy; the FAQ sits on it in cream */
+.cp-story.cr-team { margin-bottom: 0; }
+.cp-story .cp-story-scrim { background: linear-gradient(90deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.2) 45%, rgba(0,0,0,0) 70%), linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0) 62%, #000 100%); }
+.cp-faq-dark { position: relative; padding: clamp(48px, 5vw, 80px) 0 clamp(120px, 11vw, 180px); color: var(--cream);
+  background: radial-gradient(72% 1100px at 50% 0%, #000 0%, #000 32%, color-mix(in srgb, var(--navy) 45%, #000) 62%, var(--navy) 100%) var(--navy); }
+.cp-faq-dark .cp-band-faq { margin-top: 0; }
+.cp-faq-dark .cp-faq summary { color: var(--cream); }
+
+/* operator quotes: content inside the frame lines with the sections' 48px inset; title in the display face on one line */
+.cp-story { --nav-l: calc((100% - min(1350px, var(--fw) - 138px)) / 2); --nav-r: var(--nav-l); }
+.cp-story .sg-st-title { top: clamp(64px, 7vw, 104px); max-width: none; white-space: nowrap; font: 400 clamp(36px, 3vw, 52px)/.92 var(--font-display); letter-spacing: 0; text-transform: uppercase; }
+.cp-story .sg-quote { right: var(--nav-r); bottom: clamp(64px, 7vw, 104px); }
+/* the customer stories' quote card: cream, navy rule, slab quote mark, no curly quotes */
+.cp-story .cr-team-quote { padding: 36px 36px 28px; background: var(--cream-2); border: 2px solid var(--navy); box-shadow: 8px 8px 0 var(--blue); }
+.cp-story .cp-qmark { display: block; width: 26px; height: 24px; margin-bottom: 20px; color: var(--navy); }
+.cp-story .sg-q-name { font-weight: 600; color: var(--navy); }
+.cp-story .cr-team-quote blockquote { font-size: 19px; line-height: 1.6; color: var(--navy); }
+.cp-story .cr-team-quote blockquote::before, .cp-story .cr-team-quote blockquote::after { content: none; }
+.cp-story .cr-team-quote figcaption { font-size: 15px; color: color-mix(in srgb, var(--navy) 70%, transparent); }
+@media (max-width: 760px) { .cp-story .sg-st-title { white-space: normal; font-size: 32px; } .cp-story .cr-team-quote { padding: 24px 22px 20px; } }
+/* no frame corners where a cream section meets the film or a dark section */
+.bp:has(+ .cp-story, + .cp-band, + .cp-faq-dark) > .bp-frame :is(.bl, .br),
+:is(.cp-story, .cp-band, .cp-faq-dark) + .bp > .bp-frame :is(.tl, .tr) { display: none; }
+/* frame lines run on from the hero's divider through Why and Questions; the Why/Questions seam keeps no corners */
+.cp-pillars.bp, .cp-qsec.bp { position: relative; }
+.cp-pillars.bp > .bp-frame :is(.bl, .br), .cp-qsec.bp > .bp-frame :is(.tl, .tr) { display: none; }
+.cp-pillars.bp { border-bottom: 0; } .cp-qsec.bp { border-bottom: 0; }

@@ -427,18 +427,19 @@ def _cp_houses(counts=(1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7, 
             y = H - (k + 1) * (B + R + G) + G
             out.append(f'<path class="hs-{tone}" d="M{x} {y + R}L{x + W / 2} {y}L{x + W} {y + R}V{y + R + B}H{x}Z"/>')
     return f'<svg viewBox="0 0 {len(counts) * (W + C) - C} {H}" preserveAspectRatio="xMidYMax meet">{"".join(out)}</svg>'
+QMK = '<svg class="cp-qmark" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" transform="rotate(180 128 128)" d="M116,72v88a48.05,48.05,0,0,1-48,48,8,8,0,0,1,0-16,32,32,0,0,0,32-32v-8H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56h60A16,16,0,0,1,116,72ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Z"/></svg>'  # the customer stories' slab quote mark
 def _cpstory(c):
     # what operators say: the PE page's story carousel (careers.css + segments.css, segments.js) over the customer film (early.js plays it), tabs under the card
     S = c.get("operatorQuotes")
     if not S: return ""
     e = _h.escape; sl = S["slides"]
     bgs = '<video class="cp-story-vid" muted loop playsinline preload="none" data-hls="https://stream.mux.com/3yc3sJt01zvU3fjuxkWrO4lT1Guec1LGyCm01hWv00eikk.m3u8" poster="https://image.mux.com/3yc3sJt01zvU3fjuxkWrO4lT1Guec1LGyCm01hWv00eikk/thumbnail.webp?width=1920&time=4"></video><div class="cp-story-scrim"></div>' 
-    quotes = "".join(f'<figure class="cr-q sg-q{" is-on" if i == 0 else ""}" id="sgQ{i}" role="tabpanel"{"" if i == 0 else " aria-hidden=true"}><p class="sg-q-name">{e(s["name"])}</p><blockquote>{e(s["quote"])}</blockquote><figcaption>{e(s["by"])}</figcaption></figure>' for i, s in enumerate(sl))
+    quotes = "".join(f'<figure class="cr-q sg-q{" is-on" if i == 0 else ""}" id="sgQ{i}" role="tabpanel"{"" if i == 0 else " aria-hidden=true"}>{QMK}<p class="sg-q-name">{e(s["name"])}</p><blockquote>{e(s["quote"])}</blockquote><figcaption>{e(s["by"])}</figcaption></figure>' for i, s in enumerate(sl))
     tabs = f'<div class="cr-q-tabs" role="tablist" aria-label="Choose a quote">{"".join(f"<button type=button role=tab aria-controls=sgQ{i} aria-selected={chr(34)}{str(i == 0).lower()}{chr(34)} aria-label={chr(34)}{e(s['name'])}{chr(34)}></button>" for i, s in enumerate(sl))}</div>' if len(sl) > 1 else ""
     return f'''<section class="cr-page sg-page cr-team sg-story cp-story ch-film" aria-labelledby="sgStory">
       <div class="sg-st-bgs" aria-hidden="true">{bgs}</div>
       <h2 class="sg-st-title" id="sgStory">{e(S["title"])}</h2>
-      <div class="cr-team-quote sg-quote" id="sgQuotes" role="region" aria-roledescription="carousel" aria-label="Operator quotes">
+      <div class="cr-team-quote sg-quote" id="sgQuotes" data-auto="7000" role="region" aria-roledescription="carousel" aria-label="Operator quotes">
         <div class="cr-q-stack">{quotes}</div>
         {tabs}
       </div>
@@ -460,8 +461,7 @@ def _cpsbs(c):
       </div>
     </section>
     {_cpstory(c)}
-    <section class="cp-sec cp-faq-sec bp" data-frame="on" aria-label="Frequently asked questions">
-      {FRAME}
+    <section class="cp-faq-dark" aria-label="Frequently asked questions">
       <div class="cms-wrap">'''
 def _cpcalc(c):
     # navy band: the revenue calculator (compare-calc.js); jobs a month rounded, as on staging, so 1,200 calls at $2,000 gives $408,000
@@ -504,7 +504,7 @@ def _cpqs(c):
     def box(it):
         link = f'<a class="cp-qa-link" href="{it["link"][1]}">{e(it["link"][0])}{ARW}</a>' if it.get("link") else ""
         return f'<article class="cp-qa cp-qa-{it["kind"]}"><h3>{e(it["q"])}</h3><div class="cp-qa-proof">{body(it)}</div><div class="cp-qa-verdict"><p class="is-them">{X}{e(it["them"])}</p><p class="is-us">{V}{e(it["us"])}</p>{link}</div></article>'
-    return f'''<section class="cp-qsec" aria-labelledby="cpQsH"><div class="cms-wrap">
+    return f'''<section class="cp-qsec bp" data-frame="on" aria-labelledby="cpQsH">{FRAME}<div class="cms-wrap">
       <h2 class="cp-h2" id="cpQsH">{e(q["title"])}</h2>
       <div class="cp-qas">{"".join(box(it) for it in q["items"])}</div>
     </div></section>'''
@@ -530,7 +530,7 @@ def _cpwhy(c):
     if not w: return ""
     arr = '<svg class="cr-arr" data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
     rows = "".join(f'<li class="cr-vrow sg-row" data-tone="b{i % 4 + 1}"><button type="button" data-i="{i}" aria-pressed="false" aria-controls="sgSide"><span>{_h.escape(it["title"])}</span>{arr}</button><template><p>{_h.escape(it["text"])}</p>{_cptags(it)}</template><div class="sg-row-m"><p>{_h.escape(it["text"])}</p>{_cptags(it)}</div></li>' for i, it in enumerate(w["items"]))
-    return f'''<section class="cr-values sg-pillars cp-pillars" aria-labelledby="cpWhyH"><div class="cms-wrap cp-pillars-in">
+    return f'''<section class="cr-values sg-pillars cp-pillars bp" data-frame="on" aria-labelledby="cpWhyH">{FRAME}<div class="cms-wrap cp-pillars-in">
       <ul class="cr-vrows" role="list">{rows}</ul>
       <div class="cr-vside sg-side">
         <h2 id="cpWhyH">{_h.escape(w["title"])}</h2>
@@ -700,7 +700,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
         <div class="cp-band-platform"{' hidden data-hidden="platform: calculator here instead"' if c.get('calc') else ''}><h2 class="cp-h2">{_h.escape(c['platform']['title'])}</h2>
         <div class="cp-cards">{"".join(f'<a class="cp-card" href="{x["href"]}"><b>{_h.escape(x["title"])}</b><span>{_h.escape(x["body"])}</span>{ARW}</a>' for x in c['platform']['cards'])}</div></div>
       {_cpsbs(c)}
-      <div class="cp-faq-in{'' if c.get('sideBySide') else ' cp-band-faq'}">
+      <div class="cp-faq-in cp-band-faq">
           <div><h2 class="cp-h2">Frequently asked questions</h2>
             {f'<nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p>{"".join(f"<a href=\"{u}\">{_h.escape(l)}{ARW}</a>" for l, u in c["related"])}</nav>' if c.get("related") else ""}</div>
           <div class="cp-faq">{"".join(f'<details{" open" if not i else ""}><summary><span>{_h.escape(f["q"])}</span><i aria-hidden="true"></i></summary><p>{_t(f["a"])}</p></details>' for i, f in enumerate(c['faqs']))}</div>
