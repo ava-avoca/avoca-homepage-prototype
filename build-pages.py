@@ -1245,10 +1245,10 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
         <ol class="pt-step-list">{_ptsteps}</ol>
       </div>
     </section>
-    <section class="sg-sec pt-tiers" id="tiers" aria-labelledby="ptTiers">
+    <section class="sg-sec pt-tiers" aria-labelledby="ptTiers">
       <div class="cr-wrap">
         <div class="pt-head"><h2 class="sg-h2" id="ptTiers">{_e(_TT["title"])}</h2><p>{_e(_TT["body"])}</p></div>
-        <ol class="pt-tier-grid">{_pttiers}</ol>
+        <ol class="pt-tier-grid" id="tiers">{_pttiers}</ol>
       </div>
     </section>
     <section class="sg-sec pt-types" aria-labelledby="ptTypes">

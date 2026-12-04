@@ -40,7 +40,7 @@
 .pt-step-box p { margin: 0; max-width: 34ch; font: 500 1.0625rem/1.5 var(--sans); color: color-mix(in srgb, var(--ink) 78%, transparent); }
 
 /* ---------- Tier comparison: three columns, coloured heads, buttons on one line ---------- */
-.pt-tiers { scroll-margin-top: 72px; }
+.pt-tier-grid { scroll-margin-top: 40px; } /* #tiers lands on the cards, not the section head */
 .pt-tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pad); margin: 0; padding: 0; list-style: none; }
 .pt-tier { display: flex; flex-direction: column; border: 1px solid var(--ink); background: var(--cream-2, #f8f6f2); box-shadow: 8px 8px 0 var(--navy); } /* navy hard shadow; Alliance takes a light grey */
 .pt-tier[data-tone="b4"] { box-shadow: 8px 8px 0 color-mix(in srgb, var(--navy) 18%, var(--cream)); } /* Alliance: a light grey shadow under the navy head */
