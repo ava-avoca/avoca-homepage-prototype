@@ -1007,6 +1007,19 @@ _SG_FLOW_AMBZ = [-.9, .8, -.6, 1, -1, .7, -.5, .9, -.8, .6, -.7, 1, .8, -.9]
 # Same markup as index.html minus its own "Win The Customer" header; styled by feat-sg.css, driven by features.js + stack.js.
 _SG_FEAT = re.sub(r'\s*<header class="ft-intro ft-top">.*?</header>', "", block(r'<section class="feat bp"', r'^  </section>'), flags=re.S)
 _SG_FEAT_JS = src[src.index('  <script>\n    // product stack (React'):src.index('</script>', src.index('// product stack (React')) + 9]
+def _sgcred(t):
+    # the credibility line: big display type on two lines (split at "|", else at the word nearest the middle), second line indented;
+    # segments.js fills it letter by letter as it scrolls in
+    if "|" in t:
+        a, b = [x.strip() for x in t.split("|", 1)]
+    else:
+        w = t.split(); cut = min(range(1, len(w)), key=lambda k: abs(len(" ".join(w[:k])) - len(" ".join(w[k:])))) if len(w) > 1 else 1
+        a, b = " ".join(w[:cut]), " ".join(w[cut:])
+    full = (a + " " + b).strip()
+    return (f'<p class="sg-cred" data-reveal><span class="sg-sr">{_e(full)}</span><span class="sg-cred-l" aria-hidden="true">{_e(a)}</span>'
+            f'<span class="sg-cred-l" aria-hidden="true">{_e(b)}</span></p>')
+
+
 def _sgflow(F):
     out = []
     for i, it in enumerate(F["items"][:len(_SG_FLOW_D)]):
@@ -1090,7 +1103,7 @@ for P in _sg:
     </section>
     <section class="cr-backers sg-logos" aria-labelledby="sgLogos">
       <div class="cr-backers-in">
-        <div class="cr-backers-head"><h2 id="sgLogos" class="sg-sr">Who runs on Avoca</h2>{f'<p class="sg-cred" data-reveal>{_e(H["cred"])}</p>' if H["cred"] else ""}{badges}</div>
+        <div class="cr-backers-head"><h2 id="sgLogos" class="sg-sr">Who runs on Avoca</h2>{_sgcred(H["cred"]) if H["cred"] else ""}{badges}</div>
         <div class="sg-marq"><div class="sg-marq-track"><ul class="sg-marq-run">{logos}</ul><ul class="sg-marq-run" aria-hidden="true">{logos_dup}</ul></div></div>
       </div>
     </section>

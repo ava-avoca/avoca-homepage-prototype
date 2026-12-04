@@ -55,12 +55,25 @@
     box.addEventListener("pointerup", (e) => { if (sx != null && Math.abs(e.clientX - sx) > 40) showQ(qi + (e.clientX < sx ? 1 : -1)); sx = null; });
     if (tabs.length) showQ(0);
   }
-  // ---- credibility line under the hero photos: a gradient wipe reveals it as it scrolls up the screen
+  // ---- credibility line: each letter fills from grey to ink in reading order as the line scrolls up the screen
   const cred = document.querySelector(".sg-cred[data-reveal]");
   if (cred) {
+    const ch = [];
+    cred.querySelectorAll(".sg-cred-l").forEach((l) => {
+      l.innerHTML = [...l.textContent].map((c) => (c === " " ? " " : "<i>" + c.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</i>")).join("");
+      ch.push(...l.querySelectorAll("i"));
+    });
     let rr = 0;
-    const rv = () => { rr = 0; const r = cred.getBoundingClientRect(); const v = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .95 - r.top) / (innerHeight * .45))); cred.style.setProperty("--rv", v.toFixed(3)); };
+    const rv = () => {
+      rr = 0;
+      const r = cred.getBoundingClientRect();
+      // 0 when the line's top is at 90% of the screen, 1 when it reaches 35%
+      const v = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .9 - r.top) / (innerHeight * .55)));
+      const n = Math.round(v * ch.length);
+      ch.forEach((c, k) => c.classList.toggle("is-on", k < n));
+    };
     addEventListener("scroll", () => { if (!rr) rr = requestAnimationFrame(rv); }, { passive: true });
+    addEventListener("resize", () => { if (!rr) rr = requestAnimationFrame(rv); });
     rv();
   }
   // ---- problem -> solution field: no pinning. The main dots drift down their columns over the section's whole pass through
