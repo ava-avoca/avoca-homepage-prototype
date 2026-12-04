@@ -1234,15 +1234,11 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
         <div class="cr-vtext sg-side-out" id="sgSide" aria-live="polite"><h3>{_e(_W0["title"])}</h3><p>{_e(_W0["text"])}</p></div>
       </div>
     </section>
-    <section class="sg-sec pt-results" aria-label="Results">
-      <div class="cr-wrap">
-        <ul class="sg-num-list pt-nums" aria-label="Results">{_ptnums}</ul>
-      </div>
-    </section>
     <section class="sg-sec pt-steps" aria-labelledby="ptSteps">
       <div class="cr-wrap">
         <h2 class="sg-h2" id="ptSteps">{_e(_pt["steps"]["title"])}</h2>
         <ol class="pt-step-list">{_ptsteps}</ol>
+        <ul class="sg-num-list pt-nums" aria-label="Results">{_ptnums}</ul>
       </div>
     </section>
     <section class="sg-sec pt-tiers" aria-labelledby="ptTiers">
