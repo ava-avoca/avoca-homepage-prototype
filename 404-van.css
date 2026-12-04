@@ -20,10 +20,9 @@
 .vr-restart:hover { background: var(--navy); color: var(--cream); }
 .vr-restart svg { width: 22px; height: 22px; }
 .vr-over-s { margin: 0; font: 500 13px/1 var(--font-sans); color: var(--text-muted); }
-.vr-hint { margin: 10px 0 0; text-align: center; font: 500 13px/1.4 var(--font-sans); color: var(--text-faint); transition: opacity .3s; }
+.vr-hint { margin: 10px 0 0; padding-bottom: max(28px, 4vh); text-align: center; font: 500 13px/1.4 var(--font-sans); color: var(--text-faint); transition: opacity .3s; }
 .vr-hint kbd { font: 600 12px/1 var(--font-sans); padding: 2px 6px; border: 1px solid currentColor; }
 .vr-playing .vr-hint { opacity: 0; }
-.vr-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 24px 24px max(28px, 4vh); }
 .vr-k-touch { display: none; }
 @media (pointer: coarse) { .vr-k-desk { display: none; } .vr-k-touch { display: inline; } }
 /* after hours: the page goes dark, the van keeps driving with its headlights on */
@@ -50,9 +49,6 @@
 .vr-p-csr .vr, .vr-p-csr .vr-msg { color: var(--navy); }
 .vr-p-csr .vr-hint { color: var(--text-muted); }
 .vr-p-csr .vr-rails { border-color: color-mix(in srgb, var(--navy) 18%, transparent); }
-/* keep both buttons readable on the dark and blue skies */
-:is(.vr-night, .vr-p-out, .vr-p-lead) .vr-actions .btn[data-tone="navy"] { --btn-bg: var(--cream); --btn-fg: var(--navy); }
-.vr-p-lead .vr-actions .btn[data-tone="blue"] { --btn-bg: var(--navy); --btn-fg: var(--cream); }
 /* boost: the agent's name, huge and faint, takes over the top of the page; the headline steps aside */
 .vr-agent { position: absolute; left: 50%; top: 50%; z-index: -1; width: max-content; margin: 0; transform: translate(-50%, -46%); text-align: center; white-space: nowrap;
   font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: .8; letter-spacing: -.01em; color: color-mix(in srgb, var(--cream) 7%, transparent);
@@ -62,3 +58,13 @@
 .vr-head { transition: opacity .3s var(--ease-settle); }
 .vr-boost .vr-head { opacity: 0; pointer-events: none; }
 .vr { position: relative; z-index: 0; }
+/* the 404: pixel blocks under the Avoca pill. They drop in one by one, hold, then the word settles back to 30% */
+.vr-title { font-size: 0; line-height: 0; }
+.vr-px { display: inline-grid; grid-template-columns: repeat(11, 18px); grid-template-rows: repeat(5, 18px); gap: 2px; color: inherit; animation: vr-fade .8s var(--ease-settle) 1.3s both; }
+.vr-px i { background: currentColor; animation: vr-drop .38s cubic-bezier(.2, .7, .3, 1) var(--d) both; }
+@keyframes vr-drop { from { transform: translateY(-90px); opacity: 0; } 20% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes vr-fade { from { opacity: 1; } to { opacity: .3; } }
+@media (max-width: 699px) { .vr-px { grid-template-columns: repeat(11, 12px); grid-template-rows: repeat(5, 12px); } }
+@media (prefers-reduced-motion: reduce) { .vr-px, .vr-px i { animation: none; } .vr-px { opacity: .3; } }
+.vr-home { font: 600 15px/1 var(--font-sans); color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.vr-home:hover { text-decoration-thickness: 2px; }

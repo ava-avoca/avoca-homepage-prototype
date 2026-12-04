@@ -6,7 +6,7 @@ Legal pages live one folder down, so every relative URL from the shared chrome i
 import re, json, glob, os, html
 src = open("index.html").read()
 L = src.split("\n")
-V = "20"
+V = "21"
 
 def block(start_pat, end_pat):
     i = next(k for k, l in enumerate(L) if re.search(start_pat, l))
@@ -268,12 +268,18 @@ open("404-walk.html", "w").write(root(nf_head + "\n" + nw_body))
 
 # 404: "Wrong address", an Avoca van runner (Chrome's offline game, our own van). The message and buttons are plain HTML;
 # 404-van.js draws the game on a reserved canvas and leaves the page alone without JS or with reduced motion.
+# the headline 404 as pixel blocks (same 3x5 glyphs as the game's counter); each block drops in on its own delay, then the word fades back
+_G = {"4": ["101", "101", "111", "001", "001"], "0": ["111", "101", "101", "101", "111"]}
+_rows = ["0".join(_G[c][j] for c in "404") for j in range(5)]
+vr_px = '<span class="vr-px" aria-hidden="true">' + "".join(
+    f'<i style="grid-area:{j + 1}/{i + 1};--d:{i * 30 + (4 - j) * 22 + (i * 37 + j * 53) % 90}ms"></i>'
+    for j, r in enumerate(_rows) for i, b in enumerate(r) if b == "1") + "</span>"
 vr_body = f"""<body class="nf-body vr-body">
   <main class="vr">
     <div class="vr-rails" aria-hidden="true"></div>
     <section class="vr-hero">
       <p class="vr-agent" aria-hidden="true"></p>
-      <div class="vr-head"><a class="vr-pill" href="index.html" aria-label="Avoca home"><span class="nf-logo-i"></span><span class="nf-logo-w"></span></a><h1 class="vr-title"><span class="vr-sr">404: </span>No Address Found</h1></div>
+      <div class="vr-head"><a class="vr-pill" href="index.html" aria-label="Avoca home"><span class="nf-logo-i"></span><span class="nf-logo-w"></span></a><h1 class="vr-title"><span class="vr-sr">404: No Address Found</span>{vr_px}</h1><a class="vr-home" href="index.html">Head back home</a></div>
     </section>
     <div class="vr-stage">
       <canvas class="vr-canvas" role="img" aria-label="Mini game: drive the Avoca van over traffic cones. Press space to start."></canvas>
@@ -285,7 +291,6 @@ vr_body = f"""<body class="nf-body vr-body">
       </div>
     </div>
     <p class="vr-hint"><span class="vr-k-desk"><kbd>Space</kbd> to drive, <kbd>&darr;</kbd> to fold the ladder</span><span class="vr-k-touch">Tap the van to drive</span></p>
-    <div class="vr-actions">{btn("Back to Home", "index.html", "navy")}{btn("Book a Demo", "demo.html")}</div>
   </main>
   <script src="404-van.js?v={V}"></script>
 </body>

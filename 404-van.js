@@ -345,31 +345,11 @@
     setTimeout(() => { if (S.mode === "over") overEl.hidden = false; }, 700);
   }
 
-  // ---------- the 404: big pixel blocks drop onto the road one by one, hold, then fade back and stay behind the game
-  //      while the van and the road gear roll in (it stands in for the 404 in the headline)
-  const INTRO = { hold: 1300, end: 2100 }, IK = 10, FADED = .3;
-  let blocks = [], t0 = performance.now(), introDone = REDUCE;
+  // ---------- intro: the headline 404 drops in block by block (CSS), then the van and the road gear roll in
+  const INTRO = { hold: 1300, end: 2100 };
+  let t0 = performance.now(), introDone = REDUCE;
   const introT = () => introDone ? Infinity : performance.now() - t0;
-  function buildIntro() {
-    const x0 = Math.round((W - textW("404", IK)) / 2), y0 = GROUND - 5 * IK;
-    blocks = []; let cx = 0;
-    for (const ch of "404") {
-      FONT[ch].forEach((r, j) => [...r].forEach((b, i) => { if (b === "1") blocks.push({ x: x0 + (cx + i) * IK, y: y0 + j * IK, d: (cx + i) * 30 + (4 - j) * 22 + Math.random() * 90 }); }));
-      cx += FONT[ch][0].length + 1;
-    }
-  }
   const easeOut = t => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
-  function render404(ink) {
-    if (S.fly) return; // a boost shows the agent's name up top instead
-    const t = introT(), a = S.mode === "over" ? .1 : t < INTRO.hold ? 1 : 1 - (1 - FADED) * easeOut((t - INTRO.hold) / (INTRO.end - INTRO.hold)); // fainter under FLAT TIRE
-    ctx.fillStyle = ink; ctx.globalAlpha = a;
-    for (const b of blocks) {
-      let y = b.y;
-      if (t < INTRO.hold) { const p = (t - b.d) / 380; if (p <= 0) continue; y = b.y - 90 * (1 - easeOut(p)); }
-      ctx.fillRect(snap(b.x), snap(y), IK - 1, IK - 1);
-    }
-    ctx.globalAlpha = 1;
-  }
 
   // ---------- frame
   const pad = n => String(Math.min(99999, n)).padStart(5, "0");
@@ -381,7 +361,6 @@
     ctx.fillStyle = ink; ctx.globalAlpha = .45; // turbo streaks
     for (const l of S.lines) ctx.fillRect(snap(l.x), snap(l.y), l.w, 1);
     ctx.globalAlpha = 1;
-    render404(th === "D" ? C.navy : C.cream);
     // the road: a curb line, lane dashes and a little grit
     ctx.fillStyle = ink;
     ctx.fillRect(0, GROUND + 1, W, 1);
@@ -481,7 +460,7 @@
   // a list of the broken links people actually hit
   (window.dataLayer = window.dataLayer || []).push({ event: "not_found_view", path: location.pathname, referrer: document.referrer });
 
-  readColors(); size(); reset(); buildIntro(); if (!REDUCE) { S.mode = "intro"; t0 = performance.now(); } render();
-  addEventListener("resize", () => { size(); buildIntro(); render(); });
+  readColors(); size(); reset(); if (!REDUCE) { S.mode = "intro"; t0 = performance.now(); } render();
+  addEventListener("resize", () => { size(); render(); });
   if (!REDUCE) kick();
 })();
