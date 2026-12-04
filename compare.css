@@ -883,20 +883,23 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-qa-vs-c:not(.is-us) .cp-vs-num { flex-direction: column; gap: 4px; margin-top: 8px; }
 .cp-qa-vs-c:not(.is-us) .cp-vs-num b { font-size: clamp(4rem, 6vw, 5.5rem); color: var(--navy); }
 .cp-qa-vs-c:not(.is-us) .cp-vs-num .cp-qa-unit { font: 600 1.125rem/1.2 var(--font-sans); color: var(--navy); }
-/* Venn: ServiceTitan's jobs (cream) under Avoca's bookings (navy outline), with the edge zoomed */
-.cp-venn { margin: 12px 0 0; }
-.cp-venn svg { display: block; width: 100%; height: auto; overflow: visible; }
-.cp-venn .st { fill: var(--cream); }
-.cp-venn .av { fill: var(--navy); }
-.cp-venn .ring { fill: none; stroke: var(--navy); stroke-width: 2; }
-.cp-venn .ring.lens { stroke: var(--cream); stroke-width: 2.5; }
-.cp-venn .bg { fill: var(--blue); }
-.cp-venn text { font: 600 14px var(--font-sans); fill: var(--cream); }
-.cp-venn figcaption { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font: 500 .75rem/1.3 var(--font-sans); color: color-mix(in srgb, var(--cream) 85%, var(--blue)); }
-.cp-venn figcaption span { display: inline-flex; align-items: center; gap: 6px; }
-.cp-venn figcaption i { width: 12px; height: 12px; }
-.cp-venn figcaption i.st { background: var(--cream); }
-.cp-venn figcaption i.av { background: var(--navy); }
+/* rings: Avoca's match zoomed in, two near-identical circles running off the box */
+.cp-qsec .cp-qa.cp-qa-versus { position: relative; overflow: hidden; }
+.cp-qa-versus > h3 { position: relative; z-index: 1; }
+.cp-qa-vs.is-rings { position: relative; grid-template-columns: 2fr 1fr; gap: 24px; min-height: 360px; }
+.cp-vs-rings { position: absolute; left: -22%; bottom: 0; width: 80%; height: auto; overflow: visible; pointer-events: none; }
+.cp-vs-rings circle { fill: none; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.cp-vs-rings .st { stroke: var(--blue); }
+.cp-vs-rings .av { stroke: var(--navy); }
+.cp-qa-vs.is-rings .cp-qa-vs-c { position: relative; padding: 0; border: 0; background: none; color: var(--navy); }
+.cp-qa-vs.is-rings .cp-qa-vs-c.is-us { align-self: start; margin-top: 40px; max-width: 340px; }
+.cp-qa-vs.is-rings .cp-qa-vs-c:not(.is-us) { align-self: end; padding-bottom: 8px; }
+.cp-qa-vs.is-rings .is-us .cp-vs-num { gap: 12px; margin-top: 8px; }
+.cp-qa-vs.is-rings .is-us .cp-vs-num b { font-size: clamp(2.75rem, 3.6vw, 3.5rem); color: var(--navy); }
+.cp-qa-vs.is-rings .is-us .cp-qa-unit { font: 500 clamp(1.5rem, 2.1vw, 2rem)/1 var(--font-sans); color: var(--navy); }
+.cp-qa-vs.is-rings .is-us .cp-qa-who { color: var(--navy); }
+.cp-qa-vs.is-rings .is-us p { color: #4d566b; }
+@media (max-width: 900px) { .cp-qa-vs.is-rings { grid-template-columns: 1fr; min-height: 0; } .cp-vs-rings { left: -40%; width: 130%; bottom: 35%; } .cp-qa-vs.is-rings .cp-qa-vs-c.is-us { margin: 24px 0 120px; } }
 /* quotes box: more air between the heading, each quote and its source */
 .cp-qsec .cp-qa-quotes { gap: 48px; }
 .cp-qsec .cp-qa-quotes .cp-qa-proof { gap: 48px; }
