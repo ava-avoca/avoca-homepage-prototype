@@ -669,7 +669,8 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 
 /* ---------- Why businesses choose Avoca: the PE page's coloured rows (careers.css + segments.css rules, copied here since this page doesn't load them) ---------- */
 .cp-pillars { --pad: 2.78vw; --ink: var(--navy); --sky: var(--ombre-1); --display: var(--font-display); --sans: var(--font-sans); --muted: #4d566b; } /* the careers/segments tokens these rules use */
-.cp-pillars { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 5vw; align-items: start; padding: 120px var(--nav-r, var(--pad)) 120px var(--nav-l, var(--pad)); }
+.cp-pillars { padding: 120px 0; }
+.cp-pillars-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 5vw; align-items: start; } /* inside the 12-column bounds, like the rest of the page */
 .cp-pillars .cr-vrows { margin: 0; padding: 0; list-style: none; container-type: inline-size; }
 .cp-pillars .cr-vrow { --bg: var(--blue); --fg: #fff; background: var(--bg); color: var(--fg); }
 .cp-pillars .cr-vrow[data-tone="b1"] { --bg: color-mix(in srgb, var(--sky) 45%, #fff); --fg: var(--ink); }
@@ -691,7 +692,8 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-pillars .cr-vtext > p.sg-side-sub { color: var(--muted); }
 @keyframes cp-vin { from { opacity: 0; transform: translateY(8px); } }
 @media (max-width: 1023px) {
-  .cp-pillars { --pad: 20px; grid-template-columns: 1fr; row-gap: 32px; padding: 72px var(--pad); }
+  .cp-pillars { --pad: 20px; padding: 72px 0; }
+  .cp-pillars-in { grid-template-columns: 1fr; row-gap: 32px; }
   .cp-pillars .cr-vside { position: static; order: -1; }
   .cp-pillars .cr-vside h2 { margin: 0; }
   .cp-pillars .sg-side-out { display: none; }

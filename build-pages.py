@@ -444,15 +444,15 @@ def _cpwhy(c):
     # why businesses choose Avoca: the PE page's coloured rows (careers.css .cr-values, segments.js) with the lede in the side column until a row is hovered
     w = c.get("whyRows")
     if not w: return ""
-    arr = '<svg class="cr-arr" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+    arr = '<svg class="cr-arr" data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
     rows = "".join(f'<li class="cr-vrow sg-row" data-tone="b{i % 4 + 1}"><button type="button" data-i="{i}" aria-pressed="false" aria-controls="sgSide"><span>{_h.escape(it["title"])}</span>{arr}</button><template><p>{_h.escape(it["text"])}</p></template><div class="sg-row-m"><p>{_h.escape(it["text"])}</p></div></li>' for i, it in enumerate(w["items"]))
-    return f'''<section class="cr-values sg-pillars cp-pillars" aria-labelledby="cpWhyH">
+    return f'''<section class="cr-values sg-pillars cp-pillars" aria-labelledby="cpWhyH"><div class="cms-wrap cp-pillars-in">
       <ul class="cr-vrows" role="list">{rows}</ul>
       <div class="cr-vside sg-side">
         <h2 id="cpWhyH">{_h.escape(w["title"])}</h2>
         <div class="cr-vtext sg-side-out" id="sgSide" aria-live="polite"><p class="sg-side-sub">{_h.escape(w["lede"])}</p></div>
       </div>
-    </section>'''
+    </div></section>'''
 def _h1dim(s):
     # hero headline: one run of text, no break; with two sentences the first is dimmed (50%)
     a, sep, b = str(s).partition(". ")
@@ -659,7 +659,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
     ch = re.sub(r'<meta name="description" content="[^"]*" />', lambda m: f'<meta name="description" content="{_h.escape(c["seo"]["metaDescription"], quote=True)}" />', chead.replace("{TITLE}", _h.escape(c["seo"]["seoTitle"])))
     # per-comparison share image if one exists (assets/og-<slug>.jpg, 1200×630); otherwise the site default
     if __import__("os").path.exists(f"assets/og-{c['slug']}.jpg"): ch = ch.replace("assets/og.jpg?v=2", f"assets/og-{c['slug']}.jpg?v=1")
-    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="stack.js?v={V}"></script>\n  <script src="cp-moments.js?v={V}"></script>\n  <script src="segments.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
+    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="stack.js?v={V}"></script>\n  <script src="cp-moments.js?v={V}"></script>\n  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>\n  <script src="lottie-icons.js?v={V}"></script>\n  <script src="segments.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
     open(f"compare-{c['slug']}.html", "w").write(page.replace("{V}", V))
     print(f"built compare-{c['slug']}.html")
 
