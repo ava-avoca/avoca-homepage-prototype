@@ -32,8 +32,8 @@ body.rf-body .nav.float::before, body.rf-body .nav.float.on-dark:not(.open)::bef
 .rf-step, .rf-done { display: grid; gap: 10px; }
 .rf-step[hidden], .rf-done[hidden] { display: none; }
 .rf-card h3 { margin: 0 0 14px; font: 600 1.5rem/1.2 var(--sans); letter-spacing: -.01em; color: var(--ink); }
-/* fields: the same as the Book a Demo form (demo.css .dm-s2): two across, placeholder only, thin rule, navy on focus */
-.rf-card .cta-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* fields: the same as the Book a Demo form (demo.css .dm-s2), stacked: placeholder only, thin rule, navy on focus */
+.rf-card .cta-fields { display: grid; grid-template-columns: 1fr; gap: 8px; } /* one field per row */
 .rf-card .cta-f { position: relative; display: block; height: auto; padding: 0; background: none; }
 .rf-card .cta-f.cta-wide { grid-column: 1 / -1; }
 .rf-card .cta-f:focus-within { box-shadow: none; }
@@ -75,4 +75,3 @@ body.rf-body .nav.float::before, body.rf-body .nav.float.on-dark:not(.open)::bef
   .rf-card { margin-right: 8px; padding: 32px 24px; }
   .rf-lead { margin-bottom: 32px; }
 }
-@media (max-width: 639px) { .rf-card .cta-fields { grid-template-columns: 1fr; } }
