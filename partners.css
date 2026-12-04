@@ -42,7 +42,8 @@
 /* ---------- Tier comparison: three columns, coloured heads, buttons on one line ---------- */
 .pt-tiers { scroll-margin-top: 72px; }
 .pt-tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pad); margin: 0; padding: 0; list-style: none; }
-.pt-tier { display: flex; flex-direction: column; border: 1px solid var(--ink); background: var(--cream-2, #f8f6f2); box-shadow: 8px 8px 0 #c9c3b8; } /* one flat grey hard shadow on every tier */
+.pt-tier { display: flex; flex-direction: column; border: 1px solid var(--ink); background: var(--cream-2, #f8f6f2); box-shadow: 8px 8px 0 var(--navy); } /* navy hard shadow; Alliance takes the orange */
+.pt-tier[data-tone="b4"] { box-shadow: 8px 8px 0 var(--orange); }
 .pt-tier[data-tone="b2"] { --bg: var(--sky); --fg: var(--ink); }
 .pt-tier[data-tone="b3"] { --bg: var(--blue); --fg: #fff; }
 .pt-tier[data-tone="b4"] { --bg: var(--ink); --fg: #fff; }
