@@ -338,15 +338,15 @@
    },
    {
     "q": "Will my booking rate go up?",
-    "big": "74% → 93%",
-    "bigLabel": "HVAC calls, one company that left Broccoli",
+    "big": "93%",
+    "bigLabel": "HVAC booking rate on Avoca, up from 74% on Broccoli",
     "rows": [
      [
       "Plumbing and water calls",
       "76% → 87%"
      ]
     ],
-    "note": "Booked jobs ÷ bookable calls.",
+    "note": "One company that left Broccoli. Booked jobs ÷ bookable calls.",
     "answer": "Typical switchers saw booking rates rise 3.5 points."
    },
    {

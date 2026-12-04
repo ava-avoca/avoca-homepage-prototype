@@ -718,4 +718,19 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-qa dd { margin: 0; color: var(--cream); white-space: nowrap; }
 .cp-qa-note { margin: 0; font: 500 .8125rem/1.4 var(--font-sans); color: color-mix(in srgb, var(--cream) 50%, transparent); }
 .cp-qa-ans { margin: 0; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--cream) 16%, transparent); font: 600 1.125rem/1.35 var(--font-sans); color: var(--ombre-1); }
-@media (max-width: 900px) { .cp-qas { grid-template-columns: 1fr; } .cp-qa { padding: 28px 24px; } }
+/* varied sizes: rules (wide) and booking rate (tall) on top, ServiceTitan beside it, support across the full width */
+.cp-qas { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.cp-qa:nth-child(1) { grid-column: 1 / 8; grid-row: 1; }
+.cp-qa:nth-child(2) { grid-column: 8 / -1; grid-row: 1 / span 2; background: color-mix(in srgb, var(--blue) 22%, transparent); border-color: color-mix(in srgb, var(--ombre-1) 35%, transparent); }
+.cp-qa:nth-child(2) .cp-qa-proof { align-content: center; }
+.cp-qa:nth-child(2) .cp-qa-big b { font-size: clamp(4.5rem, 8vw, 8rem); }
+.cp-qa:nth-child(3) { grid-column: 1 / 8; grid-row: 2; }
+.cp-qa:nth-child(4) { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 5vw; }
+.cp-qa:nth-child(4) h3 { grid-column: 1; }
+.cp-qa:nth-child(4) .cp-qa-proof { grid-column: 1 / -1; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 5vw; align-items: start; }
+.cp-qa:nth-child(4) .cp-qa-ans { grid-column: 1 / -1; }
+@media (max-width: 900px) {
+  .cp-qas { grid-template-columns: 1fr; }
+  .cp-qa:nth-child(n) { grid-column: 1; grid-row: auto; padding: 28px 24px; }
+  .cp-qa:nth-child(4), .cp-qa:nth-child(4) .cp-qa-proof { display: flex; flex-direction: column; }
+}
