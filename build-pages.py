@@ -417,16 +417,16 @@ def _br(s):
     if sep: return f"{_h.escape(a)}:<br>{_h.escape(b)}"
     a, sep, b = str(s).partition(". ")
     return f"{_h.escape(a)}.<br>{_h.escape(b)}" if sep and b else _h.escape(s)
-def _cp_houses(counts=(1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7, 8, 9, 11, 13)):
+def _cp_houses(counts=(1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7, 8, 9, 10, 12, 13, 15, 17)):
     W, B, R, G, C = 18, 11, 7, 2, 5  # house width, body height, roof height, gap between stacked houses, gap between columns
     H = max(counts) * (B + R + G)
     out = []
     for ci, n in enumerate(counts):
-        x = ci * (W + C); tone = "a" if ci < 7 else "b" if ci < len(counts) - 6 else "c"
+        x = ci * (W + C); tone = "a" if ci < 8 else "b" if ci < len(counts) - 8 else "c"
         for k in range(n):
             y = H - (k + 1) * (B + R + G) + G
             out.append(f'<path class="hs-{tone}" d="M{x} {y + R}L{x + W / 2} {y}L{x + W} {y + R}V{y + R + B}H{x}Z"/>')
-    return f'<svg viewBox="0 0 {len(counts) * (W + C) - C} {H}" preserveAspectRatio="xMaxYMax meet">{"".join(out)}</svg>'
+    return f'<svg viewBox="0 0 {len(counts) * (W + C) - C} {H}" preserveAspectRatio="xMidYMax meet">{"".join(out)}</svg>'
 def _h1dim(s):
     # hero headline: one run of text, no break; with two sentences the first is dimmed (50%)
     a, sep, b = str(s).partition(". ")

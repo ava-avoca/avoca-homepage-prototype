@@ -659,7 +659,7 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 @keyframes cp-fill { to { --cp-fill: 1; } }
 @media (prefers-reduced-motion: reduce) { .cp-h1-fill { animation: none; --cp-fill: 1; } }
 /* hero bento: the houses (game-board pieces) pile up, light blue at the start, brand blue, deep blue today */
-.cp-houses svg { display: block; width: 100%; height: clamp(180px, 16vw, 240px); }
+.cp-houses svg { display: block; width: 100%; height: auto; } /* full width, edge to edge; the viewBox sets the height */
 .cp-houses .hs-a { fill: var(--ombre-1); }
 .cp-houses .hs-b { fill: var(--blue); }
 .cp-houses .hs-c { fill: var(--ombre-3); }
