@@ -1,0 +1,63 @@
+/* Referral program: the partners page's system (careers.css + segments.css + partners.css) on the live /refer structure.
+   This file adds the hero without a photo band, the submit section (steps + two-step form card) and the reward cards. */
+
+/* ---------- Hero: type only, no photo band ---------- */
+.rf-hero .sg-hero-in { padding-bottom: 96px; }
+
+/* ---------- Submit a referral: intro and steps left, form card right ---------- */
+.rf-submit { border-top: 1px solid var(--ink); scroll-margin-top: 72px; }
+.rf-submit-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px var(--pad); align-items: start; }
+.rf-eyebrow { margin: 0 0 20px; font: 600 .875rem/1 var(--sans); letter-spacing: .02em; text-transform: uppercase; color: var(--blue-ink); }
+.rf-page .rf-intro .sg-h2 { margin-bottom: 20px; }
+.rf-lead { margin: 0 0 48px; max-width: 36ch; font: 500 1.125rem/1.45 var(--sans); color: var(--muted); }
+.rf-steps { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
+.rf-steps li { display: flex; align-items: center; gap: 20px; padding: 20px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 20%, transparent); }
+.rf-steps p { margin: 0; max-width: 40ch; font: 500 1.0625rem/1.45 var(--sans); color: var(--ink); }
+.rf-ic { display: grid; place-items: center; flex: none; width: 44px; height: 44px; background: var(--sky); color: var(--ink); }
+.rf-ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+
+/* ---------- The form card: flat, hard shadow, a two-segment progress rule on top ---------- */
+.rf-card { position: relative; padding: 40px; border: 1px solid var(--ink); background: var(--cream-2); box-shadow: 8px 8px 0 var(--ink); }
+.rf-prog { position: absolute; left: 0; right: 0; top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; height: 4px; }
+.rf-prog i { background: color-mix(in srgb, var(--ink) 15%, transparent); transition: background-color .3s ease; }
+.rf-card[data-step="1"] .rf-prog i:first-child, .rf-card[data-step="2"] .rf-prog i, .rf-card[data-step="3"] .rf-prog i { background: var(--blue); }
+.rf-step, .rf-done { display: grid; gap: 18px; }
+.rf-step[hidden], .rf-done[hidden] { display: none; }
+.rf-card h3 { margin: 0 0 6px; font: 600 1.5rem/1.2 var(--sans); letter-spacing: -.01em; color: var(--ink); }
+.rf-f { display: grid; gap: 8px; font: 600 .9375rem/1.2 var(--sans); color: var(--ink); }
+.rf-f em { font-style: normal; font-weight: 500; color: var(--muted); }
+.rf-f input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 0; background: #fff;
+  font: 500 1rem/1 var(--sans); color: var(--ink); outline: none; transition: border-color .2s ease, box-shadow .2s ease; }
+.rf-f input::placeholder { color: color-mix(in srgb, var(--ink) 40%, transparent); }
+.rf-f input:focus { border-color: var(--ink); box-shadow: 3px 3px 0 var(--blue); }
+.rf-f.bad input { border-color: var(--earth-oxblood); }
+.rf-err { margin: 0; font: 500 .9375rem/1.3 var(--sans); color: var(--earth-oxblood); }
+.rf-actions { display: flex; align-items: center; justify-content: flex-end; gap: 20px; margin-top: 8px; }
+.rf-back { padding: 0; border: 0; background: none; font: 600 1rem/1 var(--sans); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.rf-done p { margin: 0; font: 500 1.0625rem/1.5 var(--sans); color: var(--muted); }
+
+/* ---------- How the rewards work: two cards, the amount in the display face ---------- */
+.rf-rewards { background: var(--ink); color: #fff; }
+.rf-page .rf-rewards .sg-h2 { color: #fff; }
+.rf-rewards .pt-head > p { color: color-mix(in srgb, #fff 72%, transparent); }
+.rf-rw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pad); margin: 0; padding: 0; list-style: none; }
+.rf-rw { display: flex; flex-direction: column; border: 1px solid #fff; background: var(--cream-2); color: var(--ink); }
+.rf-rw[data-tone="b2"] { --bg: var(--sky); --fg: var(--ink); }
+.rf-rw[data-tone="b3"] { --bg: var(--blue); --fg: #fff; }
+.rf-rw-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 28px; background: var(--bg); color: var(--fg); }
+.rf-rw-head h3 { margin: 0 0 8px; font: 600 1.5rem/1.2 var(--sans); letter-spacing: -.01em; }
+.rf-rw-head p { margin: 0; font: 500 1rem/1.3 var(--sans); }
+.rf-rw-head b { font: 400 clamp(4rem, 7vw, 7.5rem)/.8 var(--display); letter-spacing: -.01em; }
+.rf-rw-text { margin: 0; padding: 28px; font: 500 1.0625rem/1.5 var(--sans); }
+
+/* ---------- Partner logos: the terms link under the heading ---------- */
+.rf-terms { font: 600 1rem/1 var(--sans); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.rf-terms:hover { color: var(--blue-ink); }
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width: 1023px) {
+  .rf-hero .sg-hero-in { padding-bottom: 56px; }
+  .rf-submit-in, .rf-rw-grid { grid-template-columns: 1fr; }
+  .rf-card { margin-right: 8px; padding: 32px 24px; }
+  .rf-lead { margin-bottom: 32px; }
+}

@@ -29,6 +29,7 @@ footer = footer.replace("https://www.avoca.ai/try-avoca", "talk.html")  # Talk t
 footer = footer.replace("https://www.avoca.ai/media", "podcast.html")  # the podcast page is built here now
 footer = footer.replace("https://www.avoca.ai/demo", "demo.html")  # Book a Demo is built here now
 footer = footer.replace("https://www.avoca.ai/partnership-program", "partners.html")  # Become a Partner is built here now
+footer = footer.replace("https://www.avoca.ai/refer", "refer.html")  # the Referral Program is built here now
 top = f'''<body class="cms">
   <section class="hero hero-slim" aria-label="Avoca">
     <div class="banner banner-blue">
@@ -1283,3 +1284,85 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
 """
 open("partners.html", "w").write(partners.replace("{V}", V))
 print("built partners.html")
+
+# ---------------- Referral program: the partners page's system (careers.css + segments.css + partners.css) on the live
+# /refer structure: hero -> submit a referral (steps left, two-step form right) -> how the rewards work -> partner logos
+# with the terms link. Copy in data/refer.json. The form is a prototype like the demo form: nothing is submitted.
+_rf = _json.load(open("data/refer.json"))
+_RH, _RS, _RR, _RL = _rf["hero"], _rf["submit"], _rf["rewards"], _rf["logos"]
+_RF_ICONS = ['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3Z"/><path d="m10 13 4.5-4.5"/></svg>',
+             '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m10 9 5 3-5 3V9Z"/></svg>',
+             '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3z"/><path d="M3 11h18M8 15h3"/></svg>']
+_rfsteps = "".join(f'<li><span class="rf-ic">{_RF_ICONS[i % 3]}</span><p>{_e(t)}</p></li>' for i, t in enumerate(_RS["steps"]))
+def _rf_field(name, label, typ="text", req=True, auto=""):
+    star = "" if req else ' <em>(optional)</em>'
+    return (f'<label class="rf-f"><span>{_e(label)}{star}</span><input type="{typ}" name="{name}"{" required" if req else ""}'
+            f'{f" autocomplete={chr(34)}{auto}{chr(34)}" if auto else ""} placeholder="{_e(label)}"></label>')
+_RFF = _RS["form"]
+_rfform = f"""<div class="rf-card" data-step="1">
+          <div class="rf-prog" aria-hidden="true"><i></i><i></i></div>
+          <form class="rf-step" data-n="1" novalidate>
+            <h3>{_e(_RFF["you"])}</h3>
+            {_rf_field("name", "Your full name", auto="name")}{_rf_field("email", "Your email", "email", auto="email")}{_rf_field("phone", "Your phone number", "tel", False, "tel")}{_rf_field("company", "Your company name", auto="organization")}
+            <p class="rf-err" hidden>Fill in the required fields.</p>
+            <div class="rf-actions"><button class="btn" data-variant="shift" data-tone="navy" type="submit"><span class="btn-label">{_e(_RFF["next"])}</span></button></div>
+          </form>
+          <form class="rf-step" data-n="2" hidden novalidate>
+            <h3>{_e(_RFF["them"])}</h3>
+            {_rf_field("ref_name", "Their full name")}{_rf_field("ref_email", "Their email", "email")}{_rf_field("ref_phone", "Their phone number", "tel", False)}{_rf_field("ref_company", "Their company name")}
+            <p class="rf-err" hidden>Fill in the required fields.</p>
+            <div class="rf-actions"><button class="rf-back" type="button">Back</button><button class="btn" data-variant="shift" data-tone="navy" type="submit"><span class="btn-label">{_e(_RFF["send"])}</span></button></div>
+          </form>
+          <div class="rf-done" hidden><h3>{_e(_RFF["done_title"])}</h3><p>{_e(_RFF["done_body"])}</p></div>
+        </div>"""
+_rfrewards = "".join(f'<li class="rf-rw" data-tone="{("b2", "b3")[i % 2]}"><div class="rf-rw-head"><div><h3>{_e(it["name"])}</h3><p>{_e(it["per"])}</p></div><b>{_e(it["amount"])}</b></div><p class="rf-rw-text">{_e(it["text"])}</p></li>' for i, it in enumerate(_RR["items"]))
+_rflogos = "".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy"></li>' for l in _pt["logos"]["items"])
+rfhead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="partners.css?v={V}" />\n  <link rel="stylesheet" href="refer.css?v={V}" />\n</head>')
+rfhead = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(_rf["meta"])}"', rfhead)
+rfhead = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(_rf["seo_title"])} | Avoca"', rfhead)
+rfhead = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(_rf["meta"])}"', rfhead)
+refer = rfhead.replace("{TITLE}", f'{_e(_rf["seo_title"])} | Avoca') + "\n" + top.replace('<body class="cms">', '<body class="cms cr-body sg-body pt-body rf-body">') + f"""
+  <main class="cr-page sg-page pt-page rf-page">
+    <section class="cr-hero sg-hero rf-hero" aria-labelledby="rfTitle">
+      <div class="sg-hero-in">
+        <h1 class="cr-title sg-title" id="rfTitle">{_e(_RH["title_top"])}<br><span class="sg-hi">{_e(_RH["title_bottom"])}</span></h1>
+        <div class="cr-lede sg-lede"><p><b>{_e(_RH["eyebrow"])}.</b> {_e(_RH["sub"])}</p><div class="sg-ctas">{_sgbtn(_RH["cta"]["label"], _RH["cta"]["href"])}{_sgbtn(_RH["cta2"]["label"], _RH["cta2"]["href"], "cream")}</div></div>
+      </div>
+    </section>
+    <section class="sg-sec rf-submit" id="refer" aria-labelledby="rfSubmit">
+      <div class="cr-wrap rf-submit-in">
+        <div class="rf-intro">
+          <p class="rf-eyebrow">{_e(_RS["eyebrow"])}</p>
+          <h2 class="sg-h2" id="rfSubmit">{_e(_RS["title"])}</h2>
+          <p class="rf-lead">{_e(_RS["body"])}</p>
+          <ol class="rf-steps">{_rfsteps}</ol>
+        </div>
+        {_rfform}
+      </div>
+    </section>
+    <section class="sg-sec rf-rewards" aria-labelledby="rfRewards">
+      <div class="cr-wrap">
+        <div class="pt-head"><h2 class="sg-h2" id="rfRewards">{_e(_RR["title"])}</h2><p>{_e(_RR["body"])}</p></div>
+        <ul class="rf-rw-grid">{_rfrewards}</ul>
+      </div>
+    </section>
+    <section class="cr-backers sg-logos rf-logos" aria-labelledby="rfLogos">
+      <div class="cr-backers-in">
+        <div class="cr-backers-head"><h2 id="rfLogos">{_e(_RL["title"])}</h2><p><a class="rf-terms" href="{_RL["terms_href"]}">{_e(_RL["terms"])}</a></p></div>
+        <ul class="cr-logos" data-n="{len(_pt["logos"]["items"])}">{_rflogos}</ul>
+      </div>
+    </section>
+  </main>
+{footer}
+  <script src="btn.js?v=1"></script>
+  <script src="nav.js?v=1794969011"></script>
+  <script src="careers.js?v={{V}}"></script>
+  <script src="segments.js?v={{V}}"></script>
+  <script src="refer.js?v={{V}}"></script>
+  <script src="footer-mark.js?v=7"></script>
+  <script src="mobile.js?v=36"></script>
+</body>
+</html>
+"""
+open("refer.html", "w").write(refer.replace("{V}", V))
+print("built refer.html")

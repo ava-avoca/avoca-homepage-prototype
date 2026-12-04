@@ -12,7 +12,7 @@
     },
     "cta2": {
       "label": "Refer a business",
-      "href": "https://www.avoca.ai/refer"
+      "href": "refer.html"
     },
     "photos": [
       {
@@ -103,7 +103,7 @@
         ],
         "cta": {
           "label": "Sign up",
-          "href": "https://www.avoca.ai/refer"
+          "href": "refer.html"
         }
       },
       {
