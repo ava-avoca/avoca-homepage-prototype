@@ -6,8 +6,9 @@
 .pt-page .pt-head .sg-h2 { margin: 0; }
 .pt-head > p { margin: 0; max-width: 36ch; font: 500 1.125rem/1.45 var(--sans); color: var(--muted); }
 
-/* ---------- What partners get: columns, then the numbers under one rule ---------- */
-.pt-page .pt-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 96px; }
+/* ---------- What partners get: the branded tab rows (segments.css .sg-pillars), then the numbers under one rule ---------- */
+.pt-page .pt-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+.pt-results { padding-top: 0; } /* the numbers sit right under the tab rows */
 .pt-page .pt-nums em { line-height: 1.35; }
 
 /* ---------- Who we partner with: photo grid, three across ---------- */
@@ -86,7 +87,7 @@
 /* ---------- Tablet / mobile ---------- */
 @media (max-width: 1023px) {
   .pt-head { margin-bottom: 36px; }
-  .pt-page .pt-nums { grid-template-columns: 1fr; margin-top: 64px; }
+  .pt-page .pt-nums { grid-template-columns: 1fr; margin-top: 0; }
   .pt-type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
   .pt-step-list, .pt-tier-grid { grid-template-columns: 1fr; row-gap: 40px; }
   .pt-step-n { margin-bottom: 20px; font-size: 4rem; }

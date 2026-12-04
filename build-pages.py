@@ -1178,7 +1178,10 @@ _pt = _json.load(open("data/partners.json"))
 _PH = _pt["hero"]
 _ptstrip = _cr_photos(_SG_STRIP, _PH["photos"], True)  # the segment heroes' photo band (about page slots + parallax)
 _ptlogos = "".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy"></li>' for l in _pt["logos"]["items"])
-_ptwhy = "".join(f'<li><span class="sg-num">{i + 1:02d}</span><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></li>' for i, it in enumerate(_pt["why"]["items"]))
+# what partners get: the branded tab rows (careers values / segment pillars): blue ombre rows, the side column shows the
+# pressed one (first pressed at load); on mobile a tap opens the text in place. segments.js drives it.
+_ptwhy = "".join(f'<li class="cr-vrow sg-row" data-tone="{_SG_TONES[i % 4]}"><button type="button" data-i="{i}" aria-pressed="{str(i == 0).lower()}" aria-controls="sgSide"><span>{_e(it["title"])}</span>{_ARR}</button><template><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></template><div class="sg-row-m"><p>{_e(it["text"])}</p></div></li>' for i, it in enumerate(_pt["why"]["items"]))
+_W0 = _pt["why"]["items"][0]
 def _pt_cta(c):
     if c.get("form"):
         return f'<button type="button" class="btn" data-variant="shift" data-tone="navy" data-form="{_e(c["form"])}"><span class="btn-label">{_e(c["label"])}</span></button>'
@@ -1223,10 +1226,15 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
         <ul class="cr-logos" data-n="{len(_pt["logos"]["items"])}">{_ptlogos}</ul>
       </div>
     </section>
-    <section class="sg-sec sg-problem pt-why" aria-labelledby="ptWhy">
+    <section class="cr-values sg-pillars pt-why" aria-labelledby="ptWhy">
+      <ul class="cr-vrows" role="list">{_ptwhy}</ul>
+      <div class="cr-vside sg-side">
+        <h2 id="ptWhy">{_e(_pt["why"]["title"])}</h2>
+        <div class="cr-vtext sg-side-out" id="sgSide" aria-live="polite"><h3>{_e(_W0["title"])}</h3><p>{_e(_W0["text"])}</p></div>
+      </div>
+    </section>
+    <section class="sg-sec pt-results" aria-label="Results">
       <div class="cr-wrap">
-        <h2 class="sg-h2" id="ptWhy">{_e(_pt["why"]["title"])}</h2>
-        <ol class="sg-cols">{_ptwhy}</ol>
         <ul class="sg-num-list pt-nums" aria-label="Results">{_ptnums}</ul>
       </div>
     </section>
