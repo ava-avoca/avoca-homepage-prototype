@@ -19,8 +19,7 @@
 .pt-types { border-top: 1px solid var(--ink); }
 .pt-type-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px var(--pad); margin: 0; padding: 0; list-style: none; }
 .pt-type-img { aspect-ratio: 3 / 2; margin-bottom: 20px; overflow: hidden; background: var(--cream, #efe8dc); }
-.pt-type-img img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.88) contrast(1.04); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
-.pt-type-grid li:hover .pt-type-img img { transform: scale(1.03); }
+.pt-type-img img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.88) contrast(1.04); } /* not clickable, so no hover state */
 .pt-type-grid h3 { margin: 0 0 8px; font: 600 1.25rem/1.25 var(--sans); letter-spacing: -.01em; color: var(--ink); }
 .pt-type-grid p { margin: 0; max-width: 34ch; font: 500 1rem/1.5 var(--sans); color: var(--muted); }
 
