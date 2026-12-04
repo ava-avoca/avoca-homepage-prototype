@@ -1313,13 +1313,13 @@ _rfform = f"""<div class="rf-card" data-step="1">
             <h3>{_e(_RFF["you"])}</h3>
             <div class="cta-fields">{_rf_field("name", "Full name", auto="name")}{_rf_field("email", "Email", "email", auto="email")}{_rf_field("phone", "Phone number (optional)", "tel", False, "tel")}{_rf_field("company", "Company name", auto="organization")}</div>
             <p class="rf-err" hidden>Add in the required fields.</p>
-            <button class="btn" data-variant="shift" data-tone="blue" data-size="lg" type="submit"><span class="btn-label">{_e(_RFF["next"])}</span></button>
+            <button class="btn" data-variant="shift" data-tone="navy" data-size="lg" type="submit"><span class="btn-label">{_e(_RFF["next"])}</span></button>
           </form>
           <form class="rf-step" data-n="2" hidden novalidate>
             <h3>{_e(_RFF["them"])}</h3>
             <div class="cta-fields">{_rf_field("ref_name", "Their full name")}{_rf_field("ref_email", "Their email", "email")}{_rf_field("ref_phone", "Their phone number (optional)", "tel", False)}{_rf_field("ref_company", "Their company name")}</div>
             <p class="rf-err" hidden>Add in the required fields.</p>
-            <button class="btn" data-variant="shift" data-tone="blue" data-size="lg" type="submit"><span class="btn-label">{_e(_RFF["send"])}</span></button>
+            <button class="btn" data-variant="shift" data-tone="navy" data-size="lg" type="submit"><span class="btn-label">{_e(_RFF["send"])}</span></button>
             <button class="rf-back" type="button">Back</button>
           </form>
           <div class="rf-done" hidden><h3>{_e(_RFF["done_title"])}</h3><p>{_e(_RFF["done_body"])}</p></div>
