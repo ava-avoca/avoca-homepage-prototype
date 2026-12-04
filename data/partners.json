@@ -219,15 +219,18 @@
     "items": [
       {
         "title": "Pick a tier",
-        "text": "Affiliate, Strategic or Alliance, based on how you want to work with us."
+        "text": "Affiliate, Strategic or Alliance, based on how you want to work with us.",
+        "img": "assets/placeholders/unsplash-1771523350488-32af5ba560e6.jpg"
       },
       {
         "title": "Sign up or apply",
-        "text": "Affiliates sign up on the referral page. Strategic and Alliance partners apply through our form."
+        "text": "Affiliates sign up on the referral page. Strategic and Alliance partners apply through our form.",
+        "img": "assets/placeholders/unsplash-1759523146335-0069847ceb16.jpg"
       },
       {
         "title": "Refer and earn",
-        "text": "Send us businesses and earn cash, rev share or custom rewards."
+        "text": "Send us businesses and earn cash, rev share or custom rewards.",
+        "img": "assets/placeholders/unsplash-1609881583302-61548332039c.jpg"
       }
     ]
   },
