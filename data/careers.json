@@ -1,0 +1,344 @@
+{
+  "hero": {
+    "title_top": [
+      "Power the pros"
+    ],
+    "title_bottom": [
+      "behind every home"
+    ],
+    "lede": "Join us as we build AI tools for the service pros running a $1 trillion+ industry.",
+    "cta": "View open roles",
+    "photos_top": [
+      {
+        "src": "assets/placeholders/unsplash-1779031242515-205111711b23.jpg",
+        "pos": "50% 50%"
+      },
+      {
+        "src": "assets/placeholders/unsplash-1761544775659-aaa6fa2e5b3d.jpg",
+        "pos": "50% 50%"
+      },
+      {
+        "src": "assets/placeholders/unsplash-1786480390442-ae9ce7db4c7e.jpg",
+        "pos": "50% 50%"
+      }
+    ],
+    "photos_strip": [
+      {
+        "src": "assets/placeholders/unsplash-1609881583302-61548332039c.jpg",
+        "pos": "50% 50%"
+      },
+      {
+        "src": "assets/placeholders/unsplash-1547609434-b732edfee020.jpg",
+        "pos": "50% 50%"
+      },
+      {
+        "src": "assets/placeholders/unsplash-1788296817269-8df0458ab799.jpg",
+        "pos": "50% 50%"
+      },
+      {
+        "src": "assets/placeholders/unsplash-1595351298020-038700609878.jpg",
+        "pos": "50% 50%"
+      }
+    ]
+  },
+  "who": {
+    "num": "01",
+    "title": "Who we are",
+    "lead": "We're building Avoca to help home service pros win every job and grow on their own terms.",
+    "body": "Our founders, Tyson and Apurva, grew up answering phones for their moms' businesses. They learned early that for small businesses, a missed call is a lost job.",
+    "img": "assets/placeholders/unsplash-1771523350488-32af5ba560e6.jpg",
+    "alt": "Placeholder: hands shaping clay on a pottery wheel"
+  },
+  "backers": {
+    "title": "Who's backing us",
+    "body": "Backed by the investors defining the next era of AI and vertical software.",
+    "logos": [
+      {
+        "src": "assets/about/investors/general-catalyst.avif",
+        "name": "General Catalyst"
+      },
+      {
+        "src": "assets/about/investors/meritech.avif",
+        "name": "Meritech"
+      },
+      {
+        "src": "assets/about/investors/kleiner-perkins.avif",
+        "name": "Kleiner Perkins"
+      },
+      {
+        "src": "assets/about/investors/y-combinator.svg",
+        "name": "Y Combinator"
+      },
+      {
+        "src": "assets/about/investors/altcap.webp",
+        "name": "AltCap"
+      },
+      {
+        "src": "assets/about/investors/amplify-partners.avif",
+        "name": "Amplify Partners"
+      },
+      {
+        "src": "assets/about/investors/boxgroup-logo.avif",
+        "name": "BoxGroup"
+      },
+      {
+        "src": "assets/about/investors/nexus-venture-partners.avif",
+        "name": "Nexus Venture Partners"
+      }
+    ]
+  },
+  "how": {
+    "num": "02",
+    "title": "How we work",
+    "lead": "We know the stakes. Fast pace is a given.",
+    "body": "We meet customers where they are: flying out to their call centers and showing up at industry conferences.",
+    "img": "assets/placeholders/unsplash-1759523146335-0069847ceb16.jpg",
+    "alt": "Placeholder: people carving wood at a workshop table"
+  },
+  "values": {
+    "heading": "Our values",
+    "body": "We're obsessed with our customers. We talk to them daily, sit with their teams and build to solve their problems.",
+    "cta": "View open roles",
+    "items": [
+      {
+        "name": "Customer Obsession",
+        "text": "Avoca succeeds only when our customers' businesses run faster and better."
+      },
+      {
+        "name": "Bias for Action",
+        "text": "We act decisively on problems instead of dwelling on them."
+      },
+      {
+        "name": "Team First",
+        "text": "We put collective success ahead of individual ambition."
+      },
+      {
+        "name": "Solutions Not Problems",
+        "text": "We focus on making things better as new challenges arrive."
+      }
+    ]
+  },
+  "team": {
+    "video": "lG01KBOdvm7Egvhb023A3aN6EPoXQj6MZ2W02puurqz02Fw",
+    "quotes": [
+      {
+        "text": "The people at Avoca are the reason I'm here. Not the market, not the tech stack, the people.",
+        "name": "Rong Ye",
+        "role": "Software Engineering"
+      },
+      {
+        "text": "Real trust, real ownership, and a team that celebrates wins together.",
+        "name": "Rafi Derringer",
+        "role": "Strategic Account Executive"
+      },
+      {
+        "text": "I've never been around a more brilliant team, and I genuinely learn something new every day.",
+        "name": "Nina Udeagha",
+        "role": "Technical Account Manager"
+      }
+    ]
+  },
+  "join": {
+    "stat": "300",
+    "stat_label": "employees and counting",
+    "body": "We're defining the AI front office for a $1 trillion+ industry. We work in person in New York and Santa Barbara, with lunch on us and benefits built to support the best work of your career.",
+    "milestones_note": "Orange squares: 'at' is the employee number when it happened (placeholders until confirmed). Dates: YC batch from ycombinator.com/companies/avoca; Series B from the Apr 27, 2026 announcement; Series A date not public yet (empty shows a skeleton).",
+    "milestones": [
+      {
+        "label": "Got into Y Combinator",
+        "at": 5,
+        "date": "Winter 2023"
+      },
+      {
+        "label": "Raised our Series A",
+        "at": 90,
+        "date": ""
+      },
+      {
+        "label": "Raised our Series B",
+        "at": 200,
+        "date": "April 2026"
+      }
+    ]
+  },
+  "benefits": {
+    "title": "Top-notch benefits",
+    "body": "Everything you need to do your best work and live a great life outside of it. Pick a group to see the details.",
+    "note": "For US full-time employees.",
+    "groups": [
+      {
+        "name": "Health & Insurance",
+        "lead": "Covered from your first full month.",
+        "items": [
+          {
+            "title": "Medical",
+            "text": "Four Cigna plans, including one that costs you $0 a paycheck. No referrals needed."
+          },
+          {
+            "title": "Dental & vision",
+            "text": "100% paid for you, 80% for your family."
+          },
+          {
+            "title": "Fertility",
+            "text": "IVF covered, with no lifetime limit, on our Buy Up plan."
+          },
+          {
+            "title": "Disability & life",
+            "text": "Short- and long-term disability fully paid. Optional life insurance up to $500K."
+          }
+        ]
+      },
+      {
+        "name": "Financial",
+        "lead": "Build your future from the start.",
+        "items": [
+          {
+            "title": "401(k)",
+            "text": "Pre-tax or Roth, with no waiting period."
+          },
+          {
+            "title": "Equity",
+            "text": "Every full-time employee gets meaningful equity."
+          },
+          {
+            "title": "Pre-tax accounts",
+            "text": "HSA, healthcare FSA, and dependent care FSA (up to $7,500 a household)."
+          }
+        ]
+      },
+      {
+        "name": "Time Off",
+        "lead": "Rest is part of the job.",
+        "items": [
+          {
+            "title": "Flexible PTO",
+            "text": "Vacation, sick and personal days, planned with your manager."
+          },
+          {
+            "title": "12 company holidays",
+            "text": "Including Juneteenth, the Friday after Thanksgiving, Christmas Eve and New Year's Eve."
+          },
+          {
+            "title": "Parental leave",
+            "text": "8 weeks at full pay for every new parent (birth, adoption or foster), plus 6–8 weeks of fully paid recovery for birthing parents."
+          }
+        ]
+      },
+      {
+        "name": "Day-to-Day",
+        "lead": "Fed, healthy and looked after.",
+        "items": [
+          {
+            "title": "Meals",
+            "text": "Free lunch every office day, and up to $30 for dinner after 6:30 PM."
+          },
+          {
+            "title": "Wellness",
+            "text": "Up to $100 a month for the gym, classes or a massage, starting day one."
+          },
+          {
+            "title": "Support",
+            "text": "Free, confidential 24/7 help for you and your household, including counseling sessions."
+          }
+        ]
+      },
+      {
+        "name": "Work",
+        "lead": "Everything you need to do your best work.",
+        "items": [
+          {
+            "title": "Top-tier tools",
+            "text": "Every tool you need, fully covered."
+          },
+          {
+            "title": "Desk setup",
+            "text": "$150 to set up your workspace when you join."
+          },
+          {
+            "title": "In-office culture",
+            "text": "In the office together every day."
+          }
+        ]
+      },
+      {
+        "name": "Commute",
+        "lead": "Getting here is the easy part.",
+        "items": [
+          {
+            "title": "Pre-tax commuting",
+            "text": "Pay for transit and parking pre-tax, up to $350 a month."
+          },
+          {
+            "title": "Late-night rides",
+            "text": "Working past 9 PM? Your Uber home is on us."
+          }
+        ]
+      }
+    ]
+  },
+  "roles": {
+    "title": "Open roles",
+    "empty": "No open roles right now. Check back soon."
+  },
+  "about_photos": [
+    "photo-01",
+    "photo-02",
+    "photo-03",
+    "photo-04",
+    "photo-05",
+    "photo-06",
+    "photo-07",
+    "photo-08",
+    "photo-09",
+    "photo-10",
+    "photo-11",
+    "photo-12",
+    "photo-13",
+    "photo-14",
+    "photo-15",
+    "photo-16",
+    "photo-17",
+    "photo-18"
+  ],
+  "photo_collection": {
+    "note": "Placeholder mood set: ambient brown / muted blue craft and workshop shots from Unsplash (free licence), in the spirit of 'unglazed ceramic pots in workshop'. Swap for Avoca photos when ready.",
+    "photos": [
+      {
+        "id": "1779031242515-205111711b23",
+        "by": "Minh Đức"
+      },
+      {
+        "id": "1761544775659-aaa6fa2e5b3d",
+        "by": "Minh Đức"
+      },
+      {
+        "id": "1786480390442-ae9ce7db4c7e",
+        "by": "Darin Wicentowich"
+      },
+      {
+        "id": "1609881583302-61548332039c",
+        "by": "Earl Wilcox"
+      },
+      {
+        "id": "1547609434-b732edfee020",
+        "by": "Will Suddreth"
+      },
+      {
+        "id": "1788296817269-8df0458ab799",
+        "by": "HENG YIN"
+      },
+      {
+        "id": "1595351298020-038700609878",
+        "by": "Sander Hallaste"
+      },
+      {
+        "id": "1771523350488-32af5ba560e6",
+        "by": "Tuan Nguyen"
+      },
+      {
+        "id": "1759523146335-0069847ceb16",
+        "by": "Sander Hallaste"
+      }
+    ]
+  }
+}
