@@ -803,3 +803,6 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .sg-row-m .cp-tags { margin-top: 16px; }
 .sg-row-m .cp-tags li { color: inherit; }
 .sg-row-m .cp-tags svg { stroke: currentColor; }
+/* Why rows: the active row keeps full strength, the others' text and arrows dim */
+.cp-pillars .cr-vrow button > * { transition: opacity .25s ease; }
+.cp-pillars .cr-vrows:has(button[aria-pressed="true"]) .cr-vrow button[aria-pressed="false"] > * { opacity: .4; }
