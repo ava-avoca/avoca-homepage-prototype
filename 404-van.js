@@ -35,7 +35,9 @@
   }
   const disc = (g, cx, cy, r, c) => { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r + r * .6) put(g, cx + x, cy + y, c); };
 
-  const A_MARK = ["....X....", "...XXX...", "...X.X...", "..XX.XX..", "..X...X..", ".XXXXXXX.", ".X.....X.", "XX.....XX"];
+  // the Avoca mark, rasterized from assets/logo-icon.svg at 13px with its four pieces kept apart
+  const A_MARK = [".........XX..", "........XXXXX", "X......XXXX..", "XX.XXXXX.....", "XXX.XXXXXXXX.", "XXX.XXXXXXX..", ".XX..XXXXX...",
+                  ".....XXXX....", ".....XXX.X...", "......XX.XX..", "......XX.XX..", ".......X.XX..", ".........X..."];
   const WHEEL = [["..NNNN..", ".NNNNNN.", "NNNCCNNN", "NNCNNCNN", "NNCNNCNN", "NNNCCNNN", ".NNNNNN.", "..NNNN.."],
                  ["..NNNN..", ".NNNNNN.", "NNCNNCNN", "NNNCCNNN", "NNNCCNNN", "NNCNNCNN", ".NNNNNN.", "..NNNN.."]];
   const FLAT = ["........", "........", "........", ".NNNNNN.", "NNNCCNNN", "NNCNNCNN", "NNNNNNNN", "NNNNNNNN"];
@@ -47,7 +49,7 @@
       rect(g, 36, oy + 7, 9, 14, "b");
       for (let y = 4; y <= 10; y++) for (let x = 38; x <= Math.min(43, 34 + (y - 2) * 2); x++) put(g, x, oy + y, "g"); // cab window
       rect(g, 35, oy + 4, 1, 15, "n");                                                           // door seam
-      map(g, 13, oy + 6, A_MARK, { X: "c" });                                                    // the A mark
+      map(g, 12, oy + 4, A_MARK, { X: "c" });                                                    // the Avoca mark
       rect(g, 0, oy + 19, 46, 2, "n"); rect(g, 44, oy + 15, 2, 4, "n");                          // skirt, bumper
       rect(g, 43, oy + 12, 2, 2, "c");                                                           // headlight
       const key = { N: "n", C: "c" };
