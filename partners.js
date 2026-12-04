@@ -32,32 +32,27 @@
   addEventListener("resize", move); move();
 })();
 
-// Results numbers: count up from zero the first time they scroll into view (reduced motion: shown as written).
+// Results numbers: the home page's slot-machine count (results.js): each digit is a 0-9 reel that starts a few steps
+// short of its value and rolls up to it, faded top and bottom. Runs once per number as it scrolls in; reduced motion: no roll.
 (() => {
   const nums = [...document.querySelectorAll(".pt-nums b")];
-  if (!nums.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const parts = nums.map((b) => {
-    const m = b.textContent.match(/^(\D*)(\d+)(.*)$/);
-    if (!m) return null;
-    b.setAttribute("aria-label", b.textContent);
-    b.style.display = "inline-block"; b.style.minWidth = b.getBoundingClientRect().width + "px"; // no reflow while counting
-    b.textContent = m[1] + "0" + m[3];
-    return { b, pre: m[1], n: +m[2], post: m[3] };
+  if (!nums.length) return;
+  const strip = "0123456789".repeat(2).split("").map((c) => `<span>${c}</span>`).join("");
+  let k = 0;
+  nums.forEach((b) => {
+    const txt = b.textContent;
+    b.setAttribute("aria-label", txt);
+    b.innerHTML = `<span class="pt-odo" aria-hidden="true">${[...txt].map((c) => {
+      if (!/\d/.test(c)) return `<span class="od-c">${c}</span>`;
+      const d = +c, to = d + 10, from = to - (2 + ((k++ * 3 + d) % 4)); // 2-5 steps short, varied per column
+      return `<span class="od"><span class="od-s" style="--from:${from};--to:${to}">${strip}</span></span>`;
+    }).join("")}</span>`;
   });
-  const run = (p) => {
-    const t0 = performance.now(), dur = 1400;
-    const tick = (t) => {
-      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      p.b.textContent = p.pre + Math.round(p.n * e) + p.post;
-      if (k < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { nums.forEach((b) => b.classList.add("go")); return; }
+  nums[0].closest(".pt-nums").classList.add("odo"); // hidden until each scrolls in
+  const io = new IntersectionObserver((es) => es.filter((e) => e.isIntersecting).forEach((e, i) => {
     io.unobserve(e.target);
-    const p = parts.find((x) => x && x.b === e.target);
-    if (p) run(p);
-  }), { threshold: .6 });
-  parts.forEach((p) => p && io.observe(p.b));
+    setTimeout(() => e.target.classList.add("go"), i * 140); // numbers arriving together stagger
+  }), { threshold: .5 });
+  nums.forEach((b) => io.observe(b));
 })();

@@ -14,6 +14,17 @@
 .pt-results { padding-top: clamp(72px, 7vw, 120px); } /* the numbers sit under the tab rows, with as much air as the rows have under the logos */
 .pt-page .sg-logos { padding-bottom: clamp(72px, 7vw, 120px); } /* the tab rows sit as far under the logos as the numbers sit under the rows */
 .pt-page .pt-nums em { line-height: 1.35; }
+/* slot-machine digits, as on the home page results (styles.css .rs-row .od): a 0-9 reel per digit, faded top and bottom */
+.pt-nums b span { max-width: none; font: inherit; line-height: inherit; color: inherit; } /* the label rule (.sg-num-list span) must not reach the reels */
+.pt-nums b .pt-odo { display: inline-block; margin: -.2em -.15em; padding: 0 .15em; line-height: 1.4; font-variant-numeric: tabular-nums;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 16%, #000 90%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 16%, #000 90%, transparent 100%); }
+.pt-odo .od { display: inline-block; vertical-align: top; height: 1.4em; clip-path: inset(0 -.3em); }
+.pt-odo .od-c { display: inline-block; vertical-align: top; }
+.pt-odo .od-s { display: block; translate: 0 calc(var(--from) * -1.4em); }
+.pt-odo .od-s > span { display: block; height: 1.4em; }
+.pt-nums b.go .od-s { translate: 0 calc(var(--to) * -1.4em); transition: translate 1.25s cubic-bezier(.22, 1, .36, 1); }
+.pt-nums.odo b:not(.go) { opacity: 0; transform: translateY(14px); }
+.pt-nums b { display: inline-block; transition: opacity .6s ease, transform .9s cubic-bezier(.16, 1, .3, 1); }
 
 /* ---------- Who we partner with: photo grid, three across ---------- */
 .pt-types { border-top: 1px solid var(--ink); }
