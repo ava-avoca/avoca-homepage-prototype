@@ -67,12 +67,17 @@
   }
   // ---- problem -> solution field: no pinning. The main dots drift down their columns over the section's whole pass through
   // the viewport (0% = its top enters at the bottom, 100% = its bottom leaves at the top) and turn into solutions below the
-  // line. The small ambient dots float on their own the whole time, like particles in an ether.
+  // line. Every dot also wanders on its own the whole time, like particles in an ether.
   const flow = document.querySelector(".sg-flow");
   if (flow) {
     const dots = [...flow.querySelectorAll(".sg-fl")], LINE = 44;
     const seed = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
-    const amb = dots.map((el, i) => el.classList.contains("sg-fl-amb") ? { ph: seed(i) * 6.28, ph2: seed(i + 9) * 6.28, sp: .12 + seed(i + 3) * .18, r: 10 + seed(i + 5) * 18 } : null);
+    // every dot is in flux: each wanders on its own slow loop (two sine waves, its own speed, phase and reach); the small
+    // ambient dots roam further and faster than the labelled ones, so the field never sits still
+    const amb = dots.map((el, i) => {
+      const small = el.classList.contains("sg-fl-amb");
+      return { ph: seed(i) * 6.28, ph2: seed(i + 9) * 6.28, sp: (small ? .45 : .3) + seed(i + 3) * (small ? .5 : .3), r: small ? 14 + seed(i + 5) * 22 : 8 + seed(i + 5) * 10 };
+    });
     let p = 0, on = true;
     const place = (t) => {
       const m = !wide.matches, h = flow.offsetHeight;
@@ -81,12 +86,14 @@
         if (!src) return;
         const [x, a, z] = src.split(",").map(Number), d = +(el.dataset.z || 0);
         // offset parallax: on top of the drift, each dot leads or lags by its depth, centred mid-scroll
-        let oy = d * 140 * (p - 0.5), ox = d * 28 * (p - 0.5);
+        const oy = d * 140 * (p - 0.5), ox = d * 28 * (p - 0.5);
         const f = amb[i];
-        if (f && !reduce) { ox += Math.sin(t * f.sp + f.ph) * f.r; oy += Math.cos(t * f.sp * .8 + f.ph2) * f.r * .8; }
+        // the wander moves the dot but doesn't decide which side of the line it's on, so labels don't flicker at the crossing
+        const wx = reduce ? 0 : Math.sin(t * f.sp + f.ph) * f.r + Math.sin(t * f.sp * 2.3 + f.ph2) * f.r * .25;
+        const wy = reduce ? 0 : Math.cos(t * f.sp * .8 + f.ph2) * f.r * .7 + Math.sin(t * f.sp * 1.7 + f.ph) * f.r * .2;
         const y = a + (z - a) * p + (oy / h) * 100;
         el.style.left = x + "%"; el.style.top = a + "%";
-        el.style.transform = `translate3d(${ox.toFixed(1)}px, ${(((y - a) / 100) * h).toFixed(1)}px, 0)`;
+        el.style.transform = `translate3d(${(ox + wx).toFixed(1)}px, ${(((y - a) / 100) * h + wy).toFixed(1)}px, 0)`;
         el.classList.toggle("is-sol", y > LINE);
       });
     };

@@ -268,3 +268,9 @@
 .sg-cred i { font-style: normal; color: #d9d5ce; transition: color .25s linear; }
 .sg-cred i.is-on { color: var(--ink); }
 @media (max-width: 1023px) { .sg-page .sg-logos:has(.sg-cred) { padding-top: 40px; } .sg-logos .cr-backers-head p.sg-cred { font-size: 9.4vw !important; } .sg-cred-l + .sg-cred-l { padding-left: .6em; } }
+
+/* story: the customer's loop film plays behind the quote (careers.js runs it); the poster photo shows until it starts */
+.sg-st-vid { z-index: 0; filter: saturate(.88) contrast(1.04); }
+.sg-story .sg-vid-btn { left: var(--nav-l, var(--pad)); right: auto; }
+/* the product section's blueprint corner squares stop at its own edge, never over the story film */
+.sg-page .feat .bp-frame :is(.bl, .br) { display: none; }

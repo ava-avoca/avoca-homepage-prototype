@@ -1133,7 +1133,9 @@ for P in _sg:
     </section>
 """ if nums else ""}    <section class="cr-team sg-story" aria-labelledby="sgStory">
       <div class="sg-st-bgs" aria-hidden="true">{bgs}</div>
-      <h2 class="sg-st-title" id="sgStory">{_e(S["title"])}</h2>
+{f"""      <video class="cr-team-vid sg-st-vid" id="crTeamVid" data-mux="{S["video"]}" muted loop playsinline preload="none" poster="{S["slides"][0]["img"] or ""}" aria-hidden="true"></video>
+      <button class="cr-vid-btn sg-vid-btn" type="button" aria-label="Pause video" data-state="playing"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
+""" if S.get("video") else ""}      <h2 class="sg-st-title" id="sgStory">{_e(S["title"])}</h2>
       <div class="cr-team-quote sg-quote" id="sgQuotes" role="region" aria-roledescription="carousel" aria-label="Customer stories">
         <div class="cr-q-stack">{quotes}</div>
         {tabs}
@@ -1165,7 +1167,7 @@ for P in _sg:
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
-  <script src="careers.js?v={{V}}"></script>
+{'  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>' + chr(10) if P["story"].get("video") else ""}  <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
 {('  <script src="stack.js?v=6"></script>\n  <script src="features.js?v=24"></script>\n' + _SG_FEAT_JS) if P.get("flow") else ""}
   <script src="cta-form.js?v=2"></script>

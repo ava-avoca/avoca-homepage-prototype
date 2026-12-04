@@ -198,7 +198,8 @@
             "by": "Keith Chisholm, CTO, Sila Services",
             "href": "customer.html?slug=sila-services"
           }
-        ]
+        ],
+        "video": "y6i7zoryusYRIUq00o3n2lfUXuP012GEC583OOOJw3Mm4"
       },
       "rollout": {
         "title": "From pilot brand to platform standard",
@@ -250,11 +251,11 @@
         "sub": "",
         "items": [
           {
-            "p": "Every brand runs its own scripts",
-            "s": "One playbook, every brand"
+            "p": "Every acquisition brings its own scripts",
+            "s": "One playbook across every brand"
           },
           {
-            "p": "Calls missed after hours",
+            "p": "After-hours calls go to voicemail",
             "s": "Every call answered, 24/7"
           },
           {
@@ -262,32 +263,25 @@
             "s": "Training that stays when CSRs leave"
           },
           {
-            "p": "Booking rate nobody can see",
-            "s": "Booking rate for every brand"
+            "p": "Booking rate varies by CSR and brand",
+            "s": "Every call scored on one rubric"
           },
           {
-            "p": "Acquisitions take months to plug in",
-            "s": "Live calls in about three weeks"
+            "p": "New brands take months to plug in",
+            "s": "New brands live in about three weeks"
           },
           {
             "p": "A different CRM at every brand",
             "s": "ServiceTitan, Housecall Pro, FieldRoutes"
           },
           {
-            "p": "Third-party answering services",
-            "s": "$100M+ booked at Sila"
+            "p": "Leads wait hours for a callback",
+            "s": "Leads called back in seconds"
           },
           {
-            "p": "Overflow on the busiest days",
-            "s": "Overflow covered"
+            "p": "Headcount grows with every brand",
+            "s": "Peak days covered without new hires"
           }
-        ],
-        "stuck": [
-          "Spam and robocalls",
-          "Wrong numbers",
-          "Solicitor calls",
-          "Hang-ups before hello",
-          "Duplicate inquiries"
         ]
       }
     },
