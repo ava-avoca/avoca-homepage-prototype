@@ -64,11 +64,19 @@
 .pt-tier-cta .btn { width: 100%; justify-content: center; }
 
 /* ---------- Partner quote: one card, no tabs; the title on one line in the display face ---------- */
-.pt-page .sg-quote blockquote { font-size: clamp(1.375rem, 1.8vw, 1.75rem); line-height: 1.3; }
-.pt-q-logo { display: block; width: auto; height: 44px; margin-bottom: 24px; }
+.pt-page .sg-quote { padding: 32px 36px 32px; }
+.pt-q-logo { display: block; width: auto; height: 40px; margin-bottom: 28px; }
+/* the site's quote (home stories .st-quote): a rule on the left, the quote mark sitting on it */
+.pt-q-body { position: relative; padding: 4px 0 4px 32px; border-left: 3px solid color-mix(in srgb, var(--navy) 30%, transparent); }
+.pt-qmark { position: absolute; left: -11.5px; top: 18px; width: 20px; padding: 6px 0; background: #fff; color: var(--ombre-3); }
+.pt-qmark svg { display: block; width: 20px; height: 16px; }
+.pt-page .sg-quote blockquote { margin: 0; font: 500 clamp(1.25rem, 1.6vw, 1.5rem)/1.45 var(--sans); letter-spacing: -.01em; color: var(--navy); }
+.pt-page .sg-quote blockquote::before, .pt-page .sg-quote blockquote::after { content: none; }
+.pt-page .sg-quote figcaption { display: flex; flex-direction: column; gap: 6px; margin-top: 20px; font: 500 1rem/1.35 var(--sans); color: color-mix(in srgb, var(--navy) 50%, transparent); }
+.pt-page .sg-quote figcaption b { font-weight: 500; color: var(--navy); }
 /* parallax: the photo is taller than the section and partners.js moves it slower than the page */
 .pt-page .sg-st-bgs { overflow: hidden; }
-.pt-page .sg-st-bg { inset: -12% 0; will-change: transform; }
+.pt-page .sg-st-bg { inset: -5% 0; will-change: transform; }
 .pt-page .sg-st-title { max-width: none; white-space: nowrap; font: 400 clamp(2.5rem, 4.4vw, 4.5rem)/.85 var(--display); letter-spacing: 0; text-transform: uppercase; }
 
 /* ---------- FAQ: head left, plus/minus rows right ---------- */

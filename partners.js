@@ -26,7 +26,7 @@
     const r = sec.getBoundingClientRect(), h = innerHeight;
     if (r.bottom < 0 || r.top > h) return;
     const t = (h - r.top) / (h + r.height) - .5; // -.5 entering, .5 leaving
-    bg.style.transform = `translate3d(0, ${(t * -20).toFixed(2)}%, 0)`;
+    bg.style.transform = `translate3d(0, ${(t * -8).toFixed(2)}%, 0)`;
   };
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(move); }, { passive: true });
   addEventListener("resize", move); move();
