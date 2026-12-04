@@ -494,7 +494,7 @@ def _cpqs(c):
         if k == "bars":
             out = f'<p class="cp-qa-sub">{e(it["sub"])}</p>'
             for lab, a, b, dl in it["bars"]:
-                out += f'<div class="cp-qa-bars"><div class="cp-qa-bh"><b>{e(lab)}</b><span class="cp-qa-delta">{e(dl)}</span></div><div class="cp-qa-bar is-them"><span>On Broccoli</span><div class="cp-qa-hb" role="img" aria-label="{a}%"><i style="width:{a}%"></i></div><em>{a}%</em></div><div class="cp-qa-bar is-us"><span>On Avoca</span><div class="cp-qa-hb" role="img" aria-label="{b}%"><i style="width:{b}%"></i></div><em>{b}%</em></div></div>'
+                out += f'<div class="cp-qa-bars"><div class="cp-qa-bh"><b>{e(lab)}</b><span class="cp-qa-delta"><strong>{e(dl.split(" ", 1)[0])}</strong> {e(dl.split(" ", 1)[1] if " " in dl else "")}</span></div><div class="cp-qa-bar is-them"><span>On Broccoli</span><div class="cp-qa-hb" role="img" aria-label="{a}%"><i style="width:{a}%"></i></div><em>{a}%</em></div><div class="cp-qa-bar is-us"><span>On Avoca</span><div class="cp-qa-hb" role="img" aria-label="{b}%"><i style="width:{b}%"></i></div><em>{b}%</em></div></div>'
             return out + f'<p class="cp-qa-note">{e(it["note"])}</p>'
         if k == "versus":
             return '<div class="cp-qa-vs">' + "".join(f'<div class="cp-qa-vs-c{" is-us" if i == 0 else ""}"><span class="cp-qa-who">{e(w)}</span><b>{e(n)}</b><span class="cp-qa-unit">{e(u)}</span><p>{e(t)}</p></div>' for i, (w, n, u, t) in enumerate(it["versus"])) + '</div>'

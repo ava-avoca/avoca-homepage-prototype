@@ -863,3 +863,15 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-qsec .cp-qa-bars .cp-qa-verdict .is-them { color: color-mix(in srgb, var(--cream) 70%, var(--navy)); }
 .cp-qsec .cp-qa-bars .cp-qa-verdict .is-us { color: var(--cream); }
 .cp-qsec .cp-qa-bars .cp-qa-verdict .is-us svg, .cp-qsec .cp-qa-bars .cp-qa-link { color: var(--ombre-1); }
+/* the point gain is the takeaway: big in the number face beside the call type; the two rates drop to small labels */
+.cp-qa-bars .cp-qa-bh { align-items: flex-end; margin-bottom: 8px; }
+.cp-qa-bars .cp-qa-delta { display: inline-flex; align-items: baseline; gap: 8px; padding: 0; background: none; color: var(--cream); font: 600 .9375rem/1 var(--font-sans); }
+.cp-qa-bars .cp-qa-delta strong { font: 400 clamp(2.5rem, 3.4vw, 3.25rem)/.85 var(--font-num); letter-spacing: -.02em; }
+.cp-qa-bars .cp-qa-bar { grid-template-columns: 6.5rem minmax(0, 1fr) 3rem; }
+.cp-qa-bars .cp-qa-bar em { font: 600 .9375rem/1 var(--font-sans); }
+/* booking-rate box: white verdict strip under the blue, navy type, blue marks and link */
+.cp-qsec .cp-qa-bars .cp-qa-verdict { border-top-color: var(--blue); }
+.cp-qsec .cp-qa-bars .cp-qa-verdict::before, .cp-qsec .cp-qa-bars:hover .cp-qa-verdict::before { background: #fff; }
+.cp-qsec .cp-qa-bars .cp-qa-verdict .is-them, .cp-qsec .cp-qa-bars:hover .cp-qa-verdict .is-them { color: #4d566b; }
+.cp-qsec .cp-qa-bars .cp-qa-verdict .is-us, .cp-qsec .cp-qa-bars:hover .cp-qa-verdict .is-us { color: var(--navy); }
+.cp-qsec .cp-qa-bars .cp-qa-verdict .is-us svg, .cp-qsec .cp-qa-bars .cp-qa-link, .cp-qsec .cp-qa-bars:hover .cp-qa-verdict .is-us svg, .cp-qsec .cp-qa-bars:hover .cp-qa-link { color: var(--blue); }
