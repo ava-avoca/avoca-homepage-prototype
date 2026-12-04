@@ -666,3 +666,37 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-houses .hs-a { fill: var(--ombre-1); }
 .cp-houses .hs-b { fill: var(--blue); }
 .cp-houses .hs-c { fill: var(--ombre-3); }
+
+/* ---------- Why businesses choose Avoca: the PE page's coloured rows (careers.css + segments.css rules, copied here since this page doesn't load them) ---------- */
+.cp-pillars { --pad: 2.78vw; --ink: var(--navy); --sky: var(--ombre-1); --display: var(--font-display); --sans: var(--font-sans); --muted: #4d566b; } /* the careers/segments tokens these rules use */
+.cp-pillars { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 5vw; align-items: start; padding: 120px var(--nav-r, var(--pad)) 120px var(--nav-l, var(--pad)); }
+.cp-pillars .cr-vrows { margin: 0; padding: 0; list-style: none; container-type: inline-size; }
+.cp-pillars .cr-vrow { --bg: var(--blue); --fg: #fff; background: var(--bg); color: var(--fg); }
+.cp-pillars .cr-vrow[data-tone="b1"] { --bg: color-mix(in srgb, var(--sky) 45%, #fff); --fg: var(--ink); }
+.cp-pillars .cr-vrow[data-tone="b2"] { --bg: var(--sky); --fg: var(--ink); }
+.cp-pillars .cr-vrow[data-tone="b3"] { --bg: var(--blue); --fg: #fff; }
+.cp-pillars .cr-vrow[data-tone="b4"] { --bg: var(--ink); --fg: #fff; }
+.cp-pillars .cr-vrow template { display: none; }
+.cp-pillars .cr-vrow button { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; padding: clamp(14px, 1.15vw, 22px) clamp(20px, 2.4vw, 40px);
+  border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: 400 clamp(2rem, 8.2cqw, 4.25rem)/.9 var(--display) !important; font-synthesis: none; text-transform: uppercase; }
+.cp-pillars .cr-vrow button span { max-width: 22ch; padding-top: .08em; }
+.cp-pillars .cr-arr { width: 26px; height: 26px; flex: none; }
+.cp-pillars .cr-vrow button:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; }
+.cp-pillars .sg-row-m { display: none; }
+.cp-pillars .cr-vside { position: sticky; top: 120px; padding-top: 8px; }
+.cp-pillars .cr-vside h2 { max-width: 26ch; margin: 0 0 24px; font: 600 clamp(1.5rem, 1.8vw, 1.75rem)/1.12 var(--sans) !important; letter-spacing: -.01em; color: var(--ink); }
+.cp-pillars .cr-vside h2::after { content: ""; display: block; margin-top: 32px; border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+.cp-pillars .cr-vtext { animation: cp-vin .45s cubic-bezier(.2, .7, .2, 1); }
+.cp-pillars .cr-vtext > p { margin: 0; max-width: 40ch; font: 500 clamp(1.125rem, 1.4vw, 1.375rem)/1.45 var(--sans); color: var(--ink); text-wrap: pretty; }
+.cp-pillars .cr-vtext > p.sg-side-sub { color: var(--muted); }
+@keyframes cp-vin { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 1023px) {
+  .cp-pillars { --pad: 20px; grid-template-columns: 1fr; row-gap: 32px; padding: 72px var(--pad); }
+  .cp-pillars .cr-vside { position: static; order: -1; }
+  .cp-pillars .cr-vside h2 { margin: 0; }
+  .cp-pillars .sg-side-out { display: none; }
+  .cp-pillars .cr-vrow button { padding: 16px 20px; }
+  .cp-pillars .sg-row-m { display: block; padding: 0 20px 24px; font: 500 1.0625rem/1.45 var(--sans); }
+  .cp-pillars .sg-row-m > p { margin: 0; }
+  .cp-pillars .sg-row:not(.is-open) .sg-row-m { display: none; }
+}

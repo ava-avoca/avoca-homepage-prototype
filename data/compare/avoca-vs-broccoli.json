@@ -69,6 +69,28 @@
    ]
   }
  },
+ "whyRows": {
+  "title": "Why businesses choose Avoca over Broccoli",
+  "lede": "Avoca books jobs the way you do, with your fees, job types and emergency rules, whether you run one shop or many.",
+  "items": [
+   {
+    "title": "Built around your rules",
+    "text": "Avoca builds the agent around your service fees, emergency rules, job types and tags."
+   },
+   {
+    "title": "Backed by a real team",
+    "text": "After launch, an implementation manager, a customer success manager and engineers make your changes for you."
+   },
+   {
+    "title": "More booked jobs",
+    "text": "One home services business went from 75% on Broccoli to 89% on Avoca. The typical switcher books 3.5 more jobs per 100 bookable calls."
+   },
+   {
+    "title": "Proven at scale",
+    "text": "Sila Services booked $100M+ through Avoca in 2026 across 40+ brands, in one dashboard. 80+ other groups run 650+ locations on Avoca."
+   }
+  ]
+ },
  "glance": {
   "title": "Where each one fits",
   "columns": [
