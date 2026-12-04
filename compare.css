@@ -630,17 +630,17 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 
 /* ---------- Hero bento (staging content): the 130+ stat and its curve on the left, the logos of operators who chose Avoca over
    the competitor on the right, every piece in its own flat box. Replaces the striped placeholder visual and the logo marquee. */
-.cp-hb { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; margin-top: 96px; }
+.cp-hb { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 8px; margin-top: 96px; }
 .cp-hb > div { border: 1px solid var(--rule); background: var(--cream-2); }
-.cp-hb-stat { display: grid; grid-template-rows: auto 1fr; gap: 48px; padding: 48px; }
+.cp-hb-stat { display: grid; grid-template-rows: auto 1fr; gap: 40px; padding: 32px; }
 .cp-hb-copy b { display: block; font: 400 clamp(3.25rem, 4.6vw, 4.75rem)/.9 var(--font-num); letter-spacing: -.02em; color: var(--navy); }
 .cp-hb-copy p { max-width: 30ch; margin: 20px 0 0; font: 500 1.125rem/1.45 var(--font-sans); color: var(--navy); text-wrap: pretty; }
 .cp-chart { position: relative; align-self: end; margin: 0; }
 .cp-chart svg { display: block; width: 100%; height: clamp(140px, 13vw, 200px); overflow: visible; }
 .cp-chart figcaption { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); font: 500 .875rem/1.2 var(--font-sans); color: var(--muted); }
 .cp-chart figcaption .is-now { color: var(--blue); }
-.cp-hb-logos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border: 0 !important; background: none !important; }
-.cp-hb-k { grid-column: 1 / -1; display: flex; align-items: center; margin: 0; padding: 24px; border: 1px solid var(--rule); background: var(--cream-2);
+.cp-hb-logos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 0 !important; background: none !important; }
+.cp-hb-k { grid-column: 1 / -1; display: flex; align-items: center; margin: 0; padding: 20px 24px; border: 1px solid var(--rule); background: var(--cream-2);
   font: 600 1.0625rem/1.4 var(--font-sans); color: var(--navy); text-wrap: balance; }
 .cp-hb-logo { display: grid; place-items: center; min-height: 84px; padding: 16px 24px; border: 1px solid var(--rule); background: var(--cream-2); }
 .cp-hb-logo img { display: block; max-width: min(140px, 100%); max-height: 40px; width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: .65; }

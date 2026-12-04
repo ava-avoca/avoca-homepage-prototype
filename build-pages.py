@@ -426,7 +426,7 @@ def _cp_houses(counts=(1, 1, 1, 1, 2, 2, 2, 3, 3, 4, 5, 6, 8)):
         for k in range(n):
             y = H - (k + 1) * (B + R + G) + G
             out.append(f'<path class="hs-{tone}" d="M{x} {y + R}L{x + W / 2} {y}L{x + W} {y + R}V{y + R + B}H{x}Z"/>')
-    return f'<svg viewBox="0 0 {len(counts) * (W + C) - C} {H}" preserveAspectRatio="xMidYMax meet">{"".join(out)}</svg>'
+    return f'<svg viewBox="0 0 {len(counts) * (W + C) - C} {H}" preserveAspectRatio="xMaxYMax meet">{"".join(out)}</svg>'
 def _h1dim(s):
     # hero headline: one run of text, no break; with two sentences the first is dimmed (50%)
     a, sep, b = str(s).partition(". ")
