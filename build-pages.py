@@ -200,43 +200,49 @@ open("blog.html", "w").write(blog_home.replace("{V}", V))
 open("blog-post.html", "w").write(blog_post.replace("{V}", V))
 print("built blog.html, blog-post.html")
 
-# ---------------- Talk to AI: same chrome (nav + footer); data from data/talk.js (fetch-talk.py), behaviour in talk.js ----------------
+# ---------------- Talk to AI: a full-screen takeover (own bar, no site nav or footer). Each voice is a generative object on a
+# canvas with its own ground (navy, bright blue, rust); swiping between them blends the ground. Listen drives the object from
+# the voice's audio (assets/talk/<slug>.mp3, local so it can be analysed). Then your info, then the call. Behaviour in talk.js.
 thead = head.replace("</head>", '  <link rel="stylesheet" href="talk.css?v={V}" />\n</head>')
-ttail = f"""
-{footer}
+TX_CLOSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+STEP_LABELS = ["Pick a voice", "Your details", "Take the call"]
+steps = "".join(f'<li data-step="{i}"><span>0{i}</span>{l}</li>' for i, l in enumerate(STEP_LABELS, 1))
+talk = thead.replace("{TITLE}", "Talk to Avoca's AI CSR | Avoca") + "\n" + f"""<body class="vox-body">
+  <main class="vox" id="vox" data-step="1">
+    <canvas class="vox-cv" id="voxCv" aria-hidden="true"></canvas>
+    <header class="vox-bar">
+      <a class="vox-logo" href="index.html" aria-label="Avoca home"></a>
+      <ol class="vox-steps" id="voxSteps" aria-label="Demo progress">{steps}</ol>
+      <a class="vox-close" href="index.html" aria-label="Close">{TX_CLOSE}</a>
+    </header>
+
+    <section class="vox-pick" id="voxPick" aria-roledescription="carousel" aria-label="Voices">
+      <div class="vox-copy">
+        <h1 class="vox-name"><span id="voxName"></span></h1>
+        <ul class="vox-blurb" id="voxBlurb" aria-live="polite"></ul>
+      </div>
+      <div class="vox-lwrap">
+        <button type="button" class="vox-listen" id="voxListen"><i class="vox-li"><svg viewBox="0 0 256 256" aria-hidden="true" data-lt="play"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><b class="vox-pause" aria-hidden="true"></b></i><span class="vox-ll">Listen</span><b class="vox-lp" aria-hidden="true"></b></button>
+        <span class="vox-key" aria-hidden="true">press space</span>
+      </div>
+      <div class="vox-acts">
+        <button type="button" class="btn vox-go" id="voxGo" data-variant="shift" data-tone="cream" data-size="lg"></button>
+      </div>
+      <div class="vox-pager"><p>Swipe to hear another voice</p><ol id="voxDots"></ol></div>
+    </section>
+
+    <section class="vox-form" id="voxForm" aria-label="Your details" hidden></section>
+    <section class="vox-call" id="voxCall" aria-label="The call" hidden></section>
+  </main>
   <script src="btn.js?v=1"></script>
-  <script src="nav.js?v=1794969011"></script>
   <script src="data/talk.js?v={{V}}"></script>
   <script src="talk.js?v={{V}}"></script>
-  <script src="stripes.js"></script>
-  <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=36"></script>
+  <script src="cta-form.js?v={{V}}"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
+  <script src="lottie-icons.js?v={{V}}"></script>
 </body>
 </html>
 """
-STEP_LABELS = ["Select Voice", "Add Your Info", "Receive a Call"]
-steps = "".join(f'<li class="tk-step" data-step="{i}"><span class="tk-n">0{i}</span><span class="tk-l">{l}</span><i class="tk-dot" aria-hidden="true"></i></li>' for i, l in enumerate(STEP_LABELS, 1))
-talk = thead.replace("{TITLE}", "Talk to Avoca's AI CSR | Avoca") + "\n" + top + f"""
-  <main class="tk-page" id="talkPage">
-    <section class="tk bp" data-frame="on">
-      {FRAME}
-      <div class="tk-in">
-        <div class="tk-copy">
-          <h1>Talk to Avoca's AI CSR</h1>
-          <p class="tk-sub">Hear exactly what your customers hear.</p>
-          <ol class="tk-steps" id="tkSteps" aria-label="Demo progress">{steps}</ol>
-        </div>
-        <div class="tk-stage">
-          <img class="tk-sky" src="assets/sky-poster.jpg?v=2" alt="" aria-hidden="true">
-          <div class="tk-tint" aria-hidden="true"></div>
-          <div class="cardboard grain tk-grain" aria-hidden="true"></div>
-          <div class="tk-panel" id="tkPanel" aria-live="polite"></div>
-          <div class="stripes tk-stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        </div>
-      </div>
-    </section>
-  </main>
-""" + ttail
 open("talk.html", "w").write(talk.replace("{V}", V))
 print("built talk.html")
 
