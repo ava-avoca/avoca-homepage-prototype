@@ -1,0 +1,197 @@
+{
+  "quote": {
+    "title": "One platform, one front office",
+    "body": "Calls, bookings and follow-ups for every location, all running on one platform.",
+    "film": "https://stream.mux.com/3yc3sJt01zvU3fjuxkWrO4lT1Guec1LGyCm01hWv00eikk"
+  },
+  "calls": {
+    "title": "Meet the AI front office",
+    "body": "Listen to how Avoca handles real calls across trades and needs.",
+    "items": [
+      {
+        "tag": "Quote",
+        "icon": "quote",
+        "title": "AC and water heater replacement",
+        "text": "New homeowner books a next-day quote for AC and water heater.",
+        "lines": [
+          [
+            "Customer",
+            "We just bought the house, and the AC and water heater are both old."
+          ],
+          [
+            "Avoca",
+            "I can send a comfort advisor tomorrow to quote both."
+          ],
+          [
+            "Customer",
+            "Could you do tomorrow morning?"
+          ],
+          [
+            "Avoca",
+            "You're booked for 9 to 11 AM tomorrow."
+          ]
+        ],
+        "meta": [
+          [
+            "Customer",
+            "Priya Shah"
+          ],
+          [
+            "Address",
+            "27 Linden Ave"
+          ],
+          [
+            "Issue",
+            "AC, water heater"
+          ]
+        ],
+        "src": ""
+      },
+      {
+        "tag": "Booking",
+        "icon": "booking",
+        "title": "Emergency water heater leak",
+        "text": "AI books a same-day fix for a leaking water heater.",
+        "lines": [
+          [
+            "Customer",
+            "My water heater is leaking all over the garage."
+          ],
+          [
+            "Avoca",
+            "Shut the cold supply valve on top. I can get a tech out today."
+          ],
+          [
+            "Customer",
+            "Could you get me in before 5?"
+          ],
+          [
+            "Avoca",
+            "You're booked for 1 to 3 PM today."
+          ]
+        ],
+        "meta": [
+          [
+            "Customer",
+            "Dana Whitfield"
+          ],
+          [
+            "Address",
+            "418 Alder St"
+          ],
+          [
+            "Issue",
+            "Water heater leak"
+          ]
+        ],
+        "src": ""
+      },
+      {
+        "tag": "Dispatch",
+        "icon": "dispatch",
+        "title": "AC and fire alarm booking",
+        "text": "Avoca books two service visits in a single call.",
+        "lines": [
+          [
+            "Customer",
+            "My AC is out and the fire alarm keeps chirping."
+          ],
+          [
+            "Avoca",
+            "I can book both, an AC repair and an electrician."
+          ],
+          [
+            "Customer",
+            "Can they both come today?"
+          ],
+          [
+            "Avoca",
+            "AC at 10 AM, electrician at 2 PM. You're all set."
+          ]
+        ],
+        "meta": [
+          [
+            "Customer",
+            "Marcus Lee"
+          ],
+          [
+            "Address",
+            "91 Harbor Rd"
+          ],
+          [
+            "Issue",
+            "AC out, fire alarm"
+          ]
+        ],
+        "src": ""
+      },
+      {
+        "tag": "New lead",
+        "icon": "lead",
+        "title": "Billing dispute escalation",
+        "text": "Avoca logs the concern and loops in a manager fast.",
+        "lines": [
+          [
+            "Customer",
+            "I was charged twice for my last service."
+          ],
+          [
+            "Avoca",
+            "Sorry about that. I've logged it for our billing manager."
+          ],
+          [
+            "Customer",
+            "When will I hear back?"
+          ],
+          [
+            "Avoca",
+            "A manager will call you within the hour."
+          ]
+        ],
+        "meta": [
+          [
+            "Customer",
+            "Erin Walsh"
+          ],
+          [
+            "Address",
+            "6 Birch Ct"
+          ],
+          [
+            "Issue",
+            "Double charge"
+          ]
+        ],
+        "src": ""
+      }
+    ]
+  },
+  "after": {
+    "title": "What happens after you book",
+    "dots": "Each square is a call Avoca answers for you once you're live.",
+    "steps": [
+      {
+        "title": "Book your demo",
+        "text": "Pick a time and tell us how your calls run today."
+      },
+      {
+        "title": "See it on your calls",
+        "text": "We walk through Avoca on calls from your trade and your CRM."
+      },
+      {
+        "title": "Set up your agent",
+        "text": "We connect your CRM and train the agent on your services and rules."
+      },
+      {
+        "title": "Go live",
+        "text": "Avoca answers every call, and you see every booking in one place."
+      }
+    ],
+    "at": [
+      0,
+      0.15,
+      0.4,
+      0.7
+    ]
+  }
+}

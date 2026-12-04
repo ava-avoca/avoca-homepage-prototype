@@ -27,13 +27,67 @@ body.dm-body { min-height: 100vh; display: flex; flex-direction: column; }
 .dm-form [hidden] { display: none !important; }
 .dm-err { margin: 0; font-size: 14px; color: var(--blue); }
 .dm-s2 { margin-top: 10px; }
-.dm-s2 .cta-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.dm-s2 .cta-f { position: relative; display: block; grid-column: auto; }
+/* step two fields: the site standard (.cta-f + cta-form.js floating labels + custom dropdowns); notched-label rules below */
+.dm-s2 .cta-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.dm-s2 .cta-f { min-width: 0; }
 .dm-s2 .cta-f.cta-wide { grid-column: 1 / -1; }
-.dm-s2 .cta-f input, .dm-s2 .cta-f select { all: unset; box-sizing: border-box; width: 100%; height: 52px; padding: 0 16px; line-height: 50px;
-  font: 500 15px/50px var(--font-sans); color: var(--navy); background: var(--cream-2); border: 1px solid var(--rule); }
-.dm-s2 .cta-f select:invalid { color: color-mix(in srgb, var(--navy) 60%, var(--cream)); }
-.dm-s2 .cta-f input:focus, .dm-s2 .cta-f select:focus { border-color: var(--navy); }
+/* ===== step two: the notched-label UX from the compare hero / Talk form (compare.css, talk.css), scoped to .dm-s2 ===== */
+/* ===== hero form fields: taller, and a notched outline when focused / filled (label sits in the top border) ===== */
+.dm-s2 .cta-email { height: 64px; }
+.dm-s2 .cta-f { height: 60px; }
+.dm-s2 .cta-email, .dm-s2 .cta-f { position: relative; }
+.dm-s2 .fl-wrap input { padding-top: 0 !important; font-size: 17px; }
+.dm-s2 .fl-lab { transition: top .18s ease, font-size .18s ease, color .18s ease, padding .18s ease; }
+.dm-s2 .cta-email.fl-wrap .fl-lab { left: 20px; font-size: 17px; }
+.dm-s2 .cta-f.fl-wrap .fl-lab { left: 16px; font-size: 15px; }
+.dm-s2 .fl-wrap input:focus ~ .fl-lab, .dm-s2 .fl-wrap input:not(:placeholder-shown) ~ .fl-lab {
+  top: 0 !important; transform: translateY(-50%) !important; font-size: 13px !important; padding: 0 6px; margin-left: -6px;
+  background: var(--cream); color: color-mix(in srgb, var(--navy) 62%, transparent); }
+.dm-s2 .cta-email:focus-within, .dm-s2 .cta-f:focus-within {
+  box-shadow: none; outline: 1.5px solid color-mix(in srgb, var(--navy) 45%, transparent); outline-offset: -1.5px; }
+.dm-s2 .cta-email, .dm-s2 .cta-f { overflow: visible; }
+/* focused field: brand-blue outline and label (filled but not focused keeps the grey notch) */
+.dm-s2 .cta-email:focus-within, .dm-s2 .cta-f:focus-within { outline: 2px solid color-mix(in srgb, var(--blue) 70%, transparent); outline-offset: -2px; }
+.dm-s2 .fl-wrap input:focus ~ .fl-lab { color: var(--blue) !important; }
+/* smoother focus: the label glides into the border and the outline eases in */
+.dm-s2 .fl-lab { transition: top .32s cubic-bezier(.22,1,.36,1), transform .32s cubic-bezier(.22,1,.36,1), font-size .32s cubic-bezier(.22,1,.36,1), color .25s ease, padding .32s cubic-bezier(.22,1,.36,1), background-color .2s ease !important; }
+.dm-s2 .cta-email, .dm-s2 .cta-f { outline: 2px solid transparent; outline-offset: -2px; transition: outline-color .3s cubic-bezier(.22,1,.36,1); }
+.dm-s2 .cta-email:has(input:not(:placeholder-shown)):not(:focus-within), .dm-s2 .cta-f:has(input:not(:placeholder-shown)):not(:focus-within) { outline-color: color-mix(in srgb, var(--navy) 35%, transparent); }
+.dm-s2 .fl-wrap:focus-within .fl-lab { top: 0 !important; transform: translateY(-50%) !important; font-size: 13px !important; padding: 0 6px; margin-left: -6px; background: var(--cream); color: var(--blue) !important; }
+/* hero form dropdowns get the same notched UX as the text fields: label in the field until a value is picked, then it
+   sits in the top border (grey); open / focused = brand-blue outline + blue label. More room between fields. */
+.dm-s2 .cta-fields { gap: 16px; }
+.dm-s2 .dd-lab { font-size: 15px; transition: top .32s cubic-bezier(.22,1,.36,1), transform .32s cubic-bezier(.22,1,.36,1), font-size .32s cubic-bezier(.22,1,.36,1), color .25s ease, padding .32s cubic-bezier(.22,1,.36,1); }
+.dm-s2 .dd.has .dd-lab, .dm-s2 .dd.open .dd-lab {
+  top: 0 !important; transform: translateY(-50%) !important; font-size: 13px !important; padding: 0 6px; margin-left: -6px; background: var(--cream);
+  color: color-mix(in srgb, var(--navy) 62%, transparent); }
+.dm-s2 .dd.open .dd-lab, .dm-s2 .dd:focus-within .dd-lab { color: var(--blue) !important; }
+.dm-s2 .dd:focus-within:not(.has) .dd-lab { top: 50% !important; transform: translateY(-50%) !important; font-size: 15px !important; padding: 0; margin-left: 0; background: none; }
+.dm-s2 .dd.open:not(.has) .dd-lab { top: 0 !important; font-size: 13px !important; padding: 0 6px; margin-left: -6px; background: var(--cream); }
+.dm-s2 .dd-val { margin-top: 0; font-size: 17px; }
+.dm-s2 .dd.has:not(:focus-within):not(.open) { outline-color: color-mix(in srgb, var(--navy) 35%, transparent); }
+.dm-s2 .dd.open { outline-color: color-mix(in srgb, var(--blue) 70%, transparent); }
+.dm-s2.cta-form .cta-f.dd > button.dd-btn:focus-visible { box-shadow: none; }
+/* filled but not focused: no notch, no heavier outline. The label tucks small inside the top of the field and the value
+   sits under it; the notched border label (and its gap) only appears while the field is focused / open. */
+.dm-s2 .fl-wrap:not(:focus-within) input:not(:placeholder-shown) ~ .fl-lab,
+.dm-s2 .dd.has:not(.open):not(:focus-within) .dd-lab {
+  top: 9px !important; transform: none !important; font-size: 11.5px !important; padding: 0 !important; margin-left: 0 !important; background: none !important;
+  color: color-mix(in srgb, var(--navy) 55%, transparent) !important; }
+.dm-s2 .fl-wrap:not(:focus-within):has(input:not(:placeholder-shown)) input { padding-top: 16px !important; }
+.dm-s2 .dd.has:not(.open):not(:focus-within) .dd-val { margin-top: 16px; }
+.dm-s2 .cta-email:has(input:not(:placeholder-shown)):not(:focus-within),
+.dm-s2 .cta-f:has(input:not(:placeholder-shown)):not(:focus-within),
+.dm-s2 .dd.has:not(:focus-within):not(.open) { outline-color: transparent; }
+/* field spacing: tight (8px) at rest; a field only gets extra room above it while it's focused / open, so its border label
+   has space. Eased so the shift is gentle. */
+.dm-s2 .cta-fields { gap: 8px; }
+.dm-s2 .cta-fields .cta-f { margin-top: 0; transition: margin-top .32s cubic-bezier(.22,1,.36,1), outline-color .3s cubic-bezier(.22,1,.36,1); }
+/* white fields on the cream page: the notch reads as a gap (page cream above the line, white below) */
+.dm-s2 .cta-f { background: #fff; box-shadow: inset 0 0 0 1px var(--rule); }
+.dm-s2 .cta-f:focus-within, .dm-s2 .cta-f.dd.open { box-shadow: none; }
+.dm-s2 .fl-wrap:focus-within .fl-lab, .dm-s2 .fl-wrap input:not(:placeholder-shown) ~ .fl-lab, .dm-s2 .dd.open .dd-lab, .dm-s2 .dd.has:focus-within .dd-lab { background: linear-gradient(var(--cream) 50%, #fff 50%) !important; }
+.dm-s2 .cta-fields .cta-f { margin-top: 0 !important; }
 .dm-done { margin: 0; padding: 24px; background: var(--cream-2); border: 1px solid var(--rule); font-size: 17px; text-align: center; color: var(--navy); }
 .dm-trust { margin-top: 64px; width: 100%; }
 .dm-trust p { margin: 0 0 22px; font-size: 15px; color: var(--navy); }
@@ -78,7 +132,7 @@ body.dm-body { min-height: 100vh; display: flex; flex-direction: column; }
   .dm-foot-logo { display: none; }
 }
 
-/* arrows: Phosphor arrow-up-right (fill) everywhere; prev turns it to point down-left */
+/* carousel arrows: Phosphor arrow-right (fill); prev turns it to point left. The "Read the story" link keeps arrow-up-right */
 .dm-prev svg { rotate: 180deg; }
 .dm-read svg { width: 12px; height: 12px; }
 
@@ -89,3 +143,202 @@ body.dm-body { min-height: 100vh; display: flex; flex-direction: column; }
 .dm-partner { height: 34px; width: auto; }
 .dm-rule .cp-tbc { font-size: .92em; padding: 1px 6px; outline: 1.5px dashed color-mix(in srgb, var(--blue) 55%, transparent); }
 .dm-rule .cp-tbc::before { content: "TBC · "; font-weight: 600; color: var(--blue); }
+
+/* ================= Long demo page (demo.html only, body.dm-long): the fold above, then the live /demo page's sections in the
+   segment pages' system (careers.css + segments.css + feat-sg.css). Partner pages stay fold-only. ================= */
+.dm-long > main { flex: 1; }
+.dm-long .dm { box-sizing: border-box; min-height: calc(100svh - 64px); } /* fold + the ticker under it fill the first screen */
+.dm-more .dm-story-sec { margin-top: 56px; }
+
+/* section head: title left, one line of context right (same as the partners page) */
+.dm-head { display: flex; align-items: end; justify-content: space-between; gap: 24px 64px; flex-wrap: wrap; margin-bottom: 56px; }
+.dm-more .dm-head .sg-h2 { margin: 0; }
+.dm-head > p { margin: 0; max-width: 36ch; font: 500 1.125rem/1.45 var(--sans); color: var(--muted); }
+
+
+
+/* closing: the sky block, one button back up to the form */
+
+@media (max-width: 1023px) {
+  .dm-head { margin-bottom: 36px; }
+}
+/* five customer marks on one line */
+.dm-logos { gap: 26px; flex-wrap: nowrap; }
+.dm-logos img { height: 26px; min-width: 0; }
+@media (max-width: 560px) { .dm-logos { flex-wrap: wrap; } }
+
+/* ---------- fold spacing: one rhythm (headline 20 / sub 48 / rule 24 / fields 8 / trust 56 / logos 20), logos span the form's width ---------- */
+.dm-copy h1 { margin-bottom: 20px; }
+.dm-sub { margin-bottom: 48px; line-height: 1.5; text-wrap: balance; }
+.dm-rule { margin-bottom: 24px; }
+.dm-s1, .dm-s2 { gap: 8px; }
+.dm-trust { margin-top: 56px; }
+.dm-trust p { margin-bottom: 36px; }
+.dm-logos { justify-content: space-between; gap: 20px; }
+@media (max-width: 560px) { .dm-logos { justify-content: center; } }
+
+/* story band: starts right on the ticker's rule, the customer montage film behind the quote */
+.dm-more .dm-story-sec { margin-top: 0; }
+.dm-film { width: 100%; height: 100%; object-fit: cover; filter: saturate(.88) contrast(1.04); }
+
+/* the card keeps the same 24px gap to the right edge as to the top at every width (the 1600px cap left a wider gap on big screens) */
+.dm { width: auto; margin: 0 24px; }
+/* story band title a step smaller than the segment pages' */
+.dm-more .sg-st-title { max-width: none; white-space: nowrap; font: 400 clamp(32px, 2.8vw, 44px)/.95 var(--font-display, var(--display)); letter-spacing: .005em; text-transform: uppercase; }
+@media (max-width: 639px) { .dm-more .sg-st-title { white-space: normal; } }
+
+/* ---------- call accordion: centred head, four calls in a row; the open one is wide, the rest fold to their tag ---------- */
+.dm-head-c { display: grid; justify-items: center; gap: 16px; text-align: center; }
+.dm-head-c > p { max-width: 44ch; }
+.dm-acc-row { display: flex; gap: 12px; height: clamp(480px, 40vw, 580px); margin: 0; padding: 0; list-style: none; }
+.dm-acc { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; background: color-mix(in srgb, var(--ink) 5%, var(--cream, #efe8dc));
+  transition: flex-grow .6s cubic-bezier(.65, 0, .35, 1), background-color .3s; }
+.dm-acc.is-open { flex-grow: 2.8; background: var(--cream-2, #f8f6f2); outline: 1px solid var(--ink); outline-offset: -1px; }
+.dm-acc:not(.is-open):hover { background: color-mix(in srgb, var(--ink) 9%, var(--cream, #efe8dc)); }
+.dm-acc-tag { all: unset; box-sizing: border-box; position: absolute; z-index: 2; inset: 0; display: flex; align-items: flex-start; padding: 24px; cursor: pointer; }
+.dm-acc-tag > * { pointer-events: none; }
+.dm-acc-tag { gap: 10px; font: 600 .9375rem/1 var(--sans); color: var(--ink); }
+.dm-acc-tag svg { width: 20px; height: 20px; flex: none; margin-top: -2px; }
+.dm-acc-tag span { white-space: nowrap; }
+.dm-acc.is-open .dm-acc-tag { inset: 24px auto auto 24px; padding: 12px 18px; background: #fff; box-shadow: 4px 4px 0 var(--ink); cursor: default; }
+.dm-acc.is-open .dm-acc-tag:focus-visible, .dm-acc-tag:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.dm-acc-body { position: absolute; inset: 0; display: flex; flex-direction: column; min-width: min(640px, 64vw); opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; }
+.dm-acc.is-open .dm-acc-body { opacity: 1; visibility: visible; transition: opacity .4s .3s, visibility 0s; }
+.dm-acc-stage { flex: 1; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 96px 40px 24px; text-align: center; }
+.dm-acc-stage h3 { margin: 0; font: 600 1.375rem/1.25 var(--sans); letter-spacing: -.01em; color: var(--ink); }
+.dm-acc-stage p { margin: 0 0 20px; max-width: 40ch; font: 500 1rem/1.5 var(--sans); color: var(--muted); }
+.dm-wave { display: flex; align-items: center; gap: 5px; height: 56px; }
+.dm-wave i { width: 4px; height: 100%; background: var(--ink); transform-origin: center; scale: 1 var(--h, .5); transition: scale .3s; }
+.dm-wave i:nth-child(1), .dm-wave i:nth-child(7) { --h: .28; } .dm-wave i:nth-child(2), .dm-wave i:nth-child(6) { --h: .55; }
+.dm-wave i:nth-child(3), .dm-wave i:nth-child(5) { --h: .75; } .dm-wave i:nth-child(4) { --h: 1; }
+.dm-acc.playing .dm-wave i { animation: dm-wave .9s ease-in-out infinite alternate; }
+.dm-acc.playing .dm-wave i:nth-child(2n) { animation-delay: -.45s; } .dm-acc.playing .dm-wave i:nth-child(3n) { animation-delay: -.2s; }
+@keyframes dm-wave { from { scale: 1 .2; } to { scale: 1 1; } }
+.dm-acc.ai .dm-wave i { background: var(--blue); }
+
+.dm-acc-player { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; gap: 16px; padding: 0 14px; }
+.dm-acc-player button { all: unset; display: grid; place-items: center; width: 40px; height: 40px; cursor: pointer; color: var(--ink); transition: background-color .2s, color .2s; }
+.dm-acc-player button:hover, .dm-acc-player button:focus-visible { background: var(--ink); color: #fff; }
+.dm-acc-player svg { width: 20px; height: 20px; }
+.dm-acc.playing .dm-acc-play .dm-pl { d: path("M8 4.5v15M16 4.5v15"); }
+.dm-acc-line { margin: 0; min-height: 2.8em; display: grid; place-items: center; text-align: center; font: 500 1.1875rem/1.4 var(--sans); color: var(--ink); }
+.dm-acc.ai .dm-acc-line { color: var(--blue); }
+.dm-acc-track { position: relative; height: 2px; margin: 18px 28px 28px; background: color-mix(in srgb, var(--ink) 25%, transparent); }
+.dm-acc-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--ink); transition: width .6s cubic-bezier(.65, 0, .35, 1); }
+.dm-acc-track b { position: absolute; top: 50%; width: 8px; height: 8px; translate: -50% -50%; background: color-mix(in srgb, var(--ink) 35%, var(--cream-2, #f8f6f2)); transition: background-color .3s; }
+.dm-acc-track b.on { background: var(--ink); }
+.dm-acc-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--ink); }
+.dm-acc-meta > div { min-width: 0; padding: 16px 24px 18px; } .dm-acc-meta > div + div { border-left: 1px solid var(--ink); }
+.dm-acc-meta dt { font: 500 .8125rem/1.2 var(--sans); color: var(--muted); }
+.dm-acc-meta dd { margin: 4px 0 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 500 1.0625rem/1.3 var(--sans); color: var(--ink); }
+
+@media (max-width: 860px) {
+  .dm-acc-row { flex-direction: column; height: auto; }
+  .dm-acc { flex: none; }
+  .dm-acc:not(.is-open) { height: 64px; }
+  .dm-acc.is-open { height: 540px; }
+  .dm-acc-tag { padding: 22px 20px; }
+  .dm-acc-body { min-width: 0; }
+  .dm-acc-meta { grid-template-columns: 1fr; }
+  .dm-acc-meta > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 20px; }
+  .dm-acc-meta > div + div { border-left: 0; border-top: 1px solid var(--ink); }
+  .dm-acc-meta dd { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .dm-acc, .dm-acc-fill { transition: none; } .dm-acc.playing .dm-wave i { animation: none; } }
+.dm-head-c { justify-content: center; }
+@media (max-width: 860px) {
+  .dm-acc.is-open { height: auto; }
+  .dm-acc.is-open .dm-acc-tag { position: relative; inset: auto; margin: 20px 0 0 20px; }
+  .dm-acc.is-open .dm-acc-body { position: static; }
+  .dm-acc-stage { padding: 28px 24px 20px; }
+  .dm-acc-player { padding: 0 10px; }
+  .dm-acc-track { margin: 16px 24px 24px; }
+}
+
+/* Call accordion: same edges as the security section's frame lines below it */
+.dm-calls > .cr-wrap { box-sizing: border-box; width: min(1488px, calc(100% - 48px)); margin-inline: auto; padding-inline: 0; }
+/* Step two: a gap above the submit button */
+.dm-s2 .cta-fields { margin-bottom: 8px; }
+
+/* Call accordion: every panel the same surface and outline; the tag is the brand chip (sky tint, blue caps) */
+.dm-acc, .dm-acc:not(.is-open):hover { background: var(--cream-2, #f8f6f2); outline: 1px solid var(--ink); outline-offset: -1px; }
+.dm-acc:not(.is-open) .dm-acc-chip { color: var(--blue-ink, var(--blue)); background: color-mix(in srgb, var(--sky) 28%, #fff); }
+.dm-acc:not(.is-open):hover .dm-acc-chip { background: color-mix(in srgb, var(--sky) 45%, #fff); }
+.dm-acc-tag, .dm-acc.is-open .dm-acc-tag { inset: 0; padding: 24px; background: none; box-shadow: none; }
+.dm-acc.is-open .dm-acc-tag { inset: 0 auto auto 0; }
+.dm-acc-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; font: 600 .8125rem/1 var(--sans); letter-spacing: .02em; text-transform: uppercase;
+  color: #fff; background: var(--blue); transition: background-color .2s; }
+.dm-acc-chip svg { width: 16px; height: 16px; margin: 0; }
+@media (max-width: 860px) { .dm-acc-tag, .dm-acc.is-open .dm-acc-tag { padding: 20px; } .dm-acc.is-open .dm-acc-tag { margin: 0; } }
+
+
+/* Closed call cards: a preview (quiet waveform, the call's title, a Listen cue) so the narrow panels aren't empty */
+.dm-acc-peek { position: absolute; left: 24px; right: 24px; bottom: 24px; display: grid; justify-items: start; gap: 16px; transition: opacity .25s, translate .25s; }
+.dm-acc.is-open .dm-acc-peek { opacity: 0; translate: 0 8px; visibility: hidden; }
+.dm-peek-t { max-width: 18ch; font: 500 1.125rem/1.3 var(--sans); letter-spacing: -.01em; color: var(--ink); white-space: normal; text-wrap: balance; }
+.dm-peek-cta { display: inline-flex; align-items: center; gap: 8px; padding-top: 16px; width: 100%; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  font: 600 .9375rem/1 var(--sans); color: var(--blue-ink, var(--blue)); }
+.dm-peek-cta svg { width: 16px; height: 16px; }
+.dm-acc:not(.is-open):hover .dm-peek-cta { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 860px) { .dm-acc-peek { display: none; } }
+.dm-acc-tag .dm-peek-t { white-space: normal; }
+.dm-acc-body { min-width: min(640px, 44vw); }
+/* Story band: title and quote card on the same edges as the frame lines below (the --fw frame: 1488px max, 24px gutters) */
+.dm-more .dm-story-sec { --dm-edge: max(24px, calc((100% - 1488px) / 2)); }
+.dm-more .sg-st-title { left: var(--dm-edge); right: var(--dm-edge); }
+
+/* Story band: no card; a one-line description under the title */
+.dm-st-head h2 { margin: 0; font: inherit; letter-spacing: inherit; color: inherit; }
+.dm-st-head p { max-width: 34ch; margin: 16px 0 0; white-space: normal; text-transform: none; letter-spacing: 0; font: 500 clamp(1.0625rem, 1.2vw, 1.25rem)/1.45 var(--sans); color: rgba(255, 255, 255, .86); }
+
+/* Constant Control & Security in light mode on the demo page: the page's cream, navy type, cards like the call cards,
+   so it reads as part of the same page rather than one more dark band */
+.dm-long #control { background: var(--cream); color: var(--navy); padding-top: 40px; }
+.dm-long #control .ct-head p, .dm-long #control .ct-card > p, .dm-long #control .ct-tools-h { color: color-mix(in srgb, var(--navy) 72%, transparent); }
+.dm-long #control .ph { color: color-mix(in srgb, var(--navy) 60%, transparent) !important; }
+.dm-long #control .ct-card { background: var(--cream-2, #f8f6f2); border-color: var(--navy); }
+.dm-long #control .gr-q { background: #fff; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--navy) 14%, transparent); }
+.dm-long #control .gr-row { background: color-mix(in srgb, var(--navy) 5%, #fff); }
+.dm-long #control .gr-row i { color: var(--blue); }
+.dm-long #control .gr-row b { background: var(--navy); color: #fff; }
+.dm-long #control .ct-tools-h::before { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--navy) 35%, transparent)); }
+.dm-long #control .ct-tools-h::after { background: linear-gradient(90deg, color-mix(in srgb, var(--navy) 35%, transparent), transparent); }
+.dm-long #control .tl-tile { background: #fff; border-color: color-mix(in srgb, var(--navy) 14%, transparent); }
+.dm-long #control .tl-tile .tl-w { opacity: 0; }
+.dm-long #control .tl-tile .tl-c { opacity: 1; transform: none; }
+.dm-long #control .tl-tile:hover { border-color: var(--navy); }
+.dm-long #control > .ctrl-frame { border-color: color-mix(in srgb, var(--navy) 18%, transparent); }
+.dm-long #control > .ctrl-frame :is(.tl, .tr) { display: none; }
+.dm-long #control > .ctrl-frame i { background: var(--cream); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--navy) 18%, transparent); }
+.dm-long #control > .ctrl-frame i::after { background: color-mix(in srgb, var(--navy) 40%, transparent); }
+/* lighter box lines (call cards, security cards); integration logos dark at 50% until hover, then full colour */
+.dm-long { --dm-line: color-mix(in srgb, var(--navy) 22%, transparent); }
+.dm-acc, .dm-acc:not(.is-open):hover { outline-color: var(--dm-line); }
+.dm-acc-meta { border-top-color: var(--dm-line); } .dm-acc-meta > div + div { border-left-color: var(--dm-line); border-top-color: var(--dm-line); }
+.dm-long #control .ct-card { border-color: var(--dm-line); }
+.dm-long #control .tl-tile .tl-w { opacity: .5; filter: brightness(0) saturate(0); transform: none; }
+.dm-long #control .tl-tile .tl-c { opacity: 0; }
+.dm-long #control .tl-tile:hover .tl-w { opacity: 0; }
+.dm-long #control .tl-tile:hover .tl-c { opacity: 1; }
+.dm-long #control .tl-tile:hover { border-color: var(--dm-line); }
+.dm-acc.is-open { outline-color: var(--dm-line); }
+/* story title: top inset equals the left inset (the frame edge), measured against the band's width */
+.dm-more .dm-story-sec { container-type: inline-size; }
+.dm-more .sg-st-title { top: max(24px, calc((100cqw - 1488px) / 2)); }
+/* hero card: the hard shadow slides out from under the card on load */
+@keyframes dm-shadow-in { from { box-shadow: 0 0 0 var(--navy); } }
+.dm-card { animation: dm-shadow-in .7s cubic-bezier(.22, 1, .36, 1) .35s both; }
+@media (prefers-reduced-motion: reduce) { .dm-card { animation: none; } }
+
+/* After you book: the private equity page's rollout timeline (team-2 segments.css .sg-roll rules, scoped here), on the frame edges */
+.dm-after { padding: 120px max(24px, calc((100% - 1488px) / 2)); }
+.dm-after .sg-roll-ms { gap: 24px; margin-top: 40px; }
+.dm-after .sg-roll-ms li { align-items: flex-start; }
+.dm-after .sg-roll-ms li::before { margin-top: 6px; }
+.dm-after .sg-roll-ms h3 { margin: 0 0 6px; font: 500 1.25rem/1.3 var(--sans); color: inherit; }
+.dm-after .sg-roll-ms p { margin: 0; max-width: 40ch; font: 500 1rem/1.45 var(--sans); color: inherit; }
+.dm-after .cr-join-copy > p { margin-top: 0; }
+.dm-after .sg-roll-key { max-width: 40ch; margin: 0 0 8px; font: 500 .9375rem/1.4 var(--sans); color: color-mix(in srgb, var(--ink) 65%, transparent); }
+.dm-after .cr-join-copy h2 { font-weight: 500; }
+@media (max-width: 1023px) { .dm-after { padding: 72px 24px; } }

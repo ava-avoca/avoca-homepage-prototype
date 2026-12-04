@@ -357,7 +357,7 @@ print("built events.html")
 # ---------------- Demo (Book a Demo): standalone like the Figma (logo, no nav/footer), industries ticker at the foot ----------------
 # reuses: the closing CTA's step-2 fields (single source: index.html), the customer logos, the industries ticker, customer stories (data/customers.js)
 dm_fields = re.search(r'<div class="cta-fields">.*?</div>(?=\s*<button)', cta, re.S).group(0)
-DM_LOGOS = [("l-apex.svg", "Apex Service Partners"), ("l-windownation.svg", "Window Nation"), ("l-granite.svg", "Granite Comfort"), ("l-genzryan.svg", "Genz-Ryan")]
+DM_LOGOS = [("l-windownation.svg", "Window Nation"), ("l-apex.svg", "Apex Service Partners"), ("l-shipley.svg", "Shipley Energy"), ("l-lodi.svg", "Lodi Garage Door"), ("l-omnia.svg", "Omnia")]
 MAIL = '<svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 1.8L10 8.6l8.5-6.8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'
 dhead = head.replace("</head>", '  <link rel="stylesheet" href="demo.css?v={V}" />\n</head>')
 demo = dhead.replace("{TITLE}", "Book a Demo | Avoca") + "\n" + f"""<body class="cms dm-body">
@@ -400,11 +400,11 @@ demo = dhead.replace("{TITLE}", "Book a Demo | Avoca") + "\n" + f"""<body class=
   <script src="btn.js?v=1"></script>
   <script src="data/customers.js?v={{V}}"></script>
   <script src="demo.js?v={{V}}"></script>
+  <script src="cta-form.js?v={{V}}"></script>
 </body>
 </html>
 """
-open("demo.html", "w").write(demo.replace("{V}", V).replace("{{V}}", V))
-print("built demo.html")
+# demo.html itself is written further down (after _SG_FEAT): the fold above plus the sections below it. Partner pages use the fold only.
 
 # ---------------- Compare pages (Framer's /compare structure, our system): one page per data/compare/<slug>.json -> compare-<slug>.html ----------------
 # Rendered to static HTML here (indexable, FAQ schema in the page). Strings starting "TBC:" render as visible placeholders (.cp-tbc).
@@ -1013,6 +1013,82 @@ _SG_FLOW_AMBZ = [-.9, .8, -.6, 1, -1, .7, -.5, .9, -.8, .6, -.7, 1, .8, -.9]
 # Same markup as index.html minus its own "Win The Customer" header; styled by feat-sg.css, driven by features.js + stack.js.
 _SG_FEAT = re.sub(r'\s*<header class="ft-intro ft-top">.*?</header>', "", block(r'<section class="feat bp"', r'^  </section>'), flags=re.S)
 _SG_FEAT_JS = src[src.index('  <script>\n    // product stack (React'):src.index('</script>', src.index('// product stack (React')) + 9]
+# ---------------- Demo page, below the fold: the live /demo page's content in the segment pages' system (careers.css + segments.css) ----------------
+# copy: data/demo.json. Call recordings aren't in the repo yet: each player is a skeleton until "src" is filled in.
+_DM = _j.load(open("data/demo.json"))
+_DQ, _DC = _DM["quote"], _DM["calls"]
+# call accordion (the customer-story call card, four across): the open call is wide, the others fold to their tag; click one to open it.
+# Play walks the transcript and fills the track. No recordings yet, so each call plays its transcript only ("src" adds the audio later).
+_CI = {  # line icons, 24px grid
+    "quote": '<path d="M8 4h8v3H8zM6 5.5H5v15h14v-15h-1M8.5 11.5h7M8.5 15h5"/>',
+    "booking": '<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15l2 2 4-4"/>',
+    "dispatch": '<path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3v3.5h-7M7 19a1.8 1.8 0 1 0 0-.1M17 19a1.8 1.8 0 1 0 0-.1"/>',
+    "lead": '<path d="M9.5 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2.5 20c.8-3.4 3.6-5.5 7-5.5s6.2 2.1 7 5.5M19 8v6M16 11h6"/>',
+}
+_ico = lambda k: f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">{_CI[k]}</svg>'
+_PLAYI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="dm-pl" d="M7 4.5v15l12-7.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+_FFI = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 6v12l8.5-6zM12 6v12l8.5-6z"/></svg>'
+def _dmcall(k, c):
+    n = len(c["lines"])
+    track = "".join(f'<b style="left:{(j / (n - 1)) * 100:.4f}%"></b>' for j in range(n))
+    meta = "".join(f'<div><dt>{_e(a)}</dt><dd>{_e(b)}</dd></div>' for a, b in c["meta"])
+    script = _e(_j.dumps(c["lines"]))
+    src = f' data-src="{c["src"]}"' if c["src"] else ""
+    return (f'<li class="dm-acc{" is-open" if k == 0 else ""}" data-lines="{script}"{src}>'
+            f'<button type="button" class="dm-acc-tag" aria-expanded="{"true" if k == 0 else "false"}" aria-controls="dmAcc{k}"><b class="dm-acc-chip">{_ico(c["icon"])}<span>{_e(c["tag"])}</span></b><span class="dm-acc-peek" aria-hidden="true"><span class="dm-peek-t">{_e(c["title"])}</span><span class="dm-peek-cta"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Listen</span></span></button>'
+            f'<div class="dm-acc-body" id="dmAcc{k}"><div class="dm-acc-stage"><h3>{_e(c["title"])}</h3><p>{_e(c["text"])}</p><span class="dm-wave" aria-hidden="true">{"<i></i>" * 7}</span></div>'
+            f'<div class="dm-acc-player"><button type="button" class="dm-acc-play" aria-label="Play the call">{_PLAYI}</button><p class="dm-acc-line" aria-live="polite">{_e(c["lines"][0][1])}</p><button type="button" class="dm-acc-ff" aria-label="Next line">{_FFI}</button></div>'
+            f'<div class="dm-acc-track"><i class="dm-acc-fill"></i>{track}</div>'
+            f'<dl class="dm-acc-meta">{meta}</dl></div></li>')
+_dmcalls = "".join(_dmcall(k, c) for k, c in enumerate(_DC["items"]))
+# after you book: the private equity page's rollout timeline (careers.css .cr-join / .cr-grid100 / .cr-ms, run by careers.js):
+# a field of squares fills blue as it scrolls, each step is an orange milestone square, and the steps light up as they're reached
+_DA = _DM["after"]
+_DA_N = 600
+_da_at = [round(1 + f * (_DA_N - 1)) for f in _DA["at"][:len(_DA["steps"])]]
+_dmafter = f"""    <section class="cr-join sg-roll dm-after" aria-labelledby="dmAfter">
+      <div class="cr-join-in">
+        <div class="cr-grid100" id="crGrid100" aria-hidden="true" data-n="{_DA_N}" data-ms="{",".join(str(a) for a in _da_at)}"></div>
+        <div class="cr-join-copy">
+          <h2 id="dmAfter">{_e(_DA["title"])}</h2>
+          <p class="sg-roll-key">{_e(_DA["dots"])}</p>
+          <ol class="cr-ms sg-roll-ms">{"".join(f'<li data-at="{_da_at[i]}"><div><h3>{_e(st["title"])}</h3><p>{_e(st["text"])}</p></div></li>' for i, st in enumerate(_DA["steps"]))}</ol>
+        </div>
+      </div>
+    </section>
+"""
+_dmclose = cta  # the same closing CTA (sky, two-step form) as every other page
+# trust and security: the homepage's "Constant Control & Security" section as is (cards, SOC badges, tools marquee; orbit.js runs the first card)
+_DM_CTRL = block(r'<section class="ctrl" id="control"', r'^  </section>')
+_dmmore = f"""    <div class="cr-page sg-page dm-more">
+    <section class="cr-team sg-story dm-story-sec" aria-labelledby="dmQuote">
+      <div class="sg-st-bgs" aria-hidden="true"><div class="sg-st-bg is-on"><video class="dm-film" muted loop playsinline preload="none" data-hls="{_DQ["film"]}.m3u8" poster="{_DQ["film"].replace("stream.mux.com", "image.mux.com")}/thumbnail.webp?width=1920&time=4"></video></div></div>
+      <div class="sg-st-title dm-st-head"><h2 id="dmQuote">{_e(_DQ["title"])}</h2><p>{_e(_DQ["body"])}</p></div>
+    </section>
+    <section class="sg-sec dm-calls" aria-labelledby="dmCalls">
+      <div class="cr-wrap">
+        <div class="dm-head dm-head-c"><h2 class="sg-h2" id="dmCalls">{_e(_DC["title"])}</h2><p>{_e(_DC["body"])}</p></div>
+        <ul class="dm-acc-row">{_dmcalls}</ul>
+      </div>
+    </section>
+{_dmafter}    </div>
+{_DM_CTRL}
+  </main>
+{_dmclose}"""
+_dm = demo.replace('<link rel="stylesheet" href="demo.css', '<link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo.css', 1)
+_dm = _dm.replace('<body class="cms dm-body">', '<body class="cms dm-body dm-long">', 1)
+_dm = _dm.replace('  <main class="dm" id="demoPage">', '  <main id="demoPage">\n  <div class="dm">', 1)
+# the industries ticker stays where it was: along the foot of the first screen, straight under the form
+_fi = _dm.index('  <footer class="dm-foot">'); _fj = _dm.index('</footer>', _fi) + len('</footer>')
+_foot = _dm[_fi:_fj].replace('<footer class="dm-foot">', '<div class="dm-foot">', 1)[:-len('</footer>')] + '</div>'
+_dm = _dm[:_fi] + _dm[_fj:]
+_dm = _dm.replace('  </main>\n', '  </div>\n' + _foot + '\n' + _dmmore + '\n', 1)
+assert '  <script src="demo.js?v={V}"></script>' in _dm  # the f-string above already turned {{V}} into {V}
+_dm = _dm.replace('  <script src="demo.js?v={V}"></script>', '  <script src="demo.js?v={V}"></script>\n  <script src="features/orbit.js"></script>\n  <script>window.avocaOrbit = AvocaOrbit.mount(document.getElementById("orbitMount"));</script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="sky.js?v=1"></script>\n  <script src="stripes.js"></script>\n  <script src="careers.js?v={V}"></script>', 1)
+open("demo.html", "w").write(_dm.replace("{V}", V).replace("{{V}}", V))
+print("built demo.html")
+
+
 def _sgflow(F):
     out = []
     for i, it in enumerate(F["items"][:len(_SG_FLOW_D)]):
