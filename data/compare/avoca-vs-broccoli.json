@@ -394,5 +394,90 @@
   "ticketLabel": "Average ticket price",
   "outLabel": "Extra revenue a year with Avoca",
   "fine": "Illustrative estimate, not a guarantee. Assumes 40% of calls are bookable and the typical 3.5-point gain businesses saw after switching from Broccoli."
+ },
+ "sideBySide": {
+  "title": "How do Avoca and Broccoli compare side by side?",
+  "lede": "Both book jobs into your CRM. Operators say Avoca sounds more human and follows their rules.",
+  "asof": "As of December 3, 2026. Broccoli column is from broccoli.com and operator reports, as noted.",
+  "columns": [
+   "What to compare",
+   "Avoca",
+   "Broccoli"
+  ],
+  "groups": [
+   {
+    "label": "Where Avoca leads",
+    "rows": [
+     [
+      "Full platform",
+      "Brings in new customers, then books them: Attract and Direct Mail, plus AI for calls, leads, outbound and web chat, and Coach for your CSRs",
+      "AI for calls, leads, outbound and chat, plus QA & Coaching; no SEO, websites or direct mail"
+     ],
+     [
+      "Voice",
+      "Customers say it sounds like a real person; handles objections on live calls",
+      "Many businesses that heard both preferred Avoca’s voice"
+     ],
+     [
+      "Following your rules",
+      "Built around your fees, job types and emergency rules",
+      "One operator reported misquoted fees; another, a mis‑flagged emergency"
+     ],
+     [
+      "ServiceTitan jobs",
+      "Booked straight onto your ServiceTitan board, with a call summary on every job",
+      "Reports its own booking rate; one operator saw a 17-point gap vs ServiceTitan"
+     ],
+     [
+      "Setup",
+      "Avoca builds and configures the agent with you",
+      "An implementation manager helps; you write the guidelines and make changes"
+     ],
+     [
+      "Support",
+      "Implementation manager, customer success manager and engineers",
+      "Promises a success manager and support engineers; one operator says support ran through messaging"
+     ]
+    ]
+   },
+   {
+    "label": "Where it’s closer",
+    "rows": [
+     [
+      "CRM",
+      "Books into ServiceTitan, Housecall Pro, Jobber and more; certified ServiceTitan partner",
+      "Books into ServiceTitan, Housecall Pro and more; certified ServiceTitan partner"
+     ],
+     [
+      "Built for",
+      "The trades, including HVAC, plumbing and electrical",
+      "The trades and home services"
+     ]
+    ]
+   }
+  ]
+ },
+ "operatorQuotes": {
+  "title": "What operators say about Avoca",
+  "slides": [
+   {
+    "name": "H.L. Bowman",
+    "quote": "We did a bunch of tests on Avoca’s AI and sent it to everybody we knew. They came back that Avoca was the best product.",
+    "by": "Bryan Enders, President, H.L. Bowman",
+    "img": "assets/customers/hlbowman-poster.jpg"
+   },
+   {
+    "name": "HVAC and plumbing franchise",
+    "quote": "I think it sounds really good compared to Broccoli’s.",
+    "by": "An HVAC and plumbing franchise owner",
+    "img": ""
+   },
+   {
+    "name": "Top Flight Electric",
+    "quote": "It’s an AI, but it doesn’t sound like an AI. It sounds like a real person.",
+    "by": "Jonathan Unzueta Rojas, Service Manager, Top Flight Electric",
+    "img": "assets/customers/topflight-poster.jpg"
+   }
+  ]
  }
 }

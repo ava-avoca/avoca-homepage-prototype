@@ -669,7 +669,7 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 
 /* ---------- Why businesses choose Avoca: the PE page's coloured rows (careers.css + segments.css rules, copied here since this page doesn't load them) ---------- */
 .cp-pillars { --pad: 2.78vw; --ink: var(--navy); --sky: var(--ombre-1); --display: var(--font-display); --sans: var(--font-sans); --muted: #4d566b; } /* the careers/segments tokens these rules use */
-.cp-pillars { padding: 120px 0; }
+.cp-pillars { display: block; padding: 120px 0; } /* careers.css (now loaded for the story carousel) makes .cr-values a grid; here the grid is the inner .cp-pillars-in */
 .cp-pillars-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 5vw; align-items: start; } /* inside the 12-column bounds, like the rest of the page */
 .cp-pillars .cr-vrows { margin: 0; padding: 0; list-style: none; container-type: inline-size; }
 .cp-pillars .cr-vrow { --bg: var(--blue); --fg: #fff; background: var(--bg); color: var(--fg); }
@@ -758,3 +758,12 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-calc-out em { font-style: normal; font-weight: 600; }
 .cp-calc-fine { margin: 0; font: 500 .8125rem/1.45 var(--font-sans); color: color-mix(in srgb, var(--navy) 60%, var(--cream)); }
 @media (max-width: 900px) { .cp-calc { grid-template-columns: 1fr; row-gap: 32px; } .cp-calc-card { padding: 28px 24px; margin-right: 8px; } .cp-calc-in { grid-template-columns: 1fr; } }
+
+/* ---------- Side by side (staging): a cream section between the navy band's calculator and its FAQ ---------- */
+.cp-sbs-t col:first-child, .cp-sbs-t th[scope="row"], .cp-sbs-t thead th:first-child { width: 22%; }
+.cp-sbs-group th { padding: 14px 22px; text-align: left; font: 600 .8125rem/1.2 var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--blue); background: var(--cream); border-bottom: 1px solid var(--rule); }
+.cp-sbs-asof { margin: 16px 0 0; font: 500 .8125rem/1.45 var(--font-sans); color: color-mix(in srgb, var(--navy) 60%, var(--cream)); }
+.cp-band.cp-band-end { padding-top: 0; background: var(--navy); }
+.cp-band-end .cp-band-faq { margin-top: 0; padding-top: clamp(96px, 9vw, 140px); }
+.cp-band-end .cp-band-faq::before { display: none; }
+.cp-band-end::before { display: none; }

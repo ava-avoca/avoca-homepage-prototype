@@ -427,6 +427,42 @@ def _cp_houses(counts=(1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7, 
             y = H - (k + 1) * (B + R + G) + G
             out.append(f'<path class="hs-{tone}" d="M{x} {y + R}L{x + W / 2} {y}L{x + W} {y + R}V{y + R + B}H{x}Z"/>')
     return f'<svg viewBox="0 0 {len(counts) * (W + C) - C} {H}" preserveAspectRatio="xMidYMax meet">{"".join(out)}</svg>'
+def _cpstory(c):
+    # what operators say: the PE page's story carousel (careers.css + segments.css, segments.js), photo behind, tabs under the card; skeleton where there's no photo
+    S = c.get("operatorQuotes")
+    if not S: return ""
+    e = _h.escape; sl = S["slides"]
+    bgs = "".join(f'<div class="sg-st-bg{" is-on" if i == 0 else ""}{"" if s["img"] else " cr-skel"}" data-i="{i}">' + (f'<img src="{s["img"]}" alt="" loading="lazy" decoding="async">' if s["img"] else "") + '</div>' for i, s in enumerate(sl))
+    quotes = "".join(f'<figure class="cr-q sg-q{" is-on" if i == 0 else ""}" id="sgQ{i}" role="tabpanel"{"" if i == 0 else " aria-hidden=true"}><p class="sg-q-name">{e(s["name"])}</p><blockquote>{e(s["quote"])}</blockquote><figcaption>{e(s["by"])}</figcaption></figure>' for i, s in enumerate(sl))
+    tabs = f'<div class="cr-q-tabs" role="tablist" aria-label="Choose a quote">{"".join(f"<button type=button role=tab aria-controls=sgQ{i} aria-selected={chr(34)}{str(i == 0).lower()}{chr(34)} aria-label={chr(34)}{e(s['name'])}{chr(34)}></button>" for i, s in enumerate(sl))}</div>' if len(sl) > 1 else ""
+    return f'''<section class="cr-page sg-page cr-team sg-story cp-story" aria-labelledby="sgStory">
+      <div class="sg-st-bgs" aria-hidden="true">{bgs}</div>
+      <h2 class="sg-st-title" id="sgStory">{e(S["title"])}</h2>
+      <div class="cr-team-quote sg-quote" id="sgQuotes" role="region" aria-roledescription="carousel" aria-label="Operator quotes">
+        <div class="cr-q-stack">{quotes}</div>
+        {tabs}
+      </div>
+    </section>'''
+def _cpsbs(c):
+    # side by side (staging): closes the navy band, runs a cream table section, then reopens the band for the FAQ
+    t = c.get("sideBySide")
+    if not t: return ""
+    e = _h.escape; us, them = t["columns"][1], t["columns"][2]
+    body = "".join(f'<tr class="cp-sbs-group"><th scope="rowgroup" colspan="3">{e(g["label"])}</th></tr>' + "".join(f'<tr><th scope="row"><span class="cp-rowtag">{e(r[0])}</span></th><td class="cp-us" data-l="{e(us)}">{e(r[1])}</td><td data-l="{e(them)}">{e(r[2])}</td></tr>' for r in g["rows"]) for g in t["groups"])
+    return f'''</div>
+    </section>
+    <section class="cp-sec cp-sbs bp" data-frame="on" aria-labelledby="cpSbsH">
+      {FRAME}
+      <div class="cms-wrap">
+        <div class="cp-head"><h2 class="cp-h2" id="cpSbsH">{e(t["title"])}</h2><p class="cp-note">{e(t["lede"])}</p></div>
+        <div class="cp-table-wrap"><table class="cp-table cp-sbs-t"><thead><tr><th scope="col">{e(t["columns"][0])}</th><th scope="col" class="cp-us">{e(us)}</th><th scope="col">{e(them)}</th></tr></thead><tbody>{body}</tbody></table></div>
+        <p class="cp-sbs-asof">{e(t["asof"])}</p>
+      </div>
+    </section>
+    {_cpstory(c)}
+    <section class="cp-sec cp-faq-sec bp" data-frame="on" aria-label="Frequently asked questions">
+      {FRAME}
+      <div class="cms-wrap">'''
 def _cpcalc(c):
     # navy band: the revenue calculator (compare-calc.js); jobs a month rounded, as on staging, so 1,200 calls at $2,000 gives $408,000
     k = c.get("calc")
@@ -548,7 +584,7 @@ CP_BX = "".join([
 ])
 CP_LOGOS = [("l-granite.svg", "Granite Comfort"), ("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
             ("l-lodi.svg", "Lodi"), ("l-omnia.svg", "Omnia"), ("l-sila.svg", "Sila"), ("l-straightaway.svg", "Straightaway")]
-chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap" />\n  <link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')
+chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap" />\n  <link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')
 ctail = f"""
 {cta}
 {footer}
@@ -631,7 +667,8 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
         {_cpcalc(c)}
         <div class="cp-band-platform"{' hidden data-hidden="platform: calculator here instead"' if c.get('calc') else ''}><h2 class="cp-h2">{_h.escape(c['platform']['title'])}</h2>
         <div class="cp-cards">{"".join(f'<a class="cp-card" href="{x["href"]}"><b>{_h.escape(x["title"])}</b><span>{_h.escape(x["body"])}</span>{ARW}</a>' for x in c['platform']['cards'])}</div></div>
-      <div class="cp-faq-in cp-band-faq">
+      {_cpsbs(c)}
+      <div class="cp-faq-in{'' if c.get('sideBySide') else ' cp-band-faq'}">
           <div><h2 class="cp-h2">Frequently asked questions</h2>
             {f'<nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p>{"".join(f"<a href=\"{u}\">{_h.escape(l)}{ARW}</a>" for l, u in c["related"])}</nav>' if c.get("related") else ""}</div>
           <div class="cp-faq">{"".join(f'<details{" open" if not i else ""}><summary><span>{_h.escape(f["q"])}</span><i aria-hidden="true"></i></summary><p>{_t(f["a"])}</p></details>' for i, f in enumerate(c['faqs']))}</div>
