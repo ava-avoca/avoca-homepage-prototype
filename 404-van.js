@@ -35,9 +35,8 @@
   }
   const disc = (g, cx, cy, r, c) => { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r + r * .6) put(g, cx + x, cy + y, c); };
 
-  // the Avoca mark, rasterized from assets/logo-icon.svg at 13px with its four pieces kept apart
-  const A_MARK = [".........XX..", "........XXXXX", "X......XXXX..", "XX.XXXXX.....", "XXX.XXXXXXXX.", "XXX.XXXXXXX..", ".XX..XXXXX...",
-                  ".....XXXX....", ".....XXX.X...", "......XX.XX..", "......XX.XX..", ".......X.XX..", ".........X..."];
+  // the Avoca mark (assets/logo-icon.svg, 30 units): drawn as a vector over the pixel van so it stays crisp
+  const LOGO = ["M15.6431 7.27325L15.4478 7.25825C11.3215 7.07296 7.21524 6.38192 3.24416 5.20512C4.7064 6.86265 8.86277 11.7752 11.1763 16.6376L11.2314 16.7528C12.9891 20.2081 14.3562 23.8587 15.2676 27.6445C16.1539 25.0855 18.167 19.7874 20.9012 15.7913L21.0113 15.6261C23.1696 12.2309 25.7286 9.09104 28.653 6.30177C25.9639 6.80253 20.4255 7.65884 15.6482 7.27325H15.6431Z", "M20.9811 17.9847C18.8479 21.5502 17.2554 25.7166 16.4492 28.0551L16.1487 28.9215C16.5594 29.8078 17.7262 30.1033 18.4973 29.4273C20.0697 28.0602 21.6371 26.6931 23.2095 25.321C23.6452 24.9404 23.8255 24.3495 23.6752 23.7936C23.0443 21.445 22.4133 19.0964 21.7824 16.7478L20.9861 17.9998L20.9761 17.9847H20.9811Z", "M1.33121 4.9248C0.499935 5.02495 -0.146042 5.81617 0.0292266 6.71254C0.42984 8.75567 0.83043 10.8038 1.22604 12.8469C1.3362 13.4128 1.76188 13.8685 2.31773 14.0137C4.67634 14.6447 7.03994 15.2757 9.39855 15.9066C7.04495 11.545 3.43443 7.30845 2.30771 6.02649L1.33121 4.91982V4.9248Z", "M17.591 6.11172C21.6823 6.18183 26.0189 5.5158 28.4176 5.07012L29.5894 4.85479C30.2604 4.05858 29.9449 2.81166 28.9334 2.46613C26.9654 1.79009 24.9923 1.11406 23.0243 0.43803C22.4785 0.252747 21.8726 0.392947 21.467 0.798567C19.7243 2.54624 17.9766 4.28892 16.2339 6.0366L17.606 6.09669L17.596 6.11671L17.591 6.11172Z"].map(d => new Path2D(d));
   const WHEEL = [["..NNNN..", ".NNNNNN.", "NNNCCNNN", "NNCNNCNN", "NNCNNCNN", "NNNCCNNN", ".NNNNNN.", "..NNNN.."],
                  ["..NNNN..", ".NNNNNN.", "NNCNNCNN", "NNNCCNNN", "NNNCCNNN", "NNCNNCNN", ".NNNNNN.", "..NNNN.."]];
   const FLAT = ["........", "........", "........", ".NNNNNN.", "NNNCCNNN", "NNCNNCNN", "NNNNNNNN", "NNNNNNNN"];
@@ -49,7 +48,6 @@
       rect(g, 36, oy + 7, 9, 14, "b");
       for (let y = 4; y <= 10; y++) for (let x = 38; x <= Math.min(43, 34 + (y - 2) * 2); x++) put(g, x, oy + y, "g"); // cab window
       rect(g, 35, oy + 4, 1, 15, "n");                                                           // door seam
-      map(g, 12, oy + 4, A_MARK, { X: "c" });                                                    // the Avoca mark
       rect(g, 0, oy + 19, 46, 2, "n"); rect(g, 44, oy + 15, 2, 4, "n");                          // skirt, bumper
       rect(g, 43, oy + 12, 2, 2, "c");                                                           // headlight
       const key = { N: "n", C: "c" };
@@ -412,6 +410,8 @@
     }
     const ending = S.fly && S.flyEnd - S.ms < 1200 && Math.floor(S.ms / 120) % 2;
     draw("van" + v.sp + (S.mode === "over" ? "x" : spin), v.x, v.y, th);
+    ctx.save(); ctx.translate(snap(v.x) + 10.5, snap(v.y) + (v.sp === "S" ? 13 : 3) + 3.5); ctx.scale(14 / 30, 14 / 30); // the logo on the cargo box
+    ctx.fillStyle = pal(th).c; for (const p of LOGO) ctx.fill(p); ctx.restore();
     if (S.fly && !ending) draw("wing" + (Math.floor(S.ms / 110) % 2), v.x - 2, v.y - 14, th, 2);
     if (S.mode === "over" && Math.floor((S.ms - S.crashMs) / 260) % 2 === 0) {
       const oy = v.sp === "S" ? 13 : 3;
