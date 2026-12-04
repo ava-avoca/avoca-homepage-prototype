@@ -382,5 +382,17 @@
     "answer": "Avoca gives you a dedicated team."
    }
   ]
+ },
+ "calc": {
+  "title": "How much more could you book with Avoca?",
+  "lede": "Businesses that switched from Broccoli typically booked 3.5 more jobs out of every 100 bookable calls.",
+  "calls": 1200,
+  "ticket": 2000,
+  "bookable": 0.4,
+  "lift": 0.035,
+  "callsLabel": "Monthly call volume",
+  "ticketLabel": "Average ticket price",
+  "outLabel": "Extra revenue a year with Avoca",
+  "fine": "Illustrative estimate, not a guarantee. Assumes 40% of calls are bookable and the typical 3.5-point gain businesses saw after switching from Broccoli."
  }
 }

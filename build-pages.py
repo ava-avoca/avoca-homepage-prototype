@@ -427,6 +427,23 @@ def _cp_houses(counts=(1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7, 
             y = H - (k + 1) * (B + R + G) + G
             out.append(f'<path class="hs-{tone}" d="M{x} {y + R}L{x + W / 2} {y}L{x + W} {y + R}V{y + R + B}H{x}Z"/>')
     return f'<svg viewBox="0 0 {len(counts) * (W + C) - C} {H}" preserveAspectRatio="xMidYMax meet">{"".join(out)}</svg>'
+def _cpcalc(c):
+    # navy band: the revenue calculator (compare-calc.js); jobs a month rounded, as on staging, so 1,200 calls at $2,000 gives $408,000
+    k = c.get("calc")
+    if not k: return ""
+    e = _h.escape
+    jobs = round(k["calls"] * k["bookable"] * k["lift"]); mo = jobs * k["ticket"]
+    return f'''<div class="cp-calc" data-bookable="{k["bookable"]}" data-lift="{k["lift"]}">
+          <div class="cp-calc-head"><h2 class="cp-h2">{e(k["title"])}</h2><p>{e(k["lede"])}</p></div>
+          <div class="cp-calc-card">
+            <div class="cp-calc-in">
+              <label><span>{e(k["callsLabel"])}</span><input type="number" inputmode="numeric" min="0" step="50" name="calls" value="{k["calls"]}"></label>
+              <label><span>{e(k["ticketLabel"])}</span><i class="cp-calc-cur">$</i><input type="number" inputmode="numeric" min="0" step="50" name="ticket" value="{k["ticket"]}"></label>
+            </div>
+            <div class="cp-calc-out" aria-live="polite"><span>{e(k["outLabel"])}</span><b>+${mo * 12:,}</b><p>That’s <em>${mo:,}</em> a month.</p></div>
+            <p class="cp-calc-fine">{e(k["fine"])}</p>
+          </div>
+        </div>'''
 def _cpqs(c):
     # navy band: "Questions to ask any AI partner" as four boxes (question, proof, Avoca's answer); falls back to the customer bento
     q = c.get("questions")
@@ -611,7 +628,8 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
     <section class="cp-band" aria-labelledby="cpBandH">
       <div class="cms-wrap">
         {_cpqs(c)}
-        <div class="cp-band-platform"><h2 class="cp-h2">{_h.escape(c['platform']['title'])}</h2>
+        {_cpcalc(c)}
+        <div class="cp-band-platform"{' hidden data-hidden="platform: calculator here instead"' if c.get('calc') else ''}><h2 class="cp-h2">{_h.escape(c['platform']['title'])}</h2>
         <div class="cp-cards">{"".join(f'<a class="cp-card" href="{x["href"]}"><b>{_h.escape(x["title"])}</b><span>{_h.escape(x["body"])}</span>{ARW}</a>' for x in c['platform']['cards'])}</div></div>
       <div class="cp-faq-in cp-band-faq">
           <div><h2 class="cp-h2">Frequently asked questions</h2>
@@ -659,7 +677,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
     ch = re.sub(r'<meta name="description" content="[^"]*" />', lambda m: f'<meta name="description" content="{_h.escape(c["seo"]["metaDescription"], quote=True)}" />', chead.replace("{TITLE}", _h.escape(c["seo"]["seoTitle"])))
     # per-comparison share image if one exists (assets/og-<slug>.jpg, 1200×630); otherwise the site default
     if __import__("os").path.exists(f"assets/og-{c['slug']}.jpg"): ch = ch.replace("assets/og.jpg?v=2", f"assets/og-{c['slug']}.jpg?v=1")
-    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="stack.js?v={V}"></script>\n  <script src="cp-moments.js?v={V}"></script>\n  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>\n  <script src="lottie-icons.js?v={V}"></script>\n  <script src="segments.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
+    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="stack.js?v={V}"></script>\n  <script src="cp-moments.js?v={V}"></script>\n  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>\n  <script src="lottie-icons.js?v={V}"></script>\n  <script src="segments.js?v={V}"></script>\n  <script src="compare-calc.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
     open(f"compare-{c['slug']}.html", "w").write(page.replace("{V}", V))
     print(f"built compare-{c['slug']}.html")
 
