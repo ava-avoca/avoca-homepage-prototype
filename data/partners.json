@@ -169,8 +169,9 @@
     "title": "What our partners say",
     "img": "assets/partners/team.jpg",
     "name": "Nexstar Network",
-    "text": "What makes Avoca a great strategic partner is how they listen, learn from their mistakes, continuously iterate and adapt, and create unique tools that genuinely move the home services industry forward. They represent exactly the kind of innovation our Nexstar Network members are looking for so they can stand out in their communities.",
-    "by": "Ilse Larsen, Director of Strategic Partnerships, Nexstar Network"
+    "text": "Avoca creates unique tools that genuinely move the home services industry forward.",
+    "by": "Ilse Larsen, Director of Strategic Partnerships, Nexstar Network",
+    "logo": "assets/partners/logo-nexstar.svg"
   },
   "types": {
     "title": "Who we partner with",
@@ -235,7 +236,7 @@
     ]
   },
   "faq": {
-    "title": "Questions",
+    "title": "FAQ",
     "body": "The short answers.",
     "items": [
       {

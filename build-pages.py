@@ -1261,7 +1261,7 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
       <div class="sg-st-bgs" aria-hidden="true"><div class="sg-st-bg is-on"><img src="{_Q["img"]}" alt="" loading="lazy" decoding="async"></div></div>
       <h2 class="sg-st-title" id="ptQuote">{_e(_Q["title"])}</h2>
       <div class="cr-team-quote sg-quote">
-        <figure class="cr-q sg-q is-on"><p class="sg-q-name">{_e(_Q["name"])}</p><blockquote>{_e(_Q["text"])}</blockquote><figcaption>{_e(_Q["by"])}</figcaption></figure>
+        <figure class="cr-q sg-q is-on"><img class="pt-q-logo" src="{_Q["logo"]}" alt="{_e(_Q["name"])}" width="126" height="65"><blockquote>{_e(_Q["text"])}</blockquote><figcaption>{_e(_Q["by"])}</figcaption></figure>
       </div>
     </section>
     <section class="sg-sec pt-faq" aria-labelledby="ptFaq">
