@@ -848,3 +848,18 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-faq-dark { background: linear-gradient(180deg, #000 0, rgba(0,0,0,.85) 160px, rgba(0,0,0,0) 480px), radial-gradient(72% 1100px at 50% 0%, #000 0%, #000 32%, color-mix(in srgb, var(--navy) 45%, #000) 62%, var(--navy) 100%) var(--navy); }
 .cp-faq-dark .cp-band-faq::before { display: none; }
 .cp-faq-dark .cp-band-faq { padding-top: clamp(48px, 4vw, 64px); }
+
+/* the booking-rate box leads the set: brand blue ground, cream type, Avoca's bar in cream; its verdict strip stays navy */
+.cp-qsec .cp-qa.cp-qa-bars { background: var(--blue); border-color: var(--blue); color: var(--cream); }
+.cp-qsec .cp-qa-bars h3, .cp-qa-bars .cp-qa-bh, .cp-qa-bars .cp-qa-bar { color: var(--cream); }
+.cp-qa-bars .cp-qa-sub, .cp-qsec .cp-qa-bars .cp-qa-note { color: color-mix(in srgb, var(--cream) 78%, var(--blue)); }
+.cp-qa-bars .cp-qa-hb { background: color-mix(in srgb, var(--cream) 16%, var(--blue)); }
+.cp-qa-bars .cp-qa-bar.is-them .cp-qa-hb i { background: color-mix(in srgb, var(--cream) 45%, var(--blue)); }
+.cp-qa-bars .cp-qa-bar.is-us .cp-qa-hb i { background: var(--cream); }
+.cp-qa-bars .cp-qa-bar.is-us em { color: var(--cream); }
+.cp-qa-bars .cp-qa-bar.is-them em, .cp-qa-bars .cp-qa-bar.is-them span { color: color-mix(in srgb, var(--cream) 78%, var(--blue)); }
+.cp-qsec .cp-qa-bars .cp-qa-verdict { border-top-color: var(--navy); }
+.cp-qsec .cp-qa-bars .cp-qa-verdict::before { transform: none; }
+.cp-qsec .cp-qa-bars .cp-qa-verdict .is-them { color: color-mix(in srgb, var(--cream) 70%, var(--navy)); }
+.cp-qsec .cp-qa-bars .cp-qa-verdict .is-us { color: var(--cream); }
+.cp-qsec .cp-qa-bars .cp-qa-verdict .is-us svg, .cp-qsec .cp-qa-bars .cp-qa-link { color: var(--ombre-1); }
