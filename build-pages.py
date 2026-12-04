@@ -1294,24 +1294,24 @@ _RF_ICONS = ['<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l
              '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m10 9 5 3-5 3V9Z"/></svg>',
              '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v12H3z"/><path d="M3 11h18M8 15h3"/></svg>']
 _rfsteps = "".join(f'<li><span class="rf-ic">{_RF_ICONS[i % 3]}</span><p>{_e(t)}</p></li>' for i, t in enumerate(_RS["steps"]))
-def _rf_field(name, label, typ="text", req=True, auto=""):
-    star = "" if req else ' <em>(optional)</em>'
-    return (f'<label class="rf-f"><span>{_e(label)}{star}</span><input type="{typ}" name="{name}"{" required" if req else ""}'
-            f'{f" autocomplete={chr(34)}{auto}{chr(34)}" if auto else ""} placeholder="{_e(label)}"></label>')
+def _rf_field(name, ph, typ="text", req=True, auto="", wide=False):  # the demo form's field: placeholder only, no label above
+    return (f'<label class="cta-f{" cta-wide" if wide else ""}"><input type="{typ}" name="{name}" placeholder="{_e(ph)}" aria-label="{_e(ph)}"'
+            f'{" required" if req else ""}{f" autocomplete={chr(34)}{auto}{chr(34)}" if auto else ""}></label>')
 _RFF = _RS["form"]
 _rfform = f"""<div class="rf-card" data-step="1">
           <div class="rf-prog" aria-hidden="true"><i></i><i></i></div>
           <form class="rf-step" data-n="1" novalidate>
             <h3>{_e(_RFF["you"])}</h3>
-            {_rf_field("name", "Your full name", auto="name")}{_rf_field("email", "Your email", "email", auto="email")}{_rf_field("phone", "Your phone number", "tel", False, "tel")}{_rf_field("company", "Your company name", auto="organization")}
-            <p class="rf-err" hidden>Fill in the required fields.</p>
-            <div class="rf-actions"><button class="btn" data-variant="shift" data-tone="navy" type="submit"><span class="btn-label">{_e(_RFF["next"])}</span></button></div>
+            <div class="cta-fields">{_rf_field("name", "Full name", auto="name")}{_rf_field("email", "Email", "email", auto="email")}{_rf_field("phone", "Phone number (optional)", "tel", False, "tel")}{_rf_field("company", "Company name", auto="organization")}</div>
+            <p class="rf-err" hidden>Add in the required fields.</p>
+            <button class="btn" data-variant="shift" data-tone="navy" data-size="lg" type="submit"><span class="btn-label">{_e(_RFF["next"])}</span></button>
           </form>
           <form class="rf-step" data-n="2" hidden novalidate>
             <h3>{_e(_RFF["them"])}</h3>
-            {_rf_field("ref_name", "Their full name")}{_rf_field("ref_email", "Their email", "email")}{_rf_field("ref_phone", "Their phone number", "tel", False)}{_rf_field("ref_company", "Their company name")}
-            <p class="rf-err" hidden>Fill in the required fields.</p>
-            <div class="rf-actions"><button class="rf-back" type="button">Back</button><button class="btn" data-variant="shift" data-tone="navy" type="submit"><span class="btn-label">{_e(_RFF["send"])}</span></button></div>
+            <div class="cta-fields">{_rf_field("ref_name", "Their full name")}{_rf_field("ref_email", "Their email", "email")}{_rf_field("ref_phone", "Their phone number (optional)", "tel", False)}{_rf_field("ref_company", "Their company name")}</div>
+            <p class="rf-err" hidden>Add in the required fields.</p>
+            <button class="btn" data-variant="shift" data-tone="navy" data-size="lg" type="submit"><span class="btn-label">{_e(_RFF["send"])}</span></button>
+            <button class="rf-back" type="button">Back</button>
           </form>
           <div class="rf-done" hidden><h3>{_e(_RFF["done_title"])}</h3><p>{_e(_RFF["done_body"])}</p></div>
         </div>"""

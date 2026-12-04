@@ -237,15 +237,16 @@
           <div class="rf-prog" aria-hidden="true"><i></i><i></i></div>
           <form class="rf-step" data-n="1" novalidate>
             <h3>About you</h3>
-            <label class="rf-f"><span>Your full name</span><input type="text" name="name" required autocomplete="name" placeholder="Your full name"></label><label class="rf-f"><span>Your email</span><input type="email" name="email" required autocomplete="email" placeholder="Your email"></label><label class="rf-f"><span>Your phone number <em>(optional)</em></span><input type="tel" name="phone" autocomplete="tel" placeholder="Your phone number"></label><label class="rf-f"><span>Your company name</span><input type="text" name="company" required autocomplete="organization" placeholder="Your company name"></label>
-            <p class="rf-err" hidden>Fill in the required fields.</p>
-            <div class="rf-actions"><button class="btn" data-variant="shift" data-tone="navy" type="submit"><span class="btn-label">Next</span></button></div>
+            <div class="cta-fields"><label class="cta-f"><input type="text" name="name" placeholder="Full name" aria-label="Full name" required autocomplete="name"></label><label class="cta-f"><input type="email" name="email" placeholder="Email" aria-label="Email" required autocomplete="email"></label><label class="cta-f"><input type="tel" name="phone" placeholder="Phone number (optional)" aria-label="Phone number (optional)" autocomplete="tel"></label><label class="cta-f"><input type="text" name="company" placeholder="Company name" aria-label="Company name" required autocomplete="organization"></label></div>
+            <p class="rf-err" hidden>Add in the required fields.</p>
+            <button class="btn" data-variant="shift" data-tone="navy" data-size="lg" type="submit"><span class="btn-label">Next</span></button>
           </form>
           <form class="rf-step" data-n="2" hidden novalidate>
             <h3>Who are you referring?</h3>
-            <label class="rf-f"><span>Their full name</span><input type="text" name="ref_name" required placeholder="Their full name"></label><label class="rf-f"><span>Their email</span><input type="email" name="ref_email" required placeholder="Their email"></label><label class="rf-f"><span>Their phone number <em>(optional)</em></span><input type="tel" name="ref_phone" placeholder="Their phone number"></label><label class="rf-f"><span>Their company name</span><input type="text" name="ref_company" required placeholder="Their company name"></label>
-            <p class="rf-err" hidden>Fill in the required fields.</p>
-            <div class="rf-actions"><button class="rf-back" type="button">Back</button><button class="btn" data-variant="shift" data-tone="navy" type="submit"><span class="btn-label">Submit referral</span></button></div>
+            <div class="cta-fields"><label class="cta-f"><input type="text" name="ref_name" placeholder="Their full name" aria-label="Their full name" required></label><label class="cta-f"><input type="email" name="ref_email" placeholder="Their email" aria-label="Their email" required></label><label class="cta-f"><input type="tel" name="ref_phone" placeholder="Their phone number (optional)" aria-label="Their phone number (optional)"></label><label class="cta-f"><input type="text" name="ref_company" placeholder="Their company name" aria-label="Their company name" required></label></div>
+            <p class="rf-err" hidden>Add in the required fields.</p>
+            <button class="btn" data-variant="shift" data-tone="navy" data-size="lg" type="submit"><span class="btn-label">Submit referral</span></button>
+            <button class="rf-back" type="button">Back</button>
           </form>
           <div class="rf-done" hidden><h3>Referral received</h3><p>Thanks. Our team will reach out to them soon.</p></div>
         </div>

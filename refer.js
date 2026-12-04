@@ -7,7 +7,7 @@
   const ok = (f) => f.value.trim() && (f.type !== "email" || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value));
   const check = (form) => {
     const bad = [...form.querySelectorAll("input[required]")].filter((f) => !ok(f));
-    form.querySelectorAll(".rf-f").forEach((l) => l.classList.toggle("bad", bad.includes(l.querySelector("input"))));
+    form.querySelectorAll(".cta-f").forEach((l) => l.classList.toggle("bad", bad.includes(l.querySelector("input"))));
     form.querySelector(".rf-err").hidden = !bad.length;
     if (bad.length) bad[0].focus();
     return !bad.length;
@@ -21,5 +21,5 @@
   s1.addEventListener("submit", (e) => { e.preventDefault(); if (check(s1)) go(2); });
   s2.addEventListener("submit", (e) => { e.preventDefault(); if (check(s2)) go(3); });
   card.querySelector(".rf-back").addEventListener("click", () => go(1));
-  card.addEventListener("input", (e) => { const l = e.target.closest(".rf-f"); if (l && ok(e.target)) l.classList.remove("bad"); });
+  card.addEventListener("input", (e) => { const l = e.target.closest(".cta-f"); if (l && ok(e.target)) l.classList.remove("bad"); });
 })();
