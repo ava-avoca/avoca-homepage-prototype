@@ -630,9 +630,9 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 
 /* ---------- Hero bento (staging content): the 130+ stat and its curve on the left, the logos of operators who chose Avoca over
    the competitor on the right, every piece in its own flat box. Replaces the striped placeholder visual and the logo marquee. */
-.cp-hb { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 8px; margin-top: 64px; }
+.cp-hb { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; margin-top: 96px; }
 .cp-hb > div { border: 1px solid var(--rule); background: var(--cream-2); }
-.cp-hb-stat { display: grid; grid-template-rows: auto 1fr; gap: 32px; padding: 40px; }
+.cp-hb-stat { display: grid; grid-template-rows: auto 1fr; gap: 48px; padding: 48px; }
 .cp-hb-copy b { display: block; font: 400 clamp(4.5rem, 7.5vw, 7.5rem)/.85 var(--font-num); letter-spacing: -.02em; color: var(--navy); }
 .cp-hb-copy p { max-width: 28ch; margin: 20px 0 0; font: 500 1.25rem/1.35 var(--font-sans); color: var(--navy); }
 .cp-chart { position: relative; align-self: end; margin: 0; }
@@ -642,7 +642,7 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-chart-dot { position: absolute; right: -6px; top: calc(clamp(140px, 13vw, 200px) * .06 - 6px); width: 12px; height: 12px; border-radius: 50%; background: var(--blue); }
 .cp-chart figcaption { display: flex; justify-content: space-between; margin-top: 12px; font: 500 .875rem/1 var(--font-sans); color: var(--text-faint); }
 .cp-chart figcaption .is-now { color: var(--blue); }
-.cp-hb-logos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 0 !important; background: none !important; }
+.cp-hb-logos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border: 0 !important; background: none !important; }
 .cp-hb-k { grid-column: 1 / -1; display: flex; align-items: center; margin: 0; padding: 20px 24px; border: 1px solid var(--rule); background: var(--cream-2);
   font: 600 1rem/1.35 var(--font-sans); color: var(--navy); }
 .cp-hb-logo { display: grid; place-items: center; min-height: 84px; padding: 16px 24px; border: 1px solid var(--rule); background: var(--cream-2); }
@@ -654,3 +654,8 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 }
 
 .cp-h1-dim { opacity: .5; } /* hero headline: the competitor's sentence dimmed, Avoca's at full strength */
+/* hero bento: the houses (game-board pieces) pile up, light blue at the start, brand blue, deep blue today */
+.cp-houses svg { display: block; width: 100%; height: clamp(180px, 16vw, 240px); }
+.cp-houses .hs-a { fill: var(--ombre-1); }
+.cp-houses .hs-b { fill: var(--blue); }
+.cp-houses .hs-c { fill: var(--ombre-3); }
