@@ -11,7 +11,7 @@
   "headline": "Broccoli books the call. Avoca books the job right.",
   "subheading": "Broccoli gives you a tool to tune yourself. Avoca builds an agent around your rules, puts the right job on your board, and comes with a team that answers.",
   "primary": [
-   "Talk to an Expert",
+   "Book a Demo",
    "demo.html"
   ],
   "stat": {
@@ -332,39 +332,75 @@
   "items": [
    {
     "q": "Will the AI follow my rules?",
-    "quote": "I don’t know why my Broccoli AI agent booked this as an emergency call.",
-    "by": "HVAC operator using Broccoli",
-    "answer": "Avoca asks about the job before it books."
+    "kind": "quotes",
+    "quotes": [
+     [
+      "I don’t know why my Broccoli AI agent booked this as an emergency call.",
+      "HVAC operator using Broccoli"
+     ],
+     [
+      "Broccoli would quote people over the phone with prices that aren’t plugged into the system.",
+      "Franchise HVAC owner using Broccoli"
+     ]
+    ],
+    "them": "Broccoli can get jobs and prices wrong.",
+    "us": "Avoca asks about the job before it books."
    },
    {
     "q": "Will my booking rate go up?",
-    "big": "93%",
-    "bigLabel": "HVAC booking rate on Avoca, up from 74% on Broccoli",
-    "rows": [
+    "kind": "bars",
+    "sub": "One home services company that left Broccoli",
+    "bars": [
+     [
+      "HVAC calls",
+      74,
+      93,
+      "+19 points"
+     ],
      [
       "Plumbing and water calls",
-      "76% → 87%"
+      76,
+      87,
+      "+11 points"
      ]
     ],
-    "note": "One company that left Broccoli. Booked jobs ÷ bookable calls.",
-    "answer": "Typical switchers saw booking rates rise 3.5 points."
+    "note": "Booking rate: booked jobs ÷ bookable calls, not the raw booking rate.",
+    "them": "Both call types booked more on Avoca.",
+    "us": "Typical switchers saw booking rates rise 3.5 points.",
+    "link": [
+     "Find out what that’s worth to you",
+     "#calc"
+    ]
    },
    {
     "q": "Do the numbers match ServiceTitan?",
-    "big": "99.8%",
-    "bigLabel": "of jobs Avoca’s AI booked also show in ServiceTitan",
-    "rows": [
+    "kind": "versus",
+    "versus": [
      [
-      "Broccoli vs ServiceTitan, one operator",
-      "17 points off"
+      "Avoca",
+      "99.8%",
+      "match",
+      "Jobs Avoca’s AI booked, also booked in ServiceTitan"
+     ],
+     [
+      "Broccoli",
+      "17",
+      "points off",
+      "Broccoli booking rate vs ServiceTitan, reported by one operator"
      ]
     ],
-    "answer": "Avoca operators can trust what they see."
+    "them": "Broccoli’s numbers can drift from ServiceTitan.",
+    "us": "Avoca operators can trust what they see."
    },
    {
-    "q": "Will I get real support?",
-    "quote": "We never talk to anybody at Broccoli. It’s always through messaging.",
-    "by": "Plumbing company operator using Broccoli",
+    "q": "Will I get real support when something goes wrong?",
+    "kind": "team",
+    "quotes": [
+     [
+      "We never talk to anybody at Broccoli. It’s always through messaging.",
+      "Plumbing company operator using Broccoli"
+     ]
+    ],
     "rows": [
      [
       "Implementation manager",
@@ -379,7 +415,8 @@
       "After go-live"
      ]
     ],
-    "answer": "Avoca gives you a dedicated team."
+    "them": "Many operators told us Broccoli support mainly runs through messages.",
+    "us": "Avoca gives you a dedicated team."
    }
   ]
  },

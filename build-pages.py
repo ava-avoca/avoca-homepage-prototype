@@ -428,14 +428,14 @@ def _cp_houses(counts=(1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 7, 
             out.append(f'<path class="hs-{tone}" d="M{x} {y + R}L{x + W / 2} {y}L{x + W} {y + R}V{y + R + B}H{x}Z"/>')
     return f'<svg viewBox="0 0 {len(counts) * (W + C) - C} {H}" preserveAspectRatio="xMidYMax meet">{"".join(out)}</svg>'
 def _cpstory(c):
-    # what operators say: the PE page's story carousel (careers.css + segments.css, segments.js), photo behind, tabs under the card; skeleton where there's no photo
+    # what operators say: the PE page's story carousel (careers.css + segments.css, segments.js) over the customer film (early.js plays it), tabs under the card
     S = c.get("operatorQuotes")
     if not S: return ""
     e = _h.escape; sl = S["slides"]
-    bgs = "".join(f'<div class="sg-st-bg{" is-on" if i == 0 else ""}{"" if s["img"] else " cr-skel"}" data-i="{i}">' + (f'<img src="{s["img"]}" alt="" loading="lazy" decoding="async">' if s["img"] else "") + '</div>' for i, s in enumerate(sl))
+    bgs = '<video class="cp-story-vid" muted loop playsinline preload="none" data-hls="https://stream.mux.com/3yc3sJt01zvU3fjuxkWrO4lT1Guec1LGyCm01hWv00eikk.m3u8" poster="https://image.mux.com/3yc3sJt01zvU3fjuxkWrO4lT1Guec1LGyCm01hWv00eikk/thumbnail.webp?width=1920&time=4"></video><div class="cp-story-scrim"></div>' 
     quotes = "".join(f'<figure class="cr-q sg-q{" is-on" if i == 0 else ""}" id="sgQ{i}" role="tabpanel"{"" if i == 0 else " aria-hidden=true"}><p class="sg-q-name">{e(s["name"])}</p><blockquote>{e(s["quote"])}</blockquote><figcaption>{e(s["by"])}</figcaption></figure>' for i, s in enumerate(sl))
     tabs = f'<div class="cr-q-tabs" role="tablist" aria-label="Choose a quote">{"".join(f"<button type=button role=tab aria-controls=sgQ{i} aria-selected={chr(34)}{str(i == 0).lower()}{chr(34)} aria-label={chr(34)}{e(s['name'])}{chr(34)}></button>" for i, s in enumerate(sl))}</div>' if len(sl) > 1 else ""
-    return f'''<section class="cr-page sg-page cr-team sg-story cp-story" aria-labelledby="sgStory">
+    return f'''<section class="cr-page sg-page cr-team sg-story cp-story ch-film" aria-labelledby="sgStory">
       <div class="sg-st-bgs" aria-hidden="true">{bgs}</div>
       <h2 class="sg-st-title" id="sgStory">{e(S["title"])}</h2>
       <div class="cr-team-quote sg-quote" id="sgQuotes" role="region" aria-roledescription="carousel" aria-label="Operator quotes">
@@ -469,8 +469,8 @@ def _cpcalc(c):
     if not k: return ""
     e = _h.escape
     jobs = round(k["calls"] * k["bookable"] * k["lift"]); mo = jobs * k["ticket"]
-    return f'''<div class="cp-calc" data-bookable="{k["bookable"]}" data-lift="{k["lift"]}">
-          <div class="cp-calc-head"><h2 class="cp-h2">{e(k["title"])}</h2><p>{e(k["lede"])}</p></div>
+    return f'''<div class="cp-calc" id="calc" data-bookable="{k["bookable"]}" data-lift="{k["lift"]}">
+          <div class="cp-calc-head"><h2 class="cp-h2" id="cpCalcH">{e(k["title"])}</h2><p>{e(k["lede"])}</p></div>
           <div class="cp-calc-card">
             <div class="cp-calc-in">
               <label><span>{e(k["callsLabel"])}</span><input type="number" inputmode="numeric" min="0" step="50" name="calls" value="{k["calls"]}"></label>
@@ -481,18 +481,33 @@ def _cpcalc(c):
           </div>
         </div>'''
 def _cpqs(c):
-    # navy band: "Questions to ask any AI partner" as four boxes (question, proof, Avoca's answer); falls back to the customer bento
+    # Questions to ask any AI partner: a light section under the Why rows, bento boxes of mixed widths (question, proof, then Broccoli vs Avoca)
     q = c.get("questions")
-    if not q: return '<h2 class="cp-band-h" id="cpBandH">The AI partner for 1,000+ businesses <span>of every size and trade.</span></h2>\n        <div class="cp-bento cp-bx">' + CP_BX + '</div>'
+    if not q: return ""
     e = _h.escape
+    X = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
+    V = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
+    def quotes(it): return "".join(f'<blockquote><p>“{e(t)}”</p><cite>{e(b)}</cite></blockquote>' for t, b in it.get("quotes", []))
+    def body(it):
+        k = it["kind"]
+        if k == "quotes": return quotes(it)
+        if k == "bars":
+            out = f'<p class="cp-qa-sub">{e(it["sub"])}</p>'
+            for lab, a, b, dl in it["bars"]:
+                out += f'<div class="cp-qa-bars"><div class="cp-qa-bh"><b>{e(lab)}</b><span class="cp-qa-delta">{e(dl)}</span></div><div class="cp-qa-bar is-them"><i style="width:{a}%"></i><span>On Broccoli</span><em>{a}%</em></div><div class="cp-qa-bar is-us"><i style="width:{b}%"></i><span>On Avoca</span><em>{b}%</em></div></div>'
+            return out + f'<p class="cp-qa-note">{e(it["note"])}</p>'
+        if k == "versus":
+            return '<div class="cp-qa-vs">' + "".join(f'<div class="cp-qa-vs-c{" is-us" if i == 0 else ""}"><span class="cp-qa-who">{e(w)}</span><b>{e(n)}</b><span class="cp-qa-unit">{e(u)}</span><p>{e(t)}</p></div>' for i, (w, n, u, t) in enumerate(it["versus"])) + '</div>'
+        if k == "team":
+            return quotes(it) + '<dl>' + "".join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in it["rows"]) + '</dl>'
+        return ""
     def box(it):
-        out = f'<h3>{e(it["q"])}</h3><div class="cp-qa-proof">'
-        if it.get("quote"): out += f'<blockquote><p>“{e(it["quote"])}”</p><cite>{e(it["by"])}</cite></blockquote>'
-        if it.get("big"): out += f'<p class="cp-qa-big"><b>{e(it["big"])}</b><span>{e(it["bigLabel"])}</span></p>'
-        if it.get("rows"): out += '<dl>' + "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in it["rows"]) + '</dl>'
-        if it.get("note"): out += f'<p class="cp-qa-note">{e(it["note"])}</p>'
-        return f'<article class="cp-qa">{out}</div><p class="cp-qa-ans">{e(it["answer"])}</p></article>'
-    return f'<h2 class="cp-band-h" id="cpBandH">{e(q["title"])}</h2>\n        <div class="cp-qas">{"".join(box(it) for it in q["items"])}</div>'
+        link = f'<a class="cp-qa-link" href="{it["link"][1]}">{e(it["link"][0])}{ARW}</a>' if it.get("link") else ""
+        return f'<article class="cp-qa cp-qa-{it["kind"]}"><h3>{e(it["q"])}</h3><div class="cp-qa-proof">{body(it)}</div><div class="cp-qa-verdict"><p class="is-them">{X}{e(it["them"])}</p><p class="is-us">{V}{e(it["us"])}</p>{link}</div></article>'
+    return f'''<section class="cp-qsec" aria-labelledby="cpQsH"><div class="cms-wrap">
+      <h2 class="cp-h2" id="cpQsH">{e(q["title"])}</h2>
+      <div class="cp-qas">{"".join(box(it) for it in q["items"])}</div>
+    </div></section>'''
 def _cpwhy(c):
     # why businesses choose Avoca: the PE page's coloured rows (careers.css .cr-values, segments.js) with the lede in the side column until a row is hovered
     w = c.get("whyRows")
@@ -641,6 +656,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
       </div>
     </section>
     {_cpwhy(c)}
+    {_cpqs(c)}
     <section hidden data-hidden="where each one fits: removed for now" class="cp-sec bp" data-frame="on" id="compare">
       {FRAME}
       <div class="cms-wrap"><h2 class="cp-h2">{_br(c['glance']['title'])}</h2>{_table(c['glance'], comp)}</div>
@@ -656,14 +672,14 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
         <div class="cp-rows">{"".join(f'<article class="cp-row"><div class="cp-row-txt">{f'<span class="cp-n cp-prod">{CP_PICON.get(r["product"], "")}{_h.escape(r["product"])}</span>' if r.get("product") else f'<span class="cp-n">0{i}</span>'}<h3>{_h.escape(r["title"])}</h3><p>{_t(r["body"])}</p></div><div class="cp-visual{' cp-has-mo' if CP_MOMENT.get(r.get("product")) else ''}" role="img" aria-label="{_h.escape(r["visual"])}"{f' data-moment="{CP_MOMENT[r["product"]]}" data-label="{_h.escape(r["product"])}"' if CP_MOMENT.get(r.get("product")) else ''}><span>Placeholder</span></div></article>' for i, r in enumerate(c['why']['rows'], 1))}</div>
       </div>
     </section>
-    <section class="ch-early cp-answer-film" aria-label="{_h.escape(c['shortAnswer']['title'])}">
+    <section class="ch-early cp-answer-film"{' hidden data-hidden="film: moved behind the operator quotes"' if c.get('operatorQuotes') else ''} aria-label="{_h.escape(c['shortAnswer']['title'])}">
       <video muted loop playsinline preload="none" data-hls="https://stream.mux.com/3yc3sJt01zvU3fjuxkWrO4lT1Guec1LGyCm01hWv00eikk.m3u8" poster="https://image.mux.com/3yc3sJt01zvU3fjuxkWrO4lT1Guec1LGyCm01hWv00eikk/thumbnail.webp?width=1920&time=4" aria-hidden="true"></video>
       <div class="ch-early-scrim" aria-hidden="true"></div>
       <div class="ch-early-copy"><h2>{_br(c['shortAnswer']['title'])}</h2><p>{_t(c['shortAnswer']['body'])}</p>{f'<a class="cp-textlink" href="{c["shortAnswer"]["link"][1]}">{_h.escape(c["shortAnswer"]["link"][0])}{ARW}</a>' if c['shortAnswer'].get('link') else ''}</div>
     </section>
-    <section class="cp-band" aria-labelledby="cpBandH">
+    <section class="cp-band{' cp-band-solid' if c.get('questions') else ''}" aria-labelledby="{'cpCalcH' if c.get('calc') else 'cpBandH'}">
       <div class="cms-wrap">
-        {_cpqs(c)}
+        {'' if c.get('questions') else _cpqs(c)}
         {_cpcalc(c)}
         <div class="cp-band-platform"{' hidden data-hidden="platform: calculator here instead"' if c.get('calc') else ''}><h2 class="cp-h2">{_h.escape(c['platform']['title'])}</h2>
         <div class="cp-cards">{"".join(f'<a class="cp-card" href="{x["href"]}"><b>{_h.escape(x["title"])}</b><span>{_h.escape(x["body"])}</span>{ARW}</a>' for x in c['platform']['cards'])}</div></div>
