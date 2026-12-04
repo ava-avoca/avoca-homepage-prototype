@@ -51,7 +51,7 @@ body.rf-body .nav.float::before, body.rf-body .nav.float.on-dark:not(.open)::bef
 
 /* ---------- How the rewards work: a rule above, a blue card and a navy card, the amount in the display face ---------- */
 .rf-rewards { padding-top: 0; color: var(--ink); }
-.rf-rewards .cr-wrap::before { content: ""; display: block; margin-bottom: 120px; border-top: 1px solid var(--ink); } /* the rule spans the content width, like the one above the logos */
+.rf-rewards .cr-wrap::before { content: ""; display: block; margin-bottom: 120px; border-top: 1px solid var(--pt-divider, var(--ink)); } /* the rule spans the content width, like the one above the logos */
 .rf-rw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pad); margin: 0; padding: 0; list-style: none; }
 .rf-rw { display: flex; flex-direction: column; border: 1px solid var(--ink); background: var(--cream-2); color: var(--ink); box-shadow: 8px 8px 0 var(--ink); }
 .rf-rw[data-tone="b2"] { --bg: var(--blue); --fg: #fff; }
