@@ -903,3 +903,6 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 /* booking-rate box: the gains, Avoca's bars and rates in the core brand blue */
 .cp-qa-bars .cp-qa-delta, .cp-qa-bars .cp-qa-bar.is-us em { color: var(--blue); }
 .cp-qa-bars .cp-qa-bar.is-us .cp-qa-hb i { background: var(--blue); }
+/* booking-rate box: the gains, Avoca's bars and rates in parchment on the navy */
+.cp-qa-bars .cp-qa-delta, .cp-qa-bars .cp-qa-bar.is-us em { color: var(--cream); }
+.cp-qa-bars .cp-qa-bar.is-us .cp-qa-hb i { background: var(--cream); }
