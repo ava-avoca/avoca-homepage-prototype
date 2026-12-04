@@ -498,10 +498,21 @@ def _cpqs(c):
             return out + f'<p class="cp-qa-note">{e(it["note"])}</p>'
         if k == "versus":
             def grid(n, u):
-                # the stat as squares: a % match on 500 squares (one = 0.2%), points off on 100 (one = a point); the misses are hollow
-                v = float(n.rstrip("%"))
-                cells, off, key = (500, round((100 - v) * 5), "1 square = 0.2% of jobs") if n.endswith("%") else (100, round(v), "1 square = 1 point")
-                return f'<div class="cp-vs-grid" data-n="{cells}" role="img" aria-label="{e(n)} {e(u)}">' + "".join(f'<i{" class=off" if k >= cells - off else ""}></i>' for k in range(cells)) + f'</div><span class="cp-vs-key">{key}</span>'
+                # a % match draws as a Venn of the AI's bookings over the CRM's jobs, near-identical, with a zoomed inset
+                # of their edge showing the gap; a "points off" stat carries no visual, its number is the takeaway
+                if not n.endswith("%"):
+                    return ""
+                gap = round(100 - float(n.rstrip("%")), 2)
+                return (f'<figure class="cp-venn" role="img" aria-label="Avoca bookings and ServiceTitan jobs: {e(n)} {e(u)}">'
+                        '<svg viewBox="0 0 320 196" aria-hidden="true">'
+                        '<clipPath id="cpVennZoom"><circle cx="262" cy="104" r="54"/></clipPath>'
+                        '<circle class="av" cx="102" cy="98" r="86"/><circle class="st" cx="100" cy="98" r="86"/>'
+                        '<circle class="ring" cx="187" cy="98" r="9"/><line class="ring" x1="195.9" y1="99.4" x2="208.7" y2="101.5"/>'
+                        '<g clip-path="url(#cpVennZoom)"><rect class="bg" x="208" y="50" width="108" height="108"/>'
+                        '<circle class="av" cx="-132" cy="104" r="400"/><circle class="st" cx="-144" cy="104" r="400"/></g>'
+                        '<circle class="ring lens" cx="262" cy="104" r="54"/>'
+                        f'<text x="262" y="190" text-anchor="middle">{gap:g}% apart</text></svg>'
+                        '<figcaption><span><i class="st"></i>ServiceTitan jobs</span><span><i class="av"></i>Avoca bookings</span></figcaption></figure>')
             return '<div class="cp-qa-vs">' + "".join(f'<div class="cp-qa-vs-c{" is-us" if i == 0 else ""}"><span class="cp-qa-who">{e(w)}</span>{grid(n, u)}<div class="cp-vs-num"><b>{e(n)}</b><span class="cp-qa-unit">{e(u)}</span></div><p>{e(t)}</p></div>' for i, (w, n, u, t) in enumerate(it["versus"])) + '</div>'
         if k == "team":
             return quotes(it) + '<dl>' + "".join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in it["rows"]) + '</dl>'
