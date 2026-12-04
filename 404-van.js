@@ -150,7 +150,7 @@
   // ---------- state
   let hi = +(localStorage.getItem("avoca-van-hi") || 0), S;
   function reset() {
-    S = { mode: "idle", ms: 0, speed: CFG.speed, dist: 0, y: GROUND - 39, vy: 0, jump: false, reachedMin: false, cut: false, drop: false, duck: false, down: false,
+    S = { mode: "idle", ms: 0, speed: CFG.speed, dist: 0, y: GROUND - 39, vy: 0, jump: false, reachedMin: false, cut: false, drop: false, duck: false, down: false, up: false, alt: 0, safeUntil: 0,
           obs: [], hist: [], clouds: [{ x: 120, y: 38 }, { x: 410, y: 22 }], gx: 0, score: 0, flashUntil: 0, nightUntil: 0, night: false, crashMs: 0, crashDuck: false,
           agents: [], nextAgent: 9000, nextKind: 0, fly: false, flyEnd: 0, grace: false, power: null, bonus: 0, missiles: [], fx: [], pops: [], lastShot: 0, lines: [] };
     const q = new URLSearchParams(location.search).get("agent"); // review hook: ?agent=out|lead|csr sends that box first, early
@@ -171,10 +171,15 @@
   }
   function endJump() { if (S.jump) S.cut = true; }
   function updateVan(f) {
-    if (S.fly) { // agent boost: cruise above the traffic with a gentle bob, then glide back down
-      const to = GROUND - 39 - (S.power === "lead" ? 14 : 64) + (S.power === "lead" ? 1 : 3) * Math.sin(S.ms / 170);
-      S.y += (to - S.y) * Math.min(1, .1 * f); S.duck = false;
-      if (S.ms > S.flyEnd) { S.fly = false; S.jump = true; S.vy = 0; S.reachedMin = true; S.cut = false; S.grace = true; clearPower(); setNight(S.night); }
+    if (S.fly) { // agent boost: the player steers the height (hold up to climb, down to sink; on touch, hold to climb, let go to sink)
+      const climb = S.up ? 1 : S.down || (TOUCH && !S.up) ? -1 : 0;
+      S.alt = Math.max(4, Math.min(78, S.alt + climb * 2.4 * f));
+      const to = GROUND - 39 - S.alt + 1.5 * Math.sin(S.ms / 170);
+      S.y += (to - S.y) * Math.min(1, .2 * f); S.duck = false;
+      if (S.ms > S.flyEnd) { // touchdown is always clean: the road under the landing gets cleared, then a beat of grace after the wheels hit
+        for (const o of S.obs.slice()) if (o.x < X0 + 46 + S.speed * 34 && o.x + o.w > X0 - 8) smash(o, 5);
+        S.fly = false; S.jump = true; S.vy = 0; S.reachedMin = true; S.cut = false; S.grace = true; clearPower(); setNight(S.night);
+      }
       return;
     }
     if (!S.jump) { S.duck = S.down; return; }
@@ -183,7 +188,7 @@
     S.vy += CFG.gravity * f;
     if (S.y < g0 - CFG.minJump || S.drop) S.reachedMin = true;
     if (S.y < CFG.maxJumpY || S.drop || (S.cut && S.reachedMin)) { if (S.reachedMin && S.vy < CFG.drop) S.vy = CFG.drop; }
-    if (S.y >= g0) { S.y = g0; S.jump = false; S.vy = 0; S.drop = false; S.duck = S.down; S.grace = false; }
+    if (S.y >= g0) { S.y = g0; S.jump = false; S.vy = 0; S.drop = false; S.duck = S.down; if (S.grace) S.safeUntil = S.ms + 500; S.grace = false; }
   }
   const vanRect = () => (S.duck && !S.jump ? { sp: "D", x: X0, y: GROUND - 29 } : { sp: "S", x: X0, y: S.y });
 
@@ -215,7 +220,7 @@
   function boxes(name, x, y, n = 1, step = 0) { const out = []; for (let i = 0; i < n; i++) for (const b of BOX[name]) out.push([x + i * step + b[0], y + b[1], b[2], b[3]]); return out; }
   const hit = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
   function collides() {
-    if (S.fly || S.grace) return false; // flying, or gliding back down after a boost
+    if (S.fly || S.grace || S.ms < S.safeUntil) return false; // flying, gliding back down after a boost, or just landed
     const v = vanRect(), vb = boxes(v.sp, v.x, v.y);
     for (const o of S.obs) {
       if (o.x > X0 + 50 || o.x + o.w < X0) continue;
@@ -228,6 +233,7 @@
   // review hook: ?bot drives by itself (jumps the ground gear, folds the ladder for low beams) so long runs can be checked
   const BOT = new URLSearchParams(location.search).has("bot");
   function autopilot() {
+    if (S.fly) return; // the player steers the flight
     const o = S.obs.find(o => o.x + o.w > X0 && (o.over || o.x > X0 + 30));
     const near = o && o.x - (X0 + 46) < S.speed * (o.over ? 6 : 11);
     S.down = !!(near && o.over && o.y + o.h > GROUND - 40);
@@ -285,8 +291,8 @@
   };
   const KINDS = ["out", "lead", "csr"];
   function boost(kind) {
-    S.fly = true; S.flyEnd = S.ms + 6000; S.jump = false; S.vy = 0; S.drop = false; S.power = kind; S.lastShot = S.ms;
-    body.classList.add("vr-boost", "vr-p-" + kind); msgEl.textContent = POWER[kind].msg;
+    S.fly = true; S.flyEnd = S.ms + 6000; S.alt = kind === "lead" ? 14 : 64; S.jump = false; S.vy = 0; S.drop = false; S.power = kind; S.lastShot = S.ms;
+    body.classList.add("vr-boost", "vr-p-" + kind); msgEl.textContent = POWER[kind].msg + (TOUCH ? " Hold to climb." : " \u2191 \u2193 to fly.");
     if (agentEl) { agentEl.textContent = POWER[kind].name; fitAgent(); }
   }
   // the agent's name fills the top of the page while its boost runs (the headline steps aside)
@@ -443,18 +449,19 @@
     if (REDUCE) return;
     if (e.code === "Space" || e.code === "ArrowUp") {
       if (onControl() && S.mode !== "run") return;
-      e.preventDefault(); if (!e.repeat) press();
+      e.preventDefault(); S.up = true; if (!e.repeat) press();
     } else if (e.code === "ArrowDown" && S.mode === "run") {
       e.preventDefault(); S.down = true;
       if (S.jump) { S.drop = true; S.vy = 1; } else S.duck = true;
     }
   });
   addEventListener("keyup", e => {
-    if (e.code === "Space" || e.code === "ArrowUp") endJump();
+    if (e.code === "Space" || e.code === "ArrowUp") { S.up = false; endJump(); }
     else if (e.code === "ArrowDown") { S.down = false; if (!S.jump) S.duck = false; }
   });
-  cv.addEventListener("pointerdown", e => { if (REDUCE) return; e.preventDefault(); press(); });
-  cv.addEventListener("pointerup", endJump);
+  cv.addEventListener("pointerdown", e => { if (REDUCE) return; e.preventDefault(); S.up = true; press(); });
+  addEventListener("pointerup", () => { if (S) S.up = false; endJump(); });
+  addEventListener("pointercancel", () => { if (S) S.up = false; });
   overEl.querySelector(".vr-restart").addEventListener("click", () => { if (S.mode === "over") { reset(); S.mode = "run"; } });
 
   // a list of the broken links people actually hit
