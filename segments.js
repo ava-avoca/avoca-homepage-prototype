@@ -65,9 +65,12 @@
       dots.forEach((el) => {
         const src = m ? el.dataset.m : el.dataset.d;
         if (!src) return;
-        const [x, a, z] = src.split(",").map(Number), y = a + (z - a) * p;
+        const [x, a, z] = src.split(",").map(Number), d = +(el.dataset.z || 0);
+        // offset parallax: on top of the drift, each dot leads or lags by its depth, centred mid-scroll
+        const oy = d * 140 * (p - 0.5), ox = d * 28 * (p - 0.5);
+        const y = a + (z - a) * p + (oy / h) * 100;
         el.style.left = x + "%"; el.style.top = a + "%";
-        el.style.transform = `translate3d(0, ${((y - a) / 100) * h}px, 0)`;
+        el.style.transform = `translate3d(${ox}px, ${((y - a) / 100) * h}px, 0)`;
         el.classList.toggle("is-sol", y > LINE);
       });
     };

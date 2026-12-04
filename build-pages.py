@@ -997,14 +997,18 @@ _SG_FLOW_M = [(4, 6, 50), (52, 12, 54), (4, 20, 60), (52, 26, 64), (4, 32, 70), 
 _SG_FLOW_AMB = [(7, 4, 40, 5), (19, 36, 70, 4), (31, 16, 48, 6), (44, 2, 34, 4), (53, 40, 70, 5), (66, 20, 46, 4), (77, 38, 72, 6),
                 (88, 6, 50, 5), (94, 30, 64, 4), (97, 10, 26, 6), (10, 46, 72, 4), (57, 4, 22, 6), (40, 50, 74, 4), (91, 52, 70, 6)]
 _SG_FLOW_TONES = ["navy", "blue", "orange", "sky", "amber", "blue", "navy", "orange"]
+# depth per dot (-1 far .. 1 near): near dots run ahead of the drift and far ones lag, so the field reads in layers.
+# Labeled dots stay shallow so neighbouring labels never meet; the unlabeled ones go deep.
+_SG_FLOW_Z = [.3, -.25, .35, -.3, .2, -.35, .3, -.2]
+_SG_FLOW_AMBZ = [-.9, .8, -.6, 1, -1, .7, -.5, .9, -.8, .6, -.7, 1, .8, -.9]
 def _sgflow(F):
     out = []
     for i, it in enumerate(F["items"][:len(_SG_FLOW_D)]):
         x, a, z = _SG_FLOW_D[i]
         m = _SG_FLOW_M[i] if i < len(_SG_FLOW_M) else None
-        out.append(f'<li class="sg-fl" data-tone="{_SG_FLOW_TONES[i % 8]}" data-d="{x},{a},{z}"' + (f' data-m="{m[0]},{m[1]},{m[2]}"' if m else ' data-mh') + f' style="left:{x}%;top:{a}%"><i class="sg-fl-sq"></i><span class="sg-fl-t"><span class="sg-fl-p">{_e(it["p"])}</span><span class="sg-fl-s">{_e(it["s"])}</span></span></li>')
-    for x, a, z, s in _SG_FLOW_AMB:
-        out.append(f'<li class="sg-fl sg-fl-amb" aria-hidden="true" data-tone="sky" data-d="{x},{a},{z}" data-m="{x},{a},{z}" style="left:{x}%;top:{a}%;--sq:{s}px"><i class="sg-fl-sq"></i></li>')
+        out.append(f'<li class="sg-fl" data-tone="{_SG_FLOW_TONES[i % 8]}" data-z="{_SG_FLOW_Z[i]}" data-d="{x},{a},{z}"' + (f' data-m="{m[0]},{m[1]},{m[2]}"' if m else ' data-mh') + f' style="left:{x}%;top:{a}%"><i class="sg-fl-sq"></i><span class="sg-fl-t"><span class="sg-fl-p">{_e(it["p"])}</span><span class="sg-fl-s">{_e(it["s"])}</span></span></li>')
+    for k, (x, a, z, s) in enumerate(_SG_FLOW_AMB):
+        out.append(f'<li class="sg-fl sg-fl-amb" aria-hidden="true" data-tone="sky" data-z="{_SG_FLOW_AMBZ[k]}" data-d="{x},{a},{z}" data-m="{x},{a},{z}" style="left:{x}%;top:{a}%;--sq:{s}px"><i class="sg-fl-sq"></i></li>')
     return "".join(out)
 # hero photo band under the title: seven slots in vw (left, top, width, height), desktop then mobile (None = hidden), parallax flag.
 # Same slot format and parallax as the about page's strip (_cr_photos + careers.js).
@@ -1039,6 +1043,7 @@ for P in _sg:
         slots[k] = slots[k].replace('<div class="cr-ph', '<div class="cr-ph sg-spot-ph', 1)[:-len("</div></div>")] + card + "</div></div>"  # inside .cr-ph-in so it rides the parallax
         strip = "\n          ".join(slots)
     logos = "".join(f'<li>{(f"<img src={chr(34)}{l["src"]}{chr(34)} alt={chr(34)}{_e(l["name"])}{chr(34)} loading=lazy>") if l["src"] else f"<span class={chr(34)}cr-skel sg-logo-skel{chr(34)} role=img aria-label={chr(34)}{_e(l["name"])} logo to come{chr(34)}></span>"}</li>' for l in H["logos"])
+    logos_dup = re.sub(r' alt="[^"]*"', ' alt=""', logos.replace(' role=img', ''))  # second copy for the seamless loop
     badges = f'<ul class="sg-badges">{"".join(f"<li>{_e(b)}</li>" for b in H["badges"])}</ul>' if H["badges"] else ""
     prob = "".join(f'<li><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></li>' for i, it in enumerate(P["problem"]["items"]))
     pil = P["pillars"]["items"]
@@ -1077,7 +1082,7 @@ for P in _sg:
     <section class="cr-backers sg-logos" aria-labelledby="sgLogos">
       <div class="cr-backers-in">
         <div class="cr-backers-head"><h2 id="sgLogos">Who runs on Avoca</h2>{f'<p>{_e(H["cred"])}</p>' if H["cred"] else ""}{badges}</div>
-        <ul class="cr-logos" data-n="{len(H["logos"])}">{logos}</ul>
+        <div class="sg-marq"><div class="sg-marq-track"><ul class="sg-marq-run">{logos}</ul><ul class="sg-marq-run" aria-hidden="true">{logos_dup}</ul></div></div>
       </div>
     </section>
     <section class="cr-values sg-pillars" aria-labelledby="sgPil">

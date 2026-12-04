@@ -222,3 +222,16 @@
   .sg-flow-head { bottom: 48px; }
 }
 
+
+/* ---------- Logos: a slow carousel in the right column, two copies of the run looping, faded at both edges ---------- */
+.sg-logos .sg-marq { position: relative; min-width: 0; align-self: center; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
+.sg-marq-track { display: flex; width: max-content; animation: sgMarq 40s linear infinite; }
+.sg-marq:hover .sg-marq-track { animation-play-state: paused; }
+.sg-marq-run { display: flex; align-items: center; gap: 80px; margin: 0; padding: 0 80px 0 0; list-style: none; }
+.sg-marq-run li { flex: none; display: flex; align-items: center; height: 72px; }
+.sg-marq-run img { display: block; height: 40px; width: auto; max-width: 150px; object-fit: contain; }
+.sg-marq-run .sg-logo-skel { display: block; width: 120px; height: 24px; }
+@keyframes sgMarq { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .sg-marq-track { animation: none; } }
+@media (max-width: 1023px) { .sg-logos .sg-marq { margin-top: 8px; } .sg-marq-run { gap: 48px; padding-right: 48px; } .sg-marq-run img { height: 32px; } }
