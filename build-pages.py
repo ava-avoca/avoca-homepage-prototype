@@ -1172,8 +1172,8 @@ for P in _sg:
     print(f'built {P["slug"]}.html')
 
 # ---------------- Become a Partner: the about page's visual system (careers.css + segments.css) on a partner-program
-# structure: hero -> partner logos -> what partners get + numbers -> who we partner with -> how it works -> tier
-# comparison (three columns, apply buttons) -> partner quote -> FAQ -> closing CTA. Copy in data/partners.json.
+# structure: hero -> partner logos -> what partners get + numbers -> how it works -> tier comparison (three columns,
+# apply buttons) -> who we partner with -> partner quote -> FAQ -> closing CTA. Copy in data/partners.json.
 _pt = _json.load(open("data/partners.json"))
 _PH = _pt["hero"]
 _ptstrip = _cr_photos(_SG_STRIP, _PH["photos"], True)  # the segment heroes' photo band (about page slots + parallax)
@@ -1238,12 +1238,6 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
         <ul class="sg-num-list pt-nums" aria-label="Results">{_ptnums}</ul>
       </div>
     </section>
-    <section class="sg-sec pt-types" aria-labelledby="ptTypes">
-      <div class="cr-wrap">
-        <div class="pt-head"><h2 class="sg-h2" id="ptTypes">{_e(_pt["types"]["title"])}</h2><p>{_e(_pt["types"]["body"])}</p></div>
-        <ul class="pt-type-grid">{_pttypes}</ul>
-      </div>
-    </section>
     <section class="sg-sec pt-steps" aria-labelledby="ptSteps">
       <div class="cr-wrap">
         <h2 class="sg-h2" id="ptSteps">{_e(_pt["steps"]["title"])}</h2>
@@ -1254,6 +1248,12 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
       <div class="cr-wrap">
         <div class="pt-head"><h2 class="sg-h2" id="ptTiers">{_e(_TT["title"])}</h2><p>{_e(_TT["body"])}</p></div>
         <ol class="pt-tier-grid">{_pttiers}</ol>
+      </div>
+    </section>
+    <section class="sg-sec pt-types" aria-labelledby="ptTypes">
+      <div class="cr-wrap">
+        <div class="pt-head"><h2 class="sg-h2" id="ptTypes">{_e(_pt["types"]["title"])}</h2><p>{_e(_pt["types"]["body"])}</p></div>
+        <ul class="pt-type-grid">{_pttypes}</ul>
       </div>
     </section>
     <section class="cr-team sg-story" aria-labelledby="ptQuote">
