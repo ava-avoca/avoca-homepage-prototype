@@ -887,7 +887,7 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-qsec .cp-qa.cp-qa-versus { position: relative; overflow: hidden; }
 .cp-qa-versus > h3 { position: relative; z-index: 1; }
 .cp-qa-vs.is-rings { position: relative; grid-template-columns: 2fr 1fr; gap: 24px; min-height: 360px; }
-.cp-vs-rings { position: absolute; left: -22%; bottom: 0; width: 80%; height: auto; overflow: visible; pointer-events: none; }
+.cp-vs-rings { position: absolute; left: -22%; bottom: 0; width: 80%; height: auto; overflow: visible; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, transparent 22%, #000 44%); mask-image: linear-gradient(to bottom, transparent 22%, #000 44%); }
 .cp-vs-rings circle { fill: none; stroke-width: 3; vector-effect: non-scaling-stroke; }
 .cp-vs-rings .st { stroke: var(--blue); }
 .cp-vs-rings .av { stroke: var(--navy); }
