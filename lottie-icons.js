@@ -29,7 +29,8 @@
       const anim = lottie.loadAnimation({ container: box, renderer: "svg", loop: false, autoplay: false, animationData: JSON.parse(JSON.stringify(data)) });
       anim.addEventListener("DOMLoaded", () => { anim.goToAndStop(0, true); svg.replaceWith(box); });
       const host = svg.closest("a, button");
-      if (!host || RM) return;
+      const still = svg.closest("[data-lt-still]"); // e.g. the compare rows on phones: arrows stay put
+      if (!host || RM || (still && matchMedia(still.dataset.ltStill).matches)) return;
       const MID = Math.round((anim.totalFrames - 1) / 2);
       let over = false;
       const enter = () => { if (host.disabled || over) return; over = true; anim.playSegments([0, MID], true); };
