@@ -6,7 +6,7 @@ Legal pages live one folder down, so every relative URL from the shared chrome i
 import re, json, glob, os, html
 src = open("index.html").read()
 L = src.split("\n")
-V = "21"
+V = "25"
 
 def block(start_pat, end_pat):
     i = next(k for k, l in enumerate(L) if re.search(start_pat, l))
@@ -276,7 +276,6 @@ vr_px = '<span class="vr-px" aria-hidden="true">' + "".join(
     for j, r in enumerate(_rows) for i, b in enumerate(r) if b == "1") + "</span>"
 vr_body = f"""<body class="nf-body vr-body">
   <main class="vr">
-    <div class="vr-rails" aria-hidden="true"></div>
     <section class="vr-hero">
       <p class="vr-agent" aria-hidden="true"></p>
       <div class="vr-head"><a class="vr-pill" href="index.html" aria-label="Avoca home"><span class="nf-logo-i"></span><span class="nf-logo-w"></span></a><h1 class="vr-title"><span class="vr-sr">404: No Address Found</span>{vr_px}</h1><a class="vr-home" href="index.html">Head back home</a></div>

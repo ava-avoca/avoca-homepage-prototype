@@ -1,21 +1,45 @@
 /* Become a Partner: the about page's visual system (careers.css) and the segment pages' sections (segments.css) on a
    partner-program structure. This file adds the section heads, steps, tier comparison, FAQ and the application dialog. */
 
+/* ---------- Hero: more air under the nav ---------- */
+.pt-page:not(.rf-page) .sg-hero-in { padding-top: clamp(120px, 10vw, 168px); }
+
 /* ---------- Section head: title left, one line of context right ---------- */
 .pt-head { display: flex; align-items: end; justify-content: space-between; gap: 24px 64px; flex-wrap: wrap; margin-bottom: 56px; }
 .pt-page .pt-head .sg-h2 { margin: 0; }
+.pt-page .sg-h2 { letter-spacing: -.045em; } /* section heads set a touch tighter (segments.css is -.03em) */
 .pt-head > p { margin: 0; max-width: 36ch; font: 500 1.125rem/1.45 var(--sans); color: var(--muted); }
 
-/* ---------- What partners get: columns, then the numbers under one rule ---------- */
-.pt-page .pt-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 96px; }
+/* ---------- What partners get: the branded tab rows (segments.css .sg-pillars), then the numbers under one rule ---------- */
+.pt-page .pt-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+/* the numbers close the navy How it works section, under the step blocks */
+.pt-steps .pt-nums { margin-top: clamp(72px, 7vw, 120px); }
+.pt-steps .sg-num-list li { border-top-color: color-mix(in srgb, #fff 35%, transparent); }
+.pt-steps .sg-num-list b { color: var(--sky); }
+.pt-steps .sg-num-list li > span { color: #fff; }
+.pt-steps .sg-num-list em { color: color-mix(in srgb, #fff 70%, transparent); }
+.pt-page .sg-logos { padding-bottom: clamp(72px, 7vw, 120px); } /* the tab rows sit as far under the logos as the numbers sit under the rows */
 .pt-page .pt-nums em { line-height: 1.35; }
+/* slot-machine digits, as on the home page results (styles.css .rs-row .od): a 0-9 reel per digit, faded top and bottom */
+.pt-nums b span { max-width: none; font: inherit; line-height: inherit; color: inherit; } /* the label rule (.sg-num-list span) must not reach the reels */
+.pt-nums b .pt-odo { display: inline-block; margin: -.2em -.15em; padding: 0 .15em; line-height: 1.4; font-variant-numeric: tabular-nums;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 16%, #000 90%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 16%, #000 90%, transparent 100%); }
+.pt-odo .od { display: inline-block; vertical-align: top; height: 1.4em; clip-path: inset(0 -.3em); }
+.pt-odo .od-c { display: inline-block; vertical-align: top; }
+.pt-odo .od-s { display: block; translate: 0 calc(var(--from) * -1.4em); }
+.pt-odo .od-s > span { display: block; height: 1.4em; }
+.pt-nums b.go .od-s { translate: 0 calc(var(--to) * -1.4em); transition: translate 1.25s cubic-bezier(.22, 1, .36, 1); }
+.pt-nums.odo b:not(.go) { opacity: 0; transform: translateY(14px); }
+.pt-nums b { display: inline-block; transition: opacity .6s ease, transform .9s cubic-bezier(.16, 1, .3, 1); }
 
 /* ---------- Who we partner with: photo grid, three across ---------- */
 .pt-types { border-top: 1px solid var(--ink); }
+/* the rules between sections are faint: they divide, the content leads */
+.pt-page { --pt-divider: color-mix(in srgb, var(--ink) 18%, transparent); }
+.pt-page .pt-types, .pt-page .cr-backers-in { border-top-color: var(--pt-divider); }
 .pt-type-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px var(--pad); margin: 0; padding: 0; list-style: none; }
 .pt-type-img { aspect-ratio: 3 / 2; margin-bottom: 20px; overflow: hidden; background: var(--cream, #efe8dc); }
-.pt-type-img img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.88) contrast(1.04); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
-.pt-type-grid li:hover .pt-type-img img { transform: scale(1.03); }
+.pt-type-img img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.88) contrast(1.04); } /* not clickable, so no hover state */
 .pt-type-grid h3 { margin: 0 0 8px; font: 600 1.25rem/1.25 var(--sans); letter-spacing: -.01em; color: var(--ink); }
 .pt-type-grid p { margin: 0; max-width: 34ch; font: 500 1rem/1.5 var(--sans); color: var(--muted); }
 
@@ -23,18 +47,33 @@
 .pt-steps { background: var(--ink); color: #fff; }
 .pt-page .pt-steps .sg-h2 { color: #fff; }
 .pt-step-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pad); margin: 0; padding: 0; list-style: none; counter-reset: none; }
-.pt-step-list li { padding-top: 24px; border-top: 1px solid color-mix(in srgb, #fff 40%, transparent); }
-.pt-step-n { display: block; margin-bottom: 40px; font: 400 6rem/.8 var(--display); color: var(--sky); }
-.pt-step-list h3 { margin: 0 0 10px; font: 600 1.5rem/1.2 var(--sans); letter-spacing: -.01em; }
-.pt-step-list p { margin: 0; max-width: 32ch; font: 500 1.0625rem/1.5 var(--sans); color: color-mix(in srgb, #fff 72%, transparent); }
+.pt-step { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: clamp(440px, 38vw, 600px); overflow: hidden; background: #1a2440; }
+/* desktop: the blocks sit on a subgrid so their bottom boxes share one row: every block and every box is the same height */
+@media (min-width: 1024px) {
+  .pt-step-list { grid-template-rows: minmax(clamp(260px, 24vw, 420px), 1fr) auto; row-gap: 0; }
+  .pt-step { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; min-height: 0; }
+  .pt-step-n { align-self: start; }
+}
+.pt-step-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.88) contrast(1.04); }
+.pt-step::after { content: ""; position: absolute; inset: 0 0 auto; height: 45%; background: linear-gradient(#000, transparent); opacity: .45; pointer-events: none; }
+.pt-step-n { position: relative; z-index: 1; display: block; padding: 24px 28px 0; font: 400 3.5rem/.8 var(--display); color: #fff; }
+.pt-step-box { position: relative; z-index: 1; margin: 12px; padding: 24px 24px 28px; background: var(--cream-2, #f8f6f2); color: var(--ink); }
+.pt-step-box h3 { margin: 0 0 10px; font: 600 1.5rem/1.2 var(--sans); letter-spacing: -.01em; color: var(--ink); }
+.pt-step-box p { margin: 0; max-width: 34ch; font: 500 1.0625rem/1.5 var(--sans); color: color-mix(in srgb, var(--ink) 78%, transparent); }
 
 /* ---------- Tier comparison: three columns, coloured heads, buttons on one line ---------- */
-.pt-tiers { scroll-margin-top: 72px; }
+#tiers { scroll-margin-top: 40px; } /* #tiers lands on the heading right above the cards, a small gap under the screen top */
 .pt-tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pad); margin: 0; padding: 0; list-style: none; }
-.pt-tier { display: flex; flex-direction: column; border: 1px solid var(--ink); background: var(--cream-2, #f8f6f2); box-shadow: 8px 8px 0 var(--ink); }
+.pt-tier { display: flex; flex-direction: column; border: 1px solid var(--ink); background: var(--cream-2, #f8f6f2); box-shadow: 8px 8px 0 var(--navy); } /* navy hard shadow; Alliance takes a light grey */
 .pt-tier[data-tone="b2"] { --bg: var(--sky); --fg: var(--ink); }
 .pt-tier[data-tone="b3"] { --bg: var(--blue); --fg: #fff; }
 .pt-tier[data-tone="b4"] { --bg: var(--ink); --fg: #fff; }
+.pt-tier[data-tone="b4"] { box-shadow: 8px 8px 0 var(--ombre-1); } /* Alliance: a light blue hard shadow */
+/* desktop: the cards sit on a subgrid so the three coloured heads share one row height */
+@media (min-width: 1024px) {
+  .pt-tier-grid { grid-template-rows: auto 1fr; row-gap: 0; }
+  .pt-tier { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+}
 .pt-tier-head { display: grid; align-content: start; min-height: 220px; padding: 24px 28px 28px; background: var(--bg); color: var(--fg); }
 .pt-tier-n { font: 600 .875rem/1 var(--sans); letter-spacing: .02em; }
 .pt-tier-head h3 { margin: 40px 0 12px; font: 400 clamp(2.5rem, 3.6vw, 3.75rem)/.85 var(--display); text-transform: uppercase; }
@@ -49,13 +88,27 @@
 .pt-tier-cta { margin-top: auto; padding-top: 24px; }
 .pt-tier-cta .btn { width: 100%; justify-content: center; }
 
-/* ---------- Partner quote: one card, no tabs ---------- */
-.pt-page .sg-quote blockquote { font-size: clamp(1.0625rem, 1.25vw, 1.25rem); }
+/* ---------- Partner quote: one card, no tabs; the title on one line in the display face ---------- */
+.pt-page .sg-quote { padding: 32px 36px 32px; }
+.pt-q-logo { display: block; width: auto; height: 40px; margin-bottom: 28px; }
+/* the site's quote (home stories .st-quote): a rule on the left, the quote mark sitting on it */
+.pt-q-body { position: relative; padding: 4px 0 4px 32px; border-left: 3px solid color-mix(in srgb, var(--navy) 30%, transparent); }
+.pt-qmark { position: absolute; left: -11.5px; top: 18px; width: 20px; padding: 6px 0; background: #fff; color: var(--ombre-3); }
+.pt-qmark svg { display: block; width: 20px; height: 16px; }
+.pt-page .sg-quote blockquote { margin: 0; font: 500 clamp(1.25rem, 1.6vw, 1.5rem)/1.45 var(--sans); letter-spacing: -.01em; color: var(--navy); }
+.pt-page .sg-quote blockquote::before, .pt-page .sg-quote blockquote::after { content: none; }
+.pt-page .sg-quote figcaption { display: flex; flex-direction: column; gap: 6px; margin-top: 20px; font: 500 1rem/1.35 var(--sans); color: color-mix(in srgb, var(--navy) 50%, transparent); }
+.pt-page .sg-quote figcaption b { font-weight: 500; color: var(--navy); }
+/* parallax: the photo is taller than the section and partners.js moves it slower than the page */
+.pt-page .sg-st-bgs { overflow: hidden; }
+.pt-page .sg-st-bg { inset: -5% 0; will-change: transform; }
+.pt-page .sg-st-title { max-width: none; white-space: nowrap; font: 400 clamp(2.5rem, 4.4vw, 4.5rem)/.85 var(--display); letter-spacing: 0; text-transform: uppercase; }
 
 /* ---------- FAQ: head left, plus/minus rows right ---------- */
 .pt-faq-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 48px var(--pad); align-items: start; }
 .pt-faq .pt-head { display: block; margin: 0; }
 .pt-faq .pt-head > p { margin-top: 16px; }
+.pt-faq .pt-head .btn { margin-top: 32px; } /* the page's closing action, in place of a full CTA band */
 .pt-faq-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
 .pt-faq-list li { border-bottom: 1px solid var(--ink); }
 .pt-faq-list summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; cursor: pointer; list-style: none;
@@ -66,10 +119,6 @@
 .pt-pm-v { transition: transform .25s ease; transform-origin: 50% 50%; }
 .pt-faq-list details[open] .pt-pm-v { transform: scaleY(0); }
 .pt-faq-list details p { margin: 0; padding: 0 48px 28px 0; max-width: 60ch; font: 500 1.0625rem/1.55 var(--sans); color: var(--muted); }
-
-/* ---------- Closing CTA: the sky block, one button ---------- */
-.pt-close .cta-in > .btn { margin: 0 auto; }
-.pt-close .cta-in { display: grid; justify-items: center; }
 
 /* ---------- Application dialog: flat card, hard shadow ---------- */
 .pt-modal { width: min(720px, calc(100vw - 32px)); height: min(86vh, 900px); padding: 0; border: 1px solid var(--navy, #0d204f); background: #fff; color: var(--navy, #0d204f);
@@ -85,11 +134,13 @@
 
 /* ---------- Tablet / mobile ---------- */
 @media (max-width: 1023px) {
+  .pt-page:not(.rf-page) .sg-hero-in { padding-top: 72px; }
   .pt-head { margin-bottom: 36px; }
-  .pt-page .pt-nums { grid-template-columns: 1fr; margin-top: 64px; }
+  .pt-page .pt-nums { grid-template-columns: 1fr; margin-top: 0; }
   .pt-type-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
   .pt-step-list, .pt-tier-grid { grid-template-columns: 1fr; row-gap: 40px; }
-  .pt-step-n { margin-bottom: 20px; font-size: 4rem; }
+  .pt-step { min-height: 420px; } .pt-step-n { padding: 20px 20px 0; font-size: 2.75rem; }
+  .pt-page .sg-st-title { font-size: clamp(1.75rem, 8vw, 2.5rem); }
   .pt-tier { margin-right: 8px; }
   .pt-tier-head { min-height: 0; }
   .pt-tier-head h3 { margin-top: 24px; }

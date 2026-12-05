@@ -15,6 +15,7 @@ Three checkouts of the same repo (chefSteban/avoca-homepage-prototype), one per 
 - Publish only when Esteban says "publish" or "deploy", and only from `avoca-team-1`: `vercel deploy --prod --yes --scope esteban-suarezs-projects`.
 - Shared files most likely to conflict across teams: `index.html` (nav, footer), `build-pages.py`, `styles.css`, `customers.css`. Page-specific files (e.g. `changelog.css`, `data/changelog.json`) merge cleanly.
 - `?edit` on any page (served by `serve.py`) edits copy in the page's data file and rebuilds.
+- Competitor compare pages are edited in Sanity (project neepyjvo: Competitor Page + Compare Settings). `build-pages.py` runs `fetch-compare.py` first, which rewrites `data/compare/*.json`; don't hand-edit those files (`NO_SANITY=1` builds offline from the saved copy).
 
 ## Design rules (Avoca visual system)
 - Flat, high-contrast, square corners; hard shadows only, no glow or blur. Scrims on photos/footage are black, never navy.
