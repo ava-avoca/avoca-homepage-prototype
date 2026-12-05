@@ -535,7 +535,7 @@ def _cpwhy(c):
     arr = '<svg class="cr-arr" data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
     rows = "".join(f'<li class="cr-vrow sg-row" data-tone="b{i % 4 + 1}"><button type="button" data-i="{i}" aria-pressed="false" aria-controls="sgSide"><span>{_h.escape(it["title"])}</span>{arr}</button><template><p>{_h.escape(it["text"])}</p>{_cptags(it)}</template><div class="sg-row-m"><p>{_h.escape(it["text"])}</p>{_cptags(it)}</div></li>' for i, it in enumerate(w["items"]))
     return f'''<section class="cr-values sg-pillars cp-pillars bp" data-frame="on" aria-labelledby="cpWhyH">{FRAME}<div class="cms-wrap cp-pillars-in">
-      <ul class="cr-vrows" role="list">{rows}</ul>
+      <ul class="cr-vrows" role="list" data-lt-still="(max-width: 1023px)">{rows}</ul>
       <div class="cr-vside sg-side">
         <h2 id="cpWhyH">{_h.escape(w["title"])}</h2>
         <div class="cr-vtext sg-side-out" id="sgSide" aria-live="polite"><p class="sg-side-sub">{_h.escape(w["lede"])}</p></div>

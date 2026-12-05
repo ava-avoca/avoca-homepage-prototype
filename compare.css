@@ -919,3 +919,25 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 /* booking-rate box: the gains, Avoca's bars and rates in parchment on the navy */
 .cp-qa-bars .cp-qa-delta, .cp-qa-bars .cp-qa-bar.is-us em { color: var(--cream); }
 .cp-qa-bars .cp-qa-bar.is-us .cp-qa-hb i { background: var(--cream); }
+
+/* phones: bigger headline, tighter logo grid with roomier boxes, Why rows all navy and still, calculator inside the margins,
+   Broccoli's number on the right, the quote card full width and low so the customer film shows */
+@media (max-width: 1023px) {
+  .cp-pillars .cr-vrow[data-tone] { --bg: var(--ink); --fg: #fff; }
+  .cp-pillars .cr-vrow + .cr-vrow { border-top: 1px solid color-mix(in srgb, #fff 18%, var(--ink)); }
+  .cp-pillars .cr-vrows .cr-vrow button > * { opacity: 1 !important; transition: none; }
+}
+@media (max-width: 900px) {
+  .cp-hero-top h1 { font-size: clamp(48px, 13.5vw, 64px); }
+  .cp-hb-logos { gap: 4px; }
+  .cp-hb-logo { min-height: 80px; padding: 18px 28px; }
+  .cp-calc { grid-template-columns: minmax(0, 1fr); }
+  .cp-calc-card { min-width: 0; margin-right: 8px; }
+  .cp-calc-out b { font-size: clamp(2.25rem, 10.5vw, 3rem); }
+  .cp-qa-vs.is-rings .cp-qa-vs-c:not(.is-us) { justify-self: end; text-align: right; }
+  .cp-qa-vs.is-rings .cp-qa-vs-c:not(.is-us) .cp-vs-num { align-items: flex-end; }
+}
+@media (max-width: 760px) {
+  .cp-story.sg-story { min-height: 880px; }
+  .cp-story .sg-quote { left: 20px; right: 28px; width: auto; bottom: 32px; }
+}
