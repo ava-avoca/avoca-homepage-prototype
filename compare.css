@@ -865,7 +865,7 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-qsec .cp-qa-bars .cp-qa-verdict .is-us svg, .cp-qsec .cp-qa-bars .cp-qa-link { color: var(--ombre-1); }
 /* the point gain is the takeaway: big in the number face beside the call type; the two rates drop to small labels */
 .cp-qa-bars .cp-qa-bh { align-items: flex-end; margin-bottom: 8px; }
-.cp-qa-bars .cp-qa-delta { display: inline-flex; align-items: baseline; gap: 8px; padding: 0; background: none; color: var(--cream); font: 600 .9375rem/1 var(--font-sans); }
+.cp-qa-bars .cp-qa-delta { display: inline-flex; align-items: baseline; gap: 14px; padding: 0; background: none; color: var(--cream); font: 600 .9375rem/1 var(--font-sans); }
 .cp-qa-bars .cp-qa-delta strong { font: 400 clamp(2.5rem, 3.4vw, 3.25rem)/.85 var(--font-num); letter-spacing: -.02em; }
 .cp-qa-bars .cp-qa-bar { grid-template-columns: 6.5rem minmax(0, 1fr) 3rem; }
 .cp-qa-bars .cp-qa-bar em { font: 600 .9375rem/1 var(--font-sans); }
