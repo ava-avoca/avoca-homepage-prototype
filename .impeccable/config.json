@@ -116,6 +116,42 @@
         ],
         "createdAt": "2026-12-03T21:00:56.198Z",
         "reason": "Claude: FAQ rows use horizontal hairline rules (editorial list), not a boxed container; text flush-left to the rule is the intended VIS pattern, same as sg-cols/sg-num-list"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "private-equity.html"
+        ],
+        "createdAt": "2026-12-04T22:49:07.320Z",
+        "reason": "user confirmed: Esteban asked for the active segment name as the hero eyebrow text (2026-12-04 session)"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "mid-sized.html"
+        ],
+        "createdAt": "2026-12-04T22:49:07.354Z",
+        "reason": "user confirmed: Esteban asked for the active segment name as the hero eyebrow text (2026-12-04 session)"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "enterprise.html"
+        ],
+        "createdAt": "2026-12-04T22:49:07.387Z",
+        "reason": "user confirmed: Esteban asked for the active segment name as the hero eyebrow text (2026-12-04 session)"
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "private-equity.html"
+        ],
+        "createdAt": "2026-12-04T22:49:07.420Z",
+        "reason": "false positive: the 44px tile is the story film's play/pause control, not a decorative icon above the heading"
       }
     ]
   }
