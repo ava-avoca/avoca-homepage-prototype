@@ -206,7 +206,7 @@
           }
         ],
         "video": "y6i7zoryusYRIUq00o3n2lfUXuP012GEC583OOOJw3Mm4",
-        "band": true
+        "band": "sila"
       },
       "rollout": {
         "title": "From pilot brand to platform standard",
@@ -229,19 +229,14 @@
           }
         ],
         "note": "",
-        "dots": "Each square is a successful call. The agent warms up on one brand before it rolls out nationwide.",
+        "dots": "Each square is a day. The agent warms up on one brand before it rolls out nationwide.",
         "at": [
           0,
           0.55,
           0.8,
           1
         ],
-        "tally": {
-          "calls": 100000,
-          "revenue": 240000,
-          "days": 180,
-          "placeholder": true
-        }
+        "dots_title": "Day 1 of Sila’s Pilot"
       },
       "faq": [
         {

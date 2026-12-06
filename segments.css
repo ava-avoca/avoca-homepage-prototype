@@ -130,7 +130,7 @@
 .sg-faq-i summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; list-style: none; cursor: pointer;
   font: 600 1.25rem/1.3 var(--sans); color: var(--ink); transition: color .25s ease, padding .35s cubic-bezier(.2, .7, .2, 1); }
 .sg-faq-i summary::-webkit-details-marker { display: none; }
-.sg-faq-i summary:hover { color: var(--blue-ink); padding-left: 12px; }
+.sg-faq-i summary:hover { color: var(--blue-ink); }
 .sg-faq-i summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .sg-ind { position: relative; width: 12px; height: 12px; flex: none; }
 .sg-ind::before, .sg-ind::after { content: ""; position: absolute; left: 0; top: 50%; width: 12px; height: 1.5px; margin-top: -.75px; background: currentColor; }
@@ -364,9 +364,6 @@
 @media (max-width: 1023px) { .sg-flow { height: max(110svh, 760px); } }
 
 /* story title: display face, uppercase, one line */
-.sg-st-title { max-width: none; white-space: nowrap; font: 400 clamp(2.5rem, 6.2vw, 7rem)/.9 var(--display) !important; text-transform: uppercase; letter-spacing: -.005em; }
-@media (max-width: 1023px) { .sg-st-title { font-size: 9vw !important; } }
-@media (max-width: 1023px) { .sg-st-title { white-space: nowrap !important; font-size: 7vw !important; } }
 .sg-pillars .sg-side h2 { font-weight: 600 !important; }
 
 
@@ -395,12 +392,11 @@
   .sg-row-m .sg-pf blockquote.sg-pf-q { border-left-color: color-mix(in srgb, currentColor 35%, transparent); }
   .sg-row-m .sg-qmark { background: none; left: -10px; top: -22px; color: currentColor; }
 }
-.sg-st-title { font-size: clamp(2.25rem, 4.2vw, 4.75rem) !important; }
-@media (max-width: 1023px) { .sg-st-title { font-size: 7vw !important; } }
 .sg-logos .cr-backers-head p.sg-cred { font-size: clamp(2.5rem, 7.4vw, 9rem) !important; }
 @media (max-width: 1023px) { .sg-logos .cr-backers-head p.sg-cred { font-size: 8.4vw !important; } }
-.sg-st-title { font-size: clamp(2rem, 3.4vw, 3.75rem) !important; }
-@media (max-width: 1023px) { .sg-st-title { font-size: 6vw !important; } }
+/* the film title: one size on every page that uses it (segments, partners, compare, demo) */
+.sg-st-title { max-width: none; white-space: nowrap; font: 400 clamp(2rem, 3.4vw, 3.75rem)/.9 var(--display, var(--font-display)) !important; text-transform: uppercase; letter-spacing: -.005em; }
+@media (max-width: 1023px) { .sg-st-title { left: var(--pad); right: var(--pad); white-space: normal; font-size: clamp(2rem, 8.4vw, 2.75rem) !important; } }
 
 /* story card: just the stat (expanded numeral face) and a few words about it; no customer name line */
 .sg-q-name { display: none; }
@@ -526,28 +522,31 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
 .sg-pb-body .sg-pb-text { margin: 12px 0 0; max-width: none; font: 500 clamp(.9375rem, 1.05vw, 1.0625rem)/1.45 var(--sans); color: var(--ink); }
 /* the drawing is a plane the camera tilts over; coloured shapes are boxes whose depth (--z, 0 flat to 1) grows as it tilts */
 @property --z { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --pc { syntax: "<color>"; inherits: true; initial-value: transparent; }
 .sg-pb-art { container-type: size; perspective: 1100px; }
 .pa-stage { --u: calc(100cqw / 400); position: absolute; inset: 0; transform-style: preserve-3d; }
 .pa-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pa-stage svg * { transform-box: fill-box; }
 .pz { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); transform-style: preserve-3d; }
 .pz > * { position: absolute; display: block; }
-.pz b { inset: 0; background: var(--c); transform: translateZ(calc(var(--z) * var(--dz) * var(--u))); }
-.pz i { --e: calc(var(--z) * var(--dz) * var(--u)); background: color-mix(in srgb, var(--c) 72%, #000); }
+.pz b { inset: 0; background: var(--pc); transform: translateZ(calc(var(--z) * var(--dz) * var(--u))); }
+.pz i { --e: calc(var(--z) * var(--dz) * var(--u)); background: color-mix(in srgb, var(--pc) 72%, #000); }
 .pz i:nth-child(1) { left: 0; top: 100%; width: 100%; height: var(--e); transform-origin: top; transform: rotateX(90deg); }
-.pz i:nth-child(2) { left: 0; bottom: 100%; width: 100%; height: var(--e); transform-origin: bottom; transform: rotateX(-90deg); background: color-mix(in srgb, var(--c) 88%, #000); }
-.pz i:nth-child(3) { top: 0; right: 100%; height: 100%; width: var(--e); transform-origin: right; transform: rotateY(90deg); background: color-mix(in srgb, var(--c) 80%, #000); }
-.pz i:nth-child(4) { top: 0; left: 100%; height: 100%; width: var(--e); transform-origin: left; transform: rotateY(-90deg); background: color-mix(in srgb, var(--c) 62%, #000); }
+.pz i:nth-child(2) { left: 0; bottom: 100%; width: 100%; height: var(--e); transform-origin: bottom; transform: rotateX(-90deg); background: color-mix(in srgb, var(--pc) 88%, #000); }
+.pz i:nth-child(3) { top: 0; right: 100%; height: 100%; width: var(--e); transform-origin: right; transform: rotateY(90deg); background: color-mix(in srgb, var(--pc) 80%, #000); }
+.pz i:nth-child(4) { top: 0; left: 100%; height: 100%; width: var(--e); transform-origin: left; transform: rotateY(-90deg); background: color-mix(in srgb, var(--pc) 62%, #000); }
 .sg-pb.is-play .pa-stage { animation: paCam 3.6s cubic-bezier(.6, 0, .25, 1) both; }
-@keyframes paCam { 0%, 8% { transform: none; --z: 0; } 30%, 72% { transform: translateY(4%) rotateX(52deg) rotateZ(-26deg) scale(.84); --z: 1; } 94%, 100% { transform: none; --z: 0; } }
+/* each card gets its own camera move */
+.sg-pb:nth-child(1) .pa-stage { --cam: translateY(4%) rotateX(52deg) rotateZ(-26deg) scale(.84); }
+ /* this one zooms in on the wall instead of tilting */
+.sg-pb:nth-child(3) .pa-stage { --cam: translateY(-6%) rotateX(58deg) rotateZ(-90deg) scale(.78); } /* from behind the source: it sits at the front, the four brands fan out ahead */
+.sg-pb.is-play:nth-child(4) .pa-stage { animation: none; } /* this one stays flat: only the bars move */
+@keyframes paCam { 0%, 8% { transform: none; --z: 0; } 30%, 72% { transform: var(--cam); --z: 1; } 94%, 100% { transform: none; --z: 0; } }
 /* floor detail: ruler, index, hairlines */
-.pa-ruler, .pa-hair, .pa-avg, .pa-line, .pa-dim path, .pa-draw, .pa-x, .pa-ring, .pa-slot { fill: none; stroke: var(--navy); }
-.pa-ruler { stroke-width: 1; opacity: .3; }
+.pa-hair, .pa-avg, .pa-line, .pa-dim path, .pa-draw, .pa-x, .pa-ring, .pa-slot { fill: none; stroke: var(--navy); }
 .pa-hair { stroke-width: 1; opacity: .28; }
 .pa-line { stroke-width: 2; }
 .pa-avg { stroke-width: 1.2; stroke-dasharray: 4 4; opacity: .55; }
-.pa-idx { font: 600 10px/1 var(--sans); letter-spacing: .08em; fill: color-mix(in srgb, var(--navy) 45%, transparent); transition: fill .3s; }
-.sg-pb.is-play .pa-idx { fill: var(--blue); }
 .pa-draw { stroke-width: 1.2; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .5; }
 .pa-x { stroke-width: 1.2; }
 .pa-xg, .pa-dim, .pa-ring { opacity: 0; }
@@ -555,7 +554,7 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
 .pa-ring { stroke-width: 1; stroke-dasharray: 2 4; transform-origin: center; }
 .pa-slot { stroke-width: 1.5; opacity: .35; }
 .pa-node { fill: var(--navy); opacity: 0; }
-.sg-pb.is-play :is(.pa-draw, .pa-xg, .pa-ring, .pa-dim, .pa-node, .pa-sq, .pa-run, .pa-copy, .pa-bar) { animation: var(--a) 3.6s cubic-bezier(.6, 0, .25, 1) var(--d, 0s) both; }
+.sg-pb.is-play :is(.pa-draw, .pa-xg, .pa-ring, .pa-dim, .pa-node, .pa-sq, .pa-wf, .pa-mark, .pa-copy, .pa-adopt, .pa-bar) { animation: var(--a) 3.6s cubic-bezier(.6, 0, .25, 1) var(--d, 0s) both; }
 .pa-draw { --a: paDraw; } .pa-xg, .pa-node { --a: paFade; } .pa-ring { --a: paRing; } .pa-dim { --a: paFade; --d: .7s; }
 @keyframes paDraw { 0%, 12% { stroke-dashoffset: 1; } 30%, 76% { stroke-dashoffset: 0; } 92%, 100% { stroke-dashoffset: -1; } }
 @keyframes paFade { 0%, 22% { opacity: 0; } 34%, 72% { opacity: 1; } 86%, 100% { opacity: 0; } }
@@ -563,14 +562,25 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
 /* 1 */
 .pa-sq { --a: paSplit; }
 @keyframes paSplit { 0%, 18% { transform: none; } 44%, 72% { transform: translate(calc(var(--mx) * var(--u)), calc(var(--my) * var(--u))); } 94%, 100% { transform: none; } }
-/* 2: blue boxes cross; orange ones sink through the gap */
-.pa-run { --a: paRun; }
-.pa-run.is-drop { --a: paDrop; }
-@keyframes paRun { 0%, 14% { transform: none; opacity: 1; } 62% { transform: translateX(calc(206 * var(--u))); opacity: 1; } 72% { transform: translateX(calc(206 * var(--u))); opacity: 0; } 86% { transform: none; opacity: 0; } 100% { opacity: 1; } }
-@keyframes paDrop { 0%, 14% { transform: none; opacity: 1; } 40% { transform: translateX(calc(var(--g) * var(--u))); animation-timing-function: cubic-bezier(.5, 0, 1, .6); } 62% { transform: translate3d(calc(var(--g) * var(--u)), 0, calc(-110 * var(--u))); opacity: 0; } 86% { transform: none; opacity: 0; } 100% { opacity: 1; } }
+/* 2: rests zoomed in on the proven lift (one tall blue workflow, its old height dashed, a bracket measuring the gain);
+   plays by zooming out while the other workflows grow and turn blue to catch up, then settles back */
+.sg-pb:nth-child(2) .pa-stage { transform: scale(1.4); transform-origin: 48% 44%; }
+.sg-pb.is-play:nth-child(2) .pa-stage { animation-name: paZoomOut; }
+@keyframes paZoomOut { 0%, 8% { transform: scale(1.4); } 30%, 80% { transform: none; } 96%, 100% { transform: scale(1.4); } }
+.pa-wf, .pa-lift { top: auto; bottom: calc(100 * var(--u)); }
+.pa-lift { height: calc(108 * var(--u)); }
+.pa-wf { opacity: .4; --a: paCatch; }
+@keyframes paCatch { 0%, 18% { opacity: .4; height: calc(30 * var(--u)); --pc: color-mix(in srgb, var(--sky) 45%, #fff); }
+  28% { opacity: 1; height: calc(30 * var(--u)); } 46%, 80% { opacity: 1; height: calc(108 * var(--u)); --pc: var(--to); }
+  96%, 100% { opacity: .4; height: calc(30 * var(--u)); --pc: color-mix(in srgb, var(--sky) 45%, #fff); } }
+.pa-mark { --a: paHide; } .pa-dimp { fill: none; stroke: var(--navy); stroke-width: 1.2; }
+@keyframes paHide { 0%, 8% { opacity: 1; } 18%, 84% { opacity: 0; } 96%, 100% { opacity: 1; } }
 /* 3 */
 .pa-copy { --a: paCopy; opacity: 0; }
-@keyframes paCopy { 0%, 6% { opacity: 0; transform: none; } 10% { opacity: 1; transform: none; } 20% { transform: translateX(calc(115 * var(--u))); } 30% { transform: translate(calc(115 * var(--u)), calc(var(--my) * var(--u))); } 40%, 70% { transform: translate(calc(227 * var(--u)), calc(var(--my) * var(--u))); opacity: 1; } 82%, 100% { transform: translate(calc(227 * var(--u)), calc(var(--my) * var(--u))); opacity: 0; } }
+@keyframes paCopy { 0%, 6% { opacity: 0; transform: none; } 10% { opacity: 1; transform: none; } 20% { transform: translateX(calc(115 * var(--u))); } 30% { transform: translate(calc(115 * var(--u)), calc(var(--my) * var(--u))); } 40% { transform: translate(calc(227 * var(--u)), calc(var(--my) * var(--u))); opacity: 1; } 42%, 100% { transform: translate(calc(227 * var(--u)), calc(var(--my) * var(--u))); opacity: 0; } }
+/* each brand's slot starts on its own ombre step and turns brand blue when the copy lands */
+.pa-adopt { --a: paAdopt; }
+@keyframes paAdopt { 0%, 38% { --pc: var(--own); } 42%, 82% { --pc: var(--blue); } 96%, 100% { --pc: var(--own); } }
 /* 4: bars grow from the floor line */
 .pa-bar { top: auto; bottom: calc(40 * var(--u)); --a: paBar; }
 .pa-dim4 { --d: .9s; }
@@ -584,3 +594,8 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
 @media (max-width: 767px) { .sg-pb-head h2 { font-size: 1.875rem; } }
 .sg-pb, .sg-pb[data-tone] { background: color-mix(in srgb, var(--navy) 6%, var(--tile)); }
 .sg-pb-body h3 { font-weight: 600 !important; }
+.sg-band .bx-case img[src*="sila-office"] { object-position: 64% 50%; } /* the Sila CSR still: keep him in frame */
+.sg-roll-field { position: relative; }
+/* the first day's label: an orange tag above the field, tied to the orange day-one square by a short line */
+.sg-roll-day1 { position: relative; display: block; width: max-content; margin: 0 0 34px -2px; padding: 6px 12px; background: var(--orange, #f35920); color: #fff; font: 600 .9375rem/1.2 var(--sans); white-space: nowrap; }
+.sg-roll-day1::after { content: ""; position: absolute; left: 4.5px; top: calc(100% + 6px); width: 2px; height: 20px; background: var(--orange, #f35920); }

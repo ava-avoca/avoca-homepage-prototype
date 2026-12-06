@@ -186,6 +186,8 @@ def stamps():
         return _cache["v"]
 LIVE = b"""<script>(() => { // local live reload (added by serve.py, not part of the page)
   let base = null, seen = null, since = 0;
+  if (sessionStorage.lrY) { const y = +sessionStorage.lrY; delete sessionStorage.lrY; history.scrollRestoration = 'manual';
+    const go = () => window.scrollTo({ top: y, behavior: 'instant' }); go(); addEventListener('DOMContentLoaded', go); addEventListener('load', go); }
   const swapCss = () => document.querySelectorAll('link[rel=stylesheet]').forEach((l) => {
     const u = new URL(l.href); if (u.origin !== location.origin) return;
     u.searchParams.set('lr', Date.now()); const n = l.cloneNode(); n.href = u.href;
@@ -195,7 +197,7 @@ LIVE = b"""<script>(() => { // local live reload (added by serve.py, not part of
     if (!base) { base = seen = s; return; }
     if (s.css !== seen.css || s.other !== seen.other) { seen = s; since = Date.now(); return; } // still changing: wait for the batch
     if ((s.css === base.css && s.other === base.other) || Date.now() - since < 600) return;
-    if (s.other !== base.other) return location.reload();
+    if (s.other !== base.other) { sessionStorage.lrY = scrollY; history.scrollRestoration = 'manual'; return location.reload(); } // keep the spot, but jump back to it (no animated scroll)
     base = s; swapCss();
   }, 1000);
 })();</script>

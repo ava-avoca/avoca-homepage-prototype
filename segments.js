@@ -107,15 +107,11 @@
     new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && cur < 0) sync(); }).observe(anim);
     sync();
   }
-  // ---- rollout field (careers.js builds and fills the squares): near the pointer the squares bulge, and the one under it pops up
-  // the running totals at that moment (data-calls / data-rev are the totals at the last square)
+  // ---- rollout field (careers.js builds and fills the squares): near the pointer the squares bulge and the one under it pops
   const rg = document.querySelector(".sg-roll .cr-grid100");
   if (rg && fine && !reduce) {
-    const sq = [...rg.querySelectorAll("i")], N = sq.length, calls = +rg.dataset.calls || 0, rev = +rg.dataset.rev || 0;
-    const tip = document.createElement("div");
-    tip.className = "sg-roll-tip"; tip.hidden = true; rg.appendChild(tip);
-    const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? Math.round(n / 1e3) + "K" : String(Math.round(n)));
-    const R = 120, days = +rg.dataset.days || 0;
+    const sq = [...rg.querySelectorAll("i")];
+    const R = 120;
     let px = -1e4, py = -1e4, rr = 0;
     const tick = () => {
       rr = 0;
@@ -126,22 +122,13 @@
         if (v < bd) { bd = v; best = i; }
         return v;
       });
-      const hit = calls && bd <= 28;
+      const hit = bd <= 28;
       // one focal point: the square under the pointer grows; its neighbours only lift a little
       sq.forEach((el, i) => {
         const f = Math.max(0, 1 - d[i] / R);
         el.style.scale = hit && i === best ? "2.4" : f ? String(1 + f * f * f * .9) : "";
         el.classList.toggle("is-hot", hit && i === best);
       });
-      if (!hit) { tip.hidden = true; return; }
-      const k = (best + 1) / N, el = sq[best], at = best + 1;
-      const day = days ? Math.max(1, Math.round(k * days)) : 0;
-      tip.classList.toggle("is-ms", el.classList.contains("ms"));
-      tip.innerHTML = (day ? `<span class="rt-tag">Day ${day}</span>` : "") +
-        `<span class="rt-main"><b>${fmt(calls * k)}</b><span>calls answered</span></span>` +
-        `<span class="rt-sub"><b>$${fmt(rev * k)}</b> revenue booked</span>`;
-      tip.style.left = el.offsetLeft + el.offsetWidth / 2 + "px"; tip.style.top = el.offsetTop + "px";
-      tip.hidden = false;
     };
     rg.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; if (!rr) rr = requestAnimationFrame(tick); });
     rg.addEventListener("pointerleave", () => { px = py = -1e4; tick(); });
@@ -195,19 +182,25 @@
 })();
 
 // ---- PE problems: the four drawings play one at a time (.is-play for 3.6s, then the next card), looping while the
-// row is on screen. Off for reduced motion: every drawing then stays in its simple resting state.
+// row is on screen. Hovering a card plays that card (again and again while the pointer stays); leaving resumes the
+// sequence from the next card. Off for reduced motion: every drawing then stays in its resting state.
 (() => {
   const grid = document.querySelector(".sg-pb-grid");
   if (!grid || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cards = [...grid.children];
-  let i = 0, t = 0, on = false;
-  const stop = () => { clearTimeout(t); cards.forEach((c) => c.classList.remove("is-play")); };
+  let i = 0, t = 0, on = false, held = -1;
+  const clear = () => { clearTimeout(t); cards.forEach((c) => c.classList.remove("is-play")); };
+  const play = (k) => { clear(); void grid.offsetWidth; cards[k].classList.add("is-play"); };
   const step = () => {
-    stop(); void grid.offsetWidth; cards[i].classList.add("is-play");
-    i = (i + 1) % cards.length; t = setTimeout(step, 3900);
+    if (held >= 0) { play(held); t = setTimeout(step, 3900); return; }
+    play(i); i = (i + 1) % cards.length; t = setTimeout(step, 3900);
   };
+  cards.forEach((c, k) => {
+    c.addEventListener("pointerenter", (e) => { if (e.pointerType !== "mouse" || !on) return; held = k; step(); });
+    c.addEventListener("pointerleave", (e) => { if (e.pointerType !== "mouse" || held !== k) return; held = -1; i = (k + 1) % cards.length; clear(); t = setTimeout(step, 400); });
+  });
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting && !on) { on = true; step(); }
-    else if (!e.isIntersecting && on) { on = false; stop(); }
+    else if (!e.isIntersecting && on) { on = false; held = -1; clear(); }
   }, { threshold: 0.3 }).observe(grid);
 })();

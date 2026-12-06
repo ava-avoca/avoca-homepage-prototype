@@ -613,9 +613,23 @@ CP_BX = "".join([
     _bx_tall(CP_GBI, "<5 min", ["Lead response", "Outbound"],
              "GBI Pools cut lead response from a 24-business-hour goal to under 5 minutes. Their first Outbound campaign booked over $100,000 in a week.",
              src="assets/customers/gbi-tall.jpg?v=4"),  # GBI shot for the tall card
-    _bx_photo(CP_SILA, "assets/customers/sila-cap.jpg", "$100M+", "revenue booked through Avoca this year"),
+    _bx_photo(CP_SILA, "assets/segments/sila-unload.jpg", "$100M+", "revenue booked through Avoca this year"),
     _bx_quote(CP_SILA),
     _bx_photo(CP_GENZ, "assets/customers/genzryan-still.jpg", "100%", "of incoming calls handled", "bx-narrow"),
+])
+# PE: the customer-stories band is all Sila (figures from the Sila case study, Jan. to Oct. '26; stills from the Sila film)
+def _bx_said(c, text, who):
+    return (f'<a class="bx bx-quote" href="customer.html?slug={c["slug"]}"><img class="bx-qlogo" src="{c["logo"]}" alt="Sila Services" loading="lazy">'
+            f'<blockquote>“{_h.escape(text)}”</blockquote><span class="bx-who">{_h.escape(who)}</span></a>')
+SG_BX_SILA = "".join([
+    _bx_case(CP_SILA, "One playbook across 40+ brands", ["Northeast, Mid-Atlantic, Midwest"],
+             "A newly acquired brand starts from proven best practices, set up from one standard.", src="assets/segments/sila-office.jpg?v=2"),
+    _bx_tall(CP_SILA, "4x", ["Booking rate", "Simple Scheduler"],
+             "Sila rolled Simple Scheduler out to 35+ brands in two weeks, booking at 4x the rate for half the cost of its last provider.",
+             src="assets/segments/sila-pipe.jpg"),
+    _bx_photo(CP_SILA, "assets/segments/sila-unload.jpg", "$100M+", "revenue booked through Avoca, Jan. to Oct. ’26"),
+    _bx_said(CP_SILA, "I didn’t realize you were a digital assistant… I thought you were human, so well done.", "A caller to Astacio, a Sila brand in New York"),
+    _bx_photo(CP_SILA, "assets/segments/sila-stock.jpg?v=2", "95%+", "of callers stay with the AI", "bx-narrow"),
 ])
 CP_LOGOS = [("l-granite.svg", "Granite Comfort"), ("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
             ("l-lodi.svg", "Lodi"), ("l-omnia.svg", "Omnia"), ("l-sila.svg", "Sila"), ("l-straightaway.svg", "Straightaway")]
@@ -1328,33 +1342,30 @@ def _sgproof(p):
 # (segments.js adds .is-play, one card at a time) the camera tilts, the coloured shapes extrude into boxes and make one
 # simple move while hairline guides draw in on the floor, then everything settles back flat.
 def _pz(x, y, w, h, c, dz, cls="", st=""):
-    return f'<span class="pz{(" " + cls) if cls else ""}" style="--x:{x};--y:{y};--w:{w};--h:{h};--c:{c};--dz:{dz};{st}"><i></i><i></i><i></i><i></i><b></b></span>'
-_PZ_C = {"n": "var(--navy)", "b": "var(--blue)", "a": "#f59e0b", "o": "#f35920", "g": "#c9c8c8"}
+    return f'<span class="pz{(" " + cls) if cls else ""}" style="--x:{x};--y:{y};--w:{w};--h:{h};--pc:{c};--dz:{dz};{st}"><i></i><i></i><i></i><i></i><b></b></span>'
+_PZ_C = {"1": "color-mix(in srgb, var(--sky) 45%, #fff)", "2": "var(--sky)", "3": "var(--blue)", "4": "var(--navy)", "d": "#0b4a9e"}  # the blue ombre, light to dark
 def _pa_art(n, svg, boxes):
-    ticks = "".join(f"M{x} 286v{-7 if x % 50 == 0 else -3}" for x in range(40, 361, 10))
-    return (f'<div class="pa-stage"><svg viewBox="0 0 400 300"><path class="pa-ruler" d="{ticks}"/><text class="pa-idx" x="24" y="36">0{n}</text>{svg}</svg>{boxes}</div>')
-def _pa_x(x, y):
-    return f'<path class="pa-x" d="M{x-7} {y}h14M{x} {y-7}v14"/><circle class="pa-x" cx="{x}" cy="{y}" r="5"/>'
+    return (f'<div class="pa-stage"><svg viewBox="0 0 400 300">{svg}</svg>{boxes}</div>')
 def _pa1():  # one block splits into four brands
     T = [(120, 92), (280, 92), (120, 208), (280, 208)]
     svg = "".join(f'<circle class="pa-ring" cx="200" cy="150" r="{r}"/>' for r in (44, 78, 112))
     svg += "".join(f'<path class="pa-draw" pathLength="1" d="M200 150L{x} {y}" style="--d:{k*.06}s"/>' for k, (x, y) in enumerate(T))
-    svg += "".join(f'<g class="pa-xg" style="--d:{.1+k*.06}s">{_pa_x(x, y)}</g>' for k, (x, y) in enumerate(T))
-    bx = "".join(_pz(176 + 24 * (k % 2), 126 + 24 * (k // 2), 24, 24, _PZ_C[c], 24, "pa-sq", f"--mx:{T[k][0]-(188+24*(k%2))};--my:{T[k][1]-(138+24*(k//2))}") for k, c in enumerate("nbao"))
+    bx = "".join(_pz(176 + 24 * (k % 2), 126 + 24 * (k // 2), 24, 24, _PZ_C[c], 24, "pa-sq", f"--mx:{T[k][0]-(188+24*(k%2))};--my:{T[k][1]-(138+24*(k//2))}") for k, c in enumerate("1234"))
     return svg, bx
-def _pa2():  # leads run along a line; some sink through the gap
-    under = "".join(f"M{x} 153v3" for x in list(range(44, 181, 8)) + list(range(224, 361, 8)))
-    svg = (f'<path class="pa-hair" d="{under}"/><path class="pa-line" d="M40 150H180M220 150H360"/>'
-           '<g class="pa-dim"><path d="M180 160v14M220 160v14M184 167h32M184 167l4-3M184 167l4 3M216 167l-4-3M216 167l-4 3"/></g>'
-           f'<g class="pa-xg" style="--d:.9s">{_pa_x(200, 150)}</g>')
-    bx = "".join(_pz(40 + 30 * k, 136, 14, 14, _PZ_C["o" if k % 2 else "b"], 14, "pa-run is-drop" if k % 2 else "pa-run", f"--g:{193-(40+30*k)};--d:{k*.12}s") for k in range(4))
+def _pa2():  # rests on the proven lift (one tall blue workflow); plays by zooming out while the others grow to catch up
+    under = "".join(f"M{x} 203v3" for x in range(44, 361, 8))
+    svg = (f'<path class="pa-hair" d="{under}"/><path class="pa-line" d="M40 200H360"/>'
+           '<g class="pa-mark"><path class="pa-avg" d="M160 170H220"/><path class="pa-dimp" d="M226 170V92M222 170h8M222 92h8M226 96l-3 5M226 96l3 5"/>'
+           '</g>')
+    order = {0: 3, 1: 1, 3: 0, 4: 2}  # which block catches up when
+    bx = "".join(_pz(55 + 60 * k, 170, 30, 30, _PZ_C["3"] if k == 2 else _PZ_C["1"], 30, "pa-lift" if k == 2 else "pa-wf", "" if k == 2 else f"--d:{.1 + order[k] * .08}s;--to:{_PZ_C['1234'[k] if k < 2 else 'd4'[k - 3]]}") for k in range(5))
     return svg, bx
 def _pa3():  # one winning flow copies into every slot
     Y = (60, 120, 180, 240)
     svg = '<path class="pa-hair" d="M200 52V248"/>'
     svg += "".join(f'<path class="pa-draw" pathLength="1" d="M100 150H200V{y}H300" style="--d:{.25+k*.32}s"/><circle class="pa-node" cx="200" cy="{y}" r="2.5" style="--d:{.25+k*.32}s"/>' for k, y in enumerate(Y))
-    svg += "".join(f'<rect class="pa-slot" x="300" y="{y-12}" width="24" height="24"/><g class="pa-xg" style="--d:{.75+k*.32}s">{_pa_x(352, y)}</g>' for k, y in enumerate(Y))
-    bx = _pz(70, 135, 30, 30, _PZ_C["b"], 30) + "".join(_pz(73, 138, 24, 24, _PZ_C["b"], 24, "pa-copy", f"--my:{y-150};--d:{.25+k*.32}s") for k, y in enumerate(Y))
+    bx = "".join(_pz(300, y - 12, 24, 24, _PZ_C["12d4"[k]], 24, "pa-adopt", f"--d:{.25+k*.32}s;--own:{_PZ_C['12d4'[k]]}") for k, y in enumerate(Y))
+    bx += _pz(70, 135, 30, 30, _PZ_C["3"], 30) + "".join(_pz(73, 138, 24, 24, _PZ_C["3"], 24, "pa-copy", f"--my:{y-150};--d:{.25+k*.32}s") for k, y in enumerate(Y))
     return svg, bx
 def _pa4():  # conversion by CSR spreads apart around the average
     H = [(80, .62), (84, 1.35), (76, .5), (96, 1.9), (82, .72)]
@@ -1362,7 +1373,7 @@ def _pa4():  # conversion by CSR spreads apart around the average
     svg = f'<path class="pa-hair" d="{axis}M40 260H366"/><path class="pa-avg" d="M40 178H366"/>'
     svg += "".join(f'<path class="pa-draw" pathLength="1" d="M{100+60*k} {260-round(h*s)}H366" style="--d:{.5+k*.05}s"/>' for k, (h, s) in enumerate(H))
     svg += '<g class="pa-dim pa-dim4"><path d="M372 78V222M366 78h12M366 222h12"/></g>'
-    bx = "".join(_pz(70 + 60 * k, 260 - h, 30, h, _PZ_C["b" if k == 3 else "g"], 30, "pa-bar", f"--h2:{round(h*s)}") for k, (h, s) in enumerate(H))
+    bx = "".join(_pz(70 + 60 * k, 260 - h, 30, h, _PZ_C["3" if k == 3 else "1"], 30, "pa-bar", f"--h2:{round(h*s)}") for k, (h, s) in enumerate(H))
     return svg, bx
 _SG_PB_ART = [_pa_art(i + 1, *f()) for i, f in enumerate((_pa1, _pa2, _pa3, _pa4))]
 def _sgfaq_ld(P):
@@ -1420,7 +1431,7 @@ for P in _sg:
     steps = "".join(f'<li><span class="sg-num">{i + 1:02d}</span><h3>{_e(st["title"])}</h3><p>{_e(st["text"])}</p></li>' for i, st in enumerate(R["steps"]))
     # rollout as the about page's team timeline: a field of squares fills blue as it scrolls (careers.js), each step is an orange
     # milestone square spaced evenly through it, and the steps beside it light up as they're reached
-    _ND = 600  # enough squares that the field runs well past a screen, so it fills as you scroll down beside the pinned steps
+    _ND = 300  # half the old 600: still runs past a screen beside the pinned steps, with fewer dots
     # rollout.at (optional): where each step lands in the field, 0..1; PE weights it so most calls come before the wider rollout
     _ns = len(R["steps"]); _fr = R.get("at") or [k / max(1, _ns - 1) for k in range(_ns)]
     _at = [round(1 + f * (_ND - 1)) for f in _fr[:_ns]]
@@ -1483,11 +1494,11 @@ for P in _sg:
       </div>
     </section>
 {f"""    <section class="cp-band sg-band" aria-label="Customer stories">
-      <div class="cp-bento cp-bx">{CP_BX}</div>
+      <div class="cp-bento cp-bx">{SG_BX_SILA if S.get("band") == "sila" else CP_BX}</div>
     </section>
 """ if S.get("band") else ""}    <section class="cr-join sg-roll" aria-labelledby="sgRoll">
       <div class="cr-join-in">
-        <div class="cr-grid100" id="crGrid100" aria-hidden="true" data-n="{_ND}" data-ms="{rms}"{rtally}></div>
+        <div class="sg-roll-field{" has-day1" if R.get("dots_title") else ""}">{f'<span class="sg-roll-day1">{_e(R["dots_title"])}</span>' if R.get("dots_title") else ""}<div class="cr-grid100" id="crGrid100" aria-hidden="true" data-n="{_ND}" data-ms="{rms}"{rtally}></div></div>
         <div class="cr-join-copy">
           <h2 id="sgRoll">{_e(R["title"])}</h2>
           {f'<p class="sg-roll-key">{_e(R["dots"])}</p>' if R.get("dots") else ""}
