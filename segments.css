@@ -263,6 +263,7 @@
 .sg-cred-l { display: block; white-space: nowrap; }
 .sg-cred-l + .sg-cred-l { padding-left: 1.15em; }
 .sg-cred i { font-style: normal; color: color-mix(in srgb, var(--ink) calc(var(--f, 0) * 100%), #d9d5ce); }
+.sg-cred-t { background: linear-gradient(90deg, var(--ink) var(--cfx, 0px), #d9d5ce var(--cfx, 0px)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (max-width: 1023px) { .sg-page .sg-logos:has(.sg-cred) { padding-top: 40px; } .sg-logos .cr-backers-head p.sg-cred { font-size: 9.4vw !important; } .sg-cred-l + .sg-cred-l { padding-left: .6em; } }
 
 /* story: the customer's loop film plays behind the quote (careers.js runs it); the poster photo shows until it starts */

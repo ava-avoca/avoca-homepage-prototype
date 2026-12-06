@@ -253,3 +253,16 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-skel::after { content: ""; position: absolute; inset: 0; translate: -100% 0; background: linear-gradient(90deg, transparent, color-mix(in srgb, #fff 55%, transparent), transparent); animation: cr-skel 2.4s ease-in-out infinite; }
 @keyframes cr-skel { to { translate: 100% 0; } }
 @media (prefers-reduced-motion: reduce) { .cr-skel::after { display: none; } }
+
+/* benefits: the warm rows move into our blues (amber → deep blue, orange → mid blue); white stays last */
+.cr-bf[data-tone="amber"] { --bg: var(--ombre-3, #0b4a9e); --fg: #fff; }
+.cr-bf[data-tone="orange"] { --bg: color-mix(in srgb, var(--sky) 50%, var(--blue)); --fg: #fff; }
+/* the open group's items on the right: each title is an orange tag */
+.cr-bf-copy .cr-bf-items h3 { display: inline-block; margin: 0 0 10px; padding: 5px 10px; background: var(--orange); color: #fff; font: 600 .9375rem/1.2 var(--sans); }
+/* benefits rows run light to dark down the list, by position (whatever each row's tone says) */
+.cr-bf-list > .cr-bf:nth-child(1) { --bg: #fff; --fg: var(--ink); }
+.cr-bf-list > .cr-bf:nth-child(2) { --bg: var(--sky); --fg: var(--ink); }
+.cr-bf-list > .cr-bf:nth-child(3) { --bg: color-mix(in srgb, var(--sky) 50%, var(--blue)); --fg: #fff; }
+.cr-bf-list > .cr-bf:nth-child(4) { --bg: var(--blue); --fg: #fff; }
+.cr-bf-list > .cr-bf:nth-child(5) { --bg: var(--ombre-3, #0b4a9e); --fg: #fff; }
+.cr-bf-list > .cr-bf:nth-child(6) { --bg: var(--ink); --fg: #fff; }

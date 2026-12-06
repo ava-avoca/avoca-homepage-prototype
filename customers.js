@@ -132,7 +132,23 @@
     }, { once: true });
     const stats = impact(c).slice(0, 2);
     document.getElementById("csStats").insertAdjacentHTML("afterend", `<div class="cs-rule" aria-hidden="true"><i></i><i></i></div>`);
-    document.getElementById("csStats").innerHTML = stats.map((s) => `<div class="cs-stat"><b>${esc(s.big)}</b><span>${esc(s.text)}</span></div>`).join("");
+    // "Booking rate: 65 to 70% → 90%, thousands more booked" → label, before, after, note, with a before / after bar pair
+    // when both sides are percentages. Anything else keeps the plain number + line.
+    const delta = (s) => {
+      const m = s.text.match(/^([^:]{2,48}):\s*(.+?)\s*(?:→|->)\s*([~≈]?\d[\d,.]*\s?(?:%|x)?)\s*(?:[,;.]\s*(.*))?$/i);
+      if (!m) return `<div class="cs-stat"><b>${esc(s.big)}</b><span>${esc(s.text)}</span></div>`;
+      const [, label, before, after, note] = m;
+      const pc = (t) => { const n = t.match(/\d[\d.]*/g); return /%/.test(t) && n ? Math.min(100, +n[0]) : null; };
+      const a = pc(before + (/%/.test(before) ? "" : "%")), b = pc(after);
+      const bars = a != null && b != null && /%/.test(after)
+        ? `<div class="cs-bars" aria-hidden="true"><span><i style="--w:${a}%"></i><em>Before</em></span><span class="is-after"><i style="--w:${b}%"></i><em>With Avoca</em></span></div>` : "";
+      return `<div class="cs-stat cs-delta"><span class="cs-sl">${esc(label)}</span>`
+        + `<div class="cs-sv"><b>${esc(after.replace(/^[~≈]/, ""))}</b><span class="cs-from">from ${esc(before.replace(/\s+to\s+/, "–"))}</span></div>`
+        + bars + (note ? `<small>${esc(note.charAt(0).toUpperCase() + note.slice(1))}</small>` : "") + `</div>`;
+    };
+    document.getElementById("csStats").innerHTML = stats.map(delta).join("");
+    const sio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); sio.unobserve(e.target); } }), { threshold: .4 });
+    document.querySelectorAll("#csStats .cs-delta").forEach((el) => sio.observe(el));
 
     // body: the Sanity field is lightweight markdown (## headings, - bullets, **bold**, quote bullets, [image n] placeholders)
     const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");

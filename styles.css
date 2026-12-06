@@ -1540,8 +1540,8 @@ body[data-era="new"] .rg-points.has-act .rg-li:not(.act) { opacity: .6; }
 /* ================= v3 product section: enterprise finish =================
    One ground (no beige card), hairline frame, navy markers, legible inactive titles, brand blue only as an accent. */
 body[data-era="new"] .ft-panel { background: transparent; border: 1px solid var(--rule); }
-body[data-era="new"] .ft-mark { width: 12px; height: 12px; background: var(--cream-2); border: 1px solid color-mix(in srgb, var(--navy) 35%, transparent); }
-body[data-era="new"] .ft-item.on .ft-mark { width: 40px; height: 40px; background: var(--navy); border-color: var(--navy); }
+body[data-era="new"] .ft-mark { width: 12px; height: 12px; background: color-mix(in srgb, var(--navy) 14%, var(--cream)); border: 0; }   /* the rail line's colour, solid */
+body[data-era="new"] .ft-item.on .ft-mark { width: 40px; height: 40px; background: var(--blue); border-color: var(--blue); }
 body[data-era="new"] .ft-title { opacity: .6; }
 body[data-era="new"] .ft-item.on .ft-title, body[data-era="new"] .ft-head:hover .ft-title { opacity: 1; }
 body[data-era="new"] .ft-tags { border-color: color-mix(in srgb, var(--navy) 18%, transparent); }

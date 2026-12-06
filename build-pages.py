@@ -267,6 +267,87 @@ ptail = f"""
 ARR_R = '<svg viewBox="0 0 16 16" aria-hidden="true" data-lt="arrow-right"><path d="M3 8h10M8.8 3.8L13 8l-4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 ARR_L = '<svg viewBox="0 0 16 16" aria-hidden="true" data-lt="arrow-right" data-lt-flip><path d="M13 8H3M7.2 3.8L3 8l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 CLOSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+# ---- below the fold on the podcast + events pages: the PE page's story section (photo behind, a card with tabs that switch
+# it, careers.css + segments.css + segments.js) fading into its customer-stories band (the compare pages' bento, compare.css).
+# Everything comes from the page's own data: episode / event names, summaries, dates and stills. No invented figures.
+import json as _pj, html as _ph
+def _jsdata(path):
+    t = open(path).read(); return _pj.loads(t[t.index("=") + 1:].strip().rstrip(";"))
+_MARR = '<svg class="cr-arr" data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+def _more(title, slides, tiles, label):
+    e = _ph.escape
+    bgs = "".join(f'<div class="sg-st-bg{" is-on" if i == 0 else ""}" data-i="{i}"><img src="{e(s["img"])}" alt="" loading="lazy" decoding="async"></div>' for i, s in enumerate(slides))
+    cards = "".join(f'<figure class="cr-q sg-q{" is-on" if i == 0 else ""}" id="sgQ{i}" role="tabpanel"{"" if i == 0 else " aria-hidden=true"}>'
+                    f'<p class="pm-k">{e(s["kicker"])}</p><p class="pm-h">{e(s["name"])}</p><p class="pm-sum">{e(s["text"])}</p>'
+                    f'<figcaption>{e(s["by"])}</figcaption><a class="sg-q-link" href="{e(s["href"])}">{e(s["cta"])} {_MARR}</a></figure>' for i, s in enumerate(slides))
+    tabs = ('<div class="cr-q-tabs" role="tablist" aria-label="Choose one">' + "".join(
+        f'<button type="button" role="tab" aria-controls="sgQ{i}" aria-selected="{str(i == 0).lower()}" aria-label="{e(s["name"])}"></button>' for i, s in enumerate(slides)) + '</div>') if len(slides) > 1 else ""
+    return f"""  <div class="cr-page sg-page pd-more">
+    <section class="cr-team sg-story has-band" aria-labelledby="sgStory">
+      <div class="sg-st-bgs" aria-hidden="true">{bgs}</div>
+      <div class="sg-st-fade" aria-hidden="true"></div>
+      <h2 class="sg-st-title" id="sgStory">{e(title)}</h2>
+      <div class="cr-team-quote sg-quote" id="sgQuotes" role="region" aria-roledescription="carousel" aria-label="{e(label)}">
+        <div class="cr-q-stack">{cards}</div>
+        {tabs}
+      </div>
+    </section>
+    <section class="cp-band sg-band" aria-label="{e(label)}">
+      <div class="cp-bento cp-bx">{tiles}</div>
+    </section>
+  </div>
+"""
+def _t_case(href, img, head, facts, body):
+    e = _ph.escape
+    return (f'<a class="bx bx-case" href="{e(href)}"><span class="bx-img"><img src="{e(img)}" alt="" loading="lazy"></span>'
+            f'<span class="bx-panel"><b class="bx-head">{e(head)}</b><span class="bx-meta">{" · ".join(map(e, facts))}</span><span class="bx-body">{e(body)}</span></span></a>')
+def _t_tall(href, img, num, facts, body):
+    e = _ph.escape
+    return (f'<a class="bx bx-tall" href="{e(href)}"><img src="{e(img)}" alt="" loading="lazy">'
+            f'<span class="bx-float"><b class="bx-num">{e(num)}</b><span class="bx-meta">{" · ".join(map(e, facts))}</span><span class="bx-body">{e(body)}</span></span></a>')
+def _t_photo(href, img, num, lab, cls=""):
+    e = _ph.escape
+    return f'<a class="bx bx-photo {cls}" href="{e(href)}"><img src="{e(img)}" alt="" loading="lazy"><span class="bx-stat"><b>{e(num)}</b><span>{e(lab)}</span></span></a>'
+def _t_info(head, links):
+    e = _ph.escape
+    def a(t, h):
+        ext = ' target="_blank" rel="noopener"' if h.startswith("http") else ""
+        return f'<a href="{e(h)}"{ext}>{e(t)} {_MARR}</a>'
+    return f'<div class="bx bx-quote pm-info"><b class="pm-info-h">{e(head)}</b><span class="pm-links">{"".join(a(t, h) for t, h in links)}</span></div>'
+
+_PD = _jsdata("data/podcast.js"); _pe = sorted(_PD["episodes"], key=lambda x: x["episodeNumber"])
+_pimg = lambda x, w=1600: f'https://image.mux.com/{x["muxPlaybackId"]}/thumbnail.webp?width={w}&time=8'
+_phref = lambda x: f'podcast.html?episode={x["slug"]}'
+_pwho = lambda x: ", ".join(v for v in (x.get("guestName"), x.get("company")) if v)
+_pod_more = _more("Stories from the ground up",
+    [{"img": _pimg(x), "kicker": f'Episode {x["episodeNumber"]:02d} · {x["duration"]}', "name": x["company"].split(" | ")[0], "text": x["summary"],
+      "by": x.get("guestName") or "", "href": _phref(x), "cta": "Watch episode"} for x in _pe[:4]],
+    (_t_case(_phref(_pe[0]), _pimg(_pe[0], 900), _pe[0]["company"].split(" | ")[0], [f'Episode {_pe[0]["episodeNumber"]:02d}', _pe[0]["duration"]], _pe[0]["summary"])
+     + _t_tall(_phref(_pe[1]), _pimg(_pe[1], 900), _pe[1]["duration"], [f'Episode {_pe[1]["episodeNumber"]:02d}', _pe[1]["company"].split(" | ")[0]], _pe[1]["summary"])
+     + _t_photo(_phref(_pe[2]), _pimg(_pe[2], 900), f'Ep {_pe[2]["episodeNumber"]:02d}', _pwho(_pe[2]).split(" | ")[0])
+     + _t_info("Trade Secrets: From the Ground Up", [("Watch on YouTube", _PD["show"]["youtube"]), ("Listen on Spotify", _PD["show"]["spotify"]), ("Listen on Apple Podcasts", _PD["show"]["apple"])])
+     + _t_photo(_phref(_pe[3]), _pimg(_pe[3], 900), f'Ep {_pe[3]["episodeNumber"]:02d}', _pwho(_pe[3]).split(" | ")[0], "bx-narrow")) if len(_pe) >= 4 else "",
+    "Episodes")
+
+_EV = [x for x in _jsdata("data/events.js")["events"] if not x.get("placeholder") and x.get("thumb")]
+_EV.sort(key=lambda x: x.get("startDate") or "", reverse=True)
+_eimg = lambda x, w=1600: x["thumb"] + (("&" if "?" in x["thumb"] else "?") + f"w={w}&auto=format" if "cdn.sanity.io" in x["thumb"] else "")
+_ehref = lambda x: f'events.html?event={x["slug"]}'
+_ewhere = lambda x: " · ".join(v for v in (x.get("dateRange"), x.get("location")) if v)
+_eday = lambda x: _dt2.datetime.fromisoformat(x["startDate"][:10]).strftime("%b %-d") if x.get("startDate") else ""
+import datetime as _dt2
+_ev_more = _more("Where we meet operators",
+    [{"img": _eimg(x), "kicker": _ewhere(x), "name": x["name"], "text": x.get("summary") or "", "by": x.get("eventType") or "",
+      "href": _ehref(x), "cta": "See the event"} for x in _EV[:4]],
+    (_t_case(_ehref(_EV[0]), _eimg(_EV[0], 900), _EV[0]["name"], [v for v in (_EV[0].get("dateRange"), _EV[0].get("location")) if v], _EV[0].get("summary") or "")
+     + _t_tall(_ehref(_EV[1]), _eimg(_EV[1], 900), _eday(_EV[1]), [v for v in (_EV[1]["name"], _EV[1].get("location")) if v], _EV[1].get("summary") or "")
+     + _t_photo(_ehref(_EV[2]), _eimg(_EV[2], 900), _eday(_EV[2]), _EV[2]["name"])
+     + _t_info("Avoca Events", [("Get invites to the next one", "#evSub")])
+     + _t_photo(_ehref(_EV[3]), _eimg(_EV[3], 900), _eday(_EV[3]), _EV[3]["name"], "bx-narrow")) if len(_EV) >= 4 else "",
+    "Events")
+_more_css = '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <link rel="stylesheet" href="podcast-more.css?v={V}" />\n'
+_more_js = '  <script src="segments.js?v={V}"></script>\n'
+
 # Laid out like linear.app/quality: one screen. The episode's clip loops top right and fades into the ground, the episode
 # copy sits bottom left, a strip of episode cards runs along the bottom (the current one larger), Play opens the full episode
 # over the page. Season tabs sit beside the show name and switch the strip.
@@ -300,7 +381,8 @@ podcast = phead.replace("{TITLE}", "Trade Secrets: From the Ground Up | Avoca Po
     </div>
   </main>
 """ + ptail
-open("podcast.html", "w").write(podcast.replace("{V}", V))
+podcast = podcast.replace("</head>", _more_css + "</head>", 1).replace("  </main>\n", "  </main>\n" + _pod_more, 1).replace('  <script src="podcast.js?v={V}"></script>', '  <script src="podcast.js?v={V}"></script>\n' + _more_js.rstrip("\n"), 1)
+open("podcast.html", "w").write(podcast.replace("{V}", V).replace("{{V}}", V))
 print("built podcast.html")
 
 # ---------------- Events: the podcast's linear.app/quality layout. Year tabs beside the name, one card per event, Subscribe as
@@ -352,7 +434,8 @@ events = ehead.replace("{TITLE}", "Events | Avoca") + "\n" + f"""<body class="cm
     </div>
   </main>
 """ + etail
-open("events.html", "w").write(events.replace("{V}", V))
+events = events.replace("</head>", _more_css + "</head>", 1).replace("  </main>\n", "  </main>\n" + _ev_more, 1).replace('  <script src="events.js?v={V}"></script>', '  <script src="events.js?v={V}"></script>\n' + _more_js.rstrip("\n"), 1)
+open("events.html", "w").write(events.replace("{V}", V).replace("{{V}}", V))
 print("built events.html")
 
 # ---------------- Demo (Book a Demo): standalone like the Figma (logo, no nav/footer), industries ticker at the foot ----------------
@@ -1190,7 +1273,7 @@ _dmcalls = "".join(_dmcall(k, c) for k, c in enumerate(_DC["items"]))
 # after you book: the private equity page's rollout timeline (careers.css .cr-join / .cr-grid100 / .cr-ms, run by careers.js):
 # a field of squares fills blue as it scrolls, each step is an orange milestone square, and the steps light up as they're reached
 _DA = _DM["after"]
-_DA_N = 600
+_DA_N = 420
 _da_at = [round(1 + f * (_DA_N - 1)) for f in _DA["at"][:len(_DA["steps"])]]
 _dmafter = f"""    <section class="cr-join sg-roll dm-after" aria-labelledby="dmAfter">
       <div class="cr-join-in">

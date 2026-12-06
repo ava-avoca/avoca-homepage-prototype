@@ -44,38 +44,41 @@
     box.addEventListener("pointerup", (e) => { if (sx != null && Math.abs(e.clientX - sx) > 40) showQ(qi + (e.clientX < sx ? 1 : -1)); sx = null; });
     if (tabs.length) showQ(0);
   }
-  // ---- credibility line: each letter fills from grey to ink in reading order as the line scrolls up the screen
+  // ---- credibility line: a solid ink fill sweeps left to right through the letters (a hard vertical edge that can cut
+  // through a letter) as the line scrolls up the screen, line one first, then line two
   const cred = document.querySelector(".sg-cred[data-reveal]");
   if (cred) {
-    const ch = [];
-    cred.querySelectorAll(".sg-cred-l").forEach((l) => {
-      l.innerHTML = [...l.textContent].map((c) => (c === " " ? " " : "<i>" + c.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</i>")).join("");
-      ch.push(...l.querySelectorAll("i"));
+    const ts = [...cred.querySelectorAll(".sg-cred-l")].map((l) => {
+      const t = document.createElement("span");
+      t.className = "sg-cred-t";
+      t.textContent = l.textContent;
+      l.replaceChildren(t);
+      return t;
     });
-    // smooth: the fill front eases toward the scroll position every frame, and each letter blends over a soft window of
-    // letters (not on/off), so the ink rolls across the line like a gradient
-    const W = 6;
+    let ws = [], total = 1;
+    const measure = () => { ws = ts.map((t) => t.getBoundingClientRect().width); total = ws.reduce((a, b) => a + b, 0) || 1; };
     let cur = -1, goal = 0, raf = 0;
     const target = () => {
       const r = cred.getBoundingClientRect();
       // 0 when the line's top is at 90% of the screen, 1 when it reaches 35%
-      const v = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .9 - r.top) / (innerHeight * .55)));
-      return v * (ch.length + W);
+      return reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .9 - r.top) / (innerHeight * .55)));
     };
-    const paint = (x) => ch.forEach((c, k) => {
-      const f = Math.min(1, Math.max(0, (x - k) / W));
-      if (c._f !== f) { c._f = f; c.style.setProperty("--f", f.toFixed(3)); }
-    });
+    const paint = (v) => {
+      let x = v * total;
+      ts.forEach((t, k) => { const px = Math.max(0, Math.min(ws[k], x)); x -= ws[k]; t.style.setProperty("--cfx", px.toFixed(1) + "px"); });
+    };
     const step = () => {
       raf = 0;
       cur = cur < 0 || reduce ? goal : cur + (goal - cur) * .14;
-      if (Math.abs(goal - cur) < .02) cur = goal;
+      if (Math.abs(goal - cur) < .0005) cur = goal;
       paint(cur);
       if (cur !== goal) raf = requestAnimationFrame(step);
     };
     const kick = () => { goal = target(); if (!raf) raf = requestAnimationFrame(step); };
     addEventListener("scroll", kick, { passive: true });
-    addEventListener("resize", kick);
+    addEventListener("resize", () => { measure(); cur = -1; kick(); });
+    measure();
+    if (document.fonts) document.fonts.ready.then(() => { measure(); cur = -1; kick(); });
     kick();
   }
   // ---- product scenes (.sg-anim): the scene for the open product steps in beat by beat (data-s in, data-x out, data-f flags),

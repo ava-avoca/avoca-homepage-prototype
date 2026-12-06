@@ -1,0 +1,25 @@
+/* Podcast + Events, below the fold: the PE page's story section (a still per item behind a card with tabs) fading to black,
+   then the compare pages' customer-stories bento. Structure ported from team-2's private-equity page (segments.css). */
+.pd-more { background: #000; color: var(--cream); }
+.pd-more .cr-team.sg-story { min-height: min(max(100svh, 560px), 1000px); }
+
+/* story film fades to black at the bottom, straight into the band */
+.pd-more .sg-st-fade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, #000 100%); }
+.pd-more section.cp-band.sg-band { --ov: 0px; margin-top: 0; padding: clamp(64px, 6vw, 96px) var(--nav-r, var(--pad)) clamp(88px, 8vw, 128px) var(--nav-l, var(--pad)); }
+.pd-more .sg-band .cp-bx { max-width: none; margin: 0; }
+@media (max-width: 1023px) { .pd-more section.cp-band.sg-band { padding: 48px var(--pad) 72px; } }
+
+/* the card: episode / event line, name, summary (not a quote, so no quote marks), guest or type, link */
+.pd-more .pm-k { margin: 0 0 10px; font: 600 .8125rem/1.2 var(--sans); letter-spacing: .02em; color: var(--blue-ink, var(--blue)); }
+.pd-more .pm-h { margin: 0 0 10px; font: 600 1.375rem/1.2 var(--sans); color: var(--ink); }
+.pd-more .pm-sum { margin: 0 0 14px; font: 500 1.0625rem/1.45 var(--sans); color: var(--ink); text-wrap: pretty; }
+.pd-more .cr-team-quote figcaption:empty { display: none; }
+
+/* the info tile in the bento (where the PE page has its caller quote): show name + where to listen / how to get invites */
+.pd-more .pm-info { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(24px, 2.4vw, 36px); background: var(--cream-2); color: var(--navy); }
+.pd-more .pm-info-h { font: 600 clamp(1.5rem, 2vw, 2rem)/1.15 var(--sans); letter-spacing: -.01em; }
+.pd-more .pm-links { display: grid; gap: 0; border-top: 1px solid var(--rule); }
+.pd-more .pm-links a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--rule);
+  font: 600 1rem/1.2 var(--sans); color: var(--navy); text-decoration: none; transition: color .2s ease; }
+.pd-more .pm-links a:hover { color: var(--blue); }
+.pd-more .pm-links .cr-arr { width: 16px; height: 16px; flex: none; }

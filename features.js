@@ -32,7 +32,9 @@
   /* Scroll stops at each product. A scroll (however fast) moves at most one step: when the step changes the page is held
    * at the start of that step's band until the gesture (incl. trackpad momentum) has died down, so the next product needs
    * a fresh scroll. Steps run -1 (above the section) … N (below it); only 0…N-1 hold. Clicking a product jumps straight there. */
-  const MIN_HOLD = 900, QUIET = 180;
+  // a short beat at each step: held at least MIN_HOLD, released once input goes quiet, and never longer than MAX_HOLD,
+  // so a long trackpad glide pauses on the step and then carries on instead of feeling stuck
+  const MIN_HOLD = 280, QUIET = 120, MAX_HOLD = 520;
   let ticking = false, shown = null, lockY = null, lockAt = 0, quiet = 0, jumping = false;
   const band = () => { const top = scroller.getBoundingClientRect().top + scrollY; return { top, total: scroller.offsetHeight - innerHeight }; };
   function stageNow() {
@@ -77,7 +79,12 @@
   addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   // while a step is held, eat wheel / trackpad momentum (instead of scrolling back, which jitters); each event restarts the quiet timer
   let lastInput = -1e9;
-  const swallow = (e) => { lastInput = performance.now(); if (lockY !== null && !mobile.matches) { e.preventDefault(); release(); } };
+  const swallow = (e) => {
+    lastInput = performance.now();
+    if (lockY === null || mobile.matches) return;
+    if (lastInput - lockAt > MAX_HOLD) { clearTimeout(quiet); lockY = null; return; }   // held long enough: let this input scroll on
+    e.preventDefault(); release();
+  };
   addEventListener("keydown", (e) => { if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End"].includes(e.key)) lastInput = performance.now(); });
   addEventListener("wheel", swallow, { passive: false });
   addEventListener("touchmove", swallow, { passive: false });

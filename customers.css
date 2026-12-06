@@ -579,3 +579,32 @@ html.vx-lock { overflow: hidden; }
 
 /* collection pages (Customers, Newsroom, Changelog): H1 in Instrument Sans SemiBold, sentence case (not the caps display face) */
 main .ch-head h1, main .bl-head h1, main .cl-hero h1 { font-family: var(--font-sans); font-weight: 600; text-transform: none; font-size: clamp(40px, 4.2vw, 68px); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
+
+/* stat boxes: brand blue, white type. Label on top, the after number big with "from …" beside it,
+   then a before / with-Avoca bar pair that fills when the box scrolls in, and the leftover note small at the foot */
+.cs-stats .cs-stat { background: var(--blue); border-color: var(--blue); }
+.cs-stats .cs-stat b, .cs-stats .cs-stat span { color: #fff; }
+.cs-delta { gap: 0; padding: 36px 36px 38px; align-content: start; }
+.cs-delta .cs-sl { font: 600 19px/1.3 var(--font-sans); color: #fff; }
+.cs-delta .cs-sv { display: grid; justify-items: start; gap: 12px; margin-top: 18px; }
+.cs-stats .cs-delta .cs-sv b { font-size: clamp(64px, 6.4vw, 96px); line-height: .9; letter-spacing: -.02em; }
+.cs-stats .cs-delta .cs-from { font: 600 20px/1.2 var(--font-sans); color: #fff; opacity: .8; }
+.cs-bars { display: grid; gap: 10px; margin-top: 30px; }
+.cs-bars span { display: grid; grid-template-columns: 1fr 96px; align-items: center; gap: 12px; }
+.cs-bars i { position: relative; display: block; height: 14px; background: color-mix(in srgb, #fff 18%, transparent); }
+.cs-bars i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: color-mix(in srgb, #fff 55%, transparent); transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(.65,0,.35,1); }
+.cs-bars .is-after i::after { background: #fff; transition-delay: .25s; }
+.cs-delta.in .cs-bars i::after { transform: none; }
+.cs-bars em { font: 600 14px/1 var(--font-sans); font-style: normal; color: #fff; opacity: .75; }
+.cs-delta small { display: block; margin-top: 24px; font: 500 17px/1.45 var(--font-sans); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .cs-bars i::after { transform: none; transition: none; } }
+
+/* quote card: the standard rule line instead of navy, photo divider too */
+.cms-story .cs-qcard { border-color: var(--rule); }
+.cms-story .cs-qcard .cs-qface.cs-qphoto { border-left-color: var(--rule); }
+@media (max-width: 900px) { .cms-story .cs-qcard .cs-qface.cs-qphoto { border-top-color: var(--rule); } }
+
+/* story pages: the article's left line sits further left (narrower sidebar, tighter gap) so the middle column has more room */
+@media (min-width: 1100px) {
+  .cms-story .cs-layout { grid-template-columns: 240px 1fr; column-gap: 32px; }
+}

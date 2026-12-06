@@ -458,3 +458,62 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
 /* spotlight hover block: more room around the card's content (20px instead of 10px), and the Solutions stack spaces out to match */
 .np-spot::before, .np-spot-item::before { inset: -20px; }
 .np-spot-stack { gap: 72px; }
+
+/* ---------- Solutions: Call Center + Marketing columns (display-face headers over a rule, divider between),
+   and a navy Avo panel flush right with a layered drawing: your data → Avo → recommendations for every team ---------- */
+#np-solutions .np-sol { flex-direction: row; align-items: stretch; width: 700px; }
+.np-sol-col { display: flex; flex-direction: column; gap: 34px; }
+.np-sol-col:first-child { position: relative; width: 360px; padding-right: 40px; }
+/* the divider runs the full height of the panel, from the nav's rule at the top (same reach as the Avo panel) */
+.np-sol-col:first-child::after { content: ""; position: absolute; right: 0; top: -44px; bottom: -40px; width: 1px; background: var(--rule); }
+.np-sol-col + .np-sol-col { padding-left: 40px; width: 260px; }
+.np-sol-h { margin: 0; padding-bottom: 18px; border-bottom: 1px solid var(--rule); font: 400 32px/1 var(--font-display); text-transform: uppercase; letter-spacing: .01em; color: var(--navy); }
+#np-solutions .np-sol .np-eyebrow { margin-bottom: 14px; }
+#np-solutions .np-sol .np-big { gap: 12px; }
+#np-solutions .np-about { display: none; }
+.np-avo { left: 760px; right: 0; top: -44px; bottom: -40px; z-index: 2; padding: 44px 44px 40px; background: var(--navy); color: #fff; text-decoration: none; display: flex; flex-direction: column; }
+.np-avo-h { display: flex; align-items: center; gap: 12px; font: 400 32px/1 var(--font-display); text-transform: uppercase; }
+.np-avo-sub { margin-top: 14px; font-size: 15px; line-height: 1.4; font-weight: 500; color: rgba(255,255,255,.8); }
+.np-avo-art { width: 100%; max-width: 440px; height: auto; margin: 18px 0 20px; color: #fff; }
+.np-avo-art text { font: 600 9px/1 "Instrument Sans", sans-serif; fill: var(--navy); }
+.np-avo-art .np-avo-lbl text { font-size: 11px; font-weight: 500; letter-spacing: .12em; fill: rgba(255,255,255,.75); }
+.np-avo-art .lyr { transition: transform .45s var(--nav-ease); }
+.np-avo:hover .lyr-rec { transform: translateY(-6px); } .np-avo:hover .lyr-data { transform: translateY(6px); }
+.np-avo-btn { align-self: flex-end; margin-top: auto; pointer-events: none; }
+
+/* the shared vertical rule sits under the Avo panel while Solutions is open */
+.nav:has(#np-solutions.active) .nav-vrule { opacity: 0 !important; }
+
+/* Avo drawing plays in each time Solutions opens: the layers stack from the bottom (data, Avo, recommendations), the Avo
+   layer goes from navy to blue as it lands, the people on the recommendations layer pop in one by one, and the layer
+   labels draw last, once the stack has settled. Closing resets instantly. */
+.np-avo-art .lyr, .np-avo-art .who, .np-avo-art .lbl text { opacity: 0; }
+.np-avo-art .lyr-avo, .np-avo-art .lyr-rec { translate: 0 -34px; }
+.np-avo-art .lyr-data { translate: 0 10px; }
+.np-avo-art .avo-face { fill: var(--navy); }
+.np-avo-art .who { scale: .4; transform-box: fill-box; transform-origin: center; }
+.np-avo-art .bar { stroke-dasharray: 70; stroke-dashoffset: 70; }
+.np-avo-art .lbl path { stroke-dasharray: 30; stroke-dashoffset: 30; }
+#np-solutions.active .np-avo-art .lyr, #np-solutions.active .np-avo-art .who, #np-solutions.active .np-avo-art .lbl text { opacity: 1; }
+#np-solutions.active .np-avo-art .lyr { translate: 0 0; transition: opacity .45s ease var(--d), translate .7s var(--nav-ease) var(--d), transform .45s var(--nav-ease); }
+#np-solutions.active .np-avo-art .lyr-data { --d: .15s; }
+#np-solutions.active .np-avo-art .lyr-avo { --d: .4s; }
+#np-solutions.active .np-avo-art .lyr-rec { --d: .7s; }
+#np-solutions.active .np-avo-art .avo-face { fill: #0072CE; transition: fill 1s ease .55s; }
+#np-solutions.active .np-avo-art .bar { stroke-dashoffset: 0; transition: stroke-dashoffset .5s var(--nav-ease) var(--d); }
+#np-solutions.active .np-avo-art .bar:nth-of-type(2) { --d: 1s; } #np-solutions.active .np-avo-art .bar:nth-of-type(3) { --d: 1.08s; } #np-solutions.active .np-avo-art .bar:nth-of-type(4) { --d: 1.16s; }
+#np-solutions.active .np-avo-art .who { scale: 1; transition: opacity .25s ease var(--d), scale .45s cubic-bezier(.34, 1.56, .64, 1) var(--d); }
+#np-solutions.active .np-avo-art .who:nth-of-type(1) { --d: 1.05s; } #np-solutions.active .np-avo-art .who:nth-of-type(2) { --d: 1.2s; } #np-solutions.active .np-avo-art .who:nth-of-type(3) { --d: 1.35s; }
+#np-solutions.active .np-avo-art .lbl path { stroke-dashoffset: 0; transition: stroke-dashoffset .35s var(--nav-ease) var(--d); }
+#np-solutions.active .np-avo-art .lbl text { transition: opacity .35s ease calc(var(--d) + .15s); }
+#np-solutions.active .np-avo-art .lbl:nth-child(1) { --d: 1.6s; } #np-solutions.active .np-avo-art .lbl:nth-child(2) { --d: 1.7s; } #np-solutions.active .np-avo-art .lbl:nth-child(3) { --d: 1.8s; }
+@media (prefers-reduced-motion: reduce) { #np-solutions .np-avo-art * { transition: none !important; } }
+
+/* the column titles are solid bars that sit on the nav's rule and run edge to edge: Call Center (navy) from the rule's
+   left end to the divider, Marketing (blue) from the divider to the Avo panel, so every edge lines up */
+#np-solutions .np-sol-col:first-child { padding-left: 9px; }
+#np-solutions .np-sol-col + .np-sol-col { padding-left: 24px; }
+#np-solutions .np-sol-h { position: relative; z-index: 1; margin: -44px -40px 0 -24px; padding: 26px 24px 22px; border-bottom: 0; background: var(--navy); color: var(--cream); }
+#np-solutions .np-sol-col + .np-sol-col .np-sol-h { margin-right: -130px; background: var(--blue); color: #fff; }
+#np-solutions .np-avo { padding-top: 26px; } /* title on the same line as the bars */
+#np-solutions .np-sol-col:first-child .np-sol-h { background: var(--ombre-3, #0b4a9e); color: #fff; } /* deep blue, then brand blue, then the navy Avo panel */

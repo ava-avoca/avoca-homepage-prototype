@@ -149,3 +149,6 @@
   .pt-modal { height: 92vh; }
 }
 @media (max-width: 639px) { .pt-type-grid { grid-template-columns: 1fr; } }
+
+/* "What partners get" rows: more room before the navy How it works band */
+.pt-why { padding-bottom: clamp(96px, 9vw, 160px); }
