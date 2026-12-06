@@ -1098,6 +1098,47 @@ def _sgproof(p):
     src = (f'<p class="sg-pf-by">{_e(p["by"])}</p>' if p.get("by") else "") + (f'<p class="sg-pf-note">{_e(p["note"])}</p>' if p.get("note") else "")
     foot = f'<div class="sg-pf-src">' + (f'<img class="sg-pf-logo" src="{p["logo"]}" alt="" loading="lazy">' if p.get("logo") else "") + f'<div>{src}</div></div>' if (src or p.get("logo")) else ""
     return f'<div class="sg-pf">{big}{q}{foot}</div>'
+# PE problem drawings (decorative, laid out on a 400x300 plane). Each rests flat and simple; when its card's turn comes
+# (segments.js adds .is-play, one card at a time) the camera tilts, the coloured shapes extrude into boxes and make one
+# simple move while hairline guides draw in on the floor, then everything settles back flat.
+def _pz(x, y, w, h, c, dz, cls="", st=""):
+    return f'<span class="pz{(" " + cls) if cls else ""}" style="--x:{x};--y:{y};--w:{w};--h:{h};--c:{c};--dz:{dz};{st}"><i></i><i></i><i></i><i></i><b></b></span>'
+_PZ_C = {"n": "var(--navy)", "b": "var(--blue)", "a": "#f59e0b", "o": "#f35920", "g": "#c9c8c8"}
+def _pa_art(n, svg, boxes):
+    ticks = "".join(f"M{x} 286v{-7 if x % 50 == 0 else -3}" for x in range(40, 361, 10))
+    return (f'<div class="pa-stage"><svg viewBox="0 0 400 300"><path class="pa-ruler" d="{ticks}"/><text class="pa-idx" x="24" y="36">0{n}</text>{svg}</svg>{boxes}</div>')
+def _pa_x(x, y):
+    return f'<path class="pa-x" d="M{x-7} {y}h14M{x} {y-7}v14"/><circle class="pa-x" cx="{x}" cy="{y}" r="5"/>'
+def _pa1():  # one block splits into four brands
+    T = [(120, 92), (280, 92), (120, 208), (280, 208)]
+    svg = "".join(f'<circle class="pa-ring" cx="200" cy="150" r="{r}"/>' for r in (44, 78, 112))
+    svg += "".join(f'<path class="pa-draw" pathLength="1" d="M200 150L{x} {y}" style="--d:{k*.06}s"/>' for k, (x, y) in enumerate(T))
+    svg += "".join(f'<g class="pa-xg" style="--d:{.1+k*.06}s">{_pa_x(x, y)}</g>' for k, (x, y) in enumerate(T))
+    bx = "".join(_pz(176 + 24 * (k % 2), 126 + 24 * (k // 2), 24, 24, _PZ_C[c], 24, "pa-sq", f"--mx:{T[k][0]-(188+24*(k%2))};--my:{T[k][1]-(138+24*(k//2))}") for k, c in enumerate("nbao"))
+    return svg, bx
+def _pa2():  # leads run along a line; some sink through the gap
+    under = "".join(f"M{x} 153v3" for x in list(range(44, 181, 8)) + list(range(224, 361, 8)))
+    svg = (f'<path class="pa-hair" d="{under}"/><path class="pa-line" d="M40 150H180M220 150H360"/>'
+           '<g class="pa-dim"><path d="M180 160v14M220 160v14M184 167h32M184 167l4-3M184 167l4 3M216 167l-4-3M216 167l-4 3"/></g>'
+           f'<g class="pa-xg" style="--d:.9s">{_pa_x(200, 150)}</g>')
+    bx = "".join(_pz(40 + 30 * k, 136, 14, 14, _PZ_C["o" if k % 2 else "b"], 14, "pa-run is-drop" if k % 2 else "pa-run", f"--g:{193-(40+30*k)};--d:{k*.12}s") for k in range(4))
+    return svg, bx
+def _pa3():  # one winning flow copies into every slot
+    Y = (60, 120, 180, 240)
+    svg = '<path class="pa-hair" d="M200 52V248"/>'
+    svg += "".join(f'<path class="pa-draw" pathLength="1" d="M100 150H200V{y}H300" style="--d:{.25+k*.32}s"/><circle class="pa-node" cx="200" cy="{y}" r="2.5" style="--d:{.25+k*.32}s"/>' for k, y in enumerate(Y))
+    svg += "".join(f'<rect class="pa-slot" x="300" y="{y-12}" width="24" height="24"/><g class="pa-xg" style="--d:{.75+k*.32}s">{_pa_x(352, y)}</g>' for k, y in enumerate(Y))
+    bx = _pz(70, 135, 30, 30, _PZ_C["b"], 30) + "".join(_pz(73, 138, 24, 24, _PZ_C["b"], 24, "pa-copy", f"--my:{y-150};--d:{.25+k*.32}s") for k, y in enumerate(Y))
+    return svg, bx
+def _pa4():  # conversion by CSR spreads apart around the average
+    H = [(80, .62), (84, 1.35), (76, .5), (96, 1.9), (82, .72)]
+    axis = "".join(f"M40 {y}h{6 if (260-y) % 50 == 0 else 3}" for y in range(260, 49, -10))
+    svg = f'<path class="pa-hair" d="{axis}M40 260H366"/><path class="pa-avg" d="M40 178H366"/>'
+    svg += "".join(f'<path class="pa-draw" pathLength="1" d="M{100+60*k} {260-round(h*s)}H366" style="--d:{.5+k*.05}s"/>' for k, (h, s) in enumerate(H))
+    svg += '<g class="pa-dim pa-dim4"><path d="M372 78V222M366 78h12M366 222h12"/></g>'
+    bx = "".join(_pz(70 + 60 * k, 260 - h, 30, h, _PZ_C["b" if k == 3 else "g"], 30, "pa-bar", f"--h2:{round(h*s)}") for k, (h, s) in enumerate(H))
+    return svg, bx
+_SG_PB_ART = [_pa_art(i + 1, *f()) for i, f in enumerate((_pa1, _pa2, _pa3, _pa4))]
 def _sgfaq_ld(P):
     return _json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in P["faq"]]}, ensure_ascii=False)
 for P in _sg:
@@ -1126,6 +1167,24 @@ for P in _sg:
     rows = "".join(f'<li class="cr-vrow sg-row" data-tone="{_SG_TONES[i % 4]}"><button type="button" data-i="{i}" aria-expanded="{"true" if i == 0 and open0 else "false"}" aria-controls="sgSide sgRowM{i}"><span class="sg-row-name"><span>{_e(it["title"].rstrip("."))}</span><span class="sg-row-lead"><span>{_e(it["text"])}</span></span></span>{_ARR}</button><template>{_sgproof(it["proof"]) if it.get("proof") else ""}</template><div class="sg-row-m" id="sgRowM{i}">{_sgproof(it["proof"]) if it.get("proof") else ""}</div></li>' for i, it in enumerate(pil))
     PS = P["pillars"].get("sub", "")
     side0 = f'<p class="sg-side-sub">{_e(PS)}</p>' if PS else f'<h3>{_e(pil[0]["title"].rstrip("."))}</h3>{_sgproof(pil[0]["proof"]) if pil[0].get("proof") else ""}'
+    if P["pillars"].get("layout") == "bento":
+        # the problems as a bento under the section header: each box is one problem (its tone, title, line) with its proof at the foot
+        # four problems side by side, each with a small drawing; one square hops card to card (segments.js) to show they're one chain
+        boxes = "".join(f'<li class="sg-pb"><div class="sg-pb-art" aria-hidden="true">{_SG_PB_ART[i % 4]}</div><div class="sg-pb-body"><h3>{_e(it["title"].rstrip("."))}</h3><p class="sg-pb-text">{_e(it["text"])}</p></div></li>' for i, it in enumerate(pil))
+        pil_html = f'''    <section class="sg-pillars sg-pbento" aria-labelledby="sgPil">
+      <div class="sg-pb-head"><h2 id="sgPil">{_e(P["pillars"]["title"])}</h2>{f'<p>{_e(PS)}</p>' if PS else ""}</div>
+      <ul class="sg-pb-grid" role="list">{boxes}</ul>
+    </section>
+'''
+    else:
+        pil_html = f'''    <section class="cr-values sg-pillars" aria-labelledby="sgPil">
+      <ul class="cr-vrows" role="list">{rows}</ul>
+      <div class="cr-vside sg-side">
+        <h2 id="sgPil">{_e(P["pillars"]["title"])}</h2>
+        <div class="cr-vtext sg-side-out" id="sgSide" aria-live="polite">{side0}</div>
+      </div>
+    </section>
+'''
     nums = "".join(f'<li><b>{_e(s["big"])}</b><span>{_e(s["label"])}</span>' + (f'<em>{_e(s["src"])}</em>' if s["src"] else "") + '</li>' for s in P.get("proof", []))
     S = P["story"]
     bgs = "".join(f'<div class="sg-st-bg{" is-on" if i == 0 else ""}{"" if s["img"] else " cr-skel"}" data-i="{i}">' + (f'<img src="{s["img"]}" alt="" loading="lazy" decoding="async">' if s["img"] else "") + '</div>' for i, s in enumerate(S["slides"]))
@@ -1149,7 +1208,7 @@ for P in _sg:
     faq = "".join(f'<details class="sg-faq-i"><summary><span>{_e(f["q"])}</span><i class="sg-ind" aria-hidden="true"></i></summary><p>{_e(f["a"])}</p></details>' for f in P["faq"])
     C = P["close"]
     close = cta.replace('<section class="cta"', '<section class="cta" id="talk"', 1).replace("<h2>Never Miss a Moment</h2>", f'<h2>{_e(C["title"])}</h2>' + (f'\n      <p class="sg-close-body">{_e(C["body"])}</p>' if C.get("body") else "") + (f'\n      <p class="sg-close-alt"><a href="{C["link"]["href"]}">{_e(C["link"]["label"])} {_ARR}</a></p>' if C.get("link") else "")).replace('data-size="lg">Book a Demo</button>', f'data-size="lg">{_e(C["button"])}</button>')
-    sghead = head.replace("</head>", f'  <link rel="stylesheet" href="careers.css?v={{V}}" />\n  <link rel="stylesheet" href="segments.css?v={{V}}" />\n  <link rel="stylesheet" href="feat-sg.css?v={{V}}" />\n  <script type="application/ld+json">{_sgfaq_ld(P)}</script>\n</head>')
+    sghead = head.replace("</head>", f'  <link rel="stylesheet" href="careers.css?v={{V}}" />\n  <link rel="stylesheet" href="segments.css?v={{V}}" />\n  <link rel="stylesheet" href="feat-sg.css?v={{V}}" />\n{'  <link rel="stylesheet" href="compare.css?v={V}" />'+chr(10) if P["story"].get("band") else ""}  <script type="application/ld+json">{_sgfaq_ld(P)}</script>\n</head>')
     sghead = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(P["meta"])}"', sghead)
     sghead = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(P["seo_title"])} | Avoca"', sghead)
     sghead = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(P["meta"])}"', sghead)
@@ -1172,14 +1231,7 @@ for P in _sg:
         <ul class="sg-bento" data-n="{min(len(H["logos"]), 8)}">{logos}</ul>
       </div>
     </section>
-    <section class="cr-values sg-pillars" aria-labelledby="sgPil">
-      <ul class="cr-vrows" role="list">{rows}</ul>
-      <div class="cr-vside sg-side">
-        <h2 id="sgPil">{_e(P["pillars"]["title"])}</h2>
-        <div class="cr-vtext sg-side-out" id="sgSide" aria-live="polite">{side0}</div>
-      </div>
-    </section>
-{f"""    <section class="sg-flow" aria-labelledby="sgFlow">
+{pil_html}{f"""    <section class="sg-flow" aria-labelledby="sgFlow">
       <ul class="sg-flow-dots" role="list" aria-label="Problems Avoca solves">{_sgflow(P["flow"])}</ul>
       <hr class="sg-flow-line"><p class="sg-flow-cap is-p" aria-hidden="true">Before</p><p class="sg-flow-cap is-s" aria-hidden="true">With Avoca</p>
       <div class="sg-flow-head"><h2 id="sgFlow">{_e(P["flow"]["title"])}</h2>{f'<p>{_e(P["flow"]["sub"])}</p>' if P["flow"].get("sub") else ""}</div>
@@ -1194,17 +1246,20 @@ for P in _sg:
 """}{f"""    <section class="sg-sec sg-nums" aria-label="Results">
       <div class="cr-wrap"><ul class="sg-num-list">{nums}</ul></div>
     </section>
-""" if nums else ""}    <section class="cr-team sg-story" aria-labelledby="sgStory">
+""" if nums else ""}    <section class="cr-team sg-story{" has-band" if S.get("band") else ""}" aria-labelledby="sgStory">
       <div class="sg-st-bgs" aria-hidden="true">{bgs}</div>
 {f"""      <video class="cr-team-vid sg-st-vid" id="crTeamVid" data-mux="{S["video"]}" muted loop playsinline preload="none" poster="{S["slides"][0]["img"] or ""}" aria-hidden="true"></video>
       <button class="cr-vid-btn sg-vid-btn" type="button" aria-label="Pause video" data-state="playing"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
-""" if S.get("video") else ""}      <h2 class="sg-st-title" id="sgStory">{_e(S["title"])}</h2>
+""" if S.get("video") else ""}{'      <div class="sg-st-fade" aria-hidden="true"></div>' + chr(10) if S.get("band") else ""}      <h2 class="sg-st-title" id="sgStory">{_e(S["title"])}</h2>
       <div class="cr-team-quote sg-quote" id="sgQuotes" role="region" aria-roledescription="carousel" aria-label="Customer stories">
         <div class="cr-q-stack">{quotes}</div>
         {tabs}
       </div>
     </section>
-    <section class="cr-join sg-roll" aria-labelledby="sgRoll">
+{f"""    <section class="cp-band sg-band" aria-label="Customer stories">
+      <div class="cp-bento cp-bx">{CP_BX}</div>
+    </section>
+""" if S.get("band") else ""}    <section class="cr-join sg-roll" aria-labelledby="sgRoll">
       <div class="cr-join-in">
         <div class="cr-grid100" id="crGrid100" aria-hidden="true" data-n="{_ND}" data-ms="{rms}"{rtally}></div>
         <div class="cr-join-copy">

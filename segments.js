@@ -193,3 +193,21 @@
     requestAnimationFrame(loop);
   }
 })();
+
+// ---- PE problems: the four drawings play one at a time (.is-play for 3.6s, then the next card), looping while the
+// row is on screen. Off for reduced motion: every drawing then stays in its simple resting state.
+(() => {
+  const grid = document.querySelector(".sg-pb-grid");
+  if (!grid || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cards = [...grid.children];
+  let i = 0, t = 0, on = false;
+  const stop = () => { clearTimeout(t); cards.forEach((c) => c.classList.remove("is-play")); };
+  const step = () => {
+    stop(); void grid.offsetWidth; cards[i].classList.add("is-play");
+    i = (i + 1) % cards.length; t = setTimeout(step, 3900);
+  };
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !on) { on = true; step(); }
+    else if (!e.isIntersecting && on) { on = false; stop(); }
+  }, { threshold: 0.3 }).observe(grid);
+})();

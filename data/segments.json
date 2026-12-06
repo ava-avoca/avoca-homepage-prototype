@@ -188,7 +188,8 @@
             }
           }
         ],
-        "sub": "Every acquisition brings its own scripts, staffing, policies and standards."
+        "sub": "Every acquisition brings its own scripts, staffing, policies and standards.",
+        "layout": "bento"
       },
       "story": {
         "title": "One playbook across 40+ brands",
@@ -204,7 +205,8 @@
             "href": "customer.html?slug=sila-services"
           }
         ],
-        "video": "y6i7zoryusYRIUq00o3n2lfUXuP012GEC583OOOJw3Mm4"
+        "video": "y6i7zoryusYRIUq00o3n2lfUXuP012GEC583OOOJw3Mm4",
+        "band": true
       },
       "rollout": {
         "title": "From pilot brand to platform standard",
