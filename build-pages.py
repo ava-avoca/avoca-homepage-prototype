@@ -1068,7 +1068,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
         <div class="cr-cluster" aria-hidden="true">
           {_cr_photos(_CR_TOP, _hv["photos_top"], True)}
         </div>
-        <h1 class="cr-title"><span class="cr-top">{"<br>".join(_hv["title_top"])}</span><br>{"<br>".join(_hv["title_bottom"])}</h1>
+        <h1 class="cr-title">{f'<span class="cr-kick">{_hv["kicker"]}</span>' if _hv.get("kicker") else ""}<span class="cr-top">{"<br>".join(_hv["title_top"])}</span><br>{"<br>".join(_hv["title_bottom"])}</h1>
         <div class="cr-lede"><p>{_e(_hv["lede"])}</p>{_btn(_hv["cta"], "#open-roles")}</div>
       </div>
       <div class="cr-strip" aria-hidden="true">
