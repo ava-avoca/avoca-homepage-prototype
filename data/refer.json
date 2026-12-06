@@ -1,0 +1,60 @@
+{
+  "seo_title": "Referral Program",
+  "meta": "Refer a business to Avoca and earn up to $1,000: $400 per qualified demo and $600 more when they sign.",
+  "hero": {
+    "eyebrow": "Referral program",
+    "title_top": "Refer your network.",
+    "title_bottom": "Earn up to $1,000.",
+    "sub": "Refer your friends and earn $1,000 total for every signed deal.",
+    "cta": {
+      "label": "Refer and earn",
+      "href": "#refer"
+    },
+    "cta2": {
+      "label": "Become a partner",
+      "href": "partners.html"
+    }
+  },
+  "submit": {
+    "eyebrow": "Submit a referral",
+    "title": "Know a business that needs an AI front office?",
+    "body": "Tell us who to reach out to. We handle the rest.",
+    "steps": [
+      "Our team reaches out to your referral to say hello.",
+      "A product expert runs a personalized demo of Avoca.",
+      "You earn $400 per qualified demo and an additional $600 when they sign."
+    ],
+    "form": {
+      "you": "About you",
+      "them": "Who are you referring?",
+      "next": "Next",
+      "send": "Submit referral",
+      "done_title": "Referral received",
+      "done_body": "Thanks. Our team will reach out to them soon."
+    }
+  },
+  "rewards": {
+    "title": "How the rewards work",
+    "body": "Two payouts, $1,000 in total.",
+    "items": [
+      {
+        "name": "Qualified demo",
+        "per": "Per qualified demo",
+        "amount": "$400",
+        "text": "Earn a $400 gift card for each referral that completes a qualifying product demo."
+      },
+      {
+        "name": "Signed deal",
+        "per": "Per signed deal",
+        "amount": "$600",
+        "text": "When a referral signs a contract with Avoca, you earn an additional $600 bonus."
+      }
+    ]
+  },
+  "logos": {
+    "title": "Earn with some of our partners",
+    "body": "",
+    "terms": "Terms and conditions",
+    "terms_href": "legal/referrals-terms-and-conditions.html"
+  }
+}

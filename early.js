@@ -1,7 +1,7 @@
-/* Full-screen film sections (.ch-early: customers "Early adopters", compare "short answer"):
+/* Full-screen film sections (.ch-early: customers "Early adopters", compare "short answer"; .ch-film: the compare operator quotes):
  * the video (a Mux HLS stream in data-hls, or a file in data-src) loads when the section nears the screen, plays muted on a loop while it's on screen, pauses when it leaves;
  * pause / play buttons win over the auto-play, and reduced motion never auto-plays. */
-document.querySelectorAll(".ch-early").forEach((ea) => {
+document.querySelectorAll(".ch-early, .ch-film").forEach((ea) => {
   const v = ea.querySelector("video"); if (!v) return;
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches; let user = null;
   // Mux customer montage over HLS (Safari plays it natively, others through hls.js); a plain data-src still works

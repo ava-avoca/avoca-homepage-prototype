@@ -1,5 +1,5 @@
 {
- "_note": "Competitors shown in the compare page switcher. 'page' is set once a comparison exists; without one the name shows as coming soon. Keep positioning notes out of this file: everything under data/ is served publicly. 'hoverMono' turns a transparent-background mark white on a navy tile on hover.",
+ "_note": "Written by fetch-compare.py from Sanity (competitorPage documents). Edit in Sanity, not here.",
  "competitors": [
   {
    "name": "Broccoli",

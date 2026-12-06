@@ -1,0 +1,63 @@
+/* 404: full-page takeover. The scene is drawn by 404.js; flat fills, one blue, no blur. */
+.nf-body { margin: 0; background: var(--cream); overflow: hidden; }
+.nf { position: fixed; inset: 0; background: var(--cream); color: var(--navy); }
+.nf-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.nf-scene.is-ready { opacity: 1; }
+
+.nf-scene .nf-4 { font-family: var(--font-num); fill: var(--blue); }
+.nf-scene .b-body { fill: color-mix(in srgb, var(--blue) 14%, var(--cream)); stroke: var(--blue); stroke-width: 4; stroke-linejoin: round; }
+.nf-scene .b-in { fill: color-mix(in srgb, var(--blue) 40%, var(--cream)); stroke: var(--blue); stroke-width: 4; stroke-linejoin: round; }
+.nf-scene .b-floor { fill: color-mix(in srgb, var(--blue) 50%, var(--cream)); stroke: var(--blue); stroke-width: 3; }
+.nf-scene .b-line { fill: none; stroke: var(--blue); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.nf-scene .b-handle { fill: none; stroke: var(--blue); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.nf-scene .w-water { fill: color-mix(in srgb, var(--blue) 62%, var(--cream)); stroke: var(--blue); stroke-width: 3; stroke-linejoin: round; }
+.nf-scene .w-pool { fill: color-mix(in srgb, var(--blue) 50%, var(--cream)); }
+.nf-scene .w-ring { fill: none; stroke: var(--cream); stroke-width: 3; }
+.nf-scene .w-drop { fill: color-mix(in srgb, var(--blue) 50%, var(--cream)); stroke: var(--blue); stroke-width: 3; stroke-linejoin: round; }
+.nf-scene .nf-marks { fill: none; stroke: var(--blue); stroke-width: 5; stroke-linecap: square; }
+.nf-scene .nf-wrench { fill: var(--ombre-3); }
+.nf-scene .p-pipe { fill: color-mix(in srgb, var(--blue) 14%, var(--cream)); stroke: var(--blue); stroke-width: 4; }
+.nf-scene .p-rod { fill: none; stroke: var(--blue); stroke-width: 4; }
+
+.nf-brand { position: absolute; z-index: 2; top: 28px; left: 32px; display: inline-flex; align-items: center; gap: 9px; padding: 6px 0; }
+.nf-logo-i, .nf-logo-w { display: block; background: var(--navy); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.nf-logo-i { --m: url(assets/logo-icon.svg); width: 30px; height: 30px; }
+.nf-logo-w { --m: url(assets/logo-wordmark.svg); width: 81px; height: 16px; }
+
+/* the way home arrives once the bucket settles */
+.nf-home { position: absolute; z-index: 2; left: 50%; bottom: max(28px, 5vh); display: inline-flex; align-items: center; gap: 8px;
+  font: 600 15px/1 var(--font-sans); color: var(--navy); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
+  opacity: 0; transform: translate(-50%, 6px); transition: opacity .4s, transform .4s cubic-bezier(.16, 1, .3, 1); }
+.nf-home svg { width: 12px; height: 12px; }
+.nf.is-done .nf-home, .nf-home:focus-visible { opacity: 1; transform: translate(-50%, 0); }
+.nf-home:hover { color: var(--blue); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 600px) { .nf-brand { top: 20px; left: 20px; } }
+@media (prefers-reduced-motion: reduce) { .nf-home { transition: none; } }
+
+/* ---------- 404, the walk-on (404-walk.js): an illustrated yard, flat two-tone cel shading, navy linework ---------- */
+.nw-scene .nw-sky { fill: color-mix(in srgb, var(--ombre-1) 72%, var(--cream)); }
+.nw-scene .nw-cloud { fill: var(--cream); }
+.nw-scene .nw-hill-far { fill: color-mix(in srgb, var(--blue) 30%, var(--cream)); }
+.nw-scene .nw-hill { fill: #dcc6a0; }
+.nw-scene .nw-shadow { fill: color-mix(in srgb, var(--navy) 14%, var(--cream)); }
+.nw-scene .m-ink { fill: none; stroke: var(--navy); stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; }
+.nw-scene .m-line { fill: none; stroke: var(--navy); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.nw-scene .m-sole { fill: none; stroke: var(--navy); stroke-width: 5; stroke-linecap: round; }
+.nw-scene .m-skin { fill: #ebbd94; } .nw-scene .m-skin-s { fill: #c98f68; }
+.nw-scene .m-shirt { fill: #fbf7ee; } .nw-scene .m-shirt-s { fill: #d8c6a4; }
+.nw-scene .m-pant { fill: #1d3a78; } .nw-scene .m-pant-s { fill: var(--navy); }
+.nw-scene .m-boot { fill: #8f6238; } .nw-scene .m-boot-s { fill: #63432a; }
+.nw-scene .m-belt { fill: #a87a4b; } .nw-scene .m-belt-s { fill: #7a5434; }
+.nw-scene .m-cap { fill: var(--blue); } .nw-scene .m-cap-s { fill: var(--ombre-3); }
+.nw-scene .m-steel { fill: #9aa6ba; } .nw-scene .m-steel-s { fill: #5f6c84; }
+.nw-scene .m-eye { fill: var(--navy); }
+/* the far arm and leg sit in shade */
+.nw-scene .is-far .m-pant { fill: var(--navy); } .nw-scene .is-far .m-pant-s { fill: #091738; }
+.nw-scene .is-far .m-skin { fill: #c98f68; } .nw-scene .is-far .m-skin-s { fill: #a8714f; }
+.nw-scene .is-far .m-shirt { fill: #d8c6a4; } .nw-scene .is-far .m-shirt-s { fill: #bba682; }
+.nw-scene .is-far .m-boot { fill: #63432a; } .nw-scene .is-far .m-boot-s { fill: #4a311e; }
+.nw-scene .b-body, .nw-scene .b-in, .nw-scene .b-line, .nw-scene .w-water { stroke-width: 3.6; }
+.nw-scene .b-handle { stroke-width: 3.6; }
+.nw-scene .b-floor { stroke-width: 2; }
+.nw-scene .w-drop { stroke-width: 2; }

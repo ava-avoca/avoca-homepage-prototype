@@ -5,14 +5,14 @@
     "eyebrow": "Trusted by 100+ partners nationwide",
     "title_top": "Grow together.",
     "title_bottom": "Win together.",
-    "sub": "Avoca partners with the most trusted names in home services to bring AI-powered efficiency to every call, chat and text.",
+    "sub": "Bring AI to every call, chat and text in home services.",
     "cta": {
       "label": "View partnership tiers",
       "href": "#tiers"
     },
     "cta2": {
       "label": "Refer a business",
-      "href": "https://www.avoca.ai/refer"
+      "href": "refer.html"
     },
     "photos": [
       {
@@ -103,11 +103,11 @@
         ],
         "cta": {
           "label": "Sign up",
-          "href": "https://www.avoca.ai/refer"
+          "href": "refer.html"
         }
       },
       {
-        "name": "Strategic Partner",
+        "name": "Strategic",
         "audience": "Coaching, consulting, agencies, niche SaaS",
         "use": "You have customers interested in AI and want to go to market with Avoca with a minimum commitment.",
         "benefits": [
@@ -126,7 +126,7 @@
         }
       },
       {
-        "name": "Alliance Partner",
+        "name": "Alliance",
         "audience": "Industry thought leaders, associations, distributors, enterprise SaaS, PE groups",
         "use": "You want to align your product, brand or image with Avoca and become an integral part of Avoca's marketing and sales.",
         "benefits": [
@@ -169,8 +169,9 @@
     "title": "What our partners say",
     "img": "assets/partners/team.jpg",
     "name": "Nexstar Network",
-    "text": "What makes Avoca a great strategic partner is how they listen, learn from their mistakes, continuously iterate and adapt, and create unique tools that genuinely move the home services industry forward. They represent exactly the kind of innovation our Nexstar Network members are looking for so they can stand out in their communities.",
-    "by": "Ilse Larsen, Director of Strategic Partnerships, Nexstar Network"
+    "text": "Avoca creates unique tools that genuinely move the home services industry forward.",
+    "by": "Ilse Larsen, Director of Strategic Partnerships, Nexstar Network",
+    "logo": "assets/partners/logo-nexstar.svg"
   },
   "types": {
     "title": "Who we partner with",
@@ -206,33 +207,30 @@
         "img": "assets/partners/type-enterprise.jpg"
       }
     ],
-    "body": "Find your fit before you pick a tier."
-  },
-  "close": {
-    "title": "Ready to grow together?",
-    "body": "Join the partners already earning revenue and delivering more value with Avoca.",
-    "button": "Become a partner",
-    "href": "#tiers"
+    "body": "Find your fit."
   },
   "steps": {
     "title": "How it works",
     "items": [
       {
         "title": "Pick a tier",
-        "text": "Affiliate, Strategic or Alliance, based on how you want to work with us."
+        "text": "Affiliate, Strategic or Alliance, based on how you want to work with us.",
+        "img": "assets/placeholders/unsplash-1771523350488-32af5ba560e6.jpg"
       },
       {
         "title": "Sign up or apply",
-        "text": "Affiliates sign up on the referral page. Strategic and Alliance partners apply through our form."
+        "text": "Affiliates sign up on the referral page. Strategic and Alliance partners apply through our form.",
+        "img": "assets/placeholders/unsplash-1759523146335-0069847ceb16.jpg"
       },
       {
         "title": "Refer and earn",
-        "text": "Send us businesses and earn cash, rev share or custom rewards."
+        "text": "Send us businesses and earn cash, rev share or custom rewards.",
+        "img": "assets/placeholders/unsplash-1609881583302-61548332039c.jpg"
       }
     ]
   },
   "faq": {
-    "title": "Questions",
+    "title": "FAQ",
     "body": "The short answers.",
     "items": [
       {
@@ -251,6 +249,8 @@
         "q": "Can I refer without applying?",
         "a": "Yes. The Affiliate tier has no requirements, so you can sign up on the referral page and start referring."
       }
-    ]
+    ],
+    "button": "Become a partner",
+    "href": "#tiers"
   }
 }

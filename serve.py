@@ -10,9 +10,24 @@ class H(http.server.SimpleHTTPRequestHandler):
         self.send_header("Cache-Control", "no-cache")
         super().end_headers()
     def do_GET(self):
-        if self.path.split("?")[0] == "/__voices":
+        route = self.path.split("?")[0]
+        if route == "/__voices":
             return self.voices()
+        if route == "/__reload":
+            return self.send_json(200, stamps())
+        if (route.endswith(".html") or route.endswith("/")) and "edit" not in self.path.partition("?")[2]:
+            return self.html_live(route)
         return super().do_GET()
+    def html_live(self, route):
+        # local only: HTML is served with a small live-reload script added (the files on disk and the deploy stay untouched)
+        path = os.path.join(ROOT, route.lstrip("/") + ("index.html" if route.endswith("/") else ""))
+        if not os.path.realpath(path).startswith(ROOT) or not os.path.isfile(path):
+            return super().do_GET()
+        src = open(path, "rb").read()
+        i = src.rfind(b"</body>")
+        src = src[:i] + LIVE + src[i:] if i >= 0 else src + LIVE
+        self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(src))); self.end_headers(); self.wfile.write(src)
     def do_POST(self):
         if self.path == "/__tts":
             return self.tts()
@@ -64,6 +79,8 @@ class H(http.server.SimpleHTTPRequestHandler):
             r = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
             rel = r.get("file", "")
             if not re.fullmatch(r"data/[\w/-]+\.json", rel) or ".." in rel: return self.send_json(400, {"error": "bad file"})
+            if rel.startswith("data/compare/"):  # fetched from Sanity on every build: an edit here would be overwritten
+                return self.send_json(409, {"error": "Competitor pages are edited in Sanity (Pages > Competitor), not here"})
             path = os.path.join(ROOT, rel); src = open(path).read(); done = 0
             for e in r.get("edits", []):
                 old, new, n = e.get("old"), e.get("new"), int(e.get("n", 0))
@@ -146,6 +163,43 @@ class H(http.server.SimpleHTTPRequestHandler):
             self.send_json(200, man)
         except urllib.error.HTTPError as e: self.send_json(502, {"error": f"ElevenLabs {e.code}: {e.read()[:300].decode('utf8', 'ignore')}"})
         except Exception as e: self.send_json(500, {"error": str(e)})
+# ---------- live reload ----------
+# Pages poll /__reload once a second. Once a batch of edits has settled (no change for 0.6s), a CSS-only batch swaps the
+# stylesheets in place; anything else (HTML, JS, JSON) reloads the page.
+SKIP = {".git", "node_modules", ".vercel", "assets", "__pycache__", ".claude"}
+WATCH = (".html", ".css", ".js", ".json", ".svg")
+import time, threading
+_cache = {"t": 0, "v": None}; _lock = threading.Lock()
+def stamps():
+    with _lock:
+        if time.time() - _cache["t"] < .4: return _cache["v"]
+        css = other = 0
+        for d, dirs, files in os.walk(ROOT):
+            dirs[:] = [x for x in dirs if x not in SKIP]
+            for f in files:
+                if not f.endswith(WATCH): continue
+                try: m = os.stat(os.path.join(d, f)).st_mtime
+                except OSError: continue
+                if f.endswith(".css"): css = max(css, m)
+                else: other = max(other, m)
+        _cache.update(t=time.time(), v={"css": css, "other": other})
+        return _cache["v"]
+LIVE = b"""<script>(() => { // local live reload (added by serve.py, not part of the page)
+  let base = null, seen = null, since = 0;
+  const swapCss = () => document.querySelectorAll('link[rel=stylesheet]').forEach((l) => {
+    const u = new URL(l.href); if (u.origin !== location.origin) return;
+    u.searchParams.set('lr', Date.now()); const n = l.cloneNode(); n.href = u.href;
+    n.onload = () => l.remove(); l.after(n); });
+  setInterval(async () => {
+    let s; try { s = await (await fetch('/__reload', { cache: 'no-store' })).json(); } catch { return; }
+    if (!base) { base = seen = s; return; }
+    if (s.css !== seen.css || s.other !== seen.other) { seen = s; since = Date.now(); return; } // still changing: wait for the batch
+    if ((s.css === base.css && s.other === base.other) || Date.now() - since < 600) return;
+    if (s.other !== base.other) return location.reload();
+    base = s; swapCss();
+  }, 1000);
+})();</script>
+"""
 class Server(http.server.ThreadingHTTPServer):
     # the default backlog is 5 queued connections; a page load fires ~80 requests at once, so some were refused
     # and an image (often the nav wordmark) randomly showed as broken

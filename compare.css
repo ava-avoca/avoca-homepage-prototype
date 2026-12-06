@@ -627,3 +627,317 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-hero-card .cta-step2 { gap: 8px; }
 .cp-hero-card .cta-email { height: 60px !important; } @media (max-width: 760px) { .cp-hero-card .cta-email { height: 56px !important; } } /* email matches the other fields */
 @media (max-width: 760px) { .cp-band .cp-band-h { display: block; font-size: 26px !important; line-height: 1.2; margin-bottom: 28px !important; } .cp-band { --ov: 0px; padding-top: 48px; } } /* heading back on phones, under the film */
+
+/* ---------- Hero bento (staging content): the 130+ stat and its curve on the left, the logos of operators who chose Avoca over
+   the competitor on the right, every piece in its own flat box. Replaces the striped placeholder visual and the logo marquee. */
+.cp-hb { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 8px; margin-top: 96px; }
+.cp-hb > div { border: 1px solid var(--rule); background: var(--cream-2); }
+.cp-hb-stat { display: grid; padding: 48px 32px 32px 48px; }
+.cp-hb-stat > * { grid-area: 1 / 1; } /* copy and houses share one cell: the houses rise up beside the copy instead of stacking under it */
+.cp-hb-copy { position: relative; z-index: 1; align-self: start; }
+.cp-hb-copy b { display: block; font: 400 clamp(3.25rem, 4.6vw, 4.75rem)/.9 var(--font-num); letter-spacing: -.02em; color: var(--navy); }
+.cp-hb-copy p { max-width: 30ch; margin: 20px 0 0; font: 500 1.125rem/1.45 var(--font-sans); color: var(--navy); text-wrap: pretty; }
+.cp-chart { position: relative; align-self: end; margin: 0; }
+.cp-chart svg { display: block; width: 100%; height: clamp(140px, 13vw, 200px); overflow: visible; }
+.cp-chart figcaption { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); font: 500 .875rem/1.2 var(--font-sans); color: var(--muted); }
+.cp-chart figcaption .is-now { color: var(--blue); }
+.cp-hb-logos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border: 0 !important; background: none !important; }
+.cp-hb-k { grid-column: 1 / -1; display: flex; align-items: center; margin: 0; padding: 20px 24px; border: 1px solid var(--navy); background: var(--navy);
+  font: 600 1.0625rem/1.4 var(--font-sans); color: #fff; text-wrap: balance; }
+.cp-hb-logo { display: grid; place-items: center; min-height: 68px; padding: 12px 24px; border: 1px solid var(--rule); background: var(--cream-2); }
+.cp-hb-logo img { display: block; max-width: min(140px, 100%); max-height: 40px; width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: .65; }
+.cp-hb-logo img.is-light { filter: brightness(0); opacity: .45; } /* white-on-transparent marks: to flat dark grey so they read on cream */
+@media (max-width: 900px) {
+  .cp-hb { grid-template-columns: 1fr; margin-top: 40px; }
+  .cp-hb-stat { gap: 32px; padding: 28px 24px; }
+  .cp-hb-stat > * { grid-area: auto; } /* too narrow to share a cell: houses go back under the copy */
+}
+
+.cp-h1-dim { opacity: .5; } /* hero headline: the competitor's sentence dimmed, Avoca's at full strength */
+/* Avoca's sentence starts the same grey as Broccoli's, then fills navy left to right on load (the PE page's wipe, run once) */
+@property --cp-fill { syntax: "<number>"; inherits: false; initial-value: 0; }
+.cp-h1-fill { --cp-fill: 0; color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(100deg, var(--navy) calc(var(--cp-fill) * 140% - 40%), color-mix(in srgb, var(--navy) 50%, var(--cream)) calc(var(--cp-fill) * 140%));
+  animation: cp-fill 1.6s cubic-bezier(.4, 0, .2, 1) .35s forwards; }
+@keyframes cp-fill { to { --cp-fill: 1; } }
+@media (prefers-reduced-motion: reduce) { .cp-h1-fill { animation: none; --cp-fill: 1; } }
+/* hero bento: the houses (game-board pieces) pile up, light blue at the start, brand blue, deep blue today */
+.cp-houses svg { display: block; width: 100%; height: auto; } /* full width, edge to edge; the viewBox sets the height */
+.cp-houses .hs-a { fill: var(--ombre-1); }
+.cp-houses .hs-b { fill: var(--blue); }
+.cp-houses .hs-c { fill: var(--ombre-3); }
+
+/* ---------- Why businesses choose Avoca: the PE page's coloured rows (careers.css + segments.css rules, copied here since this page doesn't load them) ---------- */
+.cp-pillars { --pad: 2.78vw; --ink: var(--navy); --sky: var(--ombre-1); --display: var(--font-display); --sans: var(--font-sans); --muted: #4d566b; } /* the careers/segments tokens these rules use */
+.cp-pillars { display: block; padding: 120px 0; } /* careers.css (now loaded for the story carousel) makes .cr-values a grid; here the grid is the inner .cp-pillars-in */
+.cp-pillars-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 5vw; align-items: start; } /* inside the 12-column bounds, like the rest of the page */
+.cp-pillars .cr-vrows { margin: 0; padding: 0; list-style: none; container-type: inline-size; }
+.cp-pillars .cr-vrow { --bg: var(--blue); --fg: #fff; background: var(--bg); color: var(--fg); }
+.cp-pillars .cr-vrow[data-tone="b1"] { --bg: color-mix(in srgb, var(--sky) 45%, #fff); --fg: var(--ink); }
+.cp-pillars .cr-vrow[data-tone="b2"] { --bg: var(--sky); --fg: var(--ink); }
+.cp-pillars .cr-vrow[data-tone="b3"] { --bg: var(--blue); --fg: #fff; }
+.cp-pillars .cr-vrow[data-tone="b4"] { --bg: var(--ink); --fg: #fff; }
+.cp-pillars .cr-vrow template { display: none; }
+.cp-pillars .cr-vrow button { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; padding: clamp(14px, 1.15vw, 22px) clamp(20px, 2.4vw, 40px);
+  border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: 400 clamp(2rem, 8.2cqw, 4.25rem)/.9 var(--display) !important; font-synthesis: none; text-transform: uppercase; }
+.cp-pillars .cr-vrow button span { max-width: 22ch; padding-top: .08em; }
+.cp-pillars .cr-arr { width: 26px; height: 26px; flex: none; }
+.cp-pillars .cr-vrow button:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; }
+.cp-pillars .sg-row-m { display: none; }
+.cp-pillars .cr-vside { position: sticky; top: 120px; padding-top: 8px; }
+.cp-pillars .cr-vside h2 { max-width: 26ch; margin: 0 0 24px; font: 600 clamp(1.5rem, 1.8vw, 1.75rem)/1.12 var(--sans) !important; letter-spacing: -.01em; color: var(--ink); }
+.cp-pillars .cr-vside h2::after { content: ""; display: block; margin-top: 32px; border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+.cp-pillars .cr-vtext { animation: cp-vin .45s cubic-bezier(.2, .7, .2, 1); }
+.cp-pillars .cr-vtext > p { margin: 0; max-width: 40ch; font: 500 clamp(1.125rem, 1.4vw, 1.375rem)/1.45 var(--sans); color: var(--ink); text-wrap: pretty; }
+.cp-pillars .cr-vtext > p.sg-side-sub { color: var(--muted); }
+@keyframes cp-vin { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 1023px) {
+  .cp-pillars { --pad: 20px; padding: 72px 0; }
+  .cp-pillars-in { grid-template-columns: 1fr; row-gap: 32px; }
+  .cp-pillars .cr-vside { position: static; order: -1; }
+  .cp-pillars .cr-vside h2 { margin: 0; }
+  .cp-pillars .sg-side-out { display: none; }
+  .cp-pillars .cr-vrow button { padding: 16px 20px; }
+  .cp-pillars .sg-row-m { display: block; padding: 0 20px 24px; font: 500 1.0625rem/1.45 var(--sans); }
+  .cp-pillars .sg-row-m > p { margin: 0; }
+  .cp-pillars .sg-row:not(.is-open) .sg-row-m { display: none; }
+}
+
+/* ---------- Navy band: revenue calculator in place of the platform cards ---------- */
+.cp-calc { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 5vw; align-items: start; margin-top: clamp(96px, 9vw, 140px); }
+.cp-calc-head .cp-h2 { margin: 0 0 20px; color: var(--cream); }
+.cp-calc-head p { max-width: 36ch; margin: 0; font: 500 1.125rem/1.45 var(--font-sans); color: color-mix(in srgb, var(--cream) 72%, transparent); }
+.cp-calc-card { display: grid; gap: 32px; padding: 40px; background: var(--cream); color: var(--navy); box-shadow: 8px 8px 0 var(--blue); margin: 0 8px 8px 0; } /* shadow stays inside the column bounds */
+.cp-calc-in { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cp-calc-in label { position: relative; display: grid; gap: 8px; }
+.cp-calc-in span { font: 600 .875rem/1.2 var(--font-sans); color: var(--navy); }
+.cp-calc-in input { box-sizing: border-box; width: 100%; height: 56px; padding: 0 16px; border: 1px solid var(--rule); border-radius: 0; background: var(--cream-2);
+  font: 500 1.25rem/1 var(--font-sans); color: var(--navy); -moz-appearance: textfield; appearance: textfield; }
+.cp-calc-in input::-webkit-inner-spin-button, .cp-calc-in input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.cp-calc-in input:focus { outline: none; border-color: var(--navy); }
+.cp-calc-cur { position: absolute; left: 16px; bottom: 0; height: 56px; display: grid; place-items: center; font: 500 1.25rem/1 var(--font-sans); font-style: normal; color: color-mix(in srgb, var(--navy) 60%, var(--cream)); pointer-events: none; }
+.cp-calc-cur + input { padding-left: 34px; }
+.cp-calc-out { display: grid; gap: 12px; padding-top: 28px; border-top: 1px solid var(--rule); }
+.cp-calc-out span { font: 600 .875rem/1.2 var(--font-sans); }
+.cp-calc-out b { font: 400 clamp(3rem, 5.2vw, 5rem)/.95 var(--font-num); letter-spacing: -.02em; color: var(--blue); font-variant-numeric: tabular-nums; }
+.cp-calc-out p { margin: 0; font: 500 1.0625rem/1.4 var(--font-sans); }
+.cp-calc-out em { font-style: normal; font-weight: 600; }
+.cp-calc-fine { margin: 0; font: 500 .8125rem/1.45 var(--font-sans); color: color-mix(in srgb, var(--navy) 60%, var(--cream)); }
+@media (max-width: 900px) { .cp-calc { grid-template-columns: 1fr; row-gap: 32px; } .cp-calc-card { padding: 28px 24px; margin-right: 8px; } .cp-calc-in { grid-template-columns: 1fr; } }
+
+/* ---------- Side by side (staging): a cream section between the navy band's calculator and its FAQ ---------- */
+.cp-sbs-t col:first-child, .cp-sbs-t th[scope="row"], .cp-sbs-t thead th:first-child { width: 22%; }
+.cp-sbs-group th { padding: 14px 22px; text-align: left; font: 600 .8125rem/1.2 var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--blue); background: var(--cream); border-bottom: 1px solid var(--rule); }
+.cp-sbs-asof { margin: 16px 0 0; font: 500 .8125rem/1.45 var(--font-sans); color: color-mix(in srgb, var(--navy) 60%, var(--cream)); }
+.cp-band.cp-band-end { padding-top: 0; background: var(--navy); }
+.cp-band-end .cp-band-faq { margin-top: 0; padding-top: clamp(96px, 9vw, 140px); }
+.cp-band-end .cp-band-faq::before { display: none; }
+.cp-band-end::before { display: none; }
+
+/* ---------- Questions to ask any AI partner: light section under the Why rows, parchment boxes, navy hairlines ---------- */
+.cp-qsec { padding: 0 0 clamp(96px, 9vw, 140px); }
+.cp-qsec .cp-h2 { margin: 0 0 clamp(40px, 4vw, 56px); }
+.cp-qsec .cp-qas { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
+.cp-qsec .cp-qa { grid-row: auto; display: flex; flex-direction: column; gap: 32px; padding: 40px; border: 1px solid color-mix(in srgb, var(--navy) 30%, transparent); background: var(--cream-2); color: var(--navy); }
+.cp-qsec .cp-qa:nth-child(1) { grid-column: 1 / 6; }
+.cp-qsec .cp-qa:nth-child(2) { grid-column: 6 / -1; }
+.cp-qsec .cp-qa:nth-child(3) { grid-column: 1 / 8; }
+.cp-qsec .cp-qa:nth-child(4) { grid-column: 8 / -1; }
+.cp-qsec .cp-qa h3 { margin: 0; font: 600 clamp(1.375rem, 1.7vw, 1.625rem)/1.2 var(--font-sans); letter-spacing: -.01em; color: var(--navy); }
+.cp-qsec .cp-qa-proof { display: grid; gap: 24px; flex: 1; align-content: start; }
+.cp-qsec .cp-qa blockquote { margin: 0; padding-left: 16px; border-left: 2px solid var(--blue); }
+.cp-qsec .cp-qa blockquote p { margin: 0 0 8px; font: 500 1.0625rem/1.45 var(--font-sans); color: var(--navy); }
+.cp-qsec .cp-qa cite { font: 500 .875rem/1.3 var(--font-sans); font-style: normal; color: #4d566b; }
+.cp-qa-sub { margin: 0; font: 600 .8125rem/1.2 var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: #4d566b; }
+.cp-qa-bars { display: grid; gap: 8px; }
+.cp-qa-bh { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font: 600 1rem/1.3 var(--font-sans); }
+.cp-qa-delta { padding: 4px 8px; background: var(--navy); color: #fff; font: 600 .8125rem/1 var(--font-sans); }
+/* booking-rate bars: label, a solid bar on a faint track, the rate outside on the right */
+.cp-qa-bars { display: grid; gap: 14px; }
+.cp-qa-bars + .cp-qa-bars { margin-top: 12px; }
+.cp-qa-bh { margin-bottom: 4px; }
+.cp-qa-bar { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 4.5rem; align-items: center; gap: 20px; font: 500 .9375rem/1 var(--font-sans); color: var(--navy); }
+.cp-qa-hb { position: relative; height: 14px; background: color-mix(in srgb, var(--navy) 8%, var(--cream-2)); }
+.cp-qa-hb i { position: absolute; left: 0; top: 0; bottom: 0; }
+.cp-qa-bar.is-them .cp-qa-hb i { background: color-mix(in srgb, var(--navy) 35%, var(--cream-2)); }
+.cp-qa-bar.is-us .cp-qa-hb i { background: var(--blue); }
+.cp-qa-bar em { justify-self: end; font: 400 1.25rem/1 var(--font-num); font-style: normal; }
+.cp-qa-bar.is-us em { color: var(--blue); }
+.cp-qa-bar.is-us span { font-weight: 600; }
+.cp-qa-vs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cp-qa-vs-c { display: grid; align-content: start; gap: 6px; padding: 20px; border: 1px solid color-mix(in srgb, var(--navy) 18%, var(--cream-2)); }
+.cp-qa-vs-c.is-us { background: var(--blue); border-color: var(--blue); color: var(--cream); }
+.cp-qa-who { font: 600 .8125rem/1.2 var(--font-sans); letter-spacing: .04em; text-transform: uppercase; }
+.cp-qa-vs-c b { font: 400 clamp(2.5rem, 3.6vw, 3.5rem)/1 var(--font-num); letter-spacing: -.02em; }
+.cp-qa-vs-c.is-us b { color: var(--cream); }
+.cp-qa-unit { font: 600 1rem/1.2 var(--font-sans); }
+.cp-qa-vs-c p { margin: 4px 0 0; font: 500 .875rem/1.4 var(--font-sans); color: #4d566b; }
+.cp-qa-vs-c.is-us p { color: color-mix(in srgb, var(--cream) 85%, var(--blue)); }
+.cp-qsec .cp-qa dl { display: grid; margin: 0; border-top: 1px solid color-mix(in srgb, var(--navy) 18%, var(--cream-2)); }
+.cp-qsec .cp-qa dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--navy) 18%, var(--cream-2)); font: 500 1rem/1.35 var(--font-sans); }
+.cp-qsec .cp-qa dt { color: var(--navy); font-weight: 600; }
+.cp-qsec .cp-qa dd { margin: 0; color: #4d566b; white-space: nowrap; }
+.cp-qsec .cp-qa-note { margin: 0; font: 500 .8125rem/1.4 var(--font-sans); color: #4d566b; }
+.cp-qa-verdict { display: grid; gap: 10px; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--navy) 30%, transparent); }
+.cp-qa-verdict p { display: flex; gap: 10px; margin: 0; font: 500 1rem/1.4 var(--font-sans); }
+.cp-qa-verdict svg { flex: none; width: 16px; height: 16px; margin-top: 3px; }
+.cp-qa-verdict .is-them { color: #4d566b; }
+.cp-qa-verdict .is-us { font-weight: 600; color: var(--navy); }
+.cp-qa-verdict .is-us svg { color: var(--blue); }
+.cp-qa-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font: 600 1rem/1.3 var(--font-sans); color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+.cp-qa-link svg { width: 12px; height: 12px; }
+@media (max-width: 900px) { .cp-qsec .cp-qa:nth-child(n) { grid-column: 1 / -1; padding: 28px 24px; } .cp-qa-vs { grid-template-columns: 1fr; } }
+/* the navy band now follows a light section: flat navy, no black lead-in from a film */
+.cp-band.cp-band-solid { margin-top: 0; padding-top: 0; background: var(--navy); } /* no film above to tuck under */
+.cp-band-solid::before, .cp-band-solid::after { display: none; }
+.cp-band-solid .cp-calc { margin-top: 0; padding-top: clamp(96px, 9vw, 140px); }
+#calc { scroll-margin-top: 96px; }
+/* operator quotes over the customer film: black scrim for the title and card */
+.cp-story .cp-story-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cp-story .cp-story-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.2) 45%, rgba(0,0,0,0) 70%), linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 35%); }
+
+/* Why rows: staging's card details as small tags (icon + text, no fill) under the row's sentence */
+.cp-tags { display: grid; gap: 16px; margin: 36px 0 0; padding: 0; list-style: none; } /* one tag a line, even rhythm */
+.cp-tags li { display: flex; align-items: center; gap: 12px; font: 600 .9375rem/1.3 var(--font-sans); color: var(--navy); }
+.cp-tags svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--blue); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.sg-row-m .cp-tags { margin-top: 16px; }
+.sg-row-m .cp-tags li { color: inherit; }
+.sg-row-m .cp-tags svg { stroke: currentColor; }
+/* Why rows: the active row keeps full strength, the others' text and arrows dim */
+.cp-pillars .cr-vrow button > * { transition: opacity .25s ease; }
+.cp-pillars .cr-vrows:has(button[aria-pressed="true"]) .cr-vrow button[aria-pressed="false"] > * { opacity: .4; }
+/* question boxes: the Broccoli / Avoca strip runs to the box edges and fills navy from the bottom when the box is hovered */
+.cp-qsec .cp-qa-verdict { position: relative; isolation: isolate; margin: 0 -40px -40px; padding: 24px 40px 32px; }
+.cp-qsec .cp-qa-verdict::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--navy); transform: scaleY(0); transform-origin: bottom; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.cp-qsec .cp-qa-verdict :is(p, a, svg) { transition: color .25s ease; }
+.cp-qsec .cp-qa:hover .cp-qa-verdict::before { transform: scaleY(1); }
+.cp-qsec .cp-qa:hover .cp-qa-verdict .is-them { color: color-mix(in srgb, var(--cream) 70%, var(--navy)); }
+.cp-qsec .cp-qa:hover .cp-qa-verdict .is-us { color: var(--cream); }
+.cp-qsec .cp-qa:hover .cp-qa-verdict .is-us svg, .cp-qsec .cp-qa:hover .cp-qa-link { color: var(--ombre-1); }
+@media (max-width: 900px) { .cp-qsec .cp-qa-verdict { margin: 0 -24px -28px; padding: 20px 24px 24px; } }
+@media (prefers-reduced-motion: reduce) { .cp-qsec .cp-qa-verdict::before { transition: none; } }
+
+/* operator film fades to black at the bottom, then black opens into navy; the FAQ sits on it in cream */
+.cp-story.cr-team { margin-bottom: 0; }
+.cp-story .cp-story-scrim { background: linear-gradient(90deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.2) 45%, rgba(0,0,0,0) 70%), linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0) 62%, #000 100%); }
+.cp-faq-dark { position: relative; padding: clamp(48px, 5vw, 80px) 0 clamp(120px, 11vw, 180px); color: var(--cream);
+  background: radial-gradient(72% 1100px at 50% 0%, #000 0%, #000 32%, color-mix(in srgb, var(--navy) 45%, #000) 62%, var(--navy) 100%) var(--navy); }
+.cp-faq-dark .cp-band-faq { margin-top: 0; }
+.cp-faq-dark .cp-faq summary { color: var(--cream); }
+
+/* operator quotes: content inside the frame lines with the sections' 48px inset; title in the display face on one line */
+.cp-story { --nav-l: calc((100% - min(1350px, var(--fw) - 138px)) / 2); --nav-r: var(--nav-l); }
+.cp-story .sg-st-title { top: clamp(64px, 7vw, 104px); max-width: none; white-space: nowrap; font: 400 clamp(36px, 3vw, 52px)/.92 var(--font-display); letter-spacing: 0; text-transform: uppercase; }
+.cp-story .sg-quote { right: var(--nav-r); bottom: clamp(64px, 7vw, 104px); }
+/* the customer stories' quote card: cream, navy rule, slab quote mark, no curly quotes */
+.cp-story .cr-team-quote { padding: 36px 36px 28px; background: var(--cream-2); border: 2px solid var(--navy); box-shadow: 8px 8px 0 var(--blue); }
+.cp-story .cp-qmark { display: block; width: 26px; height: 24px; margin-bottom: 20px; color: var(--navy); }
+.cp-story .sg-q-name { font-weight: 600; color: var(--navy); }
+.cp-story .cr-team-quote blockquote { font-size: 19px; line-height: 1.6; color: var(--navy); }
+.cp-story .cr-team-quote blockquote::before, .cp-story .cr-team-quote blockquote::after { content: none; }
+.cp-story .cr-team-quote figcaption { font-size: 15px; color: color-mix(in srgb, var(--navy) 70%, transparent); }
+@media (max-width: 760px) { .cp-story .sg-st-title { white-space: normal; font-size: 32px; } .cp-story .cr-team-quote { padding: 24px 22px 20px; } }
+/* no frame corners where a cream section meets the film or a dark section */
+.bp:has(+ .cp-story, + .cp-band, + .cp-faq-dark) > .bp-frame :is(.bl, .br),
+:is(.cp-story, .cp-band, .cp-faq-dark) + .bp > .bp-frame :is(.tl, .tr) { display: none; }
+/* frame lines run on from the hero's divider through Why and Questions; the Why/Questions seam keeps no corners */
+.cp-pillars.bp, .cp-qsec.bp { position: relative; }
+.cp-pillars.bp > .bp-frame :is(.bl, .br), .cp-qsec.bp > .bp-frame :is(.tl, .tr) { display: none; }
+.cp-pillars.bp { border-bottom: 0; } .cp-qsec.bp { border-bottom: 0; }
+/* film-to-FAQ seam: the dark ground starts solid black across the full width (no navy corners against the film), no hairline */
+.cp-faq-dark { background: linear-gradient(180deg, #000 0, rgba(0,0,0,.85) 160px, rgba(0,0,0,0) 480px), radial-gradient(72% 1100px at 50% 0%, #000 0%, #000 32%, color-mix(in srgb, var(--navy) 45%, #000) 62%, var(--navy) 100%) var(--navy); }
+.cp-faq-dark .cp-band-faq::before { display: none; }
+.cp-faq-dark .cp-band-faq { padding-top: clamp(48px, 4vw, 64px); }
+
+/* the booking-rate box leads the set: brand blue ground, cream type, Avoca's bar in cream; its verdict strip stays navy */
+.cp-qsec .cp-qa.cp-qa-bars { background: var(--blue); border-color: var(--blue); color: var(--cream); }
+.cp-qsec .cp-qa-bars h3, .cp-qa-bars .cp-qa-bh, .cp-qa-bars .cp-qa-bar { color: var(--cream); }
+.cp-qa-bars .cp-qa-sub, .cp-qsec .cp-qa-bars .cp-qa-note { color: color-mix(in srgb, var(--cream) 78%, var(--blue)); }
+.cp-qa-bars .cp-qa-hb { background: color-mix(in srgb, var(--cream) 16%, var(--blue)); }
+.cp-qa-bars .cp-qa-bar.is-them .cp-qa-hb i { background: color-mix(in srgb, var(--cream) 45%, var(--blue)); }
+.cp-qa-bars .cp-qa-bar.is-us .cp-qa-hb i { background: var(--cream); }
+.cp-qa-bars .cp-qa-bar.is-us em { color: var(--cream); }
+.cp-qa-bars .cp-qa-bar.is-them em, .cp-qa-bars .cp-qa-bar.is-them span { color: color-mix(in srgb, var(--cream) 78%, var(--blue)); }
+.cp-qsec .cp-qa-bars .cp-qa-verdict { border-top-color: var(--navy); }
+.cp-qsec .cp-qa-bars .cp-qa-verdict::before { transform: none; }
+.cp-qsec .cp-qa-bars .cp-qa-verdict .is-them { color: color-mix(in srgb, var(--cream) 70%, var(--navy)); }
+.cp-qsec .cp-qa-bars .cp-qa-verdict .is-us { color: var(--cream); }
+.cp-qsec .cp-qa-bars .cp-qa-verdict .is-us svg, .cp-qsec .cp-qa-bars .cp-qa-link { color: var(--ombre-1); }
+/* the point gain is the takeaway: big in the number face beside the call type; the two rates drop to small labels */
+.cp-qa-bars .cp-qa-bh { align-items: flex-end; margin-bottom: 8px; }
+.cp-qa-bars .cp-qa-delta { display: inline-flex; align-items: baseline; gap: 14px; padding: 0; background: none; color: var(--cream); font: 600 .9375rem/1 var(--font-sans); }
+.cp-qa-bars .cp-qa-delta strong { font: 400 clamp(2.5rem, 3.4vw, 3.25rem)/.85 var(--font-num); letter-spacing: -.02em; }
+.cp-qa-bars .cp-qa-bar { grid-template-columns: 6.5rem minmax(0, 1fr) 3rem; }
+.cp-qa-bars .cp-qa-bar em { font: 600 .9375rem/1 var(--font-sans); }
+/* booking-rate box: white verdict strip under the blue, navy type, blue marks and link */
+.cp-qsec .cp-qa-bars .cp-qa-verdict { border-top-color: var(--blue); }
+.cp-qsec .cp-qa-bars .cp-qa-verdict::before, .cp-qsec .cp-qa-bars:hover .cp-qa-verdict::before { background: #fff; }
+.cp-qsec .cp-qa-bars .cp-qa-verdict .is-them, .cp-qsec .cp-qa-bars:hover .cp-qa-verdict .is-them { color: #4d566b; }
+.cp-qsec .cp-qa-bars .cp-qa-verdict .is-us, .cp-qsec .cp-qa-bars:hover .cp-qa-verdict .is-us { color: var(--navy); }
+.cp-qsec .cp-qa-bars .cp-qa-verdict .is-us svg, .cp-qsec .cp-qa-bars .cp-qa-link, .cp-qsec .cp-qa-bars:hover .cp-qa-verdict .is-us svg, .cp-qsec .cp-qa-bars:hover .cp-qa-link { color: var(--blue); }
+/* ServiceTitan match as squares: Avoca's 500 with one miss, Broccoli's 100 with 17 off; the number sits under it, smaller */
+.cp-vs-num { display: flex; align-items: baseline; gap: 8px; margin-top: 14px; }
+.cp-qa-vs-c.is-us .cp-vs-num b { font-size: clamp(1.75rem, 2.2vw, 2.25rem); }
+/* the "points off" side has no visual: its number is the takeaway */
+.cp-qa-vs-c:not(.is-us) { align-content: center; }
+.cp-qa-vs-c:not(.is-us) .cp-vs-num { flex-direction: column; gap: 4px; margin-top: 8px; }
+.cp-qa-vs-c:not(.is-us) .cp-vs-num b { font-size: clamp(4rem, 6vw, 5.5rem); color: var(--navy); }
+.cp-qa-vs-c:not(.is-us) .cp-vs-num .cp-qa-unit { font: 600 1.125rem/1.2 var(--font-sans); color: var(--navy); }
+/* rings: Avoca's match zoomed in, two near-identical circles running off the box */
+.cp-qsec .cp-qa.cp-qa-versus { position: relative; overflow: hidden; }
+.cp-qa-versus > h3 { position: relative; z-index: 1; }
+.cp-qa-vs.is-rings { position: relative; grid-template-columns: 2fr 1fr; gap: 24px; min-height: 360px; }
+.cp-vs-rings { position: absolute; left: -22%; bottom: 0; width: 80%; height: auto; overflow: visible; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, transparent 22%, #000 44%); mask-image: linear-gradient(to bottom, transparent 22%, #000 44%); }
+.cp-vs-rings circle { fill: none; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.cp-vs-rings .st { stroke: var(--blue); }
+.cp-vs-rings .av { stroke: var(--navy); }
+.cp-qa-vs.is-rings .cp-qa-vs-c { position: relative; padding: 0; border: 0; background: none; color: var(--navy); }
+.cp-qa-vs.is-rings .cp-qa-vs-c.is-us { align-self: start; margin-top: 40px; max-width: 340px; }
+.cp-qa-vs.is-rings .cp-qa-vs-c:not(.is-us) { align-self: end; padding-bottom: 8px; }
+.cp-qa-vs.is-rings .is-us .cp-vs-num { gap: 12px; margin-top: 8px; }
+.cp-qa-vs.is-rings .is-us .cp-vs-num b { font-size: clamp(2.75rem, 3.6vw, 3.5rem); color: var(--navy); }
+.cp-qa-vs.is-rings .is-us .cp-qa-unit { font: 500 clamp(1.5rem, 2.1vw, 2rem)/1 var(--font-sans); color: var(--navy); }
+.cp-qa-vs.is-rings .is-us .cp-qa-who { color: var(--navy); }
+.cp-qa-vs.is-rings .is-us p { color: #4d566b; }
+@media (max-width: 900px) { .cp-qa-vs.is-rings { grid-template-columns: 1fr; min-height: 0; } .cp-vs-rings { left: -40%; width: 130%; bottom: 35%; } .cp-qa-vs.is-rings .cp-qa-vs-c.is-us { margin: 24px 0 120px; } }
+/* quotes box: more air between the heading, each quote and its source */
+.cp-qsec .cp-qa-quotes { gap: 48px; }
+.cp-qsec .cp-qa-quotes .cp-qa-proof { gap: 48px; }
+.cp-qsec .cp-qa-quotes blockquote { padding: 4px 0 4px 24px; }
+.cp-qsec .cp-qa-quotes blockquote p { margin-bottom: 16px; font-size: 1.125rem; line-height: 1.5; }
+/* booking-rate box on navy: the gains, Avoca's bars and rates in pop blue; Broccoli's bars muted; white verdict strip stays */
+.cp-qsec .cp-qa.cp-qa-bars { background: var(--navy); border-color: var(--navy); }
+.cp-qa-bars .cp-qa-delta, .cp-qa-bars .cp-qa-bar.is-us em { color: var(--ombre-1); }
+.cp-qa-bars .cp-qa-hb { background: color-mix(in srgb, var(--cream) 10%, var(--navy)); }
+.cp-qa-bars .cp-qa-bar.is-us .cp-qa-hb i { background: var(--ombre-1); }
+.cp-qa-bars .cp-qa-bar.is-them .cp-qa-hb i { background: color-mix(in srgb, var(--cream) 35%, var(--navy)); }
+.cp-qa-bars .cp-qa-sub, .cp-qsec .cp-qa-bars .cp-qa-note, .cp-qa-bars .cp-qa-bar.is-them em, .cp-qa-bars .cp-qa-bar.is-them span { color: color-mix(in srgb, var(--cream) 65%, var(--navy)); }
+.cp-qsec .cp-qa-bars .cp-qa-verdict { border-top-color: var(--navy); }
+/* booking-rate box: the gains, Avoca's bars and rates in the core brand blue */
+.cp-qa-bars .cp-qa-delta, .cp-qa-bars .cp-qa-bar.is-us em { color: var(--blue); }
+.cp-qa-bars .cp-qa-bar.is-us .cp-qa-hb i { background: var(--blue); }
+/* booking-rate box: the gains, Avoca's bars and rates in parchment on the navy */
+.cp-qa-bars .cp-qa-delta, .cp-qa-bars .cp-qa-bar.is-us em { color: var(--cream); }
+.cp-qa-bars .cp-qa-bar.is-us .cp-qa-hb i { background: var(--cream); }
+
+/* phones: bigger headline, tighter logo grid with roomier boxes, Why rows all navy and still, calculator inside the margins,
+   Broccoli's number on the right, the quote card full width and low so the customer film shows */
+@media (max-width: 1023px) {
+  .cp-pillars .cr-vrow[data-tone] { --bg: var(--ink); --fg: #fff; }
+  .cp-pillars .cr-vrow + .cr-vrow { border-top: 1px solid color-mix(in srgb, #fff 18%, var(--ink)); }
+  .cp-pillars .cr-vrows .cr-vrow button > * { opacity: 1 !important; transition: none; }
+}
+@media (max-width: 900px) {
+  .cp-hero-top h1 { font-size: clamp(48px, 13.5vw, 64px); }
+  .cp-hb-logos { gap: 4px; }
+  .cp-hb-logo { min-height: 80px; padding: 18px 28px; }
+  .cp-calc { grid-template-columns: minmax(0, 1fr); }
+  .cp-calc-card { min-width: 0; margin-right: 8px; }
+  .cp-calc-out b { font-size: clamp(2.25rem, 10.5vw, 3rem); }
+  .cp-qa-vs.is-rings .cp-qa-vs-c:not(.is-us) { justify-self: end; text-align: right; }
+  .cp-qa-vs.is-rings .cp-qa-vs-c:not(.is-us) .cp-vs-num { align-items: flex-end; }
+}
+@media (max-width: 760px) {
+  .cp-story.sg-story { min-height: 880px; }
+  .cp-story .sg-quote { left: 20px; right: 28px; width: auto; bottom: 32px; }
+}

@@ -1442,7 +1442,6 @@ body[data-era="new"] .hero .nav { top: 8px; }
 body[data-era="new"] .nav .nav-bar { justify-content: flex-start; gap: 51px; }
 body[data-era="new"] .nav .brand { width: 119px; margin-right: 21px; } /* 119 = icon + wordmark, so the 51px gap is true space: logo to first link = 72px */
 body[data-era="new"] .nav .nav-item { width: auto !important; }
-body[data-era="new"] .nav .nav-item .ind { display: none; }
 body[data-era="new"] .nav .nav-actions { margin-left: auto; }
 }
 body[data-era="new"] .hero .nav:not(.float):not(.open) .nav-bar { color: var(--cream); }

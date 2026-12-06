@@ -1,75 +1,372 @@
 {
-  "_note": "Skeleton copy for the Avoca vs Broccoli compare page. Fields mirror the Sanity comparisonPage type (hero, glanceRows, whySwitchCards, proofStats, faqs, cta, seo) plus the extra sections in Framer's compare structure. Strings starting 'TBC:' render as visible placeholders. Sources: battlecard (Aug 18), win/loss notes (part 2) and Broccoli's public site, press and videos (part 3, read Dec 1). Both are ServiceTitan certified apps and Broccoli also sells outbound, speed to lead, QA & coaching and a human backup call center, so none of those are framed as gaps. Kept off on purpose: AI disclosure ('pretends to be human'), any price claim, booking-rate lift, the win rate, unverified rumors, ex-customer complaints, and naming anyone who switched without their OK. We answer broccoli.com/compare/broccoli-vs-avoca with our own proof, not by disputing their logos or quotes. Go-live time and CS headcount wait for numbers from CS.",
-  "slug": "avoca-vs-broccoli",
-  "competitorName": "Broccoli",
-  "seo": {
-    "seoTitle": "Avoca vs Broccoli: AI Front Office for Growing Service Businesses",
-    "metaDescription": "Compare Avoca and Broccoli on setup, making changes, ServiceTitan booking and the wider platform, and pick the right fit for your shop."
+ "slug": "avoca-vs-broccoli",
+ "competitorName": "Broccoli",
+ "seo": {
+  "seoTitle": "Avoca vs Broccoli: AI Front Office for Growing Service Businesses",
+  "metaDescription": "Compare Avoca and Broccoli on setup, making changes, ServiceTitan booking and the wider platform, and pick the right fit for your shop."
+ },
+ "hero": {
+  "eyebrow": "Compare",
+  "headline": "Broccoli books the call. Avoca books the job right.",
+  "subheading": "Broccoli gives you a tool to tune yourself. Avoca builds an agent around your rules, puts the right job on your board, and comes with a team that answers.",
+  "primary": [
+   "Book a Demo",
+   "demo.html"
+  ],
+  "stat": {
+   "num": "130+",
+   "label": "home service businesses have chosen Avoca over Broccoli since 2025.",
+   "from": "Jan 2025",
+   "to": "Today"
   },
-  "hero": {
-    "eyebrow": "Compare",
-    "headline": "Avoca lets you scale, not just launch.",
-    "subheading": "Both answer and book your calls with AI. Broccoli is self-serve. Avoca puts a team behind the AI: we set it up with you and make changes once you approve them.",
-    "primary": ["Talk to an Expert", "demo.html"],
-    "visual": "Some visual of product or  an appealing Avoca asset"
-  },
-  "glance": {
-    "title": "Where each one fits",
-    "columns": ["", "Avoca", "Broccoli", "As you grow"],
-    "rows": [
-      {"label": "Setup", "avoca": "Hands-on: our team sets it up with you.", "competitor": "Self-serve. They say live in 2 days to a week.", "choose": "New brands and locations get set up for you, not added to your list."},
-      {"label": "Go-live time", "avoca": "TBC: real go-live numbers from CS", "competitor": "2 days to a week (their claim).", "choose": "TBC"},
-      {"label": "Making changes", "avoca": "Change greetings and fee timing yourself in the dashboard, or have Avo make the change once you approve it.", "competitor": "Owners edit the agent themselves.", "choose": "Changes keep pace with your season without anyone living in settings."},
-      {"label": "ServiceTitan booking", "avoca": "Certified app. Real-time, two-way booking.", "competitor": "Certified app. Books onto the dispatch board and follows capacity planning.", "choose": "No difference: both book straight onto the board."},
-      {"label": "Other software", "avoca": "TBC: Avoca's other field-service integrations", "competitor": "Lists Housecall Pro, AccuLynx and Salesforce.", "choose": "TBC: needs Avoca's integration list"},
-      {"label": "Human backup", "avoca": "Human-in-the-loop: a person steps in when a call needs one.", "competitor": "Human backup call center.", "choose": "No difference: both have a person to step in."},
-      {"label": "Outbound, speed to lead, coaching", "avoca": "On one platform with inbound.", "competitor": "Also offered.", "choose": "Ask who sets up and tunes each one as you add campaigns."},
-      {"label": "Best fit", "avoca": "Growing shops that want a team behind the AI.", "competitor": "Shops that want to set up and tune an AI themselves, fast.", "choose": "Avoca if you're adding trucks, brands or locations this year."}
+  "switched": {
+   "title": "Just some of the industry leaders that chose Avoca over Broccoli",
+   "logos": [
+    [
+     "sila.webp",
+     "Sila Services",
+     "light"
+    ],
+    [
+     "brody-pennell.webp",
+     "Brody Pennell",
+     "light"
+    ],
+    [
+     "window-nation.webp",
+     "Window Nation"
+    ],
+    [
+     "milestone.webp",
+     "Milestone Electric, A/C and Plumbing",
+     "light"
+    ],
+    [
+     "turnpoint.webp",
+     "TurnPoint Services"
+    ],
+    [
+     "genz-ryan.svg",
+     "Genz-Ryan"
+    ],
+    [
+     "call-dad.svg",
+     "Call Dad"
+    ],
+    [
+     "hl-bowman.svg",
+     "H.L. Bowman"
+    ],
+    [
+     "aire-serv.webp",
+     "Aire Serv"
+    ],
+    [
+     "top-flight.svg",
+     "Top Flight Electric"
     ]
-  },
-  "cost": {
-    "title": "Cost and what's included",
-    "note": "Pricing changes. Check each vendor's current terms before you sign.",
-    "columns": ["", "Avoca", "Broccoli", "Main difference"],
-    "rows": [
-      {"label": "Pricing", "avoca": "TBC: Avoca pricing line", "competitor": "Not published.", "choose": "TBC"},
-      {"label": "Setup", "avoca": "Hands-on setup with our team.", "competitor": "Self-serve.", "choose": "Who does the configuration work."},
-      {"label": "What's included", "avoca": "", "competitor": "", "choose": "Compare who sets it up and keeps it tuned.", "items": [["Inbound", true, true], ["Human backup", true, true], ["Outbound", true, true], ["Speed to lead", true, true], ["Coaching & QA", true, true], ["Web chat", true, true], ["Google LSA", true, false], ["Voice cloning", false, true]]}
+   ]
+  }
+ },
+ "whyRows": {
+  "title": "Why businesses choose Avoca over Broccoli",
+  "lede": "Avoca books jobs the way you do, with your fees, job types and emergency rules, whether you run one shop or many.",
+  "items": [
+   {
+    "title": "Built around your rules",
+    "text": "Avoca builds the agent around your service fees, emergency rules, job types and tags.",
+    "tags": [
+     [
+      "fee",
+      "Your service fees"
+     ],
+     [
+      "siren",
+      "Your emergency rules"
+     ],
+     [
+      "tag",
+      "Your job types and tags"
+     ]
     ]
-  },
-  "why": {
-    "title": "Choose Avoca for a team behind your AI",
-    "lede": "",
-    "rows": [
-      {"product": "Speed to Lead", "title": "Every new lead called in seconds", "body": "Speed to lead calls web and LSA leads back while they're still deciding, and coaching scores every call, AI and human.", "visual": "Product UI: speed-to-lead timeline"},
-      {"product": "AI CSR", "title": "Set up with you, not handed over", "body": "Our team configures Avoca around your shop: your ServiceTitan setup, your job types, your campaigns.", "visual": "Product UI: onboarding checklist"},
-      {"product": "Avo", "title": "Change it yourself, or have Avo do it", "body": "Edit greetings and fee timing in the dashboard any time. Or ask Avo, and it makes the change once you approve it.", "visual": "Product UI: Avo proposing a change"},
-      {"product": "Outbound", "title": "Outbound that fills the slow weeks", "body": "Call, text and email the leads and memberships already in your CRM, from the same platform that answers your phones.", "visual": "Product UI: outbound campaign"}
+   },
+   {
+    "title": "Backed by a real team",
+    "text": "After launch, an implementation manager, a customer success manager and engineers make your changes for you.",
+    "tags": [
+     [
+      "user",
+      "Implementation manager"
+     ],
+     [
+      "heart",
+      "Customer success manager"
+     ],
+     [
+      "wrench",
+      "Engineers"
+     ]
     ]
-  },
-  "platform": {
-    "title": "One front office for service businesses",
-    "cards": [
-      {"title": "Inbound", "body": "Answer every call, 24/7, and book it.", "href": "https://www.avoca.ai/inbound"},
-      {"title": "Outbound", "body": "Campaigns by call, SMS and email.", "href": "https://www.avoca.ai/outbound"},
-      {"title": "Speed to Lead", "body": "Call new leads back in seconds.", "href": "https://www.avoca.ai/speed-to-lead"},
-      {"title": "Google LSA", "body": "Answer and rate Local Services leads.", "href": "https://www.avoca.ai/google-lsa"},
-      {"title": "Coach", "body": "Score every call, AI and human.", "href": "https://www.avoca.ai/coach"},
-      {"title": "Web Chat", "body": "Book from your website, day or night.", "href": "https://www.avoca.ai/web-chat"}
+   },
+   {
+    "title": "More booked jobs",
+    "text": "One home services business went from 75% on Broccoli to 89% on Avoca. The typical switcher books 3.5 more jobs per 100 bookable calls.",
+    "tags": [
+     [
+      "trend",
+      "75% → 89% booking rate"
+     ],
+     [
+      "up",
+      "+14 points"
+     ],
+     [
+      "building",
+      "Home services company"
+     ]
     ]
-  },
-  "shortAnswer": {
-    "title": "Avoca at a Glance",
-    "body": "Avoca puts a team behind your AI: set up with you and tuned as you add trucks and brands. More than a self-serve launch."
-  },
-  "related": [["Avoca vs Podium", "https://www.avoca.ai/compare/avoca-vs-podium"]],
-  "faqs": [
-    {"q": "Is Avoca better than Broccoli?", "a": "It depends on how you want to run it. Broccoli is self-serve and quick to launch. Avoca suits growing shops that want a team to set the AI up with them and keep it tuned."},
-    {"q": "How fast can we go live with Avoca?", "a": "TBC: real go-live numbers from CS."},
-    {"q": "Can we change the AI ourselves?", "a": "Yes. Change greetings and fee timing in the dashboard under Agent settings. You can also ask Avo, which makes the change once you approve it."},
-    {"q": "Does Avoca book directly into ServiceTitan?", "a": "Yes. Avoca is a ServiceTitan certified app with real-time, two-way booking, so the job is on the board when the call ends."},
-    {"q": "What happens when the AI can't handle a call?", "a": "A person steps in. Avoca's human-in-the-loop backup takes over calls that need one, so callers aren't left at a dead end."},
-    {"q": "We already use Broccoli. How do we switch?", "a": "TBC: switching steps and contract notes."},
-    {"q": "How does pricing compare?", "a": "TBC: Avoca pricing line. Broccoli doesn't publish pricing."}
+   },
+   {
+    "title": "Proven at scale",
+    "text": "Sila Services booked $100M+ through Avoca in 2026 across 40+ brands, in one dashboard. 80+ other groups run 650+ locations on Avoca.",
+    "tags": [
+     [
+      "phone",
+      "10M+ calls handled by Avoca’s AI"
+     ],
+     [
+      "trend",
+      "$100M+ booked by Sila Services in 2026"
+     ],
+     [
+      "building",
+      "40+ brands"
+     ]
+    ]
+   }
   ]
+ },
+ "related": [
+  [
+   "Avoca vs Podium",
+   "https://www.avoca.ai/compare/avoca-vs-podium"
+  ]
+ ],
+ "faqs": [
+  {
+   "q": "Is Avoca better than Broccoli?",
+   "a": "It depends on how you want to run it. Broccoli is self-serve and quick to launch. Avoca suits growing shops that want a team to set the AI up with them and keep it tuned."
+  },
+  {
+   "q": "How fast can we go live with Avoca?",
+   "a": "TBC: real go-live numbers from CS."
+  },
+  {
+   "q": "Can we change the AI ourselves?",
+   "a": "Yes. Change greetings and fee timing in the dashboard under Agent settings. You can also ask Avo, which makes the change once you approve it."
+  },
+  {
+   "q": "Does Avoca book directly into ServiceTitan?",
+   "a": "Yes. Avoca is a ServiceTitan certified app with real-time, two-way booking, so the job is on the board when the call ends."
+  },
+  {
+   "q": "What happens when the AI can't handle a call?",
+   "a": "A person steps in. Avoca's human-in-the-loop backup takes over calls that need one, so callers aren't left at a dead end."
+  },
+  {
+   "q": "We already use Broccoli. How do we switch?",
+   "a": "TBC: switching steps and contract notes."
+  },
+  {
+   "q": "How does pricing compare?",
+   "a": "TBC: Avoca pricing line. Broccoli doesn't publish pricing."
+  }
+ ],
+ "questions": {
+  "title": "Questions to ask any AI partner",
+  "items": [
+   {
+    "q": "Will the AI follow my rules?",
+    "kind": "quotes",
+    "quotes": [
+     [
+      "I don’t know why my Broccoli AI agent booked this as an emergency call.",
+      "HVAC operator using Broccoli"
+     ],
+     [
+      "Broccoli would quote people over the phone with prices that aren’t plugged into the system.",
+      "Franchise HVAC owner using Broccoli"
+     ]
+    ],
+    "them": "Broccoli can get jobs and prices wrong.",
+    "us": "Avoca asks about the job before it books."
+   },
+   {
+    "q": "Will my booking rate go up?",
+    "kind": "bars",
+    "sub": "One home services company that left Broccoli",
+    "bars": [
+     [
+      "HVAC calls",
+      74,
+      93,
+      "+19 points"
+     ],
+     [
+      "Plumbing and water calls",
+      76,
+      87,
+      "+11 points"
+     ]
+    ],
+    "note": "Booking rate: booked jobs ÷ bookable calls, not the raw booking rate.",
+    "them": "Both call types booked more on Avoca.",
+    "us": "Typical switchers saw booking rates rise 3.5 points.",
+    "link": [
+     "Find out what that’s worth to you",
+     "#calc"
+    ]
+   },
+   {
+    "q": "Do the numbers match ServiceTitan?",
+    "kind": "versus",
+    "versus": [
+     [
+      "Avoca",
+      "99.8%",
+      "match",
+      "Jobs Avoca’s AI booked, also booked in ServiceTitan"
+     ],
+     [
+      "Broccoli",
+      "17",
+      "points off",
+      "Broccoli booking rate vs ServiceTitan, reported by one operator"
+     ]
+    ],
+    "them": "Broccoli’s numbers can drift from ServiceTitan.",
+    "us": "Avoca operators can trust what they see."
+   },
+   {
+    "q": "Will I get real support when something goes wrong?",
+    "kind": "team",
+    "quotes": [
+     [
+      "We never talk to anybody at Broccoli. It’s always through messaging.",
+      "Plumbing company operator using Broccoli"
+     ]
+    ],
+    "rows": [
+     [
+      "Implementation manager",
+      "Through go-live"
+     ],
+     [
+      "Customer success manager",
+      "After go-live"
+     ],
+     [
+      "Engineers",
+      "After go-live"
+     ]
+    ],
+    "them": "Many operators told us Broccoli support mainly runs through messages.",
+    "us": "Avoca gives you a dedicated team."
+   }
+  ]
+ },
+ "calc": {
+  "title": "How much more could you book with Avoca?",
+  "lede": "Businesses that switched from Broccoli typically booked 3.5 more jobs out of every 100 bookable calls.",
+  "calls": 1200,
+  "ticket": 2000,
+  "bookable": 0.4,
+  "lift": 0.035,
+  "callsLabel": "Monthly call volume",
+  "ticketLabel": "Average ticket price",
+  "outLabel": "Extra revenue a year with Avoca",
+  "fine": "Illustrative estimate, not a guarantee. Assumes 40% of calls are bookable and the typical 3.5-point gain businesses saw after switching from Broccoli."
+ },
+ "sideBySide": {
+  "title": "How do Avoca and Broccoli compare side by side?",
+  "lede": "Both book jobs into your CRM. Operators say Avoca sounds more human and follows their rules.",
+  "asof": "As of December 3, 2026. Broccoli column is from broccoli.com and operator reports, as noted.",
+  "columns": [
+   "What to compare",
+   "Avoca",
+   "Broccoli"
+  ],
+  "groups": [
+   {
+    "label": "Where Avoca leads",
+    "rows": [
+     [
+      "Full platform",
+      "Brings in new customers, then books them: Attract and Direct Mail, plus AI for calls, leads, outbound and web chat, and Coach for your CSRs",
+      "AI for calls, leads, outbound and chat, plus QA & Coaching; no SEO, websites or direct mail"
+     ],
+     [
+      "Voice",
+      "Customers say it sounds like a real person; handles objections on live calls",
+      "Many businesses that heard both preferred Avoca’s voice"
+     ],
+     [
+      "Following your rules",
+      "Built around your fees, job types and emergency rules",
+      "One operator reported misquoted fees; another, a mis‑flagged emergency"
+     ],
+     [
+      "ServiceTitan jobs",
+      "Booked straight onto your ServiceTitan board, with a call summary on every job",
+      "Reports its own booking rate; one operator saw a 17-point gap vs ServiceTitan"
+     ],
+     [
+      "Setup",
+      "Avoca builds and configures the agent with you",
+      "An implementation manager helps; you write the guidelines and make changes"
+     ],
+     [
+      "Support",
+      "Implementation manager, customer success manager and engineers",
+      "Promises a success manager and support engineers; one operator says support ran through messaging"
+     ]
+    ]
+   },
+   {
+    "label": "Where it’s closer",
+    "rows": [
+     [
+      "CRM",
+      "Books into ServiceTitan, Housecall Pro, Jobber and more; certified ServiceTitan partner",
+      "Books into ServiceTitan, Housecall Pro and more; certified ServiceTitan partner"
+     ],
+     [
+      "Built for",
+      "The trades, including HVAC, plumbing and electrical",
+      "The trades and home services"
+     ]
+    ]
+   }
+  ]
+ },
+ "operatorQuotes": {
+  "title": "What operators say about Avoca",
+  "slides": [
+   {
+    "name": "H.L. Bowman",
+    "quote": "We did a bunch of tests on Avoca’s AI and sent it to everybody we knew. They came back that Avoca was the best product.",
+    "by": "Bryan Enders, President, H.L. Bowman"
+   },
+   {
+    "name": "HVAC and plumbing franchise",
+    "quote": "I think it sounds really good compared to Broccoli’s.",
+    "by": "An HVAC and plumbing franchise owner"
+   },
+   {
+    "name": "Top Flight Electric",
+    "quote": "It’s an AI, but it doesn’t sound like an AI. It sounds like a real person.",
+    "by": "Jonathan Unzueta Rojas, Service Manager, Top Flight Electric"
+   }
+  ]
+ }
 }
