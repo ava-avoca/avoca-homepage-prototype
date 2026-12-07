@@ -184,8 +184,6 @@ body.dm-body { min-height: 100vh; display: flex; flex-direction: column; }
 /* the card keeps the same 24px gap to the right edge as to the top at every width (the 1600px cap left a wider gap on big screens) */
 .dm { width: auto; margin: 0 24px; }
 /* story band title a step smaller than the segment pages' */
-.dm-more .sg-st-title { max-width: none; white-space: nowrap; font: 400 clamp(32px, 2.8vw, 44px)/.95 var(--font-display, var(--display)); letter-spacing: .005em; text-transform: uppercase; }
-@media (max-width: 639px) { .dm-more .sg-st-title { white-space: normal; } }
 
 /* ---------- call accordion: centred head, four calls in a row; the open one is wide, the rest fold to their tag ---------- */
 .dm-head-c { display: grid; justify-items: center; gap: 16px; text-align: center; }

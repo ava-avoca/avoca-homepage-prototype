@@ -827,7 +827,7 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 
 /* operator quotes: content inside the frame lines with the sections' 48px inset; title in the display face on one line */
 .cp-story { --nav-l: calc((100% - min(1350px, var(--fw) - 138px)) / 2); --nav-r: var(--nav-l); }
-.cp-story .sg-st-title { top: clamp(64px, 7vw, 104px); max-width: none; white-space: nowrap; font: 400 clamp(36px, 3vw, 52px)/.92 var(--font-display); letter-spacing: 0; text-transform: uppercase; }
+.cp-story .sg-st-title { top: clamp(64px, 7vw, 104px); text-transform: uppercase; }
 .cp-story .sg-quote { right: var(--nav-r); bottom: clamp(64px, 7vw, 104px); }
 /* the customer stories' quote card: cream, navy rule, slab quote mark, no curly quotes */
 .cp-story .cr-team-quote { padding: 36px 36px 28px; background: var(--cream-2); border: 2px solid var(--navy); box-shadow: 8px 8px 0 var(--blue); }
@@ -836,7 +836,7 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-story .cr-team-quote blockquote { font-size: 19px; line-height: 1.6; color: var(--navy); }
 .cp-story .cr-team-quote blockquote::before, .cp-story .cr-team-quote blockquote::after { content: none; }
 .cp-story .cr-team-quote figcaption { font-size: 15px; color: color-mix(in srgb, var(--navy) 70%, transparent); }
-@media (max-width: 760px) { .cp-story .sg-st-title { white-space: normal; font-size: 32px; } .cp-story .cr-team-quote { padding: 24px 22px 20px; } }
+@media (max-width: 760px) { .cp-story .cr-team-quote { padding: 24px 22px 20px; } }
 /* no frame corners where a cream section meets the film or a dark section */
 .bp:has(+ .cp-story, + .cp-band, + .cp-faq-dark) > .bp-frame :is(.bl, .br),
 :is(.cp-story, .cp-band, .cp-faq-dark) + .bp > .bp-frame :is(.tl, .tr) { display: none; }
