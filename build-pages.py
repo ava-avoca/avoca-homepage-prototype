@@ -66,7 +66,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "91"
+V = "94"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -1817,3 +1817,187 @@ refer = rfhead.replace("{TITLE}", f'{_e(_rf["seo_title"])} | Avoca') + "\n" + to
 """
 open("refer.html", "w").write(refer.replace("{V}", V))
 print("built refer.html")
+
+# ---------- Press Kit (press-kit.html): logos (assets/press/ from build-press-assets.py), colour, type, icons, company ----------
+def _pk_rgb(h): return tuple(int(h[k:k + 2], 16) for k in (1, 3, 5))
+def _pk_cmyk(h):
+    r, g, b = (x / 255 for x in _pk_rgb(h)); k = 1 - max(r, g, b)
+    if k >= 1: return "0, 0, 0, 100"
+    return ", ".join(str(round(v * 100)) for v in ((1 - r - k) / (1 - k), (1 - g - k) / (1 - k), (1 - b - k) / (1 - k), k))
+_PK_COLORS = [  # name, hex, text on it, what it's for, size
+    ("Avoca Blue", "#0072CE", "#FFFFFF", "Actions, links and active states.", "lg"),
+    ("Navy", "#0D204F", "#EFE8DC", "Type, dark sections and hard shadows.", "lg"),
+    ("Light Blue", "#7FBCF0", "#0D204F", "The light end of the blue ombre.", ""),
+    ("Deep Blue", "#0B4A9E", "#FFFFFF", "The step between Avoca Blue and navy.", ""),
+    ("Parchment", "#EFE8DC", "#0D204F", "Page ground and muted panels.", ""),
+    ("Orange", "#F35920", "#0D204F", "The one warm accent. Use sparingly.", ""),
+]
+_PK_COPY_ICON = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg>'
+_PK_DL_ICON = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>'
+
+def _pk_swatch(name, hx, on, use, size):
+    r, g, b = _pk_rgb(hx)
+    codes = [("HEX", hx), ("RGB", f"{r}, {g}, {b}"), ("CMYK", _pk_cmyk(hx))]
+    rows = "".join(f'<button type="button" data-copy="{v}"><span>{k}</span><b data-copy-label>{v}</b></button>' for k, v in codes)
+    edge = ' data-edge' if hx in ("#EFE8DC", "#FFFFFF") else ''  # light swatches keep a rule so they read on the cream page
+    return (f'<li class="pk-sw"{" data-size=" + chr(34) + size + chr(34) if size else ""}{edge} style="--c:{hx};--on:{on}">'
+            f'<button type="button" class="pk-sw-chip" data-copy="{hx}" aria-label="Copy {name} {hx}">'
+            f'<span class="hint" data-copy-label>Copy hex</span><b>{name}</b><small>{use}</small></button>'
+            f'<div class="pk-sw-codes">{rows}</div></li>')
+
+_PK_LOGOS = [("lockup", "Logo", "The mark and wordmark together. Use this by default."),
+             ("mark", "Mark", "For small or square spaces: avatars, app icons, favicons."),
+             ("wordmark", "Wordmark", "For tight horizontal spaces where the mark won't read.")]
+_PK_WAYS = [("navy", "Navy", "var(--cream)", "var(--navy)"), ("blue", "Blue", "#fff", "var(--navy)"), ("white", "White", "var(--navy)", "var(--cream)")]  # never a black version
+def _pk_tile(logo, way, label, ground, fg):
+    f = f"assets/press/avoca-{logo}-{way}"
+    dl = "".join(f'<a class="pk-chip pk-dl" href="{f}.{x}" download aria-label="Download {label.lower()} {x.upper()}">{x.upper()}{_PK_DL_ICON}</a>' for x in ("png", "svg", "eps"))
+    return (f'<li class="pk-tile" style="--g:{ground};--fg:{fg}"><div class="pk-tile-art"><img src="{f}.svg" alt="Avoca {logo} in {label.lower()}" loading="lazy" /></div>'
+            f'<div class="pk-tile-meta"><div class="pk-tile-dl">{dl}'
+            f'<a class="pk-chip pk-all" href="assets/press/sets/avoca-{logo}-{way}.zip" download aria-label="Download all {label.lower()} files">{_PK_DL_ICON}<span>Download all</span></a></div></div></li>')
+# shaded versions: the mark's outer petals fade toward navy (Figma: avoca-logo/shaded/*); three colourways each
+_PK_LOGOS = [_PK_LOGOS[0], ("lockup-shaded", "Shaded logo", "The mark's outer petals fade to navy. For hero moments and large sizes."),
+             _PK_LOGOS[1], ("mark-shaded", "Shaded mark", "The shaded mark on its own."), _PK_LOGOS[2]]
+_PK_WAYS_SHADED = _PK_WAYS
+_pk_logos = "".join(
+    f'<div class="pk-logo-row" data-logo="{k}" aria-label="{t}" role="group">'
+    f'<ul class="pk-tiles" data-n="3">{"".join(_pk_tile(k, w, l, g, f) for w, l, g, f in (_PK_WAYS_SHADED if k.endswith("shaded") else _PK_WAYS))}</ul></div>' for k, t, d in _PK_LOGOS)
+
+# the Phosphor icons the site actually uses: product icons (CP_PICON), industry icons and section icons (snapshot in data/press-icons.json)
+import json as _pkj
+_PK_ICON_GROUPS = [("Products", [{"name": n, "svg": re.sub(r"^<svg[^>]*>|</svg>$", "", v)} for n, v in CP_PICON.items()])]
+_pki = _pkj.load(open("data/press-icons.json"))
+_PK_ICON_GROUPS += [("Industries", _pki["industries"]), ("Across the site", _pki["site"])]
+def _pk_icon_li(it):
+    code = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor">{it["svg"]}</svg>'
+    return (f'<li><svg viewBox="0 0 256 256" aria-hidden="true" fill="currentColor">{it["svg"]}</svg><span>{_h.escape(it["name"])}</span>'
+            f'<button type="button" class="pk-ico-copy" data-copy="{_h.escape(code)}" aria-label="Copy {_h.escape(it["name"])} SVG code">{_PK_COPY_ICON}<em data-copy-label>Copy SVG</em></button></li>')
+# the animated (Lottie) icons the site uses: hover a tile to play it; the corner link downloads the Lottie JSON
+_PK_LOTTIE = [("arrow-right", "Arrow", '<path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/>'), ("play", "Play", '<path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/>')]
+def _pk_lt_li(k, n, path):
+    return (f'<li data-lt-host><svg viewBox="0 0 256 256" aria-hidden="true" fill="currentColor" data-lt="{k}">{path}</svg><span>{n}</span>'
+            f'<a class="pk-ico-copy is-dl" href="assets/lottie/{k}.json" download="avoca-{k}.json" aria-label="Download {n.lower()} Lottie JSON">{_PK_DL_ICON}<em>JSON</em></a></li>')
+_pk_lottie = f'<div class="pk-icon-group"><p class="pk-eyebrow">Animated <span>{len(_PK_LOTTIE)}</span></p><ul class="pk-icons">{"".join(_pk_lt_li(*t) for t in _PK_LOTTIE)}</ul></div>'
+_pk_icons = _pk_lottie + "".join(
+    f'<div class="pk-icon-group"><p class="pk-eyebrow">{g} <span>{len(items)}</span></p><ul class="pk-icons">{"".join(_pk_icon_li(it) for it in items)}</ul></div>'
+    for g, items in _PK_ICON_GROUPS)
+
+_PK_ABOUT = ("Avoca builds AI for home service businesses. Our founders, Tyson and Apurva, grew up answering phones for their moms' "
+             "businesses and learned early that a missed call is a lost job. Avoca helps service pros win every job and grow on their own terms.")
+_pk_btn = lambda label, href, tone="navy", extra="": f'<a class="btn" data-variant="shift" data-tone="{tone}" data-size="md" href="{href}"{extra}><span class="btn-label">{label}</span></a>'
+
+pkhead = head.replace("</head>", '  <link rel="stylesheet" href="buttons.css?v={V}" />\n  <link rel="stylesheet" href="press-kit.css?v={V}" />\n</head>')
+
+# the full press kit download: every logo file, plus colors, type and the about text as plain text
+def _pk_build_zip():
+    import zipfile, glob, os
+    cols = "\n\n".join(f"{n}\n  HEX  {hx}\n  RGB  {', '.join(map(str, _pk_rgb(hx)))}\n  CMYK {_pk_cmyk(hx)}\n  {use}" for n, hx, _on, use, _s in _PK_COLORS)
+    fonts = ("Special Gothic Condensed One: headlines, always uppercase\n  https://fonts.google.com/specimen/Special+Gothic+Condensed+One\n\n"
+             "Instrument Sans: body in Medium 500, subheads in SemiBold 600. Never Regular.\n  https://fonts.google.com/specimen/Instrument+Sans\n\n"
+             "Special Gothic Expanded One: big numbers and stats\n  https://fonts.google.com/specimen/Special+Gothic+Expanded+One\n\n"
+             "Icons: Phosphor Icons, https://phosphoricons.com\n")
+    with zipfile.ZipFile("assets/press/avoca-press-kit.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(glob.glob("assets/press/avoca-*.*")):
+            ext = f.rsplit(".", 1)[-1]
+            if ext in ("png", "svg", "eps"): z.write(f, f"avoca-press-kit/logos/{ext}/" + os.path.basename(f))
+        z.writestr("avoca-press-kit/colors.txt", cols + "\n")
+        z.writestr("avoca-press-kit/typography.txt", fonts)
+        for g, items in _PK_ICON_GROUPS:  # the icons, as plain SVG files
+            for it in items:
+                slug = re.sub(r"[^a-z0-9]+", "-", it["name"].lower()).strip("-")
+                z.writestr(f"avoca-press-kit/icons/{re.sub(r'[^a-z]+', '-', g.lower()).strip('-')}/{slug}.svg",
+                           f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="#0D204F">{it["svg"]}</svg>\n')
+        for k, _n, _p in _PK_LOTTIE: z.write(f"assets/lottie/{k}.json", f"avoca-press-kit/icons/animated/{k}.json")
+        z.writestr("avoca-press-kit/about.txt", _PK_ABOUT + "\n\nWebsite: https://www.avoca.ai\n")
+_pk_build_zip()
+# no banner or navbar on the press kit
+presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class="cms pk-nonav">\n' + f"""
+  <main class="pk-page">
+    <section class="pk-hero" aria-labelledby="pkTitle">
+      <div class="pk-wrap pk-hero-in">
+        <div class="pk-hero-copy"><h1 class="pk-title" id="pkTitle">Press Kit</h1>
+        <p class="pk-lede">Logos, colors and type for writing about Avoca.</p>
+        <div class="pk-ctas">{_pk_btn("Download Full Press Kit", "assets/press/avoca-press-kit.zip", "blue", " download")}</div></div>
+        <nav class="pk-toc" aria-label="Press kit sections"><a href="#logo"><span>Logo</span><svg class="pk-toc-ar" viewBox="0 0 256 256" aria-hidden="true" data-lt="arrow-right"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a><a href="#color"><span>Color</span><svg class="pk-toc-ar" viewBox="0 0 256 256" aria-hidden="true" data-lt="arrow-right"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a><a href="#type"><span>Typography</span><svg class="pk-toc-ar" viewBox="0 0 256 256" aria-hidden="true" data-lt="arrow-right"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a><a href="#icons"><span>Icons</span><svg class="pk-toc-ar" viewBox="0 0 256 256" aria-hidden="true" data-lt="arrow-right"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a><a href="#company"><span>Company</span><svg class="pk-toc-ar" viewBox="0 0 256 256" aria-hidden="true" data-lt="arrow-right"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></nav>
+      </div>
+    </section>
+
+    <section class="pk-sec" id="logo" aria-labelledby="pkLogo">
+      <div class="pk-wrap">
+        <div class="pk-head"><div><span class="pk-num">01</span><h2 class="pk-h2" id="pkLogo">Logo</h2></div><p>Every logo comes in three colors as PNG, SVG and EPS.</p></div>
+        {_pk_logos}
+        <div class="pk-rules">
+          <div class="pk-rule-card"><h3 class="pk-h3">Clear space</h3><p>Keep a margin as tall as the wordmark around the logo, free of text and other marks.</p>
+            <div class="pk-space"><div class="pk-space-box"><i class="t">x</i><i class="b">x</i><i class="l">x</i><i class="r">x</i><img src="assets/press/avoca-lockup-navy.svg" alt="" /></div></div></div>
+          <div class="pk-rule-card"><h3 class="pk-h3">Keep it intact</h3><p>Use the files as they are.</p>
+            <ul class="pk-donts">
+              <li class="x-stretch"><div class="art"><img src="assets/press/avoca-lockup-navy.svg" alt="" /></div><span class="cap">Don't stretch it</span></li>
+              <li class="x-recolor"><div class="art"><img src="assets/press/avoca-lockup-navy.svg" alt="" /></div><span class="cap">Don't recolor it</span></li>
+              <li class="x-rotate"><div class="art"><img src="assets/press/avoca-lockup-navy.svg" alt="" /></div><span class="cap">Don't rotate it</span></li>
+              <li class="x-busy"><div class="art"><img src="assets/press/avoca-lockup-navy.svg" alt="" /></div><span class="cap">Don't place it on busy grounds</span></li>
+            </ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pk-sec" id="color" aria-labelledby="pkColor">
+      <div class="pk-wrap">
+        <div class="pk-head"><div><span class="pk-num">02</span><h2 class="pk-h2" id="pkColor">Color</h2></div><p>Avoca Blue and navy lead, parchment grounds the page, orange is the rare accent. Click any value to copy it.</p></div>
+        <ul class="pk-swatches">{"".join(_pk_swatch(*c) for c in _PK_COLORS)}</ul>
+        <div class="pk-ratio" role="img" aria-label="Rough balance: mostly parchment and white, then navy, then blue, a sliver of orange">
+          <i style="--c:#EFE8DC;--w:38"></i><i style="--c:#FFFFFF;--w:16"></i><i style="--c:#0D204F;--w:24"></i><i style="--c:#0072CE;--w:10"></i><i style="--c:#7FBCF0;--w:4"></i><i style="--c:#0B4A9E;--w:4"></i><i style="--c:#F35920;--w:4"></i>
+        </div>
+        <ul class="pk-ratio-key"><li style="--c:#EFE8DC">Parchment</li><li style="--c:#FFFFFF">White</li><li style="--c:#0D204F">Navy</li><li style="--c:#0072CE">Blues</li><li style="--c:#F35920">Orange, 3 to 5%</li></ul>
+      </div>
+    </section>
+
+    <section class="pk-sec" id="type" data-ground="dark" aria-labelledby="pkType">
+      <div class="pk-wrap">
+        <div class="pk-head"><div><span class="pk-num">03</span><h2 class="pk-h2" id="pkType">Typography</h2></div><p>A condensed display face for headlines, Instrument Sans for everything you read. All three are free on Google Fonts.</p></div>
+        <div class="pk-type">
+          <div class="pk-face"><div class="pk-face-art" style="font-family:var(--font-display)">AA</div><div class="pk-face-meta"><b>Special Gothic Condensed One</b><p>Headlines, always uppercase.</p><a class="pk-chip" href="https://fonts.google.com/specimen/Special+Gothic+Condensed+One" target="_blank" rel="noopener">{_PK_DL_ICON}Get the font</a></div></div>
+          <div class="pk-face"><div class="pk-face-art" style="font-family:var(--font-sans);font-weight:500">Aa</div><div class="pk-face-meta"><b>Instrument Sans</b><p>Body in Medium 500, subheads in SemiBold 600. Never Regular.</p><a class="pk-chip" href="https://fonts.google.com/specimen/Instrument+Sans" target="_blank" rel="noopener">{_PK_DL_ICON}Get the font</a></div></div>
+          <div class="pk-face"><div class="pk-face-art" style="font-family:var(--font-num)">01</div><div class="pk-face-meta"><b>Special Gothic Expanded One</b><p>Big numbers and stats.</p><a class="pk-chip" href="https://fonts.google.com/specimen/Special+Gothic+Expanded+One" target="_blank" rel="noopener">{_PK_DL_ICON}Get the font</a></div></div>
+        </div>
+        <div class="pk-specimen"><p class="d">Win every job</p><p class="s"><b>Instrument Sans SemiBold for subheads.</b> Instrument Sans Medium for body copy, set in navy on parchment.</p></div>
+      </div>
+    </section>
+
+    <section class="pk-sec" id="icons" aria-labelledby="pkIcons">
+      <div class="pk-wrap">
+        <div class="pk-head"><div><span class="pk-num">04</span><h2 class="pk-h2" id="pkIcons">Icons</h2></div><p>Every icon is from Phosphor. These are the ones we use across products, industries and the site.</p></div>
+        {_pk_icons}
+        {_pk_btn("Download Phosphor Icons", "https://phosphoricons.com/assets/phosphor-icons.zip", "navy")}
+      </div>
+    </section>
+
+    <section class="pk-sec" id="company" aria-labelledby="pkCompany">
+      <div class="pk-wrap">
+        <div class="pk-head"><div><span class="pk-num">05</span><h2 class="pk-h2" id="pkCompany">Company</h2></div><p>Who we are, what we believe and how to reach us.</p></div>
+        <div class="pk-co">
+          <div class="pk-co-card pk-co-about"><p class="pk-eyebrow">About</p><blockquote>{_PK_ABOUT}</blockquote><button type="button" class="pk-chip" data-copy="{_PK_ABOUT}">{_PK_COPY_ICON}<span data-copy-label>Copy text</span></button></div>
+          <div class="pk-co-card pk-co-mission"><p class="pk-eyebrow">Mission</p><p class="pk-co-big">{_e(_cr["hero"]["title_top"][0])} {_e(_cr["hero"]["title_bottom"][0])}.</p><p>{_e(_cr["hero"]["lede"])}</p></div>
+          <div class="pk-co-card pk-co-values"><p class="pk-eyebrow">Values</p><ol>{"".join(f'<li><b>{_e(v["name"])}</b><p>{_e(v["text"])}</p></li>' for v in _cr["values"]["items"])}</ol></div>
+          <div class="pk-co-card pk-co-contact"><p class="pk-eyebrow">Contact</p><dl>
+            <dt>Phone</dt><dd><a href="tel:+19292053914">(929) 205-3914</a></dd>
+            <dt>Email</dt><dd><a href="mailto:all@avoca.ai">all@avoca.ai</a></dd>
+            <dt>Address</dt><dd>55 5th Ave, Floor 17<br>New York, NY 10003</dd>
+            <dt>Website</dt><dd><a href="https://www.avoca.ai">avoca.ai</a></dd></dl></div>
+          <div class="pk-co-card pk-co-investors"><p class="pk-eyebrow">Investors</p><p class="pk-co-lede">{_e(_cr["backers"]["body"])}</p><ul>{"".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy"></li>' for l in _cr["backers"]["logos"])}</ul></div>
+        </div>
+      </div>
+    </section>
+  </main>
+{footer}
+  <script src="btn.js?v=1"></script>
+  <script src="nav.js?v=1794969011"></script>
+  <script src="press-kit.js?v={{V}}"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
+  <script src="lottie-icons.js?v={{V}}"></script>
+  <script src="footer-mark.js?v=7"></script>
+  <script src="mobile.js?v=36"></script>
+</body>
+</html>
+"""
+open("press-kit.html", "w").write(presskit.replace("{V}", V))
+print("built press-kit.html")
