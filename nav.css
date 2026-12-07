@@ -517,3 +517,16 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
 #np-solutions .np-sol-col + .np-sol-col .np-sol-h { margin-right: -130px; background: var(--blue); color: #fff; }
 #np-solutions .np-avo { padding-top: 26px; } /* title on the same line as the bars */
 #np-solutions .np-sol-col:first-child .np-sol-h { background: var(--ombre-3, #0b4a9e); color: #fff; } /* deep blue, then brand blue, then the navy Avo panel */
+
+/* titles are navy type with a thick colour underline (deep blue, brand blue, navy) instead of solid bars; the Avo panel
+   is a raised parchment card (hard offset shadow, no blur) with the drawing in navy */
+#np-solutions .np-sol-h, #np-solutions .np-sol-col:first-child .np-sol-h, #np-solutions .np-sol-col + .np-sol-col .np-sol-h { background: none; color: var(--navy); border-bottom: 4px solid var(--ombre-3, #0b4a9e); }
+#np-solutions .np-sol-col + .np-sol-col .np-sol-h { border-bottom-color: var(--blue); }
+#np-solutions .np-avo { background: var(--cream); color: var(--navy); box-shadow: 8px 8px 0 color-mix(in srgb, var(--navy) 14%, transparent); }
+#np-solutions .np-avo-h { margin: 0 -44px; padding: 0 44px 22px; border-bottom: 4px solid var(--navy); }
+#np-solutions .np-avo-sub { margin-top: 18px; color: color-mix(in srgb, var(--navy) 78%, transparent); }
+#np-solutions .np-avo-art { color: var(--navy); }
+#np-solutions .np-avo-art .np-avo-lbl text { fill: color-mix(in srgb, var(--navy) 78%, transparent); }
+#np-solutions .np-avo-art .lyr-rec > path:first-child { fill: #fff; fill-opacity: .7; stroke: var(--navy); stroke-opacity: .3; }
+#np-solutions .np-avo-art .bar { stroke: var(--navy); }
+#np-solutions .np-avo-art .avo-face { stroke: var(--navy); stroke-opacity: .2; }
