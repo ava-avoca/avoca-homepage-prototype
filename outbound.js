@@ -1,0 +1,217 @@
+// Outbound Messaging: ROI count-up and the 775-square field (760 lit by the AI call, the rest replied to the text).
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const once = (el, fn) => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.disconnect(); fn(); } }), { rootMargin: "0px 0px -25% 0px" });
+    io.observe(el);
+  };
+
+  // count-up: "44,457" and "760" run up from zero once, keeping their formatting
+  document.querySelectorAll(".ob-roi [data-count]").forEach((el) => {
+    const end = +el.dataset.count.replace(/,/g, "");
+    if (!end || reduce) return;
+    const fmt = (n) => Math.round(n).toLocaleString("en-US");
+    el.textContent = fmt(0);
+    once(el, () => {
+      const t0 = performance.now(), dur = 1600;
+      const tick = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+  });
+
+  // square field: one square per booking; the AI-call ones fill blue in a sweep, the text replies are orange
+  const f = document.getElementById("obField");
+  if (f) {
+    const of = +f.dataset.of, total = +f.dataset.total;
+    f.innerHTML = "<i></i>".repeat(total);
+    const sq = [...f.children];
+    const txt = new Set(Array.from({ length: total - of }, (_, k) => Math.round(((k + 0.5) * total) / (total - of)) % total)); // spread evenly
+    const paint = (i) => sq[i].classList.add(txt.has(i) ? "txt" : "on");
+    if (reduce) sq.forEach((_, i) => paint(i));
+    else once(f, () => { let i = 0; const step = () => { for (let n = 0; n < 18 && i < total; n++) paint(i++); if (i < total) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+  }
+})();
+
+// story films: "Watch the story" swaps the muted background loop for the same film with sound and controls
+document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("click", () => {
+  const box = b.parentElement.querySelector(".ob-st-yt"), f = box && box.querySelector("iframe");
+  if (!f) return;
+  f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+  f.removeAttribute("tabindex"); box.classList.add("is-live"); b.remove(); f.focus();
+}));
+
+// ---- Four plays: each phone plays its sequence while in view, the step rail lights up with it, then it loops
+(() => {
+  const box = document.querySelector(".obp-one:not(.obp-feat)");
+  if (!box) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const WAIT = { biz: 1500, me: 1100, gap: 1100, post: 1850, call: 1000, book: 4200 };
+  const items = [...box.querySelectorAll(".obp-it")], sets = [...box.querySelectorAll(".obp-set")];
+  let cur = 0, timers = [], live = false;
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const lineMs = (e) => 900 + e.querySelectorAll(".obp-b").length * 1500 + 300;
+  const waitOf = (e) => { const tp = e.dataset.t; return tp === "post" ? WAIT.post : tp === "book" ? WAIT.book : tp === "call" ? lineMs(e)
+    : e.classList.contains("obp-g") ? WAIT.gap : e.classList.contains("obp-me") ? WAIT.me : WAIT.biz; };
+  const evsOf = (n) => [...sets[n].querySelectorAll("[data-e]")].sort((a, b) => a.dataset.e - b.dataset.e);
+  const mark = (n, s) => [...sets[n].querySelectorAll(".obp-steps li"), ...items[n].querySelectorAll(".obp-steps li")].forEach((li, k) => { li.classList.toggle("on", k <= s); li.classList.toggle("cur", k === s); });
+  const clear = () => { timers.forEach((t) => { clearTimeout(t); clearInterval(t); }); timers = [];
+    sets.forEach((st, n) => { st.classList.remove("fade", "ph-in", "on"); st.querySelectorAll("[data-e]").forEach((e) => e.classList.remove("in", "out")); st.querySelectorAll(".obp-call .obp-b").forEach((b) => b.classList.remove("on")); mark(n, -1); });
+    items.forEach((it) => it.classList.remove("on")); };
+  // FLIP: bubbles already in the thread glide up to make room instead of jumping
+  const glide = (e) => {
+    const sibs = [...e.parentElement.children].filter((c) => c !== e && c.offsetParent && getComputedStyle(c).position !== "absolute");
+    const y0 = sibs.map((c) => c.getBoundingClientRect().top);
+    e.classList.add("in");
+    sibs.forEach((c, k) => { const d = y0[k] - c.getBoundingClientRect().top;
+      if (Math.abs(d) > .5) c.animate([{ transform: `translateY(${d}px)` }, { transform: "none" }], { duration: 720, easing: "cubic-bezier(.22, 1, .36, 1)" }); });
+  };
+  const show = (n, e) => {
+    glide(e); mark(n, +e.dataset.s);
+    if (e.dataset.t !== "call") return;
+    const lines = e.querySelectorAll(".obp-b"), tick = e.querySelector(".obp-call-id span"), t0 = parseInt(tick.dataset.t0 ??= tick.textContent.split(":")[1], 10) || 0;
+    let sec = t0; tick.textContent = `0:${String(sec).padStart(2, "0")}`;
+    const clock = setInterval(() => { sec++; tick.textContent = `0:${String(sec).padStart(2, "0")}`; }, 1000); timers.push(clock);
+    later(() => clearInterval(clock), lineMs(e) + 500);
+    lines.forEach((l, k) => later(() => { const sibs = [...l.parentElement.children].filter((c) => c !== l && c.offsetParent); const y0 = sibs.map((c) => c.getBoundingClientRect().top); l.classList.add("on"); sibs.forEach((c, j) => { const d = y0[j] - c.getBoundingClientRect().top; if (Math.abs(d) > .5) c.animate([{ transform: `translateY(${d}px)` }, { transform: "none" }], { duration: 720, easing: "cubic-bezier(.22, 1, .36, 1)" }); }); }, 900 + k * 1500));
+  };
+  const play = (n) => {
+    clear(); cur = n; const st = sets[n], it = items[n], evs = evsOf(n);
+    const total = 500 + evs.reduce((a, e) => a + waitOf(e), 0) + 600;
+    st.classList.add("on"); it.style.setProperty("--dur", `${total + 500}ms`); void it.offsetWidth; it.classList.add("on");
+    let t = 500;
+    evs.forEach((e) => {
+      later(() => show(n, e), t);
+      if (e.dataset.t === "post") later(() => { e.classList.add("out"); st.classList.add("ph-in"); }, t + 1600);
+      t += waitOf(e);
+    });
+    later(() => st.classList.add("fade"), t + 600);
+    later(() => { if (live) play((n + 1) % sets.length); }, t + 1100);
+  };
+  items.forEach((it, n) => it.querySelector(".obp-tab").addEventListener("click", () => { live = true; play(n); }));
+  if (reduce) { // end state of the first play, no auto-advance; tabs still switch
+    const still = (n) => { clear(); sets[n].classList.add("on", "ph-in"); items[n].classList.add("on"); sets[n].querySelectorAll("[data-e]").forEach((e) => e.classList.add("in", "out")); sets[n].querySelectorAll(".obp-call .obp-b").forEach((b) => b.classList.add("on")); mark(n, 99); };
+    items.forEach((it, n) => it.querySelector(".obp-tab").addEventListener("click", (ev) => { ev.stopImmediatePropagation(); still(n); }, true));
+    still(0); return;
+  }
+  sets[0].classList.add("on"); items[0].classList.add("on");
+  new IntersectionObserver(([en]) => {
+    if (en.isIntersecting && !live) { live = true; play(cur); }
+    else if (!en.isIntersecting && live) { live = false; const c = cur; clear(); sets[c].classList.add("on"); items[c].classList.add("on"); }
+  }, { threshold: 0.35 }).observe(box);
+})();
+
+// ---- hero film: size the campaign animation to the frame (it reads w/h/s once at load, so reload on resize)
+(() => {
+  const f = document.querySelector(".ob-film-anim");
+  if (!f) return;
+  const box = f.parentElement;
+  let last = "";
+  const set = () => {
+    const w = Math.round(box.clientWidth), h = Math.round(box.clientHeight);
+    if (!w || !h) return;
+    const s = Math.min(0.69 * h / 560, 0.48 * w / 864).toFixed(3); // legible: ~0.71 at 1440x900: between the old .62 (text too small) and .80 (modals too big)
+    // data-ext: the animation runs this much taller than the frame (clipped by it), so content meant to touch the
+    // bottom edge still does while the parallax holds it high on load
+    const ext = +(f.dataset.ext || 0), hh = Math.round(h * (1 + ext)); f.style.height = hh + "px";
+    const q = `${f.dataset.src}?bg=0&w=${w}&h=${hh}&s=${s}&vh=${h}`; // vh: the visible frame height (h runs taller by data-ext) // source card widths (the ?cw= full-width option was too wide)
+    if (q !== last) { last = q; f.src = q; }
+  };
+  let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(set, 200); }).observe(box);
+  set();
+})();
+
+// ---- hero film parallax: the campaign animation starts high in the frame and settles to centre as the frame scrolls to mid-screen.
+// Eased: the card chases its scroll target with a soft lerp, so it glides instead of tracking the wheel 1:1.
+(() => {
+  const f = document.querySelector(".ob-film-anim");
+  if (!f || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = f.parentElement;
+  const target = () => {
+    const r = box.getBoundingClientRect(), vh = innerHeight;
+    const d = r.top + r.height / 2 - vh / 2;              // frame centre below screen centre
+    const p = Math.min(1, Math.max(0, 1 - d / (vh * .35))); // 0 at page load, 1 once the frame is centred
+    const e = p * p * (3 - 2 * p);                          // smoothstep: soft start and soft landing
+    return -(1 - e) * r.height * .11;
+  };
+  let y = target(), raf = 0;
+  const step = () => {
+    const t = target(); y += (t - y) * .08;
+    if (Math.abs(t - y) < .1) y = t;
+    f.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+    raf = y === t ? 0 : requestAnimationFrame(step);
+  };
+  const on = () => { if (!raf) raf = requestAnimationFrame(step); };
+  addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
+  f.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+})();
+
+// ---- Product pages: the features accordion. Each feature holds the stage for a set time (its section animation, a
+// skeleton for now), its progress bar fills, then the next one opens; a click jumps to that feature.
+(() => {
+  const box = document.querySelector(".obp-feat");
+  if (!box) return;
+  const HOLD = 8500; // the storyboard's section animations run 8-10 s
+  const items = [...box.querySelectorAll(".obp-it")], sets = [...box.querySelectorAll(".obp-set")];
+  // demo modules (assets/demo/*): the stage is an iframe in ?stage mode; each play runs for its own length,
+  // the frame reports which step it is on, and the AI CSR's calls can be heard with the sound button
+  const fr = box.querySelector(".obp-stage iframe"), post = (m) => fr && fr.contentWindow && fr.contentWindow.postMessage(m, "*");
+  const hold = (n) => (+items[n].dataset.dur || 0) * 1000 || HOLD;
+  const snd = box.querySelector(".obp-snd"), au = snd ? new Audio() : null;
+  let cur = 0, timer = 0, live = false, sound = false, began = 0;
+  const steps = (n, k) => items[n].querySelectorAll(".obp-steps li").forEach((li) => { const s = +li.dataset.s; li.classList.toggle("on", li.classList.contains("obp-gap") ? s <= k : s <= k); li.classList.toggle("cur", !li.classList.contains("obp-gap") && s === k); });
+  const voice = (n) => {
+    if (!au) return;
+    const it = items[n];
+    if (!sound || !live || !it.dataset.audio) { au.pause(); return; }
+    const at = (performance.now() - began) / 1000 - (+it.dataset.off || 0);
+    if (!au.src.endsWith(it.dataset.audio)) au.src = it.dataset.audio;
+    au.currentTime = Math.max(0, at); setTimeout(() => au.play().catch(() => {}), Math.max(0, -at * 1000));
+  };
+  const show = (n) => { items.forEach((it, k) => it.classList.toggle("on", k === n)); sets.forEach((st, k) => st.classList.toggle("on", k === n)); };
+  const play = (n) => {
+    clearTimeout(timer); cur = n; items.forEach((it) => it.classList.remove("on"));
+    items.forEach((it, k) => k !== n && steps(k, -1));
+    items[n].style.setProperty("--dur", `${hold(n)}ms`); void items[n].offsetWidth; show(n);
+    began = performance.now(); post({ demo: "play", n }); voice(n);
+    timer = setTimeout(() => { if (live) play((n + 1) % items.length); }, hold(n));
+  };
+  const rest = (n) => { show(n); post({ demo: "show", n }); steps(n, 99); if (au) au.pause(); };
+  addEventListener("message", (e) => { if (!fr || e.source !== fr.contentWindow) return; const d = e.data || {};
+    if (d.demo === "step" && live) steps(d.n, d.k);
+    if (d.demo === "ready") live ? post({ demo: "play", n: cur, lt: (performance.now() - began) / 1000 }) : post({ demo: "show", n: cur }); });
+  if (snd) snd.addEventListener("click", () => { sound = !sound; snd.setAttribute("aria-pressed", sound); snd.querySelector("span").textContent = sound ? "Sound on" : "Play with sound";
+    if (sound && live) play(cur); else voice(cur); });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { rest(0); items.forEach((it, n) => it.querySelector(".obp-tab").addEventListener("click", () => rest(n))); return; }
+  items.forEach((it, n) => it.querySelector(".obp-tab").addEventListener("click", () => { live = true; play(n); }));
+  show(0); steps(0, 99);
+  new IntersectionObserver(([en]) => {
+    if (en.isIntersecting && !live) { live = true; play(cur); }
+    else if (!en.isIntersecting && live) { live = false; clearTimeout(timer); rest(cur); }
+  }, { threshold: 0.35 }).observe(box);
+})();
+
+// ---- How it works: the drawings play on hover (CSS). Touch screens have no hover, so each card plays once it is
+// mostly on screen and rests again when it leaves.
+(() => {
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const cards = document.querySelectorAll(".ob-why .hw-card");
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-play", e.intersectionRatio >= .55)), { threshold: [0, .55] });
+  cards.forEach((c) => io.observe(c));
+})();
+
+// ---- Product pages: one sky behind the nav, the headline and the product film. The film's looping sky video moves to a layer that
+// starts at the top of the page and ends where the film ends; the hero text sits on it (body.has-sky styles it in outbound.css).
+(() => {
+  const frame = document.querySelector(".ob-film-frame");
+  const vid = frame && frame.querySelector(".ob-film-bg");
+  if (!frame || !vid) return;
+  const sky = document.createElement("div"); sky.className = "pr-sky"; sky.setAttribute("aria-hidden", "true");
+  sky.appendChild(vid); document.body.insertBefore(sky, document.body.firstChild);
+  document.body.classList.add("has-sky");
+  const fit = () => { sky.style.height = (frame.getBoundingClientRect().bottom + window.scrollY) + "px"; };
+  fit(); addEventListener("resize", fit); addEventListener("load", fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
+  // the navy nav bar steps aside while the page is at the top, so the sky reaches the very top; it comes back once you scroll
+  const top = () => document.body.classList.toggle("at-top", window.scrollY < 8);
+  top(); addEventListener("scroll", top, { passive: true });
+})();

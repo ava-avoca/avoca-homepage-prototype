@@ -1,5 +1,5 @@
 /* press-kit.html: anything with data-copy copies its value to the clipboard and says so for a moment.
-   Logo tiles with data-copy-src fetch the SVG file and copy its markup. */
+   Logo tiles with data-copy-src fetch the SVG file and copy its markup; data-copy-png copies the PNG as an image. */
 (() => {
   const flash = (el, label) => {
     const t = el.querySelector("[data-copy-label]") || el;
@@ -16,7 +16,20 @@
       document.body.appendChild(a); a.select(); const ok = document.execCommand("copy"); a.remove(); return ok;
     }
   };
+  // copy a PNG as an image (pastes straight into Slides, Figma, Docs); falls back to downloading it
+  const copyPng = async (el) => {
+    try {
+      const blob = fetch(el.dataset.copyPng).then((r) => r.blob());
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      return flash(el, "Copied");
+    } catch (err) {
+      const a = document.createElement("a"); a.href = el.dataset.copyPng; a.download = ""; a.click();
+      flash(el, "Saved");
+    }
+  };
   document.addEventListener("click", async (e) => {
+    const png = e.target.closest("[data-copy-png]");
+    if (png) { e.preventDefault(); return copyPng(png); }
     const el = e.target.closest("[data-copy], [data-copy-src]");
     if (!el) return;
     e.preventDefault();

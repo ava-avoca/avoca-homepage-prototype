@@ -28,7 +28,7 @@
         <p class="mf-m in" style="--t:2">Perfect, see you then.</p>
         <p class="mf-m out" style="--t:3">You’re booked ✓</p>
       </div>`,
-    "Answer Every Call": `<div class="sk-call"><span class="sk-av">AA</span><span class="sk-who"><b>Alejandro A.</b><span>Mobile call</span></span><span class="sk-btn">${PHONE}</span></div>
+    "Answer Every Call": `<div class="sk-call"><span class="sk-av"><img src="assets/p-alejandro.jpg" alt=""></span><span class="sk-who"><b>Alejandro A.</b><span>Mobile call</span></span><span class="sk-btn">${PHONE}</span></div>
       <div class="sk-card sk-ticket"><div class="sk-row"><b>AC repair</b><em class="sk-up">Booked</em></div><span class="sk-k">Tomorrow 8–10 AM · $640</span></div>`,
     "Fill the Board": `<div class="fb">${Array.from({ length: 20 }, (_, k) => { const o = [1,4,6,9,11,13,16,18].indexOf(k); return `<i class="${o >= 0 ? "open" : ""}" style="--o:${o}"></i>`; }).join("")}</div>`,
     "Take the Wheel": `<div class="sk-row"><span class="sk-k">Revenue booked · this month</span><em class="sk-up">+31%</em></div><b class="sk-big">$1.24M</b>

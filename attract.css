@@ -1,0 +1,901 @@
+/* Attract launch page, ported from avoca-next PR #30986 (closed, dark beams variant). Source: apps/website/src/styles/attract.css */
+:root {
+  /* avoca-next website tokens the Attract page reads (copied from the live site's token sheet) */
+  --white: hsl(0 0% 100%);
+  --space-xs: 0.25rem; --space-sm: 0.5rem; --space-md: 1rem; --space-lg: 1.5rem; --space-xl: 2rem; --space-2xl: 3rem; --space-3xl: 4rem; --space-4xl: 6rem;
+  --color-black: #000000; --color-brand: #0072ce; --color-brand-deep: #0f3a6e; --color-brand-light: #5b93d4; --color-text: #0d1421;
+  --color-surface-strong: #dbe7f7; --color-parchment: #f5f2ed; --color-error: #ef4444;
+  --duration-fast: 120ms; --duration-slow: 350ms; --duration-slower: 500ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1); --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --radius-base: 8px; --radius-lg: 12px;
+  --font-size-xs: clamp(0.75rem, 0.7rem + 0.2vw, 0.8125rem); --font-size-sm: clamp(0.875rem, 0.82rem + 0.25vw, 0.9375rem);
+  --font-size-base: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem); --font-size-lg: clamp(1.0625rem, 1rem + 0.4vw, 1.1875rem);
+  --font-size-7xl: clamp(3.25rem, 1.8rem + 6.5vw, 4.75rem);
+  --font-weight-medium: 500; --font-weight-regular: 500; /* Instrument Sans never below 500 on Avoca pages */
+  --leading-normal: 1.5; --leading-snug: 1.25; --tracking-snug: -0.025em;
+  --font-instrument-sans: "Instrument Sans";
+  --font-heading: "Special Gothic Condensed One", "Arial Narrow", sans-serif;
+  --font-family-mono: "SF Mono", "Roboto Mono", "Fira Code", monospace;
+}
+html, body { margin: 0; background: color-mix(in srgb, #0f3a6e 22%, #000); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Attract launch page: WebGL light beams behind a centred hero, framed by
+ * rails, then a near-full-bleed product film and a minimal footer.
+ * Proportions follow the Figma frame (Noodling, node 171:4847). */
+
+.as {
+  --as-ground: var(--color-parchment);
+  --as-navy: color-mix(in srgb, var(--color-brand-deep) 50%, var(--color-text));
+  --as-rail: color-mix(in srgb, var(--color-text) 13%, var(--as-ground));
+  --as-node: color-mix(in srgb, var(--as-navy) 55%, var(--as-ground));
+  /* Rails sit ~4% in from each edge. */
+  --as-rail-x: clamp(var(--space-md), 4vw, calc(var(--space-2xl) * 1.5));
+  /* Short enough that the top of the film shows below the fold line. */
+  --as-hero-h: max(calc(var(--space-2xl) * 13), 80svh);
+  /* Intro choreography: markers pop, lines grow out of them, then the
+   * scene and copy arrive. */
+  --as-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --as-line-delay: calc(var(--duration-slow) * 0.6);
+  --as-line-time: calc(var(--duration-slower) * 2.8);
+  --as-text-time: calc(var(--duration-slower) * 2);
+  /* Hero waterfall: each element starts one step after the last and runs
+   * one step shorter, so they all land together at --as-wf-end. */
+  --as-wf-end: calc(var(--duration-slower) * 3.2);
+  --as-wf-step: calc(var(--duration-fast) * 1.2);
+  /* Beam palette (read by AttractBeams): cream ground, soft → brand → deep. */
+  --as-beam-ground: var(--as-ground);
+  --as-beam-soft: color-mix(in srgb, var(--color-surface-strong) 70%, var(--as-ground));
+  --as-beam-mid: var(--color-brand-light);
+  --as-beam-deep: var(--color-brand);
+
+  position: relative;
+  /* clip, not hidden: hidden would make this a scroll container and stop
+   * the film stage from sticking. */
+  overflow: clip;
+  background: var(--as-ground);
+  color: var(--as-navy);
+  font-family: var(--font-instrument-sans), sans-serif;
+}
+
+/* Vertical rails down the whole page, above the scene so they always read.
+ * They grow up and down out of the markers on the hero's foot. */
+.as::before,
+.as::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--as-rail);
+  pointer-events: none;
+  transform-origin: 50% var(--as-hero-h);
+  animation: as-draw-y var(--as-line-time) var(--as-ease-out) var(--as-line-delay) both;
+}
+
+.as::before {
+  left: var(--as-rail-x);
+}
+
+.as::after {
+  right: var(--as-rail-x);
+}
+
+/* ---------- Hero ----------
+ * Full-screen light scene with the copy centred over it: headline and
+ * subtitle in the middle, signup low, brand in the top bar. Intro timing
+ * follows a launch-page rhythm: headline first, subtitle a beat later,
+ * then the light grows in behind (AttractBeams). */
+
+/* No overflow clipping here: the rule's markers straddle the hero's foot
+ * and would be cut in half. The page wrapper already clips sideways. */
+.as-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4xl);
+  height: var(--as-hero-h);
+  padding: var(--space-2xl) calc(var(--as-rail-x) + var(--space-lg));
+  background: var(--as-ground);
+}
+
+.as-hero__beams {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.as-hero__logo {
+  height: calc(var(--space-lg) * 1.25);
+  width: auto;
+  margin-bottom: var(--space-sm);
+  color: var(--as-navy);
+  --as-i: 0;
+}
+
+/* Headline group and signup group sit as one column, centred in the hero. */
+.as-hero__copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  width: min(100%, calc(var(--space-2xl) * 17));
+  text-align: center;
+}
+
+/* ".as" outranks attract.css's ".attract :is(h1, h2, h3)" reset, which
+ * turns the site's display headings off for the older Attract sections. */
+.as .as-hero__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-7xl);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--tracking-snug);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--as-navy);
+  /* A wide, soft white glow lifts the headline off the beams; stacked
+   * radii keep it from reading as a hard outline. */
+  text-shadow:
+    0 0 var(--space-lg) color-mix(in srgb, var(--white) 85%, transparent),
+    0 0 var(--space-2xl) color-mix(in srgb, var(--white) 70%, transparent),
+    0 0 var(--space-4xl) color-mix(in srgb, var(--white) 55%, transparent);
+  text-wrap: balance;
+  --as-i: 1;
+}
+
+.as-hero__lede {
+  max-width: calc(var(--space-2xl) * 13);
+  margin: 0;
+  /* 18px Instrument Sans Medium (17px on the narrowest phones). */
+  font-size: min(var(--font-size-lg), calc(var(--space-md) * 1.125));
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-snug);
+  color: color-mix(in srgb, var(--as-navy) 82%, transparent);
+  text-wrap: balance;
+  --as-i: 2;
+}
+
+.as-hero__action {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  width: min(100%, calc(var(--space-2xl) * 11));
+}
+
+/* "backwards", not "both": a fill that holds the blur keyframe after the
+ * intro would keep the form from frosting what's behind it. */
+.as-hero__logo,
+.as .as-hero__title,
+.as-hero__lede,
+.as-hero__action > * {
+  animation: as-fade-up calc(var(--as-wf-end) - var(--as-i) * var(--as-wf-step)) var(--as-ease-out)
+    calc(var(--as-i) * var(--as-wf-step)) backwards;
+}
+
+.as-hero__action > :first-child {
+  --as-i: 3;
+}
+
+.as-hero__note {
+  --as-i: 4;
+}
+
+.as-pill {
+  --as-i: 5;
+}
+
+.as-hero__note {
+  margin: 0;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.04em;
+  color: color-mix(in srgb, var(--as-navy) 55%, transparent);
+}
+
+/* Pill with a light running around its border; jumps to the film. */
+@property --as-pill-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.as-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--white) 55%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--as-navy) 12%, transparent);
+  -webkit-backdrop-filter: blur(var(--space-sm));
+  backdrop-filter: blur(var(--space-sm));
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--as-navy);
+  text-decoration: none;
+}
+
+.as-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--as-pill-angle),
+    transparent 0 72%,
+    var(--color-brand) 86%,
+    transparent 100%
+  );
+  mask:
+    linear-gradient(var(--color-black) 0 0) content-box,
+    linear-gradient(var(--color-black) 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  animation: as-pill-spin calc(var(--duration-slower) * 6) linear infinite;
+  pointer-events: none;
+}
+
+.as-pill:hover {
+  background: color-mix(in srgb, var(--white) 80%, transparent);
+}
+
+.as-pill:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@keyframes as-pill-spin {
+  to {
+    --as-pill-angle: 360deg;
+  }
+}
+
+@keyframes as-fade-up {
+  from {
+    opacity: 0;
+    translate: 0 var(--space-lg);
+    filter: blur(var(--space-xs));
+  }
+}
+
+/* Glass button: clear frosted pane with navy text, a white rim, top
+ * highlight and two diagonal sheens (adapted from the reference glass
+ * button). On hover, brand blue glows up through the glass. */
+.as-hero__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid color-mix(in srgb, var(--white) 70%, transparent);
+  border-radius: var(--radius-base);
+  background-color: color-mix(in srgb, var(--white) 55%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--white) 90%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--as-navy) 8%, transparent),
+    0 0 calc(var(--space-sm) + 1px) color-mix(in srgb, var(--as-navy) 12%, transparent),
+    0 3px var(--space-sm) color-mix(in srgb, var(--as-navy) 10%, transparent);
+  -webkit-backdrop-filter: blur(var(--space-sm)) saturate(1.4);
+  backdrop-filter: blur(var(--space-sm)) saturate(1.4);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-normal);
+  color: var(--as-navy);
+  text-decoration: none;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color var(--duration-slow) var(--ease-standard),
+    box-shadow var(--duration-slow) var(--ease-standard),
+    color var(--duration-slow) var(--ease-standard);
+}
+
+.as-hero__cta::before,
+.as-hero__cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.as-hero__cta::before {
+  background: linear-gradient(
+    to bottom right,
+    color-mix(in srgb, var(--white) 60%, transparent),
+    transparent 50%
+  );
+  opacity: 0.7;
+}
+
+.as-hero__cta::after {
+  background: linear-gradient(
+    to top left,
+    color-mix(in srgb, var(--white) 30%, transparent),
+    transparent 50%
+  );
+  opacity: 0.5;
+}
+
+.as-hero__cta:hover {
+  background-color: color-mix(in srgb, var(--color-brand) 92%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--white) 45%, transparent),
+    0 0 var(--space-lg) color-mix(in srgb, var(--color-brand) 40%, transparent),
+    0 3px var(--space-sm) color-mix(in srgb, var(--as-navy) 15%, transparent);
+  color: var(--white);
+}
+
+.as-hero__cta:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* Early-access form: a frosted pane holding the email field and the glass
+ * button. */
+.as-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: min(100%, calc(var(--space-2xl) * 8.5));
+  padding: var(--space-xs);
+  border: 1px solid color-mix(in srgb, var(--as-navy) 12%, transparent);
+  border-radius: calc(var(--radius-base) + var(--space-xs));
+  background: color-mix(in srgb, var(--white) 82%, transparent);
+  box-shadow: 0 1px calc(var(--space-xs) / 2) color-mix(in srgb, var(--as-navy) 6%, transparent);
+  -webkit-backdrop-filter: blur(var(--space-2xl)) saturate(1.5) brightness(1.06);
+  backdrop-filter: blur(var(--space-2xl)) saturate(1.5) brightness(1.06);
+}
+
+.as-form:focus-within {
+  border-color: color-mix(in srgb, var(--color-brand) 45%, var(--white));
+}
+
+.as-form__input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-sm) var(--space-md);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  /* Exactly 16px: readable, and keeps iOS from zooming on focus. */
+  font-size: min(var(--font-size-base), var(--space-md));
+  color: var(--as-navy);
+  outline: none;
+}
+
+.as-form__input::placeholder {
+  color: color-mix(in srgb, var(--as-navy) 50%, transparent);
+}
+
+.as-form .as-hero__cta {
+  flex-shrink: 0;
+  align-self: stretch;
+  padding-inline: var(--space-md);
+  cursor: pointer;
+}
+
+.as-form__error {
+  position: absolute;
+  top: calc(100% + var(--space-sm));
+  right: 0;
+  left: 0;
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-error);
+}
+
+/* backdrop-filter is written after its -webkit- twin throughout: the CSS
+ * build merges the pair when the value uses var() and keeps the last one. */
+
+/* Signup step 2 + confirmation: the same frosted pane, opened up into a
+ * small card. */
+.as-signup {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-md);
+  width: min(100%, calc(var(--space-2xl) * 10));
+  padding: var(--space-lg);
+  border: 1px solid color-mix(in srgb, var(--white) 70%, transparent);
+  border-radius: calc(var(--radius-base) + var(--space-sm));
+  background: color-mix(in srgb, var(--white) 72%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--white) 95%, transparent),
+    0 var(--space-sm) var(--space-xl) color-mix(in srgb, var(--as-navy) 12%, transparent);
+  -webkit-backdrop-filter: blur(var(--space-xl)) saturate(1.6) brightness(1.04);
+  backdrop-filter: blur(var(--space-xl)) saturate(1.6) brightness(1.04);
+  text-align: center;
+  color: var(--as-navy);
+}
+
+.as-signup__title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+}
+
+.as-signup__note {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: var(--leading-normal);
+  color: color-mix(in srgb, var(--as-navy) 70%, transparent);
+}
+
+.as-signup__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.as-signup__field {
+  min-width: 0;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid color-mix(in srgb, var(--as-navy) 12%, transparent);
+  border-radius: var(--radius-base);
+  background: color-mix(in srgb, var(--white) 70%, transparent);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  color: var(--as-navy);
+  outline: none;
+}
+
+.as-signup__field:focus {
+  border-color: color-mix(in srgb, var(--color-brand) 55%, transparent);
+}
+
+.as-signup__field::placeholder,
+.as-signup__field:invalid {
+  color: color-mix(in srgb, var(--as-navy) 50%, transparent);
+}
+
+.as-signup__submit {
+  justify-content: center;
+}
+
+.as-signup__error {
+  position: static;
+}
+
+.as-signup__error:empty {
+  display: none;
+}
+
+/* Honeypot: off-screen for people, still filled by naive bots. */
+.as-signup__trap {
+  position: absolute;
+  left: -100vw;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.as-hero__cta:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+/* Horizontal rule along the hero's foot, with a node where it crosses
+ * each rail. */
+.as-rule {
+  --as-rule-ink: var(--as-rail);
+
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+}
+
+/* Each half grows out of its marker, outward and toward the centre, so
+ * the two meet in the middle. */
+.as-rule::before,
+.as-rule::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 1px;
+  background: var(--as-rule-ink);
+  animation: as-draw-x var(--as-line-time) var(--as-ease-out) var(--as-line-delay) both;
+}
+
+.as-rule::before {
+  left: 0;
+  transform-origin: var(--as-rail-x) 0;
+}
+
+.as-rule::after {
+  right: 0;
+  transform-origin: calc(100% - var(--as-rail-x)) 0;
+}
+
+.as-rule__node {
+  position: absolute;
+  top: 50%;
+  width: calc(var(--space-md) * 1.25);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background:
+    linear-gradient(var(--as-node), var(--as-node)) center / calc(var(--space-sm) * 0.75)
+    calc(var(--space-sm) * 0.75) no-repeat,
+    var(--as-ground);
+  animation: as-node-in var(--duration-slow) var(--ease-spring) var(--duration-fast) both;
+}
+
+/* One soft ring off each marker as the lines leave it. */
+.as-rule__node::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--as-node);
+  opacity: 0;
+  animation: as-node-ping calc(var(--duration-slower) * 2) var(--as-ease-out) var(--as-line-delay)
+    both;
+}
+
+.as-rule__node:first-child {
+  left: var(--as-rail-x);
+}
+
+.as-rule__node:last-child {
+  left: calc(100% - var(--as-rail-x));
+}
+
+/* ---------- Product film ----------
+ * A scroll track: the stage sticks for the track's extra height. The film
+ * starts inset inside the rails at 16:9 and grows to fill the viewport as
+ * --as-film-p (set by AttractFilm) runs 0 → 1. */
+
+.as-film {
+  --as-film-p: 0;
+  /* Same gap above the film and inside each rail. */
+  --as-film-gap: var(--space-xl);
+  --as-film-inset: calc(var(--as-rail-x) + var(--as-film-gap));
+  --as-film-h0: calc((100vw - var(--as-film-inset) * 2) * 9 / 16);
+  /* Height once fully grown: the viewport on desktop. */
+  --as-film-h1: 100svh;
+
+  position: relative;
+  /* Above the rails (1) and the hero's rule and markers (2): the film
+   * always covers the frame lines as it grows. */
+  z-index: 3;
+  height: 150svh;
+}
+
+.as-film__play {
+  display: none;
+}
+
+.as-film__stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: center;
+  height: 100svh;
+}
+
+.as-film__player {
+  display: block;
+  width: calc(100% - var(--as-film-inset) * 2 * (1 - var(--as-film-p)));
+  height: calc(var(--as-film-h0) + (var(--as-film-h1) - var(--as-film-h0)) * var(--as-film-p));
+  margin-top: calc(var(--as-film-gap) * (1 - var(--as-film-p)));
+  object-fit: cover;
+  background: var(--color-brand-deep);
+  opacity: 0;
+  translate: 0 var(--space-2xl);
+  transition:
+    opacity calc(var(--duration-slower) * 2) var(--ease-standard),
+    translate calc(var(--duration-slower) * 2) var(--ease-standard);
+}
+
+/* AttractFilm sets data-ready once the hero intro has played (or the
+ * visitor scrolls first). */
+.as-film[data-ready] .as-film__player {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ---------- Intro: rails draw in, then the rule, then its nodes ---------- */
+
+@keyframes as-draw-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes as-draw-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes as-node-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes as-node-ping {
+  from {
+    opacity: 0.8;
+    scale: 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 2.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .as::before,
+  .as::after,
+  .as-rule::before,
+  .as-rule::after,
+  .as-rule__node,
+  .as-rule__node::after,
+  .as-hero__logo,
+  .as .as-hero__title,
+  .as-hero__lede,
+  .as-hero__action > *,
+  .as-pill::before {
+    animation: none;
+  }
+
+  .as-film__player {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+/* ---------- Minimal footer ---------- */
+
+.as-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin: 0 var(--as-rail-x);
+  padding: var(--space-lg) var(--space-lg) var(--space-xl);
+  border-top: 1px solid var(--as-rail);
+  font-size: var(--font-size-sm);
+  color: color-mix(in srgb, var(--as-navy) 65%, transparent);
+}
+
+.as-footer__links {
+  display: flex;
+  gap: var(--space-md);
+}
+
+.as-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.as-footer a:hover {
+  color: var(--as-navy);
+}
+
+/* ---------- Small screens: copy on top, glass beneath ---------- */
+
+@media (max-width: 768px) {
+  .as {
+    /* Smaller slats on a phone, so more than two fit across. */
+    --as-beam-zoom: 1.6;
+  }
+
+  .as-hero {
+    gap: var(--space-3xl);
+    padding-inline: calc(var(--as-rail-x) + var(--space-md));
+  }
+
+  /* Two lines on a phone: sized to the viewport so "SEE THE CUSTOMERS"
+   * just fits between the rails. */
+  .as .as-hero__title {
+    font-size: min(var(--font-size-7xl), 11.5vw);
+    text-wrap: wrap;
+  }
+
+  /* A tighter frame around the film, and it grows to the full width at
+   * 16:9 rather than filling a portrait screen, so phones see the same
+   * framing as desktop. */
+  .as-film {
+    --as-film-gap: var(--space-sm);
+    --as-film-h1: calc(100svw * 9 / 16);
+    /* The film finishes growing as its top reaches the viewport's, so
+     * there's nothing to hold it for: no sticky track, just the film. */
+    height: auto;
+  }
+
+  .as-film__stage {
+    position: relative;
+    height: auto;
+  }
+
+  /* Phones may refuse autoplay (low power, data saver): a play button sits
+   * centred on the film whenever it's paused. */
+  .as-film__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: calc(var(--space-2xl) * 1.25);
+    height: calc(var(--space-2xl) * 1.25);
+    margin-top: calc(var(--as-film-gap) * (1 - var(--as-film-p)) / 2);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: 0 var(--space-xs) var(--space-lg)
+      color-mix(in srgb, var(--color-black) 30%, transparent);
+    color: var(--color-black);
+    cursor: pointer;
+    translate: -50% -50%;
+  }
+
+  .as-film__play[hidden] {
+    display: none;
+  }
+
+  .as-film__play svg {
+    width: 45%;
+    height: 45%;
+    margin-left: 8%;
+    fill: currentColor;
+  }
+
+  .as-hero__copy {
+    gap: var(--space-md);
+  }
+
+  .as-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .as-form__input {
+    text-align: center;
+  }
+
+  .as-form .as-hero__cta {
+    justify-content: center;
+  }
+
+  .as-signup__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .as-footer {
+    flex-direction: column;
+    padding-inline: 0;
+  }
+}
+
+/* ---------- Night variant: the beams page in dark mode ----------
+ * Same beams and layout on a deep navy ground. Most text and chrome reads
+ * --as-navy, so flipping it to near-white carries the copy over. */
+
+.as[data-variant="night"] {
+  color-scheme: dark;
+  --as-ground: color-mix(in srgb, var(--color-brand-deep) 22%, var(--color-black));
+  --as-navy: color-mix(in srgb, var(--white) 94%, var(--as-ground));
+  --as-rail: color-mix(in srgb, var(--white) 14%, var(--as-ground));
+  --as-node: color-mix(in srgb, var(--white) 55%, var(--as-ground));
+  /* In the dark the brightest light is the palest blue. */
+  --as-beam-soft: color-mix(in srgb, var(--color-brand-deep) 70%, var(--as-ground));
+  --as-beam-mid: var(--color-brand);
+  --as-beam-deep: color-mix(in srgb, var(--color-brand-light) 75%, var(--white));
+}
+
+.as[data-variant="night"] .as-hero__title {
+  text-shadow:
+    0 0 var(--space-lg) color-mix(in srgb, var(--as-ground) 80%, transparent),
+    0 0 var(--space-2xl) color-mix(in srgb, var(--as-ground) 60%, transparent);
+}
+
+.as[data-variant="night"] .as-hero__lede {
+  color: color-mix(in srgb, var(--white) 72%, transparent);
+}
+
+.as[data-variant="night"] .as-form,
+.as[data-variant="night"] .as-signup {
+  border-color: color-mix(in srgb, var(--white) 16%, transparent);
+  background: color-mix(in srgb, var(--as-ground) 55%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--white) 14%, transparent),
+    0 var(--space-xs) var(--space-lg) color-mix(in srgb, var(--color-black) 40%, transparent);
+}
+
+.as[data-variant="night"] .as-form__input::placeholder,
+.as[data-variant="night"] .as-signup__field::placeholder {
+  color: color-mix(in srgb, var(--white) 50%, transparent);
+}
+
+.as[data-variant="night"] .as-signup__field {
+  border-color: color-mix(in srgb, var(--white) 16%, transparent);
+  background: color-mix(in srgb, var(--color-black) 30%, transparent);
+}
+
+.as[data-variant="night"] .as-hero__cta {
+  border-color: color-mix(in srgb, var(--white) 22%, transparent);
+  background-color: color-mix(in srgb, var(--white) 10%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--white) 20%, transparent),
+    0 3px var(--space-sm) color-mix(in srgb, var(--color-black) 30%, transparent);
+}
+
+.as[data-variant="night"] .as-hero__cta:hover {
+  background-color: color-mix(in srgb, var(--color-brand) 92%, transparent);
+  color: var(--white);
+}
+
+.as[data-variant="night"] .as-pill {
+  background: color-mix(in srgb, var(--white) 6%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--white) 16%, transparent);
+}
+
+.as[data-variant="night"] .as-pill:hover {
+  background: color-mix(in srgb, var(--white) 12%, transparent);
+}
+
+/* ---------- Night: a plain white CTA ----------
+ * Solid white with dark ink; no glass sheen, blur or glow. */
+
+.as[data-variant="night"] .as-hero__cta {
+  border-color: var(--white);
+  background-color: var(--white);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: var(--color-black);
+}
+
+.as[data-variant="night"] .as-hero__cta::before,
+.as[data-variant="night"] .as-hero__cta::after {
+  content: none;
+}
+
+.as[data-variant="night"] .as-hero__cta:hover {
+  border-color: color-mix(in srgb, var(--white) 88%, var(--color-black));
+  background-color: color-mix(in srgb, var(--white) 88%, var(--color-black));
+  box-shadow: none;
+  color: var(--color-black);
+}
+
+.as[data-variant="night"] .as-form {
+  border-color: color-mix(in srgb, var(--white) 14%, transparent);
+  box-shadow: none;
+}
+
+.as[data-variant="night"] .as-pill {
+  gap: var(--space-xs);
+  padding: calc(var(--space-xs) * 1.5) var(--space-md);
+  font-size: var(--font-size-xs);
+}
+
+.as[data-variant="night"] .as-rule__node::after {
+  content: none;
+}
+
+

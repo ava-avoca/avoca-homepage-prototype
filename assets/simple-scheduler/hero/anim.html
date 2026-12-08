@@ -1,0 +1,546 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<style>
+@font-face { font-family: InterV; src: url(Inter-var.ttf); font-weight: 100 900; }
+:root { --ink:#0d204f; --mute:#566384; --soft:#7a849e; --line:#dde0e6; --blue:#0072ce; --green:#0072ce; --amber:#f35920; }
+* { box-sizing: border-box; }
+html, body { margin:0; overflow:hidden; background:#7fbcf0; }
+body { font-family: InterV, -apple-system, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; font-feature-settings: 'cv11','ss01'; }
+#stage { position:absolute; left:0; top:0; overflow:hidden; }
+#bgc { position:absolute; left:0; top:0; }
+#grain { position:absolute; inset:0; opacity:.085; mix-blend-mode: overlay; pointer-events:none; }
+
+#glass { position:absolute; border-radius:26px; transform-origin: 50% 50%;
+  background: rgba(255,255,255,.30);
+  backdrop-filter: blur(26px) saturate(150%) brightness(1.06); -webkit-backdrop-filter: blur(26px) saturate(150%) brightness(1.06);
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: none; }
+#card { position:absolute; left:11px; top:11px; right:11px; bottom:11px; border-radius:16px; background:#fff; overflow:hidden;
+  box-shadow: none; }
+.layer { position:absolute; left:0; top:0; will-change: opacity, transform, filter; }
+
+/* Comfort Air brand */
+.bmark { width:38px; height:38px; border-radius:11px; background: #0072ce; display:flex; align-items:center; justify-content:center; flex:none; box-shadow: none; }
+.bname { font-size:20px; font-weight:600; letter-spacing:-.01em; }
+.bsub { font-size:13.5px; color: var(--mute); margin-top:1px; }
+.brand { display:flex; align-items:center; gap:13px; }
+
+/* pill */
+#L0row { position:absolute; left:0; top:0; right:0; bottom:0; display:flex; align-items:center; justify-content:space-between; padding: 0 19px 0 24px; }
+#bookbtn { font-size:17px; font-weight:600; color:#fff; background: var(--blue); border-radius:13px; padding: 0 26px; height:48px; display:flex; align-items:center;
+  box-shadow: none; }
+
+/* widget */
+#whead { position:absolute; left:0; top:0; right:0; height:66px; padding:0 28px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #dde0e6; }
+#whead .bmark { width:30px; height:30px; border-radius:9px; }
+#whead .brand { gap:11px; }
+#whead .bname { font-size:17px; }
+#whead .bname span { font-weight:400; color: var(--mute); }
+#steps { display:flex; align-items:center; gap:7px; }
+#steps i { display:block; height:10px; width:10px; border-radius:999px; background:#dde0e6; }
+#wbody { position:absolute; left:0; right:0; top:66px; }
+.pane { position:absolute; left:0; top:0; width:100%; padding: 26px 30px 28px; will-change: opacity, transform, filter; }
+.stitle { font-size:24px; font-weight:600; letter-spacing:-.015em; }
+.flabel, .slabel { font-size:14px; font-weight:500; color: var(--mute); }
+
+/* step 1 */
+#tiles { display:flex; gap:12px; margin-top:20px; }
+.svcw { flex:1; }
+.svc { position:relative; height:112px; border-radius:15px; border:1.5px solid #dde0e6; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:11px; font-size:16px; font-weight:500; }
+.svc > i { color:#566384; font-size:40px; display:block; }
+.svc .chk { position:absolute; right:9px; top:9px; width:20px; height:20px; border-radius:50%; background: var(--blue); display:flex; align-items:center; justify-content:center; opacity:0; }
+#fblock { margin-top:22px; }
+#field { margin-top:7px; height:56px; border-radius:13px; border:1.5px solid #dde0e6; background:#fff; display:flex; align-items:center; padding: 0 18px; font-size:19px; font-variant-numeric: tabular-nums; gap:11px; }
+#field .phd { color:#7a849e; } /* not .ph: Phosphor owns that class */
+#field .caret { height:23px; vertical-align:baseline; }
+.caret { display:inline-block; width:2px; height:25px; background: var(--ink); vertical-align:-5px; margin-left:1px; border-radius:1px; }
+#ffoot { display:flex; align-items:center; justify-content:space-between; margin-top:14px; }
+#fnote { display:flex; align-items:center; gap:8px; font-size:14px; color: var(--mute); }
+.pbtn { font-size:16px; font-weight:600; border-radius:12px; padding: 0 28px; height:46px; display:flex; align-items:center; color:#fff; background: var(--blue); box-shadow: none; }
+
+/* step 2 */
+#P2 .slabel { margin-top:22px; }
+#days, #slots { display:flex; gap:12px; margin-top:9px; }
+#P2 #days { margin-top:18px; }
+.day { flex:1; height:70px; padding:10px 12px; box-sizing:border-box; border-radius:14px; border:1.5px solid #dde0e6; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; }
+.day .dw { font-size:13.5px; color: var(--mute); }
+.day .dn { font-size:17px; font-weight:600; }
+.day.sel { border-color: var(--blue); background:#efe8dc; }
+.day.sel .dw { color:#0b4a9e; } .day.sel .dn { color:#0b4a9e; }
+.slot { flex:1; height:58px; border-radius:14px; border:1.5px solid #dde0e6; background:#fff; display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:500; white-space:nowrap; }
+.slot.full { background:#efe8dc; border-color:#dde0e6; color:#7a849e; }
+.slot .fl { font-size:12.5px; font-weight:500; color:#7a849e; background:#efe8dc; border-radius:999px; padding:2px 8px; margin-left:8px; }
+
+/* step 3 */
+.sumcard { margin-top:18px; border:1px solid #dde0e6; border-radius:16px; background:#f8f6f2; overflow:hidden; }
+.prow { display:flex; align-items:center; height:52px; padding: 0 20px; border-top:1px solid #efe8dc; font-size:16px; }
+.prow:first-child { border-top:0; }
+.prow .k { width:118px; color: var(--mute); font-size:14.5px; flex:none; }
+.prow .v { font-weight:500; flex:1; display:flex; align-items:center; gap:10px; }
+#cwrap { margin-top:18px; }
+#confirm { height:54px; border-radius:14px; background: var(--blue); color:#fff; font-size:17px; font-weight:600; display:flex; align-items:center; justify-content:center; box-shadow: none; }
+
+/* success */
+#succin { position:absolute; left:0; top:0; right:0; bottom:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-bottom:2px; }
+#bigchk { position:relative; width:68px; height:68px; }
+#bigchk .c { position:absolute; inset:0; border-radius:50%; background: var(--green); display:flex; align-items:center; justify-content:center; box-shadow: none; }
+#bigchk .ring { position:absolute; inset:0; border-radius:50%; border:2px solid var(--green); }
+#stt { font-size:27px; font-weight:600; letter-spacing:-.015em; margin-top:18px; }
+#sts { font-size:16px; color: var(--mute); margin-top:6px; font-variant-numeric: tabular-nums; }
+#schips { display:flex; gap:10px; margin-top:20px; }
+.chip { display:flex; align-items:center; gap:7px; font-size:14px; font-weight:500; border-radius:999px; padding: 7px 14px 7px 11px; }
+.chip.g { color:#0072ce; background:#f8f6f2; box-shadow: inset 0 0 0 1px #dde0e6; }
+.chip.n { color:#566384; background:#efe8dc; }
+
+/* recovery thread */
+#L2 { padding: 28px 32px; }
+.ptitle { font-size:18px; font-weight:600; letter-spacing:-.01em; }
+.chead { display:flex; justify-content:space-between; align-items:flex-start; }
+.drop { display:flex; align-items:center; gap:8px; font-size:13.5px; color: var(--mute); margin-top:4px; }
+.drop i { display:block; width:8px; height:8px; border-radius:50%; background: var(--amber); }
+.badge { font-size:12px; font-weight:500; color:#566384; background:#efe8dc; border-radius:999px; padding: 4px 10px; }
+.caller { display:flex; align-items:center; margin-top:20px; padding-bottom:18px; border-bottom:1px solid #efe8dc; }
+.av { width:42px; height:42px; border-radius:50%; background:#efe8dc; color:#0d204f; font-weight:600; font-size:15px; display:flex; align-items:center; justify-content:center; }
+.cname { font-size:16px; font-weight:600; }
+.csub { font-size:13px; color: var(--mute); margin-top:2px; font-variant-numeric: tabular-nums; }
+.tx { margin-top:18px; display:flex; flex-direction:column; gap:12px; }
+.msg { display:flex; gap:10px; align-items:flex-end; }
+.msg.me { flex-direction: row-reverse; }
+.mark { width:28px; height:28px; border-radius:50%; background: var(--blue); display:flex; align-items:center; justify-content:center; flex:none; }
+.msg .mark { width:26px; height:26px; }
+.mark img { width:16px; height:16px; }
+.msg .mark img { width:14px; height:14px; }
+.who { font-size:12px; color: var(--soft); margin: 0 0 4px 2px; }
+.me .who { text-align:right; margin-right:2px; }
+.b { font-size:16px; line-height:24px; padding: 11px 15px; border-radius:16px; max-width: 540px; }
+.agent .b { background:#efe8dc; border-bottom-left-radius:6px; }
+.me .b { background:#efe8dc; border-bottom-right-radius:6px; }
+#typ { position:absolute; left:32px; }
+#typ .b { display:flex; gap:5px; align-items:center; height:38px; padding: 0 16px; }
+#typ .b i { display:block; width:7px; height:7px; border-radius:50%; background:#7fbcf0; }
+.booked { margin-top:18px; display:flex; align-items:center; gap:12px; padding: 13px 16px; border-radius:14px; background:#f8f6f2; box-shadow: inset 0 0 0 1px #dde0e6; }
+.gchk { width:28px; height:28px; border-radius:50%; background: var(--green); display:flex; align-items:center; justify-content:center; flex:none; }
+.bk1 { font-size:15px; font-weight:600; }
+.bk1 span { font-weight:400; color:#566384; }
+.bk2 { margin-left:auto; font-size:13px; color:#0072ce; display:flex; align-items:center; gap:6px; font-weight:500; }
+
+#cursor { position:absolute; left:0; top:0; width:30px; height:30px; transform-origin: 4px 3px; pointer-events:none; filter: drop-shadow(0 3px 5px rgba(0,0,0,.28)); }
+
+/* scannable pass: fewer words, bigger type, nothing under 15px, weight 500+ */
+body { font-weight:500; }
+.bname { font-size:24px; }
+.bmark { width:44px; height:44px; border-radius:12px; }
+#bookbtn { font-size:20px; height:56px; padding:0 30px; }
+#whead { height:72px; } #wbody { top:72px; }
+#whead .bmark { width:34px; height:34px; } #whead .bname { font-size:20px; }
+.stitle { font-size:24px; }
+.svc { height:132px; font-size:19px; gap:13px; }
+.svc .chk { width:24px; height:24px; right:10px; top:10px; } .svc .chk i { color:#fff; font-size:15px; display:block; }
+#fblock { margin-top:24px; }
+#field { margin-top:0; height:62px; font-size:21px; }
+#ffoot { justify-content:flex-end; margin-top:18px; }
+.pbtn { font-size:19px; height:54px; padding:0 32px; }
+#P2 #days { margin-top:22px; } #slots { margin-top:14px; }
+.day { height:86px; gap:4px; padding:0 12px; } .day .dw { font-size:16px; } .day .dn { font-size:20px; }
+.slot { height:64px; font-size:19px; }
+.prow { height:62px; font-size:19px; padding:0 22px; }
+.prow .k { width:120px; font-size:17px; }
+.prow .v { gap:11px; }
+#confirm { height:62px; font-size:20px; }
+#bigchk { width:80px; height:80px; }
+#stt { font-size:30px; margin-top:20px; }
+#schips { margin-top:20px; gap:12px; }
+.chip { font-size:17px; padding:9px 16px 9px 13px; gap:8px; }
+.ptitle { font-size:22px; }
+.drop { font-size:22px; font-weight:600; color:var(--ink); gap:11px; margin-top:0; }
+.drop i { width:10px; height:10px; }
+.tx { margin-top:20px; }
+.b { font-size:20px; line-height:28px; padding:12px 18px; max-width:690px; }
+.msg .mark { width:30px; height:30px; } .msg .mark img { width:16px; height:16px; }
+#typ .b { height:52px; padding:0 20px; gap:7px; } #typ .b i { width:9px; height:9px; }
+.booked { padding:15px 18px; gap:14px; }
+.gchk { width:32px; height:32px; }
+.bk1 { font-size:18px; } .bk1 span { font-weight:500; }
+.me .b { background:#0072ce; color:#fff; }
+/* styleguide pass: solid colours from tokens.css; no gradients, glass, glows or green */
+#glass { background:#f8f6f2; backdrop-filter:none; -webkit-backdrop-filter:none; border:1px solid rgba(13,32,79,.14); box-shadow:none; }
+#card { box-shadow:none; border:1px solid rgba(13,32,79,.14); }
+#grain { display:none; }
+.shimmer { background:none !important; -webkit-background-clip:border-box; background-clip:border-box; color:#566384; }
+#cursor { filter:none; } #cursor path { fill:#0d204f; }
+
+/* pass 3: the scheduler lives on Comfort Air's website. #glass = browser frame, #card = booking modal */
+#glass { background:#fff; border-radius:18px; overflow:hidden; border:1px solid rgba(13,32,79,.16); }
+#bbar { position:absolute; left:0; top:0; right:0; height:46px; background:#f8f6f2; border-bottom:1px solid #dde0e6; display:flex; align-items:center; padding:0 18px; gap:8px; }
+#bbar .bd { width:12px; height:12px; border-radius:50%; background:#dde0e6; }
+#bbar .url { margin-left:18px; height:30px; padding:0 16px; border-radius:8px; background:#fff; border:1px solid #dde0e6; display:flex; align-items:center; gap:8px; font-size:15px; color:#566384; min-width:340px; }
+#vp { position:absolute; left:0; right:0; top:46px; bottom:0; overflow:hidden; background:#f8f6f2; }
+#site { position:absolute; inset:0; background:#fff; transform-origin:50% 30%; overflow:hidden; }
+#snav { height:78px; padding:0 40px; display:flex; align-items:center; border-bottom:1px solid #dde0e6; }
+#snav .links { display:flex; gap:30px; margin-left:52px; font-size:16px; color:#566384; }
+#snav .ph-n { margin-left:auto; font-size:16px; font-weight:600; display:flex; align-items:center; gap:8px; }
+#snav #bookbtn { margin-left:24px; height:48px; padding:0 24px; border-radius:11px; background:#0072ce; color:#fff; font-size:17px; font-weight:600; display:flex; align-items:center; }
+#shero { display:grid; grid-template-columns: 1fr 430px; gap:48px; padding:52px 40px 0; }
+#shero .eb { font-size:15px; font-weight:600; color:#0072ce; }
+#shero h1 { margin:12px 0 0; font-size:46px; line-height:1.08; font-weight:600; letter-spacing:-.02em; max-width:500px; }
+#shero .sub { margin-top:16px; font-size:19px; color:#566384; }
+#shero .cta { margin-top:28px; display:flex; gap:12px; }
+#shero .ob { height:50px; padding:0 22px; border-radius:11px; border:1.5px solid #0d204f; display:flex; align-items:center; gap:9px; font-size:17px; font-weight:600; }
+#shero .img { height:262px; border-radius:16px; background:#efe8dc url(hero-tech.jpg) 40% 55% / cover no-repeat; filter: saturate(.88) contrast(1.04); }  /* Unsplash: Joel Muniz */
+#srev { padding:44px 40px 0; }
+#srev .rvh { font-size:24px; font-weight:600; }
+#srev .rvs { margin-top:18px; display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; }
+#srev .rv { height:150px; padding:22px; box-sizing:border-box; border-radius:14px; background:#f8f6f2; border:1px solid #dde0e6; display:flex; flex-direction:column; gap:12px; }
+#srev .rv i { width:96px; height:14px; border-radius:7px; background:#c9cdd6; }
+#srev .rv b { height:12px; border-radius:6px; background:#dde0e6; }
+#stiles { display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; padding:40px 40px 0; }
+.st { height:96px; border-radius:14px; background:#f8f6f2; border:1px solid #dde0e6; display:flex; align-items:center; gap:14px; padding:0 20px; font-size:17px; font-weight:600; }
+.st i { font-size:28px; color:#0072ce; display:block; }
+#dim { position:absolute; inset:0; background:#0d204f; opacity:0; pointer-events:none; }
+#card { left:0; top:0; right:auto; bottom:auto; border-radius:18px; border:1px solid rgba(13,32,79,.16); transform-origin:50% 50%; will-change: transform, opacity; }
+</style></head>
+<body>
+<div id="stage">
+  <canvas id="bgc"></canvas>
+  <div id="glass">
+    <div id="bbar"><i class="bd"></i><i class="bd"></i><i class="bd"></i><div class="url"><i class="ph-bold ph-lock-simple" style="font-size:15px;display:block"></i>comfortairaustin.com</div></div>
+    <div id="vp">
+    <!-- Comfort Air homepage -->
+    <div id="site">
+      <div id="snav">
+        <div class="brand"><div class="bmark"><i class="ph-bold ph-wind" style="font-size:26px;color:#fff;display:block"></i></div><div class="bname">Comfort Air</div></div>
+        <div class="links"><span>Services</span><span>Plans</span><span>Reviews</span><span>About</span></div>
+        <div class="ph-n"><i class="ph-bold ph-phone" style="font-size:18px;color:#0072ce;display:block"></i>(512) 555-0140</div>
+        <div id="bookbtn">Book online</div>
+      </div>
+      <div id="shero">
+        <div>
+          <div class="eb">Austin, TX</div>
+          <h1>Heating &amp; cooling you can count on</h1>
+          <div class="sub">Same-day repairs and tune-ups.</div>
+          <div class="cta"><div class="ob"><i class="ph-bold ph-phone" style="font-size:19px;display:block"></i>Call us</div></div>
+        </div>
+        <div class="img"></div>
+      </div>
+      <div id="stiles">
+        <div class="st"><i class="ph ph-snowflake"></i>AC repair</div>
+        <div class="st"><i class="ph ph-flame"></i>Heating</div>
+        <div class="st"><i class="ph ph-wrench"></i>Tune-ups</div>
+        <div class="st"><i class="ph ph-wind"></i>Air quality</div>
+      </div>
+      <div id="srev"><div class="rvh">What Austin says</div>
+        <div class="rvs"><div class="rv"><i></i><b style="width:92%"></b><b style="width:74%"></b></div><div class="rv"><i></i><b style="width:86%"></b><b style="width:60%"></b></div><div class="rv"><i></i><b style="width:90%"></b><b style="width:68%"></b></div></div></div>
+    </div>
+    <div id="dim"></div>
+    <div id="card">
+
+    <!-- scheduler widget -->
+    <div class="layer" id="LW">
+      <div id="whead">
+        <div class="brand"><div class="bmark"><i class="ph-bold ph-wind" style="font-size:20px;color:#fff;display:block"></i></div>
+          <div class="bname">Comfort Air</div></div>
+        <div id="steps"><i></i><i></i><i></i></div>
+      </div>
+      <div id="wbody">
+
+        <!-- step 1 -->
+        <div class="pane" id="P1">
+          <div class="stitle" id="t1">What do you need?</div>
+          <div id="tiles">
+            <div class="svcw"><div class="svc" id="sv0"><i class="ph ph-snowflake"></i>AC repair<div class="chk"><i class="ph-bold ph-check"></i></div></div></div>
+            <div class="svcw"><div class="svc" id="sv1"><i class="ph ph-flame"></i>Heating</div></div>
+            <div class="svcw"><div class="svc" id="sv2"><i class="ph ph-drop"></i>Plumbing</div></div>
+            <div class="svcw"><div class="svc" id="sv3"><i class="ph ph-wrench"></i>Tune-up</div></div>
+          </div>
+          <div id="fblock">
+                        <div id="field"><i class="ph ph-device-mobile" style="font-size:24px;color:#7a849e;display:block"></i><span id="ftxt"></span><span class="caret" id="fcaret"></span><span class="phd" id="fph">Enter your number</span></div>
+            <div id="ffoot"><div class="pbtn" id="cont">Continue</div></div>
+          </div>
+        </div>
+
+        <!-- step 2 -->
+        <div class="pane" id="P2">
+          <div class="stitle" id="t2">Pick a time</div>
+                    <div id="days">
+            <div class="day sel"><div class="dw">Today</div><div class="dn">Dec 7</div></div>
+            <div class="day"><div class="dw">Tue</div><div class="dn">Dec 8</div></div>
+            <div class="day"><div class="dw">Wed</div><div class="dn">Dec 9</div></div>
+            <div class="day"><div class="dw">Thu</div><div class="dn">Dec 10</div></div>
+            <div class="day"><div class="dw">Fri</div><div class="dn">Dec 11</div></div>
+          </div>
+                    <div id="slots">
+            <div class="slot full" id="sl0">9–11 AM</div>
+            <div class="slot" id="sl1">11 AM–1 PM</div>
+            <div class="slot" id="sl2">2–4 PM</div>
+            <div class="slot" id="sl3">4–6 PM</div>
+          </div>
+        </div>
+
+        <!-- step 3 -->
+        <div class="pane" id="P3">
+          <div class="stitle" id="t3">Review and confirm</div>
+          <div class="sumcard">
+            <div class="prow r"><div class="k">Service</div><div class="v"><i class="ph-bold ph-snowflake" style="font-size:22px;color:#0072ce;display:block"></i>AC repair</div></div>
+            <div class="prow r"><div class="k">When</div><div class="v"><i class="ph-bold ph-clock" style="font-size:22px;color:#0072ce;display:block"></i>Today, 2–4 PM</div></div>
+            <div class="prow r"><div class="k">Where</div><div class="v"><i class="ph-bold ph-map-pin" style="font-size:22px;color:#0072ce;display:block"></i>1420 Cedar Ln</div></div>
+          </div>
+          <div id="cwrap"><div id="confirm">Confirm booking</div></div>
+        </div>
+
+        <!-- success -->
+        <div class="pane" id="P4"><div id="succin">
+          <div id="bigchk"><div class="ring" id="ring"></div><div class="c" id="cdisc"><i id="chkp1" class="ph-bold ph-check" style="font-size:40px;color:#fff;display:block"></i></div></div>
+          <div id="stt">You're booked!</div>
+                    <div id="schips">
+            <div class="chip g" id="chipst"><i class="ph-bold ph-check" style="font-size:18px;color:#0072ce;display:block"></i>Added to ServiceTitan</div>
+            <div class="chip n" id="chiptag"><i class="ph-bold ph-clock" style="font-size:18px;color:#566384;display:block"></i>Booked in 0:41</div>
+          </div>
+        </div></div>
+
+      </div>
+    </div>
+
+    <!-- drop-off recovery -->
+    <div class="layer" id="L2">
+      <div class="chead"><div class="drop"><i></i>Sam left at step 2</div></div>
+      <div class="tx">
+        <div class="msg agent" id="m1"><div class="mark"><img src="avoca-mark-white.svg"></div><div><div class="b" id="b1"></div></div></div>
+        <div class="msg me" id="m2"><div><div class="b" id="b2"></div></div></div>
+      </div>
+      <div class="msg agent" id="typ"><div class="mark"><img src="avoca-mark-white.svg"></div><div><div class="b"><i></i><i></i><i></i></div></div></div>
+      <div class="booked" id="booked"><div class="gchk"><i id="chkp" class="ph-bold ph-check" style="font-size:17px;color:#fff;display:block"></i></div>
+        <div class="bk1">Booked <span>· Tomorrow, 9–11 AM</span></div><i id="synced" hidden></i></div>
+    </div>
+
+  </div></div></div>
+  <svg id="cursor" viewBox="0 0 30 30"><path d="M5 3 L5 24.5 L10.2 19.6 L13.6 27.4 L17.4 25.8 L14.1 18.2 L21.2 18.2 Z" fill="#0d204f" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  <div id="grain"></div>
+</div>
+<script src="../../shared/gsap.min.js"></script>
+<script src="../../shared/SplitText.min.js"></script>
+<script src="../../shared/typer.js"></script>
+<script>
+const Q = new URLSearchParams(location.search);
+const W = +(Q.get('w') || 1312), H = +(Q.get('h') || 1080), T = 18;  // 18s loop: ends on the booking (the drop-off recovery step was removed)
+const BW = 1080, BH = 900; // browser frame (design px); tall, so it runs off the bottom of the frame
+const S = Q.has('s') ? +Q.get('s') : Math.min(1.3, .92 * W / BW);
+const VISF = .8;                    // share of the browser above the frame's bottom edge; the rest hangs below
+const GTOP = H - VISF * BH * S;
+const LIFT = Math.max(0, GTOP - 28) * .5;     // the whole browser rises while the modal is open so the full flow sits in view
+const dipG = t => spring(seg(t, DIP[0], DIP[1])) * (1 - io(seg(t, UNDIP[0], UNDIP[1])));
+const $ = id => document.getElementById(id);
+const NOBG = Q.get('bg') === '0'; // on the site: transparent, the page's own sky shows through
+if (NOBG) { document.documentElement.style.background = document.body.style.background = 'transparent'; }
+const stage = $('stage'); stage.style.width = W + 'px'; stage.style.height = H + 'px';
+document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
+const bgc = $('bgc'); bgc.width = W; bgc.height = H; const g = bgc.getContext('2d');
+
+// ---------- easing ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const io = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const o3 = p => 1 - Math.pow(1 - p, 3);
+const o5 = p => 1 - Math.pow(1 - p, 5);
+function bez(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const sx = t => ((ax * t + bx) * t + cx) * t, sy = t => ((ay * t + by) * t + cy) * t, dx = t => (3 * ax * t + 2 * bx) * t + cx;
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x; for (let i = 0; i < 8; i++) { const d = dx(t); if (Math.abs(d) < 1e-6) break; t -= (sx(t) - x) / d; } return sy(clamp(t)); };
+}
+const spring = bez(.45, .05, .2, 1); // softer settle than the source's snap
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const mix = (c1, c2, p) => `rgb(${Math.round(lerp(c1[0], c2[0], p))},${Math.round(lerp(c1[1], c2[1], p))},${Math.round(lerp(c1[2], c2[2], p))})`;
+
+// ---------- background: blurred sky, drifting, periodic in T ----------
+function drawBg(t) {
+  if (NOBG) { g.clearRect(0, 0, W, H); return; }
+  if (Q.get('bg') !== 'grad') { g.fillStyle = '#7fbcf0'; g.fillRect(0, 0, W, H); return; }
+  const w = 2 * Math.PI * t / T;
+  const lg = g.createLinearGradient(0, 0, 0, H);
+  lg.addColorStop(0, '#d6e1ec'); lg.addColorStop(.42, '#b2c9e1'); lg.addColorStop(.78, '#5d8dbf'); lg.addColorStop(1, '#2b5588');
+  g.fillStyle = lg; g.fillRect(0, 0, W, H);
+  const blobs = [
+    [.80 + .05 * Math.sin(w), .12 + .04 * Math.cos(w), .55, 'rgba(250,222,192,', .70],
+    [.18 + .06 * Math.sin(w + 1.7), .30 + .05 * Math.sin(2 * w), .50, 'rgba(150,196,240,', .55],
+    [.50 + .07 * Math.cos(w + .6), .50 + .03 * Math.sin(w + 2.2), .60, 'rgba(255,255,255,', .38],
+    [.12 + .05 * Math.cos(w + 2.4), .95 + .03 * Math.sin(w), .60, 'rgba(10,82,170,', .50],
+    [.92 + .04 * Math.sin(w + 3.1), .88 + .04 * Math.cos(2 * w + 1), .55, 'rgba(36,110,190,', .45],
+  ];
+  const R = Math.max(W, H);
+  for (const [x, y, r, c, a] of blobs) {
+    const rg = g.createRadialGradient(x * W, y * H, 0, x * W, y * H, r * R);
+    rg.addColorStop(0, c + a + ')'); rg.addColorStop(.55, c + (a * .45) + ')'); rg.addColorStop(1, c + '0)');
+    g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  }
+}
+// grain: 4 seeded noise tiles
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const grains = [0, 1, 2, 3].map(() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const im = x.createImageData(256, 256);
+  for (let i = 0; i < im.data.length; i += 4) { const v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } x.putImageData(im, 0, 0); return c.toDataURL(); });
+
+// ---------- content ----------
+let TYP = null;
+const PHONE = '(512) 555-0193';
+const B1 = "Hi Sam, still need your water heater visit? Tomorrow 9–11 AM?";
+const B2 = 'Yes please';
+$('b1').textContent = B1; $('b2').textContent = B2;
+const PHASE = {
+  click0: 2.0, tile: 4.2, field: 5.3, cont: 6.75, slot: 10.05, conf: 13.55 };
+
+// ---------- container size keys ----------
+const HH = 72; // widget header height
+let SZ = [];
+function buildSZ() {
+  const LW = $('LW'); LW.style.display = 'block'; LW.style.width = '818px'; LW.style.height = 'auto'; LW.style.opacity = 0;
+  ['P1', 'P2', 'P3', 'P4'].forEach(k => { $(k).style.display = 'block'; $(k).style.height = 'auto'; });
+  const bot = el => el.offsetTop + el.offsetHeight;
+  const g1a = HH + bot($('tiles')) + 26 + 22, g1b = HH + $('P1').offsetHeight + 22, g2 = HH + $('P2').offsetHeight + 22, g3 = HH + $('P3').offsetHeight + 22;
+  $('P4').style.height = $('P3').offsetHeight + 'px';
+  const L2 = $('L2'); L2.style.display = 'block'; L2.style.width = '818px'; L2.style.height = 'auto'; L2.style.opacity = 0;
+  $('typ').style.top = $('m1').offsetTop + 'px';
+  const hb = bot(document.querySelector('#L2 .chead')) + 30 + 22, ht = bot($('typ')) + 30 + 22, h1 = bot($('m1')) + 30 + 22, h2 = bot($('m2')) + 30 + 22, h3 = bot($('booked')) + 28 + 22;
+  window.__h = [g1a, g1b, g2, g3, hb, ht, h1, h2, h3];
+  const WW = 840, WR = 840;
+  // modal sizes (incl. the old 11px frame allowance; the card itself is 22px smaller). The modal is hidden outside 2.15–23.0.
+  SZ = [[0, WW, g1a, spring], [4.6, WW, g1a, spring], [5.25, WW, g1b, spring], [6.95, WW, g1b, spring],
+    [7.6, WW, g2, spring], [11.95, WW, g2, spring], [12.6, WW, g3, spring], [17.0, WW, g3, spring], [17.01, WW, g1a, spring], [18, WW, g1a, spring]];
+}
+function size(t) { for (let i = 0; i < SZ.length - 1; i++) { const [a, w0, h0, e] = SZ[i], [b, w1, h1] = SZ[i + 1]; if (t <= b) { const p = e(seg(t, a, b)); return [lerp(w0, w1, p), lerp(h0, h1, p)]; } } return [SZ[0][1], SZ[0][2]]; }
+const LS = { LW: [818, null], L2: [818, null] };
+// visibility: [inStart, inEnd, outStart, outEnd] (one or two windows)
+const VIS = { LW: [[-1, -1, 99, 99]], L2: [[99, 99, 99, 99]] };  // recovery thread (L2) no longer shown
+const PV = { P1: [[-1, -1, 7.0, 7.2]], P2: [[6.96, 7.25, 12.0, 12.2]], P3: [[11.98, 12.25, 13.8, 14.0]], P4: [[13.88, 14.2, 17.0, 17.05]] };
+function visW(t, wins) { let best = { o: 0, y: 0 }; for (const [a, b, c, d] of wins) { if (t < a || t > d) continue; const pi = a < 0 ? 1 : o3(seg(t, a, b)), po = io(seg(t, c, d)); const o = pi * (1 - po); if (o > best.o) best = { o, y: (1 - pi) * 12 - po * 8 }; } return best; }
+// modal open/close + website dip (website at rest at t=0 and t=T)
+const MOPEN = [2.15, 2.85], MCLOSE = [16.55, 16.9], DIP = [2.1, 2.9], UNDIP = [16.6, 17.4];
+
+// opacity + rise (no blur); optional soft click scale on the same element
+function ap(el, t, a, d = .35, dy = 10, pa = -1) {
+  const p = o3(seg(t, a, a + d));
+  let k = 0; if (pa >= 0) { const q = seg(t, pa, pa + .34); k = q > 0 && q < 1 ? Math.sin(q * Math.PI) : 0; }
+  el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px) scale(${1 - .045 * k})`;
+}
+// waterfall: starts staggered by st, every item lands at the same `end`, then the group holds
+function wf(els, t, a, st, end, dy = 10, pick = {}) { els.forEach((e, i) => { const s0 = a + i * st; ap(e, t, s0, end - s0, dy, pick[i] ?? -1); }); }
+function press(el, t, at) { const p = seg(t, at, at + .34); const k = p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0; el.style.transform = `scale(${1 - .07 * k})`; el.style.filter = `brightness(${1 - .14 * k})`; }
+
+// selected look: unselected -> blue
+const C_BORDER = [221, 224, 230], C_BLUE = [0, 114, 206], C_WHITE = [255, 255, 255], C_SELBG = [239, 232, 220], C_INK = [13, 32, 79], C_SELT = [0, 114, 206];
+function sel(el, p) { el.style.borderColor = mix(C_BORDER, C_BLUE, p); el.style.background = mix(C_WHITE, C_SELBG, p); el.style.color = mix(C_INK, C_SELT, p); }
+
+// cursor path
+const OFF = () => [W + 40, H * .82];
+const TP = {};
+function center(el) { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+function mv(a, b, p, arc = 40) { const e = io(p); const x = lerp(a[0], b[0], e), y = lerp(a[1], b[1], e); const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; const k = Math.sin(Math.PI * e) * arc; return [x - dy / L * k, y + dx / L * k]; }
+function cursorPos(t) {
+  const o = OFF();
+  if (!TP.conf) return o;
+  const segs = [[.2, 1.85, o, TP.btn, 30], [2.45, 4.05, TP.btn, TP.tile, 36], [4.4, 5.15, TP.tile, TP.field, 22], [6.3, 6.68, TP.field, TP.cont, 18],
+    [8.3, 9.95, TP.cont, TP.slot, 28], [12.3, 13.4, TP.slot, TP.conf, 30], [13.75, 14.7, TP.conf, o, 30]];
+  let pos = o;
+  for (const [a, b, from, to, arc] of segs) { if (t < a) break; pos = mv(from, to, seg(t, a, b), arc); }
+  return pos;
+}
+
+const dots = [...document.querySelectorAll('#steps i')];
+const dayEls = [...document.querySelectorAll('.day')], slotEls = [$('sl0'), $('sl1'), $('sl2'), $('sl3')], svcs = [$('sv0'), $('sv1'), $('sv2'), $('sv3')];
+const rows3 = [...document.querySelectorAll('#P3 .r')];
+const GREY = [221, 224, 230];
+
+window.render = function (t) {
+  t = ((t % T) + T) % T;
+  drawBg(t);
+  const gi = Math.floor(t * 12) % 4; const gr = $('grain'); gr.style.backgroundImage = `url(${grains[gi]})`;
+  // container
+  const G = $('glass');
+  G.style.width = BW + 'px'; G.style.height = BH + 'px'; G.style.left = (W - BW) / 2 + 'px'; G.style.top = (GTOP - LIFT * dipG(t)) + 'px'; G.style.transformOrigin = '50% 0'; G.style.transform = `scale(${S})`;
+  // website dips behind the modal: scale down, drop a little, solid navy dim
+  const dip = spring(seg(t, DIP[0], DIP[1])) * (1 - io(seg(t, UNDIP[0], UNDIP[1])));
+  $('site').style.transform = `translateY(${16 * dip}px) scale(${1 - .06 * dip})`; $('site').style.borderRadius = (16 * dip) + 'px'; $('site').style.boxShadow = dip > .001 ? `0 0 0 ${1.5 * dip}px #dde0e6` : 'none';
+  $('dim').style.opacity = .42 * dip; $('site').style.filter = dip > .01 ? `blur(${3 * dip}px)` : 'none'; // asked for: the site blurs a little and dims behind the modal
+  // modal: pops up (scale + rise), closes at the end
+  const [gw, gh] = size(t); const cw = gw - 22, ch = gh - 22; const CD = $('card');
+  const mo = o3(seg(t, MOPEN[0], MOPEN[1])), mc = io(seg(t, MCLOSE[0], MCLOSE[1]));
+  const vpH = 560;                      // modal centres in the upper part of the page (the rest runs below the frame)
+  CD.style.display = mo * (1 - mc) > .001 ? 'block' : 'none'; CD.style.opacity = clamp(mo * 1.6) * (1 - mc);
+  CD.style.width = cw + 'px'; CD.style.height = ch + 'px'; CD.style.left = (BW - cw) / 2 + 'px'; CD.style.top = Math.min(96, (vpH - ch) / 2) + 'px';
+  CD.style.transform = `translateY(${(1 - spring(seg(t, MOPEN[0], MOPEN[1]))) * 40 + mc * 18}px) scale(${.9 + .1 * spring(seg(t, MOPEN[0], MOPEN[1])) - .05 * mc})`;
+  for (const k of ['LW', 'L2']) {
+    const el = $(k), v = visW(t, VIS[k]); const [lw, lh0] = LS[k]; const lh = lh0 == null ? ch : lh0;
+    el.style.display = v.o > .001 ? 'block' : 'none'; el.style.opacity = v.o; el.style.width = lw + 'px'; el.style.height = lh + 'px';
+    el.style.transform = `translate(${(cw - lw) / 2}px, ${(ch - lh) / 2 + v.y}px)`;
+  }
+  for (const k of ['P1', 'P2', 'P3', 'P4']) {
+    const el = $(k), v = visW(t, PV[k]);
+    el.style.display = v.o > .001 ? 'block' : 'none'; el.style.opacity = v.o; el.style.transform = `translateY(${v.y}px)`;
+  }
+
+  // --- website Book online button (the visitor clicks it)
+  press($('bookbtn'), t, PHASE.click0);
+
+  // --- widget header: step dots
+  const s = seg(t, 6.95, 7.35) + seg(t, 11.95, 12.35) + seg(t, 13.8, 14.2);
+    dots.forEach((d, i) => { const act = clamp(1 - Math.abs(s - i)); const done = clamp(s - i + 1);
+    d.style.width = (10 + 18 * act) + 'px';
+    const base = mix(GREY, C_BLUE, done); d.style.background = base; });
+
+  // --- step 1
+  wf([$('t1'), ...svcs.map(e => e.parentNode)], t, 2.25, .08, 3.05, 10, { 1: PHASE.tile });
+  const sp = o3(seg(t, PHASE.tile + .02, PHASE.tile + .4));
+  sel(svcs[0], sp); svcs[0].querySelector('i').style.color = mix([86, 99, 132], C_BLUE, sp);
+  const ck = svcs[0].querySelector('.chk'); ck.style.opacity = sp; ck.style.transform = `scale(${.5 + .5 * sp})`;
+  wf([$('field'), $('ffoot')], t, 4.75, .12, 5.3, 10);
+  const fp = o3(seg(t, PHASE.field, PHASE.field + .35));
+  $('field').style.borderColor = mix(C_BORDER, C_BLUE, fp); $('field').style.boxShadow = `0 0 0 ${4 * fp}px rgba(0,114,206,0)`;
+  // typing: shared Typer (GSAP SplitText), smooth per-character fade + gliding caret
+  TYP = TYP || Typer($('ftxt'), PHONE, { start: 5.42, end: 6.3 });
+  const caretOn = t > PHASE.field && t < PHASE.cont;
+  const nch = TYP.at(t, { caret: caretOn, clock: t }); $('ftxt').style.display = t < PHASE.field + .05 ? 'none' : 'inline-block';
+  $('fph').style.display = (t < PHASE.field + .05) ? 'inline' : 'none';
+  $('fcaret').style.display = 'none';
+  const en = o3(seg(t, 6.3, 6.65)); $('cont').style.background = mix(C_BORDER, C_BLUE, en); $('cont').style.color = mix([122, 132, 158], [255, 255, 255], en);
+  const cp = seg(t, PHASE.cont, PHASE.cont + .34); const ckk = cp > 0 && cp < 1 ? Math.sin(cp * Math.PI) : 0; $('cont').style.transform = `scale(${1 - .07 * ckk})`;
+
+  // --- step 2
+  wf([$('t2'), ...dayEls, ...slotEls], t, 6.98, .05, 7.7, 10, { 8: PHASE.slot });
+  sel(slotEls[2], o3(seg(t, PHASE.slot + .02, PHASE.slot + .4)));
+
+  // --- step 3
+  wf([$('t3'), ...rows3, $('cwrap')], t, 11.98, .06, 12.55, 8);
+  press($('confirm'), t, PHASE.conf);
+
+  // --- success
+  const pop = o3(seg(t, 13.92, 14.25));
+  $('bigchk').style.opacity = pop; $('bigchk').style.transform = `scale(${.6 + .4 * pop})`;
+  { const k = o3(seg(t, 14.1, 14.45)); $('chkp1').style.opacity = k; $('chkp1').style.transform = `scale(${.4 + .6 * k})`; }
+  const rp = seg(t, 14.15, 14.75); $('ring').style.opacity = rp > 0 ? .55 * (1 - rp) : 0; $('ring').style.transform = `scale(${1 + .7 * o3(rp)})`;
+  wf([$('stt'), $('chipst'), $('chiptag')], t, 13.92, .1, 14.55, 10);
+
+  // --- recovery thread
+  const ty = seg(t, 16.55, 16.8) * (1 - seg(t, 17.3, 17.5)); $('typ').style.opacity = ty; $('typ').style.transform = `translateY(${(1 - seg(t, 16.55, 16.75)) * 8}px)`;
+  [...document.querySelectorAll('#typ i')].forEach((e, i) => { const ph = (Math.sin(t * 4 - i * .9) + 1) / 2; e.style.opacity = .35 + .65 * ph; e.style.transform = `translateY(${-3 * ph}px)`; });
+  ap($('m1'), t, 17.4, .32, 8); ap($('m2'), t, 19.4, .3, 8);
+  ap($('booked'), t, 20.3, .45, 18);
+  { const k = o3(seg(t, 20.45, 20.8)); $('chkp').style.opacity = k; $('chkp').style.transform = `scale(${.4 + .6 * k})`; }
+  const sy = o3(seg(t, 20.85, 21.2)); $('synced').style.opacity = sy; $('synced').style.transform = `translateX(${(1 - sy) * 8}px)`;
+
+  // --- cursor (the homeowner)
+  const C = $('cursor'); const pos = cursorPos(t);
+  const ckc = at => { const p = seg(t, at, at + .2); return p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0; };
+  const cs = 1 - .14 * Math.max(ckc(PHASE.click0), ckc(PHASE.tile), ckc(PHASE.field), ckc(PHASE.cont), ckc(PHASE.slot), ckc(PHASE.conf));
+  // only shows on its way to a click: fades in just before, fades out just after
+  const near = (cs_) => Math.max(0, ...cs_.map(c => o3(seg(t, c - .8, c - .6)) * (1 - o3(seg(t, c + .35, c + .6)))));
+  // on the website the visitor is browsing: cursor in from ~0.5 s
+  C.style.opacity = Math.max(o3(seg(t, .45, .7)) * (1 - o3(seg(t, PHASE.click0 + .35, PHASE.click0 + .6))), near([PHASE.tile, PHASE.field, PHASE.cont, PHASE.slot, PHASE.conf]));
+  C.style.transform = `translate(${pos[0] - 4}px, ${pos[1] - 3}px) scale(${cs})`;
+};
+document.fonts.ready.then(() => {
+  buildSZ();
+  for (const [k, id, tt] of [['btn', 'bookbtn', 1.9], ['tile', 'sv0', 4.0], ['field', 'field', 6.0], ['cont', 'cont', 6.0], ['slot', 'sl2', 9.0], ['conf', 'confirm', 13.4]]) { window.render(tt); TP[k] = center($(id)); }
+  window.render(+(Q.get('t') || 0)); window.__ready = true;
+});
+// Plays the loop when opened in a browser; ?t=<seconds> shows one frame; the renderer (headless) drives render(t) itself.
+if (!navigator.webdriver && !Q.has("t")) document.fonts.ready.then(() => { const t0 = performance.now(); const tick = (now) => { window.render(((now - t0) / 1000) % T); requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+</script>
+</body></html>

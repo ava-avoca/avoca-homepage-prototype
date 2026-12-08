@@ -1,0 +1,533 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<style>
+@font-face { font-family: InterV; src: url(Inter-var.ttf); font-weight: 100 900; }
+:root { --ink:#0d204f; --mute:#566384; --soft:#7a849e; --line:#dde0e6; --blue:#0072ce; --green:#0072ce; }
+* { box-sizing: border-box; }
+html, body { margin:0; overflow:hidden; background:#7fbcf0; }
+body { font-family: InterV, -apple-system, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; font-feature-settings: 'cv11','ss01'; }
+#stage { position:absolute; left:0; top:0; overflow:hidden; }
+#bgc { position:absolute; left:0; top:0; }
+#grain { position:absolute; inset:0; opacity:.085; mix-blend-mode: overlay; pointer-events:none; }
+
+#glass { position:absolute; border-radius:26px; transform-origin: 50% 50%;
+  background: rgba(255,255,255,.30);
+  backdrop-filter: blur(26px) saturate(150%) brightness(1.06); -webkit-backdrop-filter: blur(26px) saturate(150%) brightness(1.06);
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: none; }
+#card { position:absolute; left:11px; top:11px; right:11px; bottom:11px; border-radius:16px; background:#fff; overflow:hidden;
+  box-shadow: none; }
+.layer { position:absolute; left:0; top:0; will-change: opacity, transform, filter; }
+
+.mark { width:28px; height:28px; border-radius:50%; background: var(--blue); display:flex; align-items:center; justify-content:center; flex:none; }
+.mark img { width:16px; height:16px; }
+.dot { width:8px; height:8px; border-radius:50%; background: var(--green); position:relative; }
+.dot i { position:absolute; inset:-4px; border-radius:50%; border:2px solid var(--green); }
+.ptitle { font-size:18px; font-weight:600; letter-spacing:-.01em; }
+.badge { font-size:12px; font-weight:500; color:#566384; background:#efe8dc; border-radius:999px; padding: 4px 10px; }
+
+/* launcher */
+#lrow { position:absolute; left:0; top:0; right:0; bottom:0; display:flex; align-items:center; gap:16px; padding: 0 20px 0 22px; border-radius:14px; }
+.lmark { width:50px; height:50px; border-radius:50%; background: var(--blue); display:flex; align-items:center; justify-content:center; flex:none; box-shadow: 0 0 0 5px #efe8dc; }
+.lmark img { width:27px; height:27px; }
+.lt1 { font-size:19px; font-weight:600; letter-spacing:-.01em; line-height:24px; }
+.lt2 { font-size:16px; color: var(--mute); line-height:22px; margin-top:2px; }
+.lchat { margin-left:auto; width:42px; height:42px; border-radius:50%; background:#efe8dc; display:flex; align-items:center; justify-content:center; flex:none; }
+
+/* chat window */
+#chead { position:absolute; left:0; right:0; top:0; height:72px; display:flex; align-items:center; gap:13px; padding: 0 24px; border-bottom:1px solid #efe8dc; background:#fff; }
+.hmark { width:42px; height:42px; border-radius:50%; background: var(--blue); display:flex; align-items:center; justify-content:center; flex:none; }
+.hmark img { width:23px; height:23px; }
+.hname { font-size:18px; font-weight:600; letter-spacing:-.01em; line-height:22px; }
+.hlive { display:flex; align-items:center; gap:11px; font-size:13px; color: var(--mute); margin-top:3px; line-height:16px; }
+#hmin { margin-left:auto; width:34px; height:34px; border-radius:50%; background:#efe8dc; display:flex; align-items:center; justify-content:center; }
+#chips { position:absolute; left:0; right:0; top:72px; height:54px; display:flex; align-items:center; gap:9px; padding: 0 24px; background:#fff; }
+.qc { font-size:14.5px; font-weight:500; color:#566384; background:#fff; box-shadow: inset 0 0 0 1px #dde0e6; border-radius:999px; padding: 7px 15px; }
+.qc.book { color: var(--blue); background:#f8f6f2; box-shadow: inset 0 0 0 1px #7fbcf0; }
+#mwrap { position:absolute; left:0; right:0; top:126px; bottom:78px; overflow:hidden; }
+#mlist { position:relative; padding: 14px 28px; display:flex; flex-direction:column; gap:14px; will-change: transform; }
+.msg { display:flex; flex-direction:column; align-items:flex-start; }
+.msg.me { align-items:flex-end; }
+.bl { position:relative; display:flex; gap:10px; align-items:flex-end; }
+.bl .mark { width:28px; height:28px; }
+.b { font-size:17px; line-height:25px; padding: 12px 16px; border-radius:18px; max-width: 540px; }
+.agent .b { background:#efe8dc; border-bottom-left-radius:6px; }
+.me .b { background:#efe8dc; border-bottom-right-radius:6px; max-width: 480px; }
+.tdots { position:absolute; left:38px; bottom:0; height:44px; padding: 0 17px; border-radius:18px; border-bottom-left-radius:6px; background:#efe8dc; display:flex; align-items:center; gap:5px; }
+.tdots i { display:block; width:7px; height:7px; border-radius:50%; background:#7a849e; }
+.under { margin: 9px 0 0 38px; display:flex; gap:10px; }
+.src { display:inline-flex; align-items:center; gap:6px; font-size:13px; color: var(--mute); background:#efe8dc; border-radius:999px; padding: 5px 12px 5px 10px; }
+.slot { font-size:15.5px; font-weight:600; color: var(--blue); background:#fff; box-shadow: inset 0 0 0 1.5px #7fbcf0; border-radius:999px; padding: 8px 19px; display:inline-block; }
+.bk { margin-left:38px; width:584px; border:1px solid #dde0e6; border-radius:16px; background:#fff; overflow:hidden; }
+.bkh { display:flex; align-items:center; gap:12px; padding: 13px 18px; background:#f8f6f2; border-bottom:1px solid #dde0e6; }
+.gchk { width:28px; height:28px; border-radius:50%; background: var(--green); display:flex; align-items:center; justify-content:center; flex:none; }
+.bkt { font-size:16.5px; font-weight:600; }
+.bkf { display:flex; padding: 14px 18px 15px; }
+.bkf > div { flex:1; }
+.bkf .k { font-size:12.5px; color: var(--mute); }
+.bkf .v { font-size:16px; font-weight:600; margin-top:3px; }
+.bks { display:flex; gap:24px; padding: 12px 18px 13px; border-top:1px solid #efe8dc; background:#f8f6f2; }
+.st { display:flex; align-items:center; gap:7px; font-size:14px; font-weight:500; color:#0072ce; }
+#inp { position:absolute; left:0; right:0; bottom:0; height:78px; padding: 14px 20px 18px; background:#fff; border-top:1px solid #efe8dc; }
+#field { position:relative; height:46px; border-radius:14px; box-shadow: inset 0 0 0 1px #dde0e6; display:flex; align-items:center; padding: 0 6px 0 18px; }
+#ring { position:absolute; inset:0; border-radius:14px; box-shadow: inset 0 0 0 1.5px #7fbcf0; opacity:0; pointer-events:none; }
+#itext { flex:1; font-size:17px; line-height:24px; white-space:pre; overflow:hidden; }
+#itext .phd { color:#7a849e; } /* not .ph: Phosphor owns that class */
+.caret { display:inline-block; width:2px; height:21px; background: var(--ink); vertical-align:-5px; margin-left:1px; border-radius:1px; }
+#send2 { width:36px; height:36px; border-radius:11px; background:#dde0e6; display:flex; align-items:center; justify-content:center; flex:none; }
+
+/* results */
+#L3 { padding: 30px 32px; }
+.rhead { display:flex; justify-content:space-between; align-items:flex-start; }
+.rtitle { font-size:20px; font-weight:600; letter-spacing:-.01em; }
+.rsub { font-size:14px; color: var(--mute); margin-top:3px; }
+.tiles { display:flex; gap:12px; margin-top:22px; }
+.tile { flex:1; border:1px solid #dde0e6; border-radius:14px; padding: 15px 18px 14px; }
+.tl { font-size:13px; color: var(--mute); }
+.tv { font-size:38px; font-weight:600; letter-spacing:-.02em; margin-top:4px; font-variant-numeric: tabular-nums; }
+.chart { margin-top:20px; }
+.chd { display:flex; justify-content:space-between; font-size:14px; font-weight:500; }
+.chd span { color: var(--soft); font-weight:400; }
+.bars { position:relative; height:136px; margin-top:12px; display:flex; align-items:flex-end; justify-content:space-between; padding: 0 30px; border-bottom:1px solid #dde0e6; }
+.bar { width:96px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+.bar i { display:block; width:58px; border-radius:10px 10px 4px 4px; background: #0072ce; }
+.bar b { font-size:14px; font-weight:600; margin-bottom:6px; font-variant-numeric: tabular-nums; }
+.days { display:flex; justify-content:space-between; padding: 8px 30px 0; }
+.days span { width:96px; text-align:center; font-size:13px; color: var(--mute); }
+
+#cursor { position:absolute; left:0; top:0; width:30px; height:30px; transform-origin: 4px 3px; pointer-events:none; filter: drop-shadow(0 3px 5px rgba(0,0,0,.28)); }
+
+/* scannable pass: fewer words, bigger type, nothing under 15px, weight 500+ */
+body { font-weight:500; }
+.lmark { width:56px; height:56px; } .lmark img { width:30px; height:30px; }
+.lt1 { font-size:22px; line-height:27px; }
+.lt2 { font-size:17px; line-height:22px; }
+.lchat { width:48px; height:48px; }
+#chead { height:84px; gap:15px; }
+.hmark { width:48px; height:48px; } .hmark img { width:26px; height:26px; }
+.hname { font-size:22px; line-height:28px; }
+#hmin { width:40px; height:40px; }
+#mwrap { top:84px; bottom:90px; }
+#mlist { gap:16px; padding:18px 28px; }
+.mark, .bl .mark { width:34px; height:34px; } .mark img { width:19px; height:19px; }
+.bl { gap:12px; }
+.b { font-size:20px; line-height:28px; padding:12px 18px; }
+.tdots { left:46px; height:52px; padding:0 20px; gap:6px; }
+.tdots i { width:9px; height:9px; }
+.under { margin:12px 0 0 46px; gap:12px; }
+.slot { font-size:18px; padding:10px 22px; }
+.bk { margin-left:46px; width:fit-content; min-width:440px; }
+.bkf .v + .v::before { content:"·"; color:#7a849e; margin-right:20px; }
+.bkh { padding:15px 20px; gap:14px; }
+.gchk { width:34px; height:34px; }
+.bkt { font-size:22px; }
+.bkf { padding:16px 20px 18px; gap:20px; }
+.bkf .v { font-size:19px; margin:0; flex:none; }
+#inp { height:90px; padding:16px 20px 20px; }
+#field { height:54px; padding:0 7px 0 20px; }
+#itext { font-size:20px; line-height:28px; }
+.caret { height:25px; vertical-align:-6px; }
+#send2 { width:42px; height:42px; border-radius:12px; }
+.rtitle { font-size:24px; }
+.tl { font-size:16px; }
+.tv { font-size:46px; }
+.chd { font-size:17px; }
+.bars { height:150px; }
+.bar b { font-size:16px; }
+.days span { font-size:15px; }
+/* styleguide pass: solid colours from tokens.css; no gradients, glass, glows or green */
+#glass { background:#f8f6f2; backdrop-filter:none; -webkit-backdrop-filter:none; border:1px solid rgba(13,32,79,.14); box-shadow:none; }
+#card { box-shadow:none; border:1px solid rgba(13,32,79,.14); }
+#grain { display:none; }
+.shimmer { background:none !important; -webkit-background-clip:border-box; background-clip:border-box; color:#566384; }
+#cursor { filter:none; } #cursor path { fill:#0d204f; }
+/* slot-machine digits (as outbound) */
+.tv .odo { display:block; line-height:1.2; margin:0 -.15em -.12em; padding:0 .15em .12em;
+  -webkit-mask-image:linear-gradient(transparent 0, #000 16%, #000 86%, transparent 100%); mask-image:linear-gradient(transparent 0, #000 16%, #000 86%, transparent 100%); }
+.tv .od { display:inline-block; vertical-align:top; height:1.2em; overflow:hidden; }
+.tv .od-c { display:inline-block; vertical-align:top; }
+.tv .od-s { display:block; } .tv .od-s > span { display:block; height:1.2em; }
+/* dashboard moment: wider card, bigger tiles and bars */
+#L3 { padding:34px 38px; }
+.tiles { gap:16px; margin-top:24px; }
+.tile { padding:18px 22px 16px; }
+.tv { font-size:54px; }
+.chart { margin-top:26px; }
+.bars { height:200px; padding:0 40px; }
+.bar { width:160px; } .bar i { width:112px; }
+.days { padding:10px 40px 0; } .days span { width:160px; }
+/* the widget lives on Comfort Air's website (as the scheduler): #bro = browser frame behind the chat */
+#bro { position:absolute; background:#fff; border-radius:18px; overflow:hidden; border:1px solid rgba(13,32,79,.16); transform-origin:50% 0; }
+#bbar { position:absolute; left:0; top:0; right:0; height:46px; background:#f8f6f2; border-bottom:1px solid #dde0e6; display:flex; align-items:center; padding:0 18px; gap:8px; }
+#bbar .bd { width:12px; height:12px; border-radius:50%; background:#dde0e6; }
+#bbar .url { margin-left:18px; height:30px; padding:0 16px; border-radius:8px; background:#fff; border:1px solid #dde0e6; display:flex; align-items:center; gap:8px; font-size:15px; color:#566384; min-width:340px; }
+#vp { position:absolute; left:0; right:0; top:46px; bottom:0; overflow:hidden; background:#f8f6f2; }
+#site { position:absolute; inset:0; background:#fff; transform-origin:50% 30%; overflow:hidden; }
+#snav { height:78px; padding:0 40px; display:flex; align-items:center; border-bottom:1px solid #dde0e6; }
+#snav .brand { display:flex; align-items:center; gap:13px; }
+#snav .bmark { width:44px; height:44px; border-radius:12px; background:#0072ce; display:flex; align-items:center; justify-content:center; flex:none; }
+#snav .bname { font-size:24px; font-weight:600; letter-spacing:-.01em; }
+#snav .links { display:flex; gap:30px; margin-left:52px; font-size:16px; color:#566384; }
+#snav .ph-n { margin-left:auto; font-size:16px; font-weight:600; display:flex; align-items:center; gap:8px; }
+#snav #bookbtn { margin-left:24px; height:48px; padding:0 24px; border-radius:11px; background:#0072ce; color:#fff; font-size:17px; font-weight:600; display:flex; align-items:center; }
+#shero { display:grid; grid-template-columns: 1fr 430px; gap:48px; padding:52px 40px 0; }
+#shero .eb { font-size:15px; font-weight:600; color:#0072ce; }
+#shero h1 { margin:12px 0 0; font-size:46px; line-height:1.08; font-weight:600; letter-spacing:-.02em; max-width:500px; }
+#shero .sub { margin-top:16px; font-size:19px; color:#566384; }
+#shero .cta { margin-top:28px; display:flex; gap:12px; }
+#shero .ob { height:50px; padding:0 22px; border-radius:11px; border:1.5px solid #0d204f; display:flex; align-items:center; gap:9px; font-size:17px; font-weight:600; }
+#shero .img { height:262px; border-radius:16px; background:#efe8dc url(hero-tech.jpg) 40% 55% / cover no-repeat; filter: saturate(.88) contrast(1.04); }  /* Unsplash: Joel Muniz */
+#stiles { display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; padding:40px 40px 0; }
+#stiles .st { height:96px; border-radius:14px; background:#f8f6f2; border:1px solid #dde0e6; display:flex; align-items:center; gap:14px; padding:0 20px; font-size:17px; font-weight:600; color:var(--ink); }
+#stiles .st i { font-size:28px; color:#0072ce; display:block; }
+#srev { padding:44px 40px 0; }
+#srev .rvh { font-size:24px; font-weight:600; }
+#srev .rvs { margin-top:18px; display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; }
+#srev .rv { height:150px; padding:22px; box-sizing:border-box; border-radius:14px; background:#f8f6f2; border:1px solid #dde0e6; display:flex; flex-direction:column; gap:12px; }
+#srev .rv i { width:96px; height:14px; border-radius:7px; background:#f35920; opacity:.85; }
+#srev .rv b { height:12px; border-radius:6px; background:#dde0e6; }
+#dim { position:absolute; inset:0; background:#0d204f; opacity:0; pointer-events:none; }
+#glass { border-radius:20px; }
+/* small launcher pill: mark + one line */
+#L0 .lt1, #L0 .lchat { display:none; }
+#L0 #lrow { justify-content:center; gap:0; padding: 0 24px; }
+#L0 .lmark { display:none; }
+#L0 .lt2 { margin:0; font-size:23px; line-height:28px; font-weight:600; color:#0d204f; }
+/* launcher pill: solid blue, no frame (the frame and white card return as the chat opens) */
+#glass { background: rgba(248,246,242,calc(1 - var(--l0, 0))); border-color: rgba(13,32,79,calc(.14 * (1 - var(--l0, 0)))); }
+#card { background: color-mix(in srgb, #0072ce calc(var(--l0, 0) * 100%), #fff); border-color: rgba(13,32,79,calc(.14 * (1 - var(--l0, 0)))); }
+#L0 .lmark { background: transparent; } #L0 .lt2 { color:#fff; }
+/* the site's CTA slot is the web chat launcher (the "Call us" button only holds its place) */
+#shero #sitecta { visibility:hidden; }
+#L0 .lt2 { font-size:17px !important; line-height:22px !important; display:flex; align-items:center; gap:8px; }
+#L0 .lt2 i { font-size:19px; display:block; }
+#L0 #lrow { padding: 0 18px !important; }
+</style></head>
+<body>
+<div id="stage">
+  <canvas id="bgc"></canvas>
+  <div id="bro">
+    <div id="bbar"><i class="bd"></i><i class="bd"></i><i class="bd"></i><div class="url"><i class="ph-bold ph-lock-simple" style="font-size:15px;display:block"></i>comfortairaustin.com</div></div>
+    <div id="vp">
+      <div id="site">
+        <div id="snav">
+          <div class="brand"><div class="bmark"><i class="ph-bold ph-wind" style="font-size:26px;color:#fff;display:block"></i></div><div class="bname">Comfort Air</div></div>
+          <div class="links"><span>Services</span><span>Plans</span><span>Reviews</span><span>About</span></div>
+          <div class="ph-n"><i class="ph-bold ph-phone" style="font-size:18px;color:#0072ce;display:block"></i>(512) 555-0140</div>
+          <div id="bookbtn">Book online</div>
+        </div>
+        <div id="shero">
+          <div>
+            <div class="eb">Austin, TX</div>
+            <h1>Heating &amp; cooling you can count on</h1>
+            <div class="sub">Same-day repairs and tune-ups.</div>
+            <div class="cta"><div class="ob" id="sitecta"><i class="ph-bold ph-phone" style="font-size:19px;display:block"></i>Call us</div></div>
+          </div>
+          <div class="img"></div>
+        </div>
+        <div id="stiles">
+          <div class="st"><i class="ph ph-snowflake"></i>AC repair</div>
+          <div class="st"><i class="ph ph-flame"></i>Heating</div>
+          <div class="st"><i class="ph ph-wrench"></i>Tune-ups</div>
+          <div class="st"><i class="ph ph-wind"></i>Air quality</div>
+        </div>
+        <div id="srev"><div class="rvh">What Austin says</div>
+          <div class="rvs"><div class="rv"><i></i><b style="width:92%"></b><b style="width:74%"></b></div><div class="rv"><i></i><b style="width:86%"></b><b style="width:60%"></b></div><div class="rv"><i></i><b style="width:90%"></b><b style="width:68%"></b></div></div></div>
+      </div>
+      <div id="dim"></div>
+    </div>
+  </div>
+  <div id="glass"><div id="card">
+    <!-- launcher pill -->
+    <div class="layer" id="L0">
+      <div id="lrow">
+        <div class="lmark"><img src="avoca-mark-white.svg"></div>
+        <div><div class="lt1">Comfort Air</div><div class="lt2"><i class="ph-bold ph-chat-circle-dots"></i>Web Chat</div></div>
+        <div class="lchat"><i class="ph-bold ph-chat-teardrop-text" style="font-size:24px;color:#0072ce"></i></div>
+      </div>
+    </div>
+    <!-- chat window -->
+    <div class="layer" id="L1">
+      <div id="chead">
+        <div class="hmark"><img src="avoca-mark-white.svg"></div>
+        <div class="hname">Comfort Air</div>
+        <div id="hmin"><i class="ph-bold ph-caret-down" style="font-size:20px;color:#566384"></i></div>
+      </div>
+      <div id="mwrap"><div id="mlist">
+        <div class="msg agent" id="m0"><div class="bl"><div class="mark"><img src="avoca-mark-white.svg"></div><div class="b">Hi! How can I help?</div></div></div>
+        <div class="msg me" id="m1"><div class="b">Same-day AC repair?</div></div>
+        <div class="msg agent" id="m2"><div class="bl"><div class="mark"><img src="avoca-mark-white.svg"></div><div class="b" id="b2"></div>
+            <div class="tdots" id="d2"><i></i><i></i><i></i></div></div></div>
+        <div class="msg me" id="m3"><div class="b">Can you come today?</div></div>
+        <div class="msg agent" id="m4"><div class="bl"><div class="mark"><img src="avoca-mark-white.svg"></div><div class="b" id="b4"></div>
+            <div class="tdots" id="d4"><i></i><i></i><i></i></div></div>
+          <div class="under"><span id="slw1"><span class="slot" id="sl1">2–4 PM</span></span><span id="slw2"><span class="slot" id="sl2">4–6 PM</span></span></div></div>
+        <div class="msg agent" id="m5"><div class="bl"><div class="mark"><img src="avoca-mark-white.svg"></div><div class="b" id="b5"></div>
+            <div class="tdots" id="d5"><i></i><i></i><i></i></div></div></div>
+        <div class="msg me" id="m6"><div class="b">Sarah Kim, 512-555-0176</div></div>
+        <div class="msg agent" id="m7"><div class="bk" id="bk">
+            <div class="bkh"><div class="gchk"><i id="chkp" class="ph-bold ph-check" style="font-size:19px;color:#fff;display:block"></i></div><div class="bkt">Job booked</div></div>
+            <div class="bkf"><div class="v">AC repair</div><div class="v">Today, 2–4 PM</div><div class="v">Sarah Kim</div></div>
+          </div></div>
+      </div></div>
+      <div id="inp"><div id="field"><div id="ring"></div><div id="itext"></div>
+        <div id="send2"><i class="ph-bold ph-arrow-up" style="font-size:22px;color:#fff"></i></div></div></div>
+    </div>
+    <!-- results -->
+    <div class="layer" id="L3">
+      <div class="rhead"><div class="rtitle">November</div></div>
+      <div class="tiles">
+        <div class="tile"><div class="tl">Chats</div><div class="tv" id="s1">0</div></div>
+        <div class="tile"><div class="tl">Answered</div><div class="tv" id="s2">0%</div></div>
+        <div class="tile"><div class="tl">Booked</div><div class="tv" id="s3" style="color:var(--blue)">0</div></div>
+      </div>
+      <div class="chart"><div class="chd">Booked by week</div>
+        <div class="bars" id="bars"></div>
+        <div class="days"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></div></div>
+    </div>
+  </div></div>
+  <svg id="cursor" viewBox="0 0 30 30"><path d="M5 3 L5 24.5 L10.2 19.6 L13.6 27.4 L17.4 25.8 L14.1 18.2 L21.2 18.2 Z" fill="#0d204f" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  <div id="grain"></div>
+</div>
+<script src="../../shared/gsap.min.js"></script>
+<script src="../../shared/SplitText.min.js"></script>
+<script src="../../shared/typer.js"></script>
+<script>
+const Q = new URLSearchParams(location.search);
+const W = +(Q.get('w') || 1312), H = +(Q.get('h') || 1080), T = 24, S = +(Q.get('s') || 1.3);
+const $ = id => document.getElementById(id);
+const BW = 1080, BHT = 900, VISF = .8;            // browser frame (design px), as the scheduler: runs off the bottom of the frame
+const HV = +(Q.get('vh') || H);   // visible frame height: the page runs the animation taller (data-ext) so the browser bleeds off the bottom
+const BTOP = H - VISF * BHT * S, BLEFT = (W - BW * S) / 2;
+const LIFT = Math.max(0, BTOP - 28) * .5;   // as the scheduler: the whole site rises while the chat is open so the full widget sits in view
+const DIP = [2.1, 2.9], UNDIP = [22.55, 23.25];  // the site dims + blurs while the chat is open (scheduler treatment)
+const DOCK = [[2.12, 3.0], [22.35, 23.1]];        // launcher sits bottom-middle of the site; once clicked the site fades away and the chat centres
+const NOBG = Q.get('bg') === '0'; // on the site: transparent, the page's own sky shows through
+if (NOBG) { document.documentElement.style.background = document.body.style.background = 'transparent'; }
+const stage = $('stage'); stage.style.width = W + 'px'; stage.style.height = H + 'px';
+document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
+const bgc = $('bgc'); bgc.width = W; bgc.height = H; const g = bgc.getContext('2d');
+
+// ---------- easing ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const io = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const o3 = p => 1 - Math.pow(1 - p, 3);
+const o5 = p => 1 - Math.pow(1 - p, 5);
+function bez(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const sx = t => ((ax * t + bx) * t + cx) * t, sy = t => ((ay * t + by) * t + cy) * t, dx = t => (3 * ax * t + 2 * bx) * t + cx;
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x; for (let i = 0; i < 8; i++) { const d = dx(t); if (Math.abs(d) < 1e-6) break; t -= (sx(t) - x) / d; } return sy(clamp(t)); };
+}
+const spring = bez(.45, .05, .2, 1); // softer settle than the source's snap
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+
+// ---------- background: blurred sky, drifting, periodic in T ----------
+function drawBg(t) {
+  if (NOBG) { g.clearRect(0, 0, W, H); return; }
+  if (Q.get('bg') !== 'grad') { g.fillStyle = '#7fbcf0'; g.fillRect(0, 0, W, H); return; }
+  const w = 2 * Math.PI * t / T;
+  const lg = g.createLinearGradient(0, 0, 0, H);
+  lg.addColorStop(0, '#d6e1ec'); lg.addColorStop(.42, '#b2c9e1'); lg.addColorStop(.78, '#5d8dbf'); lg.addColorStop(1, '#2b5588');
+  g.fillStyle = lg; g.fillRect(0, 0, W, H);
+  const blobs = [
+    [.80 + .05 * Math.sin(w), .12 + .04 * Math.cos(w), .55, 'rgba(250,222,192,', .70],
+    [.18 + .06 * Math.sin(w + 1.7), .30 + .05 * Math.sin(2 * w), .50, 'rgba(150,196,240,', .55],
+    [.50 + .07 * Math.cos(w + .6), .50 + .03 * Math.sin(w + 2.2), .60, 'rgba(255,255,255,', .38],
+    [.12 + .05 * Math.cos(w + 2.4), .95 + .03 * Math.sin(w), .60, 'rgba(10,82,170,', .50],
+    [.92 + .04 * Math.sin(w + 3.1), .88 + .04 * Math.cos(2 * w + 1), .55, 'rgba(36,110,190,', .45],
+  ];
+  const R = Math.max(W, H);
+  for (const [x, y, r, c, a] of blobs) {
+    const rg = g.createRadialGradient(x * W, y * H, 0, x * W, y * H, r * R);
+    rg.addColorStop(0, c + a + ')'); rg.addColorStop(.55, c + (a * .45) + ')'); rg.addColorStop(1, c + '0)');
+    g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  }
+}
+// grain: 4 seeded noise tiles
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const grains = [0, 1, 2, 3].map(() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const im = x.createImageData(256, 256);
+  for (let i = 0; i < im.data.length; i += 4) { const v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } x.putImageData(im, 0, 0); return c.toDataURL(); });
+
+// ---------- content ----------
+let TYQ = null;
+const QA = 'Same-day AC repair?';
+const A1 = "Yes! Diagnostic is $89, waived with the repair.";
+const QB = 'Can you come today?';
+const A2 = 'Two openings today:';
+const A3 = 'Great. Name and number?';
+const QC = 'Sarah Kim, 512-555-0176';
+function words(el, s) { el.innerHTML = s.split(' ').map(w => `<span>${w}</span>`).join(' '); return [...el.children]; }
+const BKV = [...document.querySelectorAll('#bk .v')], TILES = [...document.querySelectorAll('#L3 .tile')];
+const w2 = words($('b2'), A1), w4 = words($('b4'), A2), w5 = words($('b5'), A3);
+const WEEKS = [82, 96, 101, 106], BMAX = 112, BH = 172; const bars = $('bars'); const bb = WEEKS.map(v => { const d = document.createElement('div'); d.className = 'bar'; d.innerHTML = `<b>${v}</b><i></i>`; bars.appendChild(d); return d; });
+
+// timeline (seconds)
+const E = { click0: 1.75, focus: 3.65, ty1: [3.85, 5.45], send1: 5.8, ty2: [9.7, 10.45], send2: 10.6, pick: 12.72, ty3: [14.1, 14.9], send3: 15.0 };
+
+// ---------- container size keys ----------
+const CH_TOP = 84, CH_BOT = 90, AMAX = 470, PW = 238, PH = 84;   // launcher: a small pill, bottom-middle of the site
+let SZ = [];
+const LS = { L0: [158, 50], L1: [818, null], L3: [978, 538] };
+function buildSZ() {
+  const L1 = $('L1'); L1.style.display = 'block'; L1.style.width = '818px'; L1.style.height = '700px'; L1.style.opacity = 0;
+  const bot = el => el.offsetTop + el.offsetHeight;
+  const need = ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'].map(id => bot($(id)) + 14);
+  // the card sizes to what is on screen (no room held for the next message), then grows as each row lands
+  const stage = n => { const area = clamp(n, need[0], AMAX); return [area + CH_TOP + CH_BOT + 22, Math.max(0, n - AMAX)]; };
+  const st = need.map(stage);
+  const m4 = $('m4'), bl4 = m4.querySelector('.bl'); const s4b = stage(bl4.offsetTop + bl4.offsetHeight + 14); // m4 bubble, before its slot chips
+  window.__need = need; window.__st = st;
+  const L3 = $('L3'); L3.style.display = 'block'; L3.style.width = '978px'; L3.style.height = 'auto'; L3.style.opacity = 0;
+  const r3 = bot(document.querySelector('#L3 .chart')) + 30; LS.L3[1] = r3; const g3 = r3 + 22;
+  const [s0, s1, s2, s3, s4, s5, s6, s7] = st; const CW = 840;
+  SZ = [[0, PW, PH, io, 0], [2.12, PW, PH, spring, 0], [3.0, CW, s0[0], spring, 0], [5.9, CW, s0[0], spring, 0], [6.35, CW, s1[0], spring, 0], [6.95, CW, s2[0], spring, s2[1]],
+    [10.6, CW, s2[0], spring, s2[1]], [11.15, CW, s3[0], spring, s3[1]], [11.2, CW, s3[0], spring, s3[1]], [11.75, CW, s4b[0], spring, s4b[1]],
+    [12.05, CW, s4b[0], spring, s4b[1]], [12.6, CW, s4[0], spring, s4[1]], [13.05, CW, s4[0], spring, s4[1]], [13.7, CW, s5[0], spring, s5[1]],
+    [15.0, CW, s5[0], spring, s5[1]], [15.5, CW, s6[0], spring, s6[1]], [15.6, CW, s6[0], spring, s6[1]], [16.4, CW, s7[0], spring, s7[1]],
+    [18.45, CW, s7[0], spring, s7[1]], [19.15, 1000, g3, spring, s7[1]], [22.35, 1000, g3, spring, s7[1]], [23.1, PW, PH, spring, 0], [24, PW, PH, spring, 0]];
+}
+function size(t) { for (let i = 0; i < SZ.length - 1; i++) { const [a, w0, h0, e, c0] = SZ[i], [b, w1, h1, , c1] = SZ[i + 1]; if (t <= b) { const p = e(seg(t, a, b)); return [lerp(w0, w1, p), lerp(h0, h1, p), lerp(c0, c1, p)]; } } return [PW, PH, 0]; }
+// visibility: [inStart, inEnd, outStart, outEnd] (one or two windows)
+const VIS = { L0: [[-1, -1, 2.1, 2.35], [22.6, 23.0, 99, 99]], L1: [[2.28, 2.7, 18.45, 18.7]], L3: [[18.55, 18.95, 22.35, 22.6]] };
+function vis(t, k) { let best = { o: 0, y: 0, b: 0 }; for (const [a, b, c, d] of VIS[k]) { if (t < a || t > d) continue; const pi = a < 0 ? 1 : o3(seg(t, a, b)), po = io(seg(t, c, d)); const o = pi * (1 - po); if (o > best.o) best = { o, y: (1 - pi) * 12 - po * 8, b: (1 - pi) * 7 + po * 5 }; } return best; }
+
+function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+// slot-machine digits, as in the site's results block: each digit is a 0-9 reel that starts 2-5 steps short and rolls up, faded top and bottom
+const reelEase = bez(.22, 1, .36, 1), REEL = '0123456789'.repeat(2).split('').map(c => `<span>${c}</span>`).join('');
+const REELS = [['s1', '1,284'], ['s2', '95%'], ['s3', '385']].map(([id, txt]) => { const el = $(id); let k = 0; const cols = [];
+  el.setAttribute('aria-label', txt); el.innerHTML = `<span class="odo">${[...txt].map(c => /\d/.test(c) ? '<span class="od"><span class="od-s">' + REEL + '</span></span>' : '<span class="od-c">' + c + '</span>').join('')}</span>`;
+  el.querySelectorAll('.od-s').forEach((s, i) => { const d = +txt.replace(/\D/g, '')[i], to = d + 10; cols.push([s, to - (2 + ((k++ * 3 + d) % 4)), to]); }); return cols; });
+function appear(el, t, a, d = .35, dy = 10) { d *= 1.6; const p = io(seg(t, a, a + d)); el.style.opacity = p; el.style.transform = dy ? `translateY(${(1 - p) * dy}px)` : 'none'; el.style.filter = p < 1 ? 'none' : 'none'; }
+// waterfall: starts staggered by st, every item lands at the same end time
+function wf(els, t, a, st, end, dy = 10) { els.forEach((el, i) => { const s = a + i * st; appear(el, t, s, (end - s) / 1.6, dy); }); }
+function stream(ws, t, a, b) { const n = ws.length; ws.forEach((w, i) => { const s = a + (b - a) * i / n; const p = io(seg(t, s, s + .32)); w.style.opacity = p; w.style.filter = p < 1 ? 'none' : 'none'; }); }
+// streamed bubble grows with its words: clip its right edge to the last word in (single-line bubbles)
+const BUB = {};
+function bubbleEdge(id, ws, t, a, b) { const el = $(id); if (!BUB[id]) { if (!el.offsetWidth) return; const pr = parseFloat(getComputedStyle(el).paddingRight); BUB[id] = { w: el.offsetWidth, r: ws.map(w => w.offsetLeft - el.offsetLeft + w.offsetWidth + pr), one: ws.every(w => w.offsetTop === ws[0].offsetTop) }; }
+  const B = BUB[id]; if (!B.one) { el.style.clipPath = 'none'; return; }
+  const n = ws.length, f = clamp((t - a) / (b - a) * n + .6, 0, n - 1), i = Math.floor(f), r = lerp(B.r[i], B.r[Math.min(n - 1, i + 1)], o3(f - i));
+  el.style.clipPath = r >= B.w - .5 ? 'none' : `inset(0 ${B.w - r}px 0 0 round 18px 18px 18px 6px)`; }
+function press(el, t, at) { const p = seg(t, at, at + .34); const k = p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0; el.style.transform = `scale(${1 - .07 * k})`; el.style.filter = `brightness(${1 - .14 * k})`; }
+function dots(id, t, a, b) { const el = $(id); const o = o3(seg(t, a, a + .2)) * (1 - o3(seg(t, b - .05, b + .12))); el.style.opacity = o; [...el.children].forEach((d, i) => { d.style.opacity = .35 + .65 * (.5 + .5 * Math.sin(t * 4 - i * .9)); }); }
+
+// cursor path
+const OFF = () => [W + 40, H * .82];
+const lastC = new Map();
+function center(el) { const r = el.getBoundingClientRect(); if (!r.width && !r.height) return lastC.get(el) || [W / 2, H / 2]; const c = [r.left + r.width / 2, r.top + r.height / 2]; lastC.set(el, c); return c; }
+function mv(a, b, p, arc = 40) { const e = io(p); const x = lerp(a[0], b[0], e), y = lerp(a[1], b[1], e); const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; const k = Math.sin(Math.PI * e) * arc; return [x - dy / L * k, y + dx / L * k]; }
+// fixed screen-space waypoints, measured once from the real layout at the moment of each action
+let WP = null;
+function computeWP() {
+  const at = (t, fn) => { window.render(t); return fn(); };
+  const P = {};
+  P.launch = at(1.6, () => { const c = center($('L0')); return [c[0] + 8 * S, c[1] + 6 * S]; });
+  P.field = at(3.6, () => { const c = center($('field')); return [c[0] + 175 * S, c[1]]; });
+  P.send1 = at(5.75, () => center($('send2')));
+  P.park1 = [P.send1[0] - 30 * S, P.send1[1] - 80 * S];
+  P.send2 = at(10.55, () => center($('send2')));
+  P.park2 = [P.send2[0] - 30 * S, P.send2[1] - 80 * S];
+  P.chip = at(12.65, () => { const c = center($('sl1')); return [c[0] + 8, c[1] + 6]; });
+  P.send3 = at(14.9, () => center($('send2')));
+  P.park3 = [P.send3[0] - 30 * S, P.send3[1] - 120 * S];
+  WP = P;
+}
+function cursorPos(t) {
+  const P = WP;
+  const N = [ // [arrive, depart, pos, arc to next, drift]
+    [0, .15, OFF(), 30, 0], [1.45, 2.6, P.launch, 26, 0], [3.5, 5.2, P.field, 14, 0], [5.7, 6.0, P.send1, 40, 0], [6.6, 10.05, P.park1, 20, 1],
+    [10.5, 10.8, P.send2, 16, 0], [11.4, 12.15, P.park2, 26, 1], [12.65, 13.1, P.chip, 22, 0], [13.8, 14.05, P.park3, 20, 1], [14.5, 15.25, P.send3, 30, 0], [16.05, 99, OFF(), 0, 0]];
+  for (let i = 0; i < N.length; i++) {
+    const [a, d, p, arc, dr] = N[i];
+    if (t <= d) { const f = dr ? clamp(Math.min(t - a, d - t) / .4) : 0; return [p[0] + f * 4 * Math.sin(t * 1.6 + i), p[1] + f * 3 * Math.cos(t * 1.3 + 2 * i)]; }
+    const nx = N[i + 1]; if (!nx) return p;
+    if (t < nx[0]) return mv(p, nx[2], seg(t, d, nx[0]), arc);
+  }
+  return OFF();
+}
+
+function inputText(t) {
+  const L = (s, a, b) => s.slice(0, Math.floor(s.length * seg(t, a, b)));
+  if (t >= E.ty1[0] && t < E.send1 + .1) return L(QA, ...E.ty1);
+  if (t >= E.ty2[0] && t < E.send2 + .1) return L(QB, ...E.ty2);
+  if (t >= E.ty3[0] && t < E.send3 + .1) return L(QC, ...E.ty3);
+  return '';
+}
+
+window.render = function (t) {
+  t = ((t % T) + T) % T;
+  drawBg(t);
+  const gi = Math.floor(t * 12) % 4; const gr = $('grain'); gr.style.backgroundImage = `url(${grains[gi]})`;
+  // container
+  const [gw, gh, sc] = size(t); const G = $('glass');
+  // website behind: still; dims and softly blurs while the chat is open
+  const dipL = spring(seg(t, DIP[0], DIP[1])) * (1 - io(seg(t, UNDIP[0], UNDIP[1]))), bTop = BTOP;
+  const B = $('bro'); B.style.width = BW + 'px'; B.style.height = BHT + 'px'; B.style.left = BLEFT + 'px'; B.style.top = bTop + 'px'; B.style.transformOrigin = '0 0'; B.style.transform = `scale(${S})`; B.style.opacity = 1 - clamp(dipL); B.style.display = dipL > .999 ? 'none' : 'block';
+  const dip = spring(seg(t, DIP[0], DIP[1])) * (1 - io(seg(t, UNDIP[0], UNDIP[1])));
+  $('dim').style.opacity = .42 * dip; $('site').style.filter = dip > .01 ? `blur(${3 * dip}px)` : 'none';
+  // widget dock: right-aligned inside the browser, bottom-anchored (grows upward) while it fits; centred for the dashboard
+  const dock = 1 - spring(seg(t, DOCK[0][0], DOCK[0][1])) * (1 - spring(seg(t, DOCK[1][0], DOCK[1][1])));
+  // the launcher sits in the site's hero, where its "Call us" button was (left-aligned to it, same height)
+  const ctaR = $('sitecta').getBoundingClientRect();
+  const cxDock = ctaR.left + (gw - 22) * S / 2, cyDock = ctaR.top + ctaR.height / 2;
+  const cx = lerp(W / 2, cxDock, dock), cy = lerp(HV / 2, cyDock, dock);
+  G.style.width = gw + 'px'; G.style.height = gh + 'px'; G.style.left = (cx - gw / 2) + 'px'; G.style.top = (cy - gh / 2) + 'px'; G.style.transform = `scale(${S})`;
+  const l0 = vis(t, 'L0').o; G.style.setProperty('--l0', l0.toFixed(3)); // launcher: a solid blue pill, the cream frame fades in as the chat opens
+  const cw = gw - 22, ch = gh - 22;
+  for (const k of ['L0', 'L1', 'L3']) {
+    const el = $(k), v = vis(t, k); const [lw, lh0] = LS[k]; const lh = lh0 == null ? ch : lh0;
+    el.style.display = v.o > .001 ? 'block' : 'none'; el.style.opacity = v.o; el.style.width = lw + 'px'; el.style.height = lh + 'px';
+    el.style.transform = `translate(${(cw - lw) / 2}px, ${(ch - lh) / 2 + v.y}px)`; el.style.filter = v.b > .05 ? 'none' : 'none';
+  }
+  // --- L0 launcher
+  press($('lrow'), t, E.click0);
+  // --- L1 chat
+  $('mlist').style.transform = `translateY(${-sc}px)`;
+  const kf = clamp(sc / 26); $('mwrap').style.webkitMaskImage = kf < .01 ? 'none' : `linear-gradient(180deg, rgba(0,0,0,${1 - kf}) 0, #000 34px)`;
+  // input
+  // typing: shared Typer (GSAP SplitText) per question; smooth per-character fade + gliding caret
+  if (!TYQ) { const it = $('itext'); it.innerHTML = '<span class="ty-slot"></span><span class="ty-slot"></span><span class="ty-slot"></span><span class="phd" id="iph">Type a message…</span>';
+    const sl = it.querySelectorAll('.ty-slot'); TYQ = [[QA, E.ty1, E.send1], [QB, E.ty2, E.send2], [QC, E.ty3, E.send3]].map(([q, w, s], i) => ({ ty: Typer(sl[i], q, { start: w[0], end: w[1] }), a: w[0], e: s + .1, el: sl[i] })); }
+  const caretOn = t > E.focus && t < 18.5;
+  let act = TYQ.findIndex(q => t >= q.a && t < q.e), txt = '';
+  TYQ.forEach((q, i) => { q.el.style.display = (act === -1 ? i === 0 : i === act) ? 'inline-block' : 'none'; });
+  if (act === -1) TYQ[0].ty.at(-99, { caret: caretOn, clock: t });
+  else { const n = TYQ[act].ty.at(t, { caret: caretOn, clock: t }); txt = n ? 'x' : ''; }
+  $('iph').style.display = txt === '' ? 'inline' : 'none'; if (txt === '' && act === -1) TYQ[0].el.style.width = '0px'; else TYQ.forEach(q => q.el.style.width = '');
+  $('ring').style.opacity = io(seg(t, E.focus, E.focus + .4));
+  $('send2').style.background = txt === '' ? '#dde0e6' : '#0072ce';
+  press($('send2'), t, t < 8 ? E.send1 : t < 13 ? E.send2 : E.send3);
+  // messages
+  appear($('m0'), t, 2.7, .4, 8);
+  appear($('m1'), t, E.send1 + .14, .3, 8);
+  appear($('m2'), t, 6.3, .3, 8); dots('d2', t, 6.3, 6.8); appear($('b2'), t, 6.8, .2, 0); stream(w2, t, 6.8, 8.4); bubbleEdge('b2', w2, t, 6.8, 8.4);
+  appear($('m3'), t, E.send2 + .14, .3, 8);
+  appear($('m4'), t, 11.2, .3, 8); dots('d4', t, 11.2, 11.6); appear($('b4'), t, 11.6, .2, 0); stream(w4, t, 11.6, 12.05); bubbleEdge('b4', w4, t, 11.6, 12.05);
+  wf([$('slw1'), $('slw2')], t, 12.15, .12, 12.66, 6);
+  const sp = io(seg(t, E.pick, E.pick + .4)); const s1 = $('sl1');
+  s1.style.background = `rgb(${lerp(255, 0, sp)},${lerp(255, 114, sp)},${lerp(255, 206, sp)})`; s1.style.color = `rgb(${lerp(0, 255, sp)},${lerp(114, 255, sp)},${lerp(206, 255, sp)})`;
+  s1.style.boxShadow = `inset 0 0 0 1.5px rgb(${lerp(182, 0, sp)},${lerp(213, 114, sp)},${lerp(241, 206, sp)})`; press(s1, t, E.pick);
+  $('sl2').style.opacity = 1 - .55 * sp;
+  appear($('m5'), t, 13.1, .3, 8); dots('d5', t, 13.1, 13.45); appear($('b5'), t, 13.45, .2, 0); stream(w5, t, 13.45, 14.05); bubbleEdge('b5', w5, t, 13.45, 14.05);
+  appear($('m6'), t, E.send3 + .14, .3, 8);
+  appear($('m7'), t, 15.75, .45, 16); wf(BKV, t, 15.95, .12, 16.6, 8);
+  { const k = o3(seg(t, 16.2, 16.55)); $('chkp').style.opacity = k; $('chkp').style.transform = `scale(${.4 + .6 * k})`; }
+  // --- L3 results
+  wf(TILES, t, 18.5, .08, 19.0, 10);
+  REELS.forEach((cols, k) => { const p = reelEase(seg(t, 18.85 + k * .12, 20.2)); cols.forEach(([el, a, b]) => { el.style.transform = `translateY(${-(a + (b - a) * p) * 1.2}em)`; }); });
+  bb.forEach((d, i) => { const p = o5(seg(t, 18.75 + i * .1, 19.9)); d.querySelector('i').style.height = (WEEKS[i] / BMAX * BH * p) + 'px'; const lp = io(seg(t, 19.5 + i * .1, 20.1)); const b = d.querySelector('b'); b.style.opacity = lp; b.style.transform = `translateY(${(1 - lp) * 5}px)`; });
+  // --- cursor
+  const C = $('cursor'); let pos = OFF(), cs = 1;
+  if (WP) pos = cursorPos(t);
+  const ck = (at) => { const p = seg(t, at, at + .3); return p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0; };
+  cs = 1 - .14 * Math.max(ck(E.click0), ck(E.focus), ck(E.send1), ck(E.send2), ck(E.pick), ck(E.send3));
+  // only shows on its way to a click: fades in just before, fades out just after
+  const near = (cs_) => Math.max(0, ...cs_.map(c => o3(seg(t, c - .8, c - .6)) * (1 - o3(seg(t, c + .35, c + .6)))));
+  C.style.opacity = near([E.click0, E.focus, E.send1, E.send2, E.pick, E.send3]); C.style.transform = `translate(${pos[0] - 4}px, ${pos[1] - 3}px) scale(${cs})`;
+};
+document.fonts.ready.then(() => { buildSZ(); computeWP(); window.render(+(Q.get('t') || 0)); window.__ready = true; });
+// Plays the 24 s loop when opened in a browser; ?t=<seconds> shows one frame; the renderer (headless) drives render(t) itself.
+if (!navigator.webdriver && !Q.has("t")) document.fonts.ready.then(() => { const t0 = performance.now(); const tick = (now) => { window.render(((now - t0) / 1000) % T); requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+</script>
+</body></html>

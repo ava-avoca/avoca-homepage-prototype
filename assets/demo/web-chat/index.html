@@ -1,0 +1,181 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Web Chat: Four chats, handled on your site</title>
+<link rel="stylesheet" href="/assets/demo/kit/module.css">
+<style>
+  /* browser window card (persistent, drawn under the scenes) */
+  .bw { left: 34px; top: 60px; width: 612px; height: 528px; }
+  .bw .bar { position: absolute; left: 0; right: 0; top: 0; height: 36px; border-bottom: 1px solid var(--panel-line);
+    display: flex; align-items: center; padding: 0 14px; background: #f3eee4; }
+  .bw .dots { display: flex; gap: 6px; }
+  .bw .dots i { display: block; width: 9px; height: 9px; border: 1px solid #b9b6ae; }
+  .bw .url { margin-left: 104px; width: 280px; height: 24px; border: 1px solid var(--panel-line); background: #fbf9f5;
+    font-size: 14px; color: var(--mute); display: flex; align-items: center; justify-content: center; }
+  .bw .site { position: absolute; left: 24px; top: 58px; width: 252px; }
+  .bw .logo { display: flex; align-items: center; gap: 10px; }
+  .bw .logo .lm { width: 30px; height: 30px; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 17px; }
+  .bw .logo b { display: block; font-size: 15px; font-weight: 600; color: var(--navy); line-height: 1.1; }
+  .bw .logo em { display: block; font-style: normal; font-size: 14px; color: var(--mute); line-height: 1.2; }
+  .bw h3 { margin-top: 48px; font-size: 27px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; color: var(--navy); }
+  .bw .ln { height: 9px; background: #e4ddd0; margin-top: 12px; }
+  .bw .ln.first { margin-top: 20px; }
+  .bw .btn { display: inline-block; margin-top: 22px; padding: 9px 16px; background: var(--navy); color: #fff; font-size: 14px; font-weight: 500; }
+  .bw .img { margin-top: 30px; height: 150px; background: #ebe5d9; display: grid; place-items: center; color: #cfc8ba; font-size: 46px; }
+  /* chat widget frame, open in the corner */
+  .bw .wg { position: absolute; right: 16px; bottom: 16px; width: 312px; height: 452px; background: #fff;
+    border: 1px solid #cfc9bd; box-shadow: 4px 4px 0 rgba(18, 32, 76, .14); }
+  .bw .wh { position: absolute; left: 0; right: 0; top: 0; height: 56px; background: var(--navy); color: #fff;
+    display: flex; align-items: center; gap: 10px; padding: 0 14px; }
+  .bw .wa { width: 32px; height: 32px; border-radius: 50%; background: #fff; color: var(--navy); display: grid; place-items: center; font-size: 18px; }
+  .bw .wh b { display: block; font-size: 15px; font-weight: 600; line-height: 1.15; }
+  .bw .wh em { display: block; font-style: normal; font-size: 14px; color: #c9cfe0; line-height: 1.2; }
+  .bw .wx { margin-left: auto; font-size: 18px; color: #c9cfe0; }
+  .bw .wi { position: absolute; left: 12px; right: 12px; bottom: 12px; height: 40px; border: 1px solid var(--panel-line);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 4px 0 12px; font-size: 14px; color: var(--grey); }
+  .bw .ws { width: 30px; height: 30px; background: var(--blue); color: #fff; display: grid; place-items: center; font-size: 15px; }
+
+  /* chat thread inside the widget */
+  .wc .thread { left: 329px; right: auto; width: 288px; top: 188px; gap: 9px; }
+  .wc .bubble { font-size: 14.5px; padding: 9px 13px; border-radius: 16px; max-width: 84%; }
+  .wc .sys { align-self: center; font-size: 14px; color: var(--grey); margin-top: 4px; }
+  .slots { display: flex; gap: 8px; align-self: flex-start; }
+  .slot { padding: 7px 12px; font-size: 14px; font-weight: 500; border: 1px solid var(--blue);
+    color: color-mix(in srgb, #ffffff calc(var(--k, 0) * 100%), var(--blue));
+    background: color-mix(in srgb, var(--blue) calc(var(--k, 0) * 100%), #ffffff); }
+  .okline { display: flex; gap: 7px; align-items: flex-start; }
+  .okline .ic { color: var(--green); font-size: 18px; margin-top: 1px; flex: none; }
+  /* pre-chat form (play 3) */
+  .pre { align-self: stretch; border: 1px solid var(--panel-line); background: #fbf9f5; padding: 11px; display: flex; flex-direction: column; gap: 8px; }
+  .pre .f { height: 34px; border: 1px solid var(--panel-line); background: #fff; display: flex; align-items: center; gap: 8px;
+    padding: 0 10px; font-size: 14px; color: var(--ink); }
+  .pre .f .ic { color: var(--grey); font-size: 15px; }
+  .pre .c { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); margin-top: 2px; }
+  .pre .box { width: 17px; height: 17px; border: 1px solid var(--blue); display: grid; place-items: center; font-size: 12px;
+    background: color-mix(in srgb, var(--blue) calc(var(--k, 0) * 100%), #ffffff); color: #fff; }
+  /* team alert card (play 4) */
+  .alert { left: 50px; top: 300px; width: 252px; padding: 14px 16px; z-index: 2; }
+  .alert .to { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--mute); }
+  .alert .hd { margin-top: 10px; display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; color: var(--navy); }
+  .alert .hd .ic { color: var(--amber); font-size: 20px; }
+  .alert .who { margin-top: 6px; font-size: 14px; color: var(--ink); }
+  .alert .att { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--panel-line); display: flex; align-items: center;
+    gap: 7px; font-size: 14px; color: var(--blue); }
+  /* phone (play 3, after the visitor leaves) */
+  .wc .phone .thread { left: 16px; right: 16px; width: auto; }
+  .wc .phone .meta { font-size: 14px; }
+  .wc .phone .okline .ic { font-size: 19px; }
+</style></head>
+<body><div id="module"></div>
+<template id="scenes">
+  <!-- play 1: pricing + service area answered from the team's own Q&A -->
+  <div class="scene wc">
+    <div class="thread">
+      <div class="bubble" data-in="-0.4">Hi! Ask me anything or book a visit.</div>
+      <div class="bubble out" data-in="0.5">Do you cover Lakewood? What's a tune-up cost?</div>
+      <div class="bubble" data-in="1.6" data-type="1.6-3.0">Yes, we cover Lakewood. An AC tune-up is $89. Want me to find a time?</div>
+    </div>
+  </div>
+  <!-- play 2: book a real opening inside the chat -->
+  <div class="scene wc">
+    <div class="thread">
+      <div class="bubble out" data-in="0.4">My furnace is blowing cold air.</div>
+      <div class="bubble" data-in="1.4" data-type="1.4-2.0">Sorry about that. Here are the next openings:</div>
+      <div class="slots" data-in="2.1"><span class="slot" data-mix="3.2">Thu 8–10 AM</span><span class="slot">Thu 12–2 PM</span></div>
+      <div class="bubble out" data-in="3.6">Thu 8–10 AM</div>
+      <div class="bubble" data-in="4.4"><span class="okline"><span class="ic" data-icon="CheckCircle"></span><span>You're booked for Thursday, 8 to 10 AM.</span></span></div>
+    </div>
+  </div>
+  <!-- play 3: details first, visitor leaves, follow-up text picks it back up -->
+  <div class="scene wc">
+    <div class="thread" data-out="4.3">
+      <div class="pre" data-in="0.2">
+        <div class="f"><span class="ic" data-icon="User"></span><span data-type="0.5-1.0">Jordan Lee</span></div>
+        <div class="f"><span class="ic" data-icon="Phone"></span><span data-type="1.0-1.5">555-0162</span></div>
+        <div class="c"><span class="box" data-mix="1.6"><i data-icon="Check"></i></span>Text me about my request</div>
+      </div>
+      <div class="bubble out" data-in="2.1">Need a new water heater.</div>
+      <div class="bubble" data-in="2.8" data-type="2.8-3.2">Happy to help. Gas or electric?</div>
+      <div class="sys" data-in="3.6">Visitor left the chat</div>
+    </div>
+    <div class="phone" data-in="4.7" data-out="8.75">
+      <div class="status"><span>9:41</span><span class="sig"><i></i></span></div>
+      <div class="callhead"><div class="av"><img src="/assets/demo/kit/people/p-summit.jpg" alt=""></div>
+        <div class="nm">Summit Ridge Heating &amp; Air</div><div class="tm">Text message</div></div>
+      <div class="thread" style="top:212px">
+        <div class="meta" data-in="4.9">Minutes later</div>
+        <div class="bubble" data-in="5.1">Hi Jordan, still need that water heater? Friday 10 to 12 is open.</div>
+        <div class="bubble out" data-in="6.4">Yes, book it.</div>
+        <div class="bubble" data-in="7.3"><span class="okline"><span class="ic" data-icon="CheckCircle"></span><span>Booked: Friday, 10 to 12.</span></span></div>
+      </div>
+    </div>
+  </div>
+  <!-- play 4: urgent chat escalated to the team -->
+  <div class="scene wc">
+    <div class="thread">
+      <div class="bubble out" data-in="0.4">Water is coming through my ceiling!</div>
+      <div class="bubble" data-in="1.4" data-type="1.4-2.4">I'm connecting you with a team member now. They'll respond shortly.</div>
+    </div>
+    <div class="card alert" data-in="2.9">
+      <div class="to"><i data-icon="Bell"></i>Alert to your team</div>
+      <div class="hd"><span class="ic" data-icon="Warning"></span>Urgent: active leak</div>
+      <div class="who">Dana Ruiz · 555-0148</div>
+      <div class="att"><i data-icon="ChatCircleDots"></i>Full chat included</div>
+    </div>
+  </div>
+</template>
+<script>
+const easeIO = x => (x = Math.max(0, Math.min(1, x)), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+window.MODULE = {
+  heading: 'Four chats, handled on your site',
+  sub: 'Answers from your own pricing. Bookings from your real schedule.',
+  plays: [
+    { title: 'Answer pricing questions on the spot', desc: 'Prices, hours and service area, answered from your own Q&A, day or night.', dur: 6.5,
+      chain: [{ icon: 'ChatCircleDots', label: 'Question', at: 0.5 }, { link: 'solid', label: 'from your Q&A' },
+              { icon: 'Check', label: 'Answered', at: 1.6 }] },
+    { title: 'Book the visit inside the chat', desc: 'It offers real openings from your schedule and books the job into your CRM.', dur: 7.5,
+      chain: [{ icon: 'ChatCircleDots', label: 'Request', at: 0.4 }, { link: 'solid' },
+              { icon: 'CalendarBlank', label: 'Openings', at: 1.4 }, { link: 'solid' },
+              { icon: 'CalendarCheck', label: 'Booked', at: 4.4 }] },
+    { title: 'Win back visitors who left', desc: 'Details come first. If they leave before booking, Avoca can text them.', dur: 9.6,
+      chain: [{ icon: 'IdentificationCard', label: 'Details', at: 0.4 }, { link: 'solid' },
+              { icon: 'ChatCircleDots', label: 'Chat', at: 2.1 }, { link: 'dashed', label: 'Left' },
+              { icon: 'ChatTeardropDots', label: 'Text', at: 5.1 }, { link: 'solid' },
+              { icon: 'Check', label: 'Booked', at: 7.3 }] },
+    { title: 'Get urgent chats to your team', desc: 'You set what counts as urgent. Your team gets an alert with the whole chat.', dur: 7.2,
+      chain: [{ icon: 'ChatCircleDots', label: 'Chat', at: 0.4 }, { link: 'solid' },
+              { icon: 'Warning', label: 'Urgent', at: 1.4 }, { link: 'solid' },
+              { icon: 'Bell', label: 'Team alerted', at: 2.9 }] },
+  ],
+  // the browser window stays put across plays; it only steps aside for the phone in play 3
+  hook(i, lt) {
+    const bw = document.getElementById('bw'); if (!bw) return;
+    let o = null;
+    // play 3: browser out at 4.3 (visitor leaves), back at 9.0 once the phone has gone
+    if (lt >= 0) o = i === 2 ? (lt < 6 ? 1 - easeIO((lt - 4.3) / 0.4) : easeIO((lt - 9.0) / 0.4)) : 1;
+    if (o === null) return;
+    bw.style.opacity = o; bw.style.visibility = o > 0.001 ? 'visible' : 'hidden';
+  },
+};
+</script>
+<script src="/assets/demo/kit/icons.js"></script><script src="/assets/demo/kit/module.js"></script>
+<script>
+(function () {
+  const panel = document.querySelector('#module .panel'), scenes = panel.querySelector('.scenes');
+  const bw = document.createElement('div'); bw.id = 'bw'; bw.className = 'card bw';
+  bw.innerHTML = `
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">summitridgeair.com</span></div>
+    <div class="site">
+      <div class="logo"><span class="lm" data-icon="House"></span><span><b>Summit Ridge</b><em>Heating &amp; Air</em></span></div>
+      <h3>Heating, cooling and plumbing.</h3>
+      <div class="ln first" style="width:230px"></div><div class="ln" style="width:180px"></div>
+      <div class="btn">Book service</div>
+      <div class="img" data-icon="House"></div>
+    </div>
+    <div class="wg">
+      <div class="wh"><span class="wa" data-icon="ChatCircleDots"></span><span><b>Summit Ridge</b><em>Online</em></span><span class="wx" data-icon="CaretDown"></span></div>
+      <div class="wi"><span>Type a message…</span><span class="ws" data-icon="PaperPlaneTilt"></span></div>
+    </div>`;
+  bw.querySelectorAll('[data-icon]').forEach(n => { n.innerHTML = window.ICON(n.dataset.icon); });
+  panel.insertBefore(bw, scenes);
+})();
+</script>
+</body></html>

@@ -161,10 +161,11 @@
   document.head.appendChild(ld);
 
   document.getElementById("csTitle").textContent = p.title;
-  // every post title uses the all-caps display face
-  document.getElementById("csTitle").classList.add("bp-display");
+  // post titles use the readable sans (the display face is kept for the homepage hero only)
   const dek = document.getElementById("bpDek"); if (p.excerpt) dek.textContent = p.excerpt; else dek.remove();
   const byline = p.authors.length ? p.authors.map((a) => esc(a.name)).join(", ") : "Avoca team";
+  // "Written by" at the top of the post, under the title and dek
+  document.querySelector(".bp-actions")?.insertAdjacentHTML("beforebegin", `<p class="bp-by">Written by <b>${byline}</b></p>`);
   // the facts live in the sidebar as icon lists (same as the customer story's Company / Avoca products groups)
   const I_PER = ico("M8 8a2.8 2.8 0 1 0 0-5.6A2.8 2.8 0 0 0 8 8zM2.6 14c.5-2.6 2.7-4.3 5.4-4.3s4.9 1.7 5.4 4.3");
   const I_CAL = ico("M2.5 3.5h11v10h-11zM2.5 6.5h11M5.5 2v3M10.5 2v3"), I_CLK = ico("M8 14.2A6.2 6.2 0 1 1 8 1.8a6.2 6.2 0 0 1 0 12.4zM8 4.6V8l2.4 1.6");

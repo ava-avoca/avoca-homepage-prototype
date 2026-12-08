@@ -343,3 +343,7 @@
 .sk-label::before { content: ""; width: 1.6cqw; height: 1.6cqw; background: var(--blue); }
 .stk-slab.below .sk-label { opacity: .2; }
 .sk-label { font-size: 4.4cqw; top: 7cqw; opacity: .85; gap: 2cqw; } .sk-label::before { width: 2cqw; height: 2cqw; } .sk-body { padding-top: 16cqw; }
+
+/* profile photos instead of initials */
+.sk-av { overflow: hidden; }
+.sk-av img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; filter: saturate(.88) contrast(1.04); }

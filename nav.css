@@ -550,3 +550,40 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
 .np-avo-art .who.from-r { --bx: -2px; --bt: 3.8s; }
 .np-avo-art .who.from-br { --bx: 1.5px; --bt: 3.5s; }
 @media (prefers-reduced-motion: reduce) { #np-solutions .np-avo-art .bob { animation: none !important; } }
+
+/* Solutions (back to the pre-Avo structure): two pillars on the left, a spotlight from the latest changelog entry,
+   then the shared divider and the mission line on the right like the other menus */
+#np-solutions .np-avo { display: none; }
+#np-solutions .np-about { display: block; }
+.nav:has(#np-solutions.active) .nav-vrule { opacity: 1 !important; }
+#np-solutions .np-sol-col + .np-sol-col .np-sol-h { margin-right: 0; }
+#np-solutions .np-sol-col:first-child::after { top: 0; bottom: 0; }
+#np-solutions .np-sol { width: auto; }
+#np-solutions .np-sol-col + .np-sol-col { width: 300px; }
+#np-solutions .np-sol-h { white-space: nowrap; }
+#np-solutions .np-spot-sol { left: 724px; width: 200px; }
+#np-solutions .np-spot-sol .np-spot-img { width: 200px; height: 138px; }
+#np-solutions .np-sol-h::after { height: 1.5px; }
+#np-solutions .np-sol-col:first-child::after { display: none; } /* no divider between the two pillars */
+/* Solutions: Call Centers = blue, Marketing = orange (underline + hover square); quieter pillar titles */
+#np-solutions .np-sol-col:first-child .np-sol-h { --c: var(--blue); }
+#np-solutions .np-sol-col + .np-sol-col .np-sol-h { --c: var(--orange, #f35920); }
+#np-solutions .np-sol-col + .np-sol-col .np-link:not(.has-ico)::before { background: var(--orange, #f35920); }
+#np-solutions .np-sol-h { font-size: 22px; padding-bottom: 14px; color: color-mix(in srgb, var(--navy) 72%, transparent); }
+/* Solutions lists use the same rhythm as the other menus (eyebrow 30px above the links, 18px between links) */
+#np-solutions .np-sol .np-eyebrow { margin-bottom: 30px; }
+#np-solutions .np-sol .np-big { gap: 18px; }
+#np-solutions .np-sol-col { gap: 44px; }
+/* Convert Leads group: navy hover marker instead of blue */
+.np-sub:has(.np-link[href*="speed-to-lead"]) .np-link::before { background: var(--navy); }
+/* Solutions pillar titles as solid colour tags (Call Centers = blue, Marketing = orange), not display type */
+#np-solutions .np-sol .np-sol-col .np-sol-h { align-self: flex-start; margin: 0; padding: 7px 11px; background: var(--c); color: #fff; border: 0; font: 600 13px/1 "Instrument Sans", sans-serif; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+#np-solutions .np-sol-h::after { content: none; }
+#np-solutions .np-sol .np-sol-col:first-child .np-sol-h { background: var(--blue); }
+#np-solutions .np-sol .np-sol-col + .np-sol-col .np-sol-h { background: var(--orange, #f35920); }
+/* keep the divider rule under the pillar tag, full column width */
+#np-solutions .np-sol .np-sol-col > .np-sub:first-of-type { margin-top: -30px; padding-top: 30px; border-top: 1px solid var(--rule); }
+#np-solutions .np-sol .np-sol-col:first-child > .np-sub:first-of-type { border-top-color: var(--blue); }
+#np-solutions .np-sol .np-sol-col + .np-sol-col > .np-sub:first-of-type { border-top-color: var(--orange, #f35920); }
+/* nav eyebrows: Instrument Sans Medium in a solid muted navy (the 55% see-through ink made the 500 strokes read as Regular) */
+.np-eyebrow, .np-spot-label { font-weight: 500; color: #5b6478; -webkit-font-smoothing: antialiased; }

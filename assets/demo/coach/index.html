@@ -1,0 +1,229 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Coach: demo module</title>
+<link rel="stylesheet" href="/assets/demo/kit/module.css">
+<style>
+  /* Coach: flat dashboard cards (square corners, navy hard shadow), one per play */
+  .co .card { left: 70px; width: 545px; }
+  .co .hd { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px 16px;
+    border-bottom: 1px solid var(--panel-line); }
+  .co .t1 { font-size: 17px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
+  .co .t2 { margin-top: 4px; font-size: 14px; color: var(--mute); display: flex; align-items: center; gap: 8px; }
+  .co .sec { padding: 16px 22px 18px; }
+  .co .sec + .sec { border-top: 1px solid var(--panel-line); }
+  .co .lab { font-size: 14px; color: var(--grey); margin-bottom: 8px; display: flex; align-items: center; gap: 7px; }
+  .co .lab .ph { font-size: 16px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.2; padding: 4px 10px;
+    border: 1px solid var(--panel-line); color: var(--mute); background: #fff; white-space: nowrap; }
+  .pill .ph { font-size: 15px; }
+  .pill.g { background: var(--green); border-color: var(--green); color: #fff; }
+  .pill.a { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .pill.ao { border-color: var(--amber); color: var(--amber); background: #fff; }
+  .pill.n { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .pill.b { background: var(--blue); border-color: var(--blue); color: #fff; }
+  /* transcript lines */
+  .tl { display: grid; grid-template-columns: 42px 58px 1fr; align-items: baseline; font-size: 15px; line-height: 1.35;
+    padding: 8px 10px; margin: 0 -10px; background: rgba(48, 112, 199, calc(var(--k, 0) * 0.11));
+    box-shadow: inset 3px 0 0 rgba(48, 112, 199, var(--k, 0)); }
+  .tl.am { background: rgba(194, 122, 26, calc(var(--k, 0) * 0.12)); box-shadow: inset 3px 0 0 rgba(194, 122, 26, var(--k, 0)); }
+  .tl .ts, .rr .ts { color: var(--grey); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .tl .sp { color: var(--mute); font-size: 14px; font-weight: 500; }
+  .tl .tx { color: var(--ink); }
+  /* rubric rows */
+  .rr { display: flex; align-items: center; height: 42px; font-size: 15px; color: var(--ink); border-bottom: 1px solid #ebe6dc; }
+  .rr:last-child { border-bottom: 0; }
+  .rr .nm { flex: 1; }
+  .rr .ts { width: 50px; text-align: right; margin-right: 14px; }
+  .ans { width: 50px; text-align: center; font-size: 14px; font-weight: 600; padding: 3px 0; border: 1px solid; letter-spacing: .02em; }
+  .ans.y { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .ans.n { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .score { text-align: right; }
+  .score .sl { font-size: 14px; color: var(--grey); }
+  .score .sv { font-size: 38px; font-weight: 600; color: var(--navy); letter-spacing: -0.02em; line-height: 1.05;
+    font-variant-numeric: tabular-nums; min-width: 96px; }
+  /* play 2: reclassification */
+  .pillbox { position: relative; height: 28px; min-width: 128px; }
+  .pillbox .pill { position: absolute; right: 0; top: 0; }
+  .rc { display: grid; grid-template-columns: 1fr 34px 1fr; align-items: end; row-gap: 8px; }
+  .rc .lab { margin: 0; }
+  .rc .arr { color: var(--grey); font-size: 18px; padding-bottom: 5px; }
+  .rc .cur { opacity: calc(1 - var(--k, 0) * 0.55); }
+  .why { margin-top: 16px; font-size: 15px; color: var(--ink); line-height: 1.4; }
+  .btns { margin-top: 16px; display: flex; gap: 10px; }
+  .btn { font-size: 14px; padding: 7px 14px; border: 1px solid var(--panel-line); color: var(--mute); background: #fff; }
+  .btn.go { border-color: var(--navy); color: color-mix(in srgb, #fff calc(var(--k, 0) * 100%), var(--navy));
+    background: color-mix(in srgb, var(--navy) calc(var(--k, 0) * 100%), #fff); }
+  .done { margin-top: 14px; font-size: 14px; color: var(--navy); display: flex; align-items: center; gap: 7px; }
+  .done .ph { font-size: 16px; }
+  /* play 3: missed opportunity */
+  .kv { display: flex; align-items: center; justify-content: space-between; font-size: 15px; }
+  .kv .k { color: var(--grey); font-size: 14px; }
+  .line { position: relative; height: 44px; margin-top: 8px; }
+  .line .tr { position: absolute; left: 0; right: 0; top: 10px; height: 6px; background: #e6e0d4; }
+  .line .pl { position: absolute; left: 0; top: 10px; height: 6px; background: #c9c3b6; }
+  .line .mk { position: absolute; left: 68%; top: 3px; width: 3px; height: 20px; background: var(--amber); }
+  .line .e0, .line .e1 { position: absolute; top: 20px; font-size: 14px; color: var(--grey); font-variant-numeric: tabular-nums; }
+  .line .e0 { left: 0; } .line .e1 { right: 0; }
+  .task .tt { font-size: 16px; font-weight: 600; color: var(--navy); }
+  .task .row { margin-top: 10px; display: flex; align-items: center; gap: 8px; }
+  .task .who { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--mute); }
+  .ini { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--navy); color: var(--navy); display: grid;
+    place-items: center; font-size: 14px; font-weight: 600; background: #fff; flex: none; }
+  /* play 4: agent performance */
+  .thd { display: grid; grid-template-columns: 240px 1fr 82px; font-size: 14px; color: var(--grey); padding: 0 0 6px; }
+  .thd .r, .ag .sc { text-align: right; }
+  .rows { position: relative; height: 232px; }
+  .ag { position: absolute; left: 0; right: 0; height: 58px; display: grid; grid-template-columns: 240px 1fr 82px;
+    align-items: center; border-top: 1px solid #ebe6dc; background: #fbf9f5; }
+  .ag .who { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ink); }
+  .ag .br { display: flex; align-items: center; gap: 10px; }
+  .ag .bt { width: 108px; height: 8px; background: #e6e0d4; position: relative; }
+  .ag .bt i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--navy); display: block; }
+  .ag.flag .bt i { background: color-mix(in srgb, var(--amber) calc(var(--k, 0) * 100%), var(--navy)); }
+  .ag .bv, .ag .sc { font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .ag.flag .bv, .ag.flag .sc { color: color-mix(in srgb, var(--amber) calc(var(--k, 0) * 100%), var(--ink)); }
+  .ag .pill { padding: 2px 8px; font-size: 14px; }
+  .banner { margin-top: 14px; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--amber);
+    color: var(--amber); font-size: 15px; background: #fff; }
+  .banner .ph { font-size: 17px; }
+  .banner .go { margin-left: auto; color: var(--blue); font-size: 14px; }
+</style></head>
+<body><div id="module"></div>
+<template id="scenes">
+
+  <!-- play 1: every call scored against your scorecard -->
+  <div class="scene co">
+    <div class="card" style="top:110px">
+      <div class="hd">
+        <div><div class="t1">Call #2184 · Priya S. (CSR)</div>
+          <div class="t2">Inbound · 4:12 <span class="pill g" data-in="0.3"><i data-icon="Check"></i>Booked</span></div></div>
+        <div class="score"><div class="sl">Score</div>
+          <div class="sv"><span data-in="4.8" data-count="4.8-5.8" data-from="0" data-to="86" data-suf="%">0%</span></div></div>
+      </div>
+      <div class="sec">
+        <div class="tl" data-in="0.6"><span class="ts">0:22</span><span class="sp">Caller</span><span class="tx">AC quit last night. It's 85 upstairs.</span></div>
+        <div class="tl" data-in="1.2" data-mix="2.6"><span class="ts">0:31</span><span class="sp">Priya</span><span class="tx">That's miserable. Let's get someone out today.</span></div>
+      </div>
+      <div class="sec">
+        <div class="lab"><i data-icon="ListChecks"></i>Your scorecard</div>
+        <div class="rr"><span class="nm">Greeting</span><span class="ts" data-in="2.0">0:04</span><span class="ans y" data-in="2.0">YES</span></div>
+        <div class="rr"><span class="nm">Empathy</span><span class="ts" data-in="2.6">0:31</span><span class="ans y" data-in="2.6">YES</span></div>
+        <div class="rr"><span class="nm">Membership offer</span><span class="ts"></span><span class="ans n" data-in="3.3">NO</span></div>
+        <div class="rr"><span class="nm">Booked the job</span><span class="ts" data-in="4.0">3:48</span><span class="ans y" data-in="4.0">YES</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- play 2: reclassification (Excused -> Unbooked) -->
+  <div class="scene co">
+    <div class="card" style="top:146px">
+      <div class="hd">
+        <div><div class="t1">Call #2179 · Marcus T. (CSR)</div><div class="t2">Inbound · 2:48</div></div>
+        <div class="pillbox">
+          <span class="pill a" data-in="1.2" data-out="4.4"><i data-icon="Warning"></i>Misclassified</span>
+          <span class="pill n" data-in="4.6"><i data-icon="Check"></i>Reclassified</span>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="tl" data-in="0.5" data-mix="1.2"><span class="ts">0:52</span><span class="sp">Caller</span><span class="tx">How much for a new water heater?</span></div>
+      </div>
+      <div class="sec">
+        <div class="rc">
+          <div class="lab">Current</div><div></div><div class="lab" data-in="2.2">Coach suggestion</div>
+          <div><span class="pill cur" data-mix="4.4">Excused</span></div>
+          <div class="arr" data-in="2.2"><i data-icon="ArrowRight"></i></div>
+          <div><span class="pill b" data-in="2.2">Unbooked</span></div>
+        </div>
+        <div class="why" data-in="2.7">Asked for a quote: a real chance to book.</div>
+        <div class="btns" data-in="3.2"><span class="btn">Reject change</span><span class="btn go" data-mix="4.0">Accept change</span></div>
+        <div class="done" data-in="4.8"><i data-icon="CheckCircle"></i>Updated in ServiceTitan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- play 3: missed opportunity, reason + moment + recovery task -->
+  <div class="scene co">
+    <div class="card" style="top:130px">
+      <div class="hd">
+        <div><div class="t1">Call #2192 · Jordan K. (CSR)</div><div class="t2">Inbound · 3:05 · Dana W.</div></div>
+        <span class="pill a" data-in="0.3">Unbooked</span>
+      </div>
+      <div class="sec">
+        <div class="kv"><span class="k">Reason</span><span class="pill ao" data-in="1.0">Price too high</span></div>
+        <div class="line">
+          <div class="tr"></div><div class="pl" data-w="0.2-1.6" data-w0="0" data-w1="100"></div>
+          <div class="mk" data-in="1.8"></div><span class="e0">0:00</span><span class="e1">3:05</span>
+        </div>
+        <div class="tl am" data-in="2.0" data-mix="2.0"><span class="ts">2:06</span><span class="sp">Dana</span><span class="tx">That's more than I expected.</span></div>
+        <div class="rr" data-in="2.6"><span class="nm">Handled the objection</span><span class="ts">2:06</span><span class="ans n">NO</span></div>
+      </div>
+      <div class="sec task" data-in="3.6">
+        <div class="lab"><i data-icon="ListChecks"></i>Recovery task</div>
+        <div class="tt">Follow up with Dana W.</div>
+        <div class="row"><span class="pill">High</span><span class="pill">Due today</span>
+          <span class="who" data-in="4.6"><img class="ini" src="/assets/demo/kit/people/p-marcus.jpg" alt="">Marcus T.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- play 4: agent performance, needs review moves to top -->
+  <div class="scene co">
+    <div class="card" style="top:116px">
+      <div class="hd">
+        <div><div class="t1">Agent Performance</div><div class="t2">This week · 4 CSRs</div></div>
+      </div>
+      <div class="sec">
+        <div class="thd"><span>Agent</span><span>Booking rate</span><span class="r">Avg score</span></div>
+        <div class="rows">
+          <div class="ag" data-row="0"><span class="who"><img class="ini" src="/assets/demo/kit/people/p-priya.jpg" alt="">Priya S.</span>
+            <span class="br"><span class="bt"><i data-w="0.4-1.8" data-w0="0" data-w1="74"></i></span><span class="bv" data-count="0.4-1.8" data-from="0" data-to="74" data-suf="%">0%</span></span>
+            <span class="sc"><span data-in="1.6" data-count="1.6-2.8" data-from="0" data-to="88" data-suf="%">0%</span></span></div>
+          <div class="ag" data-row="1"><span class="who"><img class="ini" src="/assets/demo/kit/people/p-marcus.jpg" alt="">Marcus T.</span>
+            <span class="br"><span class="bt"><i data-w="0.4-1.8" data-w0="0" data-w1="69"></i></span><span class="bv" data-count="0.4-1.8" data-from="0" data-to="69" data-suf="%">0%</span></span>
+            <span class="sc"><span data-in="1.6" data-count="1.6-2.8" data-from="0" data-to="84" data-suf="%">0%</span></span></div>
+          <div class="ag" data-row="2"><span class="who"><img class="ini" src="/assets/demo/kit/people/p-elena.jpg" alt="">Elena R.</span>
+            <span class="br"><span class="bt"><i data-w="0.4-1.8" data-w0="0" data-w1="63"></i></span><span class="bv" data-count="0.4-1.8" data-from="0" data-to="63" data-suf="%">0%</span></span>
+            <span class="sc"><span data-in="1.6" data-count="1.6-2.8" data-from="0" data-to="79" data-suf="%">0%</span></span></div>
+          <div class="ag flag" data-row="3" data-mix="3.6"><span class="who"><img class="ini" src="/assets/demo/kit/people/p-jordank.jpg" alt="">Jordan K.
+              <span class="pill a" data-in="3.6">Needs review</span></span>
+            <span class="br"><span class="bt"><i data-w="0.4-1.8" data-w0="0" data-w1="52"></i></span><span class="bv" data-count="0.4-1.8" data-from="0" data-to="52" data-suf="%">0%</span></span>
+            <span class="sc"><span data-in="1.6" data-count="1.6-2.8" data-from="0" data-to="56" data-suf="%">0%</span></span></div>
+        </div>
+        <div class="banner" data-in="4.8"><i data-icon="Warning"></i>1 agent needs review<span class="go">Start reviews</span></div>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+window.MODULE = {
+  heading: 'Every call, scored and sorted',
+  sub: 'Coach reviews every call and shows you where to coach.',
+  plays: [
+    { title: 'Score every call on your scorecard', desc: 'Each call graded against your own rubric, with the moment behind every answer.', dur: 7.5,
+      chain: [{ icon: 'Phone', label: 'Call', at: 0.3 }, { link: 'solid' },
+              { icon: 'ListChecks', label: 'Scorecard', at: 2.0 }, { link: 'solid' }, { icon: 'Gauge', label: 'Scored', at: 4.8 }] },
+    { title: 'See your real booking rate', desc: 'Coach catches calls logged wrong, like a real lead marked Excused, and fixes them.', dur: 7,
+      chain: [{ icon: 'Tag', label: 'Excused', at: 0.3 }, { link: 'dashed', label: 'Mismatch' },
+              { icon: 'MagicWand', label: 'Suggested', at: 2.2 }, { link: 'solid' }, { icon: 'Check', label: 'Reclassified', at: 4.4 }] },
+    { title: 'Catch the moment a job slipped', desc: 'Every unbooked call gets a reason, the moment it slipped and a follow-up task.', dur: 7.5,
+      chain: [{ icon: 'PhoneIncoming', label: 'Unbooked', at: 0.3 }, { link: 'solid' },
+              { icon: 'Warning', label: 'Flagged', at: 1.8 }, { link: 'solid' },
+              { icon: 'ListChecks', label: 'Task', at: 3.6 }, { link: 'solid' }, { icon: 'UserCheck', label: 'Assigned', at: 4.6 }] },
+    { title: 'Know who needs coaching this week', desc: 'Booking rate and score for every CSR. Anyone under 60% on both gets flagged.', dur: 7,
+      chain: [{ icon: 'ChartBar', label: 'Booking rate', at: 0.3 }, { link: 'solid' },
+              { icon: 'Gauge', label: 'Avg score', at: 1.6 }, { link: 'solid' }, { icon: 'Warning', label: 'Needs review', at: 3.6 }] },
+  ],
+  // play 4: the flagged agent moves to the top of the list (Coach puts "Needs review" agents first)
+  hook(i, lt, s) {
+    if (i !== 3) return;
+    const c = x => Math.max(0, Math.min(1, x)), e = x => (x = c(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const k = e((lt - 4.1) / 0.7), H = 58;
+    s.querySelectorAll('.ag').forEach(r => {
+      const n = +r.dataset.row;
+      r.style.top = (n === 3 ? (3 - 3 * k) * H : (n + k) * H) + 'px';
+      r.style.zIndex = n === 3 ? 2 : 1;
+    });
+  },
+};
+</script>
+<script src="/assets/demo/kit/icons.js"></script><script src="/assets/demo/kit/module.js"></script>
+</body></html>

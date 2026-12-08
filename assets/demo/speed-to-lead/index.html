@@ -1,0 +1,165 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Speed to Lead: demo module</title>
+<link rel="stylesheet" href="/assets/demo/kit/module.css">
+<style>
+  /* Speed to Lead scenes: a lead card arrives at the top, the homeowner's phone below */
+  .stl .phone { top: 116px; }
+  .lead { left: 122px; top: 24px; width: 440px; height: 70px; display: flex; align-items: center; gap: 12px; padding: 0 14px; }
+  .lead .src { width: 40px; height: 40px; flex: none; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 21px; }
+  .lead .l1 { font-size: 16px; font-weight: 600; color: var(--navy); letter-spacing: -0.005em; }
+  .lead .l2 { margin-top: 3px; font-size: 14px; color: var(--mute); }
+  .lead .el { margin-left: auto; position: relative; width: 140px; height: 28px; flex: none; }
+  .lead .el .tag { position: absolute; right: 0; top: 0; height: 28px; padding: 0 10px; font-size: 14px; white-space: nowrap; }
+  .tag .ph { font-size: 15px; }
+  .tag.won { background: var(--green); border-color: var(--green); color: #fff; }
+
+  /* compact text-message header inside the phone */
+  .thd { position: absolute; left: 0; right: 0; top: 50px; text-align: center; padding-bottom: 14px; border-bottom: 1px solid #ebe6dc; }
+  .thd .av { width: 42px; height: 42px; border-radius: 50%; background: #ece8e0; margin: 0 auto; display: grid; place-items: center;
+    font-size: 20px; color: var(--navy); }
+  .thd .nm { margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--navy); }
+  .thd .tm { margin-top: 2px; font-size: 14px; color: var(--mute); }
+  .stl .thread { top: 176px; }
+  .stl .callhead { top: 50px; }
+  .stl .thread.call { top: 214px; }
+  .missed { align-self: center; display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--amber); }
+  .missed .ph { font-size: 16px; }
+  .dayline { align-self: center; font-size: 14px; color: var(--grey); }
+
+  /* play 4: the Lead Journey record from the dashboard */
+  .s4 .lead { top: 70px; }
+  .jr { left: 122px; top: 170px; width: 440px; padding: 18px 20px 6px; }
+  .jr .jh { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 14px; border-bottom: 1px solid var(--panel-line); }
+  .jr .jk { font-size: 14px; color: var(--grey); }
+  .jr .jn { margin-top: 4px; font-size: 19px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
+  .jr .jp { margin-top: 2px; font-size: 14px; color: var(--mute); }
+  .jr .jb { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .jr .jb .tag { height: 28px; padding: 0 10px; font-size: 14px; }
+  .jr .jb .crm { font-size: 14px; color: var(--mute); display: flex; align-items: center; gap: 5px; }
+  .jr .ev { display: flex; align-items: center; gap: 12px; padding: 11px 0; font-size: 15px; color: var(--ink); }
+  .jr .ev + .ev { border-top: 1px solid #ebe6dc; }
+  .jr .ev .ic { width: 30px; height: 30px; flex: none; border: 1px solid var(--panel-line); background: #fff; display: grid; place-items: center;
+    font-size: 16px; color: var(--navy); }
+  .jr .ev .dt { margin-left: auto; font-size: 14px; color: var(--mute); }
+  .jr .ev.bk .ic { background: var(--green); border-color: var(--green); color: #fff; }
+  .jr .ev.bk .nm { color: var(--green); font-weight: 600; }
+</style></head>
+<body><div id="module"></div>
+<template id="scenes">
+  <!-- play 1: Angi lead. Opener text with open dates, reply, booked over text -->
+  <div class="scene stl">
+    <div class="card lead" data-in="0.15"><div class="src" data-icon="Storefront"></div>
+      <div><div class="l1">New lead · Angi</div><div class="l2">Water heater · 80211</div></div>
+      <div class="el"><span class="tag" data-in="0.15" data-out="0.85"><i data-icon="Clock"></i>Just now</span>
+        <span class="tag on" data-in="1.0" data-out="3.75"><i data-icon="Clock"></i>About 1 min</span>
+        <span class="tag won" data-in="3.9"><i data-icon="Check"></i>Booked</span></div></div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="sig"><i></i></span></div>
+      <div class="thd" data-in="0.9"><div class="av"><img src="/assets/demo/kit/people/p-summit.jpg" alt=""></div>
+        <div class="nm">Summit Ridge Heating &amp; Air</div><div class="tm">Text message</div></div>
+      <div class="thread">
+        <div class="bubble" data-in="1.1">Hi Dana, it's Alex from Summit Ridge! Got your Angi request. Openings Wed, Thu or Fri. Which works?</div>
+        <div class="bubble out" data-in="2.7">Thursday works</div>
+        <div class="bubble" data-in="3.8">You're booked: Thursday, 8 to 10 AM.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- play 2: website form. Opener text, AI call straight after, booked on the call -->
+  <div class="scene stl">
+    <div class="card lead" data-in="0.15"><div class="src" data-icon="Globe"></div>
+      <div><div class="l1">New lead · Website form</div><div class="l2">AC not cooling · 80027</div></div>
+      <div class="el"><span class="tag" data-in="0.15" data-out="0.85"><i data-icon="Clock"></i>Just now</span>
+        <span class="tag on" data-in="1.0" data-out="4.85"><i data-icon="Clock"></i>About 1 min</span>
+        <span class="tag won" data-in="5.0"><i data-icon="Check"></i>Booked</span></div></div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="sig"><i></i></span></div>
+      <div class="thd" data-in="0.9" data-out="2.0"><div class="av"><img src="/assets/demo/kit/people/p-summit.jpg" alt=""></div>
+        <div class="nm">Summit Ridge Heating &amp; Air</div><div class="tm">Text message</div></div>
+      <div class="thread" data-out="2.0">
+        <div class="bubble" data-in="1.1">Hi Ryan, it's Alex from Summit Ridge! Got your website request. Openings Wed, Thu or Fri. Which works?</div>
+      </div>
+      <div class="callhead" data-in="2.25"><div class="av"><img src="/assets/demo/kit/people/p-summit.jpg" alt=""></div>
+        <div class="nm">Summit Ridge Heating &amp; Air</div><div class="tm" data-timer="2.4">0:00</div></div>
+      <div class="thread call">
+        <div class="bubble" data-in="2.8" data-type="2.8-3.8">Hi Ryan, it's Alex from Summit Ridge, calling about your AC.</div>
+        <div class="bubble out" data-in="4.05">Can someone come Wednesday?</div>
+        <div class="bubble" data-in="4.95">Yes. You're booked for Wednesday, 10 to 12.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- play 3: Facebook lead form. Text + call, no answer, follow-up texts, reply next morning, booked -->
+  <div class="scene stl">
+    <div class="card lead" data-in="0.15"><div class="src" data-icon="FacebookLogo"></div>
+      <div><div class="l1">New lead · Facebook form</div><div class="l2">Clogged drain · 80301</div></div>
+      <div class="el"><span class="tag" data-in="0.15" data-out="0.85"><i data-icon="Clock"></i>Just now</span>
+        <span class="tag on" data-in="1.0" data-out="2.55"><i data-icon="Clock"></i>About 1 min</span>
+        <span class="tag on" data-in="2.7" data-out="3.6"><i data-icon="Clock"></i>5 min later</span>
+        <span class="tag on" data-in="3.75" data-out="5.75"><i data-icon="Clock"></i>Next morning</span>
+        <span class="tag won" data-in="5.9"><i data-icon="Check"></i>Booked</span></div></div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="sig"><i></i></span></div>
+      <div class="thd" data-in="0.9"><div class="av"><img src="/assets/demo/kit/people/p-summit.jpg" alt=""></div>
+        <div class="nm">Summit Ridge Heating &amp; Air</div><div class="tm">Text message</div></div>
+      <div class="thread" data-out="3.5">
+        <div class="bubble" data-in="1.1">Hi Kim, it's Alex from Summit Ridge! Got your request. Which day works for you?</div>
+        <div class="missed" data-in="1.8"><i data-icon="Phone"></i>Missed call from Summit Ridge</div>
+        <div class="bubble" data-in="2.8">Just tried giving you a call. Reply here and I'll get you booked.</div>
+      </div>
+      <div class="thread">
+        <div class="dayline" data-in="3.8">Next morning</div>
+        <div class="bubble" data-in="4.0">Hi Kim, Alex here following up. Is there a day this week that works?</div>
+        <div class="bubble out" data-in="5.0">Friday works</div>
+        <div class="bubble" data-in="5.85">You're booked: Friday, 1 to 3 PM.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- play 4: your own source by API webhook. The dashboard's Lead Journey, ending in the CRM -->
+  <div class="scene stl s4">
+    <div class="card lead" data-in="0.15"><div class="src" data-icon="Code"></div>
+      <div><div class="l1">New lead · API Webhook</div><div class="l2">Furnace tune-up · 80020</div></div>
+      <div class="el"><span class="tag" data-in="0.15" data-out="1.55"><i data-icon="Clock"></i>Just now</span>
+        <span class="tag on" data-in="1.7" data-out="3.45"><i data-icon="Clock"></i>About 1 min</span>
+        <span class="tag won" data-in="3.6"><i data-icon="Check"></i>Booked</span></div></div>
+    <div class="card jr">
+      <div class="jh"><div><div class="jk">Lead Journey</div><div class="jn">Jordan Lee</div><div class="jp">(303) 555-0147</div></div>
+        <div class="jb"><span class="tag ok" data-in="4.4"><i data-icon="ArrowSquareOut"></i>Job in ServiceTitan</span></div></div>
+      <div class="ev" data-in="0.6"><span class="ic" data-icon="Tray"></span><span class="nm">Lead Received</span><span class="dt">API Webhook</span></div>
+      <div class="ev" data-in="1.15"><span class="ic" data-icon="Megaphone"></span><span class="nm">Entered Campaign</span><span class="dt">Speed to Lead</span></div>
+      <div class="ev" data-in="1.75"><span class="ic" data-icon="ChatCircleDots"></span><span class="nm">Text Conversation</span><span class="dt">Sent</span></div>
+      <div class="ev" data-in="2.45"><span class="ic" data-icon="PhoneOutgoing"></span><span class="nm">Outbound Call</span><span class="dt">Answered</span></div>
+      <div class="ev bk" data-in="3.6"><span class="ic" data-icon="CalendarCheck"></span><span class="nm">Job Booked</span><span class="dt">Thu, 8 to 10 AM</span></div>
+    </div>
+  </div>
+</template>
+<script>
+window.MODULE = {
+  heading: 'Wherever the lead comes from',
+  sub: 'Avoca reaches each new lead in about a minute and books the job.',
+  plays: [
+    { title: 'Book marketplace leads by text', desc: 'Angi leads get a text with open dates in about a minute, and book by reply.', dur: 6.6,
+      chain: [{ icon: 'Storefront', label: 'Angi lead', at: 0.2 }, { link: 'solid' }, { icon: 'ChatCircleDots', label: 'Text', at: 1.1 },
+              { link: 'dashed', label: 'Reply' }, { icon: 'Check', label: 'Booked', at: 3.85 }] },
+    { title: "Call web leads while they're still looking", desc: 'A text with open dates, then an AI call straight away. Booked on the call.', dur: 7.2,
+      chain: [{ icon: 'Globe', label: 'Web form', at: 0.2 }, { link: 'solid' }, { icon: 'ChatCircleDots', label: 'Text', at: 1.1 },
+              { link: 'solid' }, { icon: 'Phone', label: 'AI call', at: 2.25 }, { link: 'solid' }, { icon: 'Check', label: 'Booked', at: 4.95 }] },
+    { title: "Keep after leads who don't answer", desc: 'No answer? Avoca follows up on your cadence and stops once they reply or book.', dur: 7.8,
+      chain: [{ icon: 'ChatCircleDots', label: 'Text + call', at: 1.1 }, { link: 'dashed', label: 'No answer' },
+              { icon: 'ArrowsClockwise', label: 'Follow-ups', at: 2.8 }, { link: 'solid' }, { icon: 'Check', label: 'Booked', at: 5.85 }] },
+    { title: 'Book leads from your own systems', desc: 'Post leads by API or webhook. Avoca books them and writes the job to your CRM.', dur: 7,
+      chain: [{ icon: 'Code', label: 'API lead', at: 0.6 }, { link: 'solid' }, { icon: 'ChatCircleDots', label: 'Text + call', at: 1.75 },
+              { link: 'solid' }, { icon: 'CalendarCheck', label: 'Booked', at: 3.6 }, { link: 'solid' }, { icon: 'ArrowSquareOut', label: 'In your CRM', at: 4.4 }] },
+  ],
+  // play 2: the call timer counts up from when the call connects
+  hook(i, lt, s) {
+    s.querySelectorAll('[data-timer]').forEach(n => {
+      const sec = Math.max(0, Math.floor(lt - +n.dataset.timer));
+      n.textContent = '0:' + String(sec).padStart(2, '0');
+    });
+  },
+};
+</script>
+<script src="/assets/demo/kit/icons.js"></script><script src="/assets/demo/kit/module.js"></script>
+</body></html>

@@ -2,6 +2,20 @@
 (head, nav, mobile menu, industries ticker, Book a Demo, footer). Re-run after changing those parts of index.html."""
 import re
 src = open("index.html").read()
+# Solutions menu spotlight: the latest changelog entry (rewrites the marked block in index.html so every page's nav carries it)
+import json as _json_cl, html as _html_cl, re as _re_cl
+_cl0 = _json_cl.load(open("data/changelog.json"))["entries"][0]
+_cli = _cl0.get("image", "")
+if "cdn.sanity.io" in _cli: _cli = _cli.split("?")[0] + "?w=460&h=316&fit=crop&auto=format"
+_cl_spot = f'''<!--cl-spot: filled from data/changelog.json by build-pages.py (latest entry)-->
+            <a href="changelog-post.html?slug={_html_cl.escape(_cl0["slug"])}" class="np-col np-spot np-spot-sol">
+              <span class="np-spot-label">New in Avoca <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
+              <span class="np-spot-title">{_html_cl.escape(_cl0["title"])}</span>
+              <span class="np-spot-img">{f'<img src="{_html_cl.escape(_cli)}" alt="" />' if _cli else ""}</span>
+            </a>
+            <!--/cl-spot-->'''
+_src2 = _re_cl.sub(r"<!--cl-spot:.*?<!--/cl-spot-->", lambda m: _cl_spot, src, count=1, flags=_re_cl.S)
+if _src2 != src: src = _src2; open("index.html", "w").write(src)
 L = src.split("\n")
 def block(start_pat, end_pat, inclusive=True):
     i = next(k for k, l in enumerate(L) if re.search(start_pat, l))
@@ -66,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "94"
+V = "136"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -146,12 +160,12 @@ trades = f"""    <section class="ch-trades bp" data-frame="on">
       </div>
     </section>"""
 SEARCH_ICO = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.4 10.4L14 14" stroke="currentColor" stroke-width="1.3"/></svg>'
-blog_home = bhead.replace("{TITLE}", "Newsroom | Avoca") + "\n" + top + f"""
+blog_home = bhead.replace("{TITLE}", "Blog | Avoca") + "\n" + top + f"""
   <main class="blog-home" id="blogHome">
     <section class="bl-hero bp" data-frame="on">
       {FRAME}
       <div class="cms-wrap">
-        <header class="bl-head"><h1>Avoca Newsroom</h1><p>AI strategy, product updates and stories from the field.</p></header>
+        <header class="bl-head"><h1>Avoca Blog</h1><p>AI strategy, product updates and stories from the field.</p></header>
         <div id="blFeature"></div>
       </div>
     </section>
@@ -878,11 +892,11 @@ for pf in sorted(glob.glob("data/partners/*.json")):
     print(f"built partner-{P['slug']}.html")
 
 
-# ---------------- Industry pages: a copy of the home page with the trade leading the masthead ("Plumbers build a Frontier Business") ----------------
+# ---------------- Industry pages: a copy of the home page with the trade leading the masthead ("Plumbers run a World-Class Business") ----------------
 # One per entry in data/industries.json -> industry-<slug>.html. The trade word sits in a muted cream (.era-ind, styles.css).
 for I in _j.load(open("data/industries.json")):
     pg = open("index.html").read(); trade = _h.unescape(I["nav"])
-    pg = pg.replace('<h1 class="era-h1">Build a Frontier <br>Service Business</h1>', f'<h1 class="era-h1"><span class="era-ind">{_h.escape(I["word"])}</span> build a <br>Frontier Business</h1>', 1)
+    pg = pg.replace('<h1 class="era-h1">Run a World-Class <br>Service Business</h1>', f'<h1 class="era-h1"><span class="era-ind">{_h.escape(I["word"])}</span> run a <br>World-Class Business</h1>', 1)
     pg = pg.replace("<title>Avoca — Growth Lives in Every Call</title>", f"<title>Avoca for {_h.escape(trade)} | AI Front Office</title>", 1)
     pg = pg.replace("Avoca | AI For Service Businesses", f"Avoca for {_h.escape(trade)} | AI Front Office")
     pg = pg.replace('<meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/" />', f'<meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/industry-{I["slug"]}" />', 1)
@@ -1143,6 +1157,12 @@ _backers = f"""    <section class="cr-backers" aria-labelledby="crBackers">
 # values: tall coloured rows (as on the reference's focus areas). Hover, focus or tap a row and the column beside it
 # swaps to that value; it returns to the intro when the pointer leaves.
 _V_TONES = ["b1", "b2", "b3", "b4"]  # blue ombre, light to dark
+# values as the about page's stacked blocks: each one a full-bleed panel in the next blue ombre step, sticking as the next slides over
+_vpanels = "".join(f'''      <section class="cr-panel cr-vpanel" data-tone="{_V_TONES[i % 4]}" aria-labelledby="crV{i}">
+        <p class="cr-vnum" aria-hidden="true">{i + 1:02d}</p>
+        <div class="cr-vpanel-copy"><h3 class="cr-vname" id="crV{i}">{_e(v["name"])}</h3><p>{_e(v["text"])}</p></div>
+      </section>
+''' for i, v in enumerate(_vv["items"]))
 _vrows = "".join(f'<li class="cr-vrow" data-tone="{_V_TONES[i % 4]}"><button type="button" data-i="{i}" aria-pressed="false" aria-controls="crVText"><span>{_e(v["name"])}</span>{_ARR}</button><template><h3>{_e(v["name"])}</h3><p>{_e(v["text"])}</p></template></li>' for i, v in enumerate(_vv["items"]))
 _tm = _cr["team"]
 _jn = _cr["join"]
@@ -1165,20 +1185,11 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
         <div class="cr-cluster" aria-hidden="true">
           {_cr_photos(_CR_TOP, _hv["photos_top"], True)}
         </div>
-        <h1 class="cr-title"><span class="cr-top">{"<br>".join(_hv["title_top"])}</span><br>{"<br>".join(_hv["title_bottom"])}</h1>
+        <h1 class="cr-title">{f'<span class="cr-pre">{_e(_hv["pre"])}</span>' if _hv.get("pre") else ""}<span class="cr-top">{"<br>".join(_hv["title_top"])}</span><br>{"<br>".join(_hv["title_bottom"])}</h1>
         <div class="cr-lede"><p>{_e(_hv["lede"])}</p>{_btn(_hv["cta"], "#open-roles")}</div>
       </div>
       <div class="cr-strip" aria-hidden="true">
           {_cr_photos(_CR_STRIP, _hv["photos_strip"], False)}
-      </div>
-    </section>
-{_backers}    <div class="cr-stack">
-{_panel(_cr["who"])}{_panel(_cr["how"], flip=True)}    </div>
-    <section class="cr-values" aria-labelledby="crValuesTitle">
-      <ul class="cr-vrows" role="list">{_vrows}</ul>
-      <div class="cr-vside">
-        <h2 id="crValuesTitle">{_e(_vv["heading"])}</h2>
-        <div class="cr-vtext" id="crVText" aria-live="polite"><p>{_e(_vv["body"])}</p></div>
       </div>
     </section>
     <section class="cr-team" aria-label="A word from the team">
@@ -1189,11 +1200,18 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
       </div>
       <button class="cr-vid-btn" type="button" aria-label="Pause video" data-state="playing"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
     </section>
+{_backers}    <section class="cr-values" aria-labelledby="crValuesTitle">
+      <ul class="cr-vrows" role="list">{_vrows}</ul>
+      <div class="cr-vside">
+        <h2 id="crValuesTitle">{_e(_vv["heading"])}</h2>
+        <div class="cr-vtext" id="crVText" aria-live="polite"><p>{_e(_vv["body"])}</p></div>
+      </div>
+    </section>
     <section class="cr-join" aria-labelledby="crJoinTitle">
       <div class="cr-join-in">
-        <div class="cr-grid100" id="crGrid100" aria-hidden="true" data-n="{_e(_jn["stat"])}" data-ms="{",".join(str(m["at"]) for m in _jn["milestones"])}" data-photos="{",".join(_cr["about_photos"])}"></div>
+        <div class="cr-grid100" id="crGrid100" aria-hidden="true" data-n="{_e(_jn["stat"])}" data-ms="{",".join(str(m["at"]) for m in _jn["milestones"])}" data-hc="{_e(_json.dumps(_jn.get("headcount", [])))}"></div>
         <div class="cr-join-copy">
-          <h2 id="crJoinTitle"><em>{_e(_jn["stat"])}</em> {_e(_jn["stat_label"])}</h2>
+          <h2 id="crJoinTitle">{"<br>".join(_e(t) for t in _jn["title"].split(chr(10)))}</h2>
           <p>{_e(_jn["body"])}</p>
           <ol class="cr-ms">{"".join(f'<li data-at="{m["at"]}"><span>{_e(m["label"])}</span>' + (f'<time>{_e(m["date"])}</time>' if m.get("date") else '<i class="cr-skel cr-ms-skel" aria-label="Date to come"></i>') + '</li>' for m in _jn["milestones"])}</ol>
         </div>
@@ -1204,7 +1222,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
         <ul class="cr-bf-list">
           {_benefits}
         </ul>
-        <div class="cr-bf-copy"><h2 id="crBfTitle">{_e(_bf["title"])}</h2><div class="cr-bf-out" id="crBfOut" aria-live="polite"><p class="cr-bf-intro">{_e(_bf["body"])}</p></div><p class="cr-bf-note">{_e(_bf["note"])}</p></div>
+        <div class="cr-bf-copy"><h2 id="crBfTitle">{_e(_bf["title"])}</h2><p class="cr-bf-intro">{_e(_bf["body"])}</p><p class="cr-bf-note">{_e(_bf["note"])}</p><div class="cr-bf-out" id="crBfOut" aria-live="polite"></div></div>
       </div>
     </section>
     <section class="cr-roles" id="open-roles" aria-labelledby="crRolesTitle">
@@ -1623,6 +1641,663 @@ for P in _sg:
     open(f'{P["slug"]}.html', "w").write(pg.replace("{V}", V))
     print(f'built {P["slug"]}.html')
 
+# ---------------- Outbound Messaging (avoca.ai/outbound): copy from the Carey draft (data/outbound.json), structure from
+# Sierra's Ghostwriter page. hero (H1 left, CTAs right) -> product film (skeleton) -> logo bento -> why it works (three
+# skeleton modules) -> ROI (giant count + a field of 775 squares, 760 lit) -> customer results (the about page's sticky
+# panels: selfie-style video left, story right, then flipped) -> closing CTA -> footer. JS: outbound.js (+ careers.js for the panels).
+_ob = _json.load(open("data/outbound.json"))
+_obH, _obW, _obR, _obS = _ob["hero"], _ob["why"], _ob["roi"], _ob["stories"]
+_ob_logos = "".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy"></li>' if l["src"] else f'<li><span class="cr-skel sg-logo-skel" role="img" aria-label="{_e(l["name"])} logo to come"></span></li>' for l in _ob["logos"])
+# "Why it works": the PE problem cards (segments.css .sg-pb), drawn with the PE drawing kit (_pz boxes, .pa-* lines; the camera tilts
+# and the boxes gain depth while a card plays; segments.js plays the cards one at a time). Outbound's own scenes; cameras in outbound.css.
+def _oa1():  # one sequence: four channels on a line; the path draws through them and each turns blue as it's reached
+    X = (70, 150, 230, 310)
+    svg = f'<path class="pa-hair" d="{"".join(f"M{x} 183v3" for x in range(44, 361, 8))}"/><path class="pa-line" d="M40 180H360"/>'
+    svg += "".join(f'<path class="pa-draw" pathLength="1" d="M{x + 12} 150H{x + 92}" style="--d:{.15 + k * .3}s"/>' for k, x in enumerate(X[:-1]))
+    bx = "".join(_pz(x, 138, 24, 24, _PZ_C["1"], 24, "pa-adopt", f"--d:{.15 + k * .3}s;--own:{_PZ_C['1']}") for k, x in enumerate(X))
+    return svg, bx
+def _oa2():  # audiences: ServiceTitan feeds four lists, which grow from the floor one after another
+    axis = "".join(f"M40 {y}h{6 if (260 - y) % 50 == 0 else 3}" for y in range(260, 49, -10))
+    svg = f'<path class="pa-hair" d="{axis}M40 260H366"/>'
+    H = [(30, 74, "1"), (30, 150, "3"), (30, 112, "2"), (30, 56, "1")]
+    bx = "".join(_pz(100 + 62 * k, 260 - h, 30, h, _PZ_C[c], 30, "pa-bar", f"--h2:{h2};--d:{.1 + k * .14}s") for k, (h, h2, c) in enumerate(H))
+    svg += "".join(f'<path class="pa-draw" pathLength="1" d="M{115 + 62 * k} {258 - h2}V{240 - h2}" style="--d:{.5 + k * .14}s"/>' for k, (h, h2, c) in enumerate(H))
+    return svg, bx
+def _oa3():  # stops when booked: the path reaches the booking (ring), and the steps queued after it are crossed out
+    X = (70, 150, 230, 310)
+    svg = '<path class="pa-line" d="M40 180H360"/><path class="pa-draw" pathLength="1" d="M82 150H162" style="--d:.1s"/>'
+    svg += '<circle class="pa-ring" cx="162" cy="150" r="30"/>'
+    svg += '<g class="pa-xg">' + "".join(f'<path class="pa-x" d="M{x - 2} 136l28 28M{x + 26} 136l-28 28"/>' for x in X[2:]) + '</g>'
+    bx = _pz(X[0], 138, 24, 24, _PZ_C["2"], 24) + _pz(X[1], 138, 24, 24, _PZ_C["4"], 24, "pa-adopt", f"--d:.1s;--own:{_PZ_C['2']}")
+    bx += "".join(_pz(x, 138, 24, 24, _PZ_C["1"], 24, "oa-q", f"--d:{.45 + k * .12}s") for k, x in enumerate(X[2:]))
+    return svg, bx
+def _oa4():  # every reply gets booked: a reply moves onto the schedule and lands in an open slot
+    slots = [(200 + 40 * c, 96 + 40 * r) for r in range(3) for c in range(4)]
+    svg = "".join(f'<rect class="pa-slot" x="{x}" y="{y}" width="28" height="28"/>' for x, y in slots)
+    svg += '<path class="pa-draw" pathLength="1" d="M102 150H200V150H254" style="--d:.15s"/><circle class="pa-ring" cx="254" cy="150" r="26"/>'
+    bx = "".join(_pz(x + 2, y + 2, 24, 24, _PZ_C["4"], 24) for k, (x, y) in enumerate(slots) if k in (0, 3, 6, 9))
+    bx += _pz(78, 138, 24, 24, _PZ_C["2"], 24, "pa-sq", "--mx:164;--my:0")
+    return svg, bx
+_ob_art = [_pa_art(k + 1, *f()) for k, f in enumerate((_oa1, _oa2, _oa3, _oa4))]
+# Outbound "How it works": three flat drawings (from the avoca-how-it-works-outbound pack, simplified to the PE card kit).
+# Each is fully drawn at rest; .is-play (outbound.js, one card at a time) adds the colour and the connections.
+_HIW = _json.load(open("data/hiw-icons.json"))
+def _hic(k, x, y, sz, cls=""):
+    return f'<path class="{cls}" d="{_HIW[k]}" transform="translate({x} {y}) scale({sz / 256})"/>'
+import re as _re_m
+_AV_SPIN = "".join(f'<path d="{d}"/>' for d in _re_m.findall(r'<path d="([^"]+)"', open("assets/avoca-spin-blue.svg").read()))  # the spinning Avoca mark (117x115)
+def _hiw1():  # every channel, one sequence: four channels at rest; on hover they round into circles, swing into a ring of seven steps around the spinning Avoca mark
+    import math
+    ch = [("chat", "Text"), ("phone", "AI call"), ("envelope", "Email"), ("mailbox", "Mail"), ("chat", "Text"), ("phone", "AI call"), ("envelope", "Email")]
+    S, CY = 48, 140
+    xs = [200 + (i - 1.5) * 84 for i in range(4)]
+    RX, RY, R = 200, 150, 92  # ring centre + radius; steps run clockwise from the top
+    o = (f'<circle class="hw-rail hw-ringb" cx="{RX}" cy="{RY}" r="{R}"/>'
+         f'<circle class="hw-ring" pathLength="1" cx="{RX}" cy="{RY}" r="{R}" transform="rotate(-90 {RX} {RY})"/>'
+         f'<g class="hw-mark"><g class="hw-spin"><animateTransform attributeName="transform" type="rotate" from="0 {RX} {RY}" to="-360 {RX} {RY}" dur="9s" repeatCount="indefinite"/>'
+         f'<g transform="translate({RX - 33.9} {RY - 33.35}) scale(.58)">{_AV_SPIN}</g></g></g>')
+    for i, (ic, lb) in enumerate(ch):
+        a_ = -math.pi / 2 + i * 2 * math.pi / 7
+        nx, ny = RX + R * math.cos(a_), RY + R * math.sin(a_)
+        x, y = (xs[i], CY) if i < 4 else (nx, ny)  # the three extra steps wait on the ring and fade in
+        lab = f'<text class="hw-l" x="{x}" y="{y + S/2 + 22}" text-anchor="middle">{lb}</text>' if i < 4 else ""
+        o += (f'<g class="hw-node{" hw-x" if i >= 4 else ""}" style="--tx:{nx - x:.1f}px;--ty:{ny - y:.1f}px;--d:{.6 + i * .14:.2f}s">'
+              f'<g class="hw-t"><rect class="hw-face" x="{x - S/2}" y="{y - S/2}" width="{S}" height="{S}"/>{_hic(ic, x - 11, y - 11, 22, "hw-ic")}</g>{lab}</g>')
+    return f'<svg viewBox="0 0 400 300">{o}</svg>'
+def _hiw2():  # audiences from ServiceTitan: the source goes navy, the lines draw out, the three lists light (land together)
+    rows = [("unsold", "Unsold estimates", "1,284"), ("memberships", "Memberships", "3,562"), ("winBack", "Past customers", "2,047")]
+    TX, CY, T, TR, RX, RW, RH = 72, 150, 76, 136, 156, 222, 42
+    ys = [CY + (i - 1) * 58 for i in range(3)]
+    o = (f'<path class="hw-rail" d="M{TX + T/2} {CY}H{TR}M{TR} {ys[0]}V{ys[2]}' + "".join(f"M{TR} {y}H{RX}" for y in ys) + '"/>'
+         f'<path class="hw-draw hw-feed" pathLength="1" d="M{TX + T/2} {CY}H{TR}"/>'
+         f'<path class="hw-draw hw-trunk" pathLength="1" d="M{TR} {CY}V{ys[0]}M{TR} {CY}V{ys[2]}"/>'
+         f'<g class="hw-src"><rect class="hw-sh" x="{TX - T/2 + 6}" y="{CY - T/2 + 6}" width="{T}" height="{T}"/><rect class="hw-face" x="{TX - T/2}" y="{CY - T/2}" width="{T}" height="{T}"/>'
+         f'<path class="hw-ic" d="{_HIW["servicetitan"]}" transform="translate({TX - 21} {CY - 19.2}) scale({42 / 153})"/></g>')
+    for i, (ic, lb, n) in enumerate(rows):
+        y = ys[i]
+        o += (f'<g class="hw-row hw-r{i}"><path class="hw-draw hw-stub" pathLength="1" d="M{TR} {y}H{RX}"/>'
+              f'<rect class="hw-box" x="{RX}" y="{y - RH/2}" width="{RW}" height="{RH}"/>'
+              f'<rect class="hw-face" x="{RX}" y="{y - RH/2}" width="{RH}" height="{RH}"/>{_hic(ic, RX + RH/2 - 10, y - 10, 20, "hw-ic")}'
+              f'<text class="hw-l hw-rl" x="{RX + RH + 12}" y="{y + 4.5}">{lb}</text><text class="hw-ct" x="{RX + RW - 12}" y="{y + 4.5}" text-anchor="end">{n}</text>'
+              f'<rect class="hw-bar" x="{RX + RH}" y="{y + RH/2 - 3}" width="{RW - RH}" height="3"/></g>')
+    return f'<svg viewBox="0 0 400 300">{o}</svg>'
+def _hiw3():  # stops when it's booked: the job books on the board, the queued steps are crossed out, the campaign stops
+    st = [("chat", "Text", "Sent"), ("phone", "AI call", "Wed"), ("envelope", "Email", "Fri"), ("mailbox", "Mail", "Mon")]
+    LX, LW, RH, P0 = 34, 178, 38, 52
+    o = ""
+    for i, (ic, lb, wh) in enumerate(st):
+        y = P0 + i * 48
+        q = "" if i == 0 else f' hw-q" style="--d:{(3 - i) * .12:.2f}s'
+        o += (f'<g class="hw-step{q}"><rect class="hw-box" x="{LX}" y="{y}" width="{LW}" height="{RH}"/>'
+              f'<rect class="hw-face{" hw-done" if i == 0 else ""}" x="{LX}" y="{y}" width="{RH}" height="{RH}"/>{_hic(ic, LX + RH/2 - 9, y + RH/2 - 9, 18, "hw-ic" + (" hw-done-ic" if i == 0 else ""))}'
+              f'<text class="hw-l hw-rl" x="{LX + RH + 12}" y="{y + RH/2 + 4.5}">{lb}</text><text class="hw-ct" x="{LX + LW - 12}" y="{y + RH/2 + 4.5}" text-anchor="end">{wh}</text>'
+              + ("" if i == 0 else f'<path class="hw-strike" pathLength="1" d="M{LX + RH + 8} {y + RH/2}H{LX + LW - 8}"/>') + '</g>')
+    JX, JY, JW, JH = 240, 84, 128, 112
+    stop = f'<g class="hw-stop"><rect x="{LX}" y="{P0 + 4 * 48 + 6}" width="{LW}" height="32"/><text x="{LX + LW/2}" y="{P0 + 4 * 48 + 26.5}" text-anchor="middle">Campaign stopped</text></g>'
+    o = f'<g class="hw-col">{o}{stop}</g>'  # the steps sit centred at rest and slide left on hover to make room for the job board
+    o += (f'<text class="hw-cap" x="{JX}" y="{JY - 12}">JOB BOARD</text><rect class="hw-slot" x="{JX}" y="{JY}" width="{JW}" height="{JH}"/>'
+          f'<g class="hw-job"><rect class="hw-sh" x="{JX + 6}" y="{JY + 6}" width="{JW}" height="{JH}"/><rect class="hw-box" x="{JX}" y="{JY}" width="{JW}" height="{JH}"/>'
+          f'<rect class="hw-jh" x="{JX}" y="{JY}" width="{JW}" height="30"/>{_hic("check", JX + 10, JY + 8, 14, "hw-jic")}<text class="hw-jt" x="{JX + 32}" y="{JY + 19.5}">Booked</text>'
+          f'{_hic("calendarCheck", JX + 12, JY + 44, 18, "hw-ic")}<text class="hw-l" x="{JX + 38}" y="{JY + 58}">Tune-up</text>'
+          f'<text class="hw-ct" x="{JX + 12}" y="{JY + 90}">Thu 8–10 AM</text></g>'
+          )
+    return f'<svg viewBox="0 0 400 300">{o}</svg>'
+_HIW_ART = [_hiw1(), _hiw2(), _hiw3()]
+_ob_why = "".join(f'<li class="sg-pb hw-card hw-c{k + 1}"><div class="sg-pb-art oa-art hw-art" aria-hidden="true">{_HIW_ART[k % 3]}</div><div class="sg-pb-body"><h3>{_e(w["title"])}</h3><p class="sg-pb-text">{_e(w["text"])}</p></div></li>' for k, w in enumerate(_obW["items"]))
+
+# ---- Four plays (Sierra-style rows): copy + step rail on one side, a phone playing the real sequence on the other
+_obP = _ob.get("plays")
+_OBP_IC = {
+  "text": '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  "call": '<svg viewBox="0 0 24 24"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>',
+  "mail": '<svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg>',
+  "book": '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+}
+_OBP_KIC = [  # eyebrow icons: estimate, tune-up, renewal, win-back
+  '<svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5l-8.5 8.5a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5L17 4l3 3-2.5 2.5"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+]
+_OBP_RIC = {
+  "Customer": '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+  "Job": '<svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5l-8.5 8.5a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5L17 4l3 3-2.5 2.5"/></svg>',
+  "When": '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+}
+def _obp_rowic(k, v):  # booked-card row icons: the channel that booked it gets its own glyph
+  if k in _OBP_RIC: return _OBP_RIC[k]
+  lv = v.lower()
+  return _OBP_IC["call" if "call" in lv else "text" if "text" in lv else "mail" if "mail" in lv else "book"]
+def _obp_txt(t): return _e(t).replace("\n", "<br>")
+def _ob_play(p, n):
+  steps = "".join(
+    (f'<li class="obp-gap" data-s="{k}"><span>{_e(lb)}</span></li>' if ic == "gap" else
+     f'<li data-s="{k}"><i>{_OBP_IC[ic]}</i><span>{_e(lb)}</span></li>') for k, (ic, lb) in enumerate(p["steps"]))
+  th, call, post, book = [], "", "", ""
+  for k, e in enumerate(p["events"]):
+    a = f' data-e="{k}" data-s="{e["s"]}"'
+    t = e["t"]
+    if t in ("biz", "me"): th.append(f'<p class="obp-b obp-{t}"{a}>{_obp_txt(e["text"])}</p>')
+    elif t == "gap": th.append(f'<p class="obp-g"{a}>{_e(e["text"])}</p>')
+    elif t == "post": post = f'<div class="obp-post"{a} data-t="post"><div class="obp-post-l">{('<div class="obp-post-img"><img src="' + e["img"] + '" alt="" loading="lazy" decoding="async"></div>') if e.get("img") else ""}<span class="obp-post-k">Summit Ridge</span><b>{_e(e["head"])}</b><span>{_e(e["text"])}</span></div><div class="obp-post-r"><i class="obp-stamp"></i><i class="obp-pm"></i><em></em><em></em><em></em></div></div>'
+    elif t == "book":
+      rows = "".join(f'<li style="--i:{m}"><span><i>{_obp_rowic(kk, vv)}</i>{_e(kk)}</span><b>{_e(vv)}</b></li>' for m, (kk, vv) in enumerate(e.get("rows", [])))
+      book = f'<div class="obp-book"{a} data-t="book"><div class="obp-bk-h"><i>{_OBP_IC["book"]}</i><span><b>Job booked</b>{_e(e["text"])}</span></div><ul class="obp-bk-rows">{rows}</ul></div>'
+    elif t == "call":
+      lines = "".join(f'<p class="obp-b obp-{w}" data-l="{m}">{_obp_txt(x)}</p>' for m, (w, x) in enumerate(e["lines"]))
+      call = f'<div class="obp-call"{a} data-t="call"><div class="obp-call-id"><i>{_OBP_IC["call"]}</i><b>{_e(_obP["biz"])}</b><span>{_e(e["time"])}</span></div><div class="obp-call-th">{lines}</div></div>'
+  return (f"""          <li class="obp-it" data-p="{n}">
+            <button type="button" class="obp-tab" aria-controls="obpStage"><h3>{_e(p.get("tag", p["key"]))}</h3></button>
+            <div class="obp-more"><div>
+              <p class="obp-text">{_e(p["text"])}</p>
+              <ol class="obp-steps obp-row" role="list" aria-label="Sequence">{steps}</ol>
+            </div></div>
+            <i class="obp-prog" aria-hidden="true"></i>
+          </li>
+""", f"""        <div class="obp-set" data-p="{n}">
+          {post}
+          <div class="obp-ph"><div class="obp-scr">
+            <div class="obp-bar"><b>9:41</b><span class="obp-sys"><svg viewBox="0 0 17 10.7"><rect x="0" y="6.7" width="3" height="4" rx="1"/><rect x="4.7" y="4.7" width="3" height="6" rx="1"/><rect x="9.3" y="2.3" width="3" height="8.4" rx="1"/><rect x="14" y="0" width="3" height="10.7" rx="1"/></svg><svg viewBox="0 0 15.3 11"><path d="M7.66 2.34c2.08 0 4.08.8 5.59 2.23.11.11.3.11.41 0l1.09-1.1a.3.3 0 0 0 0-.43A9.95 9.95 0 0 0 7.66 0C5.1 0 2.63.98.75 3.04a.3.3 0 0 0 0 .43l1.09 1.1c.11.11.3.11.41 0a8.06 8.06 0 0 1 5.41-2.23Zm0 3.53c1.14 0 2.24.43 3.08 1.2.11.11.3.1.41-.01l1.09-1.1a.3.3 0 0 0 0-.43 6.45 6.45 0 0 0-9.15 0 .3.3 0 0 0 0 .43l1.09 1.1c.11.11.3.12.41.01a4.53 4.53 0 0 1 3.07-1.2Zm2.13 2.4a.3.3 0 0 0-.01-.43 3.1 3.1 0 0 0-4.24 0 .3.3 0 0 0-.01.43l1.9 1.92c.12.12.31.12.43 0l1.93-1.92Z"/></svg><svg class="obp-bat" viewBox="0 0 24.3 11.3"><rect x=".5" y=".5" width="21" height="10.3" rx="2.7" fill="none" stroke="currentColor" opacity=".35"/><rect x="2" y="2" width="18" height="7.3" rx="1.3"/><path d="M23 3.7v4a2.2 2.2 0 0 0 0-4Z" opacity=".4"/></svg></span></div>
+            <div class="obp-head"><i><img src="assets/outbound/sr-avatar.jpg" alt=""></i><b>{_e(_obP["biz"])}</b></div>
+            <div class="obp-th">{"".join(th)}</div>
+            {call}
+          </div></div>
+          {book}
+        </div>
+""")
+# the four plays condensed into one section: a list of plays on the left (the active one opens to its steps),
+# one stage on the right that plays the active play's sequence, then moves on to the next
+_obp_parts = [_ob_play(p, n) for n, p in enumerate(_obP["items"])] if _obP else []
+_ob_plays = (f"""    <section class="ob-plays" aria-labelledby="obPlays">
+      <article class="obp obp-one">
+        <div class="obp-left">
+        <div class="sg-pb-head obp-hd"><h2 id="obPlays">{_e(_obP["title"])}</h2><p>{_e(_obP.get("sub", ""))}</p></div>
+        <ol class="obp-list" role="list">
+{"".join(c for c, _ in _obp_parts)}        </ol>
+        </div>
+        <div class="obp-stage" id="obpStage" aria-hidden="true">
+{"".join(st for _, st in _obp_parts)}        </div>
+      </article>
+    </section>
+""" if _obP else "")
+_OB_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg>'
+def _ob_media(s):  # the story's own YouTube film, muted and looping behind; the button plays it with sound. No film: its photo.
+    if s.get("youtube"):
+        y = s["youtube"]
+        return f'''          <div class="ob-st-main ob-st-yt" data-yt="{y}"><img src="{s["img"]}" alt="" loading="lazy" decoding="async"><iframe src="https://www.youtube-nocookie.com/embed/{y}?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist={y}&amp;controls=0&amp;rel=0&amp;modestbranding=1&amp;playsinline=1" title="{_e(s["name"])} customer story" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" loading="lazy" tabindex="-1"></iframe></div>
+          <button type="button" class="ob-st-play" data-yt-play aria-label="Play the {_e(s["name"])} story with sound"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z" fill="currentColor"/></svg><span>Watch the story</span></button>'''
+    if s.get("img"):
+        return f'          <div class="ob-st-main"><img src="{s["img"]}" alt="{_e(s["name"])}" loading="lazy" decoding="async"></div>'
+    return f'          <div class="ob-st-main cr-skel" role="img" aria-label="{_e(s["name"])} customer video to come"></div>'
+_OB_QM = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" transform="rotate(180 128 128)" d="M116,72v88a48.05,48.05,0,0,1-48,48,8,8,0,0,1,0-16,32,32,0,0,0,32-32v-8H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56h60A16,16,0,0,1,116,72ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Z"/></svg>'  # the customer stories' sharp slab quote mark (same as QMK)
+def _ob_story(s, i):
+    logo = f'<img class="ob-st-logo" src="{s["logo"]}" alt="{_e(s["name"])}" loading="lazy">' if s["logo"] else f'<span class="ob-st-logo cr-skel" role="img" aria-label="{_e(s["name"])} logo to come"></span>'
+    q = f'<blockquote class="ob-st-q"><span class="st-qmark ob-st-qm">{_OB_QM}</span><p>“{_e(s["quote"])}”</p><footer><b>{_e(s["by"])}</b> {_e(s["role"])}</footer></blockquote>' if s.get("quote") else ""
+    return f"""      <section class="cr-panel ob-st{" cr-flip" if i % 2 else ""}" aria-labelledby="obSt{i}">
+        <div class="cr-panel-img ob-st-media">
+{_ob_media(s)}
+          <span class="ob-st-tag">{_e(s["name"])}</span>
+        </div>
+        <div class="cr-panel-copy ob-st-copy">
+          {logo}
+          <h3 class="ob-st-title" id="obSt{i}">{_e(s["title"])}</h3>
+          <p class="ob-st-stat"><b>{_e(s["stat"])}</b><span>{_e(s["stat_label"])}</span></p>
+          {q}
+          <a class="sg-xlink ob-st-link" href="{s["href"]}">Read the case study {_ARR}</a>
+        </div>
+      </section>
+"""
+_obsp = _obR["split"]
+_ob_close = cta.replace('<section class="cta"', '<section class="cta" id="talk"', 1).replace("<h2>Never Miss a Moment</h2>", f'<h2>{_e(_ob["close"]["title"])}</h2>').replace('data-size="lg">Book a Demo</button>', f'data-size="lg">{_e(_ob["close"]["button"])}</button>')
+_obhead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="outbound.css?v={V}" />\n</head>')
+_obhead = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(_ob["meta"])}"', _obhead)
+_obhead = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(_ob["seo_title"])} | Avoca"', _obhead)
+_obhead = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(_ob["meta"])}"', _obhead)
+_obtop = top.replace('<body class="cms">', '<body class="cms cr-body sg-body ob-body">').replace("https://www.avoca.ai/outbound", "outbound.html")
+# "What the data shows": two stat cards (white, navy hard shadow), under Why it works
+_ob_data = f"""    <section class="ob-data" aria-labelledby="obData">
+      <div class="sg-pb-head"><h2 id="obData">{_e(_obR["title"])}</h2></div>
+      <div class="ob-data-grid">
+        <div class="ob-stat"><p class="ob-stat-k">{_e(_obR["big"]["eyebrow"])}</p><p class="ob-stat-n">{_e(_obR["big"]["num"])}</p><h3>{_e(_obR["big"]["label"])}</h3><p class="ob-stat-src">{_e(_obR["big"]["src"])}</p></div>
+        <div class="ob-stat is-brand"><p class="ob-stat-k">{_e(_obsp["eyebrow"])}</p><p class="ob-stat-n">{_obsp["of"]} of {_obsp["total"]}</p><h3>{_e(_obsp["label"])}</h3><p class="ob-stat-src">{_e(_obsp["src"])}</p></div>
+      </div>
+    </section>
+"""
+_OB_DATA = False  # "What the data shows" cards hidden for now (Esteban, Dec 7); flip to True to bring them back
+_OB_ROI = False  # ROI section hidden for now (Esteban, Dec 7); flip to True to bring it back
+_ob_roi = f"""    <section class="ob-roi" aria-labelledby="obRoi">
+      <div class="ob-roi-head"><h2 class="ob-h2" id="obRoi">{_e(_obR["title"])}</h2></div>
+      <div class="ob-roi-big">
+        <p class="ob-roi-num" data-count="{_e(_obR["big"]["num"])}">{_e(_obR["big"]["num"])}</p>
+        <div class="ob-roi-cap"><h3>{_e(_obR["big"]["label"])}</h3><p class="ob-src">{_e(_obR["big"]["src"])}</p></div>
+      </div>
+      <div class="ob-roi-split">
+        <div class="ob-roi-copy">
+          <p class="ob-roi-eyebrow">{_e(_obsp["eyebrow"])}</p>
+          <p class="ob-roi-of"><b data-count="{_obsp["of"]}">{_obsp["of"]}</b> <span>of {_obsp["total"]}</span></p>
+          <h3>{_e(_obsp["label"])}</h3>
+          <p class="ob-src">{_e(_obsp["src"])}</p>
+          <ul class="ob-key" aria-hidden="true"><li><i class="is-call"></i>Booked by the AI call, never replied to the text</li><li><i></i>Replied to the text</li></ul>
+        </div>
+        <div class="ob-field" id="obField" data-of="{_obsp["of"]}" data-total="{_obsp["total"]}" role="img" aria-label="{_obsp["of"]} of {_obsp["total"]} squares lit"></div>
+      </div>
+      <div class="ob-demo" aria-label="Outbound demo">
+        <div class="ob-demo-frame cr-skel" role="img" aria-label="Outbound demo from the collateral library, to come"><span class="ob-film-tag">Outbound demo · collateral library</span></div>
+      </div>
+    </section>
+"""
+outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" + _obtop + f"""
+  <main class="cr-page sg-page ob-page">
+    <section class="ob-hero" aria-labelledby="obTitle">
+      <div class="ob-hero-in">
+        <div class="ob-hero-main"><p class="sg-eyebrow ob-eyebrow">{_e(_obH["eyebrow"])}</p>
+        <h1 class="ob-title" id="obTitle"><span>{_e(_obH["title"][0])}</span> <span class="ob-t2">{_e(_obH["title"][1])}</span></h1></div>
+        <div class="ob-hero-side"><p>{_e(_obH["sub"])}</p><div class="sg-ctas">{_sgbtn(_obH["cta"]["label"], _obH["cta"]["href"])}{_sgbtn(_obH["cta2"]["label"], _obH["cta2"]["href"], "cream")}</div></div>
+      </div>
+    </section>
+    <section class="ob-film" aria-label="{_e(_ob["film"]["label"])}">
+      <div class="ob-film-frame" role="img" aria-label="{_e(_ob["film"]["label"])}{"" if _ob["film"].get("anim") else " to come"}">{f'<video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"].get("poster", _ob["film"]["bg"])}" autoplay muted loop playsinline aria-hidden="true"></video>' if _ob["film"].get("video") else f'<img class="ob-film-bg" src="{_ob["film"]["bg"]}" alt="" loading="eager" decoding="async">'}{f'<iframe class="ob-film-anim" data-src="{_ob["film"]["anim"]}" title="Avoca outbound campaign animation" aria-hidden="true" tabindex="-1"></iframe>' if _ob["film"].get("anim") else ""}</div>
+    </section>
+    <section class="cr-backers sg-logos ob-logos" aria-labelledby="obLogos">
+      <div class="cr-backers-in">
+        <h2 id="obLogos" class="sg-sr">Who runs on Avoca</h2>
+        <div class="ob-marq"><ul class="ob-marq-row">{_ob_logos}</ul><ul class="ob-marq-row" aria-hidden="true">{_ob_logos.replace(' alt="', ' alt="" data-alt="')}</ul></div>
+      </div>
+    </section>
+    <section class="ob-why" aria-labelledby="obWhy">
+      <div class="sg-pb-head"><h2 id="obWhy">{_e(_obW["title"])}</h2>{f'<p>{_e(_obW["sub"])}</p>' if _obW.get("sub") else ""}</div>
+      <ul class="sg-pb-grid ob-why-grid" role="list">{_ob_why}</ul>
+    </section>
+{_ob_data if _OB_DATA else ""}{_ob_plays}{_ob_roi if _OB_ROI else ""}    <section class="ob-stories" aria-labelledby="obStories">
+      <h2 class="sg-sr" id="obStories">{_e(_obS["title"])}</h2>
+      <div class="cr-stack ob-stack">
+{"".join(_ob_story(s, i) for i, s in enumerate(_obS["items"]))}      </div>
+    </section>
+  </main>
+{_ob_close}
+{footer}
+  <script src="btn.js?v=1"></script>
+  <script src="nav.js?v=1794969011"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
+  <script src="lottie-icons.js?v={{V}}"></script>
+  <script src="careers.js?v={{V}}"></script>
+  <script src="outbound.js?v={{V}}"></script>
+  <script src="cta-form.js?v=2"></script>
+  <script src="sky.js?v=1"></script>
+  <script src="stripes.js"></script>
+  <script src="footer-mark.js?v=7"></script>
+  <script src="mobile.js?v=36"></script>
+</body>
+</html>
+"""
+open("outbound.html", "w").write(outbound.replace("{V}", V))
+print("built outbound.html")
+
+# ---------------- Product pages (AI CSR, Simple Scheduler, Web Chat, Speed to Lead, Google LSA, Coach, Analytics): the outbound
+# template with each product's own hero animation (assets/<slug>/hero/anim.html, from the Dec 7 product hero sources), why-cards,
+# a features accordion (one stage per feature: a skeleton until its section animation is built) and two customer stories.
+# Copy: data/products.json. Product links in the nav and footer point at these pages; outbound.html's too.
+_PR = _json.load(open("data/products.json"))
+_PR_LINKS = {"https://www.avoca.ai/" + p["slug"]: p["slug"] + ".html" for p in _PR["pages"]}
+_PR_LINKS["https://www.avoca.ai/outbound"] = "outbound.html"
+def _pr_links(s):
+    for a, b in _PR_LINKS.items(): s = s.replace(f'href="{a}"', f'href="{b}"')
+    return s
+_CS_BY = {c["slug"]: c for c in _cs}
+def _pr_story(slug):
+    c, x = _CS_BY[slug], _PR["stories"][slug]
+    return {"logo": c["logo"], "name": x["name"], "title": x.get("headline") or c.get("caseStudyTitle") or c["title"], "stat": x["stat"], "stat_label": x["stat_label"],
+            "quote": x.get("quote", ""), "by": x.get("by", ""), "role": x.get("role", ""), "href": f"customer.html?slug={slug}", "img": _cimg(c)}
+_DEMO_IC = None
+def _demo_ic(n):
+    global _DEMO_IC
+    if _DEMO_IC is None:
+        t = open("assets/demo/kit/icons.js").read()
+        _DEMO_IC = _json.loads(t[t.index("{"):t.rindex("}") + 1])
+    return f'<svg viewBox="0 0 256 256" aria-hidden="true"><path d="{_DEMO_IC.get(n, "")}"/></svg>'
+def _pr_demo(F, slug):
+    # a demo module (assets/demo/<name>/, from the demo-modules kit): the play list stays native here, the module's
+    # animated panel plays in the stage (?stage mode) and follows the list by postMessage
+    def steps(f):
+        o, k = [], 0
+        for st in f["steps"]:
+            if st[0] == "gap": o.append(f'<li class="obp-gap" data-s="{k}"><span>{_e(st[1])}</span></li>')
+            else: o.append(f'<li data-s="{k}"><i>{_demo_ic(st[0])}</i><span>{_e(st[1])}</span></li>'); k += 1
+        return "".join(o)
+    items = "".join(f"""          <li class="obp-it" data-p="{n}" data-dur="{f['dur']}"{(' data-audio="' + f['audio']['src'] + '" data-off="' + str(f['audio']['off']) + '"') if f.get('audio') else ''}>
+            <button type="button" class="obp-tab" aria-controls="{slug}Stage"><h3>{_e(f["title"])}</h3></button>
+            <div class="obp-more"><div>
+              <p class="obp-text">{_e(f["text"])}</p>
+              <ol class="obp-steps obp-row obp-steps-f" role="list" aria-label="Steps">{steps(f)}</ol>
+            </div></div>
+            <i class="obp-prog" aria-hidden="true"></i>
+          </li>
+""" for n, f in enumerate(F["items"]))
+    snd = ('<button type="button" class="obp-snd" aria-pressed="false">' + _demo_ic("SpeakerX").replace("<svg", '<svg class="obp-snd-x"') + _demo_ic("SpeakerHigh").replace("<svg", '<svg class="obp-snd-on"') + '<span>Play with sound</span></button>') if any(f.get("audio") for f in F["items"]) else ""
+    return f"""    <section class="ob-plays" aria-labelledby="{slug}Feat">
+      <article class="obp obp-one obp-feat obp-demo" data-demo="{F['demo']}">
+        <div class="obp-left">
+        <div class="sg-pb-head obp-hd"><h2 id="{slug}Feat">{_e(F["title"])}</h2><p>{_e(F.get("sub", ""))}</p></div>
+        <ol class="obp-list" role="list">
+{items}        </ol>
+        </div>
+        <div class="obp-stage" id="{slug}Stage">
+          <iframe src="assets/demo/{F['demo']}/index.html?stage&amp;v={V}" title="{_e(F["title"])}: product demo" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+          {snd}
+        </div>
+      </article>
+    </section>
+"""
+def _pr_feat(F, slug):
+    if F.get("demo"): return _pr_demo(F, slug)
+    items = "".join(f"""          <li class="obp-it" data-p="{n}">
+            <button type="button" class="obp-tab" aria-controls="{slug}Stage"><h3>{_e(f["title"])}</h3></button>
+            <div class="obp-more"><div>
+              <p class="obp-text">{_e(f["text"])}</p>
+            </div></div>
+            <i class="obp-prog" aria-hidden="true"></i>
+          </li>
+""" for n, f in enumerate(F["items"]))
+    sets = "".join(f'        <div class="obp-set" data-p="{n}"><div class="obf-skel cr-skel" role="img" aria-label="{_e(f["title"])} animation, to come"></div></div>\n' for n, f in enumerate(F["items"]))
+    return f"""    <section class="ob-plays" aria-labelledby="{slug}Feat">
+      <article class="obp obp-one obp-feat">
+        <div class="obp-left">
+        <div class="sg-pb-head obp-hd"><h2 id="{slug}Feat">{_e(F["title"])}</h2><p>{_e(F.get("sub", ""))}</p></div>
+        <ol class="obp-list" role="list">
+{items}        </ol>
+        </div>
+        <div class="obp-stage" id="{slug}Stage" aria-hidden="true">
+{sets}        </div>
+      </article>
+    </section>
+"""
+# ---------------- product "How it works" hover animations: the outbound cards' system (hw-* look, light-blue fill + blue icons on
+# hover, waterfall timing via --d/--t) applied to every product page. Each card is drawn at rest; hover plays it once and holds.
+def _st(d=None, t=None, **kw):
+    v = [f"--d:{d:.2f}s"] if d is not None else []
+    if t is not None: v.append(f"--hxt:{t:.2f}s")
+    v += [f"--{k}:{x}" for k, x in kw.items()]
+    return f' style="{";".join(v)}"' if v else ""
+def _tw(s, fs=12.5): return len(s) * fs * .56
+def _hx_tile(x, y, s, ic, d, rd=False, isz=None):
+    isz = isz or s * .44
+    return (f'<rect class="hw-face hx-lit{" hx-rd" if rd else ""}"{_st(d, r=f"{s/2}px")} x="{x - s/2}" y="{y - s/2}" width="{s}" height="{s}"/>'
+            f'<g{_st(d)} class="hx-icg">{_hic(ic, x - isz/2, y - isz/2, isz, "hw-ic hx-ic")}</g>')
+def _hx_row(x, y, w, h, ic, label, d, right="", right_in=True, rcls="hw-ct"):
+    o = (f'<rect class="hw-box" x="{x}" y="{y - h/2}" width="{w}" height="{h}"/>' + _hx_tile(x + h/2, y, h, ic, d, isz=h * .48)
+         + f'<text class="hw-l hw-rl" x="{x + h + 12}" y="{y + 4.5}">{label}</text>')
+    if right: o += f'<g class="{"hx-in hx-inx" if right_in else ""}"{_st(d + .1)}><text class="{rcls}" x="{x + w - 12}" y="{y + 4.5}" text-anchor="end">{right}</text></g>'
+    return o
+def _hx_chip(cx, y, text, d, solid=True, cls="hx-in"):
+    w = _tw(text, 12) + 26
+    return (f'<g class="{cls}{" hx-pop" if cls == "hx-in" else ""}"{_st(d)}><rect class="{"hx-chip" if solid else "hx-chip2"}" x="{cx - w/2}" y="{y - 14}" width="{w}" height="28"/>'
+            f'<text class="{"hx-chipt" if solid else "hx-chipt2"}" x="{cx}" y="{y + 4.2}" text-anchor="middle">{text}</text></g>')
+def _hx_mark(cx, cy, sz, d):
+    k = sz / 117
+    return f'<g class="hx-mk"{_st(d)}><g transform="translate({cx - 58.5 * k:.2f} {cy - 57.5 * k:.2f}) scale({k:.4f})">{_AV_SPIN}</g></g>'
+def _hx_svg(o): return f'<svg viewBox="0 0 400 300">{o}</svg>'
+
+def hx_fan(srcs, chip):  # lead sources (left) flow into Avoca (right); sources light top to bottom, lines land together
+    n = len(srcs); ys = [150 + (i - (n - 1) / 2) * 52 for i in range(n)]; HX, HY, HS = 304, 150, 76
+    o = "".join(f'<path class="hw-rail" d="M190 {y}H236V{HY}H{HX - HS/2}"/>' for y in ys)
+    for i, ((ic, lb), y) in enumerate(zip(srcs, ys)):
+        d = .1 + i * .12
+        o += _hx_row(40, y, 150, 38, ic, lb, d) + f'<path class="hw-draw"{_st(d + .15, 1.05 - d)} pathLength="1" d="M190 {y}H236V{HY}H{HX - HS/2}"/>'
+    o += (f'<rect class="hw-face hx-lit"{_st(1.05)} x="{HX - HS/2}" y="{HY - HS/2}" width="{HS}" height="{HS}"/>' + _hx_mark(HX, HY, 40, 1.05)
+          + _hx_chip(HX, HY + HS/2 + 26, chip, 1.25))
+    return _hx_svg(o)
+
+def hx_thread(first, replies, chip):  # the customer's message sits at rest; the replies stream in on hover, then the chip
+    chipo = _hx_chip(200, 46, chip, 1.35)
+    o = ""
+    y = 92
+    def bub(side, text, cls, st=""):
+        w = _tw(text, 12.5) + 30; x = 348 - w if side == "r" else 80
+        av = "" if side == "r" else f'<circle class="hx-av" cx="62" cy="{y}" r="13"/>{_hx_mark(62, y, 15, 0).replace("hx-mk", "hx-mkw")}'
+        st = st[:-1] + f';--o:{"100% 100%" if side == "r" else "0% 100%"}"' if st else st
+        return (f'<g class="{cls}"{st}>{av}<rect class="{"hx-bubr" if side == "r" else "hx-bubl"}" x="{x}" y="{y - 18}" width="{w}" height="36" rx="12"/>'
+                f'<text class="{"hx-btr" if side == "r" else "hx-btl"}" x="{x + 15}" y="{y + 4.5}">{text}</text></g>')
+    o += bub("r", first, "")
+    n = len(replies)
+    for i, (side, text) in enumerate(replies):
+        y += 52; d = .2 + (i - 1) * .3
+        o += bub(side, text, "", "") if i == 0 else bub(side, text, "hx-in", _st(d, max(.6, 1.4 - d)))
+    return _hx_svg(chipo + f'<g class="hx-glide"{_st(.05, 1.3, gy="32px")}>{o}</g>')
+
+def hx_booked(rows):  # the job card is there at rest (what / when / who); hover syncs it: header turns Synced (plug + ServiceTitan mark), the details fill in
+    X, Y, W, H = 84, 64, 232, 172
+    o = (f'<rect class="hw-box" x="{X}" y="{Y}" width="{W}" height="{H}"/><rect class="hx-jh0" x="{X}" y="{Y}" width="{W}" height="36"/>'
+         f'{_hic("calendarBlank", X + 14, Y + 11, 14, "hw-ic")}<text class="hw-l hw-rl" x="{X + 36}" y="{Y + 22.5}">New job</text>'
+         f'<g class="hx-fade"{_st(.2, .5)}><rect class="hw-jh" x="{X}" y="{Y}" width="{W}" height="36"/><text class="hw-jt" x="{X + 36}" y="{Y + 22.5}">Synced</text></g>'
+         f'<g class="hx-in hx-pop"{_st(.35, .6)}>{_hic("plugs", X + 13, Y + 10, 16, "hw-jic")}</g>'
+         f'<g class="hx-in hx-pop"{_st(.5, .6)}><path class="hx-st" d="{_HIW["servicetitan"]}" transform="translate({X + W - 32} {Y + 9}) scale({20 / 153:.4f})"/></g>')  # the job lands in ServiceTitan
+    for i, (ic, k, v) in enumerate(rows):
+        y = Y + 36 + 28 + i * 42; d = .35 + i * .12
+        o += (f'<g{_st(d)}>{_hic(ic, X + 16, y - 9, 18, "hw-ic hx-ic")}</g><text class="hw-ct" x="{X + 44}" y="{y + 4.5}">{k}</text>'
+              f'<g class="hx-in hx-inx"{_st(d, 1.15 - d)}><text class="hw-l hw-rl" x="{X + W - 14}" y="{y + 4.5}" text-anchor="end">{v}</text></g>'
+              + (f'<path class="hx-rule" d="M{X + 14} {y + 21}H{X + W - 14}"/>' if i < len(rows) - 1 else ""))
+    return _hx_svg(o)
+
+def hx_pick(opts, sel, cap):  # four options; on hover the others step back and the picked one lights, rounds and gets a check
+    o = f'<text class="hw-cap" x="56" y="66">{cap}</text>'
+    for i, (ic, lb) in enumerate(opts):
+        x, y = 56 + (i % 2) * 148, 80 + (i // 2) * 84; W, H = 140, 72
+        s = i == sel
+        o += (f'<g class="{"hx-pk" if s else "hx-dim"}"{_st(.15 if not s else .35)}><rect class="hw-box{" hx-lit" if s else ""}"{_st(.35)} x="{x}" y="{y}" width="{W}" height="{H}"/>'
+              f'<g{_st(.35)}>{_hic(ic, x + 14, y + 14, 22, "hw-ic" + (" hx-ic" if s else ""))}</g><text class="hw-l" x="{x + 14}" y="{y + 58}">{lb}</text></g>')
+        if s: o += f'<g class="hx-in hx-pop"{_st(.65, .6)}><circle class="hx-dot" cx="{x + W - 18}" cy="{y + 18}" r="10"/>{_hic("check", x + W - 24, y + 12, 12, "hx-chk")}</g>'
+    return _hx_svg(o)
+
+def hx_slots(days, rows, taken, pick):  # a week of arrival windows: full ones are greyed, open ones light up, one gets picked
+    o = ""
+    for j, dy in enumerate(days): o += f'<text class="hw-cap" x="{68 + j * 70 + 30}" y="62" text-anchor="middle">{dy}</text>'
+    k = 0
+    for i, tm in enumerate(rows):
+        for j in range(len(days)):
+            x, y = 68 + j * 70, 74 + i * 46
+            if (i, j) in taken:
+                o += f'<rect class="hx-full" x="{x}" y="{y}" width="60" height="36"/>'
+            elif (i, j) == pick:
+                o += (f'<rect class="hw-box hx-lit"{_st(.2 + k * .05)} x="{x}" y="{y}" width="60" height="36"/><rect class="hx-pick hx-in hx-pop"{_st(.95, .55)} x="{x}" y="{y}" width="60" height="36"/>'
+                      f'<text class="hx-slt" x="{x + 30}" y="{y + 22}" text-anchor="middle">{tm}</text><g class="hx-in"{_st(.95, .5)}><text class="hx-slt hx-tw" x="{x + 30}" y="{y + 22}" text-anchor="middle">{tm}</text></g>')
+            else:
+                o += f'<rect class="hw-box hx-lit"{_st(.2 + k * .05, .5)} x="{x}" y="{y}" width="60" height="36"/><text class="hx-slt" x="{x + 30}" y="{y + 22}" text-anchor="middle">{tm}</text>'
+            k += 1
+    return _hx_svg(o)
+
+def hx_board(days, rows, taken, pick):  # Simple Scheduler "Synced with ServiceTitan": the windows come off your ServiceTitan
+    # board. At rest the header names the board; hover syncs it (header turns blue, Synced), open windows light, one is picked
+    X, W = 68, 270
+    o = (f'<rect class="hx-jh0" x="{X - 4}" y="30" width="{W}" height="34"/>'
+         f'<g class="hx-fade"{_st(.1, .45)}><rect class="hw-jh" x="{X - 4}" y="30" width="{W}" height="34"/></g>'
+         f'<path class="hx-st" d="{_HIW["servicetitan"]}" transform="translate({X + 6} 35) scale({24 / 153:.4f})"/>'
+         f'<text class="hw-l hw-rl" x="{X + 38}" y="51.5">Your ServiceTitan board</text>'
+         f'<g class="hx-in hx-pop"{_st(.3, .5)}>{_hic("plugs", X + W - 70, 39, 16, "hw-jic")}<text class="hw-jt" x="{X + W - 50}" y="51.5">Synced</text></g>')
+    for j, dy in enumerate(days): o += f'<text class="hw-cap" x="{X + j * 70 + 30}" y="88" text-anchor="middle">{dy}</text>'
+    k = 0
+    for i, tm in enumerate(rows):
+        for j in range(len(days)):
+            x, y = X + j * 70, 98 + i * 42
+            if (i, j) in taken:
+                o += f'<rect class="hx-full" x="{x}" y="{y}" width="60" height="34"/>'
+            elif (i, j) == pick:
+                o += (f'<rect class="hw-box hx-lit"{_st(.35 + k * .04)} x="{x}" y="{y}" width="60" height="34"/><rect class="hx-pick hx-in hx-pop"{_st(1.0, .55)} x="{x}" y="{y}" width="60" height="34"/>'
+                      f'<text class="hx-slt" x="{x + 30}" y="{y + 21}" text-anchor="middle">{tm}</text><g class="hx-in"{_st(1.0, .5)}><text class="hx-slt hx-tw" x="{x + 30}" y="{y + 21}" text-anchor="middle">{tm}</text></g>')
+            else:
+                o += f'<rect class="hw-box hx-lit"{_st(.35 + k * .04, .5)} x="{x}" y="{y}" width="60" height="34"/><text class="hx-slt" x="{x + 30}" y="{y + 21}" text-anchor="middle">{tm}</text>'
+            k += 1
+    return _hx_svg(o)
+
+def hx_site(url, brand, services, cta):  # Simple Scheduler "Live in minutes": your booking page, in your brand. At rest it is
+    # drawn; hover lights the logo, the services land together and a Live chip pops on the address bar. No code anywhere.
+    X, Y, W, H = 64, 40, 272, 222
+    o = (f'<rect class="hw-box" x="{X}" y="{Y}" width="{W}" height="{H}"/><rect class="hx-jh0" x="{X}" y="{Y}" width="{W}" height="30"/>'
+         + "".join(f'<circle class="hx-full" cx="{X + 14 + i * 12}" cy="{Y + 15}" r="3.5"/>' for i in range(3))
+         + f'<text class="hw-ct" x="{X + 56}" y="{Y + 19}">{url}</text>'
+         + _hx_chip(X + W - 36, Y + 15, "Live", 1.0)
+         + _hx_tile(X + 32, Y + 62, 36, "house", .1)
+         + f'<text class="hw-l hw-rl" x="{X + 60}" y="{Y + 66.5}">{brand}</text>'
+         + f'<text class="hw-cap" x="{X + 14}" y="{Y + 106}">PICK A SERVICE</text>')
+    for i, (ic, lb) in enumerate(services):
+        x = X + 14 + i * 84; y = Y + 116; d = .3 + i * .1
+        o += (f'<rect class="hw-box hx-lit"{_st(d, 1.0 - d)} x="{x}" y="{y}" width="76" height="52"/>'
+              f'<g{_st(d, 1.0 - d)}>{_hic(ic, x + 10, y + 8, 16, "hw-ic hx-ic")}</g><text class="hw-l" x="{x + 10}" y="{y + 42}">{lb}</text>')
+    o += (f'<rect class="hx-chip" x="{X + 14}" y="{Y + H - 40}" width="{W - 28}" height="28"/>'
+          f'<text class="hx-chipt" x="{X + W / 2}" y="{Y + H - 21.8}" text-anchor="middle">{cta}</text>')
+    return _hx_svg(o)
+
+def hx_fields(rows, bars=None):  # rows light top to bottom; values (and score bars) land together
+    n = len(rows); ys = [150 + (i - (n - 1) / 2) * 58 for i in range(n)]
+    o = ""
+    for i, ((ic, lb, v), y) in enumerate(zip(rows, ys)):
+        d = .1 + i * .14
+        o += _hx_row(64, y, 272, 42, ic, lb, d, v, rcls="hx-val")
+        if bars: o += f'<rect class="hw-bar"{_st(d + .1, 1.2 - d, bw=bars[i])} x="{64 + 42}" y="{y + 21 - 3}" width="{272 - 42}" height="3"/>'
+    return _hx_svg(o)
+
+_HX_N = [0]
+def _hx_av(cx, cy, r, src):
+    _HX_N[0] += 1; cid = f"hxc{_HX_N[0]}"
+    return (f'<clipPath id="{cid}"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath>'
+            f'<image class="hx-img" href="{src}" x="{cx - r}" y="{cy - r}" width="{2*r}" height="{2*r}" clip-path="url(#{cid})" preserveAspectRatio="xMidYMid slice"/>')
+_HX_WAVE = [.35, .6, .9, .55, .75, 1, .65, .4, .8, .95, .5, .7, .45, .85, .6, .3]
+def _hx_wave(x, y, n, h, d, gap=8):
+    return "".join(f'<rect class="hx-vb"{_st(d + i * .03, .7)} x="{x + i * gap}" y="{y - h * _HX_WAVE[i % 16]}" width="4" height="{h * _HX_WAVE[i % 16]:.1f}"/>' for i in range(n))
+def hx_call(photo, name, sub, a, b):  # a call card: the status chip swaps and the voice line comes up as the call connects
+    X, Y, W, H = 64, 78, 272, 146
+    o = (f'<rect class="hw-box hx-lit"{_st(.1)} x="{X}" y="{Y}" width="{W}" height="{H}"/>' + _hx_av(X + 38, Y + 40, 20, photo)
+         + f'<text class="hw-l" x="{X + 70}" y="{Y + 36}">{name}</text><text class="hw-ct" x="{X + 70}" y="{Y + 54}">{sub}</text>'
+         + _hx_chip(X + W - 16 - (_tw(a, 12) + 26) / 2, Y + 40, a, 0, False, "hx-out")
+         + _hx_chip(X + W - 16 - (_tw(b, 12) + 26) / 2, Y + 40, b, .45)
+         + f'<path class="hx-rule" d="M{X + 18} {Y + 78}H{X + W - 18}"/>' + _hx_wave(X + 22, Y + 124, 29, 28, .55))
+    return _hx_svg(o)
+def hx_calls(rows):  # every call recorded: each row's voice line draws in and a check lands, all together
+    o = ""
+    for i, (ph, nm, sub) in enumerate(rows):
+        y = 150 + (i - 1) * 66; d = .1 + i * .12
+        o += (f'<rect class="hw-box hx-lit"{_st(d)} x="40" y="{y - 26}" width="320" height="52"/>' + _hx_av(66, y, 14, ph)
+              + f'<text class="hw-l hw-rl" x="90" y="{y - 2}">{nm}</text><text class="hw-ct" x="90" y="{y + 14}">{sub}</text>'
+              + _hx_wave(196, y + 10, 14, 20, d + .1, 7)
+              + f'<g class="hx-in hx-pop"{_st(d + .4, 1.2 - d - .4)}><circle class="hx-dot" cx="{340}" cy="{y}" r="9"/>{_hic("check", 334.5, y - 5.5, 11, "hx-chk")}</g>')
+    return _hx_svg(o)
+def hx_flag(lines, flag_i, note):  # the transcript sits at rest; on hover the miss is flagged and the coaching note slides in
+    o = ""; y = 66
+    for i, (side, text) in enumerate(lines):
+        w = _tw(text, 12.5) + 30; x = 348 - w if side == "r" else 52
+        f = i == flag_i
+        o += (f'<rect class="{"hx-bubr" if side == "r" else "hx-bubl"}{" hx-flagb" if f else ""}"{_st(.2)} x="{x}" y="{y - 18}" width="{w}" height="36" rx="12"/>'
+              f'<text class="{"hx-btr" if side == "r" else "hx-btl"}" x="{x + 15}" y="{y + 4.5}">{text}</text>')
+        if f: o += f'<g class="hx-in hx-pop"{_st(.3, .5)}><circle class="hx-fl" cx="{x + w + 16}" cy="{y}" r="11"/>{_hic("flag", x + w + 10, y - 6, 12, "hx-flic")}</g>'
+        y += 48
+    o += (f'<g class="hx-in"{_st(.6, .7)}><rect class="hx-note" x="52" y="{y - 8}" width="296" height="48"/><rect class="hx-notel" x="52" y="{y - 8}" width="3" height="48"/>'
+          f'<text class="hw-cap" x="68" y="{y + 9}">COACHING</text><text class="hw-l hw-rl" x="68" y="{y + 28}">{note}</text></g>')
+    return _hx_svg(f'<g class="hx-glide"{_st(.1, 1.1, gy="45px", gy2="18px")}>{o}</g>')
+def hx_ask(prompt, bars, cap="BOOKING RATE · 30 DAYS"):  # ask Avo: the question sits at rest; the answer chart grows, bars land together
+    w = _tw(prompt, 12.5) + 30
+    q = f'<g><rect class="hx-bubr" x="{352 - w}" y="38" width="{w}" height="36" rx="12"/><text class="hx-btr" x="{352 - w + 15}" y="60.5">{prompt}</text></g>'
+    o = f'<rect class="hw-box" x="48" y="92" width="304" height="170"/><g class="hx-in"{_st(.2, .6)}><text class="hw-cap" x="64" y="114">{cap}</text></g>'
+    top = max(v for _, v in bars)
+    for i, (lb, v) in enumerate(bars):
+        x = 72 + i * 56; h = 96 * v; d = .3 + i * .08
+        o += (f'<rect class="hx-colb{" hx-top" if v == top else ""}"{_st(d, 1.2 - d)} x="{x}" y="{236 - h:.1f}" width="32" height="{h:.1f}"/>'
+              f'<g class="hx-in"{_st(d, 1.2 - d)}><text class="hw-ct" x="{x + 16}" y="252" text-anchor="middle">{lb}</text></g>')
+    return _hx_svg(q + o)
+
+_HX_ART = {
+  "inbound": [hx_call("assets/inbound/hero/p-maria.jpg", "Maria G.", "Incoming call", "Ringing", "Answered"),
+              hx_thread("My AC stopped cooling.", [("l", "Sorry to hear it. Warm air at the vents?"), ("r", "Yes, since this morning."), ("l", "I can get a tech out today.")], "AI on the call"),
+              hx_booked([("wrench", "Job", "AC repair"), ("clock", "When", "Today, 2–4 PM"), ("user", "Customer", "Maria G.")])],
+  "simple-scheduler": [hx_pick([("snowflake", "AC repair"), ("flame", "Heating"), ("drop", "Plumbing"), ("lightning", "Electrical")], 0, "WHAT DO YOU NEED?"),
+              hx_board(["MON", "TUE", "WED", "THU"], ["8–10", "10–12", "1–3", "3–5"], {(0, 0), (0, 1), (1, 0), (2, 2), (3, 1), (0, 3), (3, 3)}, (1, 2)),
+              hx_site("summitridge.com/book", "Summit Ridge", [("snowflake", "Cooling"), ("flame", "Heating"), ("drop", "Plumbing")], "Book now")],
+  "web-chat": [hx_thread("Do you service tankless heaters?", [("l", "Yes, we install and repair them."), ("l", "Want me to book a visit?")], "Answered in 3 s"),
+              hx_fields([("wrench", "Service", "Tankless repair"), ("mapPin", "Address", "1420 Oak St"), ("user", "Contact", "(512) 555-0147")]),
+              hx_booked([("wrench", "Job", "Tankless repair"), ("clock", "When", "Thu 8–10 AM"), ("chat", "Source", "Web chat")])],
+  "speed-to-lead": [hx_fan([("house", "Angi"), ("shieldCheck", "Google"), ("star", "Yelp"), ("globe", "Your website")], "New lead"),
+              hx_thread("Need a water heater quote.", [("l", "Hi Tom! Leaking, or just old?"), ("r", "Just old. Need a price."), ("l", "Free estimate Thu 10–12?")], "Replied in 6 s"),
+              hx_booked([("wrench", "Job", "Water heater estimate"), ("clock", "When", "Thu 10 AM–12 PM"), ("house", "Source", "Angi")])],
+  "google-lsa": [hx_fan([("phoneIncoming", "Ad call"), ("chatText", "Ad message")], "New lead"),
+              hx_call("assets/google-lsa/hero/p-dan.jpg", "Dan W.", "Google ad lead", "Calling", "Connected"),
+              hx_booked([("wrench", "Job", "Furnace repair"), ("clock", "When", "Today, 4–6 PM"), ("shieldCheck", "Source", "Google ads")])],
+  "direct-mail": [hx_fan([("house", "Around a job"), ("mapPin", "Zip codes"), ("user", "Your customers")], "Mail list"),
+              hx_pick([("snowflake", "$89 tune-up"), ("tag", "10% off repairs"), ("star", "Neighbor deal"), ("flame", "Free furnace check")], 0, "PICK AN OFFER"),
+              hx_fields([("phone", "Called the card", "9 jobs"), ("mapPin", "Matched by address", "5 jobs"), ("chartBar", "Revenue", "$7,340")], bars=[.64, .36, 1])],
+  "coach": [hx_calls([("assets/coach/hero/p-ana.jpg", "Ana R.", "CSR · Austin"), ("assets/coach/hero/p-marco.jpg", "Marco D.", "CSR · Dallas"), ("assets/coach/hero/p-dee.jpg", "Dee L.", "CSR · Tampa")]),
+              hx_fields([("phone", "Greeting", "92"), ("wrench", "Diagnosis", "78"), ("calendarCheck", "Booking", "85")], bars=[.92, .78, .85]),
+              hx_flag([("r", "How much is a tune-up?"), ("l", "I'd have to check on that."), ("r", "Okay, I'll call around.")], 1, "Quote the tune-up price here.")],
+  "analytics": [hx_fields([("tag", "Spend", "$20,700"), ("user", "Leads", "640"), ("calendarCheck", "Booked", "268"), ("check", "Paying", "142")], bars=[1, .62, .42, .3]),
+              hx_fan([("chartBar", "Closed revenue"), ("check", "Paid jobs"), ("user", "Customers")], "From ServiceTitan"),
+              hx_ask("Where should I spend next?", [("Google", .65), ("LSA", 1), ("Angi", .25), ("Organic", .85)], "ROAS BY CHANNEL")],
+}
+def _pr_page(P):
+    H, W_, F = P["hero"], P["why"], P["film"]
+    art = _HX_ART.get(P["slug"], [])
+    why = "".join(f'<li class="sg-pb{" hw-card hwx" if n < len(art) else ""}"><div class="sg-pb-art oa-art{" hw-art" if n < len(art) else ""}" aria-hidden="true">{art[n] if n < len(art) else ""}</div><div class="sg-pb-body"><h3>{_e(w["title"])}</h3><p class="sg-pb-text">{_e(w["text"])}</p></div></li>' for n, w in enumerate(W_["items"]))
+    ctas = _sgbtn(H["cta"]["label"], H["cta"]["href"]) + (_sgbtn(H["cta2"]["label"], H["cta2"]["href"], "cream") if H.get("cta2") else "")
+    hd = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="outbound.css?v={V}" />\n</head>')
+    hd = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(P["meta"])}"', hd)
+    hd = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(P["seo_title"])} | Avoca"', hd)
+    hd = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(P["meta"])}"', hd)
+    tp = _pr_links(top.replace('<body class="cms">', f'<body class="cms cr-body sg-body ob-body pr-body pr-{P["slug"]}">'))
+    close = cta.replace('<section class="cta"', '<section class="cta" id="talk"', 1).replace("<h2>Never Miss a Moment</h2>", f'<h2>{_e(P["close"]["title"])}</h2>').replace('data-size="lg">Book a Demo</button>', f'data-size="lg">{_e(P["close"]["button"])}</button>')
+    stories = "".join(_ob_story(_pr_story(s), i) for i, s in enumerate(P["stories"]))
+    faq = (f"""    <section class="sg-sec sg-faq" aria-labelledby="prFaq">
+      <div class="cr-wrap">
+        <div class="sg-faq-head"><h2 class="sg-h2" id="prFaq">FAQ</h2></div>
+        <div class="sg-faq-list">{"".join(f'<details class="sg-faq-i"><summary><span>{_e(f["q"])}</span><i class="sg-ind" aria-hidden="true"></i></summary><p>{_e(f["a"])}</p></details>' for f in P["faq"])}</div>
+      </div>
+    </section>
+""" if P.get("faq") else "")
+    return hd.replace("{TITLE}", f'{_e(P["seo_title"])} | Avoca') + "\n" + tp + f"""
+  <main class="cr-page sg-page ob-page pr-page">
+    <section class="ob-hero" aria-labelledby="prTitle">
+      <div class="ob-hero-in">
+        <div class="ob-hero-main"><p class="sg-eyebrow ob-eyebrow">{_e(H["eyebrow"])}</p>
+        <h1 class="ob-title" id="prTitle"><span>{_e(H["title"][0])}</span> <span class="ob-t2">{_e(H["title"][1])}</span></h1></div>
+        <div class="ob-hero-side"><p>{_e(H["sub"])}</p><div class="sg-ctas">{ctas}</div></div>
+      </div>
+    </section>
+    <section class="ob-film" aria-label="{_e(F["label"])}">
+      <div class="ob-film-frame" role="img" aria-label="{_e(F["label"])}"><video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"]["poster"]}" autoplay muted loop playsinline aria-hidden="true"></video><iframe class="ob-film-anim" data-src="{F["anim"]}"{f' data-ext="{F["ext"]}"' if F.get("ext") else ""} title="{_e(F["label"])}" aria-hidden="true" tabindex="-1"></iframe></div>
+    </section>
+    <section class="cr-backers sg-logos ob-logos" aria-labelledby="prLogos">
+      <div class="cr-backers-in">
+        <h2 id="prLogos" class="sg-sr">Who runs on Avoca</h2>
+        <div class="ob-marq"><ul class="ob-marq-row">{_ob_logos}</ul><ul class="ob-marq-row" aria-hidden="true">{_ob_logos.replace(' alt="', ' alt="" data-alt="')}</ul></div>
+      </div>
+    </section>
+    <section class="ob-why" aria-labelledby="prWhy">
+      <div class="sg-pb-head"><h2 id="prWhy">{_e(W_["title"])}</h2>{f'<p>{_e(W_["sub"])}</p>' if W_.get("sub") else ""}</div>
+      <ul class="sg-pb-grid ob-why-grid" role="list">{why}</ul>
+    </section>
+{_pr_feat(P["features"], P["slug"].replace("-", ""))}    <section class="ob-stories" aria-labelledby="prStories">
+      <h2 class="sg-sr" id="prStories">Customer results</h2>
+      <div class="cr-stack ob-stack">
+{stories}      </div>
+    </section>
+{faq}  </main>
+{close}
+{_pr_links(footer)}
+  <script src="btn.js?v=1"></script>
+  <script src="nav.js?v=1794969011"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
+  <script src="lottie-icons.js?v={{V}}"></script>
+  <script src="careers.js?v={{V}}"></script>
+  <script src="outbound.js?v={{V}}"></script>
+  <script src="cta-form.js?v=2"></script>
+  <script src="sky.js?v=1"></script>
+  <script src="stripes.js"></script>
+  <script src="footer-mark.js?v=7"></script>
+  <script src="mobile.js?v=36"></script>
+</body>
+</html>
+"""
+for _P in _PR["pages"]:
+    open(f'{_P["slug"]}.html', "w").write(_pr_page(_P).replace("{V}", V))
+    print(f'built {_P["slug"]}.html')
+# outbound links to its sibling product pages too
+open("outbound.html", "w").write(_pr_links(outbound).replace("{V}", V))
+
 # ---------------- Become a Partner: the about page's visual system (careers.css + segments.css) on a partner-program
 # structure: hero -> partner logos -> what partners get + numbers -> how it works -> tier comparison (three columns,
 # apply buttons) -> who we partner with -> partner quote -> FAQ -> closing CTA. Copy in data/partners.json.
@@ -1910,12 +2585,17 @@ def _pk_build_zip():
         for k, _n, _p in _PK_LOTTIE: z.write(f"assets/lottie/{k}.json", f"avoca-press-kit/icons/animated/{k}.json")
         z.writestr("avoca-press-kit/about.txt", _PK_ABOUT + "\n\nWebsite: https://www.avoca.ai\n")
 _pk_build_zip()
+# company facts: hover any one for a small copy button
+def _pk_cp(text, what):
+    return f'<button type="button" class="pk-cp" data-copy="{_h.escape(text)}" aria-label="Copy {_h.escape(what)}">{_PK_COPY_ICON}<em data-copy-label></em></button>'
+def _pk_cpw(html, text, what): return f'<span class="pk-cpw">{html}{_pk_cp(text, what)}</span>'
 # no banner or navbar on the press kit
+_m_stmt = f'{_cr["hero"]["title_top"][0]} {_cr["hero"]["title_bottom"][0]}.'
 presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class="cms pk-nonav">\n' + f"""
   <main class="pk-page">
     <section class="pk-hero" aria-labelledby="pkTitle">
       <div class="pk-wrap pk-hero-in">
-        <div class="pk-hero-copy"><h1 class="pk-title" id="pkTitle">Press Kit</h1>
+        <div class="pk-hero-copy"><h1 class="pk-title" id="pkTitle">Avoca Press Kit</h1>
         <p class="pk-lede">Logos, colors and type for writing about Avoca.</p>
         <div class="pk-ctas">{_pk_btn("Download Full Press Kit", "assets/press/avoca-press-kit.zip", "blue", " download")}</div></div>
         <nav class="pk-toc" aria-label="Press kit sections"><a href="#logo"><span>Logo</span><svg class="pk-toc-ar" viewBox="0 0 256 256" aria-hidden="true" data-lt="arrow-right"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a><a href="#color"><span>Color</span><svg class="pk-toc-ar" viewBox="0 0 256 256" aria-hidden="true" data-lt="arrow-right"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a><a href="#type"><span>Typography</span><svg class="pk-toc-ar" viewBox="0 0 256 256" aria-hidden="true" data-lt="arrow-right"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a><a href="#icons"><span>Icons</span><svg class="pk-toc-ar" viewBox="0 0 256 256" aria-hidden="true" data-lt="arrow-right"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a><a href="#company"><span>Company</span><svg class="pk-toc-ar" viewBox="0 0 256 256" aria-hidden="true" data-lt="arrow-right"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></nav>
@@ -1976,14 +2656,14 @@ presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class=
         <div class="pk-head"><div><span class="pk-num">05</span><h2 class="pk-h2" id="pkCompany">Company</h2></div><p>Who we are, what we believe and how to reach us.</p></div>
         <div class="pk-co">
           <div class="pk-co-card pk-co-about"><p class="pk-eyebrow">About</p><blockquote>{_PK_ABOUT}</blockquote><button type="button" class="pk-chip" data-copy="{_PK_ABOUT}">{_PK_COPY_ICON}<span data-copy-label>Copy text</span></button></div>
-          <div class="pk-co-card pk-co-mission"><p class="pk-eyebrow">Mission</p><p class="pk-co-big">{_e(_cr["hero"]["title_top"][0])} {_e(_cr["hero"]["title_bottom"][0])}.</p><p>{_e(_cr["hero"]["lede"])}</p></div>
-          <div class="pk-co-card pk-co-values"><p class="pk-eyebrow">Values</p><ol>{"".join(f'<li><b>{_e(v["name"])}</b><p>{_e(v["text"])}</p></li>' for v in _cr["values"]["items"])}</ol></div>
+          <div class="pk-co-card pk-co-mission"><p class="pk-eyebrow">Mission</p><p class="pk-co-big">{_pk_cpw(_m_stmt, _m_stmt, "mission")}</p><p>{_pk_cpw(_e(_cr["hero"]["lede"]), _cr["hero"]["lede"], "mission line")}</p></div>
+          <div class="pk-co-card pk-co-values"><p class="pk-eyebrow">Values</p><ol>{"".join(f'<li class="pk-cpw"><b>{_e(v["name"])}</b><p>{_e(v["text"])}</p>{_pk_cp(v["name"] + ": " + v["text"], v["name"])}</li>' for v in _cr["values"]["items"])}</ol></div>
           <div class="pk-co-card pk-co-contact"><p class="pk-eyebrow">Contact</p><dl>
-            <dt>Phone</dt><dd><a href="tel:+19292053914">(929) 205-3914</a></dd>
-            <dt>Email</dt><dd><a href="mailto:all@avoca.ai">all@avoca.ai</a></dd>
-            <dt>Address</dt><dd>55 5th Ave, Floor 17<br>New York, NY 10003</dd>
-            <dt>Website</dt><dd><a href="https://www.avoca.ai">avoca.ai</a></dd></dl></div>
-          <div class="pk-co-card pk-co-investors"><p class="pk-eyebrow">Investors</p><p class="pk-co-lede">{_e(_cr["backers"]["body"])}</p><ul>{"".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy"></li>' for l in _cr["backers"]["logos"])}</ul></div>
+            <dt>Phone</dt><dd>{_pk_cpw('<a href="tel:+19292053914">(929) 205-3914</a>', "(929) 205-3914", "phone number")}</dd>
+            <dt>Email</dt><dd>{_pk_cpw('<a href="mailto:all@avoca.ai">all@avoca.ai</a>', "all@avoca.ai", "email")}</dd>
+            <dt>Address</dt><dd>{_pk_cpw("55 5th Ave, Floor 17<br>New York, NY 10003", "55 5th Ave, Floor 17, New York, NY 10003", "address")}</dd>
+            <dt>Website</dt><dd>{_pk_cpw('<a href="https://www.avoca.ai">avoca.ai</a>', "https://www.avoca.ai", "website")}</dd></dl></div>
+          <div class="pk-co-card pk-co-investors"><p class="pk-eyebrow">Investors</p><p class="pk-co-lede">{_pk_cpw(_e(_cr["backers"]["body"]), _cr["backers"]["body"], "investors line")}</p><ul>{"".join(f'<li class="pk-cpw"><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy">{_pk_cp(l["name"], l["name"])}</li>' for l in _cr["backers"]["logos"])}</ul></div>
         </div>
       </div>
     </section>

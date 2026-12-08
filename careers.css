@@ -78,15 +78,15 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-vrow button span { padding-top: .08em; }
 .cr-vrow .cr-arr { width: 26px; height: 26px; flex: none; } /* Lottie arrow (lottie-icons.js); plays on hover/focus */
 .cr-vrow button:focus-visible { outline: 2px solid currentColor; outline-offset: -8px; }
-.cr-vside { position: sticky; top: 120px; padding-top: 8px; }
-.cr-vside h2 { margin: 0 0 24px; font: 600 1.75rem/1.2 var(--sans); color: var(--ink); }
+.cr-vside { position: sticky; top: 120px; max-width: 34rem; }
+.cr-vside h2 { margin: 0; font: 600 1.875rem/1.2 var(--sans); text-wrap: balance; color: var(--ink); } /* matches .cr-bf-copy h2 */
 .cr-vtext h3 { margin: 0 0 12px; font: 600 1.25rem/1.3 var(--sans); color: var(--blue); }
-.cr-vtext p { margin: 0; max-width: 32ch; font: 500 clamp(1.25rem, 1.8vw, 1.75rem)/1.35 var(--sans); letter-spacing: -.01em; color: var(--ink); text-wrap: pretty; }
-.cr-vtext { animation: cr-in .45s cubic-bezier(.2, .7, .2, 1); }
+.cr-vtext p { margin: 0; font: 500 1.25rem/1.45 var(--sans); color: var(--ink); text-wrap: pretty; }
+.cr-vtext { margin-top: 20px; animation: cr-in .45s cubic-bezier(.2, .7, .2, 1); }
 @keyframes cr-in { from { opacity: 0; transform: translateY(8px); } }
 
 /* ---------- Team: full-bleed Series B film under a black scrim ---------- */
-.cr-team { position: relative; display: block; min-height: min(86svh, 820px); margin: 120px 0; overflow: hidden; background: #000; color: #fff; }
+.cr-team { position: relative; display: block; min-height: min(86svh, 820px); margin: 0 0 120px; overflow: hidden;  background: #000; color: #fff; }
 .cr-team-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cr-team-quote { position: absolute; z-index: 1; left: var(--nav-l, var(--pad)); bottom: 80px; width: min(28rem, calc(100% - 2 * var(--pad) - 8px)); margin: 0; padding: 28px 30px 22px; background: #fff; color: var(--ink);
   border: 1px solid var(--ink); box-shadow: 8px 8px 0 var(--blue); } /* quote card: flat, hard shadow */
@@ -109,10 +109,11 @@ html.cr-intro .cr-title { visibility: hidden; }
 
 /* ---------- Our journey: one square per employee beside a short stat paragraph ---------- */
 .cr-join { padding: 120px var(--nav-r, var(--pad)) 120px var(--nav-l, var(--pad)); }
-.cr-join-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 6vw; align-items: start; }
-.cr-grid100 { display: grid; grid-template-columns: repeat(10, 1fr); row-gap: 28px; }
+.cr-join-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 5vw; align-items: start; }
+.cr-grid100 { display: grid; grid-template-columns: repeat(10, 7px); justify-content: space-between; row-gap: 28px; } /* dots span the full column, edge to edge */
 .cr-grid100 i { position: relative; width: 7px; height: 7px; background: color-mix(in srgb, var(--ink) 14%, transparent); transition: background-color .25s ease, transform .25s ease; }
 .cr-grid100 i.on { background: var(--blue); transform: scale(1.15); }
+.cr-grid100 i.hov { background: var(--blue); } /* the square the tag is reading */
 .cr-grid100 { position: relative; }
 /* photo that grows out of a square near the pointer */
 .cr-grid100 i b { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; background: center / cover no-repeat var(--blue);
@@ -128,10 +129,10 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-ms time::before { content: "\00B7"; margin-right: 8px; }
 .cr-ms-skel { display: inline-block; width: 72px; height: 10px; }
 .cr-ms li.on::before { background: var(--orange); }
-.cr-join-copy { position: sticky; top: 120px; }
-.cr-join-copy h2 { margin: 0 0 20px; max-width: 22ch; font: 600 clamp(1.5rem, 2vw, 2.125rem)/1.2 var(--sans); letter-spacing: -.02em; color: var(--ink); }
+.cr-join-copy { position: sticky; top: 120px; max-width: 34rem; }
+.cr-join-copy h2 { margin: 0; font: 600 1.875rem/1.2 var(--sans); text-wrap: balance; color: var(--ink); } /* matches .cr-bf-copy h2 */
 .cr-join-copy h2 em { font-style: normal; color: var(--blue); }
-.cr-join-copy p { margin: 0; max-width: 44ch; font: 500 clamp(1.125rem, 1.5vw, 1.375rem)/1.55 var(--sans); color: var(--ink); text-wrap: pretty; }
+.cr-join-copy p { margin: 20px 0 0; font: 500 1.25rem/1.45 var(--sans); color: var(--ink); text-wrap: pretty; }
 
 
 /* ---------- Benefits: colored stacked rows ---------- */
@@ -159,10 +160,11 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-bf-head[aria-expanded="true"] .cr-bf-lead { grid-template-rows: 1fr; opacity: 1; }
 .cr-bf-head[aria-expanded="true"] .cr-bf-lead > span { padding-top: 16px; }
 .cr-bf-more { display: none; }
-.cr-benefits .cr-split-grid { grid-template-columns: minmax(0, 34vw) 1fr; column-gap: 7vw; }
+.cr-benefits .cr-split-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 5vw; } /* same columns as values + join */
 .cr-bf-copy { position: sticky; top: 120px; max-width: 34rem; }
-.cr-bf-copy h2 { margin: 0 0 8px; padding-bottom: 20px; border-bottom: 1px solid var(--ink); font: 600 1.5rem/1.2 var(--sans); color: var(--ink); }
+.cr-bf-copy h2 { margin: 0; font: 600 1.875rem/1.2 var(--sans); text-wrap: balance; color: var(--ink); }
 .cr-bf-out { animation: cr-in .45s cubic-bezier(.2, .7, .2, 1); }
+.cr-bf-out:not(:empty) { margin-top: 24px; }
 .cr-bf-intro { margin: 20px 0 0; font: 500 1.25rem/1.45 var(--sans); }
 .cr-bf-items { margin: 0; padding: 0; list-style: none; }
 .cr-bf-items > li { padding: 20px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
@@ -214,12 +216,12 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-values { grid-template-columns: 1fr; row-gap: 32px; padding: 72px var(--pad); }
   .cr-vside { position: static; order: -1; min-height: 9.5em; }
   .cr-vrow button { padding: 16px 20px; }
-  .cr-team { margin: 80px 0; min-height: 520px; }
+  .cr-team { margin: 24px 0 80px; min-height: 520px; }
   .cr-team-quote { right: calc(var(--pad) + 8px); bottom: 96px; padding: 20px 22px 18px; box-shadow: 6px 6px 0 var(--blue); }
   .cr-join { padding: 72px var(--pad); }
   .cr-join-in { grid-template-columns: 1fr; row-gap: 48px; }
   .cr-join-copy { position: static; order: -1; }
-  .cr-grid100 { row-gap: 20px; }
+  .cr-grid100 { grid-template-columns: repeat(10, 6px); row-gap: 20px; }
   .cr-grid100 i { width: 6px; height: 6px; }
   .cr-bf-head { font-size: 2rem; padding: 20px; }
   .cr-bf-body > div { padding: 0 20px; }
@@ -232,7 +234,7 @@ html.cr-intro .cr-title { visibility: hidden; }
 
   .cr-bf-more .cr-bf-items > li:last-child { border-bottom: 0; padding-bottom: 4px; }
   .cr-bf-out .cr-bf-items { display: none; }
-  .cr-benefits .cr-split-grid { row-gap: 32px; }
+  .cr-benefits .cr-split-grid { grid-template-columns: 1fr; row-gap: 32px; }
   .cr-bf-copy { position: static; order: -1; max-width: none; }
   .cr-bf-copy h2 { margin: 0; }
   .cr-dept a { grid-template-columns: 1fr 20px; gap: 4px 16px; }
@@ -257,8 +259,8 @@ html.cr-intro .cr-title { visibility: hidden; }
 /* benefits: the warm rows move into our blues (amber → deep blue, orange → mid blue); white stays last */
 .cr-bf[data-tone="amber"] { --bg: var(--ombre-3, #0b4a9e); --fg: #fff; }
 .cr-bf[data-tone="orange"] { --bg: color-mix(in srgb, var(--sky) 50%, var(--blue)); --fg: #fff; }
-/* the open group's items on the right: each title is an orange tag */
-.cr-bf-copy .cr-bf-items h3 { display: inline-block; margin: 0 0 10px; padding: 5px 10px; background: var(--orange); color: #fff; font: 600 .9375rem/1.2 var(--sans); }
+/* the open group's items on the right: each title in blue text */
+.cr-bf-copy .cr-bf-items h3 { display: block; margin: 0 0 6px; padding: 0; background: none; color: var(--blue); font: 600 1.0625rem/1.25 var(--sans); }
 /* benefits rows run light to dark down the list, by position (whatever each row's tone says) */
 .cr-bf-list > .cr-bf:nth-child(1) { --bg: #fff; --fg: var(--ink); }
 .cr-bf-list > .cr-bf:nth-child(2) { --bg: var(--sky); --fg: var(--ink); }
@@ -266,3 +268,17 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-bf-list > .cr-bf:nth-child(4) { --bg: var(--blue); --fg: #fff; }
 .cr-bf-list > .cr-bf:nth-child(5) { --bg: var(--ombre-3, #0b4a9e); --fg: #fff; }
 .cr-bf-list > .cr-bf:nth-child(6) { --bg: var(--ink); --fg: #fff; }
+
+
+/* journey grid: a tag with the headcount and when, stuck to the bottom of the screen while the grid scrolls (careers.js) */
+.cr-gcol { width: 80%; } /* dots narrower than the column; the copy column stays put */
+@media (max-width: 1023px) { .cr-gcol { width: auto; } }
+.cr-gtag { position: sticky; z-index: 3; bottom: 32px; display: flex; width: fit-content; align-items: baseline; gap: 14px; margin: -116px auto 70px; padding: 14px 20px; background: var(--blue); color: #fff; white-space: nowrap;
+  font: 500 1rem/1 ui-monospace, "SF Mono", Menlo, monospace; font-variant-numeric: tabular-nums;
+  box-sizing: content-box; width: 25ch; justify-content: space-between; } /* fixed width: "300 Employees · Sep 2026" */
+.cr-gtag b, .cr-gtag span { font-weight: 500; color: #fff; } /* one weight: medium */
+.cr-gtag b + span::before { content: "·"; margin-right: 14px; opacity: .7; }
+.cr-gtag[hidden] { display: none; }
+
+/* hero: small lead-in above the display title ("Join a") */
+.cr-title .cr-pre { display: block; margin-bottom: .55em; font: 600 clamp(1.125rem, 1.4vw, 1.5rem)/1 var(--sans); text-transform: none; letter-spacing: 0; color: var(--ink); }

@@ -16,3 +16,9 @@ serve.py
 data/compare
 data/partners
 !assets/og-avoca-vs-broccoli.jpg
+
+# press kit logo downloads
+!assets/press/*.png
+
+# photos used by pages and animations (portraits, demo people, hero stills)
+!assets/**/*.jpg

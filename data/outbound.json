@@ -1,0 +1,452 @@
+{
+  "seo_title": "Outbound Messaging",
+  "meta": "Texts, AI calls, emails and postcards that book unsold estimates, tune-ups and renewals.",
+  "hero": {
+    "eyebrow": "Outbound Messaging",
+    "title": [
+      "Your customers,",
+      "back on the board."
+    ],
+    "sub": "Unsold estimates, tune-ups and renewals, booked by AI.",
+    "cta": {
+      "label": "Book a Demo",
+      "href": "#talk"
+    },
+    "cta2": {
+      "label": "Genz-Ryan Case Study",
+      "href": "customer.html?slug=genz-ryan-outbound"
+    }
+  },
+  "film": {
+    "bg": "assets/outbound/hero-ambient.jpg",
+    "bg_credit": "Wesley Tingey on Unsplash (unsplash.com/photos/hKy38yHh0is)",
+    "label": "Product animation",
+    "note": "One customer, four channels on one timeline.",
+    "video": "assets/sky.mp4",
+    "video_note": "The site's existing sky background (assets/sky.mp4, as on the homepage); swap for the outbound product video.",
+    "poster": "assets/outbound/sky-poster.jpg",
+    "anim": "assets/outbound/hero/anim.html"
+  },
+  "logos": [
+    {
+      "name": "Brody Pennell",
+      "src": "assets/customers/brody-dark.svg"
+    },
+    {
+      "name": "Sila Services",
+      "src": "assets/l-sila.svg"
+    },
+    {
+      "name": "Granite Comfort",
+      "src": "assets/l-granite.svg"
+    },
+    {
+      "name": "Apex Service Partners",
+      "src": "assets/l-apex.svg"
+    },
+    {
+      "name": "Genz-Ryan",
+      "src": "assets/l-genzryan.svg"
+    },
+    {
+      "name": "Lodi Garage Door",
+      "src": "assets/l-lodi.svg"
+    },
+    {
+      "name": "Window Nation",
+      "src": "assets/l-windownation.svg"
+    }
+  ],
+  "why": {
+    "title": "Why it works",
+    "items": [
+      {
+        "title": "Every channel, one sequence",
+        "text": "Text, AI call, email and mail, in the order you set."
+      },
+      {
+        "title": "Audiences from ServiceTitan",
+        "text": "Unsold estimates, memberships, past customers."
+      },
+      {
+        "title": "Stops when it's booked",
+        "text": "No follow-ups for work already on the board."
+      }
+    ],
+    "title_lines": [
+      "How",
+      "it works"
+    ],
+    "sub": "One campaign for every gap on your board."
+  },
+  "roi": {
+    "title": "What the data shows",
+    "big": {
+      "num": "44,457",
+      "label": "jobs booked from outbound texts and calls",
+      "src": "Avoca data: 300 shops, Sep–Nov 2026.",
+      "eyebrow": "Booked by outbound"
+    },
+    "split": {
+      "eyebrow": "Why text and call",
+      "of": 760,
+      "total": 775,
+      "label": "bookings from an AI call came from customers who never replied to the text",
+      "src": "Avoca data: shops running text and call, Sep–Nov 2026."
+    }
+  },
+  "stories": {
+    "title": "Customer results",
+    "items": [
+      {
+        "logo": "assets/l-genzryan.svg",
+        "name": "Genz-Ryan",
+        "title": "115 jobs booked in a month",
+        "stat": "400–450 texts → 70 jobs",
+        "stat_label": "booked by AI within a couple of hours",
+        "href": "customer.html?slug=genz-ryan-outbound",
+        "img": "assets/placeholders/unsplash-1547609434-b732edfee020.jpg",
+        "youtube": ""
+      },
+      {
+        "logo": "https://cdn.sanity.io/images/neepyjvo/production/69a05c7b1a4655f2c9372ff6be8419118c25723a-486x310.webp",
+        "name": "GBI Pools",
+        "title": "$100K booked in one weekend",
+        "stat": "85% replied → 70% booked",
+        "stat_label": "returning customers, $100K+ in jobs in one week",
+        "quote": "It was just walking into the office on Monday morning and seeing all the jobs booked on the board with all the information needed.",
+        "by": "Garrett Incze",
+        "role": "President, GBI Pools",
+        "href": "customer.html?slug=gbi-pools-outbound",
+        "img": "assets/placeholders/unsplash-1779031242515-205111711b23.jpg",
+        "youtube_later": "3aTIBCTsG-o"
+      }
+    ]
+  },
+  "close": {
+    "title": "Fill your next slow week",
+    "button": "Book a Demo"
+  },
+  "plays": {
+    "title": "Custom campaigns to fill your board",
+    "sub": "Text, call, email and mail your best leads, and stop the moment the job is booked.",
+    "biz": "Summit Ridge Heating & Air",
+    "items": [
+      {
+        "key": "Unsold estimate",
+        "title": "Close the estimates that went quiet",
+        "text": "A text first, then an AI call. Open estimates turn into booked jobs.",
+        "steps": [
+          [
+            "text",
+            "Text"
+          ],
+          [
+            "gap",
+            "No reply"
+          ],
+          [
+            "call",
+            "AI call"
+          ],
+          [
+            "book",
+            "Booked"
+          ]
+        ],
+        "events": [
+          {
+            "t": "biz",
+            "s": 0,
+            "text": "Hi Marcus! This is Alex from Summit Ridge Heating & Air. Just following up on the estimate from your recent visit."
+          },
+          {
+            "t": "biz",
+            "s": 0,
+            "text": "Let us know if you have any questions and we will get someone to help you out."
+          },
+          {
+            "t": "gap",
+            "s": 1,
+            "text": "No reply · next day"
+          },
+          {
+            "t": "call",
+            "s": 2,
+            "time": "0:05",
+            "lines": [
+              [
+                "biz",
+                "Hi Marcus, it's Alex from Summit Ridge, following up on your furnace estimate"
+              ],
+              [
+                "me",
+                "Oh right. We want to go ahead with it"
+              ]
+            ]
+          },
+          {
+            "t": "book",
+            "s": 3,
+            "text": "Furnace install",
+            "rows": [
+              [
+                "Customer",
+                "Marcus Hale"
+              ],
+              [
+                "Job",
+                "Furnace install"
+              ],
+              [
+                "When",
+                "Tue, Dec 15 · 8 AM"
+              ],
+              [
+                "Booked by",
+                "AI call"
+              ]
+            ]
+          }
+        ],
+        "tag": "Unsold estimates",
+        "tag_icon": "unsold"
+      },
+      {
+        "key": "Maintenance",
+        "title": "Fill the slow season with tune-ups",
+        "text": "A postcard lands, then a text with real openings. One reply books it.",
+        "steps": [
+          [
+            "mail",
+            "Postcard"
+          ],
+          [
+            "text",
+            "Text"
+          ],
+          [
+            "book",
+            "Booked"
+          ]
+        ],
+        "events": [
+          {
+            "t": "post",
+            "s": 0,
+            "head": "$79 full-system inspection",
+            "img": "assets/outbound/post/inspection.jpg",
+            "text": "Before the first cold snap"
+          },
+          {
+            "t": "biz",
+            "s": 1,
+            "text": "Hi Priya! You should have just received our postcard: a $79 full-system inspection before the first cold snap."
+          },
+          {
+            "t": "biz",
+            "s": 1,
+            "text": "We have openings:\n1: Thursday, Dec 10\n2: Friday, Dec 11\n3: Saturday, Dec 12\nReply 1, 2, or 3 to book!"
+          },
+          {
+            "t": "me",
+            "s": 1,
+            "text": "2"
+          },
+          {
+            "t": "biz",
+            "s": 1,
+            "text": "Friday it is! Morning (8-12) or afternoon (12-4)?"
+          },
+          {
+            "t": "me",
+            "s": 1,
+            "text": "morning please"
+          },
+          {
+            "t": "book",
+            "s": 2,
+            "text": "Inspection · Fri, Dec 11",
+            "rows": [
+              [
+                "Customer",
+                "Priya Shah"
+              ],
+              [
+                "Job",
+                "Full-system inspection"
+              ],
+              [
+                "When",
+                "Fri, Dec 11 · 8–12"
+              ],
+              [
+                "Booked by",
+                "Postcard + text"
+              ]
+            ]
+          }
+        ],
+        "tag": "Maintenance",
+        "tag_icon": "wrench"
+      },
+      {
+        "key": "Renewal",
+        "title": "Renew memberships before they lapse",
+        "text": "A heads-up, a follow-up, and the unused tune-up gets booked too.",
+        "steps": [
+          [
+            "text",
+            "Text"
+          ],
+          [
+            "gap",
+            "No reply"
+          ],
+          [
+            "text",
+            "Follow-up text"
+          ],
+          [
+            "book",
+            "Booked"
+          ]
+        ],
+        "events": [
+          {
+            "t": "biz",
+            "s": 0,
+            "text": "Hi Linda! Your membership is coming up for renewal soon. We would love to keep you covered! Would you like to continue?"
+          },
+          {
+            "t": "gap",
+            "s": 1,
+            "text": "No reply · 3 days later"
+          },
+          {
+            "t": "biz",
+            "s": 2,
+            "text": "Hey Linda, a gentle reminder that your membership is expiring soon! Members get priority scheduling, discounts and included tune ups."
+          },
+          {
+            "t": "me",
+            "s": 2,
+            "text": "yes please, keep it going"
+          },
+          {
+            "t": "biz",
+            "s": 2,
+            "text": "Wonderful, thank you Linda! Your plan also includes a tune up you haven't used yet. What day works for that?"
+          },
+          {
+            "t": "book",
+            "s": 3,
+            "text": "Membership renewed",
+            "rows": [
+              [
+                "Customer",
+                "Linda Ortiz"
+              ],
+              [
+                "Plan",
+                "Comfort Club · 1 yr"
+              ],
+              [
+                "Next",
+                "Tune-up to schedule"
+              ],
+              [
+                "Booked by",
+                "Text"
+              ]
+            ]
+          }
+        ],
+        "tag": "Membership renewals",
+        "tag_icon": "memberships"
+      },
+      {
+        "key": "Win-back",
+        "title": "Bring back customers who drifted",
+        "text": "A mailer, a text, then an AI call with a welcome-back offer.",
+        "steps": [
+          [
+            "mail",
+            "Postcard"
+          ],
+          [
+            "text",
+            "Text"
+          ],
+          [
+            "gap",
+            "No reply"
+          ],
+          [
+            "call",
+            "AI call"
+          ],
+          [
+            "book",
+            "Booked"
+          ]
+        ],
+        "events": [
+          {
+            "t": "post",
+            "s": 0,
+            "head": "Welcome back",
+            "img": "assets/outbound/post/welcome.jpg",
+            "text": "An offer for returning customers"
+          },
+          {
+            "t": "biz",
+            "s": 1,
+            "text": "Hi Tom! It has been a while and we miss you! You should have just received a mailer from us with a welcome-back offer."
+          },
+          {
+            "t": "gap",
+            "s": 2,
+            "text": "No reply · 2 days later"
+          },
+          {
+            "t": "call",
+            "s": 3,
+            "time": "0:02",
+            "lines": [
+              [
+                "biz",
+                "Hi Tom, it's Alex from Summit Ridge. Did our welcome-back postcard reach you?"
+              ]
+            ]
+          },
+          {
+            "t": "book",
+            "s": 4,
+            "text": "Welcome-back visit",
+            "rows": [
+              [
+                "Customer",
+                "Tom Becker"
+              ],
+              [
+                "Job",
+                "Welcome-back tune-up"
+              ],
+              [
+                "When",
+                "Mon, Dec 14 · 1 PM"
+              ],
+              [
+                "Booked by",
+                "Mailer + AI call"
+              ]
+            ]
+          }
+        ],
+        "tag": "Win-back",
+        "tag_icon": "winBack"
+      }
+    ]
+  }
+}

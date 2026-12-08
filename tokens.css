@@ -2,37 +2,39 @@
    Avoca design tokens: the one place to change the system.
    Every key style on the site reads from here. styles.html renders these live,
    lets you edit them, and copies the changed lines back as CSS.
-   Rules: navy instead of black · one strong blue · amber/orange accents · never green ·
-          Instrument Sans Medium for all UI/body · Special Gothic for display + numbers.
+   Rules: navy instead of black (no black logo or colourway, ever) · Avoca Blue leads · the blue ombre
+          (light → Avoca Blue → deep → navy) carries accents · orange is the one warm accent, used sparingly ·
+          never green · Instrument Sans Medium for all UI/body · Special Gothic for display + numbers.
+   Colour names match the press kit (press-kit.html): Avoca Blue, Navy, Light Blue, Deep Blue, Parchment, Orange.
    ========================================================================== */
 :root {
   /* ---------- Color: brand ---------- */
-  --navy: #0d204f;          /* all text, dark sections, hard shadows */
-  --navy-deep: #08142f;    /* ground for dark sections, so brand navy cards sit on top */
-  --blue: #0072ce;          /* core brand blue: actions, links, active states */
-  /* "A New Era": blue ombre replaces the retro amber/orange accents (light blue → brand blue → deep blue → navy) */
-  --ombre-1: #7fbcf0;       /* light blue */
-  --ombre-3: #0b4a9e;       /* deep blue: the step between brand blue and navy */
-  --orange: #f35920;        /* brand orange: the one warm accent (reward cards, errors) */
-
-  /* ---------- Color: earth (Noodling palette 125:852) — accents for industry/real-world moments ---------- */
-  --earth-espresso: #37241b;
-  --earth-oxblood: #5f301f;
-  --earth-rust: #ae6022;
-  --earth-ochre: #cb9211;
-  --earth-taupe: #a2937e;
+  --blue: #0072ce;          /* Avoca Blue: actions, links and active states */
+  --navy: #0d204f;          /* Navy: type, dark sections and hard shadows */
+  --ombre-1: #7fbcf0;       /* Light Blue: the light end of the blue ombre */
+  --ombre-3: #0b4a9e;       /* Deep Blue: the step between Avoca Blue and navy */
+  --navy-deep: #08142f;     /* Deep Navy: ground for dark sections, so navy cards sit on top */
+  --orange: #f35920;        /* Orange: the one warm accent, used sparingly (3 to 5%) */
 
   /* ---------- Color: grounds ---------- */
-  --cream: #efe8dc;         /* page ground (trying #efe8dc 2026-11-24; was #f8f6f2, before that #f5f2ed); also light text on navy, cards */
-  --cream-2: #f8f6f2;       /* page ground */
-  --tile: #efe8dc;          /* parchment tiles / muted panels */
-  --white: #ffffff;
+  --cream: #efe8dc;         /* Parchment: muted panels, tiles, light text on navy */
+  --cream-2: #f8f6f2;       /* Page: the page ground */
+  --tile: var(--cream);     /* Tile: parchment tiles (same as Parchment) */
+  --white: #ffffff;         /* White: cards and type on dark grounds */
 
   /* ---------- Color: text + lines ---------- */
-  --text: var(--navy);
-  --text-muted: rgba(13, 32, 79, .7);
-  --text-faint: rgba(13, 32, 79, .55);
-  --rule: rgba(13, 32, 79, .14);   /* blueprint rails + dividers */
+  --text: var(--navy);      /* Text: all type */
+  --text-muted: rgba(13, 32, 79, .7);   /* Muted: secondary text */
+  --text-faint: rgba(13, 32, 79, .55);  /* Faint: captions, placeholders */
+  --rule: rgba(13, 32, 79, .14);   /* Rule: blueprint rails and dividers */
+
+  /* ---------- Color: earth, illustration only ---------- */
+  /* not brand colours; Noodling palette, Figma node 125:852 */
+  --earth-espresso: #37241b;   /* Espresso: illustration accent */
+  --earth-oxblood: #5f301f;   /* Oxblood: illustration accent */
+  --earth-rust: #ae6022;   /* Rust: illustration accent */
+  --earth-ochre: #cb9211;   /* Ochre: illustration accent */
+  --earth-taupe: #a2937e;   /* Taupe: illustration accent */
 
   /* ---------- Type: families ---------- */
   --font-sans: "Instrument Sans", system-ui, sans-serif;               /* weight 500 only */

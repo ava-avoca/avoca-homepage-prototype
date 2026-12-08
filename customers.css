@@ -608,3 +608,7 @@ main .ch-head h1, main .bl-head h1, main .cl-hero h1 { font-family: var(--font-s
 @media (min-width: 1100px) {
   .cms-story .cs-layout { grid-template-columns: 240px 1fr; column-gap: 32px; }
 }
+
+/* customer story titles: readable sans, not the display face (display stays on the homepage hero) */
+.cms-story .cs-title { font-family: var(--font-sans); font-weight: 600; text-transform: none; font-size: clamp(32px, 2.8vw, 48px); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
+@media (max-width: 900px) { .cms-story .cs-title { font-size: 30px; line-height: 1.1; } }

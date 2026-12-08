@@ -1,0 +1,195 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Google LSA: Every LSA lead, handled</title>
+<link rel="stylesheet" href="/assets/demo/kit/module.css">
+<style>
+  /* ---- shared bits ---- */
+  .scene .meta { font-size: 14px; color: var(--mute); }
+  .scene .tag { font-size: 14px; padding: 4px 10px; }
+  .scene .tag .ph { font-size: 15px; }
+  .okrow { display: flex; align-items: center; gap: 8px; color: var(--green); font-size: 15px; font-weight: 600; }
+  .okrow .ph { font-size: 20px; }
+
+  /* ---- play 1: LSA message thread (customer's view) ---- */
+  .lsahead { position: absolute; left: 18px; right: 18px; top: 58px; display: flex; align-items: center; gap: 12px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--panel-line); }
+  .lsahead .av { width: 44px; height: 44px; border-radius: 50%; background: #ece8e0; display: grid; place-items: center;
+    font-size: 21px; color: var(--blue); flex: none; }
+  .lsahead .nm { font-size: 17px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
+  .lsahead .sb { margin-top: 2px; font-size: 14px; color: var(--mute); }
+  .m1 .thread { top: 138px; }
+  .m1 .booked { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px;
+    background: var(--green); color: #fff; font-size: 14px; font-weight: 600; }
+  .m1 .booked .ph { font-size: 16px; }
+
+  /* ---- play 2: the ad's Book button -> schedule ---- */
+  .pill { position: absolute; left: 16px; right: 16px; top: 60px; height: 46px; border: 1px solid var(--panel-line);
+    border-radius: 23px; background: #fff; display: flex; align-items: center; gap: 10px; padding: 0 16px;
+    font-size: 15px; color: var(--ink); }
+  .pill .g { font-size: 19px; color: var(--blue); }
+  .pill .mg { margin-left: auto; font-size: 18px; color: var(--mute); }
+  .spons { position: absolute; left: 18px; top: 124px; font-size: 14px; color: var(--mute); }
+  .ad { position: absolute; left: 16px; right: 16px; top: 152px; background: #fff; border: 1px solid var(--panel-line);
+    padding: 16px 16px 16px; }
+  .ad .an { font-size: 18px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
+  .ad .rt { margin-top: 6px; display: flex; align-items: center; gap: 3px; font-size: 14px; color: var(--ink); }
+  .ad .rt b { font-weight: 600; margin-right: 3px; }
+  .ad .rt .ph { font-size: 14px; color: var(--navy); }
+  .ad .rt span { margin-left: 4px; color: var(--mute); }
+  .ad .gg { margin-top: 6px; display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--blue); }
+  .ad .gg .ph { font-size: 17px; }
+  .ad .mt { margin-top: 4px; font-size: 14px; color: var(--mute); }
+  .ad .btns { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .ad .btns div { height: 40px; border: 1px solid var(--panel-line); display: flex; align-items: center; justify-content: center;
+    gap: 6px; font-size: 15px; color: var(--navy); }
+  .ad .btns .ph { font-size: 17px; }
+  .ad .btns .bk { --k: 0; background: color-mix(in srgb, var(--blue) calc(var(--k) * 100%), #fff);
+    border-color: color-mix(in srgb, var(--blue) calc(var(--k) * 100%), var(--panel-line));
+    color: color-mix(in srgb, #fff calc(var(--k) * 100%), var(--navy)); font-weight: 600; }
+  .sch { position: absolute; left: 18px; right: 18px; top: 62px; }
+  .sch .st { font-size: 19px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
+  .sch .ss { margin-top: 3px; font-size: 14px; color: var(--mute); }
+  .sch .ql { margin-top: 22px; font-size: 14px; color: var(--mute); }
+  .sch .ans { margin-top: 8px; height: 44px; border: 1px solid var(--navy); background: #fff; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 14px; font-size: 15px; color: var(--navy); }
+  .sch .ans .ph { font-size: 17px; }
+  .sch .slots { margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .sch .slots div { height: 44px; border: 1px solid var(--panel-line); background: #fff; display: grid; place-items: center;
+    font-size: 15px; color: var(--navy); }
+  .sch .slots .on { --k: 0; background: color-mix(in srgb, var(--blue) calc(var(--k) * 100%), #fff);
+    border-color: color-mix(in srgb, var(--blue) calc(var(--k) * 100%), var(--panel-line));
+    color: color-mix(in srgb, #fff calc(var(--k) * 100%), var(--navy)); font-weight: 600; }
+  .sch .conf { margin-top: 26px; border: 1px solid var(--green); background: #fff; padding: 14px 16px; }
+  .sch .conf .okrow { font-size: 17px; }
+  .sch .conf .cs { margin-top: 4px; padding-left: 28px; font-size: 14px; color: var(--mute); }
+
+  /* ---- plays 3 + 4: flat cards ---- */
+  .card.job, .card.rate { left: 100px; width: 482px; padding: 22px 24px 24px; }
+  .card.job { top: 130px; }
+  .card.rate { top: 116px; }
+  .ch { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--panel-line); }
+  .ch .ic { width: 40px; height: 40px; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 21px; flex: none; }
+  .ch .ct { font-size: 19px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
+  .ch .cs { margin-top: 2px; font-size: 14px; color: var(--mute); }
+  .row { display: flex; align-items: center; min-height: 46px; border-bottom: 1px solid #ebe6dc; }
+  .row .k { width: 112px; font-size: 14px; color: var(--grey); flex: none; }
+  .row .v { font-size: 16px; color: var(--ink); }
+  .row .v small { font-size: 14px; color: var(--mute); margin-left: 8px; }
+  .row .tag.lsa { --k: 0; background: color-mix(in srgb, var(--blue) calc(var(--k) * 100%), #fff);
+    border-color: color-mix(in srgb, var(--blue) calc(var(--k) * 100%), var(--panel-line));
+    color: color-mix(in srgb, #fff calc(var(--k) * 100%), var(--navy)); }
+  .card.job .okrow { margin-top: 18px; }
+  .rate .mini { display: flex; flex-direction: column; gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--panel-line); }
+  .rate .mini .bubble { max-width: 78%; }
+  .rate .fld { margin-top: 14px; display: flex; align-items: center; gap: 12px; }
+  .rate .fld .k { width: 70px; font-size: 14px; color: var(--grey); }
+  .rate .fld .box { flex: 1; height: 42px; border: 1px solid var(--navy); background: #fff; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 12px; font-size: 15px; color: var(--navy); }
+  .rate .fld .box .ph { font-size: 15px; color: var(--mute); }
+  .rate .foot { margin-top: 18px; display: flex; align-items: center; justify-content: space-between; height: 40px; }
+  .rate .sub { --k: 0; height: 40px; padding: 0 18px; display: flex; align-items: center; font-size: 15px; font-weight: 600;
+    border: 1px solid var(--navy); background: color-mix(in srgb, var(--navy) calc(var(--k) * 100%), #fff);
+    color: color-mix(in srgb, #fff calc(var(--k) * 100%), var(--navy)); }
+  .rate .res { display: flex; align-items: center; gap: 10px; }
+  .rate .res .sent { display: flex; align-items: center; gap: 6px; font-size: 15px; color: var(--navy); font-weight: 600; }
+  .rate .res .sent .ph { font-size: 18px; color: var(--blue); }
+</style></head>
+<body><div id="module"></div>
+<template id="scenes">
+
+  <!-- play 1: a message lead answered in Google's LSA messaging and booked in the thread -->
+  <div class="scene m1">
+    <div class="phone">
+      <div class="status"><span>10:42</span><span class="sig"><i></i></span></div>
+      <div class="lsahead"><div class="av"><img src="/assets/demo/kit/people/p-summit.jpg" alt=""></div>
+        <div><div class="nm">Summit Ridge Heating &amp; Air</div><div class="sb">Local Services · Message</div></div></div>
+      <div class="thread">
+        <div class="bubble out" data-in="0.2">My water heater is leaking. Can someone come tomorrow?</div>
+        <div class="meta" data-in="1.1">Replied in 12 sec</div>
+        <div class="bubble" data-in="1.2" data-type="1.3-2.5">Hi Dana, a plumber can come tomorrow, 8 to 10 AM. Does that work?</div>
+        <div class="bubble out" data-in="3.2">Yes, please.</div>
+        <div class="bubble" data-in="4.0">You're booked for tomorrow, 8 to 10 AM.</div>
+        <div class="booked" data-in="4.4"><i data-icon="CalendarCheck"></i>Booked</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- play 2: the Book button on the ad goes straight to the schedule -->
+  <div class="scene m2">
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="sig"><i></i></span></div>
+      <div class="pill" data-out="1.8"><i class="g" data-icon="GoogleLogo"></i>water heater repair near me<i class="mg" data-icon="MagnifyingGlass"></i></div>
+      <div class="spons" data-out="1.8">Sponsored · Local Services</div>
+      <div class="ad" data-out="1.8">
+        <div class="an">Summit Ridge Heating &amp; Air</div>
+        <div class="rt"><b>4.9</b><i data-icon="Star"></i><i data-icon="Star"></i><i data-icon="Star"></i><i data-icon="Star"></i><i data-icon="Star"></i><span>(212)</span></div>
+        <div class="gg"><i data-icon="ShieldCheck"></i>Google Guaranteed</div>
+        <div class="mt">Plumbing · Open 24 hours · Reno</div>
+        <div class="btns"><div><i data-icon="Phone"></i>Call</div><div><i data-icon="ChatCircleDots"></i>Message</div>
+          <div class="bk" data-mix="0.8"><i data-icon="CalendarDots"></i>Book</div></div>
+      </div>
+      <div class="sch">
+        <div data-in="2.0"><div class="st">Book with Summit Ridge</div><div class="ss">Open times from their schedule</div></div>
+        <div data-in="2.3"><div class="ql">What do you need?</div>
+          <div class="ans">Water heater repair<i data-icon="Check"></i></div></div>
+        <div data-in="2.6"><div class="ql">Thu, Dec 10</div>
+          <div class="slots"><div class="on" data-mix="3.3">8–10 AM</div><div>10–12 PM</div><div>1–3 PM</div></div></div>
+        <div class="conf" data-in="4.2"><div class="okrow"><i data-icon="CheckCircle"></i>You're booked</div>
+          <div class="cs">Thu, Dec 10 · 8–10 AM</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- play 3: the job lands in the CRM with full details and the Google LSA campaign -->
+  <div class="scene m3">
+    <div class="card job">
+      <div class="ch"><div class="ic" data-icon="ClipboardText"></div>
+        <div><div class="ct">ServiceTitan · New job</div><div class="cs">Booked by Avoca from a Google LSA message</div></div></div>
+      <div class="row" data-in="0.6"><div class="k">Customer</div><div class="v">Dana Ruiz<small>(775) 555-0147</small></div></div>
+      <div class="row" data-in="1.1"><div class="k">Address</div><div class="v">14 Alder Ct, Reno</div></div>
+      <div class="row" data-in="1.6"><div class="k">Job type</div><div class="v">Water heater repair</div></div>
+      <div class="row" data-in="2.1"><div class="k">Scheduled</div><div class="v">Tomorrow, 8–10 AM</div></div>
+      <div class="row" data-in="2.9"><div class="k">Campaign</div><div class="v"><span class="tag lsa" data-mix="3.2"><i data-icon="GoogleLogo"></i>Google LSA</span></div></div>
+      <div class="okrow" data-in="4.0"><i data-icon="CheckCircle"></i>Job created. No manual entry.</div>
+    </div>
+  </div>
+
+  <!-- play 4: a bad lead rated to Google from Avoca, credit requested -->
+  <div class="scene m4">
+    <div class="card rate">
+      <div class="ch"><div class="ic" data-icon="Star"></div>
+        <div><div class="ct">Rate this lead</div><div class="cs">Google LSA · Message lead</div></div></div>
+      <div class="mini">
+        <div class="bubble" data-in="0.3">Need a furnace repair in Elko.</div>
+        <div class="bubble out" data-in="1.1">Sorry, Elko is outside our service area.</div>
+      </div>
+      <div class="fld" data-in="2.0"><div class="k">Rating</div><div class="box">Dissatisfied<i data-icon="CaretDown"></i></div></div>
+      <div class="fld" data-in="2.5"><div class="k">Reason</div><div class="box">Outside the service area<i data-icon="CaretDown"></i></div></div>
+      <div class="foot">
+        <div class="sub" data-in="3.0" data-mix="3.6">Submit rating</div>
+        <div class="res" data-in="4.3"><span class="sent"><i data-icon="CheckCircle"></i>Sent to Google</span><span class="tag ok">Credit requested</span></div>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+window.MODULE = {
+  heading: 'Every LSA lead, handled',
+  sub: "Answered inside Google's messaging, booked into your CRM.",
+  plays: [
+    { title: 'Answer every message in seconds', desc: "Avoca replies inside Google's LSA messaging, day or night, and books the job in the thread.", dur: 7,
+      chain: [{ icon: 'ChatCircleDots', label: 'Message', at: 0.2 }, { link: 'solid', label: '12 sec' },
+              { icon: 'ChatTeardropDots', label: 'Reply', at: 1.2 }, { link: 'solid' }, { icon: 'CalendarCheck', label: 'Booked', at: 4.0 }] },
+    { title: 'Turn the Book button into jobs', desc: 'Avoca is a Google-approved Booking Partner. Book on your ad opens your real schedule.', dur: 7,
+      chain: [{ icon: 'CalendarDots', label: 'Book button', at: 0.8 }, { link: 'solid' },
+              { icon: 'Clock', label: 'Pick a time', at: 2.6 }, { link: 'solid' }, { icon: 'CalendarCheck', label: 'Booked', at: 4.2 }] },
+    { title: 'Land every job in your CRM', desc: 'Name, address, service and the Google LSA campaign. Dispatch has everything.', dur: 7,
+      chain: [{ icon: 'IdentificationCard', label: 'Job details', at: 0.6 }, { link: 'solid' },
+              { icon: 'Tag', label: 'LSA campaign', at: 2.9 }, { link: 'solid' }, { icon: 'CheckCircle', label: 'In your CRM', at: 4.0 }] },
+    { title: 'Flag bad leads for a credit', desc: 'Rate spam or out-of-area leads to Google from Avoca and request the credit.', dur: 7,
+      chain: [{ icon: 'Warning', label: 'Bad lead', at: 0.3 }, { link: 'solid' },
+              { icon: 'Star', label: 'Rated', at: 2.0 }, { link: 'dashed', label: 'Sent to Google' }, { icon: 'CurrencyDollar', label: 'Credit requested', at: 4.3 }] },
+  ],
+};
+</script>
+<script src="/assets/demo/kit/icons.js"></script><script src="/assets/demo/kit/module.js"></script>
+</body></html>

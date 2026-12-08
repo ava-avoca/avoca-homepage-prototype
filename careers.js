@@ -149,7 +149,29 @@
     const ms = (g.dataset.ms || "").split(",").filter(Boolean).map(Number); // employee numbers of the milestones (1-based)
     g.innerHTML = Array.from({ length: n }, (_, i) => (ms.includes(i + 1) ? '<i class="ms"></i>' : "<i></i>")).join("");
     const sq = [...g.children], msLi = [...document.querySelectorAll(".cr-ms li")];
-    let lit = 0, raf = 0;
+    let lit = 0, raf = 0, hovering = () => 0;
+    // tag under the last lit square: "N Employees" and the date of the latest headcount entry at or below N (skeleton if none)
+    let hc = []; try { hc = JSON.parse(g.dataset.hc || "[]").sort((a, b) => a.at - b.at); } catch (e) {}
+    // the tag sits after the grid in its column and sticks to the bottom of the screen while the grid scrolls past
+    // careers only (the grid carries data-hc); the PE and demo rollout grids reuse this fill but have their own hover (segments.js)
+    const isTeam = "hc" in g.dataset;
+    const tag = document.createElement("p"); tag.className = "cr-gtag"; tag.setAttribute("aria-live", "off");
+    if (isTeam) { const col = document.createElement("div"); col.className = "cr-gcol"; g.before(col); col.append(g, tag); }
+    // month for a headcount: straight line between the known anchors (months as a count), clamped to the ends
+    const mon = (m) => { const [y, mo] = m.split("-").map(Number); return y * 12 + mo - 1; };
+    const MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const when = (k) => {
+      let a = hc[0], b = hc[hc.length - 1];
+      for (let i = 0; i < hc.length - 1; i++) if (k >= hc[i].at && k <= hc[i + 1].at) { a = hc[i]; b = hc[i + 1]; break; }
+      const t = b.at === a.at ? 0 : Math.min(1, Math.max(0, (k - a.at) / (b.at - a.at)));
+      const m = Math.round(mon(a.month) + t * (mon(b.month) - mon(a.month)));
+      return `${MN[m % 12]} ${Math.floor(m / 12)}`;
+    };
+    const tagAt = (k) => {
+      tag.hidden = !k || !isTeam;
+      if (!k) return;
+      tag.innerHTML = `<b>${k} Employee${k === 1 ? "" : "s"}</b>${hc.length ? `<span>${when(k)}</span>` : ""}`;
+    };
     const set = () => {
       raf = 0;
       const r = g.getBoundingClientRect();
@@ -160,52 +182,56 @@
       for (let i = Math.min(lit, to); i < Math.max(lit, to); i++) sq[i].classList.toggle("on", to > lit);
       lit = to;
       msLi.forEach((li) => li.classList.toggle("on", +li.dataset.at <= lit));
+      if (!hovering()) tagAt(lit);
     };
     addEventListener("scroll", () => raf || (raf = requestAnimationFrame(set)), { passive: true });
     addEventListener("resize", set);
     set();
 
-    // near the pointer, squares grow into team photos (each square keeps one photo)
-    const photos = (g.dataset.photos || "").split(",").filter(Boolean);
-    if (fine && photos.length && !reduce) {
-      const R = 95, grow = new Map(); // i -> current scale
-      let px = -1e4, py = -1e4, hraf = 0;
+    // hover: squares bulge around the pointer (lens) and the tag reads the nearest square's headcount
+    if (isTeam && fine && !reduce) {
+      const R = 100, grow = new Map(); // i -> current bulge 0..1
+      let px = -1e4, py = -1e4, hraf = 0, hov = 0;
       const tick = () => {
         hraf = 0;
         const gr = g.getBoundingClientRect();
-        let moving = false;
+        let moving = false, best = 0, bd = 1e9;
         sq.forEach((el, i) => {
-          const x = gr.left + el.offsetLeft + 3.5, y = gr.top + el.offsetTop + 3.5;
-          const f = Math.max(0, 1 - Math.hypot(x - px, y - py) / R), target = f * f;
+          const x = gr.left + el.offsetLeft + el.offsetWidth / 2, y = gr.top + el.offsetTop + el.offsetHeight / 2;
+          const d = Math.hypot(x - px, y - py);
+          if (d < bd) { bd = d; best = i + 1; }
+          const f = Math.max(0, 1 - d / R), target = f * f * (3 - 2 * f); // smoothstep falloff
           const cur = grow.get(i) || 0;
           if (!target && !cur) return;
-          let b = el.firstElementChild;
-          if (!b) { b = document.createElement("b"); b.style.backgroundImage = `url(assets/about/${photos[i % photos.length]}.avif)`; el.appendChild(b); }
-          const s = Math.abs(target - cur) < .003 ? target : cur + (target - cur) * .2;
-          if (s !== target) moving = true;
-          s ? grow.set(i, s) : grow.delete(i);
-          b.style.transform = `scale(${s.toFixed(4)})`;
-          el.style.zIndex = s ? String(1 + Math.round(s * 100)) : "";
+          const v = Math.abs(target - cur) < .003 ? target : cur + (target - cur) * .22;
+          if (v !== target) moving = true;
+          v ? grow.set(i, v) : grow.delete(i);
+          // grow in place (centred on the square, no shift) so the grid lines stay straight
+          el.style.scale = v ? (1 + v * .8).toFixed(3) : "";
+          el.style.zIndex = v ? String(1 + Math.round(v * 100)) : "";
         });
+        const k = px > -1e3 && bd < 60 ? best : 0;
+        if (k !== hov) { hov = k; tagAt(hov || lit); sq.forEach((el, i) => el.classList.toggle("hov", i + 1 === hov)); }
         if (moving) hraf = requestAnimationFrame(tick);
       };
       const kick = () => hraf || (hraf = requestAnimationFrame(tick));
-      g.parentElement.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; kick(); });
-      g.parentElement.addEventListener("pointerleave", () => { px = py = -1e4; kick(); });
+      g.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; kick(); });
+      g.addEventListener("pointerleave", () => { px = py = -1e4; kick(); });
+      hovering = () => hov;
     }
   }
 
   // ---- benefits: at most one tab open; its items (titles, lines, tags) show in the right column
   const heads = [...document.querySelectorAll(".cr-bf-head")];
   const bfOut = document.getElementById("crBfOut");
-  const bfIntro = bfOut && bfOut.innerHTML;
-  // starts with every tab closed and a short intro on the right; clicking the open tab again closes it and brings the intro back
+  // the heading, intro and note stay put; the open tab's items show underneath them (clicking the open tab again closes it)
   const openBf = (h) => {
     heads.forEach((o) => o.setAttribute("aria-expanded", String(o === h)));
     if (bfOut) {
-      bfOut.innerHTML = h ? h.nextElementSibling.querySelector(".cr-bf-more").innerHTML : bfIntro;
+      bfOut.innerHTML = h ? h.nextElementSibling.querySelector(".cr-bf-more").innerHTML : "";
       bfOut.style.animation = "none"; void bfOut.offsetWidth; bfOut.style.animation = "";
     }
   };
   heads.forEach((h) => h.addEventListener("click", () => openBf(h.getAttribute("aria-expanded") === "true" ? null : h)));
+  if (heads[0]) openBf(heads[0]); // start with the first group (Health & insurance) open
 })();

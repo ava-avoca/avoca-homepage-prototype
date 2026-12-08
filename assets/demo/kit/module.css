@@ -1,0 +1,74 @@
+/* Demo module shell ("Four plays, ready to run" layout from Esteban's 2026-12-08 screenshot).
+   Stage is 1355 x 720 CSS px. Colours sampled from his screenshot. */
+@font-face { font-family: "Instrument Sans"; src: url("instrument.ttf"); font-weight: 400 700; }
+:root {
+  --page: #eee8dd; --panel: #f5f0e6; --panel-line: #d9d3c7; --rule: #d5d1c9;
+  --navy: #12204c; --ink: #1d2433; --mute: #5b6478; --grey: #8e94a8; --faint: #b9b6ae;
+  --blue: #3070c7; --green: #3070c7; /* never green on Avoca: success reads blue */ --amber: #c27a1a;
+  --bubble: #eae5db; --screen: #fbf9f5; --frame: #d6d4d0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1355px; height: 720px; overflow: hidden; background: var(--page); }
+body { font-weight: 500; font-family: "Instrument Sans", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#module { position: relative; width: 1355px; height: 720px; }
+.ph { width: 1em; height: 1em; fill: currentColor; display: block; }
+
+/* left column */
+.left { position: absolute; left: 18px; top: 82px; width: 560px; }
+.mh { font-size: 40px; font-weight: 500; letter-spacing: -0.025em; color: var(--navy); line-height: 1.1; }
+.ms { margin-top: 18px; font-size: 17px; color: var(--mute); line-height: 1.4; max-width: 520px; }
+.list { position: absolute; top: 218px; left: 0; width: 560px; }
+.item { position: relative; padding: 6px 0 6px 27px; cursor: pointer; }
+.item + .item { margin-top: 18px; }
+.item .rule { position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--rule); }
+.item .rule i { position: absolute; left: 0; top: 0; width: 100%; background: var(--blue); display: block; }
+.item .ttl { font-size: 23px; font-weight: 500; letter-spacing: -0.012em; line-height: 1.25; }
+.item .body { overflow: hidden; }
+.item .desc { padding-top: 12px; font-size: 17px; color: var(--mute); line-height: 1.45; max-width: 370px; }
+.chain { display: flex; align-items: center; gap: 0; padding: 18px 0 8px; font-size: 14.5px; white-space: nowrap; }
+.chain .node { display: flex; align-items: center; gap: 8px; }
+.chain .chip { width: 27px; height: 27px; display: grid; place-items: center; font-size: 15px; border: 1px solid; }
+.chain .link { display: flex; align-items: center; gap: 6px; margin: 0 7px; color: var(--grey); }
+.chain .link .dash { width: 16px; height: 0; border-top: 1px dashed currentColor; }
+.chain .link.solid .dash { border-top-style: solid; }
+.chain .link .ll { font-size: 14px; }
+
+/* right panel */
+.panel { position: absolute; left: 637px; top: 39px; width: 685px; height: 656px; background: var(--panel);
+  border: 1px solid var(--panel-line); overflow: hidden; }
+.scenes, .scene { position: absolute; inset: 0; }
+
+/* shared scene parts: phone */
+.phone { position: absolute; left: 163px; top: 84px; width: 358px; height: 640px; border: 7px solid var(--frame);
+  border-bottom: 0; border-radius: 48px 48px 0 0; background: var(--screen); overflow: hidden; }
+.phone .status { position: absolute; left: 30px; right: 26px; top: 22px; display: flex; justify-content: space-between;
+  font-size: 14px; font-weight: 500; color: var(--ink); }
+.phone .status .sig { display: flex; gap: 5px; align-items: center; }
+.phone .status .sig i { display: block; width: 22px; height: 10px; border-radius: 2px; background: var(--navy); }
+.callhead { position: absolute; left: 0; right: 0; top: 66px; text-align: center; }
+.callhead .av { width: 62px; height: 62px; border-radius: 50%; background: #ece8e0; margin: 0 auto; display: grid;
+  place-items: center; font-size: 26px; color: var(--navy); }
+.callhead .nm { margin-top: 18px; font-size: 20px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
+.callhead .tm { margin-top: 6px; font-size: 15px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.thread { position: absolute; left: 16px; right: 16px; display: flex; flex-direction: column; gap: 10px; }
+.bubble { max-width: 82%; padding: 11px 15px; border-radius: 18px; font-size: 15px; line-height: 1.38; background: var(--bubble);
+  color: var(--ink); align-self: flex-start; }
+.bubble.out { align-self: flex-end; background: var(--navy); color: #fff; }
+.bubble.blue { align-self: flex-end; background: var(--blue); color: #fff; }
+.meta { font-size: 12px; color: var(--grey); align-self: center; }
+/* card: a flat bordered box for dashboards, CRM records, emails */
+.card { position: absolute; background: #fbf9f5; border: 1px solid var(--panel-line); box-shadow: 6px 6px 0 rgba(18, 32, 76, .9); }
+.tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; font-size: 12.5px; border: 1px solid var(--panel-line);
+  color: var(--mute); background: #fff; }
+.tag.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+.tag.ok { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* ?stage: only the panel, scaled to fill the page's stage (the play list is rendered by the page itself) */
+html.stage, html.stage body { width: 100%; height: 100%; background: var(--panel); }
+html.stage #module { position: absolute; left: 50%; top: 50%; width: 685px; height: 656px; transform-origin: 0 0; }
+html.stage .left { display: none; }
+html.stage .panel { left: 0; top: 0; border: 0; }
+
+/* profile circles are photos (people: portraits; Summit Ridge: a trade shot), one shared grade */
+.av img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; filter: saturate(.88) contrast(1.04); }
+img.ini { object-fit: cover; border: 0; flex: none; filter: saturate(.88) contrast(1.04); }

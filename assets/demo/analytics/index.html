@@ -1,0 +1,201 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Analytics: Four questions, one dashboard</title>
+<link rel="stylesheet" href="/assets/demo/kit/module.css">
+<style>
+  /* Analytics scenes: one flat dashboard card per play (square corners, navy hard shadow), no phone */
+  .an .card { left: 79px; width: 527px; padding: 26px 28px 28px; }
+  .an .eb { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--mute); }
+  .an .eb .k { display: flex; align-items: center; gap: 8px; font-weight: 500; letter-spacing: .01em; }
+  .an .eb .k .ph { font-size: 17px; color: var(--navy); }
+  .an .tag { font-size: 14px; padding: 3px 10px; }
+  .an .h { margin-top: 12px; font-size: 22px; font-weight: 600; color: var(--navy); letter-spacing: -0.012em; line-height: 1.2; }
+  .an .sub { margin-top: 4px; font-size: 14px; color: var(--grey); }
+  .an .big { font-size: 46px; font-weight: 600; color: var(--navy); letter-spacing: -0.025em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .an .lab { font-size: 14px; color: var(--mute); }
+  .an .num { font-variant-numeric: tabular-nums; }
+  .an .rule { height: 1px; background: var(--panel-line); margin: 20px 0; }
+
+  /* KPI tiles */
+  .an .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+  .an .tile { border: 1px solid var(--panel-line); background: #fff; padding: 13px 16px 14px; }
+  .an .tile .v { margin-top: 6px; font-size: 28px; font-weight: 600; color: var(--navy); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .an .tile .lab { display: flex; align-items: center; gap: 7px; }
+  .an .tile .lab .ph { font-size: 16px; color: var(--blue); }
+
+  /* horizontal bars */
+  .an .hb { display: grid; grid-template-columns: 158px 1fr 78px; align-items: center; gap: 12px; font-size: 15px; color: var(--ink); }
+  .an .hb + .hb { margin-top: 12px; }
+  .an .hb .val { text-align: right; font-variant-numeric: tabular-nums; color: var(--navy); font-weight: 500; }
+  .an .track { position: relative; height: 14px; background: #ebe6dc; }
+  .an .track i { position: absolute; left: 0; top: 0; bottom: 0; display: block; background: var(--blue); }
+  .an .track i.navy { background: var(--navy); }
+  .an .track i.amb { background: var(--amber); }
+
+  /* play 2: one call row */
+  .an .callrow { display: flex; align-items: center; gap: 12px; margin-top: 18px; border: 1px solid var(--panel-line); background: #fff; padding: 12px 14px; }
+  .an .callrow .ic { width: 34px; height: 34px; display: grid; place-items: center; background: var(--bubble); color: var(--navy); font-size: 17px; flex: none; }
+  .an .callrow .t1 { font-size: 15px; color: var(--ink); font-weight: 500; }
+  .an .callrow .t2 { font-size: 14px; color: var(--grey); margin-top: 2px; }
+  .an .callrow .rs { margin-left: auto; display: flex; align-items: center; gap: 6px; padding: 4px 10px; font-size: 14px;
+    border: 1px solid var(--amber); color: var(--amber); background: #fff; white-space: nowrap; }
+  .an .callrow .rs .ph { font-size: 15px; }
+  .an .bhead { display: flex; align-items: baseline; gap: 10px; }
+  .an .bhead .big { font-size: 34px; }
+
+  /* play 3: columns */
+  .an .roll { display: flex; align-items: baseline; gap: 12px; margin-top: 16px; }
+  .an .cols { position: relative; height: 196px; margin-top: 22px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px;
+    border-bottom: 1px solid var(--panel-line); }
+  .an .col { position: relative; height: 100%; }
+  .an .col .bar { position: absolute; left: 14px; right: 14px; bottom: 0; background: var(--blue); }
+  .an .col .bar .amb { position: absolute; inset: 0; background: var(--amber); opacity: var(--k, 0); }
+  .an .col .pv { position: absolute; left: 0; right: 0; text-align: center; font-size: 15px; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .an .cnames { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 9px; text-align: center; font-size: 14px; color: var(--mute); }
+  .an .avg { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--navy); }
+  .an .avg span { position: absolute; right: 0; top: -22px; font-size: 14px; color: var(--navy); background: #fbf9f5; padding-left: 6px; }
+  .an .drill { margin-top: 18px; display: flex; align-items: center; gap: 12px; border: 1px solid var(--amber); background: #fff; padding: 11px 14px; font-size: 15px; color: var(--ink); }
+  .an .drill .ph { font-size: 17px; color: var(--amber); }
+  .an .drill b { font-weight: 600; color: var(--navy); }
+  .an .drill .r { margin-left: auto; color: var(--mute); font-variant-numeric: tabular-nums; }
+
+  /* play 4: Ask Avo */
+  .an .ask { display: flex; align-items: center; gap: 12px; margin-top: 16px; border: 1px solid var(--navy); background: #fff; padding: 12px 14px; min-height: 50px; }
+  .an .ask .ph { font-size: 18px; color: var(--blue); flex: none; }
+  .an .ask .q { font-size: 16px; color: var(--ink); white-space: nowrap; }
+  .an .chartttl { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 20px; }
+  .an .chartttl .h { margin-top: 0; font-size: 19px; }
+  .an .chartttl .big { font-size: 30px; }
+  .an .scope { margin-top: 4px; font-size: 14px; color: var(--grey); }
+  .an svg.lc { display: block; margin-top: 12px; overflow: visible; }
+  .an svg.lc text { font-family: "Instrument Sans", sans-serif; font-size: 14px; fill: var(--grey); }
+  .an .foot { position: relative; display: flex; justify-content: flex-end; margin-top: 14px; height: 36px; }
+  .an .btn { position: absolute; right: 0; top: 0; display: flex; align-items: center; gap: 7px; height: 36px; padding: 0 15px;
+    font-size: 15px; font-weight: 500; border: 1px solid var(--navy); color: var(--navy); background: #fff; }
+  .an .btn.done { background: var(--navy); color: #fff; opacity: var(--k, 0); }
+  .an .btn .ph { font-size: 16px; }
+</style></head>
+<body><div id="module"></div>
+<template id="scenes">
+
+  <!-- play 1: revenue Avoca booked. CRM jobs -> matched -> revenue by channel -->
+  <div class="scene an">
+    <div class="card" style="top:108px">
+      <div class="eb"><span class="k"><i data-icon="CurrencyDollar"></i>Revenue</span><span class="tag">Last 30 days</span></div>
+      <div class="tiles">
+        <div class="tile" data-in="0.3"><div class="lab"><i data-icon="ArrowsClockwise"></i>Completed jobs (CRM)</div>
+          <div class="v" data-count="0.4-1.7" data-from="0" data-to="412">0</div></div>
+        <div class="tile" data-in="1.8"><div class="lab"><i data-icon="Link"></i>Booked by Avoca</div>
+          <div class="v" data-count="1.9-3.0" data-from="0" data-to="168">0</div></div>
+      </div>
+      <div class="rule"></div>
+      <div data-in="3.1"><div class="lab">Avoca revenue</div>
+        <div class="big" style="margin-top:6px" data-count="3.2-4.9" data-from="0" data-to="184620" data-pre="$">$0</div></div>
+      <div style="margin-top:20px">
+        <div class="hb" data-in="3.3"><span>Inbound calls</span><span class="track"><i data-w="3.4-4.7" data-w0="0" data-w1="100"></i></span><span class="val">$112,400</span></div>
+        <div class="hb" data-in="3.45"><span>Outbound calls</span><span class="track"><i data-w="3.55-4.85" data-w0="0" data-w1="34.6"></i></span><span class="val">$38,900</span></div>
+        <div class="hb" data-in="3.6"><span>Simple Scheduler</span><span class="track"><i data-w="3.7-5.0" data-w0="0" data-w1="19"></i></span><span class="val">$21,300</span></div>
+        <div class="hb" data-in="3.75"><span>Texting</span><span class="track"><i data-w="3.85-5.15" data-w0="0" data-w1="10.7"></i></span><span class="val">$12,020</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- play 2: why calls didn't book. One call gets a reason, then the breakdown -->
+  <div class="scene an">
+    <div class="card" style="top:140px">
+      <div class="eb"><span class="k"><i data-icon="Funnel"></i>Unbooked reasons</span><span class="tag">Last 7 days</span></div>
+      <div class="callrow" data-in="0.3">
+        <div class="ic"><i data-icon="PhoneIncoming"></i></div>
+        <div><div class="t1">AC not cooling</div><div class="t2">4:12 PM · Not booked</div></div>
+        <div class="rs" data-in="1.5"><i data-icon="Tag"></i>No availability</div>
+      </div>
+      <div class="rule"></div>
+      <div class="bhead" data-in="2.6"><span class="big" data-count="2.7-4.0" data-from="0" data-to="126">0</span><span class="lab">unbooked calls, each with a reason</span></div>
+      <div style="margin-top:18px">
+        <div class="hb" data-in="2.8"><span>No availability</span><span class="track"><i class="amb" data-w="2.9-4.3" data-w0="0" data-w1="100"></i></span><span class="val">41%</span></div>
+        <div class="hb" data-in="2.95"><span>Price concern</span><span class="track"><i data-w="3.05-4.45" data-w0="0" data-w1="58.5"></i></span><span class="val">24%</span></div>
+        <div class="hb" data-in="3.1"><span>Outside service area</span><span class="track"><i data-w="3.2-4.6" data-w0="0" data-w1="36.6"></i></span><span class="val">15%</span></div>
+        <div class="hb" data-in="3.25"><span>Other</span><span class="track"><i data-w="3.35-4.75" data-w0="0" data-w1="48.8"></i></span><span class="val">20%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- play 3: compare locations. Roll up -> compare -> drill into the low one -->
+  <div class="scene an">
+    <div class="card" style="top:102px">
+      <div class="eb"><span class="k"><i data-icon="Buildings"></i>Booking rate by location</span><span class="tag">Last 30 days</span></div>
+      <div class="roll" data-in="0.3"><span class="big" data-count="0.4-1.7" data-from="0" data-to="74" data-suf="%">0%</span>
+        <span class="lab">All 4 locations · <span class="num" data-count="0.4-1.7" data-from="0" data-to="1284">0</span> leads</span></div>
+      <div class="cols">
+        <div class="col"><div class="bar" data-h="1.9-3.2" data-h1="81"></div><div class="pv" style="bottom:calc(81% + 6px)" data-in="2.9">81%</div></div>
+        <div class="col"><div class="bar" data-h="2.0-3.3" data-h1="77"></div><div class="pv" style="bottom:calc(77% + 6px)" data-in="3.0">77%</div></div>
+        <div class="col"><div class="bar" data-h="2.1-3.4" data-h1="62"><div class="amb" data-mix="4.2"></div></div><div class="pv" style="bottom:calc(62% + 6px)" data-in="3.1">62%</div></div>
+        <div class="col"><div class="bar" data-h="2.2-3.5" data-h1="76"></div><div class="pv" style="bottom:calc(76% + 6px)" data-in="3.2">76%</div></div>
+      </div>
+      <div class="cnames" data-in="1.9"><span>Boulder</span><span>Longmont</span><span>Loveland</span><span>Greeley</span></div>
+      <div class="drill" data-in="4.3"><i data-icon="MagnifyingGlass"></i><span><b>Loveland</b> · 197 of 318 leads booked</span><span class="r">62%</span></div>
+    </div>
+  </div>
+
+  <!-- play 4: ask Avo, get the chart, save it -->
+  <div class="scene an">
+    <div class="card" style="top:100px">
+      <div class="eb"><span class="k"><i data-icon="MagicWand"></i>Custom Analytics · Ask Avo</span><span class="tag">New chart</span></div>
+      <div class="ask"><i data-icon="ChatCircleDots"></i><span class="q" data-type="0.4-2.2">Show booked calls by week for the last 90 days</span></div>
+      <div data-in="2.6">
+        <div class="chartttl"><div class="h">Booked calls by week</div><div class="big" data-count="2.8-4.4" data-from="0" data-to="1306">0</div></div>
+        <div class="scope">Last 90 days · All calls · Weekly</div>
+      </div>
+      <svg class="lc" width="469" height="168" viewBox="0 0 469 168" data-in="2.6">
+        <line x1="34" x2="469" y1="18" y2="18" stroke="#e6e0d5"/><line x1="34" x2="469" y1="72" y2="72" stroke="#e6e0d5"/>
+        <line x1="34" x2="469" y1="126" y2="126" stroke="#cfc8bb"/>
+        <text x="0" y="23">120</text><text x="0" y="77">100</text><text x="6" y="131">80</text>
+        <text x="40" y="152" text-anchor="middle">Sep</text><text x="140" y="152" text-anchor="middle">Oct</text>
+        <text x="274" y="152" text-anchor="middle">Nov</text><text x="441" y="152" text-anchor="middle">Dec</text>
+        <path id="avoLine" d="" fill="none" stroke="#3070c7" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" data-draw="2.8-4.4"/>
+        <circle id="avoDot" r="5" fill="#fbf9f5" stroke="#3070c7" stroke-width="3" data-in="4.3"/>
+      </svg>
+      <div class="foot" data-in="4.6">
+        <div class="btn">Save chart</div>
+        <div class="btn done" data-mix="5.4"><i data-icon="Check"></i>Saved</div>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+// weekly booked calls, Sep 13 to Dec 6 (made up)
+(function () {
+  const V = [84, 91, 88, 97, 95, 102, 99, 104, 101, 108, 112, 109, 116];
+  const x = i => 40 + i * (441 - 40) / 12, y = v => 126 - (v - 80) * 2.7;
+  const tpl = document.getElementById('scenes').content;
+  tpl.querySelector('#avoLine').setAttribute('d', V.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' '));
+  const dot = tpl.querySelector('#avoDot'); dot.setAttribute('cx', x(12)); dot.setAttribute('cy', y(116));
+})();
+const clampA = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const easeA = v => (v = clampA(v), v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2);
+window.MODULE = {
+  heading: 'Four questions, one dashboard',
+  sub: 'Every call, text and chat, counted and sorted for you.',
+  plays: [
+    { title: 'See the revenue Avoca booked', desc: 'Completed jobs from your CRM, matched to the bookings Avoca made.', dur: 7,
+      chain: [{ icon: 'ArrowsClockwise', label: 'CRM jobs', at: 0.3 }, { link: 'solid' },
+              { icon: 'Link', label: 'Matched', at: 1.8 }, { link: 'solid' }, { icon: 'CurrencyDollar', label: 'Revenue', at: 3.1 }] },
+    { title: 'Know why calls didn’t book', desc: 'Every unbooked call gets a reason, so you fix the cause instead of guessing.', dur: 7,
+      chain: [{ icon: 'Phone', label: 'Call', at: 0.3 }, { link: 'dashed', label: 'Not booked' },
+              { icon: 'Tag', label: 'Reason', at: 1.5 }, { link: 'solid' }, { icon: 'ChartBar', label: 'Breakdown', at: 2.6 }] },
+    { title: 'Compare every location side by side', desc: 'Roll every location into one view, then drill into the one that lags.', dur: 7,
+      chain: [{ icon: 'Buildings', label: 'Roll up', at: 0.3 }, { link: 'solid' },
+              { icon: 'Columns', label: 'Compare', at: 1.9 }, { link: 'solid' }, { icon: 'MagnifyingGlass', label: 'Drill in', at: 4.2 }] },
+    { title: 'Ask Avo, get the chart', desc: 'Ask in plain English. Avo builds the chart from your own data.', dur: 7,
+      chain: [{ icon: 'ChatCircleDots', label: 'Ask', at: 0.3 }, { link: 'solid' },
+              { icon: 'ChartLine', label: 'Chart', at: 2.6 }, { link: 'solid' }, { icon: 'Check', label: 'Saved', at: 5.4 }] },
+  ],
+  hook(i, lt, s) {
+    s.querySelectorAll('[data-h]').forEach(n => { const [a, b] = n.dataset.h.split('-').map(Number);
+      n.style.height = (easeA((lt - a) / (b - a)) * +n.dataset.h1) + '%'; });
+    s.querySelectorAll('[data-draw]').forEach(n => { const [a, b] = n.dataset.draw.split('-').map(Number);
+      n.style.strokeDashoffset = 1 - easeA((lt - a) / (b - a)); });
+  },
+};
+</script>
+<script src="/assets/demo/kit/icons.js"></script><script src="/assets/demo/kit/module.js"></script>
+</body></html>

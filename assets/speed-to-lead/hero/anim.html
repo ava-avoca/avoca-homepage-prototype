@@ -1,0 +1,446 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<style>
+@font-face { font-family: InterV; src: url(Inter-var.ttf); font-weight: 100 900; }
+:root { --ink:#0d204f; --mute:#566384; --soft:#7a849e; --line:#dde0e6; --blue:#0072ce; --green:#0072ce; }
+* { box-sizing: border-box; }
+html, body { margin:0; overflow:hidden; background:#7fbcf0; }
+body { font-family: InterV, -apple-system, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; font-feature-settings: 'cv11','ss01'; }
+#stage { position:absolute; left:0; top:0; overflow:hidden; }
+#bgc { position:absolute; left:0; top:0; }
+#grain { position:absolute; inset:0; opacity:.085; mix-blend-mode: overlay; pointer-events:none; }
+
+#glass { position:absolute; border-radius:26px; transform-origin: 50% 50%;
+  background: rgba(255,255,255,.30);
+  backdrop-filter: blur(26px) saturate(150%) brightness(1.06); -webkit-backdrop-filter: blur(26px) saturate(150%) brightness(1.06);
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: none; }
+#card { position:absolute; left:11px; top:11px; right:11px; bottom:11px; border-radius:16px; background:#fff; overflow:hidden;
+  box-shadow: none; }
+.layer { position:absolute; left:0; top:0; will-change: opacity, transform, filter; }
+
+/* shared bits */
+.mark { width:28px; height:28px; border-radius:50%; background: var(--blue); display:flex; align-items:center; justify-content:center; flex:none; }
+.mark img { width:16px; height:16px; }
+.dot { width:8px; height:8px; border-radius:50%; background: var(--green); position:relative; flex:none; }
+.dot i { position:absolute; inset:-4px; border-radius:50%; border:2px solid var(--green); }
+.dot.bl { background: var(--blue); } .dot.bl i { border-color: var(--blue); }
+.chip { display:inline-flex; align-items:center; gap:7px; height:34px; padding:0 13px 0 10px; border-radius:999px; font-size:14px; font-weight:500; white-space:nowrap;
+  background:#efe8dc; color:#7a849e; box-shadow: inset 0 0 0 1px #dde0e6; }
+.pi { display:block; flex:none; line-height:1; }
+.chip .pi { font-size:16px; }
+.chip.sm { height:30px; font-size:14px; padding:0 12px 0 9px; background:#efe8dc; color:#566384; box-shadow:none; gap:7px; }
+.chip.sm .pi { font-size:15px; color:#566384; }
+
+/* L0: source chips pill */
+#chips { position:absolute; left:0; right:0; display:flex; justify-content:center; gap:8px; }
+#lead { position:absolute; left:22px; right:22px; height:40px; border-radius:12px; background:#f8f6f2; box-shadow: inset 0 0 0 1px #dde0e6;
+  display:flex; align-items:center; padding:0 7px 0 14px; font-size:14.5px; white-space:nowrap; gap:9px; }
+#lead b { font-weight:600; }
+#lead .sep { color:#7a849e; margin:0 1px; }
+#lead .ltimer { margin-left:auto; display:flex; align-items:center; gap:6px; height:28px; padding:0 11px 0 9px; border-radius:999px; background:#fff; box-shadow: inset 0 0 0 1px #dde0e6;
+  font-size:14px; font-weight:500; color:#0d204f; font-variant-numeric: tabular-nums; }
+#lead .ltimer .pi { font-size:14px; }
+
+/* L1: sms thread */
+#L1 { padding: 28px 32px; }
+.ptitle { font-size:18px; font-weight:600; letter-spacing:-.01em; }
+.thead { display:flex; align-items:center; padding-bottom:18px; border-bottom:1px solid #efe8dc; }
+.av { width:42px; height:42px; border-radius:50%; background:#efe8dc; color:#0d204f; font-weight:600; font-size:15px; display:flex; align-items:center; justify-content:center; flex:none; }
+.cname { font-size:16px; font-weight:600; }
+.cname span { font-weight:400; color: var(--mute); }
+.csub { font-size:13px; color: var(--mute); margin-top:2px; }
+.tchips { margin-left:auto; display:grid; }
+.tc { grid-area:1/1; justify-self:end; display:flex; align-items:center; gap:7px; height:32px; padding:0 13px 0 11px; border-radius:999px; font-size:14px; font-weight:500; white-space:nowrap; font-variant-numeric: tabular-nums; }
+.tc .pi { font-size:15px; }
+.tc.run { background:#efe8dc; color:#566384; }
+.tc.done { background:#f8f6f2; color:#0072ce; box-shadow: inset 0 0 0 1px #dde0e6; }
+.tx { margin-top:18px; display:flex; flex-direction:column; gap:12px; }
+.msg { display:flex; gap:10px; align-items:flex-end; }
+.msg.me { flex-direction: row-reverse; }
+.msg .mark { width:26px; height:26px; }
+.msg .mark img { width:14px; height:14px; }
+.mw { position:relative; }
+.who { font-size:12px; color: var(--soft); margin: 0 0 4px 2px; }
+.me .who { text-align:right; margin-right:2px; }
+.b { font-size:16px; line-height:24px; padding: 11px 15px; border-radius:16px; max-width: 540px; }
+.agent .b { background:#efe8dc; border-bottom-left-radius:6px; }
+.me .b { background:#efe8dc; border-bottom-right-radius:6px; }
+.tdots { position:absolute; right:0; bottom:0; height:46px; width:62px; border-radius:16px; border-bottom-right-radius:6px; background:#efe8dc; display:flex; align-items:center; justify-content:center; gap:5px; }
+.tdots i { display:block; width:7px; height:7px; border-radius:50%; background:#7a849e; }
+
+/* L2: booked */
+#L2 { padding: 28px 32px; }
+.bhead { display:flex; align-items:center; gap:14px; }
+.gchk { width:50px; height:50px; border-radius:50%; background: var(--green); display:flex; align-items:center; justify-content:center; flex:none; box-shadow: none; }
+.btitle { font-size:22px; font-weight:600; letter-spacing:-.015em; }
+.bsub { font-size:14px; color: var(--mute); margin-top:2px; }
+.bk2 { margin-left:auto; font-size:13.5px; color:#0072ce; display:flex; align-items:center; gap:6px; font-weight:500; background:#f8f6f2; border-radius:999px; padding:7px 13px 7px 11px; box-shadow: inset 0 0 0 1px #dde0e6; white-space:nowrap; }
+.pcard { margin-top:22px; border:1px solid #dde0e6; border-radius:16px; background:#f8f6f2; overflow:hidden; }
+.prow { display:flex; align-items:center; height:52px; padding: 0 20px; border-top:1px solid #efe8dc; font-size:15.5px; }
+.prow:first-child { border-top:0; }
+.prow .k { width:118px; color: var(--mute); font-size:14px; flex:none; }
+.prow .v { font-weight:500; flex:1; display:flex; align-items:center; gap:7px; }
+.pfoot { display:flex; align-items:center; gap:8px; padding: 13px 20px; border-top:1px solid #efe8dc; background:#fff; font-size:13px; color: var(--mute); }
+.pfoot .pi { font-size:14px; }
+
+/* L3: leads board */
+#L3 { padding: 30px 32px; }
+.rhead { display:flex; justify-content:space-between; align-items:flex-start; }
+.rtitle { font-size:20px; font-weight:600; letter-spacing:-.01em; }
+.rsub { font-size:14px; color: var(--mute); margin-top:3px; }
+.livebadge { display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:500; color:#0072ce; background:#f8f6f2; border-radius:999px; padding: 5px 11px 5px 9px; }
+.btable { margin-top:20px; border:1px solid #dde0e6; border-radius:16px; background:#f8f6f2; overflow:hidden; }
+.bcols, .brow { display:flex; align-items:center; padding:0 20px; }
+.bcols { height:36px; font-size:12px; font-weight:500; color: var(--soft); letter-spacing:.02em; background:#f8f6f2; }
+.brow { height:54px; border-top:1px solid #efe8dc; font-size:15.5px; }
+.c1 { width:160px; flex:none; } .c2 { flex:1; } .c3 { width:110px; flex:none; font-variant-numeric: tabular-nums; } .c4 { width:196px; flex:none; }
+.brow .c2 { font-weight:500; }
+.brow .c3 { color:#566384; }
+.st { display:inline-flex; align-items:center; gap:7px; height:28px; padding:0 11px 0 9px; border-radius:999px; font-size:13.5px; font-weight:500; white-space:nowrap; }
+.st .pi { font-size:14px; }
+.st.ok { background:#f8f6f2; color:#0072ce; }
+.st.live { background:#efe8dc; color:#0d204f; }
+.st.fu { background:#efe8dc; color:#566384; }
+.tiles { display:flex; gap:12px; margin-top:16px; }
+.tile { flex:1; border:1px solid #dde0e6; border-radius:14px; padding: 13px 18px 12px; }
+.tl { font-size:13px; color: var(--mute); }
+.tv { font-size:34px; font-weight:600; letter-spacing:-.02em; margin-top:3px; font-variant-numeric: tabular-nums; }
+
+/* styleguide pass: solid colours from tokens.css; no gradients, glass, glows or green */
+#glass { background:#f8f6f2; backdrop-filter:none; -webkit-backdrop-filter:none; border:1px solid rgba(13,32,79,.14); box-shadow:none; }
+#card { box-shadow:none; border:1px solid rgba(13,32,79,.14); }
+#grain { display:none; }
+.shimmer { background:none !important; -webkit-background-clip:border-box; background-clip:border-box; color:#566384; }
+#cursor { filter:none; } #cursor path { fill:#0d204f; }
+.livebadge { display:none; } /* no little "Live" moments */
+/* scannable pass: fewer words, bigger type, nothing under 15px, weight 500+ */
+body { font-weight:500; }
+.chip { height:40px; font-size:16px; padding:0 15px 0 12px; gap:8px; }
+.chip .pi { font-size:18px; }
+.chip.sm { height:34px; font-size:16px; padding:0 13px 0 10px; }
+.chip.sm .pi { font-size:17px; }
+#lead { height:50px; font-size:19px; padding:0 8px 0 16px; gap:11px; }
+#lead .ltimer { height:36px; font-size:17px; padding:0 13px 0 11px; gap:7px; }
+#lead .ltimer .pi { font-size:17px; }
+.av { width:48px; height:48px; font-size:17px; }
+.cname { font-size:20px; }
+.tc { height:38px; font-size:17px; padding:0 15px 0 13px; gap:8px; }
+.tc .pi { font-size:17px; }
+.msg .mark { width:30px; height:30px; } .msg .mark img { width:16px; height:16px; }
+.b { font-size:20px; line-height:28px; padding:12px 18px; }
+.tdots { height:52px; width:70px; gap:6px; } .tdots i { width:8px; height:8px; }
+.gchk { width:54px; height:54px; } .gchk .pi { font-size:26px; color:#fff; }
+.btitle { font-size:24px; }
+.prow { height:58px; padding:0 22px; font-size:18px; }
+.prow .k { width:110px; font-size:17px; }
+.rtitle { font-size:24px; }
+.bcols { height:40px; font-size:15px; letter-spacing:0; }
+.brow { height:60px; font-size:18px; }
+.c1 { width:176px; } .c3 { width:116px; } .c4 { width:170px; }
+.st { height:34px; font-size:16px; padding:0 13px 0 10px; gap:8px; }
+.st .pi { font-size:16px; }
+.tile { padding:14px 18px 13px; }
+.tl { font-size:16px; }
+.tv { font-size:46px; }
+/* opening: lead-source tiles float on the sky at different depths (each a small copy of the glass card), the camera
+   pushes in, one is picked and the glass card grows out of it */
+#field { position:absolute; inset:0; pointer-events:none; z-index:0; }
+.ft { position:absolute; left:0; top:0; width:200px; height:200px; margin:-100px 0 0 -100px; box-sizing:border-box; border-radius:26px;
+  background:#f8f6f2; border:1px solid rgba(13,32,79,.14); will-change:transform, opacity; }
+.ftc { position:absolute; inset:11px; border-radius:16px; background:#fff; border:1px solid rgba(13,32,79,.14);
+  display:flex; align-items:center; justify-content:center; color:#0d204f; }
+.ftc svg { width:70px; height:70px; display:block; }
+.ft.wide .ftc svg, #srcLogo svg { width:104px; height:auto; }
+.ftc .pi { font-size:66px; }
+#srcLogo { position:absolute; left:50%; width:140px; height:70px; margin:-35px 0 0 -70px; display:flex; align-items:center; justify-content:center; color:#0072ce; }
+#lead { left:50%; right:auto; width:470px; margin-left:-235px; }
+/* slot-machine digits (as outbound) */
+.odo { display:block; line-height:1.2; margin:0 -.15em -.12em; padding:0 .15em .12em;
+  -webkit-mask-image:linear-gradient(transparent 0, #000 16%, #000 86%, transparent 100%); mask-image:linear-gradient(transparent 0, #000 16%, #000 86%, transparent 100%); }
+.od { display:inline-block; vertical-align:top; height:1.2em; overflow:hidden; }
+.od-c { display:inline-block; vertical-align:top; }
+.od-s { display:block; } .od-s > span { display:block; height:1.2em; }
+.ltimer .odo, .tc .odo { display:inline-block; margin:-.12em -.15em; padding:.12em .15em; }
+/* wider board: a job column shows more of the dashboard */
+.c5 { width:210px; flex:none; color:#566384; }
+.av.av-src { background:#fff; border:1px solid #dde0e6; color:#0072ce; }
+.av.av-src svg { width:68%; height:auto; display:block; }
+#srcLogo.sq svg { width:70px; height:70px; }
+.dot i { display:none; }
+/* match the other threads: customer bubbles solid blue with white text; Replied chip solid blue */
+.me .b, .me .tdots { background:#0072ce; color:#fff; }
+.me .tdots i { background: rgba(255,255,255,.75); }
+.tc.done { background:#0072ce; color:#fff; box-shadow:none; }
+.av.av-src.mk svg { width:46%; }
+</style></head>
+<body>
+<div id="stage">
+  <canvas id="bgc"></canvas>
+  <div id="field"></div>
+  <div id="glass"><div id="card">
+    <!-- source chips pill + live lead line -->
+    <div class="layer" id="L0">
+      <div id="srcLogo"></div>
+      <div id="lead"><div class="dot bl"><i id="lping"></i></div><b>New lead</b><span class="sep">·</span>Tom Reyes
+        <div class="ltimer"><i class="pi ph-bold ph-clock"></i><span id="ltime"></span></div></div>
+    </div>
+    <!-- sms thread -->
+    <div class="layer" id="L1">
+      <div class="thead" id="thead"><div class="av av-src" id="tsrc"></div>
+        <div style="margin-left:12px"><div class="cname">Tom Reyes</div></div>
+        <div class="tchips">
+          <div class="tc run" id="tcRun"><i class="pi ph-bold ph-clock"></i><span id="tcTime"></span></div>
+          <div class="tc done" id="tcDone"><i class="pi ph-bold ph-check"></i>Replied in 6 s</div>
+        </div></div>
+      <div class="tx">
+        <div class="msg agent" id="m1"><div class="mark"><img src="avoca-mark-white.svg"></div><div><div class="b" id="b1"></div></div></div>
+        <div class="msg me" id="m2"><div class="mw"><div class="b" id="b2"></div><div class="tdots" id="d2"><i></i><i></i><i></i></div></div></div>
+        <div class="msg agent" id="m3"><div class="mark"><img src="avoca-mark-white.svg"></div><div><div class="b" id="b3"></div></div></div>
+        <div class="msg me" id="m4"><div class="mw"><div class="b" id="b4"></div><div class="tdots" id="d4"><i></i><i></i><i></i></div></div></div>
+      </div>
+    </div>
+    <!-- booked -->
+    <div class="layer" id="L2">
+      <div class="bhead"><div class="gchk"><i id="chkp" class="pi ph-bold ph-check"></i></div>
+        <div><div class="btitle" id="btitle">Estimate booked</div></div></div>
+      <div class="pcard" id="bcard">
+        <div class="prow br"><div class="k">Job</div><div class="v">Water heater replacement</div></div>
+        <div class="prow br"><div class="k">When</div><div class="v">Thu 10 AM–12 PM</div></div>
+        <div class="prow br"><div class="k">Source</div><div class="v" id="bsrc"></div></div>
+      </div>
+    </div>
+    <!-- today's leads board -->
+    <div class="layer" id="L3">
+      <div class="rhead"><div class="rtitle">Today's leads</div></div>
+      <div class="btable" id="btable">
+        <div class="bcols"><div class="c1">Source</div><div class="c2">Lead</div><div class="c5">Job</div><div class="c3">First reply</div><div class="c4">Status</div></div>
+      </div>
+      <div class="tiles" id="tiles">
+        <div class="tile"><div class="tl">Leads today</div><div class="tv" id="s1">0</div></div>
+        <div class="tile"><div class="tl">Median reply</div><div class="tv" id="s2">0 s</div></div>
+        <div class="tile"><div class="tl">Booked</div><div class="tv" id="s3" style="color:var(--blue)">0</div></div>
+      </div>
+    </div>
+  </div></div>
+  <div id="grain"></div>
+</div>
+<script>
+const Q = new URLSearchParams(location.search);
+const W = +(Q.get('w') || 1312), H = +(Q.get('h') || 1080), T = 24, S = +(Q.get('s') || 1.3);
+const $ = id => document.getElementById(id);
+const NOBG = Q.get('bg') === '0'; // on the site: transparent, the page's own sky shows through
+if (NOBG) { document.documentElement.style.background = document.body.style.background = 'transparent'; }
+const stage = $('stage'); stage.style.width = W + 'px'; stage.style.height = H + 'px';
+document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
+const bgc = $('bgc'); bgc.width = W; bgc.height = H; const g = bgc.getContext('2d');
+
+// ---------- easing ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const io = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const o3 = p => 1 - Math.pow(1 - p, 3);
+const o5 = p => 1 - Math.pow(1 - p, 5);
+function bez(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const sx = t => ((ax * t + bx) * t + cx) * t, sy = t => ((ay * t + by) * t + cy) * t, dx = t => (3 * ax * t + 2 * bx) * t + cx;
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x; for (let i = 0; i < 8; i++) { const d = dx(t); if (Math.abs(d) < 1e-6) break; t -= (sx(t) - x) / d; } return sy(clamp(t)); };
+}
+const spring = bez(.45, .05, .2, 1); // softer settle than the source's snap
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mixc = (a, b, p) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], p))).join(',')})`; };
+
+// ---------- background: blurred sky, drifting, periodic in T ----------
+function drawBg(t) {
+  if (NOBG) { g.clearRect(0, 0, W, H); return; }
+  if (Q.get('bg') !== 'grad') { g.fillStyle = '#7fbcf0'; g.fillRect(0, 0, W, H); return; }
+  const w = 2 * Math.PI * t / T;
+  const lg = g.createLinearGradient(0, 0, 0, H);
+  lg.addColorStop(0, '#d6e1ec'); lg.addColorStop(.42, '#b2c9e1'); lg.addColorStop(.78, '#5d8dbf'); lg.addColorStop(1, '#2b5588');
+  g.fillStyle = lg; g.fillRect(0, 0, W, H);
+  const blobs = [
+    [.80 + .05 * Math.sin(w), .12 + .04 * Math.cos(w), .55, 'rgba(250,222,192,', .70],
+    [.18 + .06 * Math.sin(w + 1.7), .30 + .05 * Math.sin(2 * w), .50, 'rgba(150,196,240,', .55],
+    [.50 + .07 * Math.cos(w + .6), .50 + .03 * Math.sin(w + 2.2), .60, 'rgba(255,255,255,', .38],
+    [.12 + .05 * Math.cos(w + 2.4), .95 + .03 * Math.sin(w), .60, 'rgba(10,82,170,', .50],
+    [.92 + .04 * Math.sin(w + 3.1), .88 + .04 * Math.cos(2 * w + 1), .55, 'rgba(36,110,190,', .45],
+  ];
+  const R = Math.max(W, H);
+  for (const [x, y, r, c, a] of blobs) {
+    const rg = g.createRadialGradient(x * W, y * H, 0, x * W, y * H, r * R);
+    rg.addColorStop(0, c + a + ')'); rg.addColorStop(.55, c + (a * .45) + ')'); rg.addColorStop(1, c + '0)');
+    g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  }
+}
+// grain: 4 seeded noise tiles
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const grains = [0, 1, 2, 3].map(() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const im = x.createImageData(256, 256);
+  for (let i = 0; i < im.data.length; i += 4) { const v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } x.putImageData(im, 0, 0); return c.toDataURL(); });
+
+// ---------- content ----------
+const ICON = { web: 'globe-simple', chat: 'chat-circle-dots', lsa: 'shield-check', form: 'article', fb: 'facebook-logo', yelp: 'star', angi: 'house', miss: 'phone-x', chk: 'check', msg: 'chat-circle' };
+const ic = (k, w = 'ph-bold') => `<i class="pi ${w} ph-${ICON[k]}"></i>`;
+const SRC = { lsa: 'Google LSA', form: 'Web form', fb: 'Facebook', yelp: 'Yelp', angi: 'Angi', miss: 'Missed call' };
+const chipHTML = (k, cls = '') => `<div class="chip ${cls}">${ic(k)}<span>${SRC[k]}</span></div>`;
+
+const LOGO = {lsa: '<svg fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"> <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/> <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/> <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/> <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/> </svg>', fb: '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>', yelp: '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m7.6885 15.1415-3.6715.8483c-.3769.0871-.755.183-1.1452.155-.2611-.0188-.5122-.0414-.7606-.213a1.179 1.179 0 0 1-.331-.3594c-.3486-.5519-.3656-1.3661-.3697-2.0004a6.2874 6.2874 0 0 1 .3314-2.0642 1.857 1.857 0 0 1 .1073-.2474 2.3426 2.3426 0 0 1 .1255-.2165 2.4572 2.4572 0 0 1 .1563-.1975 1.1736 1.1736 0 0 1 .399-.2831 1.082 1.082 0 0 1 .4592-.0837c.2355.0016.5139.052.91.1734.0555.0191.1237.0382.1856.0572.3277.1013.7048.2404 1.1499.3987.6863.2404 1.3663.487 2.0463.7397l1.2117.4423c.2217.0807.4363.18.6412.297.174.0984.3273.2298.4512.387a1.217 1.217 0 0 1 .192.4309 1.2205 1.2205 0 0 1-.872 1.4522c-.0468.0151-.0852.0239-.1085.0293l-1.105.2553-.0031-.001zM18.8208 7.565a1.8506 1.8506 0 0 0-.2042-.1754 2.4082 2.4082 0 0 0-.2077-.1394 2.3607 2.3607 0 0 0-.2269-.109 1.1705 1.1705 0 0 0-.482-.0796 1.0862 1.0862 0 0 0-.4498.1263c-.2107.1048-.4388.2732-.742.5551-.042.0417-.0947.0886-.142.133-.2502.2351-.5286.5252-.8599.863a114.6363 114.6363 0 0 0-1.5166 1.5629l-.8962.9293a4.1897 4.1897 0 0 0-.4466.5483 1.541 1.541 0 0 0-.2364.5459 1.2199 1.2199 0 0 0 .0107.4518l.0046.02a1.218 1.218 0 0 0 1.4184.923 1.162 1.162 0 0 0 .1105-.0213l4.7781-1.104c.3766-.087.7587-.1667 1.097-.3631.2269-.1316.4428-.262.5909-.5252a1.1793 1.1793 0 0 0 .1405-.4683c.0733-.6512-.2668-1.3908-.5403-1.963a6.2792 6.2792 0 0 0-1.2001-1.7103zM8.9703.0754a8.6724 8.6724 0 0 0-.83.1564c-.2754.066-.548.1383-.8146.2236-.868.2844-2.0884.8063-2.295 1.8065-.1165.5655.1595 1.1439.3737 1.66.2595.6254.614 1.1889.9373 1.7777.8543 1.5545 1.7245 3.0993 2.5922 4.6457.259.4617.5416 1.0464 1.043 1.2856a1.058 1.058 0 0 0 .1013.0383c.2248.0851.4699.1016.7041.0471a4.3015 4.3015 0 0 0 .0418-.0097 1.2136 1.2136 0 0 0 .5658-.3397 1.1033 1.1033 0 0 0 .079-.0822c.3463-.435.3454-1.0833.3764-1.6134.1042-1.771.2139-3.5423.3009-5.3142.0332-.6712.1055-1.3333.0655-2.0096-.0328-.5579-.0368-1.1984-.3891-1.6563-.6218-.8073-1.9476-.741-2.8523-.6158zm2.084 15.9505a1.1053 1.1053 0 0 0-1.2306-.4145 1.1398 1.1398 0 0 0-.1526.0633 1.4806 1.4806 0 0 0-.2171.1354c-.1992.1475-.3668.3392-.5196.5315-.0386.049-.074.1143-.12.1562l-.7686 1.0573a113.9168 113.9168 0 0 0-1.2913 1.789c-.278.3895-.5184.7184-.7083 1.0094-.036.0547-.0734.116-.1075.1647-.2277.3522-.3566.6092-.4228.8381a1.0945 1.0945 0 0 0-.046.4721c.0211.1655.0768.3246.1635.467.046.0715.0957.1406.1487.207a2.334 2.334 0 0 0 .1754.1825 1.843 1.843 0 0 0 .2108.1732c.5304.369 1.1112.6342 1.722.8391a6.0958 6.0958 0 0 0 1.5716.3004c.091.0046.1821.0025.2728-.006a2.3878 2.3878 0 0 0 .2506-.0351 2.3862 2.3862 0 0 0 .2447-.071 1.1927 1.1927 0 0 0 .4175-.2658c.1127-.113.1994-.249.2541-.3989.0889-.2214.1473-.5026.1857-.92.0034-.0593.0118-.1305.0177-.1958.0304-.3463.0443-.7531.0666-1.2315.0375-.7357.067-1.4681.0903-2.2026 0 0 .0495-1.3053.0494-1.306.0113-.3008.002-.6342-.0814-.9336a1.396 1.396 0 0 0-.1756-.4054zm8.6754 2.0439c-.1605-.176-.3878-.3514-.7462-.5682-.0518-.0288-.1124-.0674-.1684-.1009-.2985-.1795-.658-.3684-1.078-.5965a120.7615 120.7615 0 0 0-1.9427-1.042l-1.1515-.6107c-.0597-.0175-.1203-.0607-.1766-.0878-.2212-.1058-.4558-.2045-.6992-.2498a1.4915 1.4915 0 0 0-.2545-.0265 1.1527 1.1527 0 0 0-.1648.01 1.1077 1.1077 0 0 0-.9227.9133 1.4186 1.4186 0 0 0 .0159.439c.0563.3065.1932.6096.3346.875l.615 1.1526c.3422.65.6884 1.2963 1.0435 1.9406.229.4202.4196.7799.5982 1.078.0338.056.0721.1163.1011.1682.2173.3584.392.584.569.7458.1146.1107.252.195.4026.247.1583.0525.326.071.4919.0546a2.368 2.368 0 0 0 .251-.0435c.0817-.022.1622-.048.241-.0784a1.863 1.863 0 0 0 .2475-.1143 6.1018 6.1018 0 0 0 1.2818-.9597c.4596-.4522.8659-.9454 1.182-1.51.044-.08.0819-.163.1138-.2483a2.49 2.49 0 0 0 .0773-.2411c.0186-.083.033-.1669.0429-.2513a1.188 1.188 0 0 0-.0565-.491 1.0933 1.0933 0 0 0-.248-.4041zm2.86 3.742a.8523.8523 0 0 1-.111.4236c-.074.132-.178.2377-.3115.3172a.8428.8428 0 0 1-.4385.119.847.847 0 0 1-.4373-.1179.8526.8526 0 0 1-.3125-.3171.8548.8548 0 0 1-.111-.4248c0-.1526.038-.2958.1143-.4294a.8405.8405 0 0 1 .315-.3159.849.849 0 0 1 .4315-.1156.8514.8514 0 0 1 .4294.1144.84.84 0 0 1 .316.3148.8494.8494 0 0 1 .1156.4317zm-.1202 0c0-.1328-.0332-.256-.0996-.3698s-.1564-.2038-.2702-.2702a.7125.7125 0 0 0-.371-.1007.7204.7204 0 0 0-.3698.0996.7487.7487 0 0 0-.2713.2702.7181.7181 0 0 0-.0996.3709c0 .132.0332.2557.0996.371a.7355.7355 0 0 0 .2713.2713.7354.7354 0 0 0 .3698.0985.7205.7205 0 0 0 .3698-.0996.7423.7423 0 0 0 .2702-.2691.7186.7186 0 0 0 .1008-.3721zm-.577.0584.2724.4522h-.1922l-.237-.4052h-.1546v.4052h-.1695v-1.02h.2988c.1268 0 .2195.0247.2783.0744.0595.0496.0892.1252.0892.2267a.2785.2785 0 0 1-.0492.1625c-.032.0466-.0775.0813-.1362.1042zm-.0412-.1408a.1532.1532 0 0 0 .056-.1214c0-.0573-.0164-.0981-.0491-.1225-.0329-.0251-.0847-.0377-.1557-.0377h-.1214v.3285h.1237c.061 0 .1098-.0157.1465-.047z"/></svg>', angi: '<svg viewBox="0 0 66.7442 41.5116" fill="none" xmlns="http://www.w3.org/2000/svg"> <g id="image 27 [Vectorized]"> <path id="Vector" d="M13.3641 3.58055C15.6757 3.56287 18.0163 3.60257 20.3239 3.56492C20.629 5.11504 20.7643 6.58907 21.0308 8.12755L23.7314 24.0831C24.0057 25.7577 24.289 27.4309 24.5814 29.1026C24.6931 29.739 24.805 30.5757 24.9425 31.1857C23.3628 31.1419 21.6608 31.2263 20.1142 31.1574C19.8945 28.7823 19.3862 26.2991 17.7633 24.4116C16.8762 23.38 16.0097 22.9723 14.7064 22.5778L14.1513 26.5391C13.6432 29.6404 12.976 33.0286 9.31911 33.9066C7.71699 34.3001 6.01813 34.0677 4.5935 33.2602C3.30377 32.5124 2.06398 30.7366 1.72591 29.3099C1.25647 27.2889 1.56773 24.9807 2.64646 23.1865C4.12211 20.7322 6.18816 18.9965 9.05946 18.199C9.70879 18.0187 10.3091 17.995 10.9412 17.8466C11.3674 16.1176 13.1259 3.88025 13.3641 3.58055ZM6.70344 29.2081C7.88929 30.3699 8.84655 29.3165 9.16442 28.1333C9.42879 27.1493 9.5715 26.1994 9.71907 25.1945C9.84952 24.3268 10.0304 23.4902 10.175 22.6373L10.1145 22.5804C9.19291 22.934 8.65786 23.1961 7.89835 23.8096C6.44649 24.9824 5.27695 27.6281 6.70344 29.2081ZM15.3209 18.1378C16.0526 18.314 16.7665 18.5528 17.454 18.8514L18.4846 19.33C18.2604 18.016 17.0649 8.26672 16.8497 7.93025L16.7648 7.87499C16.616 8.23023 16.4069 10.3507 16.3296 10.8582C15.9623 13.2715 15.6885 15.7274 15.3209 18.1378Z" fill="currentColor"/> <path id="Vector_2" d="M45.6051 11.0421C47.7394 10.829 49.1307 11.3631 49.8875 13.3372C49.9869 12.7815 50.0324 12.3719 50.4791 11.9404C50.7382 11.6941 51.0593 11.5167 51.4107 11.4256C52.0175 11.2656 53.8336 11.334 54.5507 11.3392C54.517 11.9069 54.5777 12.6163 54.5587 13.2258C54.4226 17.651 54.5204 22.0902 54.4812 26.5208C54.4829 28.881 54.5356 31.094 54.2537 33.4423C53.7341 37.7712 49.9684 38.3861 46.1614 38.0219C44.7296 37.8849 43.3336 37.1896 42.474 36.057C41.7405 34.9944 41.5067 34.057 41.5074 32.7767C43.0723 32.7306 44.7494 32.7756 46.3291 32.7625C46.4112 33.7402 46.9615 34.4805 48.0744 34.4353C49.6772 34.3703 49.7543 32.4794 49.7354 31.3201C49.7198 30.3462 49.7893 29.2971 49.7185 28.3198C49.4619 28.6677 49.3005 29.0441 49.0136 29.4163C47.7878 31.0048 44.821 31.0442 43.2771 29.8733C41.5059 28.5299 41.4974 26.2473 41.4961 24.2364L41.4964 21.2137L41.4954 17.9575C41.496 15.7868 41.4235 13.294 43.42 11.8432C44.0908 11.3557 44.7751 11.1248 45.6051 11.0421ZM48.1262 26.7124C49.4328 26.4962 49.5795 25.4818 49.6191 24.3875C49.6616 23.2168 49.641 22.0345 49.6414 20.8618L49.641 18.4386C49.6401 17.1962 49.8791 14.7055 47.8675 14.969C46.4584 15.1922 46.2894 16.2341 46.2654 17.4145C46.2439 18.4784 46.2587 19.549 46.2587 20.6137L46.2604 23.1936C46.2612 23.8995 46.2279 24.6038 46.3564 25.3016C46.5574 26.3933 47.0062 26.7412 48.1262 26.7124Z" fill="currentColor"/> <path id="Vector_3" d="M34.5938 11.0422C34.6396 11.0383 34.6854 11.035 34.7313 11.0322C35.9455 10.9593 37.0047 11.0402 37.9394 11.8563C38.7429 12.5577 39.1512 13.3409 39.2934 14.3736C39.5113 15.9554 39.4407 17.5864 39.4406 19.1828L39.439 27.0641C39.439 28.2502 39.383 30.0406 39.4614 31.1885C38.0478 31.1599 36.0485 31.1296 34.6558 31.1932C34.609 30.0918 34.6506 28.6957 34.6515 27.5777L34.6543 20.639C34.6541 19.3143 34.6824 17.9757 34.6112 16.654C34.5539 15.8851 34.2676 15.0594 33.3388 14.9754C31.8741 14.8429 31.4732 15.6434 31.3179 16.854C31.2459 17.504 31.2655 18.3169 31.2652 18.9812L31.2651 22.0494C31.2659 25.0822 31.2345 28.1825 31.2784 31.2097C30.7258 31.1505 29.9496 31.1684 29.3834 31.168L26.4257 31.1756C26.4703 30.4971 26.4534 29.6838 26.4515 28.9985L26.4407 25.7228L26.4251 16.0184L26.4131 12.9239C26.4063 12.4212 26.3317 11.845 26.3968 11.364C27.0098 11.3289 29.0488 11.293 29.5799 11.4025C29.8798 11.4641 30.1634 11.5841 30.4132 11.7554C31.0259 12.1731 31.1485 12.6005 31.2675 13.2533C31.9357 11.9953 33.1382 11.183 34.5938 11.0422Z" fill="currentColor"/> <path id="Vector_4" d="M57.498 11.3291C58.9357 11.3171 60.3738 11.3184 61.8119 11.3333L61.8005 24.186C61.8001 26.4514 61.787 28.7246 61.8178 30.9895C61.8186 31.0656 61.8073 31.0867 61.7626 31.1452C61.648 31.213 61.4369 31.182 61.294 31.1735C59.8584 31.1464 58.339 31.1703 56.8984 31.1723C56.9472 30.7763 56.9342 30.1215 56.9342 29.7105L56.9329 27.3228C56.9325 25.8293 56.863 11.6205 56.9772 11.393C57.0833 11.3094 57.3475 11.3304 57.498 11.3291Z" fill="currentColor"/> <path id="Vector_5" d="M59.2166 4.33713C60.6779 4.24454 61.9407 5.30977 62.0364 6.71606C62.132 8.12231 61.0243 9.33677 59.5625 9.42814C58.1017 9.51951 56.8405 8.45452 56.7449 7.04913C56.6492 5.64369 57.7557 4.42968 59.2166 4.33713Z" fill="currentColor"/> </g> </svg>'};
+// world positions (design px from the stage centre, z toward the camera); Angi sits dead centre so the card can grow out of it
+const MARK = { angi: '<svg viewBox="0 2.5 26.5 32.5" xmlns="http://www.w3.org/2000/svg"><path d="M13.3641 3.58055C15.6757 3.56287 18.0163 3.60257 20.3239 3.56492C20.629 5.11504 20.7643 6.58907 21.0308 8.12755L23.7314 24.0831C24.0057 25.7577 24.289 27.4309 24.5814 29.1026C24.6931 29.739 24.805 30.5757 24.9425 31.1857C23.3628 31.1419 21.6608 31.2263 20.1142 31.1574C19.8945 28.7823 19.3862 26.2991 17.7633 24.4116C16.8762 23.38 16.0097 22.9723 14.7064 22.5778L14.1513 26.5391C13.6432 29.6404 12.976 33.0286 9.31911 33.9066C7.71699 34.3001 6.01813 34.0677 4.5935 33.2602C3.30377 32.5124 2.06398 30.7366 1.72591 29.3099C1.25647 27.2889 1.56773 24.9807 2.64646 23.1865C4.12211 20.7322 6.18816 18.9965 9.05946 18.199C9.70879 18.0187 10.3091 17.995 10.9412 17.8466C11.3674 16.1176 13.1259 3.88025 13.3641 3.58055ZM6.70344 29.2081C7.88929 30.3699 8.84655 29.3165 9.16442 28.1333C9.42879 27.1493 9.5715 26.1994 9.71907 25.1945C9.84952 24.3268 10.0304 23.4902 10.175 22.6373L10.1145 22.5804C9.19291 22.934 8.65786 23.1961 7.89835 23.8096C6.44649 24.9824 5.27695 27.6281 6.70344 29.2081ZM15.3209 18.1378C16.0526 18.314 16.7665 18.5528 17.454 18.8514L18.4846 19.33C18.2604 18.016 17.0649 8.26672 16.8497 7.93025L16.7648 7.87499C16.616 8.23023 16.4069 10.3507 16.3296 10.8582C15.9623 13.2715 15.6885 15.7274 15.3209 18.1378Z" fill="currentColor"/></svg>' };  // header avatar: Angi's A, not the wordmark
+const FT = ['chat', 'miss', 'form', 'yelp', 'web', 'lsa', 'fb', 'angi', 'chat', 'miss', 'form', 'yelp', 'web', 'lsa', 'fb', 'angi'].map(k => [k]);  // a reel of lead sources: scales to any number
+// each pass of the loop lands on a different source (reel index of that source); a single frame (?t=, headless render) is loop 0 = Angi
+const CYC = [['angi', 7], ['lsa', 13], ['fb', 6], ['yelp', 11]];
+let SEL = 7, CUR = null;
+function setSource(k) { if (k === CUR) return; CUR = k;
+  const sq = k !== 'angi'; $('srcLogo').innerHTML = LOGO[k]; $('srcLogo').classList.toggle('sq', sq);
+  $('tsrc').innerHTML = MARK[k] || LOGO[k]; $('tsrc').classList.toggle('mk', !!MARK[k]); $('bsrc').innerHTML = chipHTML(k, 'sm');
+  if (typeof brows !== 'undefined') brows[0].querySelector('.c1').innerHTML = chipHTML(k, 'sm'); }
+const fieldEl = $('field');
+fieldEl.innerHTML = FT.map(([k]) => `<div class="ft${k === 'angi' ? ' wide' : ''}"><div class="ftc">${LOGO[k] || ic(k, 'ph')}</div></div>`).join('');
+const ftEls = [...fieldEl.children];
+// the thread is labelled with its source (setSource), not an initials avatar
+
+const ROWS = [
+  ['angi', 'Tom R.', 'Water heater', '6 s', 'ok'], ['lsa', 'Priya S.', 'AC repair', '4 s', 'ok'], ['form', 'Luis M.', 'Furnace tune-up', '5 s', 'live'], ['fb', 'Dana K.', 'New AC quote', '7 s', 'fu'], ['yelp', 'Chris B.', 'Duct cleaning', '3 s', 'ok'],
+];
+const STAT = {
+  ok: `<span class="st ok">${ic('chk')}Booked</span>`,
+  live: `<span class="st live"><span class="dot bl"><i class="pulse"></i></span>Talking now</span>`,
+  fu: `<span class="st fu">${ic('msg')}Follow-up</span>`,
+};
+const btable = $('btable');
+const brows = ROWS.map(([k, n, j, r, s]) => { const d = document.createElement('div'); d.className = 'brow';
+  d.innerHTML = `<div class="c1">${chipHTML(k, 'sm')}</div><div class="c2">${n}</div><div class="c5">${j}</div><div class="c3">${r}</div><div class="c4">${STAT[s]}</div>`; btable.appendChild(d); return d; });
+const pulses = [...document.querySelectorAll('.pulse')];
+
+const B1 = "Hi Tom, Comfort Air here. Leaking, or just old?";
+const B2 = 'Just old. Need a price.';
+const B3 = 'Free estimate. Thu 10–12 or Fri 1–3?';
+const B4 = 'Thursday works.';
+function words(el, s) { el.innerHTML = s.split(' ').map(w => `<span>${w}</span>`).join(' '); return [...el.children]; }
+const w1 = words($('b1'), B1), w2 = words($('b2'), B2), w3 = words($('b3'), B3), w4 = words($('b4'), B4);
+const bRows = [...document.querySelectorAll('#L2 .br')];
+const tileEls = [...document.querySelectorAll('#tiles .tile')];
+
+// ---------- container size keys ----------
+let SZ = [];
+let L1H = 0;
+const PH = 230;                       // picked source logo + lead line
+const SWAP = 1.5;                     // the glass card replaces the picked tile
+const TS = 200;                       // tile size = the card's size when it takes over from the picked tile
+const LS = { L0: [818, null], L1: [798, null], L2: [798, 300], L3: [938, 538] };
+function buildSZ() {
+  const bot = el => el.offsetTop + el.offsetHeight;
+  const L1 = $('L1'); L1.style.display = 'block'; L1.style.width = '798px'; L1.style.height = 'auto'; L1.style.opacity = 0;
+  const hb = bot($('thead')) + 30 + 22, h1 = bot($('m1')) + 30 + 22, h2 = bot($('m2')) + 30 + 22, h3 = bot($('m3')) + 30 + 22, h4 = bot($('m4')) + 30 + 22;
+  const L2 = $('L2'); L2.style.display = 'block'; L2.style.width = '798px'; L2.style.height = 'auto'; L2.style.opacity = 0;
+  const r2 = bot($('bcard')) + 28; LS.L2[1] = r2; const hk = r2 + 22;
+  const L3 = $('L3'); L3.style.display = 'block'; L3.style.width = '938px'; L3.style.height = 'auto'; L3.style.opacity = 0;
+  const r3 = bot($('tiles')) + 30; LS.L3[1] = r3; const g3 = r3 + 22;
+  L1H = h4 - 22; window.__h = [hb, h1, h2, h3, h4, hk, g3];
+  SZ = [[0, TS, TS, io], [SWAP, TS, TS, spring], [2.75, 820, h1, spring],  // the picked tile grows straight into the thread with the first reply (no empty-header beat)
+    [5.6, 820, h1, spring], [6.45, 820, h2, spring],     // grows with Tom's typing dots
+    [7.7, 820, h2, spring], [8.55, 820, h3, spring],     // grows as Avoca's offer streams in
+    [9.75, 820, h3, spring], [10.6, 820, h4, spring],    // grows with Tom's typing dots
+    [12.0, 820, h4, spring], [13.0, 820, hk, spring],    // eases down to the booked panel as the thread crossfades out
+    [15.4, 820, hk, spring], [16.6, 960, g3, spring],   // leads board: one continuous grow, width and height together
+    [22.4, 960, g3, spring], [22.75, 960, g3, io], [24, TS, TS, io]];
+}
+function size(t) { for (let i = 0; i < SZ.length - 1; i++) { const [a, w0, h0, e] = SZ[i], [b, w1, h1] = SZ[i + 1]; if (t <= b) { const p = e(seg(t, a, b)); return [lerp(w0, w1, p), lerp(h0, h1, p)]; } } return [TS, TS]; }
+// visibility: [inStart, inEnd, outStart, outEnd] (one or two windows)
+const VIS = { L0: [[SWAP - .001, SWAP, 1.8, 2.1]], L1: [[2.05, 2.5, 12.0, 12.55]], L2: [[12.2, 12.8, 15.4, 15.95]], L3: [[15.65, 16.3, 22.4, 22.65]] };  // crossfades overlap, ~0.6s each
+function vis(t, k) { let best = { o: 0, y: 0, b: 0 }; for (const [a, b, c, d] of VIS[k]) { if (t < a || t > d) continue; const pi = a < 0 ? 1 : o3(seg(t, a, b)), po = io(seg(t, c, d)); const o = pi * (1 - po); if (o > best.o) best = { o, y: (1 - pi) * 12 - po * 8, b: (1 - pi) * 7 + po * 5 }; } return best; }
+
+// slot-machine digits, as in outbound: each digit is a 0-9 reel that starts 2-5 steps short and rolls up, faded top and bottom
+const reelEase = bez(.22, 1, .36, 1), REEL = '0123456789'.repeat(2).split('').map(c => `<span>${c}</span>`).join('');
+function reels(el, txt) { let k = 0; const cols = [];
+  el.setAttribute('aria-label', txt); el.innerHTML = `<span class="odo">${[...txt].map(c => /\d/.test(c) ? '<span class="od"><span class="od-s">' + REEL + '</span></span>' : '<span class="od-c">' + (c === ' ' ? '&nbsp;' : c) + '</span>').join('')}</span>`;
+  el.querySelectorAll('.od-s').forEach((s, i) => { const d = +txt.replace(/\D/g, '')[i], to = d + 10; cols.push([s, to - (2 + ((k++ * 3 + d) % 4)), to]); }); return cols; }
+const REELS = [['s1', '64'], ['s2', '5 s'], ['s3', '41']].map(([id, v]) => reels($(id), v));
+// lead timers: one reel for the seconds digit; it rolls one step on each tick
+const TICKS = ['ltime', 'tcTime'].map(id => { const cols = reels($(id), '0:00'); cols.forEach(([el, , to]) => { el.style.transform = `translateY(${-to * 1.2}em)`; }); return cols[2][0]; });
+function appear(el, t, a, d = .35, dy = 10) { d *= 1.6; dy *= .6; const p = io(seg(t, a, a + d)); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; el.style.filter = p < 1 ? 'none' : 'none'; }
+function stream(ws, t, a, b) { const n = ws.length; ws.forEach((w, i) => { const s = a + (b - a) * i / n; const p = io(seg(t, s, s + .32)); w.style.opacity = p; w.style.filter = p < 1 ? 'none' : 'none'; }); }
+function typing(m, d, b, ws, t, a, c) {   // customer typing dots at a, message lands at c
+  appear(m, t, a, .3, 8);
+  const di = io(seg(t, a, a + .4)) * (1 - io(seg(t, c - .2, c + .1))); d.style.opacity = di; d.style.display = di > .002 ? 'flex' : 'none';
+  [...d.children].forEach((e, i) => { const s = Math.max(0, Math.sin(t * 4 - i * .9)); e.style.transform = `translateY(${-2.5 * s}px)`; e.style.opacity = .5 + .4 * s; });
+  appear(b, t, c, .35, 6); stream(ws, t, c + .02, c + .7);
+}
+// lead timer: counts 0:00 -> 0:06 between the lead arriving (1.2 s) and the first reply landing (REPLY)
+const LEAD0 = 1.9, REPLY = 2.45;
+const tickPos = t => { if (t < LEAD0) return 0; const x = Math.min(6, (t - LEAD0) * 6 / (REPLY - LEAD0)), n = Math.floor(x + 1e-6); return n >= 6 ? 6 : n + reelEase(clamp((x - n) / .55)); };
+
+
+// live dot: no pulse; it turns 90deg a second and morphs circle -> square -> circle on each quarter turn (seamless over T)
+function morph(el, t, vars) { const r = (t * 90) % 360, ph = (r % 90) / 90, br = 50 * Math.abs(1 - 2 * ph);
+  if (vars) { el.style.setProperty('--rot', r + 'deg'); el.style.setProperty('--br', br + '%'); } else { el.style.transform = `rotate(${r}deg)`; el.style.borderRadius = br + '%'; } }
+window.render = function (t) {
+  const LP = Math.floor(t / T);
+  t = ((t % T) + T) % T;
+  { const c = CYC[(((LP + (t > 20 ? 1 : 0)) % CYC.length) + CYC.length) % CYC.length]; SEL = c[1]; setSource(t > 20 ? CYC[((LP % CYC.length) + CYC.length) % CYC.length][0] : c[0]); }
+  drawBg(t);
+  const gi = Math.floor(t * 12) % 4; const gr = $('grain'); gr.style.backgroundImage = `url(${grains[gi]})`;
+  // container
+  const [gw, gh] = size(t); const G = $('glass');
+  G.style.width = gw + 'px'; G.style.height = gh + 'px'; G.style.left = (W - gw) / 2 + 'px'; G.style.top = (H - gh) / 2 + 'px'; G.style.transform = `scale(${S})`;
+  G.style.opacity = t < 12 ? (t >= SWAP ? 1 : 0) : 1 - io(seg(t, 22.45, 22.75));
+  const cw = gw - 22, ch = gh - 22;
+  for (const k of ['L0', 'L1', 'L2', 'L3']) {
+    const el = $(k), v = vis(t, k); const [lw, lh0] = LS[k]; let lh = lh0 == null ? ch : lh0; if (k === 'L1' && t > 12.15) lh = L1H;  // thread stays centered while the card shrinks to the booked panel
+    el.style.display = v.o > .001 ? 'block' : 'none'; el.style.opacity = v.o; el.style.width = lw + 'px'; el.style.height = lh + 'px';
+    el.style.transform = `translate(${(cw - lw) / 2}px, ${(k === 'L3' ? 0 : (ch - lh) / 2) + v.y}px)`;  // the board is top-anchored: its rows are revealed as the card grows under them el.style.filter = v.b > .05 ? 'none' : 'none';
+  }
+  // --- opening: tiles at different depths; the camera pushes in (they come at you), Angi is picked, the rest fly past,
+  // then the glass card takes over from Angi's tile and grows into the lead card
+  const early = t < 12;
+  const u = t > 20 ? t - 22.7 : t + 24 - 22.7;               // time since the tiles appeared (continuous across the loop seam)
+  const US = 24 - 22.7 + 1.1;                                // the reel lands on Angi at t = 1.1
+  const hi = early ? io(seg(t, 1.15, 1.45)) : 0;             // Angi lit
+  const past = early ? io(seg(t, SWAP, 2.4)) : 0;            // as the picked tile grows into the card, the others slide outward and fade
+  const fin = early || t > 20 ? o3(seg(u, 0, .6)) : 0;
+  // a horizontal reel of sources: it glides right-to-left and decelerates onto Angi; the centre slot is biggest, sizes step down outward
+  const off = SEL - 4.2 * Math.pow(1 - clamp(u / US), 3);
+  ftEls.forEach((el, i) => {
+    const sel = i === SEL, sl = i - off, a = Math.abs(sl);
+    const x = 225 * sl - 13 * sl * a, sc = Math.max(.5, 1 - .13 * a);
+    const push = sel ? 0 : Math.sign(sl) * 260 * past;
+    el.style.filter = 'none';
+    el.style.transform = `translate(${W / 2 + (x + push) * S}px, ${H / 2}px) scale(${sc * S * (sel ? 1 + .05 * Math.sin(Math.PI * seg(t, 1.15, 1.5)) * (early ? 1 : 0) : 1)})`;
+    el.style.opacity = (sel ? (early && t >= SWAP ? 0 : 1) : (1 - io(seg(past, 0, .7))) * clamp(2.9 - a)) * fin;
+    el.style.zIndex = 100 - Math.round(a * 10);
+    el.firstChild.style.color = sel ? mixc('#0d204f', '#0072ce', hi) : '';
+  });
+  // L0 inside the card: Angi's logo (centred while the card is tile-sized) rises as the card grows, the lead line appears under it
+  const grow = 0;  // Angi's logo stays centred on the tile, then hands over to the thread header
+  $('srcLogo').style.top = (ch / 2 - 36 * grow) + 'px';
+  $('lead').style.top = (ch / 2 - 36 * grow + 46) + 'px';
+  const leadEl = $('lead'); if (false) appear(leadEl, t, LEAD0, .4, 14); else { leadEl.style.opacity = 0; leadEl.style.transform = 'none'; leadEl.style.filter = 'none'; }
+  { const y = `translateY(${-tickPos(t) * 1.2}em)`; TICKS.forEach(el => { el.style.transform = y; }); }
+  $('lping').style.opacity = 0; morph($('lping').parentElement, t);
+  // --- L1 thread
+  const dn = io(seg(t, REPLY + .12, REPLY + .5)), rn = 1 - io(seg(t, REPLY - .05, REPLY + .15));  // timer out, then the Replied chip in (no overlap)
+  $('tcRun').style.opacity = rn; $('tcDone').style.opacity = dn; $('tcDone').style.transform = `scale(${.94 + .06 * dn})`; $('tcRun').style.transform = `scale(${1 - .06 * (1 - rn)})`;
+  appear($('m1'), t, REPLY, .35, 8); stream(w1, t, REPLY + .05, REPLY + 1.2);
+  typing($('m2'), $('d2'), $('b2'), w2, t, 5.65, 6.75);
+  appear($('m3'), t, 7.75, .35, 8); stream(w3, t, 7.85, 9.0);
+  typing($('m4'), $('d4'), $('b4'), w4, t, 9.8, 10.85);
+  // --- L2 booked
+  { const k = o3(seg(t, 12.25, 12.85)); $('chkp').style.opacity = k; $('chkp').style.transform = `scale(${.4 + .6 * k})`; }
+  // waterfall: title + rows start staggered and land together at BK_END, then hold
+  const BK_END = 13.45, wf = (el, a, end, dy) => appear(el, t, a, (end - a) / 1.6, dy);
+  wf($('btitle'), 12.25, BK_END, 6);
+  bRows.forEach((r, i) => wf(r, 12.3 + i * .12, BK_END, 8));
+  // --- L3 board
+  brows.forEach((r, i) => wf(r, 15.5 + i * .12, 16.85, 8));       // rows waterfall as the card grows, all land at 17.0
+  brows[0].style.background = mixc('#f8f6f2', '#f8f6f2', o3(seg(t, 16.2, 17.8)));
+  pulses.forEach(p => { p.style.opacity = 0; morph(p.parentElement, t); });
+  tileEls.forEach((el, i) => wf(el, 16.5 + i * .12, 17.7, 8));    // KPI tiles waterfall, land together at 17.7
+  REELS.forEach((cols, k) => { const p = reelEase(seg(t, 17.1 + k * .12, 18.9)); cols.forEach(([el, a, b]) => { el.style.transform = `translateY(${-(a + (b - a) * p) * 1.2}em)`; }); });  // counters share an end
+};
+document.fonts.ready.then(() => { buildSZ(); window.render(11); window.render(+(Q.get('t') || 0)); window.__ready = true; });
+// Plays the 24 s loop when opened in a browser; ?t=<seconds> shows one frame; the renderer (headless) drives render(t) itself.
+if (!navigator.webdriver && !Q.has("t")) document.fonts.ready.then(() => { const t0 = performance.now(); const tick = (now) => { window.render((now - t0) / 1000); requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+</script>
+</body></html>

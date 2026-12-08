@@ -1,0 +1,197 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>AI CSR (/inbound): Four calls, handled end to end</title>
+<link rel="stylesheet" href="/assets/demo/kit/module.css">
+<style>
+  /* inbound: phone on a live call. Timer, waveform, player and captions are drawn from audio/inbound_audio.js */
+  .ib .ch { position: absolute; left: 0; right: 0; top: 56px; text-align: center; }
+  .ib .ch .av { width: 50px; height: 50px; border-radius: 50%; background: #ece8e0; margin: 0 auto; display: grid;
+    place-items: center; font-size: 23px; color: var(--navy); }
+  .ib .swap { display: grid; justify-items: center; }
+  .ib .swap > * { grid-area: 1 / 1; }
+  .ib .ch .nm { margin-top: 12px; font-size: 20px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
+  .ib .ch .sb { margin-top: 5px; font-size: 15px; color: var(--mute); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ib .wave { position: absolute; left: 20px; right: 20px; top: 178px; height: 58px; display: flex; align-items: center;
+    justify-content: space-between; }
+  .ib .wave span { display: block; width: 4px; border-radius: 2px; background: var(--panel-line); }
+  .ib .pl { position: absolute; left: 20px; right: 20px; top: 248px; display: flex; align-items: center; gap: 12px; }
+  .ib .pl .b { width: 36px; height: 36px; border-radius: 50%; background: var(--navy); color: #fff; display: grid;
+    place-items: center; font-size: 16px; flex: none; }
+  .ib .pl .b > i { grid-area: 1 / 1; }
+  .ib .pl .tr { flex: 1; height: 3px; background: var(--panel-line); position: relative; }
+  .ib .pl .tr i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--navy); display: block; }
+  .ib .pl .tt { font-size: 14px; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .ib .tags { position: absolute; left: 12px; right: 12px; top: 300px; display: flex; justify-content: center; gap: 8px; }
+  .ib .tag { font-size: 14px; padding: 4px 10px; gap: 6px; white-space: nowrap; }
+  .ib .tag .ph { font-size: 15px; }
+  .ib .tag.amber { background: var(--amber); border-color: var(--amber); color: #fff; }
+  .ib .tag.green { background: var(--green); border-color: var(--green); color: #fff; }
+  .ib .caps { position: absolute; left: 16px; right: 16px; top: 344px; display: flex; flex-direction: column; gap: 8px; }
+  .ib .caps .cur { display: flex; flex-direction: column; gap: 5px; }
+  .ib .caps .who { font-size: 14px; color: var(--grey); align-self: flex-start; }
+  .ib .caps .who.r { align-self: flex-end; }
+  .ib .caps .bubble { max-width: 88%; font-size: 15px; }
+  .ib .caps .prev { opacity: .42; }
+  /* play 4: CSR screen */
+  .ib .slide { position: absolute; left: 112px; top: 92px; width: 460px; transform: translateY(calc((1 - var(--k, 0)) * 70px)); }
+  .ib .csr { position: relative; width: 460px; }
+  .ib .csr .hd { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--panel-line); }
+  .ib .csr .hd .ic { width: 34px; height: 34px; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 18px; }
+  .ib .csr .hd b { font-size: 17px; font-weight: 600; color: var(--navy); }
+  .ib .csr .hd .tag { margin-left: auto; }
+  .ib .csr .rows { padding: 8px 20px 6px; }
+  .ib .csr .row { display: flex; gap: 14px; padding: 8px 0; font-size: 15px; border-bottom: 1px solid #ebe6dc; }
+  .ib .csr .row:last-child { border-bottom: 0; }
+  .ib .csr .k { width: 100px; flex: none; color: var(--grey); }
+  .ib .csr .v { color: var(--ink); }
+  .ib .csr .ft { border-top: 1px solid var(--panel-line); padding: 14px 20px 18px; position: relative; height: 150px; }
+  .ib .csr .ft .wave { left: 150px; right: 20px; top: 14px; height: 30px; }
+  .ib .csr .ft .wave span { width: 3px; }
+  .ib .csr .ft .tagbox { position: absolute; left: 20px; top: 17px; }
+  .ib .csr .ft .caps { top: 58px; left: 20px; right: 20px; }
+</style></head>
+<body><div id="module"></div>
+<template id="scenes">
+  <!-- play 1: 2 AM no heat. Emergency recognised, on-call tech alerted -->
+  <div class="scene ib" data-call="call1" data-off="0" data-caller="Jordan">
+    <div class="phone">
+      <div class="status"><span>2:07</span><span class="sig"><i></i></span></div>
+      <div class="ch"><div class="av"><img src="/assets/demo/kit/people/p-jordan.jpg" alt=""></div><div class="nm">Jordan Pike</div>
+        <div class="sb">(512) 555-0134 · <span class="tmr">0:00</span></div></div>
+      <div class="wave"></div>
+      <div class="pl"><div class="b"><i class="ip" data-icon="Play"></i><i class="ia" data-icon="Pause"></i></div><div class="tr"><i></i></div><div class="tt"></div></div>
+      <div class="tags"><span class="tag amber" data-in="8.3"><i data-icon="Warning"></i>Emergency</span>
+        <span class="tag ok" data-in="10.0"><i data-icon="Wrench"></i>On-call tech alerted</span></div>
+      <div class="caps"></div>
+    </div>
+  </div>
+  <!-- play 2: issue, address, window, booked -->
+  <div class="scene ib" data-call="call2" data-off="0" data-caller="Alyssa">
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="sig"><i></i></span></div>
+      <div class="ch"><div class="av"><img src="/assets/demo/kit/people/p-alyssa.jpg" alt=""></div><div class="nm">Alyssa Moreno</div>
+        <div class="sb">(512) 555-0152 · <span class="tmr">0:00</span></div></div>
+      <div class="wave"></div>
+      <div class="pl"><div class="b"><i class="ip" data-icon="Play"></i><i class="ia" data-icon="Pause"></i></div><div class="tr"><i></i></div><div class="tt"></div></div>
+      <div class="tags" data-out="17.1"><span class="tag" data-in="5.3"><i data-icon="Snowflake"></i>AC blowing warm air</span>
+        <span class="tag" data-in="11.2"><i data-icon="MapPin"></i>418 Larkspur Ln</span></div>
+      <div class="tags"><span class="tag green" data-in="17.4"><i data-icon="CalendarCheck"></i>Booked in ServiceTitan · Tomorrow 8–10</span></div>
+      <div class="caps"></div>
+    </div>
+  </div>
+  <!-- play 3: caller ID match before hello, member greeted by name, booked -->
+  <div class="scene ib" data-call="call3" data-off="1.4" data-caller="Frank">
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="sig"><i></i></span></div>
+      <div class="ch"><div class="av"><img src="/assets/demo/kit/people/p-frank.jpg" alt=""></div>
+        <div class="swap"><div class="nm" data-out="0.75">(512) 555-0117</div><div class="nm" data-in="0.9">Frank Delaney</div></div>
+        <div class="swap"><div class="sb" data-out="0.75">Caller ID: looking up…</div>
+          <div class="sb" data-in="0.9">(512) 555-0117 · <span class="tmr">0:00</span></div></div></div>
+      <div class="wave"></div>
+      <div class="pl"><div class="b"><i class="ip" data-icon="Play"></i><i class="ia" data-icon="Pause"></i></div><div class="tr"><i></i></div><div class="tt"></div></div>
+      <div class="tags" data-out="18.5"><span class="tag ok" data-in="0.95"><i data-icon="Star"></i>Comfort Club member</span>
+        <span class="tag" data-in="1.15"><i data-icon="House"></i>14 Birchwood Dr</span></div>
+      <div class="tags"><span class="tag green" data-in="18.7"><i data-icon="CalendarCheck"></i>Booked · Tomorrow 10–12</span></div>
+      <div class="caps"></div>
+    </div>
+  </div>
+  <!-- play 4: needs a person. CSR screen fills before the call connects -->
+  <div class="scene ib" data-call="call4" data-off="0" data-caller="Mark">
+    <div class="phone" data-out="12.75">
+      <div class="status"><span>9:41</span><span class="sig"><i></i></span></div>
+      <div class="ch"><div class="av"><img src="/assets/demo/kit/people/p-mark.jpg" alt=""></div><div class="nm">Mark Ellison</div>
+        <div class="sb">(512) 555-0169 · <span class="tmr">0:00</span></div></div>
+      <div class="wave"></div>
+      <div class="pl"><div class="b"><i class="ip" data-icon="Play"></i><i class="ia" data-icon="Pause"></i></div><div class="tr"><i></i></div><div class="tt"></div></div>
+      <div class="tags"><span class="tag on" data-in="6.9"><i data-icon="User"></i>Wants a person</span></div>
+      <div class="caps" data-lines="0-2"></div>
+    </div>
+    <div class="slide" data-mix="12.85">
+      <div class="card csr" data-in="12.85">
+        <div class="hd"><span class="ic"><i data-icon="Headset"></i></span><b>CSR screen</b>
+          <span class="tag">Transfer from Erin</span></div>
+        <div class="rows">
+          <div class="row" data-in="13.0"><span class="k">Caller</span><span class="v">Mark Ellison · (512) 555-0169</span></div>
+          <div class="row" data-in="13.15"><span class="k">Issue</span><span class="v">AC grinding again after Monday's repair</span></div>
+          <div class="row" data-in="13.3"><span class="k">Equipment</span><span class="v">Carrier 24ACC6 AC, 2022</span></div>
+          <div class="row" data-in="13.45"><span class="k">Membership</span><span class="v">Comfort Club, active</span></div>
+          <div class="row" data-in="13.6"><span class="k">Tone</span><span class="v">Frustrated</span></div>
+        </div>
+        <div class="ft">
+          <div class="tagbox"><span class="tag ok" data-in="14.0"><i data-icon="Phone"></i>Connected</span></div>
+          <div class="wave" data-in="14.0"></div>
+          <div class="caps" data-lines="3-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+<script src="/assets/demo/inbound/audio/inbound_audio.js"></script>
+<script>
+(function () {
+  const A = window.AUDIO, clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const WHO = { erin: 'Erin · Avoca AI', csr: 'Jenna · Summit Ridge CSR' };
+  const COL = { erin: '#3070c7', caller: '#12204c', csr: '#5b6478' };
+  const NB = 44, STEP = 1 / 30; // waveform: one bar per video frame, newest on the right
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  window.MODULE = {
+    heading: 'Four calls, handled end to end',
+    sub: 'Press play to hear how Avoca answers, books and hands off.',
+    plays: [
+      { title: 'A 2 AM emergency reaches your tech', dur: 19.3,
+        desc: 'Avoca recognises the emergency and alerts your on-call tech with the details, right away.',
+        chain: [{ icon: 'PhoneIncoming', label: 'Answered', at: 0.3 }, { link: 'solid' },
+                { icon: 'Warning', label: 'Emergency', at: 8.3 }, { link: 'solid' }, { icon: 'Wrench', label: 'On-call tech', at: 10.0 }] },
+      { title: 'The repair, booked on the first call', dur: 20.5,
+        desc: 'Callers say what’s wrong in their own words. Avoca takes the address and books a window.',
+        chain: [{ icon: 'PhoneIncoming', label: 'Answered', at: 0.3 }, { link: 'solid' },
+                { icon: 'ClipboardText', label: 'Issue + address', at: 11.2 }, { link: 'solid' }, { icon: 'CalendarCheck', label: 'Booked', at: 17.4 }] },
+      { title: 'Members greeted by name', dur: 22.6,
+        desc: 'Avoca finds the caller in your CRM before hello, membership and address included.',
+        chain: [{ icon: 'IdentificationCard', label: 'Caller ID', at: 0.2 }, { link: 'solid' },
+                { icon: 'Star', label: 'Member found', at: 0.95 }, { link: 'solid' }, { icon: 'CalendarCheck', label: 'Booked', at: 18.7 }] },
+      { title: 'A handoff with the full story', dur: 21.1,
+        desc: 'When a caller wants a person, your CSR sees who, what and the equipment first.',
+        chain: [{ icon: 'PhoneIncoming', label: 'Answered', at: 0.3 }, { link: 'solid' },
+                { icon: 'User', label: 'Needs a person', at: 6.9 }, { link: 'solid' }, { icon: 'Headset', label: 'CSR has the context', at: 13.0 }] },
+    ],
+    hook(i, lt, s) {
+      const C = A[s.dataset.call], off = +s.dataset.off || 0, t = lt - off, L = C.lines;
+      const whoAt = x => { const l = L.find(l => x >= l.start && x <= l.end); return l ? l.who : null; };
+      s.querySelectorAll('.tmr').forEach(n => { n.textContent = fmt(clamp(t, 0, C.dur)); });
+      s.querySelectorAll('.pl').forEach(n => {
+        const on = t >= 0 && t < C.dur;
+        n.querySelector('.ip').style.opacity = on ? 0 : 1; n.querySelector('.ia').style.opacity = on ? 1 : 0;
+        n.querySelector('.tr i').style.width = (100 * clamp(t / C.dur)) + '%';
+        n.querySelector('.tt').textContent = fmt(clamp(t, 0, C.dur)) + ' / ' + fmt(Math.round(C.dur));
+      });
+      s.querySelectorAll('.wave').forEach(w => {
+        if (!w.children.length) for (let k = 0; k < NB; k++) w.appendChild(document.createElement('span'));
+        const H = w.clientHeight - 4;
+        [...w.children].forEach((b, k) => {
+          const tk = t - (NB - 1 - k) * STEP, f = Math.round(tk * C.fps);
+          const e = tk >= 0 && f < C.env.length ? C.env[f] : 0, who = whoAt(tk);
+          b.style.height = (3 + e * H) + 'px';
+          b.style.background = who && e > 0.04 ? COL[who] : '#d9d3c7';
+        });
+      });
+      s.querySelectorAll('.caps').forEach(c => {
+        const [a, b] = (c.dataset.lines || '0-99').split('-').map(Number);
+        let cur = -1; L.forEach((l, j) => { if (j >= a && j <= b && t >= l.start - 0.08) cur = j; });
+        if (c.dataset.k !== String(cur)) {
+          c.dataset.k = cur; let h = '';
+          const bub = (l, cls) => `<div class="bubble${l.who === 'caller' ? ' out' : ''}${cls}">${esc(l.text)}</div>`;
+          if (cur > a) h += bub(L[cur - 1], ' prev');
+          if (cur >= a) { const l = L[cur];
+            h += `<div class="cur"><span class="who${l.who === 'caller' ? ' r' : ''}">${l.who === 'caller' ? s.dataset.caller + ' · Caller' : WHO[l.who]}</span>${bub(l, '')}</div>`; }
+          c.innerHTML = h;
+        }
+        const n = c.querySelector('.cur');
+        if (n) { const k = clamp((t - L[cur].start + 0.08) / 0.3); n.style.opacity = k; n.style.transform = `translateY(${(1 - k) * 8}px)`; }
+      });
+    },
+  };
+})();
+</script>
+<script src="/assets/demo/kit/icons.js"></script><script src="/assets/demo/kit/module.js"></script>
+</body></html>

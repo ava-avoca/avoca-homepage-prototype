@@ -1,0 +1,547 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css"><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+@font-face { font-family: InterV; src: url(Inter-var.ttf); font-weight: 100 900; }
+:root { --ink:#0d204f; --mute:#566384; --soft:#7a849e; --line:#dde0e6; --blue:#0072ce; --green:#0072ce; }
+* { box-sizing: border-box; }
+html, body { margin:0; overflow:hidden; background:#7fbcf0; }
+body { font-family: InterV, -apple-system, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; font-feature-settings: 'cv11','ss01'; }
+#stage { position:absolute; left:0; top:0; overflow:hidden; }
+#bgc { position:absolute; left:0; top:0; }
+#grain { position:absolute; inset:0; opacity:.085; mix-blend-mode: overlay; pointer-events:none; }
+
+#glass { position:absolute; border-radius:26px; transform-origin: 50% 50%;
+  background: rgba(255,255,255,.30);
+  backdrop-filter: blur(26px) saturate(150%) brightness(1.06); -webkit-backdrop-filter: blur(26px) saturate(150%) brightness(1.06);
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: none; }
+#card { position:absolute; left:11px; top:11px; right:11px; bottom:11px; border-radius:16px; background:#fff; overflow:hidden;
+  box-shadow: none; }
+.layer { position:absolute; left:0; top:0; will-change: opacity, transform, filter; }
+
+/* ---------- L0: Google Local Services ad card ---------- */
+#L0 { padding: 25px 28px 26px 28px; }
+.sponsor { font-size:14px; font-weight:500; color: var(--mute); letter-spacing:.005em; }
+.corow { display:flex; align-items:center; gap:16px; margin-top:15px; }
+.logo { width:58px; height:58px; border-radius:15px; background:#efe8dc; color:#0d204f; font-weight:700; font-size:21px; letter-spacing:-.01em; display:flex; align-items:center; justify-content:center; flex:none; }
+.coname { font-size:23px; font-weight:600; letter-spacing:-.015em; line-height:28px; }
+.rate { display:flex; align-items:center; gap:7px; font-size:14.5px; color:#566384; margin-top:3px; }
+.rate b { font-weight:600; color: var(--ink); }
+.stars { display:flex; gap:2px; }
+.guar { margin-left:auto; display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:600; color:#0072ce; background:#f8f6f2; border-radius:999px; padding: 7px 14px 7px 9px; box-shadow: inset 0 0 0 1px #dde0e6; white-space:nowrap; }
+.guar .gc { width:20px; height:20px; border-radius:50%; background: var(--green); display:flex; align-items:center; justify-content:center; }
+.meta { margin-top:15px; font-size:15px; color: var(--mute); }
+.meta .open { color: var(--green); font-weight:500; }
+.cta { display:flex; gap:12px; margin-top:18px; }
+.cbtn { flex:1; height:50px; border-radius:13px; display:flex; align-items:center; justify-content:center; gap:9px; font-size:16px; font-weight:600; background:#fff; color: var(--ink); box-shadow: inset 0 0 0 1px #dde0e6; }
+#fld { margin-top:14px; display:flex; align-items:center; height:58px; border-radius:14px; background:#fff; box-shadow: inset 0 0 0 1.5px var(--blue); padding: 0 8px 0 17px; }
+#ftext { flex:1; font-size:16px; white-space:nowrap; letter-spacing:-.003em; }
+.caret { display:inline-block; width:2px; height:21px; background: var(--ink); vertical-align:-5px; margin-left:2px; border-radius:1px; }
+#fsend { position:relative; width:96px; height:42px; border-radius:11px; background: var(--blue); color:#fff; font-size:15px; font-weight:600; flex:none; box-shadow: none; }
+#fsend span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:6px; }
+
+/* ---------- L1: lead header + progress + swapping body ---------- */
+#L1 { padding: 28px 32px 30px; }
+.lhead { display:flex; justify-content:space-between; align-items:flex-start; }
+.lt { font-size:20px; font-weight:600; letter-spacing:-.01em; line-height:26px; }
+.lsub { font-size:14px; color: var(--mute); margin-top:3px; }
+.chip { display:inline-flex; align-items:center; gap:8px; height:32px; padding: 0 14px 0 11px; border-radius:999px; font-size:13.5px; font-weight:600; font-variant-numeric: tabular-nums; white-space:nowrap; margin-top:1px; }
+.dot { width:8px; height:8px; border-radius:50%; background: var(--green); position:relative; flex:none; }
+.dot i { position:absolute; inset:-4px; border-radius:50%; border:2px solid var(--green); }
+.dot.bl { background: var(--blue); } .dot.bl i { border-color: var(--blue); }
+.steps { display:flex; align-items:center; margin-top:22px; }
+.sp { display:flex; align-items:center; gap:9px; flex:none; }
+.sc { position:relative; width:24px; height:24px; border-radius:50%; background:#fff; box-shadow: inset 0 0 0 2px #dde0e6; flex:none; }
+.sc .sa { position:absolute; inset:0; border-radius:50%; box-shadow: inset 0 0 0 2px var(--blue); opacity:0; }
+.sc .sa::after { content:''; position:absolute; left:6px; top:6px; width:12px; height:12px; border-radius:50%; background: var(--blue); }
+.sc .sa i { position:absolute; inset:-4px; border-radius:50%; border:2px solid var(--blue); }
+.sc .sd { position:absolute; inset:0; border-radius:50%; background: var(--green); display:flex; align-items:center; justify-content:center; opacity:0; }
+.sl { font-size:14.5px; font-weight:500; }
+.cn { flex:1; height:2px; background:#dde0e6; border-radius:2px; margin: 0 14px; position:relative; overflow:hidden; }
+.cn i { display:block; height:100%; width:0; background: var(--green); }
+.hr { height:1px; background:#efe8dc; margin-top:20px; }
+#body { position:relative; margin-top:20px; height:0; }
+.bb { position:absolute; left:0; right:0; top:0; }
+
+.pcard { border:1px solid #dde0e6; border-radius:16px; background:#f8f6f2; overflow:hidden; }
+.phead { display:flex; align-items:center; justify-content:space-between; padding: 15px 20px 14px; }
+.ptitle { font-size:18px; font-weight:600; letter-spacing:-.01em; }
+.psub { font-size:13px; color: var(--mute); margin-top:2px; }
+.badge { font-size:12px; font-weight:500; color:#566384; background:#efe8dc; border-radius:999px; padding: 4px 10px; }
+.prow { display:flex; align-items:center; height:47px; padding: 0 20px; border-top:1px solid #efe8dc; font-size:15px; }
+.prow.f { border-top:none; }
+.prow .k { width:118px; color: var(--mute); font-size:14px; flex:none; }
+.prow .v { font-weight:500; flex:1; display:flex; align-items:center; gap:7px; white-space:nowrap; }
+.prow .d { color: var(--soft); font-size:13.5px; }
+.step { display:inline-flex; align-items:center; gap:5px; background:#f8f6f2; color:#0d204f; border-radius:8px; padding: 3px 9px; font-size:13.5px; font-weight:500; }
+.pok { display:flex; align-items:center; gap:12px; padding: 13px 20px; border-top:1px solid #dde0e6; background:#f8f6f2; }
+.gchk { width:28px; height:28px; border-radius:50%; background: var(--green); display:flex; align-items:center; justify-content:center; flex:none; }
+.bk1 { font-size:15px; font-weight:600; }
+.bk1 span { font-weight:400; color:#566384; }
+
+/* call */
+.caller { display:flex; align-items:center; padding-bottom:18px; border-bottom:1px solid #efe8dc; }
+.av { width:42px; height:42px; border-radius:50%; background:#efe8dc; color:#0d204f; font-weight:600; font-size:15px; display:flex; align-items:center; justify-content:center; }
+.cname { font-size:16px; font-weight:600; }
+.csub { font-size:13px; color: var(--mute); margin-top:2px; display:flex; align-items:center; gap:7px; }
+.timer { font-size:14px; color: var(--mute); font-variant-numeric: tabular-nums; width:38px; text-align:right; }
+.tx { margin-top:18px; display:flex; flex-direction:column; gap:12px; }
+.msg { display:flex; gap:10px; align-items:flex-end; }
+.msg.me { flex-direction: row-reverse; }
+.mark { width:28px; height:28px; border-radius:50%; background: var(--blue); display:flex; align-items:center; justify-content:center; flex:none; }
+.msg .mark { width:26px; height:26px; }
+.msg .mark img { width:14px; height:14px; }
+.spacer { width:26px; flex:none; }
+.who { font-size:12px; color: var(--soft); margin: 0 0 4px 2px; }
+.me .who { text-align:right; margin-right:2px; }
+.b { font-size:16px; line-height:24px; padding: 11px 15px; border-radius:16px; max-width: 540px; }
+.agent .b { background:#efe8dc; border-bottom-left-radius:6px; }
+.me .b { background:#efe8dc; border-bottom-right-radius:6px; }
+
+/* L2: roi */
+#L2 { padding: 30px 32px; }
+.rhead { display:flex; justify-content:space-between; align-items:flex-start; }
+.rtitle { font-size:20px; font-weight:600; letter-spacing:-.01em; }
+.rsub { font-size:14px; color: var(--mute); margin-top:3px; }
+.livebadge { display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:500; color:#0072ce; background:#f8f6f2; border-radius:999px; padding: 5px 11px 5px 9px; }
+.tiles { display:flex; gap:12px; margin-top:22px; }
+.tile { flex:1; border:1px solid #dde0e6; border-radius:14px; padding: 15px 18px 14px; }
+.tl { font-size:13px; color: var(--mute); white-space:nowrap; }
+.tv { font-size:38px; font-weight:600; letter-spacing:-.02em; margin-top:4px; font-variant-numeric: tabular-nums; }
+.chart { margin-top:20px; }
+.chd { display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:500; }
+.chd .lg { display:flex; gap:16px; color: var(--mute); font-weight:400; font-size:13px; }
+.chd .lg span { display:flex; align-items:center; gap:6px; }
+.chd .lg i { display:block; width:9px; height:9px; border-radius:3px; }
+.bars { position:relative; height:150px; margin-top:12px; display:flex; align-items:flex-end; justify-content:space-around; padding: 0 10px; border-bottom:1px solid #dde0e6; }
+.grp { width:150px; height:100%; display:flex; align-items:flex-end; justify-content:center; gap:10px; }
+.bar { width:30px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+.bar i { display:block; width:100%; border-radius:8px 8px 3px 3px; }
+.bar.l i { background: #7fbcf0; }
+.bar.j i { background: #0072ce; }
+.bar b { font-size:12.5px; font-weight:600; margin-bottom:5px; font-variant-numeric: tabular-nums; }
+.bar.l b { color: var(--mute); font-weight:500; }
+.days { display:flex; justify-content:space-around; padding: 8px 10px 0; }
+.days span { width:150px; text-align:center; font-size:13px; color: var(--mute); }
+
+#cursor { position:absolute; left:0; top:0; width:30px; height:30px; transform-origin: 4px 3px; pointer-events:none; filter: drop-shadow(0 3px 5px rgba(0,0,0,.28)); }
+
+/* styleguide pass: solid colours from tokens.css; no gradients, glass, glows or green */
+#glass { background:#f8f6f2; backdrop-filter:none; -webkit-backdrop-filter:none; border:1px solid rgba(13,32,79,.14); box-shadow:none; }
+#card { box-shadow:none; border:1px solid rgba(13,32,79,.14); }
+#grain { display:none; }
+.shimmer { background:none !important; -webkit-background-clip:border-box; background-clip:border-box; color:#566384; }
+#cursor { filter:none; } #cursor path { fill:#0d204f; }
+.livebadge { display:none; } /* no little "Live" moments */
+/* scannable pass: fewer words, bigger type, nothing under 15px, weight 500+ */
+body { font-weight:500; }
+#L0 { padding: 28px 30px 28px 30px; }
+.corow { margin-top:0; gap:18px; }
+.logo { width:64px; height:64px; font-size:23px; }
+.coname { font-size:26px; line-height:32px; }
+.rate { font-size:17px; gap:8px; margin-top:4px; }
+.guar { font-size:16px; gap:8px; padding: 8px 16px 8px 10px; }
+.guar .gc { width:24px; height:24px; }
+.meta { font-size:17px; margin-top:18px; }
+.cta { margin-top:20px; }
+.cbtn { height:58px; font-size:19px; gap:10px; }
+#fld { height:66px; margin-top:16px; padding: 0 9px 0 20px; }
+#ftext { font-size:20px; }
+.caret { height:25px; vertical-align:-6px; }
+#fsend { width:110px; height:48px; font-size:18px; }
+.lt { font-size:24px; line-height:30px; }
+.chip { font-size:16px; height:38px; padding: 0 16px 0 13px; }
+.steps { margin-top:24px; }
+.sc { width:26px; height:26px; }
+.sc .sa::after { left:7px; top:7px; }
+.sl { font-size:17px; }
+.prow { height:58px; padding:0 22px; font-size:18px; }
+.prow .k { width:140px; font-size:17px; }
+.ptitle { font-size:22px; }
+.phead { padding:18px 22px; }
+.step { font-size:16px; padding:5px 10px; background:#efe8dc; }
+.pok { padding:15px 22px; }
+.gchk { width:32px; height:32px; }
+.bk1 { font-size:18px; }
+.av { width:48px; height:48px; font-size:17px; }
+.cname { font-size:19px; }
+.timer { font-size:16px; width:44px; }
+.msg .mark { width:30px; height:30px; } .msg .mark img { width:16px; height:16px; }
+.b { font-size:20px; line-height:28px; padding:12px 18px; }
+.me .b { background:#0072ce; color:#fff; }
+.msg.agent { transform-origin: 0 100%; } .msg.me { transform-origin: 100% 100%; }
+.rtitle { font-size:24px; }
+.tl { font-size:16px; }
+.tv { font-size:46px; }
+.chd { font-size:17px; }
+.chd .lg { font-size:16px; font-weight:500; }
+.chd .lg i { width:11px; height:11px; }
+.bars { height:170px; }
+.bar { width:36px; }
+.bar b { font-size:16px; }
+.days span { font-size:15px; }
+/* pass 2: slot-machine digits (copied from outbound) */
+.tv .odo { display:block; line-height:1.2; margin:0 -.15em -.12em; padding:0 .15em .12em;
+  -webkit-mask-image:linear-gradient(transparent 0, #000 16%, #000 86%, transparent 100%); mask-image:linear-gradient(transparent 0, #000 16%, #000 86%, transparent 100%); }
+.tv .od { display:inline-block; vertical-align:top; height:1.2em; overflow:hidden; }
+.tv .od-c { display:inline-block; vertical-align:top; }
+.tv .od-s { display:block; } .tv .od-s > span { display:block; height:1.2em; }
+/* pass 2: wider dashboard: chart + latest jobs side by side */
+.tiles { gap:14px; }
+.tile { padding: 18px 22px 16px; }
+.rgrid { display:flex; gap:24px; margin-top:22px; align-items:stretch; }
+.rgrid .chart { flex:1; margin-top:0; min-width:0; }
+.grp { width:auto; flex:1; }
+.days span { width:auto; flex:1; }
+.feed { width:330px; flex:none; border:1px solid #dde0e6; border-radius:14px; padding: 16px 18px 6px; }
+.fhd { font-size:17px; font-weight:600; margin-bottom:6px; }
+.fr { display:flex; align-items:center; gap:13px; padding: 12px 0; border-top:1px solid #efe8dc; }
+.fhd + .fr { border-top:none; }
+.fi { width:40px; height:40px; border-radius:11px; background:#efe8dc; color:#0d204f; display:flex; align-items:center; justify-content:center; font-size:20px; flex:none; }
+.fn { font-size:17px; font-weight:600; line-height:22px; }
+.fs { font-size:15px; color:#566384; line-height:20px; margin-top:2px; }
+/* ROI dashboard: more breathing room, bigger type */
+#L2 { padding: 44px 48px; }
+#L2 .rtitle { font-size:30px; }
+#L2 .tiles { gap:18px; margin-top:32px; }
+#L2 .tile { padding: 24px 26px 22px; border-radius:16px; }
+#L2 .tl { font-size:18px; }
+#L2 .tv { font-size:60px; margin-top:8px; }
+#L2 .rgrid { gap:36px; margin-top:36px; }
+#L2 .chd { font-size:20px; }
+#L2 .chd .lg { font-size:18px; gap:22px; }
+#L2 .chd .lg i { width:13px; height:13px; }
+#L2 .bars { height:230px; margin-top:22px; }
+#L2 .bar { width:44px; }
+#L2 .grp { gap:12px; }
+#L2 .bar b { font-size:19px; margin-bottom:8px; }
+#L2 .days { padding-top:12px; }
+#L2 .days span { font-size:17px; }
+#L2 .feed { width:390px; padding: 22px 24px 8px; border-radius:16px; }
+#L2 .fhd { font-size:20px; margin-bottom:8px; }
+#L2 .fr { gap:16px; padding: 17px 0; }
+#L2 .fi { width:48px; height:48px; font-size:24px; border-radius:12px; }
+#L2 .fn { font-size:19px; line-height:24px; }
+#L2 .fs { font-size:16px; line-height:22px; margin-top:3px; }
+.logo.photo { background:#efe8dc url(biz.jpg) center / cover no-repeat; filter: saturate(.88) contrast(1.04); }  /* Unsplash: Joel Muniz */
+.av { overflow:hidden; }
+.av img { width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.88) contrast(1.04); }
+.dot i, .sc .sa i { display:none; }
+.sc .sa::after { transform: rotate(var(--rot, 0deg)); border-radius: var(--br, 50%); }
+</style>
+<body>
+<div id="stage">
+  <canvas id="bgc"></canvas>
+  <div id="glass"><div id="card">
+    <!-- Google Local Services ad card -->
+    <div class="layer" id="L0">
+      <div class="corow">
+        <div class="logo photo"></div>
+        <div><div class="coname">Comfort Air</div>
+          <div class="rate"><b>4.9</b>
+            <span class="stars" id="stars"></span></div></div>
+        <div class="guar"><div class="gc"><i class="ph-bold ph-check" style="font-size:15px;color:#fff"></i></div>Google Guaranteed</div>
+      </div>
+      <div class="meta">Heating · Austin, TX</div>
+      <div class="cta" id="cta">
+        <div class="cbtn" id="btnCall"><i class="ph-bold ph-phone" style="font-size:24px;color:#0d204f"></i>Call</div>
+        <div class="cbtn" id="btnMsg"><i id="msgIc" class="ph-bold ph-chat" style="font-size:24px;color:#0d204f"></i><span id="msgTx">Message</span></div>
+      </div>
+      <div id="fld"><div id="ftext"></div>
+        <div id="fsend"><span id="fs1">Send</span><span id="fs2"><i class="ph-bold ph-check" style="font-size:18px;color:#fff"></i>Sent</span></div></div>
+    </div>
+
+    <!-- lead header + progress + body (lead message / live call / ServiceTitan job) -->
+    <div class="layer" id="L1">
+      <div class="lhead">
+        <div><div class="lt">New Google LSA lead</div></div>
+        <div class="chip" id="chip"><div class="dot bl" id="cDot"><i id="cping"></i></div>
+          <i id="cChk" class="ph-bold ph-check" style="font-size:18px;color:#0072ce;display:none"></i>
+          <span id="chipTx">Calling back · 0 s</span></div>
+      </div>
+      <div class="steps" id="steps"></div>
+      <div class="hr"></div>
+      <div id="body">
+        <!-- B1: the lead as it arrives -->
+        <div class="bb" id="B1"><div class="pcard">
+          <div class="prow f r"><div class="k">Message</div><div class="v">My furnace is banging. Today?</div></div>
+          <div class="prow r"><div class="k">Source</div><div class="v">Google LSA</div></div>
+        </div></div>
+        <!-- B2: live call -->
+        <div class="bb" id="B2">
+          <div class="caller" id="caller"><div class="av"><img src="p-dan.jpg" alt=""></div><div style="margin-left:12px"><div class="cname">Dan Whitaker</div><i id="ping" hidden></i></div>
+            <div class="timer" id="timer" style="margin-left:auto">0:00</div></div>
+          <div class="tx">
+            <div class="msg agent" id="m1"><div class="mark"><img src="avoca-mark-white.svg"></div><div><div class="b" id="b1"></div></div></div>
+            <div class="msg me" id="m2"><div><div class="b" id="b2"></div></div></div>
+            <div class="msg agent" id="m3"><div class="mark"><img src="avoca-mark-white.svg"></div><div><div class="b" id="b3"></div></div></div>
+            <div class="msg me" id="m4"><div><div class="b" id="b4"></div></div></div>
+          </div>
+        </div>
+        <!-- B3: ServiceTitan job -->
+        <div class="bb" id="B3"><div class="pcard" id="jcard">
+          <div class="phead" id="jhead"><div><div class="ptitle">ServiceTitan · New job</div></div><i id="jbadge" hidden></i></div>
+          <div class="prow j"><div class="k">Job type</div><div class="v">Furnace repair</div></div>
+          <div class="prow j"><div class="k">Customer</div><div class="v">Dan Whitaker</div></div>
+          <div class="prow j"><div class="k">Scheduled</div><div class="v">Today, 3–5 PM</div></div>
+          <div class="prow j"><div class="k">Tag</div><div class="v"><span class="step">Google LSA</span></div></div>
+          <div class="pok" id="jok"><div class="gchk"><i id="chkp" class="ph-bold ph-check" style="font-size:18px;color:#fff;display:block;opacity:0"></i></div>
+            <div class="bk1" id="jokt">Job booked</div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ROI -->
+    <div class="layer" id="L2">
+      <div class="rhead"><div><div class="rtitle">Google LSA · November</div></div><div class="livebadge"><div class="dot"></div>Live</div></div>
+      <div class="tiles">
+        <div class="tile"><div class="tl">Leads</div><div class="tv" id="s1"></div></div>
+        <div class="tile"><div class="tl">Answered</div><div class="tv" id="s2"></div></div>
+        <div class="tile"><div class="tl">Jobs booked</div><div class="tv" id="s3" style="color:var(--blue)"></div></div>
+        <div class="tile"><div class="tl">Cost per job</div><div class="tv" id="s4"></div></div>
+      </div>
+      <div class="rgrid" id="rgrid">
+        <div class="chart"><div class="chd">By week
+            <div class="lg" id="lg"><span><i style="background:#7fbcf0"></i>Leads</span><span><i style="background:#0072ce"></i>Booked</span></div></div>
+          <div class="bars" id="bars"></div>
+          <div class="days"><span>Nov 1–7</span><span>Nov 8–14</span><span>Nov 15–21</span><span>Nov 22–30</span></div></div>
+        <div class="feed"><div class="fhd">Latest jobs</div>
+          <div class="fr"><div class="fi"><i class="ph-bold ph-flame"></i></div><div><div class="fn">Furnace repair</div><div class="fs">Dan Whitaker · Today</div></div></div>
+          <div class="fr"><div class="fi"><i class="ph-bold ph-thermometer"></i></div><div><div class="fn">Heat pump check</div><div class="fs">Maria Lopez · Nov 28</div></div></div>
+          <div class="fr"><div class="fi"><i class="ph-bold ph-wrench"></i></div><div><div class="fn">Thermostat install</div><div class="fs">Sam Ortiz · Nov 27</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <svg id="cursor" viewBox="0 0 30 30"><path d="M5 3 L5 24.5 L10.2 19.6 L13.6 27.4 L17.4 25.8 L14.1 18.2 L21.2 18.2 Z" fill="#0d204f" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  <div id="grain"></div>
+</div>
+<script src="../../shared/gsap.min.js"></script>
+<script src="../../shared/SplitText.min.js"></script>
+<script src="../../shared/typer.js"></script>
+<script>
+const Q = new URLSearchParams(location.search);
+const W = +(Q.get('w') || 1312), H = +(Q.get('h') || 1080), T = 24, S = +(Q.get('s') || 1.3);
+const $ = id => document.getElementById(id);
+const NOBG = Q.get('bg') === '0'; // on the site: transparent, the page's own sky shows through
+if (NOBG) { document.documentElement.style.background = document.body.style.background = 'transparent'; }
+const stage = $('stage'); stage.style.width = W + 'px'; stage.style.height = H + 'px';
+document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
+const bgc = $('bgc'); bgc.width = W; bgc.height = H; const g = bgc.getContext('2d');
+
+// ---------- easing ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const io = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const o3 = p => 1 - Math.pow(1 - p, 3);
+const o5 = p => 1 - Math.pow(1 - p, 5);
+function bez(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const sx = t => ((ax * t + bx) * t + cx) * t, sy = t => ((ay * t + by) * t + cy) * t, dx = t => (3 * ax * t + 2 * bx) * t + cx;
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x; for (let i = 0; i < 8; i++) { const d = dx(t); if (Math.abs(d) < 1e-6) break; t -= (sx(t) - x) / d; } return sy(clamp(t)); };
+}
+const spring = bez(.45, .05, .2, 1); // softer settle than the source's snap
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, p) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], p))).join(',')})`; };
+
+// ---------- background: blurred sky, drifting, periodic in T ----------
+function drawBg(t) {
+  if (NOBG) { g.clearRect(0, 0, W, H); return; }
+  if (Q.get('bg') !== 'grad') { g.fillStyle = '#7fbcf0'; g.fillRect(0, 0, W, H); return; }
+  const w = 2 * Math.PI * t / T;
+  const lg = g.createLinearGradient(0, 0, 0, H);
+  lg.addColorStop(0, '#d6e1ec'); lg.addColorStop(.42, '#b2c9e1'); lg.addColorStop(.78, '#5d8dbf'); lg.addColorStop(1, '#2b5588');
+  g.fillStyle = lg; g.fillRect(0, 0, W, H);
+  const blobs = [
+    [.80 + .05 * Math.sin(w), .12 + .04 * Math.cos(w), .55, 'rgba(250,222,192,', .70],
+    [.18 + .06 * Math.sin(w + 1.7), .30 + .05 * Math.sin(2 * w), .50, 'rgba(150,196,240,', .55],
+    [.50 + .07 * Math.cos(w + .6), .50 + .03 * Math.sin(w + 2.2), .60, 'rgba(255,255,255,', .38],
+    [.12 + .05 * Math.cos(w + 2.4), .95 + .03 * Math.sin(w), .60, 'rgba(10,82,170,', .50],
+    [.92 + .04 * Math.sin(w + 3.1), .88 + .04 * Math.cos(2 * w + 1), .55, 'rgba(36,110,190,', .45],
+  ];
+  const R = Math.max(W, H);
+  for (const [x, y, r, c, a] of blobs) {
+    const rg = g.createRadialGradient(x * W, y * H, 0, x * W, y * H, r * R);
+    rg.addColorStop(0, c + a + ')'); rg.addColorStop(.55, c + (a * .45) + ')'); rg.addColorStop(1, c + '0)');
+    g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  }
+}
+// grain: 4 seeded noise tiles
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const grains = [0, 1, 2, 3].map(() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const im = x.createImageData(256, 256);
+  for (let i = 0; i < im.data.length; i += 4) { const v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } x.putImageData(im, 0, 0); return c.toDataURL(); });
+
+// ---------- content ----------
+const STAR = '<i class="ph-fill ph-star" style="font-size:18px;color:#0d204f;display:block"></i>';
+$('stars').innerHTML = STAR.repeat(5);
+const B1 = "Hi Dan, it's Comfort Air. Still banging?";
+const B2 = 'Yes, every time it starts.';
+const B3 = 'We can come today, 3–5 PM?';
+const B4 = 'Perfect.';
+function words(el, s) { el.innerHTML = s.split(' ').map(w => `<span>${w}</span>`).join(' '); return [...el.children]; }
+const w1 = words($('b1'), B1), w2 = words($('b2'), B2), w3 = words($('b3'), B3), w4 = words($('b4'), B4);
+const wb = []; /* waveform removed */
+const LEADS = [13, 16, 15, 14], JOBS = [7, 10, 9, 8], BMAX = 16, BPX = 128;
+const bars = $('bars'); const bb = LEADS.map((v, i) => { const d = document.createElement('div'); d.className = 'grp';
+  d.innerHTML = `<div class="bar l"><b>${v}</b><i></i></div><div class="bar j"><b>${JOBS[i]}</b><i></i></div>`; bars.appendChild(d); return d; });
+// progress row
+const STEPS = ['Lead', 'Respond', 'Book', 'Track'];
+const stepsEl = $('steps'); const SE = [], CN = [];
+STEPS.forEach((n, i) => {
+  const sp = document.createElement('div'); sp.className = 'sp';
+  sp.innerHTML = `<div class="sc"><div class="sa"><i></i></div><div class="sd"><i class="ph-bold ph-check" style="font-size:15px;color:#fff"></i></div></div><div class="sl">${n}</div>`;
+  stepsEl.appendChild(sp); SE.push({ sa: sp.querySelector('.sa'), ping: sp.querySelector('.sa i'), sd: sp.querySelector('.sd'), sl: sp.querySelector('.sl') });
+  if (i < 3) { const c = document.createElement('div'); c.className = 'cn'; c.innerHTML = '<i></i>'; stepsEl.appendChild(c); CN.push(c.firstChild); }
+});
+const feedRows = [...document.querySelectorAll('#L2 .fr')];
+const rows1 = [...document.querySelectorAll('#B1 .r')], rowsJ = [...document.querySelectorAll('#B3 .j')];
+
+// ---------- container size keys ----------
+let H0 = 0, H1 = 0, ZS = [];
+const yb = (el, root) => { let y = el.offsetHeight, e = el; while (e && e !== root) { y += e.offsetTop; e = e.offsetParent; } return y; };
+const DW = 1200; // ROI is a dashboard moment: the card widens to show more of it
+const LS = { L0: [738, null], L1: [818, null], L2: [DW - 22, null] };
+function buildSZ() {
+  const L0 = $('L0'); L0.style.display = 'block'; L0.style.width = '738px'; L0.style.height = 'auto'; L0.style.opacity = 0;
+  H0 = yb($('cta'), L0) + 26 + 22; H1 = yb($('fld'), L0) + 26 + 22;
+  const L1 = $('L1'); L1.style.display = 'block'; L1.style.width = '818px'; L1.style.height = 'auto'; L1.style.opacity = 0;
+  const pad = 30 + 22;
+  const hLead = yb($('B1'), L1) + pad, hb = yb($('caller'), L1) + pad, h1 = yb($('m1'), L1) + pad, h2 = yb($('m2'), L1) + pad, h3 = yb($('m3'), L1) + pad, h4 = yb($('m4'), L1) + pad, hJ = yb($('B3'), L1) + pad;
+  const L2 = $('L2'); L2.style.display = 'block'; L2.style.width = (DW - 22) + 'px'; L2.style.height = 'auto'; L2.style.opacity = 0;
+  const r2 = yb($("rgrid"), L2) + 44; LS.L2[1] = r2; const hR = r2 + 22;
+  window.__h = [H0, H1, hLead, hb, h1, h2, h3, h4, hJ, hR];
+  // [t0, t1, w, h]: spring from the previous size to (w, h) over t0..t1, then hold
+  ZS = [[1.2, 1.8, 760, H1], [3.5, 4.3, 840, hLead], [6.0, 6.75, 840, h1],   // lead -> call in one move (no dip to the caller row alone)
+    [9.3, 9.95, 840, h2], [10.65, 11.3, 840, h3], [12.3, 12.9, 840, h4],
+    [13.35, 14.1, 840, hJ], [16.9, 17.6, DW, hR], [22.4, 23.2, 760, H0]];
+}
+function size(t) { let cw = 760, ch = H0; for (const [a, b, w, h] of ZS) { if (t < a) break; if (t < b) { const p = spring(seg(t, a, b)); return [lerp(cw, w, p), lerp(ch, h, p)]; } cw = w; ch = h; } return [cw, ch]; }
+// visibility: [inStart, inEnd, outStart, outEnd] (one or two windows)
+const VIS = { L0: [[-1, -1, 3.5, 3.75], [22.6, 23.05, 99, 99]], L1: [[3.6, 3.95, 16.9, 17.15]], L2: [[17.05, 17.4, 22.4, 22.65]] };
+function vis(t, k) { let best = { o: 0, y: 0, b: 0 }; for (const [a, b, c, d] of VIS[k]) { if (t < a || t > d) continue; const pi = a < 0 ? 1 : o3(seg(t, a, b)), po = io(seg(t, c, d)); const o = pi * (1 - po); if (o > best.o) best = { o, y: (1 - pi) * 12 - po * 8, b: (1 - pi) * 7 + po * 5 }; } return best; }
+function bvis(el, t, a, b, c, d) { const pi = o3(seg(t, a, b)), po = io(seg(t, c, d)); const o = pi * (1 - po);
+  el.style.opacity = o; el.style.visibility = o > .001 ? 'visible' : 'hidden'; el.style.transform = `translateY(${(1 - pi) * 10 - po * 8}px)`; const bl = (1 - pi) * 5 + po * 4; el.style.filter = bl > .05 ? 'none' : 'none'; }
+
+// slot-machine digits, as in outbound: each digit is a 0-9 reel that starts 2-5 steps short and rolls up, faded top and bottom
+const reelEase = bez(.22, 1, .36, 1), REEL = '0123456789'.repeat(2).split('').map(c => `<span>${c}</span>`).join('');
+const REELS = [['s1', '58'], ['s2', '100%'], ['s3', '34'], ['s4', '$46']].map(([id, txt]) => { const el = $(id); let k = 0; const cols = [];
+  el.setAttribute('aria-label', txt); el.innerHTML = `<span class="odo">${[...txt].map(c => /\d/.test(c) ? '<span class="od"><span class="od-s">' + REEL + '</span></span>' : '<span class="od-c">' + c + '</span>').join('')}</span>`;
+  el.querySelectorAll('.od-s').forEach((s, i) => { const d = +txt.replace(/\D/g, '')[i], to = d + 10; cols.push([s, to - (2 + ((k++ * 3 + d) % 4)), to]); }); return cols; });
+function appear(el, t, a, d = .35, dy = 10) { d *= 1.6; dy *= .6; const p = io(seg(t, a, a + d)); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; el.style.filter = p < 1 ? 'none' : 'none'; }
+// waterfall: staggered starts, one shared end, so a group lands as one beat
+function fall(els, t, a, st, end, dy = 8) { els.forEach((el, i) => { const s = a + i * st; appear(el, t, s, (end - s) / 1.6, dy); }); }
+function stream(ws, t, a, b) { const n = ws.length; ws.forEach((w, i) => { const s = a + (b - a) * i / n; const p = seg(t, s, s + .14); w.style.opacity = p; w.style.filter = p < 1 ? 'none' : 'none'; }); }
+// call messages: the whole bubble rises and settles from its own corner (no word-by-word stream)
+const soft = bez(.22, 1, .36, 1);
+function pop(el, t, a, d = .6) { const p = soft(seg(t, a, a + d)); el.style.opacity = io(seg(t, a, a + d * .6)); el.style.transform = `translateY(${(1 - p) * 14}px) scale(${.96 + .04 * p})`; el.style.filter = 'none'; }
+function press(el, t, at) { const p = seg(t, at, at + .34); const k = p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0; el.style.transform = `scale(${1 - .07 * k})`; el.style.filter = `brightness(${1 - .14 * k})`; }
+
+// cursor path
+const OFF = () => [W + 40, H * .82];
+const lastC = new Map();
+function center(el) { const r = el.getBoundingClientRect(); if (!r.width && !r.height) return lastC.get(el) || [W / 2, H / 2]; const c = [r.left + r.width / 2, r.top + r.height / 2]; lastC.set(el, c); return c; }
+function mv(a, b, p, arc = 40) { const e = io(p); const x = lerp(a[0], b[0], e), y = lerp(a[1], b[1], e); const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; const k = Math.sin(Math.PI * e) * arc; return [x - dy / L * k, y + dx / L * k]; }
+
+// progress timing: [activeFrom, activeTo, doneFrom, doneTo]
+const PT = [[3.85, 4.15, 4.15, 4.55], [4.3, 4.65, 6.3, 6.65], [6.3, 6.65, 15.4, 15.75], [15.4, 15.75, 99, 99]];
+const CT = [[4.05, 4.55], [6.3, 6.75], [15.4, 15.9]];
+
+let TYP = null;
+
+// live dot: no pulse; it turns 90deg a second and morphs circle -> square -> circle on each quarter turn (seamless over T)
+function morph(el, t, vars) { const r = (t * 90) % 360, ph = (r % 90) / 90, br = 50 * Math.abs(1 - 2 * ph);
+  if (vars) { el.style.setProperty('--rot', r + 'deg'); el.style.setProperty('--br', br + '%'); } else { el.style.transform = `rotate(${r}deg)`; el.style.borderRadius = br + '%'; } }
+window.render = function (t) {
+  t = ((t % T) + T) % T;
+  drawBg(t);
+  const gi = Math.floor(t * 12) % 4; const gr = $('grain'); gr.style.backgroundImage = `url(${grains[gi]})`;
+  // container
+  const [gw, gh] = size(t); const G = $('glass');
+  G.style.width = gw + 'px'; G.style.height = gh + 'px'; G.style.left = (W - gw) / 2 + 'px'; G.style.top = (H - gh) / 2 + 'px'; G.style.transform = `scale(${S})`;
+  const cw = gw - 22, ch = gh - 22;
+  for (const k of ['L0', 'L1', 'L2']) {
+    const el = $(k), v = vis(t, k); const [lw, lh0] = LS[k]; const lh = lh0 == null ? ch : lh0;
+    el.style.display = v.o > .001 ? 'block' : 'none'; el.style.opacity = v.o; el.style.width = lw + 'px'; el.style.height = lh + 'px';
+    el.style.transform = `translate(${(cw - lw) / 2}px, ${(ch - lh) / 2 + v.y}px)`; el.style.filter = v.b > .05 ? 'none' : 'none';
+  }
+
+  // --- L0: ad card (state only exists in the first beat, so t=0 and t=24 are identical)
+  const on0 = t < 3.8, t0 = on0 ? t : 0;
+  const sel = o3(seg(t0, 1.2, 1.45));
+  const bm = $('btnMsg'); press(bm, t0, 1.15);
+  bm.style.background = mix('#ffffff', '#efe8dc', sel); bm.style.boxShadow = `inset 0 0 0 ${1 + .6 * sel}px ${mix('#dde0e6', '#0072ce', sel)}`; bm.style.color = mix('#0d204f', '#0072ce', sel);
+  $('msgIc').style.color = mix('#0d204f', '#0072ce', sel);
+  $('btnCall').style.opacity = 1 - .45 * sel;
+  appear($('fld'), t0, 1.3, .4, 10);
+  const sent = io(seg(t0, 2.55, 2.95));
+  $('fs1').style.opacity = 1 - sent; $('fs2').style.opacity = sent; $('fsend').style.background = mix('#0072ce', '#0072ce', sent);
+  press($('fsend'), t0, 2.5);
+  // typing: shared Typer (GSAP SplitText), smooth per-character fade + gliding caret
+  TYP = TYP || Typer($('ftext'), 'My furnace is banging. Today?', { start: 1.5, end: 2.4 });
+  TYP.at(on0 ? t0 : -99, { caret: on0 && t0 > 1.4 && t0 < 2.55, clock: t });
+
+  // --- L1: lead header, progress, body
+  const dn = seg(t, 6.0, 6.35);
+  const n = Math.floor(9 * seg(t, 4.3, 5.95)); // ~5 s/s, was ~7
+  const locked = t >= 6.0;
+  const chip = $('chip');
+  $('cDot').style.display = locked ? 'none' : 'block'; $('cChk').style.display = locked ? 'block' : 'none';
+  chip.style.background = locked ? '#f8f6f2' : '#efe8dc'; chip.style.color = locked ? '#0072ce' : '#0d204f';
+  $('chipTx').textContent = locked ? 'Called back in 9 s' : `Calling back · ${n} s`;
+  chip.style.transform = `scale(${1 + .07 * Math.sin(Math.PI * dn)})`;
+  const pg = (t * .6) % 1; // slower pulse
+  $('cping').style.opacity = 0; morph($('cDot'), t);
+  SE.forEach((s, i) => { const [a0, a1, d0, d1] = PT[i]; const act = seg(t, a0, a1), done = o3(seg(t, d0, d1));
+    s.sa.style.opacity = act * (1 - done); s.ping.style.opacity = 0; morph(s.sa, t, true);
+    s.sd.style.opacity = done; s.sd.style.transform = `scale(${.55 + .45 * done})`;
+    s.sl.style.color = done > .5 ? '#566384' : mix('#7a849e', '#0d204f', act); s.sl.style.fontWeight = act > .5 && done < .5 ? 600 : 500; });
+  CN.forEach((c, i) => { c.style.width = (o3(seg(t, CT[i][0], CT[i][1])) * 100) + '%'; });
+  bvis($('B1'), t, 3.85, 4.2, 6.0, 6.3); fall(rows1, t, 3.95, .12, 4.6, 8);
+  bvis($('B2'), t, 6.15, 6.5, 13.35, 13.65);
+  bvis($('B3'), t, 13.5, 13.8, 99, 99);
+  // call
+  $('ping').style.opacity = 0;
+  const secs = Math.max(0, Math.floor(t - 6.5)); /* real-time seconds (was 2x) */ $('timer').textContent = `0:${String(Math.min(secs, 59)).padStart(2, '0')}`;
+  pop($('m1'), t, 6.5);
+  pop($('m2'), t, 9.4);
+  pop($('m3'), t, 10.75);
+  pop($('m4'), t, 12.4);
+  const agentTalk = Math.max(seg(t, 6.5, 6.7) * (1 - seg(t, 8.95, 9.15)), seg(t, 10.75, 10.95) * (1 - seg(t, 12.0, 12.2)));
+  const custTalk = Math.max(seg(t, 9.4, 9.6) * (1 - seg(t, 10.35, 10.55)), seg(t, 12.4, 12.6) * (1 - seg(t, 12.85, 13.05)));
+  wb.forEach((e, i) => { /* waveform ~3x slower, calmer */ const nn = Math.abs(Math.sin(i * 1.7 + t * 4.2) * Math.sin(i * .63 + t * 2.6 + 1) + .2 * Math.sin(i * 2.9 + t * 5.8)); const amp = Math.max(agentTalk, custTalk);
+    e.style.height = (4 + amp * 26 * clamp(nn)) + 'px'; e.style.background = agentTalk > custTalk && amp > .05 ? '#0072ce' : (amp > .05 ? '#7a849e' : '#dde0e6'); });
+  // ServiceTitan job
+  fall([$('jhead'), ...rowsJ, $('jok')], t, 13.55, .1, 14.4, 8);
+  { const k = o3(seg(t, 15.4, 15.75)); $('chkp').style.opacity = k; $('chkp').style.transform = `scale(${.4 + .6 * k})`; }
+
+  // --- L2: ROI
+  const RE = 19.2; // every L2 group (counters, feed rows, bars, bar labels) lands together here, then holds
+  REELS.forEach((cols, k) => { const p = reelEase(seg(t, 17.35 + k * .1, RE)); cols.forEach(([el, a, b]) => { el.style.transform = `translateY(${-(a + (b - a) * p) * 1.2}em)`; }); });
+  fall(feedRows, t, 17.5, .12, RE, 8);
+  bb.forEach((d, i) => { const p = o5(seg(t, 17.6 + i * .12, RE)); const L = d.querySelector('.l i'), J = d.querySelector('.j i');
+    L.style.height = (LEADS[i] / BMAX * BPX * p) + 'px'; J.style.height = (JOBS[i] / BMAX * BPX * o5(seg(t, 17.66 + i * .12, RE))) + 'px';
+    d.querySelectorAll('b').forEach((b, k) => { const lp = o3(seg(t, 18.1 + (i * 2 + k) * .06, RE)); b.style.opacity = lp; b.style.transform = `translateY(${(1 - lp) * 5}px)`; }); });
+  $('lg').style.opacity = o3(seg(t, 17.6, RE));
+
+  // --- cursor (homeowner, first beat only)
+  const C = $('cursor'); let pos = OFF();
+  if (t < 3.6) {
+    const mC = center($('btnMsg')), sC = center($('fsend'));
+    if (t < .1) pos = OFF();
+    else if (t < .95) pos = mv(OFF(), mC, seg(t, .1, .95), 30);
+    else if (t < 1.8) pos = mC;
+    else if (t < 2.4) pos = mv(mC, sC, seg(t, 1.8, 2.4), 16);
+    else if (t < 2.7) pos = sC;
+    else if (t < 3.45) pos = mv(sC, OFF(), seg(t, 2.7, 3.45), 36);
+  }
+  const ck = (at) => { const p = seg(t, at, at + .3); return p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0; };
+  const cs = 1 - .14 * Math.max(ck(1.15), ck(2.5));
+  C.style.opacity = t < 3.6 ? 1 : 0; C.style.transform = `translate(${pos[0] - 4}px, ${pos[1] - 3}px) scale(${cs})`;
+};
+document.fonts.ready.then(() => { buildSZ(); window.render(2.5); window.render(10); window.render(+(Q.get('t') || 0)); window.__ready = true; });
+// Plays the 24 s loop when opened in a browser; ?t=<seconds> shows one frame; the renderer (headless) drives render(t) itself.
+if (!navigator.webdriver && !Q.has("t")) document.fonts.ready.then(() => { const t0 = performance.now(); const tick = (now) => { window.render(((now - t0) / 1000) % T); requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+</script>
+</body></html>

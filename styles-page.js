@@ -46,6 +46,21 @@
   const probe = document.createElement("i"); probe.style.display = "none"; document.body.appendChild(probe);
   function rgba(v) { probe.style.color = ""; probe.style.color = v; const m = getComputedStyle(probe).color.match(/[\d.]+/g) || [0, 0, 0]; return { r: +m[0], g: +m[1], b: +m[2], a: m[3] == null ? 1 : +m[3] }; }
   const hex = ({ r, g, b }) => "#" + [r, g, b].map((x) => Math.round(x).toString(16).padStart(2, "0")).join("");
+  // brand name from the token's note ("Avoca Blue: actions, links…"), so the cards read like the press kit
+  const brandName = (t) => (t.note.match(/^([A-Z][\w ]{0,24}?):/) || [])[1] || "";
+  const cmyk = ({ r, g, b }) => { r /= 255; g /= 255; b /= 255; const k = 1 - Math.max(r, g, b); if (k >= 1) return "0, 0, 0, 100"; return [(1 - r - k) / (1 - k), (1 - g - k) / (1 - k), (1 - b - k) / (1 - k), k].map((v) => Math.round(v * 100)).join(", "); };
+  // filled colour card, like the press kit swatches: the card is the colour, type sits on it
+  function colorCard(t) {
+    const v = live(t.name), c = rgba(v), nm = brandName(t) || short(t.name), al = alias(t.name);
+    const o = { r: c.r * c.a + 255 * (1 - c.a), g: c.g * c.a + 255 * (1 - c.a), b: c.b * c.a + 255 * (1 - c.a) }; // as seen on white
+    const lum = (0.2126 * o.r + 0.7152 * o.g + 0.0722 * o.b) / 255, light = lum > 0.6;
+    const codes = c.a < 1
+      ? `<span class="sg-codes"><span><i>HEX</i>${hex(c).toUpperCase()}</span><span><i>Opacity</i>${Math.round(c.a * 100)}%</span><span><i>Of</i>Navy</span></span>`
+      : `<span class="sg-codes"><span><i>HEX</i>${hex(c).toUpperCase()}</span><span><i>RGB</i>${[c.r, c.g, c.b].map(Math.round).join(", ")}</span><span><i>CMYK</i>${cmyk(c)}</span></span>`;
+    const same = al ? brandName(tokens[al] || { note: "" }) || short(al) : "";
+    return card(t, `<span class="sg-cc-hd"><span class="sg-brand">${esc(nm)}</span><span class="sg-nm">--${short(t.name)}</span></span>${same ? `<span class="sg-same">Same as ${esc(same)}</span>` : ""}${codes}`,
+      `sg-cc ${light ? "is-light" : ""} ${t.name === "--blue" ? "is-lead" : ""}`, `--c:var(${t.name})`);
+  }
   const colorLabel = (v) => { const c = rgba(v); return hex(c).toUpperCase() + (c.a < 1 ? ` · ${Math.round(c.a * 100)}%` : ""); };
   const num = (v) => { const m = String(v).trim().match(/^(-?[\d.]+)(px|rem|em|ms|s|%)?$/); return m ? { n: +m[1], u: m[2] || "" } : null; };
   const stepOf = (u) => (u === "px" ? 1 : u === "rem" ? 0.0625 : u === "em" ? 0.005 : u === "" ? 0.01 : 1);
@@ -92,7 +107,7 @@
   }
 
   // ---------- canvas renderers ----------
-  const card = (t, inner, cls = "") => `<button type="button" class="sg-card ${cls} ${sel === t.name ? "sel" : ""} ${t.name in edits ? "edited" : ""}" data-sel="${t.name}">${inner}</button>`;
+  const card = (t, inner, cls = "", style = "") => `<button type="button" class="sg-card ${cls} ${sel === t.name ? "sel" : ""} ${t.name in edits ? "edited" : ""}"${style ? ` style="${style}"` : ""} data-sel="${t.name}">${inner}</button>`;
   const meta = (t, val) => `<span class="sg-nm">${short(t.name)}</span><span class="sg-val">${val}</span>${alias(t.name) ? `<span class="sg-alias">→ ${short(alias(t.name))}</span>` : ""}`;
 
   function colorCanvas(items) {
@@ -101,8 +116,8 @@
       const ts = items.filter((t) => t.group === g);
       if (view === "list") return `<div class="sg-sec">${esc(g.replace(/^Color:\s*/, ""))}</div><div class="sg-table">${ts.map((t) =>
         `<button type="button" class="sg-tr ${sel === t.name ? "sel" : ""} ${t.name in edits ? "edited" : ""}" data-sel="${t.name}"><span class="sg-chip" style="--c:var(${t.name})"></span><span class="sg-nm">${short(t.name)}</span><span class="sg-val">${alias(t.name) ? `<span class="sg-alias">${short(alias(t.name))}</span>` : colorLabel(live(t.name))}</span><span class="sg-note">${esc(t.note)}</span></button>`).join("")}</div>`;
-      return `<div class="sg-sec">${esc(g.replace(/^Color:\s*/, ""))}</div><div class="sg-grid sw">${ts.map((t) =>
-        card(t, `<span class="sg-swatch"><span style="background:var(${t.name})"></span></span><span class="sg-cap">${meta(t, colorLabel(live(t.name)))}</span>`)).join("")}</div>`;
+      return `<div class="sg-sec">${esc(g.replace(/^Color:\s*/, ""))}</div><div class="sg-grid sw cc" style="--n:${ts.filter((t) => t.name !== "--blue").length}">${ts.map((t) =>
+        colorCard(t)).join("")}</div>`;
     }).join("");
   }
   function typeCanvas(items) {
