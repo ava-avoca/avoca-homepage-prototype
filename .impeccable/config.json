@@ -152,6 +152,15 @@
         ],
         "createdAt": "2026-12-04T22:49:07.420Z",
         "reason": "false positive: the 44px tile is the story film's play/pause control, not a decorative icon above the heading"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "attract.html"
+        ],
+        "createdAt": "2026-12-08T19:00:46.604Z",
+        "reason": "assistant: L26 is the all-caps display h1 (line-height 1 in attract.css:141), standard for large headlines; not body text. Not user confirmed"
       }
     ]
   }

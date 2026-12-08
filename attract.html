@@ -119,7 +119,8 @@ void main() {
   // Speckle that keeps falling down the slats and trails the cursor on a
   // slower ease than the light. Whole-pixel steps, so it moves rather than
   // re-rolling.
-  vec2 fall = vec2(0.7071, -0.7071) * uTime * uRes.y * 0.04;
+  // Each slat's speck falls at its own steady speed (0.028–0.054, around the old 0.04).
+  vec2 fall = vec2(0.7071, -0.7071) * uTime * uRes.y * (0.028 + 0.026 * hash(id + 11.0));
   vec2 dots = floor(gl_FragCoord.xy - fall - uDots * uRes.y * 0.06);
   float grain = hash2(dots);
   float fringe = light * (1.0 - light) * 4.0;
