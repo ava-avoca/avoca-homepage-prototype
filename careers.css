@@ -15,6 +15,8 @@ html:has(.cr-body) { scroll-behavior: smooth; }
 .cr-title { position: relative; z-index: 2; margin: 0; align-self: end; font-family: var(--display); font-weight: 400; text-transform: uppercase;
   font-size: 6.4vw; line-height: .86; letter-spacing: -.005em; white-space: nowrap; color: var(--ink); }
 .cr-title .cr-top { color: var(--blue); }
+/* small line above the title, inside the h1: "Help to" */
+.cr-title .cr-kick { display: block; width: max-content; margin-bottom: .45em; font-family: "Special Gothic Expanded One", sans-serif; font-size: max(.24em, 14px); line-height: 1; letter-spacing: -.01em; color: var(--blue); }
 /* intro: hidden until GSAP splits the words (the head script lifts this after 2.5s if GSAP never runs) */
 html.cr-intro .cr-title { visibility: hidden; }
 /* word masks: pad past the tight line box so caps aren't clipped at rest */

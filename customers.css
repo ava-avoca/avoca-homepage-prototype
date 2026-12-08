@@ -578,7 +578,7 @@ html.vx-lock { overflow: hidden; }
 }
 
 /* collection pages (Customers, Newsroom, Changelog): H1 in Instrument Sans SemiBold, sentence case (not the caps display face) */
-main .ch-head h1, main .bl-head h1, main .cl-hero h1 { font-family: var(--font-sans); font-weight: 600; text-transform: none; font-size: clamp(40px, 4.2vw, 68px); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
+main .bl-head h1, main .cl-hero h1 { font-family: var(--font-sans); font-weight: 600; text-transform: none; font-size: clamp(40px, 4.2vw, 68px); line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
 
 /* stat boxes: brand blue, white type. Label on top, the after number big with "from …" beside it,
    then a before / with-Avoca bar pair that fills when the box scrolls in, and the leftover note small at the foot */
