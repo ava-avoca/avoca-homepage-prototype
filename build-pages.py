@@ -1988,22 +1988,29 @@ def _pr_demo(F, slug):
       </article>
     </section>
 """
-def _pr_vs(F, slug):  # AI CSR "Built for the hard calls": one call from the caller's side, what the average AI CSR can't do vs what Avoca does, then how the call ends; pr-vs.js plays it line by line
+def _pr_vs(F, slug):  # AI CSR "Built for the hard calls": three columns side by side (what Dana asks, what the average AI CSR answers, what Avoca answers), then how the call ends; pr-vs.js plays it row by row
     VS = F["vs"]
+    n = len(VS["rows"])
     ok = '<svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
     no = '<svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
-    def col(side, head):
-        rows = "".join(f'<li class="vs-row" data-ok="{1 if side == "us" or r[2] else 0}"><span class="vs-call">\u201c{_e(r[0])}\u201d</span>'
-                       f'<span class="vs-out"><i class="vs-ic" aria-hidden="true">{ok if side == "us" or r[2] else no}</i><span>{_e(r[3] if side == "us" else r[1])}</span></span></li>' for r in VS["rows"])
-        E = VS["end"]
-        return (f'<div class="vs-col vs-{side}"><h3 class="vs-h">{head}</h3><ul class="vs-list" role="list">{rows}</ul>'
-                f'<div class="vs-end"><span class="vs-end-l">{_e(E["label"])}</span><span class="vs-end-t">{_e(E[side])}</span></div></div>')
     def logo(f):  # the nav's mark + wordmark, inline so it takes the panel's navy
         return re.sub(r'^<svg[^>]*viewBox="([^"]+)"[^>]*>', r'<svg viewBox="\1" aria-hidden="true">', open(f).read().strip()).replace('fill="white"', 'fill="currentColor"').replace('fill="#0D204F"', 'fill="currentColor"').replace('fill="#0d204f"', 'fill="currentColor"')
     us = f'<span class="vs-logo" role="img" aria-label="{_e(VS["us"])}">{logo("assets/logo-navy.svg")}{logo("assets/logo-wordmark.svg")}</span>'
+    # --r = row on desktop (one row per line of the call); --rm = row on phones (Dana's line on its own row, both answers under it)
+    def ans(c, r, i, good, text):
+        return (f'<p class="vs-ans vs-c{c}" data-r="{i}" data-ok="{1 if good else 0}" style="--r:{i + 2};--rm:{2 * i + 3}">'
+                f'<i class="vs-ic" aria-hidden="true">{ok if good else no}</i><span>\u201c{_e(text)}\u201d</span></p>')
+    rows = "".join(f'<p class="vs-ask vs-c1" data-r="{i}" style="--r:{i + 2};--rm:{2 * i + 2}"><span>\u201c{_e(r[0])}\u201d</span></p>'
+                   + ans(2, r, i, r[2], r[1]) + ans(3, r, i, True, r[3]) for i, r in enumerate(VS["rows"]))
+    E = VS["end"]
     return f"""    <section class="ob-why vs-sec" aria-labelledby="{slug}Feat">
       <div class="sg-pb-head"><h2 id="{slug}Feat">{_e(F["title"])}</h2><p>{_e(F.get("sub", ""))}</p></div>
-      <div class="vs" data-vs>{col("them", _e(VS["them"]))}{col("us", us)}</div>
+      <div class="vs" data-vs>
+        <i class="vs-bg vs-c2" aria-hidden="true" style="grid-row:1/span {n + 2}"></i><i class="vs-bg vs-c3" aria-hidden="true" style="grid-row:1/span {n + 2}"></i>
+        <h3 class="vs-hd vs-c1" style="--r:1;--rm:1">{_e(VS.get("ask", ""))}</h3><h3 class="vs-hd vs-c2" style="--r:1;--rm:1">{_e(VS["them"])}</h3><h3 class="vs-hd vs-c3" style="--r:1;--rm:1">{us}</h3>
+        {rows}
+        <p class="vs-end vs-end-l vs-c1" style="--r:{n + 2};--rm:{2 * n + 2}">{_e(E["label"])}</p><p class="vs-end vs-end-t vs-c2" style="--r:{n + 2};--rm:{2 * n + 3}">{_e(E["them"])}</p><p class="vs-end vs-end-t vs-c3" style="--r:{n + 2};--rm:{2 * n + 3}">{_e(E["us"])}</p>
+      </div>
     </section>
 """
 def _pr_feat(F, slug):

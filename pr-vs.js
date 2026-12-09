@@ -1,24 +1,26 @@
-/* AI CSR "Built for the hard calls": one call plays out line by line for the average AI CSR and for Avoca. Each line comes in,
-   then lands (check or cross); after the last one, "How the call ends" shows. Holds, then plays again while on screen. */
+/* AI CSR "Built for the hard calls": what Dana asks | what the average AI CSR answers | what Avoca answers, played row by row.
+   Dana's line comes in with both answers ringing, then the cross and the check land; after the last row, "How the call ends"
+   shows. Holds, then plays again while on screen. */
 (() => {
   const vs = document.querySelector("[data-vs]");
   if (!vs) return;
-  const cols = [...vs.querySelectorAll(".vs-col")].map((c) => ({ rows: [...c.querySelectorAll(".vs-row")], end: c.querySelector(".vs-end") }));
-  const n = cols[0].rows.length;
-  const end = () => cols.forEach((c) => { c.rows.forEach((r) => r.classList.add("is-in", "is-done")); c.end.classList.add("is-done"); });
+  const cells = [...vs.querySelectorAll("[data-r]")], ends = [...vs.querySelectorAll(".vs-end")];
+  const n = Math.max(...cells.map((c) => +c.dataset.r)) + 1;
+  const row = (i) => cells.filter((c) => +c.dataset.r === i);
+  const end = () => { cells.forEach((c) => c.classList.add("is-in", "is-done")); ends.forEach((e) => e.classList.add("is-done")); };
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return end();
   vs.classList.add("vs-anim");
   let timers = [], on = false;
   const at = (ms, fn) => timers.push(setTimeout(fn, ms));
   const play = () => {
     timers.forEach(clearTimeout); timers = [];
-    cols.forEach((c) => { c.rows.forEach((r) => r.classList.remove("is-in", "is-done")); c.end.classList.remove("is-done"); });
+    cells.forEach((c) => c.classList.remove("is-in", "is-done")); ends.forEach((e) => e.classList.remove("is-done"));
     for (let i = 0; i < n; i++) {
-      at(400 + i * 1800, () => cols.forEach((c) => c.rows[i].classList.add("is-in")));
-      at(1300 + i * 1800, () => cols.forEach((c) => c.rows[i].classList.add("is-done")));
+      at(400 + i * 2000, () => row(i).forEach((c) => c.classList.add("is-in")));
+      at(1400 + i * 2000, () => row(i).forEach((c) => c.classList.add("is-done")));
     }
-    at(600 + n * 1800, () => cols.forEach((c) => c.end.classList.add("is-done")));
-    at(600 + n * 1800 + 5000, () => on && play());
+    at(600 + n * 2000, () => ends.forEach((e) => e.classList.add("is-done")));
+    at(600 + n * 2000 + 5000, () => on && play());
   };
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting && !on) { on = true; play(); }

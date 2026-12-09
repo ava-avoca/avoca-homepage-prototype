@@ -91,26 +91,27 @@
         "title": "Built for the hard calls",
         "sub": "Dana's AC quits on a Saturday night. Same call, two AI CSRs. Here's what she gets.",
         "vs": {
+          "ask": "Dana asks",
           "them": "Average AI CSR",
           "us": "Avoca",
           "rows": [
             [
               "My AC's blowing warm air.",
-              "Asks for her name and address",
+              "Can I get your name and address?",
               false,
-              "Greets Dana by name"
+              "Hi Dana, let's get your AC looked at."
             ],
             [
               "Is that covered by my plan?",
-              "Can't see her plan",
+              "I can't see your plan.",
               false,
-              "Confirms the visit is included"
+              "Yes, your Comfort Club covers it."
             ],
             [
               "Can someone come tomorrow?",
-              "Takes a message",
+              "I'll take a message.",
               false,
-              "Books Sunday, 8 to 10 AM"
+              "You're booked Sunday, 8 to 10 AM."
             ]
           ],
           "end": {
@@ -1098,7 +1099,7 @@
       "by": "Sam Sciotto",
       "role": "President, Lodi Garage Door",
       "quote": "We had our best service month in December. We followed that with our best replacement month in probably the company's history in January.",
-      "headline": "Built to handle sales and service"
+      "headline": "Handles sales and service"
     },
     "shipley-energy-complexity": {
       "name": "Shipley Energy",
@@ -1107,7 +1108,7 @@
       "by": "Matt Sommer",
       "role": "President, Shipley Energy",
       "quote": "Our ROI has been really fantastic.",
-      "headline": "Built for a fast fuel market and adapted to every trade"
+      "headline": "Keeps up with fuel and every trade"
     },
     "sila-services": {
       "name": "Sila Services",
