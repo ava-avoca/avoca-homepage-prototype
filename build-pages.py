@@ -1381,7 +1381,8 @@ def _sgfeat(P):
     by = {x["stage"]: x for x in PR}
     def item(m):
         li = m.group(0); i = int(re.search(r'data-i="(\d+)"', li).group(1)); x = by.get(i)
-        if not x: return li.replace('<li class="ft-item"', '<li class="ft-item" hidden', 1)
+        if not x: return li if re.match(r'<li[^>]* hidden', li) else li.replace('<li class="ft-item"', '<li class="ft-item" hidden', 1)
+        li = re.sub(r'^(<li[^>]*?) hidden>', r'\1>', li)  # an item the homepage hides (Take the Wheel) still shows here when a segment picks it
         li = li.replace('<li class="ft-item"', f'<li class="ft-item" data-sys="{i}"', 1)
         li = re.sub(r'<span class="ft-title">.*?</span>', f'<span class="ft-title">{_e(x["title"])}</span>', li, count=1, flags=re.S)
         return re.sub(r'<div class="ft-inner">.*?</div>\s*</div>\s*(?=</li>)', f'<div class="ft-inner"><p>{_e(x["text"])}</p></div></div>\n          ', li, count=1, flags=re.S)
