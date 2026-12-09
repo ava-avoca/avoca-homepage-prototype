@@ -18,6 +18,8 @@
   --font-family-mono: "SF Mono", "Roboto Mono", "Fira Code", monospace;
 }
 html, body { margin: 0; background: color-mix(in srgb, #0f3a6e 22%, #000); }
+/* Drawn without a global border-box; the shared nav's styles.css adds one, so the page keeps its own sizing (the nav keeps the site's). */
+.attract, .attract *, .attract *::before, .attract *::after { box-sizing: content-box; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Attract launch page: WebGL light beams behind a centred hero, framed by
@@ -136,7 +138,7 @@ html, body { margin: 0; background: color-mix(in srgb, #0f3a6e 22%, #000); }
 .as-lockup__name {
   font-size: calc(var(--space-lg) * 0.95);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.02em; /* ATTRACT is set in caps, like the AVOCA wordmark beside it */
   line-height: 1;
   /* Optical nudge: sits on the wordmark's baseline, not the icon's centre. */
   translate: 0 calc(var(--space-xs) * 0.5);
@@ -1083,3 +1085,9 @@ html, body { margin: 0; background: color-mix(in srgb, #0f3a6e 22%, #000); }
     animation: none;
   }
 }
+
+/* The site's own nav bar (shared with every page, see build-pages.py): fixed over the beams, clear at the top of the page,
+ * the deep-navy bar once you scroll. Its holder takes no room, so the hero keeps its full height. */
+.as-navwrap.hero.hero-slim { position: absolute; top: 0; left: 0; right: 0; height: 0; padding: 0; overflow: visible; background: transparent; z-index: 70; }
+.as-body .nav.float::before { transition: background-color .3s ease, border-color .3s ease; }
+.as-body.at-top .nav.float:not(.open)::before { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }

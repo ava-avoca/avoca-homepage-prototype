@@ -2821,3 +2821,18 @@ presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class=
 """
 open("press-kit.html", "w").write(presskit.replace("{V}", V))
 print("built press-kit.html")
+
+# ---------------- Attract (hand-built landing page, not generated here): the same site nav, phone menu and nav styles as
+# every other page, written into its marked blocks so it follows index.html (Carey, Slack 2026-12-09) ----------------
+_at = open("attract.html").read()
+_at_css = "\n".join(re.search(rf'  <link rel="stylesheet" href="{f}(\?v=[^"]*)?" />', src).group(0) for f in ("buttons.css", "styles.css", "nav.css", "mobile.css"))
+_at_nav = f'''  <section class="hero hero-slim as-navwrap" aria-label="Avoca">
+    <div class="hero-inner">
+{nav}
+    </div>
+  </section>
+{mmenu}'''
+for _mk, _body in (("shared nav styles", _at_css), ("shared nav", _at_nav)):
+    _at = re.sub(rf"(  <!-- {_mk}: [^\n]*-->\n).*?(  <!-- /{_mk} -->)", lambda m: m.group(1) + _body + "\n" + m.group(2), _at, count=1, flags=re.S)
+open("attract.html", "w").write(_at)
+print("built attract.html (shared nav)")
