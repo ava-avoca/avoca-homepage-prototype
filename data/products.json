@@ -184,11 +184,6 @@
             "dur": 8
           },
           {
-            "title": "Booked straight from Google",
-            "text": "Customers tap Book online on Google Search, your Business Profile or your LSA ad.",
-            "dur": 8
-          },
-          {
             "title": "Half-finished bookings still get booked",
             "text": "If someone leaves mid-booking, a text a few minutes later helps them finish.",
             "dur": 8
@@ -198,6 +193,39 @@
             "text": "Set your color and logo and watch the live preview update as you go.",
             "dur": 7
           }
+        ]
+      },
+      "gband": {
+        "badge": "Google LSA Booking Partner",
+        "title": "Book straight from Google",
+        "text": "We're one of a small group of Google-approved booking partners. Customers tap Book on your Local Services ad and pick a time your team can actually take.",
+        "link": {
+          "label": "See how it works with Google LSA",
+          "href": "google-lsa.html"
+        },
+        "query": "furnace repair near me",
+        "ads": [
+          {
+            "name": "Summit Ridge Heating & Air",
+            "rating": "4.9",
+            "reviews": "318",
+            "meta": "12 years in business · Serves Denver",
+            "hours": "Open 24 hours · (720) 555-0142",
+            "book": true
+          },
+          {
+            "name": "Front Range Comfort Co.",
+            "rating": "4.7",
+            "reviews": "96",
+            "meta": "8 years in business · Serves Denver",
+            "hours": "Open · Closes 6 PM · (303) 555-0187",
+            "book": false
+          }
+        ],
+        "booked": [
+          "You're booked",
+          "Fri, Dec 11 · 10 AM–12 PM",
+          "Added to ServiceTitan"
         ]
       },
       "stories": [
@@ -1032,7 +1060,7 @@
       "case": "sila-services",
       "name": "Sila Services",
       "headline": "Same websites, 3x the bookings",
-      "stat": "11% \u2192 32%",
+      "stat": "11% → 32%",
       "stat_label": "of visitors booked a job after Sila swapped its old web scheduler for ours on 35+ brands"
     },
     "sila-services": {

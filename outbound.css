@@ -815,3 +815,74 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
   .vs-ic { width: 22px; height: 22px; }
   .vs-end { min-height: 0; } .vs-end-l { margin-top: 20px; padding: 14px 0 8px; } .vs-end-t { padding-block: 14px; border-top: 0; font-size: 1.25rem; }
 }
+
+/* ---- Simple Scheduler: "Book straight from Google", a small navy banner under the feature list (_pr_gband). Copy on the
+   left, a Google Local Services ad on the right in Google's own type and colors; the Book online button is tapped and a
+   "You're booked" card pops up, on an 8 s loop. Per Carey, Dec 9. */
+.ob-plays:has(+ .pr-gb) { padding-bottom: clamp(48px, 5vw, 80px); }
+.pr-gb { padding: 0 var(--edge-r) 0 var(--edge-l); }
+.pr-gb-in { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 4vw, 64px); align-items: center;
+  padding: clamp(36px, 3.6vw, 52px) clamp(28px, 3.6vw, 56px); background: var(--navy); color: #fff; overflow: hidden; }
+.pr-gb-copy { position: relative; z-index: 1; }
+.pr-gb-badge { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; padding: 8px 14px 8px 10px; background: #fff; color: #3c4043; border-radius: 999px;
+  font: 500 14px/1 Roboto, Arial, sans-serif; letter-spacing: 0; }
+.pr-gb-badge svg { width: 18px; height: 18px; flex: none; }
+.pr-gb h2 { margin: 0; font: 500 clamp(30px, 2.6vw, 40px)/1.1 var(--font-sans); letter-spacing: -.02em; color: #fff; }
+.pr-gb-text { margin: 14px 0 0; max-width: 44ch; font: 500 1.0625rem/1.5 var(--font-sans); color: rgba(255, 255, 255, .78); }
+.pr-gb-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; color: #fff; font: 500 1rem/1.2 var(--font-sans); text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, .4); padding-bottom: 3px; }
+.pr-gb-link svg { width: 16px; height: 16px; transition: transform .2s; }
+.pr-gb-link:hover svg { transform: translateX(3px); }
+.pr-gb-art { position: relative; }
+/* the Google results panel: Google's type, greys and blue, so it reads as the real thing */
+.gb-serp { padding: 18px 0 20px 20px; background: #fff; border-radius: 12px; font-family: Roboto, Arial, sans-serif; color: #202124; overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.gb-search { display: flex; align-items: center; gap: 12px; margin-right: 20px; padding: 10px 16px; border: 1px solid #dfe1e5; border-radius: 999px; font-size: 15px; color: #202124;
+  box-shadow: 0 1px 4px rgba(32, 33, 36, .12); }
+.gb-search svg:first-child { width: 18px; height: 18px; flex: none; }
+.gb-search span { flex: 1; }
+.gb-search svg:last-child { width: 18px; height: 18px; color: #4285f4; flex: none; }
+.gb-spon { margin: 16px 0 10px; font: 700 13px/1 Roboto, Arial, sans-serif; color: #202124; letter-spacing: 0; }
+.gb-ads { display: flex; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.gb-ad { flex: none; width: 340px; display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; border: 1px solid #dadce0; border-radius: 10px; background: #fff; }
+.gb-ad:not(.gb-ad-us) { opacity: .55; }
+.gb-name { font-size: 16px; font-weight: 500; color: #202124; margin-bottom: 2px; }
+.gb-rate { display: flex; align-items: center; gap: 4px; font-size: 13px; color: #4d5156; }
+.gb-stars { display: inline-flex; gap: 1px; }
+.gb-stars svg { width: 12px; height: 12px; fill: #fbbc04; }
+.gb-gg { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #188038; font-weight: 500; }
+.gb-gg svg { width: 15px; height: 15px; }
+.gb-meta { font-size: 13px; color: #4d5156; }
+.gb-btns { display: flex; gap: 8px; margin-top: 10px; }
+.gb-btn { position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid #dadce0; border-radius: 999px; font-size: 13px; font-weight: 500; color: #1a73e8; white-space: nowrap; }
+.gb-btn svg { width: 15px; height: 15px; flex: none; }
+.gb-book { background: #1a73e8; border-color: #1a73e8; color: #fff; animation: gb-press 8s infinite; }
+.gb-tap { position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: rgba(26, 115, 232, .28);
+  border: 2px solid rgba(255, 255, 255, .9); box-shadow: 0 2px 8px rgba(0, 0, 0, .25); opacity: 0; animation: gb-tap 8s infinite; pointer-events: none; }
+/* the booked card: the page's own card style (white, navy hard shadow) laid over the corner of the Google panel */
+.gb-done { position: absolute; right: clamp(-8px, -.5vw, 0px); bottom: -22px; z-index: 2; display: flex; align-items: flex-start; gap: 12px; padding: 14px 18px 14px 14px; background: #fff; color: var(--navy);
+  box-shadow: 6px 6px 0 var(--ombre-3, #0b4a9e); opacity: 0; transform: translateY(14px); animation: gb-done 8s infinite; }
+.gb-done > i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #188038; color: #fff; flex: none; }
+.gb-done > i svg { width: 18px; height: 18px; }
+.gb-done div { display: flex; flex-direction: column; gap: 3px; font: 500 14px/1.3 var(--font-sans); }
+.gb-done b { font-size: 16px; font-weight: 600; }
+.gb-done span { color: var(--text-muted); }
+.gb-done em { display: inline-flex; align-items: center; gap: 5px; margin-top: 3px; font-style: normal; font-size: 13px; color: #188038; }
+.gb-done em svg { width: 13px; height: 13px; }
+@keyframes gb-tap { 0%, 14% { opacity: 0; transform: scale(1.5); } 20% { opacity: 1; transform: scale(1); } 27% { opacity: 1; transform: scale(.85); } 34%, 100% { opacity: 0; transform: scale(.85); } }
+@keyframes gb-press { 0%, 24% { transform: none; } 27% { transform: scale(.95); } 31%, 100% { transform: none; } }
+@keyframes gb-done { 0%, 34% { opacity: 0; transform: translateY(14px); } 40%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) {
+  .gb-book, .gb-tap { animation: none; }
+  .gb-done { animation: none; opacity: 1; transform: none; }
+}
+@media (max-width: 1023px) {
+  .pr-gb { padding: 0 var(--pad); }
+  .pr-gb-in { grid-template-columns: minmax(0, 1fr); row-gap: 32px; padding: 32px 22px 100px; }
+  .gb-serp { padding: 14px 0 16px 14px; }
+  .gb-search { margin-right: 14px; }
+  .gb-ad { width: 86%; padding: 12px 14px 14px; }
+  .gb-btns { gap: 6px; }
+  .gb-btn:not(.gb-book) { padding: 7px 9px; } .gb-btn:not(.gb-book) .gb-l { display: none; } /* Google's phone layout: Call and Message as icons */
+  .gb-done { right: 0; bottom: -76px; } /* under the ad, so it never covers the Book button */
+}

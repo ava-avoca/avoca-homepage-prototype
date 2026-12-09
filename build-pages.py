@@ -2016,6 +2016,48 @@ def _pr_vs(F, slug):  # AI CSR "Built for the hard calls": three columns side by
       </div>
     </section>
 """
+_G_LOGO = ('<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>'
+           '<path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>'
+           '<path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>'
+           '<path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>')
+def _pr_gband(G):
+    # Simple Scheduler: a small navy banner under the feature list about booking from Google (Avoca is a Google LSA
+    # booking partner): copy on the left, a Local Services ad mock on the right; the Book button gets tapped and a
+    # "You're booked" card pops up (CSS loop, still under reduced motion). Per Carey, Dec 9.
+    star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>'
+    gg = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#188038"/><path d="M7 12.4l3.2 3.2L17.2 8.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    ic = {"cal": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+          "call": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>',
+          "msg": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8l-4 3.5V5a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+          "srch": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+          "ok": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+    def ad(a):
+        btns = ((f'<span class="gb-btn gb-book">{ic["cal"]}Book online<i class="gb-tap" aria-hidden="true"></i></span>' if a.get("book") else "")
+                + f'<span class="gb-btn">{ic["call"]}<span class="gb-l">Call</span></span><span class="gb-btn">{ic["msg"]}<span class="gb-l">Message</span></span>')
+        return (f'<li class="gb-ad{" gb-ad-us" if a.get("book") else ""}"><b class="gb-name">{_e(a["name"])}</b>'
+                f'<span class="gb-rate">{_e(a["rating"])} <span class="gb-stars">{star * 5}</span> ({_e(a["reviews"])})</span>'
+                f'<span class="gb-gg">{gg}Google Guaranteed</span><span class="gb-meta">{_e(a["meta"])}</span><span class="gb-meta">{_e(a["hours"])}</span>'
+                f'<span class="gb-btns">{btns}</span></li>')
+    B = G["booked"]
+    return f"""    <section class="pr-gb" aria-labelledby="prGoogle">
+      <div class="pr-gb-in">
+        <div class="pr-gb-copy">
+          <p class="pr-gb-badge">{_G_LOGO}<span>{_e(G["badge"])}</span></p>
+          <h2 id="prGoogle">{_e(G["title"])}</h2>
+          <p class="pr-gb-text">{_e(G["text"])}</p>
+          <a class="pr-gb-link" href="{_e(G["link"]["href"])}">{_e(G["link"]["label"])}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4L12.5 8l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        </div>
+        <div class="pr-gb-art" role="img" aria-label="A Google Local Services ad with a Book online button. Tapping it books the job and adds it to ServiceTitan.">
+          <div class="gb-serp" aria-hidden="true">
+            <div class="gb-search">{_G_LOGO}<span>{_e(G["query"])}</span>{ic["srch"]}</div>
+            <p class="gb-spon">Sponsored</p>
+            <ul class="gb-ads">{"".join(ad(a) for a in G["ads"])}</ul>
+          </div>
+          <div class="gb-done" aria-hidden="true"><i>{ic["ok"]}</i><div><b>{_e(B[0])}</b><span>{_e(B[1])}</span><em>{ic["ok"]}{_e(B[2])}</em></div></div>
+        </div>
+      </div>
+    </section>
+"""
 def _pr_feat(F, slug):
     if F.get("vs"): return _pr_vs(F, slug)
     if F.get("demo"): return _pr_demo(F, slug)
@@ -2316,7 +2358,7 @@ def _pr_page(P):
       <div class="sg-pb-head"><h2 id="prWhy">{_e(W_["title"])}</h2>{f'<p>{_e(W_["sub"])}</p>' if W_.get("sub") else ""}</div>
       <ul class="sg-pb-grid ob-why-grid" role="list">{why}</ul>
     </section>
-{_pr_feat(P["features"], P["slug"].replace("-", ""))}    <section class="ob-stories" aria-labelledby="prStories">
+{_pr_feat(P["features"], P["slug"].replace("-", ""))}{_pr_gband(P["gband"]) if P.get("gband") else ""}    <section class="ob-stories" aria-labelledby="prStories">
       <h2 class="sg-sr" id="prStories">Customer results</h2>
       <div class="cr-stack ob-stack">
 {stories}      </div>

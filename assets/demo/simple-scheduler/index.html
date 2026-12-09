@@ -184,48 +184,6 @@
     </div>
   </div>
 
-  <!-- play 2: Google, phone -->
-  <div class="scene ss p2">
-    <div class="phone">
-      <div class="status"><span>9:41</span><span class="sig"><i></i></span></div>
-      <div class="ph-screen" data-out="2.75">
-        <div class="gsearch"><i data-icon="GoogleLogo"></i><span data-type="0.2-1.1">furnace repair near me</span></div>
-        <div class="gres" data-in="1.2">
-          <div class="n">Summit Ridge Heating &amp; Air</div>
-          <div class="r">4.9 <span class="st"><i data-icon="Star"></i><i data-icon="Star"></i><i data-icon="Star"></i><i data-icon="Star"></i><i data-icon="Star"></i></span> (318) · HVAC</div>
-          <div class="o">Open · Closes 7 PM</div>
-          <div class="acts"><div class="act bk" id="p2-book"><i data-icon="CalendarCheck"></i>Book online</div>
-            <div class="act">Call</div><div class="act">Directions</div></div>
-        </div>
-      </div>
-      <div class="ph-screen" data-in="2.9">
-        <div class="shead mshead"><div class="logo"><svg viewBox="0 0 20 20"><path d="M1.5 16.5 L7.5 6 L11 12 L13.2 9 L18.5 16.5 Z" fill="#fff"/></svg></div>
-          <div class="bn">Summit Ridge Heating &amp; Air</div></div>
-        <div class="pane mpane" data-out="4.1">
-          <div class="stt">What do you need?</div>
-          <div class="tiles">
-            <div class="tile pick" id="p2-heat" data-mix="3.55"><i data-icon="Fire"></i>Heating</div>
-            <div class="tile"><i data-icon="Snowflake"></i>Cooling</div>
-            <div class="tile"><i data-icon="Drop"></i>Plumbing</div>
-            <div class="tile"><i data-icon="Wrench"></i>Tune-up</div>
-          </div>
-        </div>
-        <div class="pane mpane" data-in="4.25" data-out="5.55">
-          <div class="stt">Pick an arrival window</div>
-          <div class="day1">Friday, Dec 11</div>
-          <div class="wins"><div class="win">8–10 AM</div><div class="win pick" id="p2-win" data-mix="5.0">10 AM–12 PM</div><div class="win">2–4 PM</div></div>
-        </div>
-        <div class="done" data-in="5.7">
-          <div class="gk"><i data-icon="Check"></i></div>
-          <div class="h">You're booked</div>
-          <div class="s">Fri, Dec 11 · 10 AM–12 PM</div>
-          <div class="crm"><i data-icon="Check"></i>Added to ServiceTitan</div>
-        </div>
-      </div>
-      <div class="tapx" id="p2-tap"><i class="dot"></i><i class="ring"></i></div>
-    </div>
-  </div>
-
   <!-- play 3: drop-off recovery, phone -->
   <div class="scene ss p3">
     <div class="phone">
@@ -299,22 +257,19 @@
   const ARROW = {
     0: { keys: [[0, [590, 450]], [0.25, [590, 450]], [1.0, 'p1-heat'], [1.6, 'p1-heat'], [3.95, 'p1-cont'], [4.45, 'p1-cont'], [5.45, 'p1-win'], [6.0, 'p1-win'], [7.0, [590, 450]]],
          taps: [1.1, 4.25, 5.6], show: [0, 6.3] },
-    3: { keys: [[0, [590, 450]], [0.3, [590, 450]], [1.2, 'p4-navy'], [1.8, 'p4-navy'], [2.85, 'p4-up'], [3.3, 'p4-up'], [4.5, 'p4-save'], [5.1, 'p4-save'], [6.2, [590, 450]]],
+    2: { keys: [[0, [590, 450]], [0.3, [590, 450]], [1.2, 'p4-navy'], [1.8, 'p4-navy'], [2.85, 'p4-up'], [3.3, 'p4-up'], [4.5, 'p4-save'], [5.1, 'p4-save'], [6.2, [590, 450]]],
          taps: [1.45, 3.05, 4.75], show: [0, 7] },
   };
-  const TAP = { 1: [[2.35, 'p2-book'], [3.5, 'p2-heat'], [4.95, 'p2-win']] };
+  const TAP = {}; // phone taps by play index (the Google play that used them moved to its own banner on the page)
   const cache = {};
   function pt(scene, card, k) { if (Array.isArray(k)) return k; const key = k; if (!cache[key]) cache[key] = centre(scene.querySelector('#' + k), card); return cache[key]; }
   window.MODULE = {
-    heading: 'Four ways to book online',
+    heading: 'Online booking that fills your calendar',
     sub: 'Every booking lands in your CRM, on a window your team can take.',
     plays: [
       { title: 'Booked from your website in a minute', desc: 'Pick a service, add a number and ZIP, choose an open window.', dur: 8,
         chain: [{ icon: 'Wrench', label: 'Service', at: 0.3 }, { link: 'solid' }, { icon: 'User', label: 'Details', at: 2.55 }, { link: 'solid' },
                 { icon: 'Clock', label: 'Window', at: 4.85 }, { link: 'solid' }, { icon: 'Check', label: 'Booked', at: 6.35 }] },
-      { title: 'Booked straight from Google', desc: 'Customers tap Book online on Google Search, your Business Profile or your LSA ad.', dur: 8,
-        chain: [{ icon: 'GoogleLogo', label: 'Google', at: 0.3 }, { link: 'dashed', label: 'Book online' },
-                { icon: 'CalendarCheck', label: 'Scheduler', at: 2.9 }, { link: 'solid' }, { icon: 'Check', label: 'Booked', at: 5.7 }] },
       { title: 'Half-finished bookings still get booked', desc: 'Someone leaves mid-booking. A text a few minutes later helps them finish.', dur: 8,
         chain: [{ icon: 'ArrowBendUpLeft', label: 'Left', at: 0.9 }, { link: 'dashed', label: '4 min' },
                 { icon: 'ChatCircleDots', label: 'Text', at: 2.7 }, { link: 'solid' }, { icon: 'Check', label: 'Booked', at: 5.3 }] },
