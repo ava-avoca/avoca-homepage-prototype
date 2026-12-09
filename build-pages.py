@@ -1987,7 +1987,7 @@ def _pr_demo(F, slug):
       </article>
     </section>
 """
-def _pr_vs(F, slug):  # AI CSR "Built for the hard calls" / Web Chat "A chatbot that actually books the job": three columns side by side (what the customer asks, what the average AI CSR or chatbot answers, what Avoca answers), then how it ends; pr-vs.js plays it row by row
+def _pr_vs(F, slug):  # AI CSR "Built for the hard calls" / Web Chat "A chatbot that actually books the job": three columns side by side (what the customer asks, what the average AI CSR or chatbot answers, what Avoca answers), then how it ends; shown finished, all rows at once (Carey: "too animated", Dec 9); "play": true in the vs data brings back pr-vs.js row by row
     VS = F["vs"]
     n = len(VS["rows"])
     ok = '<svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
@@ -2394,7 +2394,7 @@ def _pr_page(P):
       <div class="ob-film-frame" role="img" aria-label="{_e(F["label"])}"><video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"]["poster"]}" autoplay muted loop playsinline aria-hidden="true"></video><iframe class="ob-film-anim" data-src="{F["anim"]}"{f' data-ext="{F["ext"]}"' if F.get("ext") else ""} title="{_e(F["label"])}" aria-hidden="true" tabindex="-1"></iframe></div>
     </section>
 """
-    pvjs = ('  <script src="pr-voices.js?v={V}"></script>\n' if P.get("voices") else "") + ('  <script src="pr-vs.js?v={V}"></script>\n' if P.get("features", {}).get("vs") else "") + ('  <script src="pr-track.js?v={V}"></script>\n' if P.get("track") else "")
+    pvjs = ('  <script src="pr-voices.js?v={V}"></script>\n' if P.get("voices") else "") + ('  <script src="pr-vs.js?v={V}"></script>\n' if P.get("features", {}).get("vs", {}).get("play") else "") + ('  <script src="pr-track.js?v={V}"></script>\n' if P.get("track") else "")
     return hd.replace("{TITLE}", f'{_e(P["seo_title"])} | Avoca') + "\n" + tp + f"""
   <main class="cr-page sg-page ob-page pr-page">
     <section class="ob-hero" aria-labelledby="prTitle">

@@ -769,8 +769,8 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
 @media (prefers-reduced-motion: reduce) { .pv-card, .pv-play { transition: none; } }
 /* AI CSR "Built for the hard calls": three columns side by side, what Dana asks | what the average AI CSR answers | what
    Avoca answers, then "How the call ends" (build-pages.py _pr_vs, pr-vs.js). Cells sit on --r rows; the two answer columns are
-   tinted panels (.vs-bg) behind them. Drawn finished by default; pr-vs.js adds .vs-anim and plays it row by row (Dana's line
-   comes in, both answers ring, then the cross and the check land). Phones: Dana's line on its own row, both answers under it. */
+   tinted panels (.vs-bg) behind them. Drawn finished (every row already there; Carey, Dec 9: "too animated"). With "play": true in the vs data,
+   pr-vs.js adds .vs-anim and plays it row by row (Dana's line comes in, both answers ring, then the cross and the check land). Phones: Dana's line on its own row, both answers under it. */
 .vs { --vs-pad: clamp(18px, 1.8vw, 30px); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(14px, 1.6vw, 28px); margin-top: clamp(32px, 3.4vw, 56px); }
 .vs > * { grid-row: var(--r); margin: 0; position: relative; }
 .vs-c1 { grid-column: 1; } .vs-c2 { grid-column: 2; } .vs-c3 { grid-column: 3; }

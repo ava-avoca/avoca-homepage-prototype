@@ -1,6 +1,8 @@
 /* AI CSR "Built for the hard calls" (and Web Chat's chatbot comparison): what Dana asks | what the average AI CSR answers | what Avoca answers, played row by row.
    Dana's line comes in with both answers ringing, then the cross and the check land; after the last row, "How the call ends"
-   shows. Holds, then plays again while on screen. */
+   shows. Holds, then plays again while on screen.
+   Off for now: the pages show every row already there (Carey, Dec 9: "too animated"). build-pages.py only loads this
+   script when the vs data has "play": true. */
 (() => {
   const vs = document.querySelector("[data-vs]");
   if (!vs) return;
