@@ -5,14 +5,14 @@
       "slug": "inbound",
       "live": "https://www.avoca.ai/inbound",
       "seo_title": "AI CSR",
-      "meta": "The most humanlike AI CSR. Avoca answers every call 24/7 and books the job in your CRM.",
+      "meta": "The most experienced AI CSR in the trades. Avoca picks up day or night and books the job in your CRM.",
       "hero": {
         "eyebrow": "AI CSR",
         "title": [
-          "Every call answered.",
-          "Every job booked."
+          "The most experienced",
+          "AI CSR in the trades."
         ],
-        "sub": "The most humanlike AI CSR, answering and booking 24/7.",
+        "sub": "Trained on the trades. Books straight into your CRM, day or night.",
         "cta": {
           "label": "Book a Demo",
           "href": "#talk"
@@ -25,6 +25,47 @@
       "film": {
         "label": "Product animation: a 2 AM call answered and booked",
         "anim": "assets/inbound/hero/anim.html"
+      },
+      "voices": {
+        "label": "Hear our V3 voices on three real problems",
+        "items": [
+          {
+            "key": "erin",
+            "name": "Erin",
+            "problem": "Burst pipe at 2 AM",
+            "note": "Calms the caller and pages the on-call plumber.",
+            "src": "assets/inbound/voices/erin.mp3",
+            "colors": [
+              "#0b8fcc",
+              "#5b7fa6",
+              "#dbe9f5"
+            ]
+          },
+          {
+            "key": "alex",
+            "name": "Alex",
+            "problem": "The tech never showed",
+            "note": "Owns the miss and rebooks the same day.",
+            "src": "assets/inbound/voices/alex.mp3",
+            "colors": [
+              "#0d204f",
+              "#3b4fd8",
+              "#9fb3ff"
+            ]
+          },
+          {
+            "key": "tucker",
+            "name": "Tucker",
+            "problem": "A member calls in",
+            "note": "Knows Dana by name and books her tune-up.",
+            "src": "assets/inbound/voices/tucker.mp3",
+            "colors": [
+              "#f35920",
+              "#f59e0b",
+              "#ffe1b8"
+            ]
+          }
+        ]
       },
       "why": {
         "title": "Why it works",
@@ -44,8 +85,8 @@
         ]
       },
       "features": {
-        "title": "Every call answered, every job booked",
-        "sub": "Avoca picks up day or night, books the job and hands off with the full story.",
+        "title": "Built for the hard calls",
+        "sub": "Emergencies, members and handoffs, handled at any hour.",
         "demo": "inbound",
         "items": [
           {

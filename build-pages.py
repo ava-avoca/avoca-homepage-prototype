@@ -2229,6 +2229,24 @@ _HX_ART = {
               hx_fan([("chartBar", "Closed revenue"), ("check", "Paid jobs"), ("user", "Customers")], "From ServiceTitan"),
               hx_ask("Where should I spend next?", [("Google", .65), ("LSA", 1), ("Angi", .25), ("Organic", .85)], "ROAS BY CHANNEL")],
 }
+def _pr_voices(P):  # AI CSR hero: three V3 voices on three real problems, click to listen (pr-voices.js plays them, captions from the cue file)
+    VO = P["voices"]
+    def card(v):
+        c = _j.load(open(v["src"].replace(".mp3", ".json")))
+        bars = "".join("<i></i>" for _ in range(5))
+        return (f'<li><button type="button" class="pv-card" aria-pressed="false" data-src="{v["src"]}" data-name="{_e(v["name"])}" data-dur="{c["dur"]}" '
+                f'data-cues="{_e(_j.dumps(c["cues"]))}" style="--c1:{v["colors"][0]};--c2:{v["colors"][1]};--c3:{v["colors"][2]}">'
+                f'<span class="pv-top"><span class="pv-tile" aria-hidden="true">{bars}</span><span class="pv-who"><span class="pv-name">{_e(v["name"])}</span><span class="pv-tag">V3 voice</span></span>'
+                f'<span class="pv-play" aria-hidden="true"><svg class="pv-i-play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="pv-i-pause" viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></span></span>'
+                f'<span class="pv-problem">{_e(v["problem"])}</span><span class="pv-cap">{_e(v["note"])}</span>'
+                f'<span class="pv-foot"><span class="pv-bar" aria-hidden="true"><i></i></span><span class="pv-time">0:{round(c["dur"]):02d}</span></span>'
+                f'<span class="sg-sr"> Play a {round(c["dur"])} second call</span></button></li>')
+    return f"""    <section class="ob-film pv-film" aria-labelledby="pvTitle">
+      <div class="ob-film-frame pv-frame"><video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"]["poster"]}" autoplay muted loop playsinline aria-hidden="true"></video>
+        <div class="pv-in"><h2 class="pv-title" id="pvTitle">{_e(VO["label"])}</h2><ul class="pv-row" role="list">{"".join(card(v) for v in VO["items"])}</ul></div>
+      </div>
+    </section>
+"""
 def _pr_page(P):
     H, W_, F = P["hero"], P["why"], P["film"]
     art = _HX_ART.get(P["slug"], [])
@@ -2248,6 +2266,11 @@ def _pr_page(P):
       </div>
     </section>
 """ if P.get("faq") else "")
+    film = _pr_voices(P) if P.get("voices") else f"""    <section class="ob-film" aria-label="{_e(F["label"])}">
+      <div class="ob-film-frame" role="img" aria-label="{_e(F["label"])}"><video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"]["poster"]}" autoplay muted loop playsinline aria-hidden="true"></video><iframe class="ob-film-anim" data-src="{F["anim"]}"{f' data-ext="{F["ext"]}"' if F.get("ext") else ""} title="{_e(F["label"])}" aria-hidden="true" tabindex="-1"></iframe></div>
+    </section>
+"""
+    pvjs = '  <script src="pr-voices.js?v={V}"></script>\n' if P.get("voices") else ""
     return hd.replace("{TITLE}", f'{_e(P["seo_title"])} | Avoca') + "\n" + tp + f"""
   <main class="cr-page sg-page ob-page pr-page">
     <section class="ob-hero" aria-labelledby="prTitle">
@@ -2257,10 +2280,7 @@ def _pr_page(P):
         <div class="ob-hero-side"><p>{_e(H["sub"])}</p><div class="sg-ctas">{ctas}</div></div>
       </div>
     </section>
-    <section class="ob-film" aria-label="{_e(F["label"])}">
-      <div class="ob-film-frame" role="img" aria-label="{_e(F["label"])}"><video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"]["poster"]}" autoplay muted loop playsinline aria-hidden="true"></video><iframe class="ob-film-anim" data-src="{F["anim"]}"{f' data-ext="{F["ext"]}"' if F.get("ext") else ""} title="{_e(F["label"])}" aria-hidden="true" tabindex="-1"></iframe></div>
-    </section>
-    <section class="cr-backers sg-logos ob-logos" aria-labelledby="prLogos">
+{film}    <section class="cr-backers sg-logos ob-logos" aria-labelledby="prLogos">
       <div class="cr-backers-in">
         <h2 id="prLogos" class="sg-sr">Who runs on Avoca</h2>
         <div class="ob-marq"><ul class="ob-marq-row">{_ob_logos}</ul><ul class="ob-marq-row" aria-hidden="true">{_ob_logos.replace(' alt="', ' alt="" data-alt="')}</ul></div>
@@ -2284,7 +2304,7 @@ def _pr_page(P):
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="outbound.js?v={{V}}"></script>
-  <script src="cta-form.js?v=2"></script>
+{pvjs}  <script src="cta-form.js?v=2"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>

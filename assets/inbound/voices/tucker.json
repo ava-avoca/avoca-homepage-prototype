@@ -1,0 +1,30 @@
+{
+ "dur": 16.68,
+ "cues": [
+  {
+   "who": "a",
+   "t": 0.0,
+   "text": "Hi Dana! This is Tucker at Summit Heating and Air. Are you calling about your fall tune-up?"
+  },
+  {
+   "who": "c",
+   "t": 4.18,
+   "text": "I am! How'd you know?"
+  },
+  {
+   "who": "a",
+   "t": 5.94,
+   "text": "You're a Comfort Club member, so it's already included. I can get you in Thursday morning, or Friday afternoon. Which is better?"
+  },
+  {
+   "who": "c",
+   "t": 11.71,
+   "text": "Thursday morning, please."
+  },
+  {
+   "who": "a",
+   "t": 13.03,
+   "text": "You're all set for Thursday, eight to ten. I'll text you a reminder the day before."
+  }
+ ]
+}
