@@ -782,7 +782,7 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
 .vs-logo { display: flex; align-items: center; gap: 8px; color: var(--navy); }
 .vs-logo svg { display: block; height: 20px; width: auto; overflow: visible; }
 .vs-logo svg + svg { height: 15px; }
-.vs-ask, .vs-ans { display: flex; align-items: center; gap: 12px; min-height: 76px; padding-block: 12px; border-top: 1px solid rgba(13, 32, 79, .12); transition: opacity .35s, transform .35s; }
+.vs-ask, .vs-ans { display: flex; align-items: center; gap: 12px; min-height: 76px; padding-block: 12px; border-top: 1px solid rgba(13, 32, 79, .12); transition: opacity .25s, transform .25s; }
 .vs-ask span { padding: 10px 16px; border-radius: 18px 18px 18px 4px; background: var(--navy); color: #fff; font: 500 1.0625rem/1.3 var(--sans); }
 .vs-ans { font: 500 1rem/1.3 var(--sans); }
 .vs-ans > span { transition: opacity .3s; }
@@ -792,7 +792,7 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
 .vs-ic svg { width: 14px; height: 14px; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
 .vs-c2 .vs-ic { background: rgba(13, 32, 79, .14); color: rgba(13, 32, 79, .6); }
 .vs-c3 .vs-ic { background: var(--blue); color: #fff; }
-.vs-end { display: flex; align-items: center; min-height: 72px; padding-block: 16px var(--vs-pad); border-top: 2px solid rgba(13, 32, 79, .18); transition: opacity .45s, transform .45s; }
+.vs-end { display: flex; align-items: center; min-height: 72px; padding-block: 16px var(--vs-pad); border-top: 2px solid rgba(13, 32, 79, .18); transition: opacity .3s, transform .3s; }
 .vs-end-l { font: 600 .8125rem/1.2 var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--navy); opacity: .7; }
 .vs-end-t { font: 400 clamp(1.375rem, 2vw, 1.875rem)/1.1 var(--display); text-transform: uppercase; letter-spacing: .01em; }
 .vs-end-t.vs-c2 { color: color-mix(in srgb, var(--navy) 62%, transparent); }
@@ -800,7 +800,7 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
 .vs-anim [data-r]:not(.is-in) { opacity: 0; transform: translateY(8px); }
 .vs-anim .vs-ans:not(.is-done) { color: inherit; }
 .vs-anim .vs-ans:not(.is-done) > span { opacity: 0; }
-.vs-anim .vs-ans:not(.is-done) .vs-ic { background: rgba(13, 32, 79, .08); color: transparent; animation: vsRing .9s ease-in-out infinite; }
+.vs-anim .vs-ans:not(.is-done) .vs-ic { background: rgba(13, 32, 79, .08); color: transparent; animation: vsRing .6s ease-in-out infinite; }
 .vs-anim .vs-ans:not(.is-done) .vs-ic svg { transform: scale(.4); }
 .vs-anim .vs-end:not(.is-done) { opacity: 0; transform: translateY(8px); }
 @keyframes vsRing { 50% { background: rgba(0, 114, 206, .22); } }
@@ -811,7 +811,7 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
 .vs-slot svg { width: 12px; height: 12px; display: none; }
 .vs-slot.is-pick { background: var(--blue); color: #fff; }
 .vs-slot.is-pick svg { display: block; }
-.vs-anim .vs-ans.is-done .vs-slot.is-pick { transition-delay: .9s; }
+.vs-anim .vs-ans.is-done .vs-slot.is-pick { transition-delay: .5s; }
 .vs-anim .vs-ans:not(.is-done) .vs-slot.is-pick { background: #fff; color: var(--blue); }
 .vs-anim .vs-ans:not(.is-done) .vs-slot.is-pick svg { display: none; }
 @media (max-width: 767px) {

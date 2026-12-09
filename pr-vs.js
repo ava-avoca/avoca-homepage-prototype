@@ -16,12 +16,12 @@
     timers.forEach(clearTimeout); timers = [];
     cells.forEach((c) => c.classList.remove("is-in", "is-done")); ends.forEach((e) => e.classList.remove("is-done"));
     for (let i = 0; i < n; i++) {
-      at(400 + i * 2000, () => row(i).forEach((c) => c.classList.add("is-in")));
-      at(1400 + i * 2000, () => row(i).forEach((c) => c.classList.add("is-done")));
+      at(250 + i * 1200, () => row(i).forEach((c) => c.classList.add("is-in")));
+      at(850 + i * 1200, () => row(i).forEach((c) => c.classList.add("is-done")));
     }
-    const hold = vs.querySelector(".vs-slots") ? 1100 : 0;  // Web Chat: let the slot get picked before the ending shows
-    at(600 + n * 2000 + hold, () => ends.forEach((e) => e.classList.add("is-done")));
-    at(600 + n * 2000 + hold + 5000, () => on && play());
+    const hold = vs.querySelector(".vs-slots") ? 700 : 0;  // Web Chat: let the slot get picked before the ending shows
+    at(350 + n * 1200 + hold, () => ends.forEach((e) => e.classList.add("is-done")));
+    at(350 + n * 1200 + hold + 4000, () => on && play());
   };
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting && !on) { on = true; play(); }
