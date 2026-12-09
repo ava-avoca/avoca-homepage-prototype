@@ -899,3 +899,10 @@ html, body { margin: 0; background: color-mix(in srgb, #0f3a6e 22%, #000); }
 }
 
 
+
+/* Standalone "Book Demo" button (no email form around it): same glass, a
+ * step larger so it reads as the page's one action. */
+.as-hero__cta--lg {
+  padding: var(--space-sm) var(--space-xl);
+  font-size: var(--font-size-base);
+}
