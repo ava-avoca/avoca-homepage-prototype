@@ -2229,21 +2229,19 @@ _HX_ART = {
               hx_fan([("chartBar", "Closed revenue"), ("check", "Paid jobs"), ("user", "Customers")], "From ServiceTitan"),
               hx_ask("Where should I spend next?", [("Google", .65), ("LSA", 1), ("Angi", .25), ("Organic", .85)], "ROAS BY CHANNEL")],
 }
-def _pr_voices(P):  # AI CSR hero: three V3 voices on three real problems, click to listen (pr-voices.js plays them, captions from the cue file)
+def _pr_voices(P):  # AI CSR hero: three V3 voices on three real problems, just click to listen (pr-voices.js plays them; no captions or explainer text, per Carey)
     VO = P["voices"]
     def card(v):
         c = _j.load(open(v["src"].replace(".mp3", ".json")))
-        bars = "".join("<i></i>" for _ in range(5))
-        return (f'<li><button type="button" class="pv-card" aria-pressed="false" data-src="{v["src"]}" data-name="{_e(v["name"])}" data-dur="{c["dur"]}" '
-                f'data-cues="{_e(_j.dumps(c["cues"]))}" style="--c1:{v["colors"][0]};--c2:{v["colors"][1]};--c3:{v["colors"][2]}">'
-                f'<span class="pv-top"><span class="pv-tile" aria-hidden="true">{bars}</span><span class="pv-who"><span class="pv-name">{_e(v["name"])}</span><span class="pv-tag">V3 voice</span></span>'
+        return (f'<li><button type="button" class="pv-card" aria-pressed="false" data-src="{v["src"]}" data-dur="{c["dur"]}">'
+                f'<span class="pv-top"><span class="pv-name">{_e(v["name"])}</span>'
                 f'<span class="pv-play" aria-hidden="true"><svg class="pv-i-play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="pv-i-pause" viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></span></span>'
-                f'<span class="pv-problem">{_e(v["problem"])}</span><span class="pv-cap">{_e(v["note"])}</span>'
+                f'<span class="pv-problem">{_e(v["problem"])}</span>'
                 f'<span class="pv-foot"><span class="pv-bar" aria-hidden="true"><i></i></span><span class="pv-time">0:{round(c["dur"]):02d}</span></span>'
                 f'<span class="sg-sr"> Play a {round(c["dur"])} second call</span></button></li>')
     return f"""    <section class="ob-film pv-film" aria-labelledby="pvTitle">
       <div class="ob-film-frame pv-frame"><video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"]["poster"]}" autoplay muted loop playsinline aria-hidden="true"></video>
-        <div class="pv-in"><h2 class="pv-title" id="pvTitle">{_e(VO["label"])}</h2><ul class="pv-row" role="list">{"".join(card(v) for v in VO["items"])}</ul></div>
+        <div class="pv-in"><h2 class="sg-sr" id="pvTitle">{_e(VO["label"])}</h2><ul class="pv-row" role="list">{"".join(card(v) for v in VO["items"])}</ul></div>
       </div>
     </section>
 """
