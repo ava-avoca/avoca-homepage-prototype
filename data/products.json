@@ -400,8 +400,8 @@
         ]
       },
       "stories": [
-        "gbi-pools-outbound",
-        "sila-services"
+        "gbi-pools-stl",
+        "brody-pennell-stl"
       ],
       "close": {
         "title": "Be first to every lead",
@@ -836,6 +836,23 @@
       "stat": "~70% → 90%",
       "stat_label": "booking rate after moving four platforms onto Avoca",
       "headline": "Four platforms, now one"
+    },
+    "gbi-pools-stl": {
+      "case": "gbi-pools-outbound",
+      "name": "GBI Pools",
+      "headline": "Web leads answered in minutes",
+      "stat": "24 hrs \u2192 <5 min",
+      "stat_label": "lead response time",
+      "by": "Jordan Battram",
+      "role": "Vice President and Director of Operations, GBI Pools",
+      "quote": "With the introduction of Avoca, our 24-hour goal becomes less than 5 minutes."
+    },
+    "brody-pennell-stl": {
+      "case": "brody-pennell-platform-consolidation",
+      "name": "Brody Pennell",
+      "headline": "Social leads reached in a minute",
+      "stat": "~15% \u2192 25%",
+      "stat_label": "Facebook and Meta lead conversion"
     },
     "gbi-pools-outbound": {
       "name": "GBI Pools",
