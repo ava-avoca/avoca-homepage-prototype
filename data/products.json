@@ -414,12 +414,11 @@
       "seo_title": "Google LSA",
       "meta": "Avoca answers every Call, Message and Book tap on your Google Local Services ad and books the job into your CRM.",
       "hero": {
-        "eyebrow": "Google LSA",
         "title": [
-          "Whatever they tap on your ad,",
-          "Avoca books the job."
+          "Convert every",
+          "Google LSA lead."
         ],
-        "sub": "Your Google Local Services ad has three buttons. Avoca answers all three, day or night, and every job lands in your CRM.",
+        "sub": "Avoca answers every tap on your ad, day or night, and books the job.",
         "cta": {
           "label": "Book a Demo",
           "href": "#talk"
