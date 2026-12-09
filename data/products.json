@@ -141,7 +141,7 @@
           "Your website",
           "books the job."
         ],
-        "sub": "Online booking on your site, live in minutes.",
+        "sub": "The highest-converting web scheduler built around how your customers want to book.",
         "cta": {
           "label": "Book a Demo",
           "href": "#talk"
@@ -161,15 +161,15 @@
         "items": [
           {
             "title": "Simple to book",
-            "text": "A few taps. No account."
+            "text": "Customers book in a few taps without having to make an account."
           },
           {
             "title": "Synced with ServiceTitan",
-            "text": "Only times your board can take."
+            "text": "It only offers the times your ServiceTitan board can actually take."
           },
           {
             "title": "Live in minutes",
-            "text": "Your logo and services. No code."
+            "text": "Add your logo and services and it's ready to put on your website."
           }
         ]
       },
@@ -180,104 +180,23 @@
         "items": [
           {
             "title": "Booked from your website in a minute",
-            "text": "Pick a service, add a number and ZIP, choose an open window.",
-            "dur": 8,
-            "steps": [
-              [
-                "Wrench",
-                "Service",
-                0.3
-              ],
-              [
-                "User",
-                "Details",
-                2.55
-              ],
-              [
-                "Clock",
-                "Window",
-                4.85
-              ],
-              [
-                "Check",
-                "Booked",
-                6.35
-              ]
-            ]
+            "text": "Customers pick a service, enter their phone number and ZIP, and choose an open window.",
+            "dur": 8
           },
           {
             "title": "Booked straight from Google",
             "text": "Customers tap Book online on Google Search, your Business Profile or your LSA ad.",
-            "dur": 8,
-            "steps": [
-              [
-                "GoogleLogo",
-                "Google",
-                0.3
-              ],
-              [
-                "gap",
-                "Book online"
-              ],
-              [
-                "CalendarCheck",
-                "Scheduler",
-                2.9
-              ],
-              [
-                "Check",
-                "Booked",
-                5.7
-              ]
-            ]
+            "dur": 8
           },
           {
             "title": "Half-finished bookings still get booked",
-            "text": "Someone leaves mid-booking. A text a few minutes later helps them finish.",
-            "dur": 8,
-            "steps": [
-              [
-                "ArrowBendUpLeft",
-                "Left",
-                0.9
-              ],
-              [
-                "gap",
-                "4 min"
-              ],
-              [
-                "ChatCircleDots",
-                "Text",
-                2.7
-              ],
-              [
-                "Check",
-                "Booked",
-                5.3
-              ]
-            ]
+            "text": "If someone leaves mid-booking, a text a few minutes later helps them finish.",
+            "dur": 8
           },
           {
             "title": "Looks like part of your website",
-            "text": "Set your color and logo. The live preview updates as you go.",
-            "dur": 7,
-            "steps": [
-              [
-                "Palette",
-                "Color",
-                0.4
-              ],
-              [
-                "ImagePlaceholder",
-                "Logo",
-                3.05
-              ],
-              [
-                "CheckCircle",
-                "Saved",
-                4.9
-              ]
-            ]
+            "text": "Set your color and logo and watch the live preview update as you go.",
+            "dur": 7
           }
         ]
       },

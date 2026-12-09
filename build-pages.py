@@ -1960,7 +1960,7 @@ def _pr_demo(F, slug):
     # animated panel plays in the stage (?stage mode) and follows the list by postMessage
     def steps(f):
         o, k = [], 0
-        for st in f["steps"]:
+        for st in f.get("steps", []):
             if st[0] == "gap": o.append(f'<li class="obp-gap" data-s="{k}"><span>{_e(st[1])}</span></li>')
             else: o.append(f'<li data-s="{k}"><i>{_demo_ic(st[0])}</i><span>{_e(st[1])}</span></li>'); k += 1
         return "".join(o)
@@ -1968,8 +1968,7 @@ def _pr_demo(F, slug):
             <button type="button" class="obp-tab" aria-controls="{slug}Stage"><h3>{_e(f["title"])}</h3></button>
             <div class="obp-more"><div>
               <p class="obp-text">{_e(f["text"])}</p>
-              <ol class="obp-steps obp-row obp-steps-f" role="list" aria-label="Steps">{steps(f)}</ol>
-            </div></div>
+{('              <ol class="obp-steps obp-row obp-steps-f" role="list" aria-label="Steps">' + steps(f) + '</ol>' + chr(10)) if f.get("steps") else ""}            </div></div>
             <i class="obp-prog" aria-hidden="true"></i>
           </li>
 """ for n, f in enumerate(F["items"]))
