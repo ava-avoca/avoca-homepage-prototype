@@ -287,98 +287,22 @@
           {
             "title": "Answer pricing questions on the spot",
             "text": "Prices, hours and service area, answered from your own Q&A, day or night.",
-            "dur": 6.5,
-            "steps": [
-              [
-                "ChatCircleDots",
-                "Question",
-                0.5
-              ],
-              [
-                "gap",
-                "from your Q&A"
-              ],
-              [
-                "Check",
-                "Answered",
-                1.6
-              ]
-            ]
+            "dur": 6.5
           },
           {
             "title": "Book the visit inside the chat",
             "text": "It offers real openings from your schedule and books the job into your CRM.",
-            "dur": 7.5,
-            "steps": [
-              [
-                "ChatCircleDots",
-                "Request",
-                0.4
-              ],
-              [
-                "CalendarBlank",
-                "Openings",
-                1.4
-              ],
-              [
-                "CalendarCheck",
-                "Booked",
-                4.4
-              ]
-            ]
+            "dur": 7.5
           },
           {
             "title": "Win back visitors who left",
             "text": "Details come first. If they leave before booking, Avoca can text them.",
-            "dur": 9.6,
-            "steps": [
-              [
-                "IdentificationCard",
-                "Details",
-                0.4
-              ],
-              [
-                "ChatCircleDots",
-                "Chat",
-                2.1
-              ],
-              [
-                "gap",
-                "Left"
-              ],
-              [
-                "ChatTeardropDots",
-                "Text",
-                5.1
-              ],
-              [
-                "Check",
-                "Booked",
-                7.3
-              ]
-            ]
+            "dur": 9.6
           },
           {
             "title": "Get urgent chats to your team",
             "text": "You set what counts as urgent. Your team gets an alert with the whole chat.",
-            "dur": 7.2,
-            "steps": [
-              [
-                "ChatCircleDots",
-                "Chat",
-                0.4
-              ],
-              [
-                "Warning",
-                "Urgent",
-                1.4
-              ],
-              [
-                "Bell",
-                "Team alerted",
-                2.9
-              ]
-            ]
+            "dur": 7.2
           }
         ]
       },
@@ -441,108 +365,22 @@
           {
             "title": "Book marketplace leads by text",
             "text": "Angi leads get a text with open dates in about a minute, and book by reply.",
-            "dur": 6.6,
-            "steps": [
-              [
-                "Storefront",
-                "Angi lead",
-                0.2
-              ],
-              [
-                "ChatCircleDots",
-                "Text",
-                1.1
-              ],
-              [
-                "gap",
-                "Reply"
-              ],
-              [
-                "Check",
-                "Booked",
-                3.85
-              ]
-            ]
+            "dur": 6.6
           },
           {
             "title": "Call web leads while they're still looking",
             "text": "A text with open dates, then an AI call straight away. Booked on the call.",
-            "dur": 7.2,
-            "steps": [
-              [
-                "Globe",
-                "Web form",
-                0.2
-              ],
-              [
-                "ChatCircleDots",
-                "Text",
-                1.1
-              ],
-              [
-                "Phone",
-                "AI call",
-                2.25
-              ],
-              [
-                "Check",
-                "Booked",
-                4.95
-              ]
-            ]
+            "dur": 7.2
           },
           {
             "title": "Keep after leads who don't answer",
             "text": "No answer? Avoca follows up on your cadence and stops once they reply or book.",
-            "dur": 7.8,
-            "steps": [
-              [
-                "ChatCircleDots",
-                "Text + call",
-                1.1
-              ],
-              [
-                "gap",
-                "No answer"
-              ],
-              [
-                "ArrowsClockwise",
-                "Follow-ups",
-                2.8
-              ],
-              [
-                "Check",
-                "Booked",
-                5.85
-              ]
-            ]
+            "dur": 7.8
           },
           {
             "title": "Book leads from your own systems",
             "text": "Post leads by API or webhook. Avoca books them and writes the job to your CRM.",
-            "dur": 7,
-            "steps": [
-              [
-                "Code",
-                "API lead",
-                0.6
-              ],
-              [
-                "ChatCircleDots",
-                "Text + call",
-                1.75
-              ],
-              [
-                "CalendarCheck",
-                "Booked",
-                3.6
-              ],
-              [
-                "ArrowSquareOut",
-                "In your CRM",
-                4.4
-              ]
-            ]
+            "dur": 7
           }
         ]
       },
@@ -605,98 +443,22 @@
           {
             "title": "Answer every message in seconds",
             "text": "Avoca replies inside Google's LSA messaging, day or night, and books the job in the thread.",
-            "dur": 7,
-            "steps": [
-              [
-                "ChatCircleDots",
-                "Message",
-                0.2
-              ],
-              [
-                "gap",
-                "12 sec"
-              ],
-              [
-                "ChatTeardropDots",
-                "Reply",
-                1.2
-              ],
-              [
-                "CalendarCheck",
-                "Booked",
-                4
-              ]
-            ]
+            "dur": 7
           },
           {
             "title": "Turn the Book button into jobs",
             "text": "Avoca is a Google-approved Booking Partner. Book on your ad opens your real schedule.",
-            "dur": 7,
-            "steps": [
-              [
-                "CalendarDots",
-                "Book button",
-                0.8
-              ],
-              [
-                "Clock",
-                "Pick a time",
-                2.6
-              ],
-              [
-                "CalendarCheck",
-                "Booked",
-                4.2
-              ]
-            ]
+            "dur": 7
           },
           {
             "title": "Land every job in your CRM",
             "text": "Name, address, service and the Google LSA campaign. Dispatch has everything.",
-            "dur": 7,
-            "steps": [
-              [
-                "IdentificationCard",
-                "Job details",
-                0.6
-              ],
-              [
-                "Tag",
-                "LSA campaign",
-                2.9
-              ],
-              [
-                "CheckCircle",
-                "In your CRM",
-                4
-              ]
-            ]
+            "dur": 7
           },
           {
             "title": "Flag bad leads for a credit",
             "text": "Rate spam or out-of-area leads to Google from Avoca and request the credit.",
-            "dur": 7,
-            "steps": [
-              [
-                "Warning",
-                "Bad lead",
-                0.3
-              ],
-              [
-                "Star",
-                "Rated",
-                2
-              ],
-              [
-                "gap",
-                "Sent to Google"
-              ],
-              [
-                "CurrencyDollar",
-                "Credit requested",
-                4.3
-              ]
-            ]
+            "dur": 7
           }
         ]
       },
@@ -836,105 +598,27 @@
           {
             "title": "Score every call on your scorecard",
             "text": "Each call graded against your own rubric, with the moment behind every answer.",
-            "dur": 7.5,
-            "steps": [
-              [
-                "Phone",
-                "Call",
-                0.3
-              ],
-              [
-                "ListChecks",
-                "Scorecard",
-                2
-              ],
-              [
-                "Gauge",
-                "Scored",
-                4.8
-              ]
-            ]
+            "dur": 7.5
           },
           {
             "title": "See your real booking rate",
             "text": "Coach catches calls logged wrong, like a real lead marked Excused, and fixes them.",
-            "dur": 7,
-            "steps": [
-              [
-                "Tag",
-                "Excused",
-                0.3
-              ],
-              [
-                "gap",
-                "Mismatch"
-              ],
-              [
-                "MagicWand",
-                "Suggested",
-                2.2
-              ],
-              [
-                "Check",
-                "Reclassified",
-                4.4
-              ]
-            ]
+            "dur": 7
           },
           {
             "title": "Catch the moment a job slipped",
             "text": "Every unbooked call gets a reason, the moment it slipped and a follow-up task.",
-            "dur": 7.5,
-            "steps": [
-              [
-                "PhoneIncoming",
-                "Unbooked",
-                0.3
-              ],
-              [
-                "Warning",
-                "Flagged",
-                1.8
-              ],
-              [
-                "ListChecks",
-                "Task",
-                3.6
-              ],
-              [
-                "UserCheck",
-                "Assigned",
-                4.6
-              ]
-            ]
+            "dur": 7.5
           },
           {
             "title": "Know who needs coaching this week",
             "text": "Booking rate and score for every CSR. Anyone under 60% on both gets flagged.",
-            "dur": 7,
-            "steps": [
-              [
-                "ChartBar",
-                "Booking rate",
-                0.3
-              ],
-              [
-                "Gauge",
-                "Avg score",
-                1.6
-              ],
-              [
-                "Warning",
-                "Needs review",
-                3.6
-              ]
-            ]
+            "dur": 7
           }
         ]
       },
       "stories": [
-        "granite-comfort",
-        "granite-comfort-people"
+        "brody-pennell-coach-reclass"
       ],
       "close": {
         "title": "Coach every call",
@@ -1010,7 +694,7 @@
         ]
       },
       "stories": [
-        "granite-comfort",
+        "brody-pennell-mail-roi",
         "sila-services"
       ],
       "close": {
@@ -1087,21 +771,6 @@
       "quote": "It was just walking into the office on Monday morning and seeing all the jobs booked on the board with all the information needed.",
       "headline": "$100K booked in one weekend"
     },
-    "granite-comfort": {
-      "name": "Granite Comfort",
-      "stat": "9 → 1",
-      "stat_label": "contact centers, with a 20% revenue lift at the pilot brand",
-      "headline": "A front office, rebuilt"
-    },
-    "granite-comfort-people": {
-      "name": "Yost & Campbell",
-      "stat": "100%",
-      "stat_label": "first-ring answer rate, with revenue up 20%",
-      "by": "Sam Akinnoye",
-      "role": "President, Yost & Campbell",
-      "quote": "How do you make their job easier? How do you help them get better?",
-      "headline": "The people behind the bot"
-    },
     "brody-pennell-direct-mail": {
       "name": "Brody Pennell",
       "stat": "16.4x",
@@ -1110,6 +779,23 @@
       "role": "Director of Operations, Brody Pennell",
       "quote": "Being able to launch the campaign in a day instead of waiting weeks has been huge for us.",
       "headline": "Mailers out in a day"
+    },
+    "brody-pennell-coach-reclass": {
+      "case": "brody-pennell-platform-consolidation",
+      "name": "Brody Pennell",
+      "headline": "Call types fixed automatically",
+      "stat": "7,000+",
+      "stat_label": "calls retyped in ServiceTitan in 90 days, with no one touching them",
+      "by": "Manny Andrade",
+      "role": "Call Center Manager, Brody Pennell",
+      "quote": "It gave me back at least three hours a day."
+    },
+    "brody-pennell-mail-roi": {
+      "case": "brody-pennell-direct-mail",
+      "name": "Brody Pennell",
+      "headline": "Every mailer tracked to revenue",
+      "stat": "11–12x → 16.4x",
+      "stat_label": "return on July mailers, with every call counted"
     }
   }
 }
