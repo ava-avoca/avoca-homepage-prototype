@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "143"
+V = "144"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -2145,6 +2145,34 @@ def _pr_proof(X):
       </div>
     </section>
 """
+def _pr_route(R):
+    # Human in the Loop "Each call goes where it books best": a navy band (the Simple Scheduler banner's layout). Copy on the
+    # left; on the right calls come in one at a time and drop into the AI lane or the Avoca CSRs lane, each row then shows
+    # Booked (pr-route.js; all rows shown under reduced motion). Shares from our published HITL blog post (80-85% AI,
+    # the harder 15-20% to CSRs). Carey, Slack 2026-12-09: "show something around maximizing booking rates by sending the
+    # right calls to humans and right to AI".
+    ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    ph = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>'
+    calls = "".join(f'<span class="rt-call" data-i="{i}" data-lane="{c[1]}">{ph}{_e(c[0])}</span>' for i, c in enumerate(R["calls"]))
+    def lane(L):
+        rows = "".join(f'<li class="rt-row" data-i="{i}"><span>{_e(c[0])}</span><em>{ok}Booked</em></li>' for i, c in enumerate(R["calls"]) if c[1] == L["key"])
+        return (f'<div class="rt-lane" data-lane="{L["key"]}"><div class="rt-lh"><i class="rt-av rt-av-{L["key"]}"><img src="{L["img"]}" alt=""></i>'
+                f'<div><b>{_e(L["name"])}</b><span>{_e(L["share"])}</span></div></div><ul class="rt-rows">{rows}</ul></div>')
+    return f"""    <section class="pr-gb pr-rt" aria-labelledby="prRoute">
+      <div class="pr-gb-in">
+        <div class="pr-gb-copy">
+          <h2 id="prRoute">{_e(R["title"])}</h2>
+          <p class="pr-gb-text">{_e(R["text"])}</p>
+        </div>
+        <div class="pr-gb-art" role="img" aria-label="{_e(R["label"])}">
+          <div class="rt-box" aria-hidden="true">
+            <div class="rt-in"><span class="rt-inl">Incoming call</span><div class="rt-calls">{calls}</div></div>
+            <div class="rt-lanes">{"".join(lane(L) for L in R["lanes"])}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+"""
 def _pr_feat(F, slug):
     if F.get("vs"): return _pr_vs(F, slug)
     if F.get("demo"): return _pr_demo(F, slug)
@@ -2428,7 +2456,7 @@ def _pr_page(P):
       <div class="ob-film-frame" role="img" aria-label="{_e(F["label"])}"><video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"]["poster"]}" autoplay muted loop playsinline aria-hidden="true"></video><iframe class="ob-film-anim" data-src="{F["anim"]}"{f' data-ext="{F["ext"]}"' if F.get("ext") else ""} title="{_e(F["label"])}" aria-hidden="true" tabindex="-1"></iframe></div>
     </section>
 """
-    pvjs = ('  <script src="pr-voices.js?v={V}"></script>\n' if P.get("voices") else "") + ('  <script src="pr-vs.js?v={V}"></script>\n' if P.get("features", {}).get("vs", {}).get("play") else "") + ('  <script src="pr-track.js?v={V}"></script>\n' if P.get("track") else "")
+    pvjs = ('  <script src="pr-voices.js?v={V}"></script>\n' if P.get("voices") else "") + ('  <script src="pr-vs.js?v={V}"></script>\n' if P.get("features", {}).get("vs", {}).get("play") else "") + ('  <script src="pr-track.js?v={V}"></script>\n' if P.get("track") else "") + ('  <script src="pr-route.js?v={V}"></script>\n' if P.get("route") else "")
     return hd.replace("{TITLE}", f'{_e(P["seo_title"])} | Avoca') + "\n" + tp + f"""
   <main class="cr-page sg-page ob-page pr-page">
     <section class="ob-hero" aria-labelledby="prTitle">
@@ -2448,7 +2476,7 @@ def _pr_page(P):
       <div class="sg-pb-head"><h2 id="prWhy">{_e(W_["title"])}</h2>{f'<p>{_e(W_["sub"])}</p>' if W_.get("sub") else ""}</div>
       <ul class="sg-pb-grid ob-why-grid" role="list">{why}</ul>
     </section>
-{_pr_feat(P["features"], P["slug"].replace("-", "")) if P.get("features") else ""}{_pr_proof(P["proof"]) if P.get("proof") else ""}{_pr_track(P["track"]) if P.get("track") else ""}{_pr_gband(P["gband"]) if P.get("gband") else ""}{f'''    <section class="ob-stories" aria-labelledby="prStories">
+{_pr_route(P["route"]) if P.get("route") else ""}{_pr_feat(P["features"], P["slug"].replace("-", "")) if P.get("features") else ""}{_pr_proof(P["proof"]) if P.get("proof") else ""}{_pr_track(P["track"]) if P.get("track") else ""}{_pr_gband(P["gband"]) if P.get("gband") else ""}{f'''    <section class="ob-stories" aria-labelledby="prStories">
       <h2 class="sg-sr" id="prStories">Customer results</h2>
       <div class="cr-stack ob-stack">
 {stories}      </div>

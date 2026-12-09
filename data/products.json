@@ -152,7 +152,7 @@
         }
       },
       "film": {
-        "label": "Product animation: a warranty call handed from the AI to an Avoca CSR and booked",
+        "label": "Product animation: the AI hands a warranty call to Jackie, an Avoca CSR, with the call summary, and she books it",
         "anim": "assets/human-in-the-loop/hero/anim.html"
       },
       "why": {
@@ -173,6 +173,16 @@
         ]
       },
       "stories": [],
+      "route": {
+       "title": "Each call goes where it books best",
+       "text": "Our AI CSR handles 80⁠–⁠85% of calls on its own. The harder 15⁠–⁠20% go straight to our CSRs, so every bookable job gets booked.",
+       "label": "Calls come in one at a time. Routine calls like an AC tune-up go to Avoca's AI, harder ones like a warranty question or a frustrated caller go to Avoca's CSRs, and each one is booked.",
+       "calls": [["AC tune-up", "ai"], ["No heat", "ai"], ["Warranty question", "csr"], ["Water heater leak", "ai"], ["Frustrated caller", "csr"], ["Reschedule", "ai"]],
+       "lanes": [
+        {"key": "ai", "name": "Avoca AI", "share": "80⁠–⁠85% of calls", "img": "assets/human-in-the-loop/hero/avoca-mark-white.svg"},
+        {"key": "csr", "name": "Avoca CSRs", "share": "15⁠–⁠20% of calls", "img": "assets/human-in-the-loop/hero/p-jackie-face.jpg"}
+       ]
+      },
       "close": {
         "title": "Put real people behind your AI",
         "button": "Book a Demo"

@@ -897,6 +897,58 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
   .gb-done { right: 0; bottom: -76px; } /* under the ad, so it never covers the Book button */
 }
 
+/* ---- Human in the Loop: "Each call goes where it books best" (_pr_route + pr-route.js), the Google banner's navy band.
+   A call comes in at the top and drops into the Avoca AI lane or the Avoca CSRs lane, its row there then shows Booked.
+   Carey, Dec 9: "sending the right calls to humans and right to AI". */
+.ob-why:has(+ .pr-rt) { padding-bottom: clamp(48px, 5vw, 80px); }
+.pr-page > .pr-rt:last-child { padding-bottom: clamp(56px, 6vw, 96px); } /* last section before the close: room above the sky */
+.rt-box { padding: 20px; background: #fff; color: var(--navy); border-radius: 12px; font-family: var(--font-sans); }
+.rt-in { position: relative; display: flex; align-items: center; gap: 16px; height: 52px; padding: 0 6px 0 4px; }
+.rt-inl { flex: none; font: 500 15px/1 var(--font-sans); color: var(--text-muted); }
+.rt-calls { position: relative; flex: 1; height: 100%; }
+.rt-call { position: absolute; left: 0; top: 50%; display: inline-flex; align-items: center; gap: 9px; padding: 10px 16px 10px 12px; border-radius: 999px;
+  background: var(--navy); color: #fff; font: 600 17px/1 var(--font-sans); white-space: nowrap; opacity: 0; transform: translate(0, -50%) scale(.96);
+  transition: opacity .35s ease, transform .5s cubic-bezier(.22, 1, .36, 1); }
+.rt-call svg { width: 16px; height: 16px; flex: none; }
+.rt-call.rt-on { opacity: 1; transform: translate(0, -50%); }
+.rt-call.rt-go { opacity: 0; transition: opacity .45s ease .1s, transform .55s cubic-bezier(.55, 0, .75, .4); }
+.rt-call.rt-go[data-lane="ai"] { transform: translate(-8%, 70%) scale(.92); }
+.rt-call.rt-go[data-lane="csr"] { transform: translate(60%, 70%) scale(.92); }
+.rt-lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.rt-lane { padding: 14px 16px 6px; border-radius: 10px; background: #f8f6f2; box-shadow: inset 0 0 0 1px #dde0e6; transition: box-shadow .3s ease; }
+.rt-lane.rt-hot { box-shadow: inset 0 0 0 2px var(--blue, #0072ce); }
+.rt-lh { display: flex; align-items: center; gap: 12px; padding-bottom: 12px; }
+.rt-av { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; flex: none; }
+.rt-av-ai { background: var(--blue, #0072ce); } .rt-av-ai img { width: 20px; height: 20px; }
+.rt-av-csr img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rt-lh div { display: flex; flex-direction: column; gap: 3px; }
+.rt-lh b { font: 600 17px/1.2 var(--font-sans); }
+.rt-lh span { font: 500 14px/1.2 var(--font-sans); color: var(--text-muted); }
+.rt-rows { margin: 0; padding: 0; list-style: none; }
+.rt-row { display: flex; align-items: center; gap: 10px; height: 46px; border-top: 1px solid #dde0e6; font: 500 16px/1.2 var(--font-sans);
+  opacity: 0; transform: translateY(-8px); transition: opacity .35s ease, transform .45s cubic-bezier(.22, 1, .36, 1); }
+.rt-row > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rt-row em { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font: 600 14px/1 var(--font-sans); font-style: normal; color: var(--blue, #0072ce);
+  opacity: 0; transform: scale(.8); transition: opacity .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1); }
+.rt-row em svg { width: 15px; height: 15px; }
+.rt-row.rt-on { opacity: 1; transform: none; }
+.rt-row.rt-bk em { opacity: 1; transform: none; }
+.rt-box.rt-reset .rt-row { transition: opacity .5s ease; opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .rt-in { display: none; }
+  .rt-row, .rt-row em { opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 1023px) {
+  .pr-rt .pr-gb-in { padding-bottom: 32px; }
+  .rt-box { padding: 14px; }
+}
+@media (max-width: 640px) {
+  .rt-lanes { grid-template-columns: minmax(0, 1fr); }
+  .rt-call.rt-go[data-lane="csr"] { transform: translate(0, 90%) scale(.92); }
+  .rt-in { gap: 12px; padding: 0 2px; }
+  .rt-call { font-size: 16px; padding: 9px 14px 9px 11px; }
+}
+
 /* ---- Direct Mail: "Track every piece to revenue" (_pr_track), its own navy band (same as the Simple Scheduler Google banner)
    with a simple look at the campaign analytics: revenue, jobs booked and a stacked chart of revenue building up after the
    mailer lands (from the card vs matched by address). pr-track.js draws it in on view and pops new jobs at the line's end.
