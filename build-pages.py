@@ -2003,8 +2003,9 @@ def _pr_vs(F, slug):  # AI CSR "Built for the hard calls": three columns side by
     rows = "".join(f'<p class="vs-ask vs-c1" data-r="{i}" style="--r:{i + 2};--rm:{2 * i + 2}"><span>\u201c{_e(r[0])}\u201d</span></p>'
                    + ans(2, r, i, r[2], r[1]) + ans(3, r, i, True, r[3]) for i, r in enumerate(VS["rows"]))
     E = VS["end"]
+    sub = "<br>".join(_e(s) for s in F.get("sub", "").split("\n"))  # a line break in the sub starts a new line
     return f"""    <section class="ob-why vs-sec" aria-labelledby="{slug}Feat">
-      <div class="sg-pb-head"><h2 id="{slug}Feat">{_e(F["title"])}</h2><p>{_e(F.get("sub", ""))}</p></div>
+      <div class="sg-pb-head"><h2 id="{slug}Feat">{_e(F["title"])}</h2><p>{sub}</p></div>
       <div class="vs" data-vs>
         <i class="vs-bg vs-c2" aria-hidden="true" style="grid-row:1/span {n + 2}"></i><i class="vs-bg vs-c3" aria-hidden="true" style="grid-row:1/span {n + 2}"></i>
         <h3 class="vs-hd vs-c1" style="--r:1;--rm:1">{_e(VS.get("ask", ""))}</h3><h3 class="vs-hd vs-c2" style="--r:1;--rm:1">{_e(VS["them"])}</h3><h3 class="vs-hd vs-c3" style="--r:1;--rm:1">{us}</h3>
