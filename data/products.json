@@ -244,10 +244,10 @@
       "hero": {
         "eyebrow": "Web Chat",
         "title": [
-          "Answer every question.",
-          "Book more jobs."
+          "The chatbot that",
+          "actually books the job."
         ],
-        "sub": "AI chat that answers, qualifies and books on your site.",
+        "sub": "It answers real questions, shares your pricing and books the visit without leaving the chat.",
         "cta": {
           "label": "Book a Demo",
           "href": "#talk"
@@ -267,20 +267,20 @@
         "items": [
           {
             "title": "Answers in seconds",
-            "text": "From your own knowledge base."
+            "text": "Answers come from your own services, pricing and policies."
           },
           {
             "title": "Qualifies the visitor",
-            "text": "Service, address and contact, captured."
+            "text": "It gets the service, address and contact details before it books."
           },
           {
             "title": "Books in your CRM",
-            "text": "In the same window. No handoff."
+            "text": "The job lands in your CRM while the visitor is still in the chat."
           }
         ]
       },
       "features": {
-        "title": "A chatbot that actually books the job",
+        "title": "Where other chatbots stop",
         "sub": "Most website chatbots can't answer a real question.\nOurs explains the job, then books it right in the chat.",
         "vs": {
           "ask": "Visitor asks",
