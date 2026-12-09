@@ -518,13 +518,13 @@
       "slug": "direct-mail",
       "live": "https://www.avoca.ai/direct-mail",
       "seo_title": "Direct Mail",
-      "meta": "Launch direct mail in a day, not weeks: postcards in your brand, mailed to the right homes and tracked to revenue.",
+      "meta": "Launch a branded postcard campaign in a day, mailed to the right homes and tracked to revenue.",
       "hero": {
         "title": [
           "Direct mail,",
           "supercharged."
         ],
-        "sub": "Launch a campaign in a day, not weeks. Postcards in your brand, mailed to the right homes.",
+        "sub": "Launch a branded postcard campaign in a day.",
         "cta": {
           "label": "Book a Demo",
           "href": "#talk"
