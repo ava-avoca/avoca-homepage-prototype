@@ -201,8 +201,7 @@
         ]
       },
       "stories": [
-        "sila-services",
-        "brody-pennell-platform-consolidation"
+        "sila-simple-scheduler"
       ],
       "close": {
         "title": "Let customers book themselves",
@@ -1028,6 +1027,13 @@
       "role": "IT Director, Shipley Energy",
       "quote": "We know the price in their area, and we're able to give them live pricing.",
       "headline": "Keeps up with fuel and every trade"
+    },
+    "sila-simple-scheduler": {
+      "case": "sila-services",
+      "name": "Sila Services",
+      "headline": "Same websites, 3x the bookings",
+      "stat": "11% \u2192 32%",
+      "stat_label": "of visitors booked a job after Sila swapped its old web scheduler for ours on 35+ brands"
     },
     "sila-services": {
       "name": "Sila Services",

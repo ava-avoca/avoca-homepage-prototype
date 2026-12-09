@@ -1944,8 +1944,11 @@ def _pr_links(s):
     for a, b in _PR_LINKS.items(): s = s.replace(f'href="{a}"', f'href="{b}"')
     return s
 _CS_BY = {c["slug"]: c for c in _cs}
-def _pr_story(slug):
-    c, x = _CS_BY[slug], _PR["stories"][slug]
+def _pr_story(key):
+    # a story key is the case study's slug, or its own key with "case" naming the case study (one customer, a product-specific story)
+    x = _PR["stories"][key]
+    slug = x.get("case", key)
+    c = _CS_BY[slug]
     return {"logo": c["logo"], "name": x["name"], "title": x.get("headline") or c.get("caseStudyTitle") or c["title"], "stat": x["stat"], "stat_label": x["stat_label"],
             "quote": x.get("quote", ""), "by": x.get("by", ""), "role": x.get("role", ""), "href": f"customer.html?slug={slug}", "img": _cimg(c)}
 _DEMO_IC = None
