@@ -198,9 +198,9 @@
       "gband": {
         "badge": "Google LSA Booking Partner",
         "title": "Book straight from Google",
-        "text": "We're one of a small group of Google-approved booking partners. Customers tap Book on your Local Services ad and pick a time your team can actually take.",
+        "text": "Customers tap Book on your Local Services ad and pick a time your team can take.",
         "link": {
-          "label": "See how it works with Google LSA",
+          "label": "How it works with Google LSA",
           "href": "google-lsa.html"
         },
         "query": "furnace repair near me",
