@@ -1946,7 +1946,7 @@ def _pr_story(key):
     slug = x.get("case", key)
     c = _CS_BY[slug]
     return {"logo": c["logo"], "name": x["name"], "title": x.get("headline") or c.get("caseStudyTitle") or c["title"], "stat": x["stat"], "stat_label": x.get("stat_label", ""),
-            "quote": x.get("quote", ""), "by": x.get("by", ""), "role": x.get("role", ""), "href": f"customer.html?slug={slug}", "img": _cimg(c)}
+            "quote": x.get("quote", ""), "by": x.get("by", ""), "role": x.get("role", ""), "href": f"customer.html?slug={slug}", "img": x.get("img") or _cimg(c)}
 _DEMO_IC = None
 def _demo_ic(n):
     global _DEMO_IC
@@ -2054,6 +2054,46 @@ def _pr_gband(G):
             <ul class="gb-ads">{"".join(ad(a) for a in G["ads"])}</ul>
           </div>
           <div class="gb-done" aria-hidden="true"><i>{ic["ok"]}</i><div><b>{_e(B[0])}</b><span>{_e(B[1])}</span><em>{ic["ok"]}{_e(B[2])}</em></div></div>
+        </div>
+      </div>
+    </section>
+"""
+def _pr_track(T):
+    # Direct Mail: "Track every piece to revenue" pulled out of the feature list into its own navy band, with a look at the
+    # campaign dashboard (the real one's labels: Printing / In transit / Delivered, direct vs address-matched bookings,
+    # revenue). pr-track.js counts it up on view and drops a new booked job in every few seconds. Per Carey, Dec 9.
+    ic = {"call": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>',
+          "home": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+          "qr": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 18h2v2h-2zM18 14h2v2h-2z" fill="currentColor"/></svg>'}
+    money = lambda v: f"${v:,}"
+    (l1, j1, r1), (l2, j2, r2) = T["split"]
+    jobs = T["jobs"]
+    row = lambda j: f'<li class="tk-job"><i class="tk-ic tk-{j[3]}">{ic[j[3]]}</i><span class="tk-jt"><b>{_e(j[0])}</b><span>{_e(j[1])}</span></span><em>{money(j[2])}</em></li>'
+    pool = _e(_json.dumps([{"t": j[0], "s": j[1], "v": j[2], "k": j[3], "d": j[3] != "home"} for j in jobs[3:]]))
+    icons = _e(_json.dumps(ic))
+    return f"""    <section class="pr-gb pr-tk" aria-labelledby="prTrack">
+      <div class="pr-gb-in">
+        <div class="pr-gb-copy">
+          <h2 id="prTrack">{_e(T["title"])}</h2>
+          <p class="pr-gb-text">{_e(T["text"])}</p>
+        </div>
+        <div class="pr-gb-art" role="img" aria-label="The direct mail campaign dashboard: pieces delivered, jobs booked and revenue, split into calls and scans from the card and jobs matched by address, with each booked job listed.">
+          <div class="tk-dash" aria-hidden="true" data-pool="{pool}" data-icons="{icons}">
+            <div class="tk-top"><b>{_e(T["campaign"])}</b><span class="tk-chip">{_e(T["range"])}</span></div>
+            <ul class="tk-status">{"".join(f'<li><i class="tk-dot tk-dot{n}"></i>{_e(a)}<b>{b:,}</b></li>' for n, (a, b) in enumerate(T["status"]))}</ul>
+            <div class="tk-kpis">
+              <div class="tk-kpi"><span>Jobs booked</span><b data-n="jobs">{j1 + j2}</b></div>
+              <div class="tk-kpi"><span>Revenue</span><b data-n="rev">{money(r1 + r2)}</b></div>
+            </div>
+            <div class="tk-split">
+              <div class="tk-bar"><i class="tk-b1" style="width:{100 * r1 / (r1 + r2):.1f}%"></i><i class="tk-b2" style="width:{100 * r2 / (r1 + r2):.1f}%"></i></div>
+              <ul class="tk-leg">
+                <li><i class="tk-sw1"></i><span>{_e(l1)}</span><b data-n="d">{j1} jobs · {money(r1)}</b></li>
+                <li><i class="tk-sw2"></i><span>{_e(l2)}</span><b data-n="i">{j2} jobs · {money(r2)}</b></li>
+              </ul>
+            </div>
+            <ul class="tk-jobs">{"".join(row(j) for j in jobs[:3])}</ul>
+          </div>
         </div>
       </div>
     </section>
@@ -2338,12 +2378,12 @@ def _pr_page(P):
       <div class="ob-film-frame" role="img" aria-label="{_e(F["label"])}"><video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"]["poster"]}" autoplay muted loop playsinline aria-hidden="true"></video><iframe class="ob-film-anim" data-src="{F["anim"]}"{f' data-ext="{F["ext"]}"' if F.get("ext") else ""} title="{_e(F["label"])}" aria-hidden="true" tabindex="-1"></iframe></div>
     </section>
 """
-    pvjs = ('  <script src="pr-voices.js?v={V}"></script>\n' if P.get("voices") else "") + ('  <script src="pr-vs.js?v={V}"></script>\n' if P["features"].get("vs") else "")
+    pvjs = ('  <script src="pr-voices.js?v={V}"></script>\n' if P.get("voices") else "") + ('  <script src="pr-vs.js?v={V}"></script>\n' if P["features"].get("vs") else "") + ('  <script src="pr-track.js?v={V}"></script>\n' if P.get("track") else "")
     return hd.replace("{TITLE}", f'{_e(P["seo_title"])} | Avoca') + "\n" + tp + f"""
   <main class="cr-page sg-page ob-page pr-page">
     <section class="ob-hero" aria-labelledby="prTitle">
       <div class="ob-hero-in">
-        <div class="ob-hero-main"><p class="sg-eyebrow ob-eyebrow">{_e(H["eyebrow"])}</p>
+        <div class="ob-hero-main">{f'<p class="sg-eyebrow ob-eyebrow">{_e(H["eyebrow"])}</p>' if H.get("eyebrow") else ""}
         <h1 class="ob-title" id="prTitle"><span>{_e(H["title"][0])}</span> <span class="ob-t2">{_e(H["title"][1])}</span></h1></div>
         <div class="ob-hero-side"><p>{_e(H["sub"])}</p><div class="sg-ctas">{ctas}</div></div>
       </div>
@@ -2358,7 +2398,7 @@ def _pr_page(P):
       <div class="sg-pb-head"><h2 id="prWhy">{_e(W_["title"])}</h2>{f'<p>{_e(W_["sub"])}</p>' if W_.get("sub") else ""}</div>
       <ul class="sg-pb-grid ob-why-grid" role="list">{why}</ul>
     </section>
-{_pr_feat(P["features"], P["slug"].replace("-", ""))}{_pr_gband(P["gband"]) if P.get("gband") else ""}    <section class="ob-stories" aria-labelledby="prStories">
+{_pr_feat(P["features"], P["slug"].replace("-", ""))}{_pr_track(P["track"]) if P.get("track") else ""}{_pr_gband(P["gband"]) if P.get("gband") else ""}    <section class="ob-stories" aria-labelledby="prStories">
       <h2 class="sg-sr" id="prStories">Customer results</h2>
       <div class="cr-stack ob-stack">
 {stories}      </div>

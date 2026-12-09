@@ -899,3 +899,52 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
   .gb-btn:not(.gb-book) { padding: 7px 9px; } .gb-btn:not(.gb-book) .gb-l { display: none; } /* Google's phone layout: Call and Message as icons */
   .gb-done { right: 0; bottom: -76px; } /* under the ad, so it never covers the Book button */
 }
+
+/* ---- Direct Mail: "Track every piece to revenue" (_pr_track), pulled out of the feature list into the same navy band as the
+   Simple Scheduler Google banner, with a look at the campaign dashboard: delivery status, jobs booked + revenue, the split
+   between calls/scans from the card and jobs matched by address, and each booked job. pr-track.js counts it up on view and
+   drops a new job in every few seconds. Per Carey, Dec 9. */
+.tk-dash { padding: 18px 20px 16px; background: #fff; color: var(--navy); border-radius: 12px; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); font-family: var(--font-sans); }
+.tk-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tk-top b { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+.tk-chip { padding: 5px 10px; border: 1px solid #e3e6ec; border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
+.tk-status { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid #eef0f3; list-style: none; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+.tk-status li { display: flex; align-items: center; gap: 6px; }
+.tk-status b { font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
+.tk-dot { width: 7px; height: 7px; border-radius: 50%; background: #c3cad6; }
+.tk-dot1 { background: #f0a43a; } .tk-dot2 { background: #188038; }
+.tk-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.tk-kpi { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; background: #f4f6f9; border-radius: 8px; }
+.tk-kpi span { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+.tk-kpi b { font-size: 30px; line-height: 1.05; font-weight: 600; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.tk-kpi b.tk-bump { animation: tk-bump .7s ease-out; }
+.tk-split { margin-top: 16px; }
+.tk-bar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; background: #eef0f3; }
+.tk-bar i { display: block; height: 100%; transition: width .9s cubic-bezier(.22, 1, .36, 1); }
+.tk-b1, .tk-sw1 { background: #0072ce; } .tk-b2, .tk-sw2 { background: #9cc3e8; }
+.tk-leg { display: flex; flex-direction: column; gap: 7px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 13.5px; }
+.tk-leg li { display: flex; align-items: center; gap: 8px; }
+.tk-leg i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.tk-leg span { flex: 1; }
+.tk-leg b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tk-jobs { margin: 14px 0 0; padding: 0; list-style: none; border-top: 1px solid #eef0f3; overflow: hidden; }
+.tk-job { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eef0f3; }
+.tk-job:last-child { border-bottom: 0; padding-bottom: 0; }
+.tk-job.tk-new { animation: tk-in .7s cubic-bezier(.22, 1, .36, 1); }
+.tk-ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #e6f0fa; color: #0072ce; flex: none; }
+.tk-ic svg { width: 15px; height: 15px; }
+.tk-ic.tk-home { background: #eef0f3; color: var(--navy); }
+.tk-jt { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; font-size: 14px; }
+.tk-jt b { font-weight: 600; }
+.tk-jt span { font-size: 12.5px; color: var(--text-muted); }
+.tk-job em { font-style: normal; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+@keyframes tk-in { from { opacity: 0; transform: translateY(-12px); background: #eaf3fc; } 60% { background: #eaf3fc; } to { opacity: 1; transform: none; background: transparent; } }
+@keyframes tk-bump { 0% { color: #0072ce; } 100% { color: inherit; } }
+@media (prefers-reduced-motion: reduce) { .tk-bar i { transition: none; } }
+@media (max-width: 1023px) {
+  .pr-tk .pr-gb-in { padding-bottom: 32px; }
+  .tk-dash { padding: 14px 14px 12px; }
+  .tk-kpi b { font-size: 24px; }
+  .tk-status { gap: 6px 12px; font-size: 12px; }
+  .tk-leg { font-size: 12.5px; }
+}

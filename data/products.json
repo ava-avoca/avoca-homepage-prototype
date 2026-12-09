@@ -518,14 +518,13 @@
       "slug": "direct-mail",
       "live": "https://www.avoca.ai/direct-mail",
       "seo_title": "Direct Mail",
-      "meta": "Postcards designed in your brand, mailed to the right homes and tracked to revenue.",
+      "meta": "Launch direct mail in a day, not weeks: postcards in your brand, mailed to the right homes and tracked to revenue.",
       "hero": {
-        "eyebrow": "Direct Mail",
         "title": [
-          "Turn one job",
-          "into a street of them."
+          "Direct mail,",
+          "supercharged."
         ],
-        "sub": "Postcards in your brand, mailed to the right homes and tracked to revenue.",
+        "sub": "Launch a campaign in a day, not weeks. Postcards in your brand, mailed to the right homes.",
         "cta": {
           "label": "Book a Demo",
           "href": "#talk"
@@ -536,7 +535,7 @@
         }
       },
       "film": {
-        "label": "Product animation: one finished install mails the neighborhood and books new jobs",
+        "label": "Product animation: one finished install becomes a printed postcard mailed to the neighborhood, and new jobs book",
         "anim": "assets/direct-mail/hero/anim.html"
       },
       "why": {
@@ -558,7 +557,7 @@
       },
       "features": {
         "title": "Direct mail that fills your schedule",
-        "sub": "Designed, mailed and tracked to revenue, all in one place.",
+        "sub": "Designed, approved and mailed in a day, all in one place.",
         "items": [
           {
             "title": "AI-Designed in Your Brand",
@@ -574,17 +573,82 @@
             "title": "One Sequence With Your Texts and Calls",
             "text": "Postcards run in the same sequence and stop when they book.",
             "board": "Day 1 text, Day 3 text, postcard for 3 customers; one books Day 3 and their postcard greys to Stopped · booked."
-          },
-          {
-            "title": "Track Every Piece to Revenue",
-            "text": "Tracked numbers, QR codes and address matching.",
-            "board": "A postcard's number and QR; a phone rings into a Direct bar; a second house books on the website, a dotted line matches the address and fills Matched by address; the total counts up."
           }
         ]
       },
+      "track": {
+        "title": "Track every piece to revenue",
+        "text": "Tracked numbers, QR codes and address matching tie every call and booking back to the card.",
+        "campaign": "July tune-up mailer",
+        "range": "Last 30 days",
+        "status": [
+          [
+            "Printing",
+            0
+          ],
+          [
+            "In transit",
+            120
+          ],
+          [
+            "Delivered",
+            2080
+          ]
+        ],
+        "split": [
+          [
+            "Called or scanned the card",
+            27,
+            41800
+          ],
+          [
+            "Matched by address",
+            14,
+            22500
+          ]
+        ],
+        "jobs": [
+          [
+            "AC tune-up",
+            "Called the card",
+            189,
+            "call"
+          ],
+          [
+            "Furnace replacement",
+            "Matched by address",
+            8950,
+            "home"
+          ],
+          [
+            "AC repair",
+            "Scanned the QR code",
+            640,
+            "qr"
+          ],
+          [
+            "Duct cleaning",
+            "Called the card",
+            420,
+            "call"
+          ],
+          [
+            "Heat pump install",
+            "Matched by address",
+            11200,
+            "home"
+          ],
+          [
+            "AC tune-up",
+            "Scanned the QR code",
+            189,
+            "qr"
+          ]
+        ]
+      },
       "stories": [
-        "brody-pennell-direct-mail",
-        "sila-services"
+        "brody-pennell-mail-david",
+        "brody-pennell-mail-jordan"
       ],
       "close": {
         "title": "Fill the street after every job",
@@ -839,6 +903,27 @@
       "headline": "Every mailer tracked to revenue",
       "stat": "11–12x → 16.4x",
       "stat_label": "return on July mailers, with every call counted"
+    },
+    "brody-pennell-mail-david": {
+      "case": "brody-pennell-direct-mail",
+      "name": "Brody Pennell",
+      "headline": "Every mailer tracked to revenue",
+      "stat": "11–12x → 16.4x",
+      "stat_label": "return on July mailers, with every call counted",
+      "by": "David Salgado",
+      "role": "Director of Operations and Strategic Analytics, Brody Pennell",
+      "quote": "Tracking is everything for our company. At the end of the day, ROAS is what matters most."
+    },
+    "brody-pennell-mail-jordan": {
+      "case": "brody-pennell-direct-mail",
+      "name": "Brody Pennell",
+      "headline": "Mailers out in a day",
+      "stat": "Weeks → 1 day",
+      "stat_label": "to design and launch a campaign",
+      "by": "Jordan Davis",
+      "role": "Marketing Coordinator, Brody Pennell",
+      "quote": "It's quick. It's nice. You put your own ideas in there.",
+      "img": "assets/direct-mail/stories/jordan-davis.jpg"
     }
   }
 }
