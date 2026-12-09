@@ -505,7 +505,7 @@
         ]
       },
       "stories": [
-        "gbi-pools-outbound",
+        "milestone-lsa",
         "lodi-garage-door-record-months"
       ],
       "close": {
@@ -865,6 +865,19 @@
       "role": "President, GBI Pools",
       "quote": "It was just walking into the office on Monday morning and seeing all the jobs booked on the board with all the information needed.",
       "headline": "$100K booked in one weekend"
+    },
+    "milestone-lsa": {
+      "case": "milestone-electric-scaling",
+      "name": "Milestone Electric, A/C & Plumbing",
+      "headline": "Google LSA leads answered in a minute",
+      "stat": "~1 min",
+      "stat_label": "to follow up on a new Google LSA lead",
+      "by": "Alan Tuttle",
+      "role": "Chief Business Officer, Milestone",
+      "quote": "The partner that you choose matters when it comes to implementing something as critical as AI in your business.",
+      "logo": "https://cdn.sanity.io/images/neepyjvo/production/4538845df90e83b64dc77fe8abe7a40d14338475-1201x450.png",
+      "img": "https://cdn.sanity.io/images/neepyjvo/production/b5e17ec42c1d8982b2301852a6f904d04becb54d-2526x1380.png?w=1400&auto=format",
+      "href": "https://www.avoca.ai/customers/milestone-electric-scaling"
     },
     "brody-pennell-direct-mail": {
       "name": "Brody Pennell",

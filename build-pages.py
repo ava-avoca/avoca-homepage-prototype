@@ -1945,9 +1945,9 @@ def _pr_story(key):
     # a story key is the case study's slug, or its own key with "case" naming the case study (one customer, a product-specific story)
     x = _PR["stories"][key]
     slug = x.get("case", key)
-    c = _CS_BY[slug]
-    return {"logo": c["logo"], "name": x["name"], "title": x.get("headline") or c.get("caseStudyTitle") or c["title"], "stat": x["stat"], "stat_label": x.get("stat_label", ""),
-            "quote": x.get("quote", ""), "by": x.get("by", ""), "role": x.get("role", ""), "href": f"customer.html?slug={slug}", "img": x.get("img") or _cimg(c), "logo_h": x.get("logo_h")}
+    c = _CS_BY.get(slug)  # None for a case study that's only on avoca.ai: the story then carries its own logo, img and href
+    return {"logo": x.get("logo") or c["logo"], "name": x["name"], "title": x.get("headline") or c.get("caseStudyTitle") or c["title"], "stat": x["stat"], "stat_label": x.get("stat_label", ""),
+            "quote": x.get("quote", ""), "by": x.get("by", ""), "role": x.get("role", ""), "href": x.get("href") or f"customer.html?slug={slug}", "img": x.get("img") or _cimg(c), "logo_h": x.get("logo_h")}
 _DEMO_IC = None
 def _demo_ic(n):
     global _DEMO_IC
@@ -2033,7 +2033,7 @@ def _pr_gband(G):
           "srch": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
           "ok": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
     def ad(a):
-        btns = ((f'<span class="gb-btn gb-book">{ic["cal"]}Book online<i class="gb-tap" aria-hidden="true"></i></span>' if a.get("book") else "")
+        btns = ((f'<span class="gb-btn gb-book">{ic["cal"]}Book online</span>' if a.get("book") else "")
                 + f'<span class="gb-btn">{ic["call"]}<span class="gb-l">Call</span></span><span class="gb-btn">{ic["msg"]}<span class="gb-l">Message</span></span>')
         return (f'<li class="gb-ad{" gb-ad-us" if a.get("book") else ""}"><b class="gb-name">{_e(a["name"])}</b>'
                 f'<span class="gb-rate">{_e(a["rating"])} <span class="gb-stars">{star * 5}</span> ({_e(a["reviews"])})</span>'
