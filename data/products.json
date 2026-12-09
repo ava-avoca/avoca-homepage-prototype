@@ -373,27 +373,27 @@
         ]
       },
       "features": {
-        "title": "Reach every new lead in a minute",
+        "title": "Reach every lead in a minute",
         "sub": "Avoca texts and calls leads from every source until the job is booked.",
         "demo": "speed-to-lead",
         "items": [
           {
-            "title": "Book marketplace leads by text",
+            "title": "Text marketplace leads",
             "text": "Angi leads get a text with open dates in about a minute, and book by reply.",
             "dur": 6.6
           },
           {
-            "title": "Call web leads while they're still looking",
+            "title": "Call web leads instantly",
             "text": "A text with open dates, then an AI call straight away. Booked on the call.",
             "dur": 7.2
           },
           {
-            "title": "Keep after leads who don't answer",
+            "title": "Follow up until they reply",
             "text": "No answer? Avoca follows up on your cadence and stops once they reply or book.",
             "dur": 7.8
           },
           {
-            "title": "Book leads from your own systems",
+            "title": "Connect any lead source",
             "text": "Post leads by API or webhook. Avoca books them and writes the job to your CRM.",
             "dur": 7
           }
