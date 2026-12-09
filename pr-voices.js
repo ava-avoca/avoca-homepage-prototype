@@ -1,4 +1,4 @@
-/* AI CSR hero: three V3 voices, click a card to hear its call. One plays at a time; the line shows how far in it is (no times). */
+/* AI CSR hero: three V3 voices as circles, click one to hear its greeting. One plays at a time; the ring fills as it plays (no times). */
 (() => {
   const cards = [...document.querySelectorAll(".pv-card")];
   if (!cards.length) return;
@@ -7,10 +7,12 @@
     const a = new Audio();
     a.preload = "none";
     a.src = card.dataset.src;
-    const bar = card.querySelector(".pv-bar i");
+    const ring = card.querySelector(".pv-ring-on");
     const total = +card.dataset.dur;
-    const reset = () => { a.currentTime = 0; bar.style.transform = "scaleX(0)"; };
-    const stop = () => { a.pause(); card.classList.remove("is-on"); card.setAttribute("aria-pressed", "false"); };
+    let raf = 0;
+    const draw = () => { ring.style.strokeDashoffset = 1 - Math.min(1, a.currentTime / (a.duration || total)); if (!a.paused) raf = requestAnimationFrame(draw); };
+    const reset = () => { a.currentTime = 0; ring.style.strokeDashoffset = 1; };
+    const stop = () => { a.pause(); cancelAnimationFrame(raf); card.classList.remove("is-on"); card.setAttribute("aria-pressed", "false"); };
     card._stop = stop;
     card.addEventListener("click", () => {
       if (!a.paused) return stop();
@@ -18,11 +20,7 @@
       cur = card;
       card.classList.add("is-on");
       card.setAttribute("aria-pressed", "true");
-      a.play().catch(stop);
-    });
-    a.addEventListener("timeupdate", () => {
-      const d = a.duration || total;
-      bar.style.transform = `scaleX(${Math.min(1, a.currentTime / d)})`;
+      a.play().then(() => { raf = requestAnimationFrame(draw); }).catch(stop);
     });
     a.addEventListener("ended", () => { stop(); reset(); });
   });

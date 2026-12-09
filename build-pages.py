@@ -1988,15 +1988,16 @@ def _pr_demo(F, slug):
       </article>
     </section>
 """
-def _pr_vs(F, slug):  # AI CSR "Built for the hard calls": the same calls come in to the average AI CSR and to Avoca; pr-vs.js plays them in row by row
+def _pr_vs(F, slug):  # AI CSR "Built for the hard calls": one call from the caller's side, what the average AI CSR can't do vs what Avoca does, then how the call ends; pr-vs.js plays it line by line
     VS = F["vs"]
     ok = '<svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
     no = '<svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
     def col(side, head):
-        rows = "".join(f'<li class="vs-row" data-ok="{1 if side == "us" or r[2] else 0}"><span class="vs-call">{_e(r[0])}</span>'
+        rows = "".join(f'<li class="vs-row" data-ok="{1 if side == "us" or r[2] else 0}"><span class="vs-call">\u201c{_e(r[0])}\u201d</span>'
                        f'<span class="vs-out"><i class="vs-ic" aria-hidden="true">{ok if side == "us" or r[2] else no}</i><span>{_e(r[3] if side == "us" else r[1])}</span></span></li>' for r in VS["rows"])
+        E = VS["end"]
         return (f'<div class="vs-col vs-{side}"><h3 class="vs-h">{head}</h3><ul class="vs-list" role="list">{rows}</ul>'
-                f'<div class="vs-tally"><span>{_e(VS["tally"])}</span><span class="vs-bar" aria-hidden="true"><i></i></span></div></div>')
+                f'<div class="vs-end"><span class="vs-end-l">{_e(E["label"])}</span><span class="vs-end-t">{_e(E[side])}</span></div></div>')
     def logo(f):  # the nav's mark + wordmark, inline so it takes the panel's navy
         return re.sub(r'^<svg[^>]*viewBox="([^"]+)"[^>]*>', r'<svg viewBox="\1" aria-hidden="true">', open(f).read().strip()).replace('fill="white"', 'fill="currentColor"').replace('fill="#0D204F"', 'fill="currentColor"').replace('fill="#0d204f"', 'fill="currentColor"')
     us = f'<span class="vs-logo" role="img" aria-label="{_e(VS["us"])}">{logo("assets/logo-navy.svg")}{logo("assets/logo-wordmark.svg")}</span>'
@@ -2247,16 +2248,15 @@ _HX_ART = {
               hx_fan([("chartBar", "Closed revenue"), ("check", "Paid jobs"), ("user", "Customers")], "From ServiceTitan"),
               hx_ask("Where should I spend next?", [("Google", .65), ("LSA", 1), ("Angi", .25), ("Organic", .85)], "ROAS BY CHANNEL")],
 }
-def _pr_voices(P):  # AI CSR hero: three V3 voices, each card the name + the agent's opening line, just click to listen (pr-voices.js plays them; no times or explainer text, per Carey)
+def _pr_voices(P):  # AI CSR hero: three V3 voices as circles with just the name; click to hear that voice's greeting (pr-voices.js plays it, the ring shows how far in; per Carey)
     VO = P["voices"]
     def card(v):
         c = _j.load(open(v["src"].replace(".mp3", ".json")))
         return (f'<li><button type="button" class="pv-card" aria-pressed="false" data-src="{v["src"]}" data-dur="{c["dur"]}">'
-                f'<span class="pv-top"><span class="pv-name">{_e(v["name"])}</span>'
-                f'<span class="pv-play" aria-hidden="true"><svg class="pv-i-play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="pv-i-pause" viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></span></span>'
-                f'<span class="pv-line">\u201c{_e(v["line"])}\u201d</span>'
-                f'<span class="pv-foot"><span class="pv-bar" aria-hidden="true"><i></i></span></span>'
-                f'<span class="sg-sr"> Play a {round(c["dur"])} second call</span></button></li>')
+                f'<svg class="pv-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><circle class="pv-ring-on" cx="50" cy="50" r="47" pathLength="1"/></svg>'
+                f'<span class="pv-name">{_e(v["name"])}</span>'
+                f'<span class="pv-play" aria-hidden="true"><svg class="pv-i-play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="pv-i-pause" viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></span>'
+                f'<span class="sg-sr">: hear {_e(v["name"])} say \u201c{_e(v["line"])}\u201d</span></button></li>')
     return f"""    <section class="ob-film pv-film" aria-labelledby="pvTitle">
       <div class="ob-film-frame pv-frame"><video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"]["poster"]}" autoplay muted loop playsinline aria-hidden="true"></video>
         <div class="pv-in"><h2 class="sg-sr" id="pvTitle">{_e(VO["label"])}</h2><ul class="pv-row" role="list">{"".join(card(v) for v in VO["items"])}</ul></div>

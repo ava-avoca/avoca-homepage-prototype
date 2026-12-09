@@ -89,43 +89,35 @@
       },
       "features": {
         "title": "Built for the hard calls",
-        "sub": "Most AI CSRs take a message when a call gets hard. Avoca handles it.",
+        "sub": "Dana's AC quits on a Saturday night. Same call, two AI CSRs. Here's what she gets.",
         "vs": {
           "them": "Average AI CSR",
           "us": "Avoca",
-          "tally": "Calls handled",
           "rows": [
             [
-              "Book a tune-up",
-              "Booked",
-              true,
-              "Booked"
+              "My AC's blowing warm air.",
+              "Asks for her name and address",
+              false,
+              "Greets Dana by name"
             ],
             [
-              "Burst pipe at 2 AM",
-              "Took a message",
+              "Is that covered by my plan?",
+              "Can't see her plan",
               false,
-              "On-call tech paged"
+              "Confirms the visit is included"
             ],
             [
-              "The tech never showed",
-              "Promised a callback",
+              "Can someone come tomorrow?",
+              "Takes a message",
               false,
-              "Rebooked for today"
-            ],
-            [
-              "A member calls in",
-              "Started from scratch",
-              false,
-              "Greeted by name"
-            ],
-            [
-              "Wants a person",
-              "Cold transfer",
-              false,
-              "Handed off with context"
+              "Books Sunday, 8 to 10 AM"
             ]
-          ]
+          ],
+          "end": {
+            "label": "How the call ends",
+            "them": "Waiting on a callback",
+            "us": "Booked and covered"
+          }
         }
       },
       "stories": [
@@ -1106,7 +1098,7 @@
       "by": "Sam Sciotto",
       "role": "President, Lodi Garage Door",
       "quote": "We had our best service month in December. We followed that with our best replacement month in probably the company's history in January.",
-      "headline": "New-build warranty, done right"
+      "headline": "Built to handle sales and service"
     },
     "shipley-energy-complexity": {
       "name": "Shipley Energy",
@@ -1115,7 +1107,7 @@
       "by": "Matt Sommer",
       "role": "President, Shipley Energy",
       "quote": "Our ROI has been really fantastic.",
-      "headline": "Built for a fast fuel market"
+      "headline": "Built for a fast fuel market and adapted to every trade"
     },
     "sila-services": {
       "name": "Sila Services",
