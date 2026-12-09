@@ -2238,7 +2238,7 @@ body[data-era="new"] .nav.open .nav-backdrop, body[data-era="new"] .nav-scrim.op
   border: 1px solid rgba(13, 32, 79, .1); box-shadow: 0 4px 12px rgba(13, 32, 79, .1); padding: .45em .6em; opacity: 0; translate: 0 4px; transition: opacity .25s ease, translate .3s ease; }
 .rgv-cur i svg { width: 1em; height: 1em; flex: none; color: var(--c); }
 .rgv-cur.say i { opacity: 1; translate: 0 0; }
-.rgv-cur.flip b, .rgv-cur.flip i { left: auto; right: 2px; }
+.rgv-cur.rgv-left b, .rgv-cur.rgv-left i { left: auto; right: 2px; }
 .rgv-tap { position: absolute; width: 7cqw; height: 7cqw; margin: -3.5cqw 0 0 -3.5cqw; border-radius: 50%; border: 2px solid var(--c); animation: rgvTap .65s ease-out forwards; }
 @keyframes rgvTap { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
 /* analytics + locations cards */

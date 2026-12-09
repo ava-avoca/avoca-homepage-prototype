@@ -150,7 +150,7 @@
       for (let n = 0; tok === teamTok; n = (n + 1) % m.go.length) {
         const [spot, said] = m.go[n], [x, y] = SPOT[spot];
         el.classList.remove("say"); el.style.left = x + "%"; el.style.top = y + "%";
-        el.classList.toggle("flip", x > 60);
+        el.classList.toggle("rgv-left", x > 60); // pills hang left of the tip near the right edge
         await wait(1150); if (tok !== teamTok) return;
         const tap = document.createElement("span"); tap.className = "rgv-tap"; tap.style.cssText = `left:${x}%;top:${y}%;--c:${m.c}`;
         viz.firstElementChild.append(tap); setTimeout(() => tap.remove(), 700);
