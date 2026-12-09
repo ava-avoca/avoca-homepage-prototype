@@ -245,7 +245,7 @@
         "eyebrow": "Web Chat",
         "title": [
           "The chatbot that",
-          "actually books the job."
+          "actually books the job."
         ],
         "sub": "It answers real questions, shares your pricing and books the visit without leaving the chat.",
         "cta": {
@@ -267,7 +267,7 @@
         "items": [
           {
             "title": "Answers in seconds",
-            "text": "Answers come from your own services, pricing and policies."
+            "text": "It pulls from your own services, pricing and policies."
           },
           {
             "title": "Qualifies the visitor",
