@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "138"
+V = "139"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -661,7 +661,7 @@ def _table(t, comp, tid=""):
 # customer stories (same data as the customers pages) for the bento under the short-answer film
 _cs = _j.loads(open("data/customers.js").read().split("=", 1)[1].strip().rstrip(";"))
 CP_SILA = next(x for x in _cs if x["slug"] == "sila-services")
-CP_GRANITE = next(x for x in _cs if x["slug"] == "granite-comfort")
+CP_BRODY = next(x for x in _cs if x["slug"] == "brody-pennell-platform-consolidation")
 CP_MORE = [(next(x for x in _cs if x["slug"] == sl), line, num, label) for sl, line, num, label in [
     ("gbi-pools-outbound", "GBI Pools answers new leads in minutes, not days.", "<5 min", "lead response, down from a 24-hour goal"),
     ("genz-ryan-outbound", "Genz-Ryan books jobs it wouldn't have otherwise.", "115", "jobs booked in month one"),
@@ -704,9 +704,8 @@ def _bx_quote(c):
     return (f'<a class="bx bx-quote" href="customer.html?slug={c["slug"]}"><img class="bx-qlogo" src="{c["logo"]}" alt="Sila Services" loading="lazy">'
             f'<blockquote>“{_h.escape(q)}.”</blockquote><span class="bx-who">{_h.escape(c["quoteAuthorName"])}, {_h.escape(c["quoteAuthorTitle"])}, Sila Services</span></a>')
 CP_BX = "".join([
-    _bx_case(CP_GRANITE, "Nine call centers became one", ["HVAC & Plumbing", "9 brands"],
-             "One clean view of performance across the portfolio, and a 20% YoY revenue lift at the pilot brand.",
-             src="assets/customers/milestone.jpg"),
+    _bx_case(CP_BRODY, "Four platforms became one", ["HVAC", "Los Angeles, CA"],
+             "One AI workforce for voice, chat, text, web and outbound, and a booking rate up from ~70% to 90%."),
     _bx_tall(CP_GBI, "<5 min", ["Lead response", "Outbound"],
              "GBI Pools cut lead response from a 24-business-hour goal to under 5 minutes. Their first Outbound campaign booked over $100,000 in a week.",
              src="assets/customers/gbi-tall.jpg?v=4"),  # GBI shot for the tall card
@@ -728,7 +727,7 @@ SG_BX_SILA = "".join([
     _bx_said(CP_SILA, "I didn’t realize you were a digital assistant… I thought you were human, so well done.", "A caller to Astacio, a Sila brand in New York"),
     _bx_photo(CP_SILA, "assets/segments/sila-stock.jpg?v=2", "95%+", "of callers stay with the AI", "bx-narrow"),
 ])
-CP_LOGOS = [("l-granite.svg", "Granite Comfort"), ("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
+CP_LOGOS = [("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
             ("l-lodi.svg", "Lodi"), ("l-omnia.svg", "Omnia"), ("l-sila.svg", "Sila"), ("l-straightaway.svg", "Straightaway")]
 chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap" />\n  <link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')
 ctail = f"""

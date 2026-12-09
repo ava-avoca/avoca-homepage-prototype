@@ -24,7 +24,6 @@
     "Genz-Ryan": ["Single location", "HVAC, Plumbing & Electrical", "Burnsville, MN"],
     "Shipley Energy": ["Multi-division", "Energy & Fuel", "York, PA"],
     "Lodi Garage Door": ["3 markets", "Garage Door", "Phoenix, AZ"],
-    "Granite Comfort": ["9 brands", "HVAC & Plumbing", "6 states"],
     "Viking Pest Control": ["Multi-state", "Pest Control", "NJ, PA, DE & MD"],
   };
   const MENTIONS = [["Responder", /Responder|AI CSR|voice agent/i], ["Coach", /\bCoach\b/], ["Speed to Lead", /Speed to Lead/i], ["Outbound", /Outbound/i],
@@ -65,7 +64,7 @@
     const acc = document.getElementById("chFeature");
     acc.className = "ch-acc"; acc.setAttribute("role", "list");
     // accordion headline number per company, taken from each story's own ROI summary; companies without one show their summary line
-    const ACC_STATS = { "Granite Comfort": ["20%", "YoY revenue lift at their pilot brand"], "Brody Pennell": ["90%", "booking rate, up from ~70%"],
+    const ACC_STATS = { "Brody Pennell": ["90%", "booking rate, up from ~70%"],
       "Sila Services": ["$100M+", "revenue booked through Avoca this year"], "GBI Pools": ["<5 min", "lead response, down from a 24-hour goal"] };
     acc.innerHTML = panels.map((c, i) => { const s = ACC_STATS[c.name] ? { big: ACC_STATS[c.name][0], text: ACC_STATS[c.name][0] + " " + ACC_STATS[c.name][1] } : null;
       return `<div class="ch-pan${i ? "" : " open"}" role="listitem" data-i="${i}">
