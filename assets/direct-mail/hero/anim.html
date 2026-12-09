@@ -16,8 +16,7 @@ body { font-family: InterV, -apple-system, sans-serif; color: var(--ink); -webki
 #map { position:absolute; left:11px; top:11px; right:11px; bottom:11px; border-radius:16px; background:#eef2f6; overflow:hidden; }
 .st { position:absolute; background:#fff; }
 .hs { position:absolute; width:24px; height:30px; border-radius:3px; background:#fff; box-shadow: inset 0 0 0 1px #d3d9e2; }
-.hs i { position:absolute; inset:-4px; border-radius:6px; box-shadow: 0 0 0 2px var(--blue); opacity:0; }
-#ring { position:absolute; border-radius:50%; border:2px solid var(--blue); background: rgba(0,114,206,.06); pointer-events:none; }
+#ring { position:absolute; border-radius:50%; border:2px dashed rgba(0,114,206,.6); background: rgba(0,114,206,.04); pointer-events:none; }
 /* seed house */
 #seed { position:absolute; width:30px; height:24px; margin:-12px 0 0 -15px; border-radius:4px; background: var(--ink); display:flex; align-items:center; justify-content:center; color:#fff; font-size:14px; z-index:3; }
 .pill { position:absolute; display:flex; align-items:center; gap:8px; height:36px; padding:0 14px 0 12px; border-radius:10px; background:#fff; box-shadow: inset 0 0 0 1px var(--line); font-size:15px; font-weight:600; white-space:nowrap; z-index:4; }
@@ -87,14 +86,10 @@ body { font-family: InterV, -apple-system, sans-serif; color: var(--ink); -webki
 #strip .s.on { color: var(--blue); }
 #strip .ln { width:64px; height:3px; margin:0 14px; border-radius:2px; background:#e6e9ef; position:relative; overflow:hidden; }
 #strip .ln i { position:absolute; inset:0; background: var(--blue); transform-origin:0 50%; }
-/* legend + revenue */
-#legend { position:absolute; display:flex; gap:18px; height:40px; align-items:center; padding:0 16px; border-radius:10px; background:#fff; box-shadow: inset 0 0 0 1px var(--line); font-size:14px; font-weight:500; z-index:5; white-space:nowrap; }
-#legend span { display:flex; align-items:center; gap:8px; }
-#legend .sq { width:16px; height:12px; border-radius:2px; background: var(--blue); }
-#legend .rg { width:16px; height:12px; border-radius:3px; background:#fff; box-shadow: 0 0 0 2px var(--blue); }
+/* revenue */
 #rev { position:absolute; width:400px; padding:26px 28px 24px; border-radius:18px; background:#fff; box-shadow: inset 0 0 0 1px var(--line); z-index:8; text-align:left; }
 #rev .k { font-size:12px; font-weight:600; letter-spacing:.08em; color: var(--soft); }
-#rev .v { margin-top:8px; font-size:64px; line-height:1; font-weight:600; letter-spacing:-.035em; color: var(--blue); font-variant-numeric: tabular-nums; }
+#rev .v { margin-top:0; font-size:64px; line-height:1; font-weight:600; letter-spacing:-.035em; color: var(--blue); font-variant-numeric: tabular-nums; }
 #rev .sub { margin-top:10px; font-size:17px; font-weight:500; color: var(--mute); }
 #rev .rows { margin-top:18px; border-top:1px solid var(--line); padding-top:14px; display:flex; flex-direction:column; gap:10px; font-size:15px; font-weight:500; }
 #rev .rows div { display:flex; justify-content:space-between; } #rev .rows b { font-weight:600; font-variant-numeric: tabular-nums; }
@@ -107,7 +102,7 @@ body { font-family: InterV, -apple-system, sans-serif; color: var(--ink); -webki
     <div id="glass"><div id="map"><div id="streets"></div><div id="ring"></div><div id="houses"></div><div id="minis"></div><div id="seed"><i class="ph-fill ph-house"></i></div></div></div>
     <div class="pill" id="seedChip"><i class="pi ph-bold ph-check-circle"></i>AC install complete</div>
     <div class="pill blue" id="blast"><i class="pi ph-bold ph-broadcast"></i>Radius Blast · <span class="n" id="homes">0</span> homes</div>
-    <div class="pill" id="booked"><i class="pi ph-bold ph-calendar-check"></i><span><span class="n" id="bkn">0</span> neighbors booked</span></div>
+    <div class="pill" id="booked"><i class="pi ph-bold ph-calendar-check"></i><span><span class="n" id="bkn">0</span> jobs booked</span></div>
     <div id="kit"><div class="bar"><b></b><b></b><b></b>&nbsp;comfortairaustin.com</div>
       <div class="bd"><div class="k">BRAND KIT</div><div class="logo" id="kLogo"><div class="lm"><i class="ph-bold ph-wind"></i></div>Comfort Air</div>
       <div class="sw" id="kSw"><span style="background:#0072ce"></span><span style="background:#0d204f"></span><span style="background:#efe8dc"></span></div><div class="ph" id="kPh"></div></div></div>
@@ -127,11 +122,9 @@ body { font-family: InterV, -apple-system, sans-serif; color: var(--ink); -webki
           <div class="cb"><span>Call or scan<br>to book</span><b>(512) 555-0140</b></div>
           <small>Valid for residential customers in our service area. One per household.</small></div>
         <div class="adr"><div class="ind">Prsrt Mktg<br>U.S. Postage<br>Paid<br>Avoca</div><div class="to"><small>*****AUTO**5-DIGIT 78704</small>The Lee Family<br>1426 Oak St<br>Austin TX 78704</div><div class="imb" id="imb"></div></div></div>
-    </div></div></div>
     </div></div>
     <div id="strip"><div class="s" id="s1"><i class="pi ph-bold ph-printer"></i>Printing</div><div class="ln"><i id="l1"></i></div><div class="s" id="s2"><i class="pi ph-bold ph-truck"></i>In transit</div><div class="ln"><i id="l2"></i></div><div class="s" id="s3"><i class="pi ph-bold ph-mailbox"></i>Delivered</div></div>
-    <div id="legend"><span><i class="sq"></i>Called the card</span><span><i class="rg"></i>Matched by address</span></div>
-    <div id="rev"><div class="k">RADIUS BLAST RESULT</div><div class="v" id="revV"></div><div class="sub">from one finished job</div>
+    <div id="rev"><div class="v" id="revV"></div><div class="sub">from one finished job</div>
       <div class="rows"><div><span>Called the card</span><b>9 jobs</b></div><div><span>Matched by address</span><b>5 jobs</b></div></div></div>
   </div>
 </div>
@@ -148,7 +141,7 @@ const io = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, o3 = p
 function bez(x1, y1, x2, y2) { const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
   const sx = t => ((ax * t + bx) * t + cx) * t, sy = t => ((ay * t + by) * t + cy) * t, dx = t => (3 * ax * t + 2 * bx) * t + cx;
   return x => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x; for (let i = 0; i < 8; i++) { const d = dx(t); if (Math.abs(d) < 1e-6) break; t -= (sx(t) - x) / d; } return sy(clamp(t)); }; }
-const spring = bez(.22, 1, .36, 1), pop = bez(.34, 1.4, .64, 1), seg = (t, a, b) => clamp((t - a) / (b - a));
+const spring = bez(.22, 1, .36, 1), seg = (t, a, b) => clamp((t - a) / (b - a));
 const mixc = (a, b, p) => { const h = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)); const A = h(a), B = h(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], p))).join(',')})`; };
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 function drawBg() { if (NOBG) { g.clearRect(0, 0, W, H); return; } g.fillStyle = '#7fbcf0'; g.fillRect(0, 0, W, H); }
@@ -168,7 +161,7 @@ for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < ys.length - 1; j++) 
 }
 const SEED = { x: 435, y: 300 + SW / 2 + 12 + 15 };          // the finished install: a house on the middle street
 const hEl = $('houses');
-houses.forEach(h => { h.d = Math.hypot(h.x - SEED.x, h.y - SEED.y); h.el = document.createElement('div'); h.el.className = 'hs'; h.el.style.left = (h.x - 12) + 'px'; h.el.style.top = (h.y - 15) + 'px'; h.el.innerHTML = '<i></i>'; hEl.appendChild(h.el); });
+houses.forEach(h => { h.d = Math.hypot(h.x - SEED.x, h.y - SEED.y); h.el = document.createElement('div'); h.el.className = 'hs'; h.el.style.left = (h.x - 12) + 'px'; h.el.style.top = (h.y - 15) + 'px'; hEl.appendChild(h.el); });
 const R = 300;                                               // blast radius (map px)
 const tgt = houses.filter(h => h.d < R && h.d > 14).sort((a, b) => a.d - b.d);
 tgt.forEach((h, i) => { h.k = i; h.r = rnd(); });
@@ -234,33 +227,30 @@ window.render = function (t) {
   let delivered = 0;
   tgt.forEach(h => {
     const a = M0 + (h.k / tgt.length) * 1.9 + h.r * .25, p = seg(t, a, a + .75), q = io(p);
-    const x = lerp(cx0, h.x, q), y = lerp(cy0, h.y, q) - 60 * Math.sin(Math.PI * q);
-    h.m.style.display = p > 0 && p < 1 ? 'block' : 'none'; h.m.style.left = x + 'px'; h.m.style.top = y + 'px'; h.m.style.transform = `scale(${.6 + .4 * Math.sin(Math.PI * q) + .2 * q}) rotate(${(1 - q) * 20}deg)`; h.m.style.opacity = clamp(p * 6);
+    const x = lerp(cx0, h.x, q), y = lerp(cy0, h.y, q) - 24 * Math.sin(Math.PI * q);
+    h.m.style.display = p > 0 && p < 1 ? 'block' : 'none'; h.m.style.left = x + 'px'; h.m.style.top = y + 'px'; h.m.style.transform = `scale(${.8 + .2 * q})`; h.m.style.opacity = clamp(p * 6);
     h.got = p >= 1 && t < OUT[1]; if (h.got) delivered++;
   });
   const strip = io(seg(t, 7.4, 7.9)) * (1 - io(seg(t, 10.9, 11.3)));
   place($('strip'), 0, GY + GH - 46, strip, 1);
   const pr = seg(t, 7.7, 10.5); $('l1').style.transform = `scaleX(${clamp(pr * 2)})`; $('l2').style.transform = `scaleX(${clamp(pr * 2 - 1)})`;
   ['s1', 's2', 's3'].forEach((id, i) => $(id).classList.toggle('on', pr >= i / 2 - .001 && t > 7.6));
-  // bookings: neighbours light up (solid = called the card, ring = matched by address); counter climbs
+  // bookings: booked neighbours fade to solid blue one after another; the count sits in the bottom bar
   let nb = 0;
   const outOrder = h => OUT[0] + (1 - h.d / R) * 1.4;     // reset: outer houses clear first, back toward the seed
   tgt.forEach(h => {
     const on = clamp(h.d < R * wave ? 1 : 0) * (1 - io(seg(t, outOrder(h), outOrder(h) + .5)));
-    let bg = mixc('#ffffff', '#d6e7f7', on), sh = `inset 0 0 0 1px ${mixc('#d3d9e2', '#9cc3e8', on)}`, ringO = 0;
+    let bg = mixc('#ffffff', '#d6e7f7', on), sh = `inset 0 0 0 1px ${mixc('#d3d9e2', '#9cc3e8', on)}`;
     if (h.book) {
-      const a = 10.9 + h.bn * .22, p = pop(seg(t, a, a + .5)) * (1 - io(seg(t, outOrder(h) - .2, outOrder(h) + .3)));
+      const a = 11.2 + h.bn * .2, p = io(seg(t, a, a + .6)) * (1 - io(seg(t, outOrder(h) - .2, outOrder(h) + .3)));
       if (p > .5 && t < OUT[0] + 1) nb++;
-      if (h.book === 'call') { bg = mixc(mixc('#ffffff','#d6e7f7',on).replace(/rgb\((\d+),(\d+),(\d+)\)/,(m,a,b,c)=>'#'+[a,b,c].map(v=>(+v).toString(16).padStart(2,'0')).join('')), '#0072ce', clamp(p)); if (p > .02) sh = 'none'; }
-      else ringO = clamp(p);
-      h.el.style.transform = `scale(${1 + .25 * Math.sin(Math.PI * clamp(seg(t, a, a + .5)))})`;
-    } else h.el.style.transform = '';
-    h.el.style.background = bg; h.el.style.boxShadow = sh; h.el.firstChild.style.opacity = ringO;
+      bg = mixc(mixc('#ffffff', '#d6e7f7', on).replace(/rgb\((\d+),(\d+),(\d+)\)/, (m, a, b, c) => '#' + [a, b, c].map(v => (+v).toString(16).padStart(2, '0')).join('')), '#0072ce', p); if (p > .02) sh = 'none';
+    }
+    h.el.style.background = bg; h.el.style.boxShadow = sh;
   });
   houses.forEach(h => { if (h.k == null) { h.el.style.background = '#fff'; } });
-  place($('booked'), sx, sy - 40, io(seg(t, 10.8, 11.2)) * (1 - io(seg(t, 14.4, 14.8))), 1);
+  place($('booked'), 0, GY + GH - 46, io(seg(t, 11.1, 11.5)) * (1 - io(seg(t, 14.4, 14.8))), 1);
   $('bkn').textContent = nb;
-  place($('legend'), 0, GY + GH - 46, io(seg(t, 11.0, 11.5)) * (1 - io(seg(t, 19.2, 19.6))), 1);
   // revenue: the payoff card, digits roll; then the map winds back to the single house
   const rv = spring(seg(t, 14.6, 15.2)) * (1 - io(seg(t, 18.8, 19.3)));
   place($('rev'), 0, -50 + 14 * (1 - rv), rv, .96 + .04 * rv);
