@@ -134,14 +134,14 @@
       "slug": "human-in-the-loop",
       "live": "https://www.avoca.ai/human-in-the-loop",
       "seo_title": "Human in the Loop",
-      "meta": "When a call needs a person, Avoca's AI CSR hands it to a trained Avoca CSR who has the full story and books the job in your CRM.",
+      "meta": "Human in the Loop is Avoca's in-house team of CSRs, trained specifically for the handoff from our AI CSR. When a call needs a person, they pick up with the full story and book the job in your CRM.",
       "hero": {
         "eyebrow": "Human in the Loop",
         "title": [
           "The AI CSR with",
           "real people behind it."
         ],
-        "sub": "When a call needs a person, our trained CSRs pick up and book the job.",
+        "sub": "Avoca's own in-house CSRs, trained specifically for the AI handoff.",
         "cta": {
           "label": "Book a Demo",
           "href": "#talk"
@@ -156,19 +156,19 @@
         "anim": "assets/human-in-the-loop/hero/anim.html"
       },
       "why": {
-        "title": "Why it works",
+        "title": "How it works",
         "items": [
           {
-            "title": "Hands off at the right moment",
-            "text": "The AI handles most calls and brings in a person when one is needed."
+            "title": "Our own in-house CSRs",
+            "text": "A team at Avoca that takes over when a call needs a person."
           },
           {
-            "title": "Picks up with the full story",
-            "text": "Our CSR sees who is calling, why, and their account before saying hello."
+            "title": "Trained for the Avoca handoff",
+            "text": "They know home services and our platform, and read the AI's summary before saying hello."
           },
           {
             "title": "Books it in your CRM",
-            "text": "The CSR books the job right in your CRM, just like the AI would."
+            "text": "Our CSR finishes the call and books the job, just like the AI would."
           }
         ]
       },
