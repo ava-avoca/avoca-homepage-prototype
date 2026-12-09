@@ -189,6 +189,8 @@ html, body { margin: 0; background: color-mix(in srgb, #0f3a6e 22%, #000); }
   --as-i: 2;
 }
 
+/* Book Demo sits closer to the lede than the hero's gap: the pull-up is
+ * paid back below it, so the centred headline doesn't move. */
 .as-hero__action {
   position: relative;
   z-index: 2;
@@ -197,6 +199,7 @@ html, body { margin: 0; background: color-mix(in srgb, #0f3a6e 22%, #000); }
   align-items: center;
   gap: var(--space-md);
   width: min(100%, calc(var(--space-2xl) * 11));
+  margin-block: calc(var(--space-2xl) * -1) var(--space-2xl);
 }
 
 /* "backwards", not "both": a fill that holds the blur keyframe after the
@@ -793,6 +796,10 @@ html, body { margin: 0; background: color-mix(in srgb, #0f3a6e 22%, #000); }
 
   .as-hero__copy {
     gap: var(--space-md);
+  }
+
+  .as-hero__action {
+    margin-block: calc(var(--space-xl) * -1) var(--space-xl);
   }
 
   .as-form {
