@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "142"
+V = "143"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -2128,12 +2128,13 @@ def _pr_proof(X):
         top = max(c[1] for c in V["cols"])
         bars = "".join(f'<li class="{"px-on" if len(c) > 2 and c[2] else ""}"><em>{c[1]:g}%</em><i style="--k:{c[1] / top:.3f}"></i><span>{_e(c[0])}</span></li>' for c in V["cols"])
         return f'<p class="px-ph">{_e(V["title"])}</p><ul class="px-cols">{bars}</ul>'
+    # tag and viz are optional: without them a card is just the big number and one line (Carey, Slack 2026-12-09: "this is
+    # too hard to read and needs. simpler." about the version with labels and charts).
+    def viz(V): return f'<div class="px-viz">{pairs(V) if V["type"] == "pairs" else cols(V)}</div>'
     cards = "".join(f"""
-          <li class="px-card">
-            <h3>{_e(c["tag"])}</h3>
+          <li class="px-card">{f'<h3>{_e(c["tag"])}</h3>' if c.get("tag") else ""}
             <p class="px-big">{_e(c["big"])}</p>
-            <p class="px-line">{_e(c["text"])}</p>
-            <div class="px-viz">{pairs(c["viz"]) if c["viz"]["type"] == "pairs" else cols(c["viz"])}</div>
+            <p class="px-line">{_e(c["text"])}</p>{viz(c["viz"]) if c.get("viz") else ""}
           </li>""" for c in X["items"])
     return f"""    <section class="pr-gb pr-px" aria-labelledby="prProof">
       <div class="pr-px-in">
