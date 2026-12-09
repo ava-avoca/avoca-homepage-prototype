@@ -412,14 +412,14 @@
       "slug": "google-lsa",
       "live": "https://www.avoca.ai/google-lsa",
       "seo_title": "Google LSA",
-      "meta": "Direct booking from Google Local Services Ads. Every lead called back in seconds and booked in your CRM.",
+      "meta": "Avoca answers every Call, Message and Book tap on your Google Local Services ad and books the job into your CRM.",
       "hero": {
         "eyebrow": "Google LSA",
         "title": [
-          "Answer every lead.",
-          "Instantly."
+          "Whatever they tap on your ad,",
+          "Avoca books the job."
         ],
-        "sub": "Direct booking from Google Local Services Ads.",
+        "sub": "Your Google Local Services ad has three buttons. Avoca answers all three, day or night, and every job lands in your CRM.",
         "cta": {
           "label": "Book a Demo",
           "href": "#talk"
@@ -434,19 +434,19 @@
         "anim": "assets/google-lsa/hero/anim.html"
       },
       "why": {
-        "title": "Why it works",
+        "title": "How Avoca answers each button",
         "items": [
           {
-            "title": "A lead comes in",
-            "text": "A homeowner calls or messages your ad."
+            "title": "If they tap Call, Responder answers",
+            "text": "It picks up right away and books the job while they're still on the phone."
           },
           {
-            "title": "AI calls back in seconds",
-            "text": "Before they try the next provider."
+            "title": "If they tap Message, Speed to Lead answers",
+            "text": "It replies in seconds inside Google's messaging and books the job in the thread."
           },
           {
-            "title": "Booked in your CRM",
-            "text": "Ready to dispatch."
+            "title": "If they tap Book, Simple Scheduler opens",
+            "text": "They pick a time your team can actually take, without having to call."
           }
         ]
       },
@@ -461,13 +461,8 @@
             "dur": 7
           },
           {
-            "title": "Turn the Book button into jobs",
-            "text": "Avoca is a Google-approved Booking Partner. Book on your ad opens your real schedule.",
-            "dur": 7
-          },
-          {
             "title": "Land every job in your CRM",
-            "text": "Name, address, service and the Google LSA campaign. Dispatch has everything.",
+            "text": "Each job comes in with the name, address, service and LSA campaign, so dispatch has everything.",
             "dur": 7
           },
           {
@@ -475,6 +470,39 @@
             "text": "Rate spam or out-of-area leads to Google from Avoca and request the credit.",
             "dur": 7
           }
+        ]
+      },
+      "gband": {
+        "badge": "Reserve with Google Partner",
+        "title": "Book straight from Google",
+        "text": "Google approved Avoca as a Booking Partner, so customers can book from your ad without calling.",
+        "link": {
+          "label": "See Simple Scheduler",
+          "href": "simple-scheduler.html"
+        },
+        "query": "furnace repair near me",
+        "ads": [
+          {
+            "name": "Summit Ridge Heating & Air",
+            "rating": "4.9",
+            "reviews": "318",
+            "meta": "12 years in business · Serves Denver",
+            "hours": "Open 24 hours · (720) 555-0142",
+            "book": true
+          },
+          {
+            "name": "Front Range Comfort Co.",
+            "rating": "4.7",
+            "reviews": "96",
+            "meta": "8 years in business · Serves Denver",
+            "hours": "Open · Closes 6 PM · (303) 555-0187",
+            "book": false
+          }
+        ],
+        "booked": [
+          "You're booked",
+          "Fri, Dec 11 · 10 AM–12 PM",
+          "Added to ServiceTitan"
         ]
       },
       "stories": [
