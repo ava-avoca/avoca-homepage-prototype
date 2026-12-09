@@ -557,21 +557,22 @@
       "features": {
         "title": "Direct mail that fills your schedule",
         "sub": "Designed, approved and mailed in a day, all in one place.",
+        "demo": "direct-mail",
         "items": [
           {
             "title": "AI-Designed in Your Brand",
-            "text": "Write a one-line offer. Get three postcards in your brand.",
-            "board": "A one-line offer becomes three postcard options in brand; the cursor picks one and nudges the headline."
+            "text": "Turn your last card into a seasonal one in a minute. Just ask for the edits.",
+            "dur": 9
           },
           {
             "title": "Mail the Right Homes",
-            "text": "Target from ServiceTitan: maintenance, unsold estimates, win-back and more.",
-            "board": "ServiceTitan in the centre; campaign types draw out (Maintenance, Unsold estimates, Thank you, Win-back, Radius Blast); Unsold estimates lights and a stack counts up."
+            "text": "Advanced targeting like Radius Blast and property filters. Pick a radius and mail every home in it.",
+            "dur": 9
           },
           {
-            "title": "One Sequence With Your Texts and Calls",
-            "text": "Postcards run in the same sequence and stop when they book.",
-            "board": "Day 1 text, Day 3 text, postcard for 3 customers; one books Day 3 and their postcard greys to Stopped · booked."
+            "title": "Follow Up With a Text to Close the Deal",
+            "text": "When the card lands, a text follows up and books the job.",
+            "dur": 8
           }
         ]
       },
