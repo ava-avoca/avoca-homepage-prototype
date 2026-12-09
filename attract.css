@@ -110,12 +110,36 @@ html, body { margin: 0; background: color-mix(in srgb, #0f3a6e 22%, #000); }
   height: 100%;
 }
 
-.as-hero__logo {
-  height: calc(var(--space-lg) * 1.25);
-  width: auto;
+/* "Avoca | Attract": the Avoca logo, a thin vertical rule, then the product name. */
+.as-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--space-md) * 0.875);
   margin-bottom: var(--space-sm);
   color: var(--as-navy);
+  text-decoration: none;
   --as-i: 0;
+}
+
+.as-hero__logo {
+  display: block;
+  height: calc(var(--space-lg) * 1.25);
+  width: auto;
+}
+
+.as-lockup__bar {
+  width: 1px;
+  height: calc(var(--space-lg) * 1.1);
+  background: color-mix(in srgb, var(--as-navy) 40%, transparent);
+}
+
+.as-lockup__name {
+  font-size: calc(var(--space-lg) * 0.95);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  /* Optical nudge: sits on the wordmark's baseline, not the icon's centre. */
+  translate: 0 calc(var(--space-xs) * 0.5);
 }
 
 /* Headline group and signup group sit as one column, centred in the hero. */
@@ -175,7 +199,7 @@ html, body { margin: 0; background: color-mix(in srgb, #0f3a6e 22%, #000); }
 
 /* "backwards", not "both": a fill that holds the blur keyframe after the
  * intro would keep the form from frosting what's behind it. */
-.as-hero__logo,
+.as-lockup,
 .as .as-hero__title,
 .as-hero__lede,
 .as-hero__action > * {
@@ -651,7 +675,7 @@ html, body { margin: 0; background: color-mix(in srgb, #0f3a6e 22%, #000); }
   .as-rule::after,
   .as-rule__node,
   .as-rule__node::after,
-  .as-hero__logo,
+  .as-lockup,
   .as .as-hero__title,
   .as-hero__lede,
   .as-hero__action > *,
