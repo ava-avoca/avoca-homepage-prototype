@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "140"
+V = "141"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -1828,7 +1828,8 @@ def _ob_media(s):  # the story's own YouTube film, muted and looping behind; the
     return f'          <div class="ob-st-main cr-skel" role="img" aria-label="{_e(s["name"])} customer video to come"></div>'
 _OB_QM = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" transform="rotate(180 128 128)" d="M116,72v88a48.05,48.05,0,0,1-48,48,8,8,0,0,1,0-16,32,32,0,0,0,32-32v-8H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56h60A16,16,0,0,1,116,72ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Z"/></svg>'  # the customer stories' sharp slab quote mark (same as QMK)
 def _ob_story(s, i):
-    logo = f'<img class="ob-st-logo" src="{s["logo"]}" alt="{_e(s["name"])}" loading="lazy">' if s["logo"] else f'<span class="ob-st-logo cr-skel" role="img" aria-label="{_e(s["name"])} logo to come"></span>'
+    lh = f' style="--logo-h:{s["logo_h"]}px"' if s.get("logo_h") else ""  # per-story logo height (a round mark needs more than a wordmark)
+    logo = f'<img class="ob-st-logo" src="{s["logo"]}" alt="{_e(s["name"])}"{lh} loading="lazy">' if s["logo"] else f'<span class="ob-st-logo cr-skel" role="img" aria-label="{_e(s["name"])} logo to come"></span>'
     q = f'<blockquote class="ob-st-q"><span class="st-qmark ob-st-qm">{_OB_QM}</span><p>“{_e(s["quote"])}”</p><footer><b>{_e(s["by"])}</b> {_e(s["role"])}</footer></blockquote>' if s.get("quote") else ""
     return f"""      <section class="cr-panel ob-st{" cr-flip" if i % 2 else ""}" aria-labelledby="obSt{i}">
         <div class="cr-panel-img ob-st-media">
@@ -1946,7 +1947,7 @@ def _pr_story(key):
     slug = x.get("case", key)
     c = _CS_BY[slug]
     return {"logo": c["logo"], "name": x["name"], "title": x.get("headline") or c.get("caseStudyTitle") or c["title"], "stat": x["stat"], "stat_label": x.get("stat_label", ""),
-            "quote": x.get("quote", ""), "by": x.get("by", ""), "role": x.get("role", ""), "href": f"customer.html?slug={slug}", "img": x.get("img") or _cimg(c)}
+            "quote": x.get("quote", ""), "by": x.get("by", ""), "role": x.get("role", ""), "href": f"customer.html?slug={slug}", "img": x.get("img") or _cimg(c), "logo_h": x.get("logo_h")}
 _DEMO_IC = None
 def _demo_ic(n):
     global _DEMO_IC

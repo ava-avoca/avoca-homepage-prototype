@@ -800,16 +800,18 @@
   "stories": {
     "lodi-garage-door-record-months": {
       "name": "Lodi Garage Door",
-      "stat": "Up to 70%",
-      "stat_label": "closing rate, after its best months on record",
+      "stat": "1,000+",
+      "stat_label": "calls answered in 90 days that used to go to voicemail",
+      "logo_h": 64,
       "by": "Sam Sciotto",
       "role": "President, Lodi Garage Door",
       "quote": "We had our best service month in December. We followed that with our best replacement month in probably the company's history in January.",
-      "headline": "Handles sales and service"
+      "headline": "Handle sales and service"
     },
     "shipley-energy-complexity": {
       "name": "Shipley Energy",
       "stat": "39 at once",
+      "logo_h": 52,
       "stat_label": "calls handled at the same time through a cold winter",
       "by": "Paul Maruszewski",
       "role": "IT Director, Shipley Energy",
