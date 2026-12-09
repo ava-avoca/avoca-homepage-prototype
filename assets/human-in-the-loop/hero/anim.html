@@ -1,0 +1,451 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css"><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css"><link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+@font-face { font-family: InterV; src: url(Inter-var.ttf); font-weight: 100 900; }
+:root { --ink:#0d204f; --mute:#566384; --soft:#7a849e; --line:#dde0e6; --blue:#0072ce; --green:#0072ce; }
+* { box-sizing: border-box; }
+html, body { margin:0; overflow:hidden; background:#7fbcf0; }
+body { font-family: InterV, -apple-system, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; font-feature-settings: 'cv11','ss01'; }
+#stage { position:absolute; left:0; top:0; overflow:hidden; }
+#bgc { position:absolute; left:0; top:0; }
+#grain { position:absolute; inset:0; opacity:.085; mix-blend-mode: overlay; pointer-events:none; }
+
+#glass { position:absolute; border-radius:26px; transform-origin: 50% 50%;
+  background: rgba(255,255,255,.30);
+  backdrop-filter: blur(26px) saturate(150%) brightness(1.06); -webkit-backdrop-filter: blur(26px) saturate(150%) brightness(1.06);
+  border: 1px solid rgba(255,255,255,.55);
+  box-shadow: none; }
+#card { position:absolute; left:11px; top:11px; right:11px; bottom:11px; border-radius:16px; background:#fff; overflow:hidden;
+  box-shadow: none; }
+.layer { position:absolute; left:0; top:0; will-change: opacity, transform, filter; }
+
+/* incoming-call pill (same footprint as outbound's composer) */
+.pill { height:84px; display:flex; align-items:center; padding: 0 24px 0 26px; }
+.pcirc { position:relative; width:52px; height:52px; border-radius:50%; background: var(--blue); display:flex; align-items:center; justify-content:center; flex:none;
+  box-shadow: none; }
+.pring { position:absolute; inset:0; border-radius:50%; border:3px solid var(--blue); opacity:0; }
+#phico { display:block; }
+.ptxt { margin-left:16px; }
+.plabel { position:relative; height:20px; font-size:14.5px; width:230px; }
+.plabel > span { position:absolute; left:0; top:0; white-space:nowrap; display:flex; align-items:center; gap:7px; line-height:20px; }
+#lab1 { color: var(--mute); }
+#lab2 { color:#0072ce; font-weight:500; }
+.pnum { font-size:23px; font-weight:600; letter-spacing:-.01em; margin-top:2px; font-variant-numeric: tabular-nums; line-height:28px; }
+.pclock { margin-left:auto; display:flex; align-items:center; gap:8px; background:#efe8dc; border-radius:999px; padding: 9px 16px 9px 13px; font-size:16px; font-weight:500; color:#566384; font-variant-numeric: tabular-nums; }
+
+/* call card */
+#L1 { padding: 28px 32px; }
+.ptitle { font-size:18px; font-weight:600; letter-spacing:-.01em; }
+.badge { font-size:12px; font-weight:500; color:#566384; background:#efe8dc; border-radius:999px; padding: 4px 10px; }
+.chead { display:flex; justify-content:space-between; align-items:flex-start; }
+.live { display:flex; align-items:center; gap:7px; font-size:13px; color: var(--mute); margin-top:3px; }
+.dot { width:8px; height:8px; border-radius:50%; background: var(--green); position:relative; flex:none; }
+.dot i { position:absolute; inset:-4px; border-radius:50%; border:2px solid var(--green); }
+.count { font-size:14px; color: var(--mute); font-variant-numeric: tabular-nums; margin-top:4px; }
+.count b { color: var(--ink); font-weight:600; }
+.caller { display:flex; align-items:center; margin-top:20px; }
+.av { width:42px; height:42px; border-radius:50%; background:#efe8dc; color:#0d204f; font-weight:600; font-size:15px; display:flex; align-items:center; justify-content:center; flex:none; }
+.nrow { display:flex; align-items:center; gap:10px; }
+.cname { font-size:16px; font-weight:600; }
+.chip { font-size:12px; font-weight:500; color:#0d204f; background:#efe8dc; border-radius:999px; padding: 3px 10px; }
+.csub { font-size:13px; color: var(--mute); margin-top:2px; }
+.wave { display:flex; align-items:center; gap:3px; height:30px; margin-left:auto; margin-right:16px; }
+.wave i { display:block; width:3px; border-radius:2px; background:#dde0e6; }
+.timer { font-size:14px; color: var(--mute); font-variant-numeric: tabular-nums; width:38px; text-align:right; }
+.recog { margin-top:16px; display:flex; align-items:center; gap:12px; padding: 11px 14px 11px 12px; border-radius:14px; background:#f8f6f2; box-shadow: inset 0 0 0 1px #dde0e6; }
+.rico { width:30px; height:30px; border-radius:50%; background:#efe8dc; display:flex; align-items:center; justify-content:center; flex:none; }
+.rfacts { font-size:15.5px; font-weight:500; display:flex; align-items:center; gap:9px; white-space:nowrap; }
+.rfacts .sep { color:#7a849e; }
+.recog .badge { margin-left:auto; background:#efe8dc; }
+#txw { margin-top:18px; overflow:hidden; }
+.tx { display:flex; flex-direction:column; gap:12px; }
+.mark { width:28px; height:28px; border-radius:50%; background: var(--blue); display:flex; align-items:center; justify-content:center; flex:none; }
+.mark img { width:16px; height:16px; }
+.msg { display:flex; gap:10px; align-items:flex-end; }
+.msg.me { flex-direction: row-reverse; }
+.msg .mark { width:26px; height:26px; }
+.msg .mark img { width:14px; height:14px; }
+.who { font-size:12px; color: var(--soft); margin: 0 0 4px 2px; }
+.msg .mark.hm { background:#dde0e6; overflow:hidden; } .msg .mark.hm img { width:100%; height:100%; object-fit:cover; display:block; }
+#who3 { font-size:15px; font-weight:500; color:#0072ce; margin:0 0 6px 2px; }
+.me .who { text-align:right; margin-right:2px; }
+.b { font-size:16px; line-height:24px; padding: 11px 15px; border-radius:16px; max-width: 540px; }
+.agent .b { background:#efe8dc; border-bottom-left-radius:6px; }
+.me .b { background:#efe8dc; border-bottom-right-radius:6px; }
+.booked { margin-top:16px; border-radius:14px; background:#f8f6f2; box-shadow: inset 0 0 0 1px #dde0e6; overflow:hidden; }
+.bkh { display:flex; align-items:center; gap:12px; padding: 13px 16px; }
+.gchk { width:28px; height:28px; border-radius:50%; background: var(--green); display:flex; align-items:center; justify-content:center; flex:none; }
+.bk1 { font-size:15px; font-weight:600; }
+.bk2 { margin-left:auto; font-size:13px; color:#0072ce; display:flex; align-items:center; gap:6px; font-weight:500; }
+.brow { display:flex; align-items:center; height:42px; padding: 0 16px 0 56px; border-top:1px solid #dde0e6; font-size:15px; }
+.brow .k { width:78px; color: var(--mute); font-size:14px; flex:none; }
+.brow .v { font-weight:500; }
+.sent { margin-top:12px; display:flex; align-items:center; gap:11px; padding: 11px 16px 11px 13px; border-radius:14px; background:#fff; box-shadow: inset 0 0 0 1px #dde0e6; font-size:15px; font-weight:500; }
+.sico { width:28px; height:28px; border-radius:50%; background:#efe8dc; display:flex; align-items:center; justify-content:center; flex:none; }
+.sent .ok { margin-left:auto; display:flex; }
+
+/* overnight summary */
+#L2 { padding: 30px 32px; }
+.rhead { display:flex; justify-content:space-between; align-items:flex-start; }
+.rtitle { font-size:20px; font-weight:600; letter-spacing:-.01em; }
+.rtitle span { color: var(--soft); font-weight:500; }
+.rsub { font-size:14px; color: var(--mute); margin-top:3px; }
+.livebadge { display:flex; align-items:center; gap:7px; font-size:12.5px; font-weight:500; color:#0072ce; background:#f8f6f2; border-radius:999px; padding: 5px 11px 5px 9px; }
+.tiles { display:flex; gap:12px; margin-top:22px; }
+.tile { flex:1; border:1px solid #dde0e6; border-radius:14px; padding: 15px 18px 14px; }
+.tl { font-size:13px; color: var(--mute); }
+.tv { font-size:38px; font-weight:600; letter-spacing:-.02em; margin-top:4px; font-variant-numeric: tabular-nums; }
+.chart { margin-top:20px; }
+.chd { display:flex; justify-content:space-between; font-size:14px; font-weight:500; }
+.chd span { color: var(--soft); font-weight:400; }
+.bars { position:relative; height:170px; margin-top:12px; display:flex; align-items:flex-end; justify-content:space-between; padding: 0 22px; border-bottom:1px solid #dde0e6; }
+.bar { width:44px; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+.bar i { display:block; width:100%; border-radius:9px 9px 4px 4px; background: #0072ce; }
+.bar b { font-size:14px; font-weight:600; margin-bottom:6px; font-variant-numeric: tabular-nums; }
+.days { display:flex; justify-content:space-between; padding: 8px 22px 0; }
+.days span { width:44px; text-align:center; font-size:13px; color: var(--mute); }
+
+/* styleguide pass: solid colours from tokens.css; no gradients, glass, glows or green */
+#glass { background:#f8f6f2; backdrop-filter:none; -webkit-backdrop-filter:none; border:1px solid rgba(13,32,79,.14); box-shadow:none; }
+#card { box-shadow:none; border:1px solid rgba(13,32,79,.14); }
+#grain { display:none; }
+.shimmer { background:none !important; -webkit-background-clip:border-box; background-clip:border-box; color:#566384; }
+#cursor { filter:none; } #cursor path { fill:#0d204f; }
+.livebadge { display:none; } /* no little "Live" moments */
+/* scannable pass (matches outbound): fewer words, bigger type, nothing under 15px, weight 500+ */
+body { font-weight:500; }
+.pill { height:96px; padding:0 26px 0 28px; }
+.pcirc { width:60px; height:60px; }
+#phico { width:28px; height:28px; }
+.ptxt { margin-left:18px; }
+.plabel { height:22px; font-size:16px; width:280px; }
+.plabel > span { line-height:22px; gap:8px; }
+.plabel .dot { width:9px; height:9px; }
+.pnum { font-size:26px; line-height:32px; }
+.pclock { font-size:17px; padding:10px 18px 10px 14px; }
+.pclock svg { width:18px; height:18px; }
+.caller { margin-top:0; }
+.av { width:48px; height:48px; font-size:17px; }
+.cname { font-size:20px; }
+.wave { height:36px; gap:4px; margin-right:18px; }
+.wave i { width:5px; } .wave { gap:6px !important; }
+.timer { font-size:16px; width:44px; }
+.recog { padding:13px 16px 13px 13px; gap:13px; }
+.rico { width:34px; height:34px; } .rico svg { width:18px; height:18px; }
+.rfacts { font-size:18px; gap:10px; }
+.mark { width:30px; height:30px; } .mark img { width:17px; height:17px; }
+.msg .mark { width:30px; height:30px; } .msg .mark img { width:17px; height:17px; }
+.b { font-size:20px; line-height:28px; padding:12px 18px; }
+.me .b { background:#0072ce; color:#fff; }
+#L1 .msg.agent { transform-origin:0 100%; } #L1 .msg.me { transform-origin:100% 100%; }
+.bkh { padding:15px 18px; gap:13px; }
+.gchk { width:32px; height:32px; } .gchk svg { width:17px; height:17px; }
+.bk1 { font-size:20px; }
+.bk2 { font-size:16px; gap:7px; } .bk2 svg { width:15px; height:15px; }
+.brow { height:52px; padding:0 18px 0 63px; font-size:18px; }
+.brow .k { width:92px; font-size:17px; }
+.sent { font-size:18px; padding:13px 18px 13px 14px; gap:13px; }
+.sico { width:32px; height:32px; } .sico svg { width:16px; height:16px; }
+.sent .ok svg { width:19px; height:19px; }
+.rtitle { font-size:24px; }
+.tl { font-size:16px; }
+.tv { font-size:46px; }
+.chd { font-size:17px; }
+.bar b { font-size:16px; }
+.days span { font-size:15px; }
+.tv .odo { display:block; line-height:1.2; margin:0 -.15em -.12em; padding:0 .15em .12em;
+  -webkit-mask-image:linear-gradient(transparent 0, #000 16%, #000 86%, transparent 100%); mask-image:linear-gradient(transparent 0, #000 16%, #000 86%, transparent 100%); }
+.tv .od { display:inline-block; vertical-align:top; height:1.2em; overflow:hidden; }
+.tv .od-c { display:inline-block; vertical-align:top; }
+.tv .od-s { display:block; } .tv .od-s > span { display:block; height:1.2em; }
+/* overnight dashboard: wide card, 4 tiles, chart + booked jobs side by side */
+.dgrid { display:flex; gap:28px; margin-top:24px; align-items:stretch; }
+.dgrid .chart { flex:1 1 0; margin-top:0; min-width:0; }
+.dgrid .bars { padding:0 14px; height:214px; }
+.dgrid .bar { width:38px; } .dgrid .days { padding:8px 14px 0; } .dgrid .days span { width:38px; }
+.jobs { width:330px; flex:none; border:1px solid #dde0e6; border-radius:14px; padding:16px 18px 6px; }
+.job { display:flex; align-items:center; gap:13px; padding:11px 0; border-top:1px solid #dde0e6; }
+.jobs .chd + .job { margin-top:10px; }
+.jic { width:36px; height:36px; border-radius:50%; background:#efe8dc; display:flex; align-items:center; justify-content:center; flex:none; }
+.jic i { font-size:18px; color:#0d204f; display:block; }
+.jn { font-size:17px; font-weight:600; line-height:22px; }
+.js { font-size:15px; color:#566384; line-height:20px; }
+.jt { margin-left:auto; font-size:16px; font-weight:600; color:#0072ce; font-variant-numeric:tabular-nums; }
+.av { overflow:hidden; }
+.av img { width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.88) contrast(1.04); }
+
+/* Dynamic Island: while it rings, the incoming call is an iPhone Dynamic Island (black capsule, decline + accept);
+   answering morphs it back into the white call card */
+.pill { position:relative; }
+.pbtns { position:absolute; right:28px; top:50%; display:flex; gap:14px; transform:translateY(-50%); }
+.pb { width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:28px; }
+.pb.dec { background:#e5483d; } .pb.acc { background:#0072ce; }
+.pb i { display:block; }
+/* light-mode island: compact capsule, filled icons, no dark ground */
+.pill { height:88px; padding:0 16px 0 16px; }
+.pcirc { width:56px; height:56px; background:#efe8dc; }
+.pcirc .pring { display:none; }
+.ptxt { margin-left:14px; }
+.plabel { width:190px; height:20px; font-size:15px; } .plabel > span { line-height:20px; }
+.pnum { font-size:24px; line-height:30px; margin-top:1px; white-space:nowrap; }
+.pbtns { right:16px; gap:10px; }
+.pb { width:56px; height:56px; font-size:32px; }
+.pclock { display:none; }
+/* iOS look: system font, iOS red / green, system greys */
+.pill { font-family:-apple-system,'SF Pro Text','SF Pro Display',BlinkMacSystemFont,InterV,sans-serif; }
+.pb.dec { background:#ff3b30; } .pb.acc { background:#34c759; }
+#lab1 { color:#6c6c70 !important; font-weight:400; } .pnum { color:#000 !important; font-weight:600; }
+.pcirc { background:#e5e5ea; }
+/* calls by hour: no value labels, small hour ticks, colour carries volume */
+.bar b { display:none; }
+.days span { font-size:13px; letter-spacing:.02em; }
+</style></head>
+<body>
+<div id="stage">
+  <canvas id="bgc"></canvas>
+  <div id="glass"><div id="card">
+    <!-- incoming-call pill -->
+    <div class="layer" id="L0">
+      <div class="pill">
+        <div class="pcirc"><div class="pring" id="ring1"></div><div class="pring" id="ring2"></div>
+          <img id="phico" src="p-maria.jpg" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;filter:saturate(.88) contrast(1.04)"></div>
+        <div class="ptxt">
+          <div class="plabel"><span id="lab1">Incoming call</span><span id="lab2"><div class="dot"></div>Answered in 0.4 s</span></div>
+          <div class="pnum">(512) 555-0148</div>
+        </div>
+        <div class="pclock" id="pclock"><i class="ph-bold ph-clock" style="font-size:18px;color:#566384;display:block"></i>4:12 PM</div>
+        <div class="pbtns" id="pbtns"><span class="pb dec"><i class="ph-fill ph-phone-x"></i></span><span class="pb acc" id="pacc"><i class="ph-fill ph-phone"></i></span></div>
+      </div>
+    </div>
+    <!-- live call -->
+    <div class="layer" id="L1">
+      <div class="caller" id="caller"><div class="av"><img src="p-maria.jpg" alt=""></div>
+        <div style="margin-left:14px"><div class="cname">Maria Lopez</div></div>
+        <div class="wave" id="wave"></div><div class="timer" id="timer">0:00</div></div>
+      <div class="recog" id="recog">
+        <div class="rico"><i class="ph-bold ph-user-check" style="font-size:18px;color:#0d204f;display:block"></i></div>
+        <div class="rfacts"><span class="rf">Gold member</span><span class="sep rf">·</span><span class="rf">Trane furnace</span><span class="sep rf">·</span><span class="rf">Under warranty</span></div>
+      </div>
+      <div id="txw"><div class="tx" id="txi">
+        <div class="msg agent" id="m1"><div class="mark"><img src="avoca-mark-white.svg"></div><div><div class="b" id="b1"></div></div></div>
+        <div class="msg me" id="m2"><div><div class="b" id="b2"></div></div></div>
+        <div class="msg agent" id="m3"><div class="mark hm"><img src="p-jackie-face.jpg" alt=""></div><div><div class="who" id="who3">Jackie, Avoca CSR, joined the call</div><div class="b" id="b3"></div></div></div>
+        <div class="msg me" id="m4"><div><div class="b" id="b4"></div></div></div>
+      </div></div>
+      <div class="booked" id="booked">
+        <div class="bkh"><div class="gchk"><i id="chkp" class="ph-bold ph-check" style="font-size:17px;color:#fff;display:block"></i></div>
+          <div class="bk1">Job booked</div>
+          <div class="bk2" id="synced"><i class="ph-bold ph-check" style="font-size:16px;color:#0072ce;display:block"></i>Added to ServiceTitan</div></div>
+        <div class="brow r"><div class="k">Job</div><div class="v">Warranty repair</div></div>
+        <div class="brow r"><div class="k">When</div><div class="v">Tomorrow, 7–9 AM</div></div>
+        <div class="brow r"><div class="k">Booked by</div><div class="v">Jackie, Avoca CSR</div></div>
+      </div>
+      <div class="sent" id="sent"><div class="sico"><i class="ph-bold ph-chat-centered-text" style="font-size:17px;color:#0d204f;display:block"></i></div>Confirmation texted
+        <div class="ok"><i class="ph-bold ph-check" style="font-size:19px;color:#0072ce;display:block"></i></div></div>
+    </div>
+    <!-- overnight summary -->
+    <div class="layer" id="L2">
+      <div class="rhead"><div class="rtitle">Today</div></div>
+      <div class="tiles">
+        <div class="tile"><div class="tl">Calls</div><div class="tv" id="s1">0</div></div>
+        <div class="tile"><div class="tl">Booked by AI</div><div class="tv" id="s2" style="color:var(--blue)">0</div></div>
+        <div class="tile"><div class="tl">Sent to a CSR</div><div class="tv" id="s3">0</div></div>
+        <div class="tile"><div class="tl">Booked by CSR</div><div class="tv" id="s4" style="color:var(--blue)">0</div></div>
+      </div>
+      <div class="dgrid">
+        <div class="chart"><div class="chd">Calls by hour</div>
+          <div class="bars" id="bars"></div>
+          <div class="days" id="hours"></div></div>
+        <div class="jobs"><div class="chd">Booked jobs</div>
+          <div class="job"><div class="jic"><i class="ph-bold ph-fire"></i></div><div><div class="jn">Maria Lopez</div><div class="js">Warranty repair</div></div><div class="jt">7 AM</div></div>
+          <div class="job"><div class="jic"><i class="ph-bold ph-thermometer-cold"></i></div><div><div class="jn">Dev Patel</div><div class="js">No heat</div></div><div class="jt">8 AM</div></div>
+          <div class="job"><div class="jic"><i class="ph-bold ph-drop"></i></div><div><div class="jn">Ana Ruiz</div><div class="js">Water heater</div></div><div class="jt">9 AM</div></div>
+          <div class="job"><div class="jic"><i class="ph-bold ph-wrench"></i></div><div><div class="jn">Tom Reyes</div><div class="js">Tune-up</div></div><div class="jt">10 AM</div></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+  <div id="grain"></div>
+</div>
+<script>
+const Q = new URLSearchParams(location.search);
+const ISL0 = Q.get('island') === '1', START = ISL0 ? 0 : 2.3;
+const W = +(Q.get('w') || 1312), H = +(Q.get('h') || 1080), T = 24 - (Q.get('island') === '1' ? 0 : 2.3), S = +(Q.get('s') || 1.3);
+const $ = id => document.getElementById(id);
+const NOBG = Q.get('bg') === '0'; // on the site: transparent, the page's own sky shows through
+if (NOBG) { document.documentElement.style.background = document.body.style.background = 'transparent'; }
+const stage = $('stage'); stage.style.width = W + 'px'; stage.style.height = H + 'px';
+document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
+const bgc = $('bgc'); bgc.width = W; bgc.height = H; const g = bgc.getContext('2d');
+
+// ---------- easing ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const io = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const o3 = p => 1 - Math.pow(1 - p, 3);
+const o5 = p => 1 - Math.pow(1 - p, 5);
+function bez(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const sx = t => ((ax * t + bx) * t + cx) * t, sy = t => ((ay * t + by) * t + cy) * t, dx = t => (3 * ax * t + 2 * bx) * t + cx;
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x; for (let i = 0; i < 8; i++) { const d = dx(t); if (Math.abs(d) < 1e-6) break; t -= (sx(t) - x) / d; } return sy(clamp(t)); };
+}
+const spring = bez(.45, .05, .2, 1); // softer settle than the source's snap
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+
+// ---------- background: blurred sky, drifting, periodic in T ----------
+function drawBg(t) {
+  if (NOBG) { g.clearRect(0, 0, W, H); return; }
+  if (Q.get('bg') !== 'grad') { g.fillStyle = '#7fbcf0'; g.fillRect(0, 0, W, H); return; }
+  const w = 2 * Math.PI * t / T;
+  const lg = g.createLinearGradient(0, 0, 0, H);
+  lg.addColorStop(0, '#d6e1ec'); lg.addColorStop(.42, '#b2c9e1'); lg.addColorStop(.78, '#5d8dbf'); lg.addColorStop(1, '#2b5588');
+  g.fillStyle = lg; g.fillRect(0, 0, W, H);
+  const blobs = [
+    [.80 + .05 * Math.sin(w), .12 + .04 * Math.cos(w), .55, 'rgba(250,222,192,', .70],
+    [.18 + .06 * Math.sin(w + 1.7), .30 + .05 * Math.sin(2 * w), .50, 'rgba(150,196,240,', .55],
+    [.50 + .07 * Math.cos(w + .6), .50 + .03 * Math.sin(w + 2.2), .60, 'rgba(255,255,255,', .38],
+    [.12 + .05 * Math.cos(w + 2.4), .95 + .03 * Math.sin(w), .60, 'rgba(10,82,170,', .50],
+    [.92 + .04 * Math.sin(w + 3.1), .88 + .04 * Math.cos(2 * w + 1), .55, 'rgba(36,110,190,', .45],
+  ];
+  const R = Math.max(W, H);
+  for (const [x, y, r, c, a] of blobs) {
+    const rg = g.createRadialGradient(x * W, y * H, 0, x * W, y * H, r * R);
+    rg.addColorStop(0, c + a + ')'); rg.addColorStop(.55, c + (a * .45) + ')'); rg.addColorStop(1, c + '0)');
+    g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  }
+}
+// grain: 4 seeded noise tiles
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const grains = [0, 1, 2, 3].map(() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); const im = x.createImageData(256, 256);
+  for (let i = 0; i < im.data.length; i += 4) { const v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } x.putImageData(im, 0, 0); return c.toDataURL(); });
+
+// ---------- content ----------
+const B1 = "Hi Maria, is this about your furnace?";
+const B2 = "Yes, and it's under warranty. Can I talk to someone?";
+const B3 = "Hi Maria, I see your warranty. Marcus can be there at 7 AM, no charge.";
+const B4 = "Perfect, thank you.";
+$('b1').textContent = B1; $('b2').textContent = B2; $('b3').textContent = B3; $('b4').textContent = B4;
+const wave = $('wave'); const wb = []; for (let i = 0; i < 5; i++) { const e = document.createElement('i'); wave.appendChild(e); wb.push(e); }
+const HOURS = ['8A', '9A', '10A', '11A', '12P', '1P', '2P', '3P', '4P', '5P', '6P'], CALLS = [3, 5, 6, 4, 3, 2, 4, 3, 2, 3, 2], BMAX = 8;
+const bars = $('bars'); const bb = CALLS.map(v => { const d = document.createElement('div'); d.className = 'bar'; d.innerHTML = `<b>${v}</b><i></i>`; d.querySelector('i').style.background = v >= 4 ? '#0d204f' : '#7fbcf0'; bars.appendChild(d); return d; });
+HOURS.forEach(h => { const s = document.createElement('span'); s.textContent = h; $('hours').appendChild(s); });
+const rf = [...document.querySelectorAll('#recog .rf')];
+const brows = [...document.querySelectorAll('#booked .r')];
+const jobs = [...document.querySelectorAll('#L2 .job')];
+
+// ---------- container size keys ----------
+let SZ = [], TXH = 0;
+function buildSZ() {
+  const L1 = $('L1'); L1.style.display = 'block'; L1.style.width = '818px'; L1.style.height = 'auto'; L1.style.opacity = 0;
+  const bot = el => el.offsetTop + el.offsetHeight; const txw = $('txw');
+  txw.style.height = 'auto'; txw.style.marginTop = '18px';
+  const P = 30 + 22;
+  const hb = bot($('caller')) + P, hr = bot($('recog')) + P, h1 = bot($('m1')) + P, h2 = bot($('m2')) + P, h3 = bot($('m3')) + P, h4 = bot($('m4')) + P;
+  TXH = txw.offsetHeight;
+  txw.style.height = '0px'; txw.style.marginTop = '0px';           // transcript collapsed: booked panel sits right under the recognition row
+  const hB1 = bot($('booked')) + P, hB2 = bot($('sent')) + P;
+  txw.style.height = 'auto'; txw.style.marginTop = '18px';
+  const L2 = $('L2'); L2.style.display = 'block'; L2.style.width = LS.L2[0] + 'px'; L2.style.height = 'auto'; L2.style.opacity = 0;
+  const r3 = bot(document.querySelector('#L2 .dgrid')) + 30; LS.L2[1] = r3; const g3 = r3 + 22;
+  window.__h = [hb, hr, h1, h2, h3, h4, hB1, hB2, g3];
+  /* consolidated: the card grows only as content lands; booked panel builds as the transcript collapses; summary arrives .5s sooner */
+  SZ = [[0, 126, 37, spring], [0.9, 460, 88, io], [1.95, 460, 88, spring], [2.6, 840, hb, spring], [3.75, 840, hb, spring], [4.3, 840, hr, spring], [5.45, 840, hr, spring],
+    [6.0, 840, h1, spring], [7.85, 840, h1, spring], [8.4, 840, h2, spring], [9.2, 840, h2, spring], [9.75, 840, h3, spring], [11.8, 840, h3, spring], [12.35, 840, h4, spring],
+    [13.0, 840, h4, spring], [13.8, 840, hB1, spring], [14.35, 840, hB1, spring], [14.9, 840, hB2, spring],
+    [16.4, 840, hB2, spring], [17.2, DW, g3, spring], [22.4, DW, g3, spring], [23.05, 460, 88, spring], [23.55, 460, 88, spring], [24, 126, 37, spring]];
+  if (!ISL0) SZ = [[0, 840, hb, io], ...SZ.filter(e => e[0] >= 3.75 && e[0] <= 22.4), [23.05, 840, hb, spring], [24, 840, hb, spring]];
+}
+function size(t) { for (let i = 0; i < SZ.length - 1; i++) { const [a, w0, h0, e] = SZ[i], [b, w1, h1] = SZ[i + 1]; if (t <= b) { const p = e(seg(t, a, b)); return [lerp(w0, w1, p), lerp(h0, h1, p)]; } } return [126, 37]; }
+const DW = 1000; // fits the 1312 frame at S 1.3 // overnight summary opens up to a wider dashboard
+const LS = { L0: [460, 88], L1: [818, null], L2: [DW - 22, 538] };
+// visibility: [inStart, inEnd, outStart, outEnd] (one or two windows)
+/* hand-offs overlap: the next layer starts as the last one leaves, never an empty card between */
+const VIS = { L0: ISL0 ? [[-1, -1, 1.9, 2.2], [22.5, 22.85, 99, 99]] : [], L1: [[2.45, 2.85, 16.3, 16.55]], L2: [[16.45, 16.8, 22.4, 22.65]] };
+function vis(t, k) { let best = { o: 0, y: 0, b: 0 }; for (const [a, b, c, d] of VIS[k]) { if (t < a || t > d) continue; const pi = a < 0 ? 1 : io(seg(t, a - .1, b + .15)), po = io(seg(t, c - .05, d + .1)); const o = pi * (1 - po); if (o > best.o) best = { o, y: (1 - pi) * 12 - po * 8, b: (1 - pi) * 7 + po * 5 }; } return best; }
+
+function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+function appear(el, t, a, d = .35, dy = 10) { d *= 1.6; dy *= .6; const p = io(seg(t, a, a + d)); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; el.style.filter = 'none'; }
+// waterfall: staggered starts, one shared end (appear() scales d by 1.6, so pass the pre-scaled span)
+function appearTo(el, t, a, end, dy = 10) { appear(el, t, a, (end - a) / 1.6, dy); }
+// call messages: the whole bubble rises and settles from its own corner (no word-by-word stream, no blur), as in outbound
+const soft = bez(.22, 1, .36, 1);
+function pop(el, t, a, d = .6) { const p = soft(seg(t, a, a + d)); el.style.opacity = io(seg(t, a, a + d * .6)); el.style.transform = `translateY(${(1 - p) * 14}px) scale(${.96 + .04 * p})`; el.style.filter = 'none'; }
+// slot-machine digits, as in outbound's results: each digit is a 0-9 reel that rolls up
+const reelEase = bez(.22, 1, .36, 1), REEL = '0123456789'.repeat(2).split('').map(c => `<span>${c}</span>`).join('');
+const REELS = [['s1', 37], ['s2', 21], ['s3', 6], ['s4', 4]].map(([id, v]) => { const el = $(id), txt = typeof v === 'string' ? v : v.toLocaleString('en-US'); let k = 0; const cols = [];
+  el.setAttribute('aria-label', txt); el.innerHTML = `<span class="odo">${[...txt].map(c => /\d/.test(c) ? '<span class="od"><span class="od-s">' + REEL + '</span></span>' : '<span class="od-c">' + c + '</span>').join('')}</span>`;
+  el.querySelectorAll('.od-s').forEach((s, i) => { const d = +txt.replace(/\D/g, '')[i], to = d + 10; cols.push([s, to - (2 + ((k++ * 3 + d) % 4)), to]); }); return cols; });
+
+window.render = function (t) {
+  t = ((t % T) + T) % T + START;
+  drawBg(t);
+  const gi = Math.floor(t * 12) % 4; const gr = $('grain'); gr.style.backgroundImage = `url(${grains[gi]})`;
+  // container
+  const [gw, gh] = size(t); const G = $('glass');
+  G.style.width = gw + 'px'; G.style.height = gh + 'px'; G.style.left = (W - gw) / 2 + 'px'; G.style.top = (H - gh) / 2 + 'px'; G.style.transform = `scale(${S})`;
+  const cw = gw - 22, ch = gh - 22;
+  for (const k of ['L0', 'L1', 'L2']) {
+    const el = $(k), v = vis(t, k); const [lw, lh0] = LS[k]; const lh = lh0 == null ? ch : lh0;
+    el.style.display = v.o > .001 ? 'block' : 'none'; el.style.opacity = v.o; el.style.width = lw + 'px'; el.style.height = lh + 'px';
+    el.style.transform = `translate(${(cw - lw) / 2}px, ${(ch - lh) / 2 + v.y}px)`; el.style.filter = 'none';
+  }
+  // --- L0 incoming-call pill: ringing (periodic 1.2 s, so it loops seamlessly), answered at 2.0 s
+  const ph = (t / 2.4) % 1, ans = t < 12 ? io(seg(t, 1.9, 2.45)) : 0;
+  [['ring1', ph], ['ring2', (ph + .5) % 1]].forEach(([id, p]) => { const e = $(id); e.style.transform = `scale(${1 + .62 * p})`; e.style.opacity = Math.pow(1 - p, 1.4) * .8 * (1 - ans); });
+  const shake = ph < .5 ? Math.sin(ph / .5 * Math.PI * 4) * Math.sin(ph / .5 * Math.PI) * 8 : 0;
+  // Dynamic Island: black capsule while ringing (and as the loop comes back round), white card once answered
+  const isl = !ISL0 ? 0 : t < 12 ? 1 - io(seg(t, 1.95, 2.55)) : io(seg(t, 22.5, 23.0));
+  const islc = !ISL0 ? 0 : t < 12 ? 1 - io(seg(t, 2.22, 2.3)) : io(seg(t, 22.6, 22.82));   // colour flips fast so the morph never sits in grey
+  const mixc = (a, b, k) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',')})`;
+  G.style.background = `rgba(255,255,255,${.30 * (1 - isl)})`; G.style.borderColor = `rgba(255,255,255,${.55 * (1 - isl)})`;
+  G.style.borderRadius = (26 + (gh / 2 - 26) * isl) + 'px';
+  const C = $('card'); C.style.background = '#fff'; C.style.borderRadius = (16 + (gh / 2 - 16) * isl) + 'px';
+  C.style.left = C.style.right = C.style.top = C.style.bottom = (11 * (1 - isl)) + 'px';
+  $('pbtns').style.opacity = Math.max(0, (isl - .5) / .5);
+  // opening: the capsule expands first (0 to .9 s), then avatar, text and buttons populate; reverses as the loop closes
+  const P = a => t < 12 ? o3(seg(t, a, a + .5)) : 1 - seg(t, 23.1, 23.5);
+  { const pa = P(.85), pt = P(1.0), pd = P(1.1), pc = P(1.2);
+    $('L0').querySelector('.pcirc').style.opacity = pa; $('L0').querySelector('.pcirc').style.transform = `scale(${.6 + .4 * pa})`;
+    $('L0').querySelector('.ptxt').style.opacity = pt; $('L0').querySelector('.ptxt').style.transform = `translateX(${(1 - pt) * -8}px)`;
+    const dc = document.querySelector('.pb.dec'); dc.style.opacity = pd; dc.style.transform = `scale(${.6 + .4 * pd})`;
+    $('pacc').dataset.pop = pc; $('pacc').style.opacity = pc; }
+  const press = t < 12 ? Math.sin(Math.PI * seg(t, 1.7, 2.05)) : 0; $('pacc').style.transform = `scale(${(1 - .12 * press) * (.6 + .4 * +$('pacc').dataset.pop)})`;
+  // the card's 11px inset goes to 0 in the island, so recentre the pill in the full capsule
+  if (isl > 0) { const L0 = $('L0'); L0.style.transform = L0.style.transform.replace(/translate\(([-\d.]+)px, ([-\d.]+)px\)/, (m, x, y) => `translate(${+x + 11 * isl}px, ${+y + 11 * isl}px)`); }
+  ['ring1', 'ring2'].forEach(id => { const e = $(id); e.style.opacity = +e.style.opacity * (1 - isl); });
+  const l1 = $('lab1'), l2 = $('lab2');
+  l1.style.opacity = 1; l1.style.transform = 'none'; l1.style.filter = 'none';
+  l2.style.opacity = 0; // no 'Answered' pill state: the island morphs straight into the call card
+  // --- L1 live call
+  const secs = Math.max(0, Math.floor(t - 1.95)); /* real-time call clock (was 2.5x) */ $('timer').textContent = `0:${String(Math.min(secs, 59)).padStart(2, '0')}`;
+  appear($('recog'), t, 3.85, .4, 10);
+  rf.forEach((r, i) => appearTo(r, t, 3.95 + i * .1, 4.8, 6));
+  pop($('m1'), t, 5.55);
+  pop($('m2'), t, 7.95);
+  pop($('m3'), t, 9.3);
+  pop($('m4'), t, 11.9);
+  // transcript fades, then collapses in lock-step with the container (same spring window as SZ), making room for the booked panel
+  const cp = spring(seg(t, 13.0, 13.8)), tf = o3(seg(t, 13.0, 13.45)); const txw = $('txw'), txi = $('txi');
+  txw.style.height = cp <= 0 ? 'auto' : (TXH * (1 - cp)) + 'px'; txw.style.marginTop = (18 * (1 - cp)) + 'px';
+  txi.style.opacity = 1 - tf; txi.style.filter = 'none';
+  appear($('booked'), t, 13.1, .45, 18);
+  { const k = o3(seg(t, 13.25, 13.6)); $('chkp').style.opacity = k; $('chkp').style.transform = `scale(${.4 + .6 * k})`; }
+  const sy = o3(seg(t, 13.6, 13.95)); $('synced').style.opacity = sy; $('synced').style.transform = `translateX(${(1 - sy) * 8}px)`;
+  brows.forEach((r, i) => appearTo(r, t, 13.3 + i * .1, 13.95, 6));
+  appear($('sent'), t, 14.45, .4, 12);
+  const agentTalk = Math.max(io(seg(t, 5.55, 5.95)) * (1 - io(seg(t, 7.4, 7.8))), io(seg(t, 9.3, 9.7)) * (1 - io(seg(t, 11.35, 11.75))));
+  const custTalk = Math.max(io(seg(t, 7.9, 8.3)) * (1 - io(seg(t, 8.8, 9.2))), io(seg(t, 11.85, 12.2)) * (1 - io(seg(t, 12.2, 12.55))));
+  wb.forEach((e, i) => { const n = .5 + .5 * Math.sin(i * 1.35 + t * 2.2), amp = Math.max(agentTalk, custTalk);   // 5 bars, slow sine, eased in and out
+    e.style.height = (5 + amp * 30 * n) + 'px'; e.style.background = agentTalk > custTalk && amp > .05 ? '#0072ce' : (amp > .05 ? '#7a849e' : '#dde0e6'); });
+  // --- L2 overnight summary
+  REELS.forEach((cols, k) => { const p = reelEase(seg(t, 16.7 + k * .12, 18.4)); cols.forEach(([el, a, b]) => { el.style.transform = `translateY(${-(a + (b - a) * p) * 1.2}em)`; }); });
+  bb.forEach((d, i) => { const p = o5(seg(t, 16.6 + i * .08, 18.3)); d.querySelector('i').style.height = (CALLS[i] / BMAX * 176 * p) + 'px'; const lp = o3(seg(t, 17.3 + i * .08, 18.5)); const b = d.querySelector('b'); b.style.opacity = lp; b.style.transform = `translateY(${(1 - lp) * 5}px)`; });
+  jobs.forEach((r, i) => appearTo(r, t, 16.75 + i * .12, 17.7, 8));
+  // no cursor in this animation: the AI acts on its own
+};
+document.fonts.ready.then(() => { buildSZ(); window.render(13.5); window.render(+(Q.get('t') || 0)); window.__ready = true; });
+// Plays the 24 s loop when opened in a browser; ?t=<seconds> shows one frame; the renderer (headless) drives render(t) itself.
+if (!navigator.webdriver && !Q.has("t")) document.fonts.ready.then(() => { const t0 = performance.now(); const tick = (now) => { window.render(((now - t0) / 1000) % T); requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+</script>
+</body></html>

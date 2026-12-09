@@ -2328,6 +2328,9 @@ def hx_ask(prompt, bars, cap="BOOKING RATE · 30 DAYS"):  # ask Avo: the questio
     return _hx_svg(q + o)
 
 _HX_ART = {
+  "human-in-the-loop": [hx_thread("Can I talk to a person?", [("l", "Sure, bringing in Jackie now."), ("l", "Hi Maria, Jackie here.")], "Warm transfer"),
+              hx_fields([("user", "Caller", "Maria Lopez"), ("wrench", "Reason", "Warranty question"), ("mapPin", "Account", "In ServiceTitan")]),
+              hx_booked([("wrench", "Job", "Warranty repair"), ("clock", "When", "Tomorrow, 7–9 AM"), ("user", "Booked by", "Jackie, CSR")])],
   "inbound": [hx_fan([("phone", "Call rules"), ("wrench", "On-call techs"), ("user", "Your CSRs")], "Your playbook"),
               hx_thread("Hi, is this Summit?", [("l", "Summit Heating and Air, this is Alex."), ("r", "Hi Alex! My AC stopped cooling."), ("l", "I can get a tech out today.")], "Your brand"),
               hx_booked([("wrench", "Job", "AC repair"), ("clock", "When", "Today, 2–4 PM"), ("user", "Customer", "Maria G.")])],
@@ -2391,7 +2394,7 @@ def _pr_page(P):
       <div class="ob-film-frame" role="img" aria-label="{_e(F["label"])}"><video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"]["poster"]}" autoplay muted loop playsinline aria-hidden="true"></video><iframe class="ob-film-anim" data-src="{F["anim"]}"{f' data-ext="{F["ext"]}"' if F.get("ext") else ""} title="{_e(F["label"])}" aria-hidden="true" tabindex="-1"></iframe></div>
     </section>
 """
-    pvjs = ('  <script src="pr-voices.js?v={V}"></script>\n' if P.get("voices") else "") + ('  <script src="pr-vs.js?v={V}"></script>\n' if P["features"].get("vs") else "") + ('  <script src="pr-track.js?v={V}"></script>\n' if P.get("track") else "")
+    pvjs = ('  <script src="pr-voices.js?v={V}"></script>\n' if P.get("voices") else "") + ('  <script src="pr-vs.js?v={V}"></script>\n' if P.get("features", {}).get("vs") else "") + ('  <script src="pr-track.js?v={V}"></script>\n' if P.get("track") else "")
     return hd.replace("{TITLE}", f'{_e(P["seo_title"])} | Avoca') + "\n" + tp + f"""
   <main class="cr-page sg-page ob-page pr-page">
     <section class="ob-hero" aria-labelledby="prTitle">
@@ -2411,12 +2414,12 @@ def _pr_page(P):
       <div class="sg-pb-head"><h2 id="prWhy">{_e(W_["title"])}</h2>{f'<p>{_e(W_["sub"])}</p>' if W_.get("sub") else ""}</div>
       <ul class="sg-pb-grid ob-why-grid" role="list">{why}</ul>
     </section>
-{_pr_feat(P["features"], P["slug"].replace("-", ""))}{_pr_track(P["track"]) if P.get("track") else ""}{_pr_gband(P["gband"]) if P.get("gband") else ""}    <section class="ob-stories" aria-labelledby="prStories">
+{_pr_feat(P["features"], P["slug"].replace("-", "")) if P.get("features") else ""}{_pr_track(P["track"]) if P.get("track") else ""}{_pr_gband(P["gband"]) if P.get("gband") else ""}{f'''    <section class="ob-stories" aria-labelledby="prStories">
       <h2 class="sg-sr" id="prStories">Customer results</h2>
       <div class="cr-stack ob-stack">
 {stories}      </div>
     </section>
-{faq}  </main>
+''' if stories else ""}{faq}  </main>
 {close}
 {_pr_links(footer)}
   <script src="btn.js?v=1"></script>
