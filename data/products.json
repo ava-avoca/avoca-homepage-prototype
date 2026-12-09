@@ -447,6 +447,85 @@
           }
         ]
       },
+      "proof": {
+        "title": "Our data backs it up",
+        "sub": "From Speed to Lead leads across our customers.",
+        "items": [
+          {
+            "tag": "Speed",
+            "big": "92%",
+            "text": "of leads get a first attempt within 30 seconds.",
+            "viz": {
+              "type": "pairs",
+              "rows": [
+                {
+                  "x": "4x",
+                  "what": "booking rate",
+                  "a": "Under 30 sec",
+                  "b": "31–60 sec",
+                  "ratio": 4
+                },
+                {
+                  "x": "20x",
+                  "what": "booking rate",
+                  "a": "Under 30 sec",
+                  "b": "1 hour+",
+                  "ratio": 20
+                }
+              ]
+            }
+          },
+          {
+            "tag": "Omni-channel",
+            "big": "10%",
+            "text": "higher booking rate with calls and texts than with text only.",
+            "viz": {
+              "type": "pairs",
+              "rows": [
+                {
+                  "what": "Booking rate",
+                  "a": "Calls + texts",
+                  "b": "Text only",
+                  "ratio": 1.1
+                }
+              ]
+            }
+          },
+          {
+            "tag": "Multi-touch",
+            "big": "3x",
+            "text": "the booking rate when a lead gets 3⁠–⁠4 touches.",
+            "viz": {
+              "type": "cols",
+              "title": "Booking rate by number of touches",
+              "cols": [
+                [
+                  "2",
+                  3.6
+                ],
+                [
+                  "3",
+                  10.9,
+                  true
+                ],
+                [
+                  "4",
+                  11.3,
+                  true
+                ],
+                [
+                  "5–6",
+                  5.4
+                ],
+                [
+                  "7+",
+                  2.5
+                ]
+              ]
+            }
+          }
+        ]
+      },
       "stories": [
         "gbi-pools-stl",
         "brody-pennell-stl"

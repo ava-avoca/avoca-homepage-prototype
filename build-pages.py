@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "141"
+V = "142"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -2111,6 +2111,38 @@ def _pr_track(T):
       </div>
     </section>
 """
+def _pr_proof(X):
+    # Speed to Lead "Our data backs it up": a navy band of three white cards, one per claim from Carey's STL data slide
+    # (Speed / Omni-channel / Multi-touch), each a big number, one line and a small static chart (Carey, Slack 2026-12-09:
+    # "lets incorporate some of this data with speed to lead page"). "pairs" = two bars per comparison (the faster or
+    # fuller one full width, the other 1/ratio of it); "cols" = a small column chart, highlighted columns in blue.
+    def pairs(V):
+        out = ""
+        for r in V["rows"]:
+            hd = f'<b>{_e(r["x"])}</b> {_e(r["what"])}' if r.get("x") else _e(r["what"])
+            out += (f'<div class="px-pair"><p class="px-ph">{hd}</p>'
+                    f'<div class="px-row px-on"><span>{_e(r["a"])}</span><i style="--w:100%"></i></div>'
+                    f'<div class="px-row"><span>{_e(r["b"])}</span><i style="--w:{100 / r["ratio"]:.1f}%"></i></div></div>')
+        return out
+    def cols(V):
+        top = max(c[1] for c in V["cols"])
+        bars = "".join(f'<li class="{"px-on" if len(c) > 2 and c[2] else ""}"><em>{c[1]:g}%</em><i style="--k:{c[1] / top:.3f}"></i><span>{_e(c[0])}</span></li>' for c in V["cols"])
+        return f'<p class="px-ph">{_e(V["title"])}</p><ul class="px-cols">{bars}</ul>'
+    cards = "".join(f"""
+          <li class="px-card">
+            <h3>{_e(c["tag"])}</h3>
+            <p class="px-big">{_e(c["big"])}</p>
+            <p class="px-line">{_e(c["text"])}</p>
+            <div class="px-viz">{pairs(c["viz"]) if c["viz"]["type"] == "pairs" else cols(c["viz"])}</div>
+          </li>""" for c in X["items"])
+    return f"""    <section class="pr-gb pr-px" aria-labelledby="prProof">
+      <div class="pr-px-in">
+        <div class="pr-px-hd"><h2 id="prProof">{_e(X["title"])}</h2>{f'<p class="pr-gb-text">{_e(X["sub"])}</p>' if X.get("sub") else ""}</div>
+        <ul class="px-grid" role="list">{cards}
+        </ul>
+      </div>
+    </section>
+"""
 def _pr_feat(F, slug):
     if F.get("vs"): return _pr_vs(F, slug)
     if F.get("demo"): return _pr_demo(F, slug)
@@ -2414,7 +2446,7 @@ def _pr_page(P):
       <div class="sg-pb-head"><h2 id="prWhy">{_e(W_["title"])}</h2>{f'<p>{_e(W_["sub"])}</p>' if W_.get("sub") else ""}</div>
       <ul class="sg-pb-grid ob-why-grid" role="list">{why}</ul>
     </section>
-{_pr_feat(P["features"], P["slug"].replace("-", "")) if P.get("features") else ""}{_pr_track(P["track"]) if P.get("track") else ""}{_pr_gband(P["gband"]) if P.get("gband") else ""}{f'''    <section class="ob-stories" aria-labelledby="prStories">
+{_pr_feat(P["features"], P["slug"].replace("-", "")) if P.get("features") else ""}{_pr_proof(P["proof"]) if P.get("proof") else ""}{_pr_track(P["track"]) if P.get("track") else ""}{_pr_gband(P["gband"]) if P.get("gband") else ""}{f'''    <section class="ob-stories" aria-labelledby="prStories">
       <h2 class="sg-sr" id="prStories">Customer results</h2>
       <div class="cr-stack ob-stack">
 {stories}      </div>
