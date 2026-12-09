@@ -103,7 +103,6 @@
         "name": "Genz-Ryan",
         "title": "115 jobs booked in a month",
         "stat": "400–450 texts → 70 jobs",
-        "stat_label": "booked by AI within a couple of hours",
         "href": "customer.html?slug=genz-ryan-outbound",
         "img": "assets/placeholders/unsplash-1547609434-b732edfee020.jpg",
         "youtube": ""
@@ -113,7 +112,6 @@
         "name": "GBI Pools",
         "title": "$100K booked in one weekend",
         "stat": "85% replied → 70% booked",
-        "stat_label": "returning customers, $100K+ in jobs in one week",
         "quote": "It was just walking into the office on Monday morning and seeing all the jobs booked on the board with all the information needed.",
         "by": "Garrett Incze",
         "role": "President, GBI Pools",

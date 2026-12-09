@@ -1834,12 +1834,11 @@ def _ob_story(s, i):
     return f"""      <section class="cr-panel ob-st{" cr-flip" if i % 2 else ""}" aria-labelledby="obSt{i}">
         <div class="cr-panel-img ob-st-media">
 {_ob_media(s)}
-          <span class="ob-st-tag">{_e(s["name"])}</span>
         </div>
         <div class="cr-panel-copy ob-st-copy">
           {logo}
           <h3 class="ob-st-title" id="obSt{i}">{_e(s["title"])}</h3>
-          <p class="ob-st-stat"><b>{_e(s["stat"])}</b><span>{_e(s["stat_label"])}</span></p>
+          <p class="ob-st-stat"><b>{_e(s["stat"])}</b>{f'<span>{_e(s["stat_label"])}</span>' if s.get("stat_label") else ""}</p>
           {q}
           <a class="sg-xlink ob-st-link" href="{s["href"]}">Read the case study {_ARR}</a>
         </div>
@@ -1947,7 +1946,7 @@ def _pr_story(key):
     x = _PR["stories"][key]
     slug = x.get("case", key)
     c = _CS_BY[slug]
-    return {"logo": c["logo"], "name": x["name"], "title": x.get("headline") or c.get("caseStudyTitle") or c["title"], "stat": x["stat"], "stat_label": x["stat_label"],
+    return {"logo": c["logo"], "name": x["name"], "title": x.get("headline") or c.get("caseStudyTitle") or c["title"], "stat": x["stat"], "stat_label": x.get("stat_label", ""),
             "quote": x.get("quote", ""), "by": x.get("by", ""), "role": x.get("role", ""), "href": f"customer.html?slug={slug}", "img": _cimg(c)}
 _DEMO_IC = None
 def _demo_ic(n):
