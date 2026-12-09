@@ -804,6 +804,16 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
 .vs-anim .vs-ans:not(.is-done) .vs-ic svg { transform: scale(.4); }
 .vs-anim .vs-end:not(.is-done) { opacity: 0; transform: translateY(8px); }
 @keyframes vsRing { 50% { background: rgba(0, 114, 206, .22); } }
+/* Web Chat: Simple Scheduler slots inside Avoca's last answer (row 5th item in products.json); the picked slot fills in a
+   beat after the answer lands. */
+.vs-ans .vs-slots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.vs-slot { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border: 1px solid var(--blue); background: #fff; color: var(--blue); font: 600 .875rem/1.2 var(--sans); white-space: nowrap; transition: background-color .3s, color .3s; }
+.vs-slot svg { width: 12px; height: 12px; display: none; }
+.vs-slot.is-pick { background: var(--blue); color: #fff; }
+.vs-slot.is-pick svg { display: block; }
+.vs-anim .vs-ans.is-done .vs-slot.is-pick { transition-delay: .9s; }
+.vs-anim .vs-ans:not(.is-done) .vs-slot.is-pick { background: #fff; color: var(--blue); }
+.vs-anim .vs-ans:not(.is-done) .vs-slot.is-pick svg { display: none; }
 @media (max-width: 767px) {
   .vs { --vs-pad: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
   .vs > * { grid-row: var(--rm); }
@@ -815,6 +825,7 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
   .vs-ans { flex-direction: column; align-items: flex-start; gap: 8px; min-height: 0; padding-block: 12px; border-top: 0; font-size: .9375rem; }
   .vs-ans.vs-c2, .vs-end-t.vs-c2 { background: var(--cream); } .vs-ans.vs-c3, .vs-end-t.vs-c3 { background: var(--cream-2); box-shadow: 4px 4px 0 var(--navy-deep); }
   .vs-ic { width: 22px; height: 22px; }
+  .vs-ans .vs-slots { margin-top: 8px; gap: 5px; } .vs-slot { padding: 5px 8px; font-size: .8125rem; }
   .vs-end { min-height: 0; } .vs-end-l { margin-top: 20px; padding: 14px 0 8px; } .vs-end-t { padding-block: 14px; border-top: 0; font-size: 1.25rem; }
 }
 

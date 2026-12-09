@@ -280,38 +280,53 @@
         ]
       },
       "features": {
-        "title": "Turn site visitors into booked jobs",
-        "sub": "Answers from your own pricing, bookings from your real schedule.",
-        "demo": "web-chat",
-        "items": [
-          {
-            "title": "Answer pricing questions on the spot",
-            "text": "Prices, hours and service area, answered from your own Q&A, day or night.",
-            "dur": 6.5
-          },
-          {
-            "title": "Book the visit inside the chat",
-            "text": "It offers real openings from your schedule and books the job into your CRM.",
-            "dur": 7.5
-          },
-          {
-            "title": "Win back visitors who left",
-            "text": "Details come first. If they leave before booking, Avoca can text them.",
-            "dur": 9.6
-          },
-          {
-            "title": "Get urgent chats to your team",
-            "text": "You set what counts as urgent. Your team gets an alert with the whole chat.",
-            "dur": 7.2
+        "title": "A chatbot that actually books the job",
+        "sub": "Most website chatbots can't answer a real question.\nOurs explains the job, then books it right in the chat.",
+        "vs": {
+          "ask": "Visitor asks",
+          "them": "Typical chatbot",
+          "us": "Avoca",
+          "rows": [
+            [
+              "My AC is blowing warm air.",
+              "Please choose: Sales, Service or Billing.",
+              false,
+              "Usually a bad capacitor. A quick repair."
+            ],
+            [
+              "What will that cost?",
+              "Please call our office for pricing.",
+              false,
+              "$89 for the visit, waived with the repair."
+            ],
+            [
+              "Can someone come tomorrow?",
+              "Leave your email and we'll reach out.",
+              false,
+              "Here's what's open tomorrow.",
+              {
+                "slots": [
+                  "Thu 8–10 AM",
+                  "Thu 12–2 PM",
+                  "Thu 2–4 PM"
+                ],
+                "pick": 0
+              }
+            ]
+          ],
+          "end": {
+            "label": "How the chat ends",
+            "them": "Visitor leaves",
+            "us": "Booked in your CRM"
           }
-        ]
+        }
       },
       "stories": [
         "brody-pennell-platform-consolidation",
         "sila-services"
       ],
       "close": {
-        "title": "Turn chats into booked jobs",
+        "title": "Book jobs from every chat",
         "button": "Book a Demo"
       }
     },

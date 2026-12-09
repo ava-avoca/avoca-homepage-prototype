@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "136"
+V = "137"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -1987,7 +1987,7 @@ def _pr_demo(F, slug):
       </article>
     </section>
 """
-def _pr_vs(F, slug):  # AI CSR "Built for the hard calls": three columns side by side (what Dana asks, what the average AI CSR answers, what Avoca answers), then how the call ends; pr-vs.js plays it row by row
+def _pr_vs(F, slug):  # AI CSR "Built for the hard calls" / Web Chat "A chatbot that actually books the job": three columns side by side (what the customer asks, what the average AI CSR or chatbot answers, what Avoca answers), then how it ends; pr-vs.js plays it row by row
     VS = F["vs"]
     n = len(VS["rows"])
     ok = '<svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
@@ -1996,11 +1996,15 @@ def _pr_vs(F, slug):  # AI CSR "Built for the hard calls": three columns side by
         return re.sub(r'^<svg[^>]*viewBox="([^"]+)"[^>]*>', r'<svg viewBox="\1" aria-hidden="true">', open(f).read().strip()).replace('fill="white"', 'fill="currentColor"').replace('fill="#0D204F"', 'fill="currentColor"').replace('fill="#0d204f"', 'fill="currentColor"')
     us = f'<span class="vs-logo" role="img" aria-label="{_e(VS["us"])}">{logo("assets/logo-navy.svg")}{logo("assets/logo-wordmark.svg")}</span>'
     # --r = row on desktop (one row per line of the call); --rm = row on phones (Dana's line on its own row, both answers under it)
-    def ans(c, r, i, good, text):
+    def sched(w):  # Web Chat: a Simple Scheduler slot picker inside Avoca's answer; the "pick" slot gets tapped
+        if not w: return ""
+        return ('<span class="vs-slots">' + "".join(f'<b class="vs-slot{" is-pick" if j == w.get("pick", 0) else ""}">{ok if j == w.get("pick", 0) else ""}{_e(t)}</b>'
+                                                     for j, t in enumerate(w["slots"])) + '</span>')
+    def ans(c, r, i, good, text, w=None):
         return (f'<p class="vs-ans vs-c{c}" data-r="{i}" data-ok="{1 if good else 0}" style="--r:{i + 2};--rm:{2 * i + 3}">'
-                f'<i class="vs-ic" aria-hidden="true">{ok if good else no}</i><span>\u201c{_e(text)}\u201d</span></p>')
+                f'<i class="vs-ic" aria-hidden="true">{ok if good else no}</i><span>\u201c{_e(text)}\u201d{sched(w)}</span></p>')
     rows = "".join(f'<p class="vs-ask vs-c1" data-r="{i}" style="--r:{i + 2};--rm:{2 * i + 2}"><span>\u201c{_e(r[0])}\u201d</span></p>'
-                   + ans(2, r, i, r[2], r[1]) + ans(3, r, i, True, r[3]) for i, r in enumerate(VS["rows"]))
+                   + ans(2, r, i, r[2], r[1]) + ans(3, r, i, True, r[3], r[4] if len(r) > 4 else None) for i, r in enumerate(VS["rows"]))
     E = VS["end"]
     sub = "<br>".join(_e(s) for s in F.get("sub", "").split("\n"))  # a line break in the sub starts a new line
     return f"""    <section class="ob-why vs-sec" aria-labelledby="{slug}Feat">

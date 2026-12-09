@@ -1,4 +1,4 @@
-/* AI CSR "Built for the hard calls": what Dana asks | what the average AI CSR answers | what Avoca answers, played row by row.
+/* AI CSR "Built for the hard calls" (and Web Chat's chatbot comparison): what Dana asks | what the average AI CSR answers | what Avoca answers, played row by row.
    Dana's line comes in with both answers ringing, then the cross and the check land; after the last row, "How the call ends"
    shows. Holds, then plays again while on screen. */
 (() => {
@@ -19,8 +19,9 @@
       at(400 + i * 2000, () => row(i).forEach((c) => c.classList.add("is-in")));
       at(1400 + i * 2000, () => row(i).forEach((c) => c.classList.add("is-done")));
     }
-    at(600 + n * 2000, () => ends.forEach((e) => e.classList.add("is-done")));
-    at(600 + n * 2000 + 5000, () => on && play());
+    const hold = vs.querySelector(".vs-slots") ? 1100 : 0;  // Web Chat: let the slot get picked before the ending shows
+    at(600 + n * 2000 + hold, () => ends.forEach((e) => e.classList.add("is-done")));
+    at(600 + n * 2000 + hold + 5000, () => on && play());
   };
   new IntersectionObserver(([e]) => {
     if (e.isIntersecting && !on) { on = true; play(); }
