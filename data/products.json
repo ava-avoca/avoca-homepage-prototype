@@ -12,7 +12,7 @@
           "The most experienced",
           "AI CSR in the trades."
         ],
-        "sub": "Trained on the trades. Books straight into your CRM, day or night.",
+        "sub": "Answer and book straight into your CRM, day or night.",
         "cta": {
           "label": "Book a Demo",
           "href": "#talk"
@@ -27,7 +27,7 @@
         "anim": "assets/inbound/hero/anim.html"
       },
       "voices": {
-        "label": "Hear our V3 voices on three real problems",
+        "label": "Hear our AI CSR voices",
         "items": [
           {
             "key": "erin",
@@ -39,7 +39,8 @@
               "#0b8fcc",
               "#5b7fa6",
               "#dbe9f5"
-            ]
+            ],
+            "line": "Thanks for calling Summit Plumbing. My name is Erin. How can I help?"
           },
           {
             "key": "alex",
@@ -51,7 +52,8 @@
               "#0d204f",
               "#3b4fd8",
               "#9fb3ff"
-            ]
+            ],
+            "line": "Thanks for calling Summit Heating and Air, this is Alex. How can I help?"
           },
           {
             "key": "tucker",
@@ -63,7 +65,8 @@
               "#f35920",
               "#f59e0b",
               "#ffe1b8"
-            ]
+            ],
+            "line": "Hi Dana! This is Tucker at Summit Heating and Air. Are you calling about your fall tune-up?"
           }
         ]
       },
@@ -71,129 +74,59 @@
         "title": "Why it works",
         "items": [
           {
-            "title": "Picks up on the first ring",
-            "text": "No hold music. No voicemail."
+            "title": "Works the way your team works",
+            "text": "Your call rules, on-call techs and handoffs."
           },
           {
-            "title": "Talks like your best CSR",
-            "text": "A natural voice, trained on how you book."
+            "title": "Sounds like your brand",
+            "text": "Your name, your greeting, your tone."
           },
           {
-            "title": "Books it in your CRM",
+            "title": "Books into your CRM",
             "text": "Reads live capacity. Never overbooks."
           }
         ]
       },
       "features": {
         "title": "Built for the hard calls",
-        "sub": "Emergencies, members and handoffs, handled at any hour.",
-        "demo": "inbound",
-        "items": [
-          {
-            "title": "A 2 AM emergency reaches your tech",
-            "text": "Avoca recognises the emergency and alerts your on-call tech with the details, right away.",
-            "dur": 19.3,
-            "steps": [
-              [
-                "PhoneIncoming",
-                "Answered",
-                0.3
-              ],
-              [
-                "Warning",
-                "Emergency",
-                8.3
-              ],
-              [
-                "Wrench",
-                "On-call tech",
-                10
-              ]
+        "sub": "Most AI CSRs take a message when a call gets hard. Avoca handles it.",
+        "vs": {
+          "them": "Average AI CSR",
+          "us": "Avoca",
+          "tally": "Calls handled",
+          "rows": [
+            [
+              "Book a tune-up",
+              "Booked",
+              true,
+              "Booked"
             ],
-            "audio": {
-              "src": "assets/demo/inbound/audio/call1.mp3",
-              "off": 0
-            }
-          },
-          {
-            "title": "The repair, booked on the first call",
-            "text": "Callers say what’s wrong in their own words. Avoca takes the address and books a window.",
-            "dur": 20.5,
-            "steps": [
-              [
-                "PhoneIncoming",
-                "Answered",
-                0.3
-              ],
-              [
-                "ClipboardText",
-                "Issue + address",
-                11.2
-              ],
-              [
-                "CalendarCheck",
-                "Booked",
-                17.4
-              ]
+            [
+              "Burst pipe at 2 AM",
+              "Took a message",
+              false,
+              "On-call tech paged"
             ],
-            "audio": {
-              "src": "assets/demo/inbound/audio/call2.mp3",
-              "off": 0
-            }
-          },
-          {
-            "title": "Members greeted by name",
-            "text": "Avoca finds the caller in your CRM before hello, membership and address included.",
-            "dur": 22.6,
-            "steps": [
-              [
-                "IdentificationCard",
-                "Caller ID",
-                0.2
-              ],
-              [
-                "Star",
-                "Member found",
-                0.95
-              ],
-              [
-                "CalendarCheck",
-                "Booked",
-                18.7
-              ]
+            [
+              "The tech never showed",
+              "Promised a callback",
+              false,
+              "Rebooked for today"
             ],
-            "audio": {
-              "src": "assets/demo/inbound/audio/call3.mp3",
-              "off": 1.4
-            }
-          },
-          {
-            "title": "A handoff with the full story",
-            "text": "When a caller wants a person, your CSR sees who, what and the equipment first.",
-            "dur": 21.1,
-            "steps": [
-              [
-                "PhoneIncoming",
-                "Answered",
-                0.3
-              ],
-              [
-                "User",
-                "Needs a person",
-                6.9
-              ],
-              [
-                "Headset",
-                "CSR has the context",
-                13
-              ]
+            [
+              "A member calls in",
+              "Started from scratch",
+              false,
+              "Greeted by name"
             ],
-            "audio": {
-              "src": "assets/demo/inbound/audio/call4.mp3",
-              "off": 0
-            }
-          }
-        ]
+            [
+              "Wants a person",
+              "Cold transfer",
+              false,
+              "Handed off with context"
+            ]
+          ]
+        }
       },
       "stories": [
         "lodi-garage-door-record-months",
