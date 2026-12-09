@@ -179,8 +179,8 @@
         "demo": "simple-scheduler",
         "items": [
           {
-            "title": "Booked from your website in a minute",
-            "text": "Customers pick a service, enter their phone number and ZIP, and choose an open window.",
+            "title": "Built to turn visitors into booked jobs",
+            "text": "The booking flow asks only what it needs, in the order that gets the most people to book.",
             "dur": 8
           },
           {
