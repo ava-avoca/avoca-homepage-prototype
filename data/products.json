@@ -581,69 +581,38 @@
         "text": "Tracked numbers, QR codes and address matching tie every call and booking back to the card.",
         "campaign": "July tune-up mailer",
         "range": "Last 30 days",
-        "status": [
+        "jobs": 41,
+        "layers": [
           [
-            "Printing",
-            0
-          ],
-          [
-            "In transit",
-            120
-          ],
-          [
-            "Delivered",
-            2080
-          ]
-        ],
-        "split": [
-          [
-            "Called or scanned the card",
-            27,
+            "From the card",
             41800
           ],
           [
             "Matched by address",
-            14,
             22500
           ]
         ],
-        "jobs": [
+        "marks": [
           [
-            "AC tune-up",
-            "Called the card",
-            189,
-            "call"
+            "Mailed",
+            0
           ],
           [
-            "Furnace replacement",
-            "Matched by address",
-            8950,
-            "home"
+            "Delivered",
+            6
           ],
           [
-            "AC repair",
-            "Scanned the QR code",
-            640,
-            "qr"
-          ],
-          [
-            "Duct cleaning",
-            "Called the card",
-            420,
-            "call"
-          ],
-          [
-            "Heat pump install",
-            "Matched by address",
-            11200,
-            "home"
-          ],
-          [
-            "AC tune-up",
-            "Scanned the QR code",
-            189,
-            "qr"
+            "Today",
+            30
           ]
+        ],
+        "live": [
+          640,
+          189,
+          420,
+          1250,
+          189,
+          860
         ]
       },
       "stories": [

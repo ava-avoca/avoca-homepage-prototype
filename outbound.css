@@ -900,51 +900,57 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
   .gb-done { right: 0; bottom: -76px; } /* under the ad, so it never covers the Book button */
 }
 
-/* ---- Direct Mail: "Track every piece to revenue" (_pr_track), pulled out of the feature list into the same navy band as the
-   Simple Scheduler Google banner, with a look at the campaign dashboard: delivery status, jobs booked + revenue, the split
-   between calls/scans from the card and jobs matched by address, and each booked job. pr-track.js counts it up on view and
-   drops a new job in every few seconds. Per Carey, Dec 9. */
-.tk-dash { padding: 18px 20px 16px; background: #fff; color: var(--navy); border-radius: 12px; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); font-family: var(--font-sans); }
+/* ---- Direct Mail: "Track every piece to revenue" (_pr_track), its own navy band (same as the Simple Scheduler Google banner)
+   with a simple look at the campaign analytics: revenue, jobs booked and a stacked chart of revenue building up after the
+   mailer lands (from the card vs matched by address). pr-track.js draws it in on view and pops new jobs at the line's end.
+   Carey, Dec 9: "way simpler revenue analytics, more visual on graphs". */
+.tk-dash { padding: 20px 22px 18px; background: #fff; color: var(--navy); border-radius: 12px; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); font-family: var(--font-sans); }
 .tk-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .tk-top b { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
 .tk-chip { padding: 5px 10px; border: 1px solid #e3e6ec; border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
-.tk-status { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid #eef0f3; list-style: none; font-size: 13px; font-weight: 500; color: var(--text-muted); }
-.tk-status li { display: flex; align-items: center; gap: 6px; }
-.tk-status b { font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
-.tk-dot { width: 7px; height: 7px; border-radius: 50%; background: #c3cad6; }
-.tk-dot1 { background: #f0a43a; } .tk-dot2 { background: #188038; }
-.tk-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
-.tk-kpi { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; background: #f4f6f9; border-radius: 8px; }
+.tk-kpis { display: flex; gap: 48px; margin-top: 18px; }
+.tk-kpi { display: flex; flex-direction: column; gap: 4px; }
 .tk-kpi span { font-size: 13px; font-weight: 500; color: var(--text-muted); }
-.tk-kpi b { font-size: 30px; line-height: 1.05; font-weight: 600; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
-.tk-kpi b.tk-bump { animation: tk-bump .7s ease-out; }
-.tk-split { margin-top: 16px; }
-.tk-bar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; background: #eef0f3; }
-.tk-bar i { display: block; height: 100%; transition: width .9s cubic-bezier(.22, 1, .36, 1); }
-.tk-b1, .tk-sw1 { background: #0072ce; } .tk-b2, .tk-sw2 { background: #9cc3e8; }
-.tk-leg { display: flex; flex-direction: column; gap: 7px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 13.5px; }
+.tk-kpi b { font-size: 40px; line-height: 1.05; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.tk-kpi b.tk-bump { animation: tk-bump .9s ease-out; }
+.tk-chart { margin-top: 22px; }
+.tk-plot { position: relative; height: 210px; }
+.tk-plot svg { display: block; width: 100%; height: 100%; overflow: visible; clip-path: inset(0 0 0 0); }
+.tk-grid line { stroke: #eef0f3; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.tk-grid .tk-vm { stroke: #c9d0db; stroke-dasharray: 3 4; }
+.tk-a1 { fill: #0072ce; }
+.tk-a2 { fill: #9cc3e8; }
+.tk-l1, .tk-l2 { fill: none; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.tk-l1 { stroke: #005fae; } .tk-l2 { stroke: #6fa6dc; }
+.tk-end { position: absolute; right: 0; width: 12px; height: 12px; margin: -6px -6px 0 0; border: 2.5px solid #fff; border-radius: 50%; background: #0072ce; box-shadow: 0 0 0 0 rgba(0, 114, 206, .45); }
+.tk-pop { position: absolute; right: 0; top: 0; transform: translate(0, -110%); padding: 4px 9px; border-radius: 999px; background: var(--navy); color: #fff; font-style: normal; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0; white-space: nowrap; pointer-events: none; }
+.tk-pop.tk-bump { animation: tk-pop 2.2s cubic-bezier(.22, 1, .36, 1); }
+.tk-x { position: relative; height: 18px; margin-top: 8px; font-size: 12.5px; font-weight: 500; color: var(--text-muted); }
+.tk-x span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.tk-x span:first-child { transform: none; } .tk-x span:last-child { transform: translateX(-100%); }
+.tk-vl { position: absolute; top: 0; margin-left: 7px; font-size: 12.5px; font-weight: 500; color: var(--text-muted); white-space: nowrap; transition: opacity .4s .5s; }
+.tk-dash:not(.tk-on) .tk-vl { opacity: 0; }
+.tk-leg { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid #eef0f3; list-style: none; font-size: 13.5px; font-weight: 500; }
 .tk-leg li { display: flex; align-items: center; gap: 8px; }
 .tk-leg i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
-.tk-leg span { flex: 1; }
-.tk-leg b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tk-jobs { margin: 14px 0 0; padding: 0; list-style: none; border-top: 1px solid #eef0f3; overflow: hidden; }
-.tk-job { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eef0f3; }
-.tk-job:last-child { border-bottom: 0; padding-bottom: 0; }
-.tk-job.tk-new { animation: tk-in .7s cubic-bezier(.22, 1, .36, 1); }
-.tk-ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: #e6f0fa; color: #0072ce; flex: none; }
-.tk-ic svg { width: 15px; height: 15px; }
-.tk-ic.tk-home { background: #eef0f3; color: var(--navy); }
-.tk-jt { flex: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0; font-size: 14px; }
-.tk-jt b { font-weight: 600; }
-.tk-jt span { font-size: 12.5px; color: var(--text-muted); }
-.tk-job em { font-style: normal; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
-@keyframes tk-in { from { opacity: 0; transform: translateY(-12px); background: #eaf3fc; } 60% { background: #eaf3fc; } to { opacity: 1; transform: none; background: transparent; } }
+.tk-sw1 { background: #0072ce; } .tk-sw2 { background: #9cc3e8; }
+/* draw-in: the chart wipes in left to right, then the end dot lands and starts to pulse */
+.tk-dash:not(.tk-on) .tk-plot svg { clip-path: inset(0 100% 0 0); }
+.tk-dash.tk-on .tk-plot svg { transition: clip-path 1.6s cubic-bezier(.45, 0, .2, 1); }
+.tk-dash:not(.tk-on) .tk-end { opacity: 0; transform: scale(.4); }
+.tk-end { transition: opacity .3s 1.5s, transform .3s 1.5s; }
+.tk-dash.tk-on .tk-end { animation: tk-pulse 2.4s 1.9s ease-out infinite; }
+@keyframes tk-pulse { 0% { box-shadow: 0 0 0 0 rgba(0, 114, 206, .45); } 70%, 100% { box-shadow: 0 0 0 12px rgba(0, 114, 206, 0); } }
+@keyframes tk-pop { 0% { opacity: 0; transform: translate(0, -40%); } 15%, 70% { opacity: 1; transform: translate(0, -130%); } 100% { opacity: 0; transform: translate(0, -170%); } }
 @keyframes tk-bump { 0% { color: #0072ce; } 100% { color: inherit; } }
-@media (prefers-reduced-motion: reduce) { .tk-bar i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tk-dash .tk-plot svg, .tk-end { transition: none; } .tk-dash.tk-on .tk-end { animation: none; } }
 @media (max-width: 1023px) {
   .pr-tk .pr-gb-in { padding-bottom: 32px; }
-  .tk-dash { padding: 14px 14px 12px; }
-  .tk-kpi b { font-size: 24px; }
-  .tk-status { gap: 6px 12px; font-size: 12px; }
-  .tk-leg { font-size: 12.5px; }
+  .tk-dash { padding: 16px 16px 14px; }
+  .tk-kpis { gap: 32px; margin-top: 14px; }
+  .tk-kpi b { font-size: 30px; }
+  .tk-vl, .tk-x { font-size: 12px; }
+  .tk-plot { height: 150px; }
+  .tk-leg { font-size: 12.5px; gap: 6px 16px; }
+}
 }

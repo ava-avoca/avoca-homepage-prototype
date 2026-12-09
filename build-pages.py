@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "139"
+V = "140"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -2059,40 +2059,52 @@ def _pr_gband(G):
     </section>
 """
 def _pr_track(T):
-    # Direct Mail: "Track every piece to revenue" pulled out of the feature list into its own navy band, with a look at the
-    # campaign dashboard (the real one's labels: Printing / In transit / Delivered, direct vs address-matched bookings,
-    # revenue). pr-track.js counts it up on view and drops a new booked job in every few seconds. Per Carey, Dec 9.
-    ic = {"call": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>',
-          "home": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
-          "qr": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5zM14 18h2v2h-2zM18 14h2v2h-2z" fill="currentColor"/></svg>'}
+    # Direct Mail: "Track every piece to revenue" in its own navy band under the feature list. Carey (Dec 9) wanted the
+    # campaign analytics "way simpler" and "more visual": one revenue number, jobs booked, and a stacked chart of revenue
+    # building up after the mailer lands (from the card vs matched by address). pr-track.js draws the chart in on view and
+    # pops a new booked job's revenue at the end of the line every few seconds.
+    import math
     money = lambda v: f"${v:,}"
-    (l1, j1, r1), (l2, j2, r2) = T["split"]
-    jobs = T["jobs"]
-    row = lambda j: f'<li class="tk-job"><i class="tk-ic tk-{j[3]}">{ic[j[3]]}</i><span class="tk-jt"><b>{_e(j[0])}</b><span>{_e(j[1])}</span></span><em>{money(j[2])}</em></li>'
-    pool = _e(_json.dumps([{"t": j[0], "s": j[1], "v": j[2], "k": j[3], "d": j[3] != "home"} for j in jobs[3:]]))
-    icons = _e(_json.dumps(ic))
+    (l1, r1), (l2, r2) = T["layers"]
+    days, W, H, top = T["marks"][-1][1], 600, 200, 14
+    # cumulative revenue per day: card bookings land right after delivery, address matches trail them by about a week
+    curve = lambda d, c, w: 1 / (1 + math.exp(-(d - c) / w))
+    norm = lambda c, w: [(curve(d, c, w) - curve(0, c, w)) / (curve(days, c, w) - curve(0, c, w)) for d in range(days + 1)]
+    c1, c2 = norm(10, 2.4), norm(16, 3.4)
+    tot = r1 + r2
+    y = lambda v: H - (H - top) * v / tot
+    x = lambda d: W * d / days
+    lo = [(x(d), y(r1 * c1[d])) for d in range(days + 1)]
+    hi = [(x(d), y(r1 * c1[d] + r2 * c2[d])) for d in range(days + 1)]
+    pts = lambda P: " ".join(f"{a:.1f},{b:.1f}" for a, b in P)
+    area1 = f"M0,{H} L{pts(lo)} L{W},{H} Z"
+    area2 = f"M{pts(hi)} L{pts(lo[::-1])} Z"
+    grid = "".join(f'<line x1="0" x2="{W}" y1="{H - (H - top) * g / 4:.1f}" y2="{H - (H - top) * g / 4:.1f}"/>' for g in (1, 2, 3))
+    vmark = "".join(f'<line class="tk-vm" x1="{x(dd):.1f}" x2="{x(dd):.1f}" y1="0" y2="{H}"/>' for _, dd in T["marks"][1:-1])
+    marks = "".join(f'<span style="left:{100 * dd / days:.2f}%">{_e(m)}</span>' for m, dd in (T["marks"][0], T["marks"][-1]))
+    # in-between marks (Delivered) label their dashed line at the top of the plot, where the curve is still low
+    vlab = "".join(f'<span class="tk-vl" style="left:{100 * dd / days:.2f}%">{_e(m)}</span>' for m, dd in T["marks"][1:-1])
     return f"""    <section class="pr-gb pr-tk" aria-labelledby="prTrack">
       <div class="pr-gb-in">
         <div class="pr-gb-copy">
           <h2 id="prTrack">{_e(T["title"])}</h2>
           <p class="pr-gb-text">{_e(T["text"])}</p>
         </div>
-        <div class="pr-gb-art" role="img" aria-label="The direct mail campaign dashboard: pieces delivered, jobs booked and revenue, split into calls and scans from the card and jobs matched by address, with each booked job listed.">
-          <div class="tk-dash" aria-hidden="true" data-pool="{pool}" data-icons="{icons}">
+        <div class="pr-gb-art" role="img" aria-label="The direct mail campaign dashboard: {money(tot)} in revenue and {T["jobs"]} jobs booked in 30 days, charted as revenue building up after the mailer is delivered, from calls and scans of the card and from jobs matched by address.">
+          <div class="tk-dash" aria-hidden="true" data-live="{_e(_json.dumps(T.get("live", [])))}">
             <div class="tk-top"><b>{_e(T["campaign"])}</b><span class="tk-chip">{_e(T["range"])}</span></div>
-            <ul class="tk-status">{"".join(f'<li><i class="tk-dot tk-dot{n}"></i>{_e(a)}<b>{b:,}</b></li>' for n, (a, b) in enumerate(T["status"]))}</ul>
             <div class="tk-kpis">
-              <div class="tk-kpi"><span>Jobs booked</span><b data-n="jobs">{j1 + j2}</b></div>
-              <div class="tk-kpi"><span>Revenue</span><b data-n="rev">{money(r1 + r2)}</b></div>
+              <div class="tk-kpi"><span>Revenue</span><b data-n="rev">{money(tot)}</b></div>
+              <div class="tk-kpi"><span>Jobs booked</span><b data-n="jobs">{T["jobs"]}</b></div>
             </div>
-            <div class="tk-split">
-              <div class="tk-bar"><i class="tk-b1" style="width:{100 * r1 / (r1 + r2):.1f}%"></i><i class="tk-b2" style="width:{100 * r2 / (r1 + r2):.1f}%"></i></div>
-              <ul class="tk-leg">
-                <li><i class="tk-sw1"></i><span>{_e(l1)}</span><b data-n="d">{j1} jobs · {money(r1)}</b></li>
-                <li><i class="tk-sw2"></i><span>{_e(l2)}</span><b data-n="i">{j2} jobs · {money(r2)}</b></li>
-              </ul>
+            <div class="tk-chart">
+              <div class="tk-plot">
+                <svg viewBox="0 0 {W} {H}" preserveAspectRatio="none"><g class="tk-grid">{grid}{vmark}</g><path class="tk-a1" d="{area1}"/><path class="tk-a2" d="{area2}"/><polyline class="tk-l1" points="{pts(lo)}"/><polyline class="tk-l2" points="{pts(hi)}"/></svg>
+                {vlab}<i class="tk-end" style="top:{100 * top / H:.2f}%"></i><em class="tk-pop"></em>
+              </div>
+              <div class="tk-x">{marks}</div>
             </div>
-            <ul class="tk-jobs">{"".join(row(j) for j in jobs[:3])}</ul>
+            <ul class="tk-leg"><li><i class="tk-sw1"></i>{_e(l1)}</li><li><i class="tk-sw2"></i>{_e(l2)}</li></ul>
           </div>
         </div>
       </div>
