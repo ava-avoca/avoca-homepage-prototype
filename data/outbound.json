@@ -66,11 +66,11 @@
       },
       {
         "title": "Audiences from ServiceTitan",
-        "text": "Unsold estimates, memberships, past customers."
+        "text": "Matches your system of record, so every message fits."
       },
       {
-        "title": "Stops when it's booked",
-        "text": "No follow-ups for work already on the board."
+        "title": "Remembers your last job",
+        "text": "Personal to their last visit, so more customers book."
       }
     ],
     "title_lines": [
@@ -129,31 +129,13 @@
   },
   "plays": {
     "title": "Custom campaigns to fill your board",
-    "sub": "Text, call, email and mail your best leads, and stop the moment the job is booked.",
+    "sub": "Pre-built campaigns, ready to hit send.",
     "biz": "Summit Ridge Heating & Air",
     "items": [
       {
         "key": "Unsold estimate",
         "title": "Close the estimates that went quiet",
         "text": "A text first, then an AI call. Open estimates turn into booked jobs.",
-        "steps": [
-          [
-            "text",
-            "Text"
-          ],
-          [
-            "gap",
-            "No reply"
-          ],
-          [
-            "call",
-            "AI call"
-          ],
-          [
-            "book",
-            "Booked"
-          ]
-        ],
         "events": [
           {
             "t": "biz",
@@ -216,20 +198,6 @@
         "key": "Maintenance",
         "title": "Fill the slow season with tune-ups",
         "text": "A postcard lands, then a text with real openings. One reply books it.",
-        "steps": [
-          [
-            "mail",
-            "Postcard"
-          ],
-          [
-            "text",
-            "Text"
-          ],
-          [
-            "book",
-            "Booked"
-          ]
-        ],
         "events": [
           {
             "t": "post",
@@ -294,24 +262,6 @@
         "key": "Renewal",
         "title": "Renew memberships before they lapse",
         "text": "A heads-up, a follow-up, and the unused tune-up gets booked too.",
-        "steps": [
-          [
-            "text",
-            "Text"
-          ],
-          [
-            "gap",
-            "No reply"
-          ],
-          [
-            "text",
-            "Follow-up text"
-          ],
-          [
-            "book",
-            "Booked"
-          ]
-        ],
         "events": [
           {
             "t": "biz",
@@ -369,28 +319,6 @@
         "key": "Win-back",
         "title": "Bring back customers who drifted",
         "text": "A mailer, a text, then an AI call with a welcome-back offer.",
-        "steps": [
-          [
-            "mail",
-            "Postcard"
-          ],
-          [
-            "text",
-            "Text"
-          ],
-          [
-            "gap",
-            "No reply"
-          ],
-          [
-            "call",
-            "AI call"
-          ],
-          [
-            "book",
-            "Booked"
-          ]
-        ],
         "events": [
           {
             "t": "post",
@@ -446,6 +374,60 @@
         ],
         "tag": "Win-back",
         "tag_icon": "winBack"
+      },
+      {
+        "key": "Happy text",
+        "title": "Check in after every job",
+        "text": "A friendly text the day after the visit. Happy customers leave a review.",
+        "events": [
+          {
+            "t": "biz",
+            "s": 0,
+            "text": "Hi Priya! This is Alex from Summit Ridge Heating & Air. How did everything go with Jake's visit yesterday?"
+          },
+          {
+            "t": "me",
+            "s": 0,
+            "text": "Great! Jake was quick and explained everything"
+          },
+          {
+            "t": "biz",
+            "s": 0,
+            "text": "So glad to hear it! Would you mind leaving Jake a quick Google review? It means a lot to our team."
+          },
+          {
+            "t": "me",
+            "s": 0,
+            "text": "Done!"
+          },
+          {
+            "t": "book",
+            "s": 1,
+            "head": "New 5-star review",
+            "icon": "star",
+            "text": "On Google",
+            "rows": [
+              [
+                "Customer",
+                "Priya Shah"
+              ],
+              [
+                "Job",
+                "AC repair · Dec 8"
+              ],
+              [
+                "Review",
+                "5 stars"
+              ],
+              [
+                "Sent by",
+                "Happy text"
+              ]
+            ]
+          }
+        ],
+        "tag": "Happy texts",
+        "tag_icon": "happy"
       }
     ]
   }

@@ -1721,26 +1721,22 @@ def _hiw2():  # audiences from ServiceTitan: the source goes navy, the lines dra
               f'<text class="hw-l hw-rl" x="{RX + RH + 12}" y="{y + 4.5}">{lb}</text><text class="hw-ct" x="{RX + RW - 12}" y="{y + 4.5}" text-anchor="end">{n}</text>'
               f'<rect class="hw-bar" x="{RX + RH}" y="{y + RH/2 - 3}" width="{RW - RH}" height="3"/></g>')
     return f'<svg viewBox="0 0 400 300">{o}</svg>'
-def _hiw3():  # stops when it's booked: the job books on the board, the queued steps are crossed out, the campaign stops
-    st = [("chat", "Text", "Sent"), ("phone", "AI call", "Wed"), ("envelope", "Email", "Fri"), ("mailbox", "Mail", "Mon")]
-    LX, LW, RH, P0 = 34, 178, 38, 52
-    o = ""
-    for i, (ic, lb, wh) in enumerate(st):
+def _hiw3():  # remembers your last job: the last visit's details light up, a text that quotes them lands, and the next job books
+    rows = [("wrench", "AC repair", "Jun 12"), ("user", "Jake", "Tech"), ("snowflake", "Carrier AC", "8 yrs")]
+    LX, LW, RH, P0 = 26, 168, 38, 92
+    o = f'<text class="hw-cap" x="{LX}" y="{P0 - 14}">LAST JOB</text>'
+    for i, (ic, lb, ct) in enumerate(rows):
         y = P0 + i * 48
-        q = "" if i == 0 else f' hw-q" style="--d:{(3 - i) * .12:.2f}s'
-        o += (f'<g class="hw-step{q}"><rect class="hw-box" x="{LX}" y="{y}" width="{LW}" height="{RH}"/>'
-              f'<rect class="hw-face{" hw-done" if i == 0 else ""}" x="{LX}" y="{y}" width="{RH}" height="{RH}"/>{_hic(ic, LX + RH/2 - 9, y + RH/2 - 9, 18, "hw-ic" + (" hw-done-ic" if i == 0 else ""))}'
-              f'<text class="hw-l hw-rl" x="{LX + RH + 12}" y="{y + RH/2 + 4.5}">{lb}</text><text class="hw-ct" x="{LX + LW - 12}" y="{y + RH/2 + 4.5}" text-anchor="end">{wh}</text>'
-              + ("" if i == 0 else f'<path class="hw-strike" pathLength="1" d="M{LX + RH + 8} {y + RH/2}H{LX + LW - 8}"/>') + '</g>')
-    JX, JY, JW, JH = 240, 84, 128, 112
-    stop = f'<g class="hw-stop"><rect x="{LX}" y="{P0 + 4 * 48 + 6}" width="{LW}" height="32"/><text x="{LX + LW/2}" y="{P0 + 4 * 48 + 26.5}" text-anchor="middle">Campaign stopped</text></g>'
-    o = f'<g class="hw-col">{o}{stop}</g>'  # the steps sit centred at rest and slide left on hover to make room for the job board
-    o += (f'<text class="hw-cap" x="{JX}" y="{JY - 12}">JOB BOARD</text><rect class="hw-slot" x="{JX}" y="{JY}" width="{JW}" height="{JH}"/>'
-          f'<g class="hw-job"><rect class="hw-sh" x="{JX + 6}" y="{JY + 6}" width="{JW}" height="{JH}"/><rect class="hw-box" x="{JX}" y="{JY}" width="{JW}" height="{JH}"/>'
-          f'<rect class="hw-jh" x="{JX}" y="{JY}" width="{JW}" height="30"/>{_hic("check", JX + 10, JY + 8, 14, "hw-jic")}<text class="hw-jt" x="{JX + 32}" y="{JY + 19.5}">Booked</text>'
-          f'{_hic("calendarCheck", JX + 12, JY + 44, 18, "hw-ic")}<text class="hw-l" x="{JX + 38}" y="{JY + 58}">Tune-up</text>'
-          f'<text class="hw-ct" x="{JX + 12}" y="{JY + 90}">Thu 8–10 AM</text></g>'
-          )
+        o += (f'<g class="hw-m hw-m{i}"><rect class="hw-box" x="{LX}" y="{y}" width="{LW}" height="{RH}"/>'
+              f'<rect class="hw-face" x="{LX}" y="{y}" width="{RH}" height="{RH}"/>{_hic(ic, LX + RH/2 - 9, y + RH/2 - 9, 18, "hw-ic")}'
+              f'<text class="hw-l hw-rl" x="{LX + RH + 12}" y="{y + RH/2 + 4.5}">{lb}</text><text class="hw-ct" x="{LX + LW - 12}" y="{y + RH/2 + 4.5}" text-anchor="end">{ct}</text></g>')
+    o = f'<g class="hw-col">{o}</g>'  # the record sits centred at rest and slides left on hover to make room for the text
+    BX, BW, BY = 208, 170, 92
+    lines = ['Hi Linda! <tspan class="hw-hl">Jake</tspan> fixed your', '<tspan class="hw-hl">Carrier AC</tspan> in <tspan class="hw-hl">June</tspan>. Want', 'him back for a tune-up?']
+    msg = "".join(f'<text class="hw-mt" x="{BX + 13}" y="{BY + 24 + k * 17}">{t}</text>' for k, t in enumerate(lines))
+    o += (f'<g class="hw-msg"><rect class="hw-bub" x="{BX}" y="{BY}" width="{BW}" height="{24 + 2 * 17 + 14}" rx="12"/>{msg}</g>'
+          f'<g class="hw-bk"><rect class="hw-box" x="{BX}" y="{BY + 92}" width="{BW}" height="{RH}"/><rect class="hw-face hw-done" x="{BX}" y="{BY + 92}" width="{RH}" height="{RH}"/>'
+          f'{_hic("check", BX + RH/2 - 9, BY + 92 + RH/2 - 9, 18, "hw-ic hw-done-ic")}<text class="hw-l hw-rl" x="{BX + RH + 12}" y="{BY + 92 + RH/2 + 4.5}">Tune-up booked</text></g>')
     return f'<svg viewBox="0 0 400 300">{o}</svg>'
 _HIW_ART = [_hiw1(), _hiw2(), _hiw3()]
 _ob_why = "".join(f'<li class="sg-pb hw-card hw-c{k + 1}"><div class="sg-pb-art oa-art hw-art" aria-hidden="true">{_HIW_ART[k % 3]}</div><div class="sg-pb-body"><h3>{_e(w["title"])}</h3><p class="sg-pb-text">{_e(w["text"])}</p></div></li>' for k, w in enumerate(_obW["items"]))
@@ -1752,6 +1748,7 @@ _OBP_IC = {
   "call": '<svg viewBox="0 0 24 24"><path d="M6 3h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>',
   "mail": '<svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg>',
   "book": '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  "star": '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
 }
 _OBP_KIC = [  # eyebrow icons: estimate, tune-up, renewal, win-back
   '<svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg>',
@@ -1763,6 +1760,7 @@ _OBP_RIC = {
   "Customer": '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
   "Job": '<svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5l-8.5 8.5a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5L17 4l3 3-2.5 2.5"/></svg>',
   "When": '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  "Review": '<svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
 }
 def _obp_rowic(k, v):  # booked-card row icons: the channel that booked it gets its own glyph
   if k in _OBP_RIC: return _OBP_RIC[k]
@@ -1772,7 +1770,7 @@ def _obp_txt(t): return _e(t).replace("\n", "<br>")
 def _ob_play(p, n):
   steps = "".join(
     (f'<li class="obp-gap" data-s="{k}"><span>{_e(lb)}</span></li>' if ic == "gap" else
-     f'<li data-s="{k}"><i>{_OBP_IC[ic]}</i><span>{_e(lb)}</span></li>') for k, (ic, lb) in enumerate(p["steps"]))
+     f'<li data-s="{k}"><i>{_OBP_IC[ic]}</i><span>{_e(lb)}</span></li>') for k, (ic, lb) in enumerate(p.get("steps", [])))  # no steps: no rail (Carey took the step icons off the outbound plays, Dec 9)
   th, call, post, book = [], "", "", ""
   for k, e in enumerate(p["events"]):
     a = f' data-e="{k}" data-s="{e["s"]}"'
@@ -1782,7 +1780,7 @@ def _ob_play(p, n):
     elif t == "post": post = f'<div class="obp-post"{a} data-t="post"><div class="obp-post-l">{('<div class="obp-post-img"><img src="' + e["img"] + '" alt="" loading="lazy" decoding="async"></div>') if e.get("img") else ""}<span class="obp-post-k">Summit Ridge</span><b>{_e(e["head"])}</b><span>{_e(e["text"])}</span></div><div class="obp-post-r"><i class="obp-stamp"></i><i class="obp-pm"></i><em></em><em></em><em></em></div></div>'
     elif t == "book":
       rows = "".join(f'<li style="--i:{m}"><span><i>{_obp_rowic(kk, vv)}</i>{_e(kk)}</span><b>{_e(vv)}</b></li>' for m, (kk, vv) in enumerate(e.get("rows", [])))
-      book = f'<div class="obp-book"{a} data-t="book"><div class="obp-bk-h"><i>{_OBP_IC["book"]}</i><span><b>Job booked</b>{_e(e["text"])}</span></div><ul class="obp-bk-rows">{rows}</ul></div>'
+      book = f'<div class="obp-book"{a} data-t="book"><div class="obp-bk-h"><i>{_OBP_IC[e.get("icon", "book")]}</i><span><b>{_e(e.get("head", "Job booked"))}</b>{_e(e["text"])}</span></div><ul class="obp-bk-rows">{rows}</ul></div>'
     elif t == "call":
       lines = "".join(f'<p class="obp-b obp-{w}" data-l="{m}">{_obp_txt(x)}</p>' for m, (w, x) in enumerate(e["lines"]))
       call = f'<div class="obp-call"{a} data-t="call"><div class="obp-call-id"><i>{_OBP_IC["call"]}</i><b>{_e(_obP["biz"])}</b><span>{_e(e["time"])}</span></div><div class="obp-call-th">{lines}</div></div>'
@@ -1790,7 +1788,7 @@ def _ob_play(p, n):
             <button type="button" class="obp-tab" aria-controls="obpStage"><h3>{_e(p.get("tag", p["key"]))}</h3></button>
             <div class="obp-more"><div>
               <p class="obp-text">{_e(p["text"])}</p>
-              <ol class="obp-steps obp-row" role="list" aria-label="Sequence">{steps}</ol>
+              {f'<ol class="obp-steps obp-row" role="list" aria-label="Sequence">{steps}</ol>' if steps else ""}
             </div></div>
             <i class="obp-prog" aria-hidden="true"></i>
           </li>

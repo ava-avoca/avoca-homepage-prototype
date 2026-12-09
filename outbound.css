@@ -566,18 +566,12 @@ span.ob-st-logo { width: 140px; }
 .hw-cap { font: 600 10px/1 var(--sans); letter-spacing: .08em; fill: rgba(13, 32, 79, .55); }
 .hw-bar { fill: var(--blue); transform: scaleX(0); transform-origin: left; }
 .hw-face.hw-done { fill: #e3eefa; stroke: color-mix(in srgb, var(--blue) 35%, transparent); } .hw-ic.hw-done-ic { fill: var(--blue); }
-.hw-strike { fill: none; stroke: var(--navy); stroke-width: 1.4; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.hw-slot { fill: none; stroke: rgba(13, 32, 79, .28); stroke-dasharray: 4 4; }
-.hw-job { opacity: 0; transform: translateY(8px); }
 .hw-jh { fill: #e3eefa; } .hw-jic { fill: var(--blue); } .hw-jt { font: 600 12px/1 var(--sans); fill: var(--blue); }
-.hw-stop { opacity: 0; transform: translateY(6px); } .hw-stop rect { fill: #e3eefa; stroke: color-mix(in srgb, var(--blue) 35%, transparent); } .hw-stop text { font: 600 12.5px/1 var(--sans); fill: var(--blue); }
 /* lit state */
 .hw-c1:is(:hover, .is-play) .hw-t .hw-face, .hw-c2:is(:hover, .is-play) .hw-face, .hw-c2:is(:hover, .is-play) .hw-src .hw-face { fill: #e3eefa; stroke: color-mix(in srgb, var(--blue) 35%, transparent); }
 .hw-c1:is(:hover, .is-play) .hw-t .hw-ic, .hw-c2:is(:hover, .is-play) .hw-ic { fill: var(--blue); }
-.hw-card:is(:hover, .is-play) .hw-draw, .hw-card:is(:hover, .is-play) .hw-strike { stroke-dashoffset: 0; }
+.hw-card:is(:hover, .is-play) .hw-draw { stroke-dashoffset: 0; }
 .hw-c2:is(:hover, .is-play) .hw-bar { transform: scaleX(var(--bw)); }
-.hw-c3:is(:hover, .is-play) .hw-job, .hw-c3:is(:hover, .is-play) .hw-stop { opacity: 1; transform: none; }
-.hw-c3:is(:hover, .is-play) .hw-q { opacity: .38; }
 /* in-timing */
 .hw-c2:is(:hover, .is-play) .hw-src :is(.hw-face, .hw-ic) { transition: fill 0.56s cubic-bezier(.4, 0, .2, 1), stroke 0.56s cubic-bezier(.4, 0, .2, 1); }
 .hw-c2:is(:hover, .is-play) .hw-feed { transition: stroke-dashoffset 0.40s cubic-bezier(.4, 0, .2, 1) 0.24s; } .hw-c2:is(:hover, .is-play) .hw-trunk { transition: stroke-dashoffset 0.40s cubic-bezier(.4, 0, .2, 1) 0.61s; }
@@ -587,18 +581,26 @@ span.ob-st-logo { width: 140px; }
 .hw-r1 .hw-bar { --bw: 0.9; }
 .hw-c2:is(:hover, .is-play) .hw-r2 :is(.hw-stub, .hw-face, .hw-ic, .hw-bar) { transition: stroke-dashoffset 0.64s cubic-bezier(.4, 0, .2, 1) 1.20s, fill 0.64s cubic-bezier(.4, 0, .2, 1) 1.20s, stroke 0.64s cubic-bezier(.4, 0, .2, 1) 1.20s, transform 0.64s cubic-bezier(.4, 0, .2, 1) 1.20s; }
 .hw-r2 .hw-bar { --bw: 0.6; }
-.hw-c3:is(:hover, .is-play) .hw-job { transition: opacity 0.64s cubic-bezier(.4, 0, .2, 1) 0.16s, transform 0.80s cubic-bezier(.4, 0, .2, 1) 0.16s; }
-.hw-c3:is(:hover, .is-play) .hw-step:nth-child(2), .hw-c3:is(:hover, .is-play) .hw-step:nth-child(2) .hw-strike { transition: opacity 0.80s cubic-bezier(.4, 0, .2, 1) 0.80s, stroke-dashoffset 0.80s cubic-bezier(.4, 0, .2, 1) 0.80s; }
-.hw-c3:is(:hover, .is-play) .hw-step:nth-child(3), .hw-c3:is(:hover, .is-play) .hw-step:nth-child(3) .hw-strike { transition: opacity 0.67s cubic-bezier(.4, 0, .2, 1) 0.93s, stroke-dashoffset 0.67s cubic-bezier(.4, 0, .2, 1) 0.93s; }
-.hw-c3:is(:hover, .is-play) .hw-step:nth-child(4), .hw-c3:is(:hover, .is-play) .hw-step:nth-child(4) .hw-strike { transition: opacity 0.54s cubic-bezier(.4, 0, .2, 1) 1.06s, stroke-dashoffset 0.54s cubic-bezier(.4, 0, .2, 1) 1.06s; }
-.hw-c3:is(:hover, .is-play) .hw-stop { transition: opacity 0.56s cubic-bezier(.4, 0, .2, 1) 1.60s, transform 0.72s cubic-bezier(.4, 0, .2, 1) 1.60s; }
 @media (prefers-reduced-motion: reduce) { .hw-art svg * { transition: none !important; } }
-/* card 3: the job board (caption + slot) only appears on hover, with the booking */
-.hw-c3 .hw-cap, .hw-c3 .hw-slot { opacity: 0; }
-.hw-c3:is(:hover, .is-play) .hw-cap, .hw-c3:is(:hover, .is-play) .hw-slot { opacity: 1; transition: opacity .55s cubic-bezier(.4, 0, .2, 1); }
-/* card 3: steps centred at rest (column centre 123 -> 200), slide left on hover as the job board appears */
-.hw-c3 .hw-col { transform: translateX(77px); transition: transform .7s cubic-bezier(.4, 0, .2, 1); }
+
+/* card 3, remembers your last job: the record sits centred at rest (column centre 110 -> 200); on hover it slides left, its rows
+   light one by one, the text quoting them lands (the quoted words in blue), then the tune-up books */
+.hw-c3 { --e: cubic-bezier(.4, 0, .2, 1); }
+.hw-c3 .hw-col { transform: translateX(90px); transition: transform .7s var(--e); }
 .hw-c3:is(:hover, .is-play) .hw-col { transform: none; }
+.hw-bub { fill: #fff; stroke: rgba(13, 32, 79, .16); }
+.hw-mt { font: 500 12px/1 var(--sans); fill: var(--navy); }
+.hw-mt .hw-hl { font-weight: 600; fill: var(--navy); }
+.hw-msg, .hw-bk { opacity: 0; transform: translateY(8px); }
+.hw-c3:is(:hover, .is-play) .hw-m .hw-face { fill: #e3eefa; stroke: color-mix(in srgb, var(--blue) 35%, transparent); }
+.hw-c3:is(:hover, .is-play) .hw-m .hw-ic, .hw-c3:is(:hover, .is-play) .hw-mt .hw-hl { fill: var(--blue); }
+.hw-c3:is(:hover, .is-play) :is(.hw-msg, .hw-bk) { opacity: 1; transform: none; }
+.hw-c3:is(:hover, .is-play) .hw-m0 :is(.hw-face, .hw-ic) { transition: fill .56s var(--e) .35s, stroke .56s var(--e) .35s; }
+.hw-c3:is(:hover, .is-play) .hw-m1 :is(.hw-face, .hw-ic) { transition: fill .56s var(--e) .5s, stroke .56s var(--e) .5s; }
+.hw-c3:is(:hover, .is-play) .hw-m2 :is(.hw-face, .hw-ic) { transition: fill .56s var(--e) .65s, stroke .56s var(--e) .65s; }
+.hw-c3:is(:hover, .is-play) .hw-msg { transition: opacity .64s var(--e) .7s, transform .8s var(--e) .7s; }
+.hw-c3:is(:hover, .is-play) .hw-mt .hw-hl { transition: fill .56s var(--e) 1.1s; }
+.hw-c3:is(:hover, .is-play) .hw-bk { transition: opacity .56s var(--e) 1.6s, transform .72s var(--e) 1.6s; }
 
 /* card 1: row at rest; on hover the tiles round into circles, swing into a ring and the Avoca mark lands in the middle */
 .hw-c1 { --e: cubic-bezier(.4, 0, .2, 1); }
