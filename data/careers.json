@@ -1,11 +1,11 @@
 {
  "hero": {
   "title_top": [
-   "Power the pros"
+   "Build the",
+   "operating layer"
   ],
   "title_bottom": [
-   "who keep the",
-   "world running"
+   "for the trades"
   ],
   "lede": "Join us as we build AI tools for the service pros running a $1 trillion+ industry.",
   "cta": "View open roles",
@@ -40,8 +40,7 @@
     "src": "assets/placeholders/unsplash-1595351298020-038700609878.jpg",
     "pos": "50% 50%"
    }
-  ],
-  "kicker": "Help to"
+  ]
  },
  "who": {
   "num": "01",

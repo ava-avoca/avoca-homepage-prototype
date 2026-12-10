@@ -2796,7 +2796,7 @@ def _pk_cp(text, what):
     return f'<button type="button" class="pk-cp" data-copy="{_h.escape(text)}" aria-label="Copy {_h.escape(what)}">{_PK_COPY_ICON}<em data-copy-label></em></button>'
 def _pk_cpw(html, text, what): return f'<span class="pk-cpw">{html}{_pk_cp(text, what)}</span>'
 # no banner or navbar on the press kit
-_m_stmt = f'{_cr["hero"]["title_top"][0]} {_cr["hero"]["title_bottom"][0]}.'
+_m_stmt = " ".join(_cr["hero"]["title_top"] + _cr["hero"]["title_bottom"]) + "."  # every headline line, not just the first of each
 presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class="cms pk-nonav">\n' + f"""
   <main class="pk-page">
     <section class="pk-hero" aria-labelledby="pkTitle">
