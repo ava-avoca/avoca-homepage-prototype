@@ -80,13 +80,13 @@ tail = f'''
 </body>
 </html>
 '''
-V = "144"
+V = "145"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
       <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
       <div class="cms-wrap">
-        <header class="ch-head"><h1>Our customers, their words</h1><p>The operators who run their front office on Avoca, in their own words and numbers.</p></header>
+        <header class="ch-head"><h1>Trusted by leading trades businesses</h1><p>Real results from the teams that run on Avoca.</p></header>
         <div class="ch-feature" id="chFeature"></div>
       </div>
     </section>

@@ -521,7 +521,7 @@ html.vx-lock { overflow: hidden; }
 .ch-pan-play:hover, .ch-pan-play:focus-visible { background: var(--blue); color: #fff; }
 .ch-pan iframe { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; border: 0; background: #000; }
 @media (max-width: 900px) {
-  .ch-acc { height: 420px; } .ch-pan:nth-child(n+5) { display: none; }
+  .ch-acc { height: 420px; } .ch-pan:nth-child(n+6) { display: none; }
 }
 @media (max-width: 640px) {
   .ch-acc { flex-direction: column; height: auto; } .ch-pan { flex: none; height: 64px; transition: height .5s var(--ease-out); } .ch-pan.open { height: 380px; }

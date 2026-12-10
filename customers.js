@@ -59,7 +59,9 @@
     const fs = impact(feat)[0];
     // horizontal accordion (Figma 3821:24487): one panel per company; the open panel shows the photo, logo, headline number and play;
     // the others are narrow portraits. Hover / focus / click opens a panel; play swaps the photo for the story's video in place.
-    const seen = new Set(), panels = [feat, ...ALL.filter((c) => c !== feat)].filter((c) => !seen.has(c.name) && seen.add(c.name)).slice(0, 6);
+    // the hero's stories, in order (Carey, Dec 10): Sila, Shipley, Brody, Viking, GBI; the first one opens
+    const HERO = ["sila-services", "shipley-energy-complexity", "brody-pennell-platform-consolidation", "viking-pest-control", "gbi-pools-outbound"];
+    const panels = HERO.map((s) => ALL.find((c) => c.slug === s)).filter(Boolean);
     const PLAY = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>';
     const acc = document.getElementById("chFeature");
     acc.className = "ch-acc"; acc.setAttribute("role", "list");
