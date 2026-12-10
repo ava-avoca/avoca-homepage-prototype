@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "159"
+V = "160"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -2174,7 +2174,10 @@ def _pr_route(R):
     # left; on the right calls come in one at a time and drop into the AI lane or the Avoca CSRs lane, each row then shows
     # Booked (pr-route.js; all rows shown under reduced motion). Shares from our published HITL blog post (80-85% AI,
     # the harder 15-20% to CSRs). Carey, Slack 2026-12-09: "show something around maximizing booking rates by sending the
-    # right calls to humans and right to AI".
+    # right calls to humans and right to AI". Under the lanes an "Overall booking rate" bar fills with each booking (AI blue, CSRs
+    # sky): the AI's share stops at the "AI alone" tick and the CSRs' bookings take it past it. Widths are illustrative, no
+    # figures shown. Carey, Slack 2026-12-10: "more of a visual on how to maximize overall booking rate by sending the right calls
+    # to the right person".
     ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     ph = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>'
     calls = "".join(f'<span class="rt-call" data-i="{i}" data-lane="{c[1]}">{ph}{_e(c[0])}</span>' for i, c in enumerate(R["calls"]))
@@ -2182,6 +2185,10 @@ def _pr_route(R):
         rows = "".join(f'<li class="rt-row" data-i="{i}"><span>{_e(c[0])}</span><em>{ok}Booked</em></li>' for i, c in enumerate(R["calls"]) if c[1] == L["key"])
         return (f'<div class="rt-lane" data-lane="{L["key"]}"><div class="rt-lh"><i class="rt-av rt-av-{L["key"]}"><img src="{L["img"]}" alt=""></i>'
                 f'<div><b>{_e(L["name"])}</b><span>{_e(L["share"])}</span></div></div><ul class="rt-rows">{rows}</ul></div>')
+    M = R.get("meter")
+    meter = (f'            <div class="rt-mt" data-aw="{M["ai_w"]}" data-cw="{M["csr_w"]}" style="--aw: {M["ai_w"]}%; --cw: {M["csr_w"]}%"><span class="rt-mtl">{_e(M["title"])}</span>'
+             f'<div class="rt-tr"><div class="rt-bar"><i class="rt-sg rt-sg-ai"></i><i class="rt-sg rt-sg-csr"></i></div><i class="rt-tk"></i></div>'
+             f'<div class="rt-ml"><span class="rt-ml-ai">{_e(M["ai"])}</span><span class="rt-ml-csr">{_e(M["csr"])}</span></div></div>\n') if M else ""
     return f"""    <section class="pr-gb pr-rt" aria-labelledby="prRoute">
       <div class="pr-gb-in">
         <div class="pr-gb-copy">
@@ -2192,7 +2199,7 @@ def _pr_route(R):
           <div class="rt-box" aria-hidden="true">
             <div class="rt-in"><span class="rt-inl">Incoming call</span><div class="rt-calls">{calls}</div></div>
             <div class="rt-lanes">{"".join(lane(L) for L in R["lanes"])}</div>
-          </div>
+{meter}          </div>
         </div>
       </div>
     </section>

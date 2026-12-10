@@ -934,9 +934,29 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
 .rt-row.rt-on { opacity: 1; transform: none; }
 .rt-row.rt-bk em { opacity: 1; transform: none; }
 .rt-box.rt-reset .rt-row { transition: opacity .5s ease; opacity: 0; }
+/* "Overall booking rate" bar under the lanes (Carey, Dec 10: "maximize overall booking rate by sending the right calls to the right
+   person"): each booking grows its lane's segment (AI blue, CSRs sky); at the end the "AI alone" tick marks where the AI's share
+   stops and "+ our CSRs" sits on the part the CSRs added. Widths are illustrative (--aw / --cw from products.json), no figures. */
+.rt-mt { margin-top: 16px; padding: 16px 6px 2px; border-top: 1px solid #dde0e6; }
+.rt-mtl { display: block; font: 600 17px/1.2 var(--font-sans); }
+.rt-tr { position: relative; margin-top: 12px; }
+.rt-bar { display: flex; height: 20px; border-radius: 999px; background: #eef0f3; overflow: hidden; }
+.rt-sg { display: block; flex: none; width: 0; height: 100%; transition: width .6s cubic-bezier(.22, 1, .36, 1); }
+.rt-sg-ai { background: var(--blue, #0072ce); }
+.rt-sg-csr { background: #7fbcf0; }
+.rt-tk { position: absolute; left: var(--aw); top: -5px; bottom: -5px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--navy); }
+.rt-ml { position: relative; height: 20px; margin-top: 9px; font: 600 15px/20px var(--font-sans); white-space: nowrap; }
+.rt-ml span { position: absolute; top: 0; }
+.rt-ml-ai { right: calc(100% - var(--aw)); padding-right: 8px; color: var(--text-muted); }
+.rt-ml-csr { left: var(--aw); padding-left: 8px; color: var(--navy); }
+.rt-tk, .rt-ml span { opacity: 0; transition: opacity .4s ease; }
+.rt-mt.rt-done .rt-tk, .rt-mt.rt-done .rt-ml span { opacity: 1; }
+.rt-box.rt-reset .rt-sg { transition: width .5s ease; }
 @media (prefers-reduced-motion: reduce) {
   .rt-in { display: none; }
   .rt-row, .rt-row em { opacity: 1; transform: none; transition: none; }
+  .rt-sg-ai { width: var(--aw); } .rt-sg-csr { width: var(--cw); }
+  .rt-tk, .rt-ml span { opacity: 1; transition: none; }
 }
 @media (max-width: 1023px) {
   .pr-rt .pr-gb-in { padding-bottom: 32px; }
@@ -947,6 +967,7 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
   .rt-call.rt-go[data-lane="csr"] { transform: translate(0, 90%) scale(.92); }
   .rt-in { gap: 12px; padding: 0 2px; }
   .rt-call { font-size: 16px; padding: 9px 14px 9px 11px; }
+  .rt-ml-csr { left: auto; right: 0; }
 }
 
 /* ---- Direct Mail: "Track every piece to revenue" (_pr_track), its own navy band (same as the Simple Scheduler Google banner)

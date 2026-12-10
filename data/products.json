@@ -175,9 +175,10 @@
       "stories": [],
       "route": {
        "title": "Each call goes where it books best",
-       "text": "Our AI CSR handles 80⁠–⁠85% of calls on its own. The harder 15⁠–⁠20% go straight to our CSRs, so every bookable job gets booked.",
-       "label": "Calls come in one at a time. Routine calls like an AC tune-up go to Avoca's AI, harder ones like a warranty question or a frustrated caller go to Avoca's CSRs, and each one is booked.",
-       "calls": [["AC tune-up", "ai"], ["No heat", "ai"], ["Warranty question", "csr"], ["Water heater leak", "ai"], ["Frustrated caller", "csr"], ["Reschedule", "ai"]],
+       "text": "Many calls can be managed with AI. If someone asks to talk to a human, the call gets passed to our CSRs.",
+       "label": "Calls come in one at a time. Routine calls like an AC tune-up go to Avoca's AI, and a caller who asks for a person or has a warranty question goes to Avoca's CSRs. Each booking fills an overall booking rate bar: the AI's bookings take it most of the way, and the CSRs' bookings take it higher than AI alone.",
+       "calls": [["AC tune-up", "ai"], ["No heat", "ai"], ["Asks for a person", "csr"], ["Water heater leak", "ai"], ["Warranty question", "csr"], ["Reschedule", "ai"]],
+       "meter": {"title": "Overall booking rate", "ai": "AI alone", "csr": "+ our CSRs", "ai_w": 72, "csr_w": 20},
        "lanes": [
         {"key": "ai", "name": "Avoca AI", "share": "80⁠–⁠85% of calls", "img": "assets/human-in-the-loop/hero/avoca-mark-white.svg"},
         {"key": "csr", "name": "Avoca CSRs", "share": "15⁠–⁠20% of calls", "img": "assets/human-in-the-loop/hero/p-jackie-face.jpg"}
