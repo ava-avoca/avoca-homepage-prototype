@@ -1173,6 +1173,6 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 .rt-call.rt-go, .rt-call.rt-go[data-lane="ai"], .rt-call.rt-go[data-lane="csr"] { opacity: 0; transform: translate(0, -160%); transition: opacity .4s ease, transform .6s cubic-bezier(.55, 0, .75, .4); }
 @media (max-width: 760px) { .rt-call { font-size: 16px; padding: 0; } .rt-call.rt-go[data-lane="csr"] { transform: translate(0, -160%); } }
 
-/* booking-rate bar (Dec 10): AI share in orange, our CSRs' share in brand blue */
-.rt-sg-ai { background: var(--orange, #f35920); }
-.rt-sg-csr { background: var(--blue, #0072ce); }
+/* booking-rate bar (Dec 10): the AI's (majority) share in brand blue, our CSRs' share in orange */
+.rt-sg-ai { background: var(--blue, #0072ce); }
+.rt-sg-csr { background: var(--orange, #f35920); }
