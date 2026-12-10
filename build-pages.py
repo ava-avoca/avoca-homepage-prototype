@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "169"
+V = "170"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -1521,6 +1521,8 @@ for P in _sg:
         k = SP["slot"]
         slots[k] = slots[k].replace('<div class="cr-ph', '<div class="cr-ph sg-spot-ph', 1)[:-len("</div></div>")] + card + "</div></div>"  # inside .cr-ph-in so it rides the parallax
         strip = "\n          ".join(slots)
+    keep = H.get("slots")  # optional: show only these of the seven slots (PE: three photos, Carey Dec 10 "lets not show as many photos")
+    if keep: strip = "\n          ".join(l for i, l in enumerate(strip.split("\n          ")) if i in keep)
     logos = "".join(f'<li>{(f"<img src={chr(34)}{l["src"]}{chr(34)} alt={chr(34)}{_e(l["name"])}{chr(34)} loading=lazy>") if l["src"] else f"<span class={chr(34)}cr-skel sg-logo-skel{chr(34)} role=img aria-label={chr(34)}{_e(l["name"])} logo to come{chr(34)}></span>"}</li>' for l in H["logos"][:8])
     badges = f'<ul class="sg-badges">{"".join(f"<li>{_e(b)}</li>" for b in H["badges"])}</ul>' if H["badges"] else ""
     prob = "".join(f'<li><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></li>' for i, it in enumerate(P["problem"]["items"]))
@@ -1585,11 +1587,11 @@ for P in _sg:
         <h1 class="cr-title sg-title" id="sgTitle">{title}</h1>
         <div class="cr-lede sg-lede"><p>{f'<b>{_e(H["eyebrow"])}.</b> ' if H["eyebrow"] else ""}{_e(H["sub"])}</p><div class="sg-ctas">{_sgbtn(H["cta"]["label"], cta1)}{_sgbtn(H["cta2"]["label"], H["cta2"]["href"], "cream") if H.get("cta2") else ""}</div></div>
       </div>
-      <div class="cr-strip sg-strip">
+      <div class="cr-strip sg-strip"{f' data-n="{len(keep)}"' if keep else ""}>
           {strip}
       </div>
     </section>
-    <section class="cr-backers sg-logos" aria-labelledby="sgLogos">
+{_backers if H.get("backers") else ""}    <section class="cr-backers sg-logos" aria-labelledby="sgLogos">
       <div class="cr-backers-in">
         <div class="cr-backers-head"><h2 id="sgLogos" class="sg-sr">Who runs on Avoca</h2>{_sgcred(H["cred"]) if H["cred"] else ""}{badges}</div>
         <ul class="sg-bento" data-n="{min(len(H["logos"]), 8)}">{logos}</ul>

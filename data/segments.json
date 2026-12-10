@@ -105,6 +105,8 @@
           }
         ],
         "logos_note": "Placeholder: logos from our customer library fill the slots for TurnPoint, Authority Brands, Milestone, GBI Pools, Rescue Air and My Plumber Plus until their files arrive.",
+        "slots": [0, 2, 4],
+        "backers": true,
         "spot": {
           "slot": 2,
           "name": "Sila Services",
