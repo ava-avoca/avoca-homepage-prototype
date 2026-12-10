@@ -4,7 +4,7 @@ import re
 src = open("index.html").read()
 # Solutions menu spotlight: the latest changelog entry (rewrites the marked block in index.html so every page's nav carries it)
 import json as _json_cl, html as _html_cl, re as _re_cl
-_cl0 = _json_cl.load(open("data/changelog.json"))["entries"][0]
+_cl0 = [e for e in _json_cl.load(open("data/changelog.json"))["entries"] if e["type"] != "Webinar" and "webinar" not in e["title"].lower()][0]
 _cli = _cl0.get("image", "")
 if "cdn.sanity.io" in _cli: _cli = _cli.split("?")[0] + "?w=460&h=316&fit=crop&auto=format"
 _cl_spot = f'''<!--cl-spot: filled from data/changelog.json by build-pages.py (latest entry)-->
@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "156"
+V = "157"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -905,10 +905,12 @@ for I in _j.load(open("data/industries.json")):
 
 
 # ---------------- Changelog (What's new): same chrome as the Newsroom; entries from Sanity via fetch-changelog.py -> data/changelog.json (?edit edits them) ----------------
-# The newest entry is the feature (its Mux video plays in place when it has one), then a filterable dated list (10 at a time, Load more).
+# The newest entry is the feature (its Mux video plays right on the page, muted and looping, when it has one), then a filterable dated list (10 at a time, Load more).
 # Media comes from Sanity; an entry without any gets the skeleton background, never a stand-in image.
 import datetime as _dt
 CL = _j.load(open("data/changelog.json"))
+# no webinars on the changelog (Carey, Dec 10): the replays (type Webinar, or "Webinar Replay" in the title) stay in Sanity but not on the page
+CL["entries"] = [e for e in CL["entries"] if e["type"] != "Webinar" and "webinar" not in e["title"].lower()]
 def _cldate(d): return _dt.date.fromisoformat(d).strftime("%b %-d, %Y")
 def _cltags(e): return f'<span class="cl-tags"><i class="cl-type" data-type="{e["type"].lower()}">{_h.escape(e["type"])}</i>' + (f'<i>{_h.escape(e["area"])}</i>' if e.get("area") else "") + "</span>"
 def _clpath(e): return f'<p class="cl-path">{_h.escape(e["path"])}</p>' if e.get("path") else ""
@@ -928,10 +930,11 @@ rows = "\n".join(f"""        <article class="cl-row" data-type="{e["type"].lower
           <div class="cl-row-txt">{_cltags(e)}<h3><a class="cl-go" href="changelog-post.html?slug={_h.escape(e["slug"])}">{_h.escape(e["title"])}</a></h3>{f'<p class="cl-desc">{_h.escape(e["desc"])}</p>' if e.get("desc") else ""}</div>
           {_climg(e, 1200)}
         </article>""" for k, e in enumerate(rest))
-_types = [t for t in ["Feature", "Improvement", "Fix", "Webinar", "Update"] if any(e["type"] == t for e in CL["entries"])]
+_types = [t for t in ["Feature", "Improvement", "Fix", "Update"] if any(e["type"] == t for e in CL["entries"])]
 chips = '<button type="button" class="cl-chip" data-f="all" aria-pressed="true">All</button>' + "".join(f'<button type="button" class="cl-chip" data-f="{t.lower()}" aria-pressed="false"><i class="cl-sq" data-type="{t.lower()}"></i>{t}</button>' for t in _types)
 _vid = f' data-video="{_h.escape(L0["video"])}"' if L0.get("video") else ""
-_play = f'<button type="button" class="cl-play" aria-label="Play the update">{PLAY}</button>' if L0.get("video") else ""
+SOUND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+_play = f'<button type="button" class="cl-play cl-sound" aria-label="Play the update with sound">{SOUND}</button>' if L0.get("video") else ""
 _watch = f'<button type="button" class="cl-watch">Watch the update{ARR}</button>' if L0.get("video") else ""
 # ---- brand blue stats band: three flat cards (big number, label, sparkline, three small figures, a status line).
 # "auto" numbers are counted from the changelog itself (past 365 days); "TBC" numbers render as skeletons until we have the real figure.
@@ -945,7 +948,7 @@ def _stat(x):
     # "auto" = counted from the changelog (past 365 days); anything else is set in data/changelog.json ("placeholder": true marks figures still to confirm)
     if x["num"] == "auto":
         feats = [e for e in _yr if e["type"] == "Feature"]; num = str(len(feats))
-        minis = [("Features", len(feats)), ("Improvements", sum(e["type"] == "Improvement" for e in _yr)), ("Webinars", sum(e["type"] == "Webinar" for e in _yr))]
+        minis = [("Features", len(feats)), ("Improvements", sum(e["type"] == "Improvement" for e in _yr)), ("Updates", sum(e["type"] == "Update" for e in _yr))]
         note = f'Latest: {CL["entries"][0]["title"].split(":")[0]}'
     else:
         num, minis, note = x["num"], x.get("minis", []), x.get("note", "")
@@ -1014,13 +1017,18 @@ cl_page = bhead.replace("{TITLE}", "What's New | Avoca").replace("</head>", '  <
       let until = 0; const follow = () => {{ stick(); if (performance.now() < until) requestAnimationFrame(follow); }};
       const kick = () => {{ const go = performance.now() > until; until = performance.now() + 600; if (go) requestAnimationFrame(follow); }};
       stick(); addEventListener("scroll", kick, {{ passive: true }}); addEventListener("resize", stick);
-      // the latest update's Mux video plays in place
+      // the latest update's Mux video plays right on the page: muted and looping while it's in view (not with reduced motion);
+      // a tap on it (or the sound button, or "Watch the update") restarts it once with sound and controls. hls.js loads after this script, so wait for it.
       const media = document.querySelector(".cl-media[data-video]");
-      const play = () => {{ if (!media || media.querySelector("video")) return; const v = document.createElement("video"), src = "https://stream.mux.com/" + media.dataset.video + ".m3u8";
-        v.controls = true; v.playsInline = true; v.autoplay = true; v.poster = media.querySelector("img")?.src || "";
-        if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src; else if (window.Hls?.isSupported()) {{ const h = new Hls(); h.loadSource(src); h.attachMedia(v); }}
-        media.querySelector(".cl-thumb").replaceChildren(v); media.querySelector(".cl-play")?.remove(); v.play().catch(() => {{}}); }};
-      document.querySelectorAll(".cl-play, .cl-watch").forEach((b) => b.addEventListener("click", play)); }})();
+      const vid = () => {{ if (!media) return; const v = document.createElement("video"), src = "https://stream.mux.com/" + media.dataset.video + ".m3u8"; let on = false;
+        v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.poster = media.querySelector("img")?.src || "";
+        const load = () => {{ if (on) return; on = true; if (window.Hls?.isSupported()) {{ const h = new Hls({{ capLevelToPlayerSize: true }}); h.loadSource(src); h.attachMedia(v); }} else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src; }};
+        media.querySelector(".cl-thumb").replaceChildren(v);
+        const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        new IntersectionObserver(([en]) => {{ if (!en.isIntersecting) v.pause(); else if (!still || !v.muted) {{ load(); v.play().catch(() => {{}}); }} }}, {{ threshold: .3 }}).observe(media);
+        let loud = false; const sound = () => {{ if (loud) return; loud = true; load(); v.muted = false; v.loop = false; v.controls = true; v.currentTime = 0; v.play().catch(() => {{}}); media.querySelector(".cl-play")?.remove(); media.classList.add("is-sound"); }};
+        media.addEventListener("click", sound); document.querySelector(".cl-watch")?.addEventListener("click", sound); }};
+      if (document.readyState === "loading") addEventListener("DOMContentLoaded", vid); else vid(); }})();
   </script>
 """ + btail.replace("</body>", '  <script src="edit.js?v={V}"></script>\n</body>')
 open("changelog.html", "w").write(cl_page.replace("{V}", V))

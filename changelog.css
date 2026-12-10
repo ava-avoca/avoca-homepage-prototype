@@ -218,6 +218,15 @@ button.cl-watch:focus-visible { outline: 2px solid var(--blue); outline-offset: 
 .cl-go:focus-visible { outline: none; } .cl-go:focus-visible::after { outline: 2px solid var(--blue); outline-offset: 4px; }
 .cl-row .cl-thumb img { transition: scale .7s var(--ease-out); } .cl-row:hover .cl-thumb img { scale: 1.02; }
 .cl-media .cl-play, .cl-watch { position: relative; z-index: 2; }
+/* the latest update's video plays on the page, muted and looping: it sits above the card link so a tap turns the sound on (controls show then),
+   and the sound button stays on the video's corner */
+.cl-media[data-video] { z-index: 2; cursor: pointer; }
+.cl-media .cl-play.cl-sound { position: absolute; left: auto; bottom: auto; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; color: #fff;
+  background: color-mix(in srgb, var(--navy) 55%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.cl-media .cl-play.cl-sound:hover { background: var(--navy); }
+.cl-media .cl-play.cl-sound svg { width: 17px; height: 17px; }
+@media (max-width: 600px) { .cl-media .cl-play.cl-sound { top: 10px; right: 10px; width: 34px; height: 34px; } }
+.cl-media.is-sound { cursor: auto; }
 
 /* ---------- post page (changelog-post.html): the blog post layout, plus video, tip and tree bits ---------- */
 .changelog-post .bp-meta dd .cl-tags i { height: 24px; }
