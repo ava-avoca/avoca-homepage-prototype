@@ -1425,8 +1425,8 @@ def _sgfeat(P):
     return (re.sub(r'<li class="ft-item".*?</li>', item, feat, flags=re.S).replace('<section class="feat bp"', '<section class="feat bp sg-feat3"', 1)
             .replace('<div class="ft-panel">', '<div class="ft-panel">' + skel, 1))
 
-_sgview_vid = """        <video class="sg-view-video" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback inert><source src="https://static.linear.app/assets/hero/REVIEWS-v5.output.av1.crf24.mp4" type="video/mp4; codecs=av01.0.12M.08"><source src="https://static.linear.app/assets/hero/REVIEWS-v5.output.vp9.crf24.webm" type="video/webm; codecs=vp9"><source src="https://static.linear.app/assets/hero/REVIEWS-v5.output.h264.crf20.mp4" type="video/mp4"></video>
-"""  # PLACEHOLDER (Linear's Reviews hero, hotlinked) to test the concept; swap for our own footage before publishing
+_sgview_vid = """        <video class="sg-view-video" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback inert poster="assets/segments/every-brand-review.jpg"><source src="assets/segments/every-brand-review.mp4" type="video/mp4"></video>
+"""  # our every-brand review film (Esteban, Dec 10; 2560px H.264 cut from the 4K master), replacing the Linear placeholder
 def _sgview(P):
     # "One view": a tilted product plane (all brands in one dashboard) over the navy ground, headline bottom-left (Linear Reviews hero as reference)
     V = P.get("view")
@@ -1435,7 +1435,7 @@ def _sgview(P):
     feats = '<ul class="sg-view-feats" role="list">' + "".join(f'<li><b>{_e(f["title"])}</b><span>{_e(f["text"])}</span></li>' for f in V.get("features", [])) + '</ul>' if V.get("features") else ""
     return f"""    <section class="sg-view" aria-labelledby="sgView">
       <div class="sg-view-stage" aria-hidden="true">
-{_sgview_vid if V.get("placeholder_video") else ""}        <div class="sg-view-ui"{' hidden' if V.get("placeholder_video") else ''}>
+{_sgview_vid if V.get("video") else ""}        <div class="sg-view-ui"{' hidden' if V.get("video") else ''}>
           <div class="svu-top"><b>All brands</b><span class="sga-chip">This week</span><span class="sga-chip is-ghost">Every location</span></div>
           <div class="svu-head"><span>Brand</span><span>Calls answered</span><span>Jobs booked</span><span>Status</span></div>
           <ul class="svu-rows">{rows}</ul>

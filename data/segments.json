@@ -377,7 +377,6 @@
       "view": {
         "title": "One view\nEvery brand",
         "sub": "Every brand's calls, bookings and revenue in one place",
-        "placeholder_video": true,
         "features": [
           {
             "title": "Booking rate by brand",
@@ -399,7 +398,8 @@
             "title": "Totals and detail",
             "text": "The portfolio roll-up, plus each brand's own numbers."
           }
-        ]
+        ],
+        "video": true
       },
       "faq_title": "Ways we partner with PE firms",
       "trust": {
