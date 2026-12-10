@@ -75,12 +75,14 @@
     const ACC_STATS = { "Brody Pennell": ["90%", "booking rate, up from ~70%"],
       "Sila Services": ["$100M+", "revenue booked through Avoca this year"], "GBI Pools": ["<5 min", "response time, down from 24 hrs"],
       "Shipley Energy": ["39", "calls handled at once on the coldest days"] };
+    // Sanity's Brody logo is an opaque navy square, which the white logo filter turns into a blank box; use the transparent file
+    const PAN_LOGO = { "Brody Pennell": "assets/customers/brody-light.svg" };
     acc.innerHTML = panels.map((c, i) => { const s = ACC_STATS[c.name] ? { big: ACC_STATS[c.name][0], text: ACC_STATS[c.name][0] + " " + ACC_STATS[c.name][1] } : null;
       return `<div class="ch-pan${i ? "" : " open"}" role="listitem" data-i="${i}">
         <img class="ch-pan-img" src="${img(c.hero || c.thumb, 1400)}" alt="" ${i ? 'loading="lazy"' : ""}>
         <button type="button" class="ch-pan-tab" aria-expanded="${!i}" aria-label="${esc(c.name)}"></button>
         <a class="ch-pan-body" href="${url(c)}" tabindex="${i ? -1 : 0}">
-          ${c.logo ? `<img class="ch-pan-logo" src="${img(c.logo, 260)}" alt="${esc(c.name)}">` : `<b class="ch-pan-name">${esc(c.name)}</b>`}
+          ${PAN_LOGO[c.name] ? `<img class="ch-pan-logo sq" src="${PAN_LOGO[c.name]}" alt="${esc(c.name)}">` : c.logo ? `<img class="ch-pan-logo" src="${img(c.logo, 260)}" alt="${esc(c.name)}">` : `<b class="ch-pan-name">${esc(c.name)}</b>`}
           <span class="ch-pan-stat">${s ? `<b>${esc(s.big)}</b><span>${esc(preview(s.text.replace(s.big, "").replace(/^[\s,.:–-]+/, "").split(/\.\s/)[0].replace(/\s*\([^)]*\)?/g, "").replace(/\.$/, ""), 46))}</span>` : `<span>${esc(preview(c.roiSummary || c.excerpt || "", 60))}</span>`}</span>
         </a>
         ${c.youtubeId ? `<button type="button" class="ch-pan-play" aria-label="Play ${esc(c.name)} video">${PLAY}</button>` : ""}

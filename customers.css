@@ -512,6 +512,7 @@ html.vx-lock { overflow: hidden; }
   opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
 .ch-pan.open .ch-pan-body { opacity: 1; visibility: visible; transition: opacity .45s ease .25s, visibility 0s; }
 .ch-pan-logo { height: 34px; width: auto; max-width: 180px; object-fit: contain; object-position: left; filter: brightness(0) invert(1); align-self: flex-start; }
+.ch-pan-logo.sq { height: 56px; }
 .ch-pan-name { font-size: 22px; font-weight: 600; }
 .ch-pan-stat { display: grid; gap: 6px; max-width: min(420px, 70%); }
 .ch-pan-stat b { font-family: "Special Gothic Expanded One", sans-serif; font-weight: 400; font-size: clamp(36px, 3.2vw, 52px); line-height: 1; }
