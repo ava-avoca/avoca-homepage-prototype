@@ -1220,3 +1220,17 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 .gb-flow .pr-gb-art.is-pick .gb-ad:not(.gb-ad-us), .gb-flow .pr-gb-art.is-done .gb-ad:not(.gb-ad-us) { opacity: .55; }
 .gb-flow .pr-gb-art.is-out .gb-ad:not(.gb-ad-us) { opacity: 1; transition-duration: .5s; }
 @media (prefers-reduced-motion: reduce) { .gb-flow .gb-ad:not(.gb-ad-us) { opacity: .55; } }
+/* booking happens inside the Google panel: its results fade out and the white panel itself becomes the picker, then the booked note (no popups, no shadows) */
+.gb-flow .gb-serp > * { transition: opacity .35s ease; }
+.gb-flow .pr-gb-art.is-pick .gb-serp > *, .gb-flow .pr-gb-art.is-done .gb-serp > * { opacity: 0; }
+.gb-flow .pr-gb-art.is-out .gb-serp > * { opacity: 1; transition-duration: .5s; }
+.gb-flow .gb-pick, .gb-flow .gb-done { left: 0; top: 0; right: 0; bottom: 0; width: auto; box-shadow: none; background: transparent; }
+.gb-flow .gb-pick { justify-content: center; padding: 0 max(20px, calc(50% - 180px)); font-size: 15px; }
+.gb-flow .gb-pick b { font-size: 20px; }
+.gb-flow .gb-slots { gap: 8px; margin-top: 16px; }
+.gb-flow .gb-slot { height: 42px; padding: 0 14px; font-size: 15px; }
+.gb-flow .gb-done { align-items: center; justify-content: center; gap: 16px; padding: 0 20px; }
+.gb-flow .gb-done > i { width: 44px; height: 44px; } .gb-flow .gb-done > i svg { width: 24px; height: 24px; }
+.gb-flow .gb-done div { font-size: 15px; } .gb-flow .gb-done b { font-size: 20px; } .gb-flow .gb-done em { font-size: 14px; }
+@media (max-width: 1023px) { .gb-flow .gb-pick, .gb-flow .gb-done { right: 0; bottom: 0; } }
+@media (prefers-reduced-motion: reduce) { .gb-flow .gb-done { display: none; } .gb-flow .gb-ad:not(.gb-ad-us) { opacity: 1; } }
