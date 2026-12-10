@@ -86,7 +86,7 @@ home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
     <section class="ch-hero bp" data-frame="on">
       <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
       <div class="cms-wrap">
-        <header class="ch-head"><h1>The Early Adopters</h1><p>The trades teams that put AI through its paces first, and are now pulling ahead.</p></header>
+        <header class="ch-head"><h1>Trusted by leading trades businesses</h1><p>Real results from the teams that run on Avoca.</p></header>
         <div class="ch-feature" id="chFeature"></div>
       </div>
     </section>
@@ -94,7 +94,7 @@ home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
     <section class="ch-early" id="chEarly" aria-label="Early adopters">
       <video muted loop playsinline preload="none" data-hls="https://stream.mux.com/3yc3sJt01zvU3fjuxkWrO4lT1Guec1LGyCm01hWv00eikk.m3u8" poster="https://image.mux.com/3yc3sJt01zvU3fjuxkWrO4lT1Guec1LGyCm01hWv00eikk/thumbnail.webp?width=1920&time=4" aria-hidden="true"></video>
       <div class="ch-early-scrim" aria-hidden="true"></div>
-      <div class="ch-early-copy"><h2>Early adopters</h2><p>We partner closely with every customer so they get a fast, human-level response.</p></div>
+      <div class="ch-early-copy"><h2>The Early Adopters</h2><p>The trades teams that put AI through its paces first, and are now pulling ahead.</p></div>
 ''' + EARLY_CTL + '''    </section>
     <section class="ch-list ch-list-dark">
       <div class="cms-wrap">
