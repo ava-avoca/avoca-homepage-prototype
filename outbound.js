@@ -227,3 +227,28 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
   const top = () => document.body.classList.toggle("at-top", window.scrollY < 8);
   top(); addEventListener("scroll", top, { passive: true });
 })();
+
+// ---- "Our data backs it up" (product pages, .pr-nums): the partners page's slot-machine count (partners.js). Each digit is a 0-9 reel
+// that starts a few steps short and rolls up to its value as the number scrolls in; reduced motion: no roll.
+(() => {
+  const nums = [...document.querySelectorAll(".pr-nums .pt-nums b")];
+  if (!nums.length) return;
+  const strip = "0123456789".repeat(2).split("").map((c) => `<span>${c}</span>`).join("");
+  let k = 0;
+  nums.forEach((b) => {
+    const txt = b.textContent;
+    b.setAttribute("aria-label", txt);
+    b.innerHTML = `<span class="pt-odo" aria-hidden="true">${[...txt].map((c) => {
+      if (!/\d/.test(c)) return `<span class="od-c">${c}</span>`;
+      const d = +c, to = d + 10, from = to - (2 + ((k++ * 3 + d) % 4));
+      return `<span class="od"><span class="od-s" style="--from:${from};--to:${to}">${strip}</span></span>`;
+    }).join("")}</span>`;
+  });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { nums.forEach((b) => b.classList.add("go")); return; }
+  nums[0].closest(".pt-nums").classList.add("odo");
+  const io = new IntersectionObserver((es) => es.filter((e) => e.isIntersecting).forEach((e, i) => {
+    io.unobserve(e.target);
+    setTimeout(() => { e.target.classList.add("go"); setTimeout(() => { e.target.innerHTML = `<span class="pt-odo pt-done" aria-hidden="true">${e.target.getAttribute("aria-label")}</span>`; }, 1350); }, i * 140); // settle to plain text: the reels are as wide as their widest digit
+  }), { threshold: .5 });
+  nums.forEach((b) => io.observe(b));
+})();

@@ -2243,36 +2243,13 @@ def _pr_track(T):
     </section>
 """
 def _pr_proof(X):
-    # Speed to Lead "Our data backs it up": a navy band of three white cards, one per claim from Carey's STL data slide
-    # (Speed / Omni-channel / Multi-touch), each a big number, one line and a small static chart (Carey, Slack 2026-12-09:
-    # "lets incorporate some of this data with speed to lead page"). "pairs" = two bars per comparison (the faster or
-    # fuller one full width, the other 1/ratio of it); "cols" = a small column chart, highlighted columns in blue.
-    def pairs(V):
-        out = ""
-        for r in V["rows"]:
-            hd = f'<b>{_e(r["x"])}</b> {_e(r["what"])}' if r.get("x") else _e(r["what"])
-            out += (f'<div class="px-pair"><p class="px-ph">{hd}</p>'
-                    f'<div class="px-row px-on"><span>{_e(r["a"])}</span><i style="--w:100%"></i></div>'
-                    f'<div class="px-row"><span>{_e(r["b"])}</span><i style="--w:{100 / r["ratio"]:.1f}%"></i></div></div>')
-        return out
-    def cols(V):
-        top = max(c[1] for c in V["cols"])
-        bars = "".join(f'<li class="{"px-on" if len(c) > 2 and c[2] else ""}"><em>{c[1]:g}%</em><i style="--k:{c[1] / top:.3f}"></i><span>{_e(c[0])}</span></li>' for c in V["cols"])
-        return f'<p class="px-ph">{_e(V["title"])}</p><ul class="px-cols">{bars}</ul>'
-    # tag and viz are optional: without them a card is just the big number and one line (Carey, Slack 2026-12-09: "this is
-    # too hard to read and needs. simpler." about the version with labels and charts).
-    def viz(V): return f'<div class="px-viz">{pairs(V) if V["type"] == "pairs" else cols(V)}</div>'
-    cards = "".join(f"""
-          <li class="px-card">{f'<h3>{_e(c["tag"])}</h3>' if c.get("tag") else ""}
-            <p class="px-big">{_e(c["big"])}</p>
-            <p class="px-line">{_e(c["text"])}</p>{viz(c["viz"]) if c.get("viz") else ""}
-          </li>""" for c in X["items"])
-    return f"""    <section class="pr-gb pr-px" aria-labelledby="prProof">
-      <div class="pr-px-in">
-        <div class="pr-px-hd"><h2 id="prProof">{_e(X["title"])}</h2>{f'<p class="pr-gb-text">{_e(X["sub"])}</p>' if X.get("sub") else ""}</div>
-        <ul class="px-grid" role="list">{cards}
-        </ul>
-      </div>
+    # Speed to Lead "Our data backs it up": three claims from Carey's STL data slide (Speed / Omni-channel / Multi-touch).
+    # Dec 10 (Esteban): the partners page's results row instead of the navy band: numbers roll up on scroll (outbound.js),
+    # a small header and the one-line description under each, divider lines on the parchment
+    items = "".join(f'<li><b>{_e(c["big"])}</b><span>{_e(c.get("head", ""))}</span><em>{_e(c["text"])}</em></li>' for c in X["items"])
+    return f"""    <section class="pr-nums" aria-labelledby="prProof">
+      <h2 class="sg-h2" id="prProof">{_e(X["title"])}</h2>
+      <ul class="sg-num-list pt-nums" aria-label="{_e(X["title"])}">{items}</ul>
     </section>
 """
 def _pr_route(R):

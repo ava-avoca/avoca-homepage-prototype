@@ -544,15 +544,18 @@
         "items": [
           {
             "big": "92%",
-            "text": "of leads contacted within 30 seconds"
+            "text": "of leads contacted within 30 seconds",
+            "head": "Speed"
           },
           {
             "big": "10%",
-            "text": "higher booking rate with calls and texts vs. text alone"
+            "text": "higher booking rate with calls and texts vs. text alone",
+            "head": "Omni-channel"
           },
           {
             "big": "3x",
-            "text": "higher booking rate with 3⁠–⁠4 touches"
+            "text": "higher booking rate with 3⁠–⁠4 touches",
+            "head": "Multi-touch"
           }
         ]
       },
