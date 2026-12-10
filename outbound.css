@@ -232,7 +232,7 @@ span.ob-st-logo { width: 140px; }
 .obp-th > *, .obp-call-th > * { flex-shrink: 0; }
 .obp[data-side="r"] { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 .obp[data-side="r"] .obp-copy { order: 2; }
-.ob-why { padding-bottom: clamp(72px, 7vw, 112px); }
+.ob-why { padding-bottom: clamp(120px, 12vw, 192px); } /* roomier gap before the next product section */
 @media (max-width: 1023px) { .obp[data-side="r"] { grid-template-columns: 1fr; } }
 .obp:first-of-type { border-top: 0; padding-top: 0; }
 
@@ -751,21 +751,21 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
 .ob-bp { border-bottom: 0; }
 .ob-bp .ob-hero { padding-left: calc((100% - min(1350px, var(--fw) - 138px)) / 2); padding-right: calc((100% - min(1350px, var(--fw) - 138px)) / 2); }
 /* Frame: a rule under the nav bar, the two rails hang from it, and a rule between the headline and the film crosses them.
-   The lines stop short of the corner dots (--gap each side of a dot's centre) so the dots sit on the plain sky, no fill behind them. */
-.ob-bp { --gap: 12px; --nav-h: 72px; }
+   The dots sit on that second crossing, and the lines stop short of them (--gap each side of a dot's centre), so the dots sit on the plain sky with no fill behind them. */
+.ob-bp { --gap: 12px; --nav-h: 72px; --cross: 400px; --rl: calc(50% - var(--fw) / 2); --rr: calc(50% + var(--fw) / 2); }
 .ob-bp .bp-frame { top: var(--nav-h); z-index: 2; border: 0; }
 .ob-bp .bp-frame::before { content: ""; position: absolute; inset: 0; border-left: 1px solid rgba(255, 255, 255, .45); border-right: 1px solid rgba(255, 255, 255, .45);
-  -webkit-mask-image: linear-gradient(180deg, transparent var(--gap), #000 var(--gap), #000 calc(100% - var(--gap)), transparent calc(100% - var(--gap)));
-          mask-image: linear-gradient(180deg, transparent var(--gap), #000 var(--gap), #000 calc(100% - var(--gap)), transparent calc(100% - var(--gap))); }
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(var(--cross) - var(--gap)), transparent calc(var(--cross) - var(--gap)) calc(var(--cross) + var(--gap)), #000 calc(var(--cross) + var(--gap)) calc(100% - var(--gap)), transparent calc(100% - var(--gap)));
+          mask-image: linear-gradient(180deg, #000 calc(var(--cross) - var(--gap)), transparent calc(var(--cross) - var(--gap)) calc(var(--cross) + var(--gap)), #000 calc(var(--cross) + var(--gap)) calc(100% - var(--gap)), transparent calc(100% - var(--gap))); }
 .ob-bp .bp-frame i { width: 7px; height: 7px; background: rgba(255, 255, 255, .9); box-shadow: none; } /* just the dot: the shared 22px cream tile is not used here */
 .ob-bp .bp-frame i::after { display: none; }
-.ob-bp .bp-frame .tl { left: -3px; top: -3px; } .ob-bp .bp-frame .tr { right: -3px; top: -3px; }
+.ob-bp .bp-frame .tl { left: -3px; top: calc(var(--cross) - 3px); } .ob-bp .bp-frame .tr { right: -3px; top: calc(var(--cross) - 3px); }
 .ob-bp .bp-frame .bl { left: -3px; bottom: -3px; } .ob-bp .bp-frame .br { right: -3px; bottom: -3px; }
-.ob-bp .ob-film { border-top: 1px solid rgba(255, 255, 255, .45); }
-/* the line under the nav (the bar's own bottom border, white while the bar is transparent), broken around the rail dots */
-body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(255, 255, 255, .45);
-  --nl: calc(50vw - min(744px, 50vw - 24px)); --nr: calc(50vw + min(744px, 50vw - 24px));
-  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--nl) - 12px), transparent calc(var(--nl) - 12px) calc(var(--nl) + 12px), #000 calc(var(--nl) + 12px) calc(var(--nr) - 12px), transparent calc(var(--nr) - 12px) calc(var(--nr) + 12px), #000 calc(var(--nr) + 12px));
+.ob-bp .ob-film::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(255, 255, 255, .45); pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--rl) - var(--gap)), transparent calc(var(--rl) - var(--gap)) calc(var(--rl) + var(--gap)), #000 calc(var(--rl) + var(--gap)) calc(var(--rr) - var(--gap)), transparent calc(var(--rr) - var(--gap)) calc(var(--rr) + var(--gap)), #000 calc(var(--rr) + var(--gap)));
+          mask-image: linear-gradient(90deg, #000 calc(var(--rl) - var(--gap)), transparent calc(var(--rl) - var(--gap)) calc(var(--rl) + var(--gap)), #000 calc(var(--rl) + var(--gap)) calc(var(--rr) - var(--gap)), transparent calc(var(--rr) - var(--gap)) calc(var(--rr) + var(--gap)), #000 calc(var(--rr) + var(--gap))); }
+/* the line under the nav is the bar's own bottom border, white while the bar is transparent: unbroken */
+body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(255, 255, 255, .45); }
           mask-image: linear-gradient(90deg, #000 calc(var(--nl) - 12px), transparent calc(var(--nl) - 12px) calc(var(--nl) + 12px), #000 calc(var(--nl) + 12px) calc(var(--nr) - 12px), transparent calc(var(--nr) - 12px) calc(var(--nr) + 12px), #000 calc(var(--nr) + 12px)); }
 
 /* ---------- AI CSR hero: three V3 voices, just click to listen (pr-voices.js) ---------- */
@@ -1082,3 +1082,12 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
   .px-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 16px; }
   .px-card { display: flex; flex-direction: column; grid-row: auto; padding: 22px 20px 24px; }
 }
+
+/* on load the lines draw themselves: rails run down from the nav rule, the crossing rule opens from the centre, then the dots land */
+@keyframes ob-rail { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes ob-rule { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0); } }
+@keyframes ob-dot { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+.ob-bp .bp-frame::before { animation: ob-rail 1.3s cubic-bezier(.22, 1, .36, 1) .15s both; }
+.ob-bp .ob-film::before { animation: ob-rule 1s cubic-bezier(.22, 1, .36, 1) .5s both; }
+.ob-bp .bp-frame i { animation: ob-dot .45s cubic-bezier(.22, 1, .36, 1) 1.1s both; }
+@media (prefers-reduced-motion: reduce) { .ob-bp .bp-frame::before, .ob-bp .ob-film::before, .ob-bp .bp-frame i { animation: none; } }
