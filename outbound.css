@@ -747,8 +747,8 @@ body.has-sky .ob-title .ob-t2 { color: #fff; }
 body.has-sky .nav.float::before { transition: background-color .3s ease, border-color .3s ease; }
 body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
 
-/* Product pages with a placeholder film (direct mail): headline on parchment, full-width 16:9 video slot underneath */
-.ob-film-vid .ob-film-frame { aspect-ratio: 16 / 9; }
+/* Product pages with a placeholder film (direct mail): headline on parchment, full-width 2:1 video slot underneath */
+.ob-film-vid .ob-film-frame { aspect-ratio: 2 / 1; }
 
 /* ---------- AI CSR hero: three V3 voices, just click to listen (pr-voices.js) ---------- */
 .pv-frame { aspect-ratio: auto; display: grid; }
