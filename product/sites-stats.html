@@ -272,11 +272,9 @@ html,body{margin:0!important;padding:0!important;width:100%!important;height:100
 .frame{width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;background:transparent!important}
 #stage,.stage{background:transparent!important}
 .card.notrace .edges{opacity:0!important}.ready .slot.active .card .edges{opacity:1!important}
-/* product A: no stats dashboard (Carey, Dec 10). Once the frames hug, the stack settles lower and larger in the room the
-   dashboard used, and the landing pages take turns in color */
+/* product A: no stats dashboard (Carey, Dec 10); the landing pages take turns in color. The stack stays where it was
+   generated: no settle down once the frames hug (Dec 10) */
 .dash{display:none!important}
-.stack{transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
-.ready .stack{transform:translateY(110px)}
 </style>
 </head>
 <body>
@@ -568,7 +566,7 @@ function play(){
   document.body.classList.remove("resetting");
 
   if (reduce){
-    slots.forEach((s,i) => { s.style.opacity = 1; s.style.transform = `translateX(${FINAL[i]}px)`; s.firstElementChild.classList.add("trace"); });
+    slots.forEach((s,i) => { s.style.opacity = 1; s.style.transform = `translate(${FINAL[i]}px,-18px)`; s.firstElementChild.classList.add("trace"); });
     document.querySelectorAll(".sk").forEach(e => e.classList.add("lay","on"));
     document.querySelectorAll(".site").forEach(e => e.classList.add("painted"));
     dash.classList.add("show"); ready = true; document.body.classList.add("ready"); setActive(DEF); return;
@@ -578,7 +576,7 @@ function play(){
   slots.forEach((slot, i) => {
     slot.style.transform = "";
     const d = i * T.stagger;
-    const open = `translate(${EXP[i]}px,-18px) scale(.94)`, shut = `translate(${FINAL[i]}px,0) scale(1)`;
+    const open = `translate(${EXP[i]}px,-18px) scale(.94)`, shut = `translate(${FINAL[i]}px,-18px) scale(1)`; // frames keep their height when generation completes (no drop)
     slot.animate([{opacity:0, transform:`translate(${EXP[i]}px,8px) scale(.92)`},{opacity:1, transform:open}],
       {duration:ms(600), delay:ms(d), fill:"both", easing:"cubic-bezier(.16,1,.3,1)"});
     slot.animate([{transform:open},{transform:shut}],

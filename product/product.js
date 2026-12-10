@@ -117,7 +117,7 @@
   const LINE = 290;
   const P = {                                   // dot/frame centres per phase (canvas px)
     open: [138, 249, 360, 471, 583].map((x) => [x, LINE]),          // sites-stats.html's spread-out frames
-    hug: [192, 276, 360, 444, 528].map((x) => [x, 308]),            // …and where they end up hugged together
+    hug: [192, 276, 360, 444, 528].map((x) => [x, LINE]),           // (same line: the frames no longer drop as they hug)            // …and where they end up hugged together
     leads: [[192, 120], [318, 120], [402, 120], [486, 120], [570, 120]],
     call: [[75, 91], [122, 49], [178, 140], [474, 140], [546, 140]], // waiting callers, caller, mic, end: left-to-right, so they line up with the outbound circles next
     ob: [150, 290, 430, 570, 570].map((x) => [x, 128]),           // four touches; the fifth dot hides on the last one
@@ -292,7 +292,7 @@
             role=${ring && i <= last ? "button" : null} aria-label=${ring && i <= last ? (D[i].name + (D[i].lab ? " · " + D[i].lab : "")) : null} aria-pressed=${ring && i <= last ? String(i === act) : null}></div></div>`)}
         <span class="cpbg" aria-hidden="true"></span>
         <span class="soon">Coming soon</span>
-        <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=5" title="Customer landing pages" loading="eager"></iframe>
+        <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=7" title="Customer landing pages" loading="eager"></iframe>
       </div>
       <svg class="wires" viewBox="0 0 720 752" aria-hidden="true">
         ${[192, 318, 402, 486, 570].map((x, k) => html`<path d=${`M${x} 156 V214`} pathLength="1" style=${{ "--d": 800 + k * 50 + "ms" }} />`)}

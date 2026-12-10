@@ -641,7 +641,7 @@
     // product stack (React + htm + product.js, ~150KB) loads shortly before the Features section scrolls in
     (() => {
       const host = document.getElementById("features"); if (!host) return;
-      const srcs = ["https://unpkg.com/react@18.3.1/umd/react.production.min.js", "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js", "https://unpkg.com/htm@3.1.1/dist/htm.umd.js", "product/product.js?v=72"];
+      const srcs = ["https://unpkg.com/react@18.3.1/umd/react.production.min.js", "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js", "https://unpkg.com/htm@3.1.1/dist/htm.umd.js", "product/product.js?v=73"];
       let done = false;
       const go = () => { if (done) return; done = true; io.disconnect(); srcs.forEach((src) => { const s = document.createElement("script"); s.src = src; s.async = false; if (src.startsWith("http")) s.crossOrigin = ""; document.body.appendChild(s); }); };
       const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) go(); }, { rootMargin: "1800px 0px" });
