@@ -169,7 +169,7 @@ body { font-family: InterV, -apple-system, sans-serif; font-weight:500; color: v
       <div class="hd">
         <span class="pav"><img src="p-jackie.jpg" alt="" class="jk"></span>
         <div class="htitle">Call #847 · Jackie R.</div>
-        <div class="scoring"><div class="mark"><img src="avoca-mark-white.svg"></div><div class="shimmer">Scoring</div></div>
+        <div class="scoring"><div class="mark"><img src="avoca-spin.svg"></div><div class="shimmer">Scoring</div></div>
       </div>
     </div>
 
@@ -178,7 +178,7 @@ body { font-family: InterV, -apple-system, sans-serif; font-weight:500; color: v
       <div class="hdw"><div class="hd">
         <span class="pav"><img src="p-jackie.jpg" alt="" class="jk"></span>
         <div class="htitle">Call #847 · Jackie R.</div>
-        <div class="scoring"><div class="mark"><img src="avoca-mark-white.svg"></div><div class="shimmer">Scoring</div></div>
+        <div class="scoring"><div class="mark"><img src="avoca-spin.svg"></div><div class="shimmer">Scoring</div></div>
       </div></div>
       <div class="rows" id="rows"></div>
     </div>
@@ -188,7 +188,7 @@ body { font-family: InterV, -apple-system, sans-serif; font-weight:500; color: v
       <div class="hdw"><div class="hd">
         <span class="pav"><img src="p-jackie.jpg" alt="" class="jk"></span>
         <div class="htitle">Call #847 · Jackie R.</div>
-        <div class="scoring" id="scoring2"><div class="mark"><img src="avoca-mark-white.svg"></div><div class="shimmer">Scoring</div></div>
+        <div class="scoring" id="scoring2"><div class="mark"><img src="avoca-spin.svg"></div><div class="shimmer">Scoring</div></div>
         <div class="shimmer scored" id="scored">Scored</div>
       </div></div>
       <div class="sctop" id="sctop">
@@ -399,8 +399,8 @@ window.render = function (t) {
   }
   // --- shimmer (period 1.5 s divides T, so t=0 and t=24 match)
   const sp = (t / 1.5) % 1; shims.forEach(s => s.style.backgroundPosition = `${100 - sp * 100}% 0`);
-  // scoring: the Avoca mark turns, one full turn per 1.5 s (divides T, so the loop is seamless)
-  spins.forEach(m => m.style.transform = `rotate(${((t / 1.5) % 1) * 360}deg)`);
+  // scoring: the flat spin mark (avoca-spin.svg, centred on its box) turns slowly, one full turn per 3 s (divides T, so the loop is seamless)
+  spins.forEach(m => m.style.transform = `rotate(${((t / 3) % 1) * 360}deg)`);
   // --- L1 transcript
   TR.forEach((r, i) => {
     appear(r.el, t, RT[i], .3, 8); stream(r.w, t, RT[i] + .1, RT[i] + .1 + .1 * r.w.length);
