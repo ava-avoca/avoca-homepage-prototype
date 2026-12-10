@@ -14,7 +14,7 @@ document.querySelectorAll(".cta-steps").forEach((root) => {
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) { if (err) err.hidden = false; email.focus(); return; }
     if (err) err.hidden = true;
     root.dataset.step = "2"; setL();
-    swapTitle("Tell us about yourself");
+    swapTitle(root.dataset.title2 || "Tell us about yourself");
     s1.hidden = true; s2.hidden = false; s2.classList.add("entering");
   });
   const fill = () => {
@@ -26,6 +26,15 @@ document.querySelectorAll(".cta-steps").forEach((root) => {
   s2.addEventListener("submit", (e) => {
     e.preventDefault();
     s2.hidden = true; root.querySelector(".cta-done").hidden = false; if (segR) segR.style.width = "100%";
+    // data-chili="<router url>": step 2 hands off to Chili Piper to pick a time, prefilled with what they typed
+    if (root.dataset.chili) {
+      const v = (sel) => (s2.querySelector(sel)?.value || "").trim(), sels = [...s2.querySelectorAll("select")].map((x) => x.value);
+      const q = new URLSearchParams({ email: email.value.trim(), phone: v('input[type="tel"]'), company: v('input[autocomplete="organization"]') });
+      if (sels[0]) q.set("verticals", sels[0]); if (sels[1]) q.set("country_dropdown", sels[1]); if (sels[2]) q.set("monthly_call_volume", sels[2]);
+      const url = root.dataset.chili + "?" + q.toString(), link = root.querySelector(".cta-chili");
+      if (link) link.href = url;
+      window.open(url, "_blank", "noopener");
+    }
   });
 });
 
@@ -137,7 +146,7 @@ Object.assign(AVOCA_INDUSTRY_ICONS, {
       if (openDd && openDd !== box) close(openDd);
       box.classList.add("open"); btn.setAttribute("aria-expanded", "true"); openDd = box;
       const r = box.getBoundingClientRect();
-      document.body.appendChild(list);
+      (box.closest("dialog") || document.body).appendChild(list); // inside a modal <dialog> the list must live in its top layer
       Object.assign(list.style, { left: r.left - 1 + "px", top: r.bottom + 6 + "px", width: r.width + 2 + "px" });
       requestAnimationFrame(() => list.classList.add("show"));
       if (q) { q.value = ""; filter(); setTimeout(() => q.focus({ preventScroll: true }), 30); }
