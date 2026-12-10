@@ -1159,3 +1159,7 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 .ob-bp .bp-frame .bl, .ob-bp .bp-frame .br { display: none; } /* no dots at the foot of the rails */
 /* product film: less sky above and below the card (3:1 instead of 5:2; outbound.js lets the card fill more of the height so it keeps its size) */
 @media (min-width: 1024px) { .ob-page:not(.pr-page) .ob-bp .ob-film-frame { aspect-ratio: 3 / 1; } } /* Outbound only; product pages keep their frame */
+
+/* AI CSR voices: the frame hugs the tiles (the 5:2 film frame left ~400px of empty sky under them); bottom padding matches the top */
+.ob-film-frame.pv-frame { aspect-ratio: auto; }
+.pv-in { padding-bottom: clamp(48px, 6vw, 96px); }
