@@ -65,7 +65,7 @@ body { font-weight: 500; font-family: "Instrument Sans", system-ui, sans-serif; 
 
 /* ?stage: only the panel, scaled to fill the page's stage (the play list is rendered by the page itself) */
 html.stage, html.stage body { width: 100%; height: 100%; background: var(--panel); }
-html.stage #module { position: absolute; left: 50%; top: 50%; width: 685px; height: 656px; transform-origin: 0 0; }
+html.stage #module { position: absolute; left: 50%; top: 100%; width: 685px; height: 656px; transform-origin: 0 0; }
 html.stage .left { display: none; }
 html.stage .panel { left: 0; top: 0; border: 0; }
 

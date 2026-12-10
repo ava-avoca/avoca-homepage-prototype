@@ -125,7 +125,7 @@
     // current step of the play so the page can light its own step list. Paused, the play holds its end frame.
     document.documentElement.classList.add('stage');
     const fit = () => { const k = Math.min(innerWidth / 685, innerHeight / 656);
-      root.style.transform = `scale(${k}) translate(-50%, -50%)`; };
+      root.style.transform = `scale(${k}) translate(-50%, -100%)`; }; // bottom-anchored: phones always reach the stage edge
     addEventListener('resize', fit); fit();
     let cur = 0, run = false, s0 = 0, lastStep = '';
     const rest = n => plays[n].start + plays[n].dur - X - 0.05;
