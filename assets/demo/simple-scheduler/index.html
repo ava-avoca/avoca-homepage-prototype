@@ -221,7 +221,7 @@
       <div class="set">
         <div class="lbl2">Primary color</div>
         <div class="swwrap"><div class="sw"><i style="background:#3070c7"></i><i style="background:#12204c" id="p4-navy"></i><i style="background:#5b6478"></i><i style="background:#8e94a8"></i></div>
-          <b class="ring1" style="left:0" data-out="1.55"></b><b class="ring1" style="left:43px" data-in="1.55"></b></div>
+          <b class="ring1" id="p4-ring" style="left:0"></b></div>
         <div class="lbl2" style="margin-top:24px">Logo</div>
         <div class="up" id="p4-up"><i data-icon="FileArrowUp"></i>Upload logo
           <div class="got" data-in="3.2"><div class="logo"><svg viewBox="0 0 20 20"><path d="M1.5 16.5 L7.5 6 L11 12 L13.2 9 L18.5 16.5 Z" fill="#fff"/></svg></div>summit-ridge.png</div></div>
@@ -281,6 +281,8 @@
                 { icon: 'CheckCircle', label: 'Saved', at: 4.9 }] },
     ],
     hook(i, lt, s) {
+      // colour pick: one selection ring slides to the tapped swatch (no cross-fade)
+      if (i === 2) { const r = s.querySelector('#p4-ring'); if (r) r.style.transform = `translateX(${43 * ease(clamp((lt - 1.47) / 0.32))}px)`; }
       const A = ARROW[i];
       if (A) {
         const card = s.querySelector('.card'), cur = s.querySelector('.cur'); let k = A.keys.length - 1;
