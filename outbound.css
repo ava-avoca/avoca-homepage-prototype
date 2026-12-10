@@ -1214,3 +1214,9 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
   .gb-pick, .gb-cur { display: none; }
 }
 @media (max-width: 1023px) { .gb-pick { right: 0; bottom: -76px; } }
+/* hard shadow on the top-left of the popups; the other ad stays full strength until the popups begin */
+.gb-flow .gb-pick, .gb-flow .gb-done { box-shadow: -6px -6px 0 var(--ombre-3, #0b4a9e); }
+.gb-flow .gb-ad:not(.gb-ad-us) { opacity: 1; transition: opacity .4s ease; }
+.gb-flow .pr-gb-art.is-pick .gb-ad:not(.gb-ad-us), .gb-flow .pr-gb-art.is-done .gb-ad:not(.gb-ad-us) { opacity: .55; }
+.gb-flow .pr-gb-art.is-out .gb-ad:not(.gb-ad-us) { opacity: 1; transition-duration: .5s; }
+@media (prefers-reduced-motion: reduce) { .gb-flow .gb-ad:not(.gb-ad-us) { opacity: .55; } }
