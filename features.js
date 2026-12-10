@@ -128,13 +128,15 @@
       const inner = it.querySelector(".ft-inner"); if (!inner) return;
       const row = document.createElement("div");
       row.className = "ft-ltv-m"; row.setAttribute("aria-hidden", "true");
-      row.innerHTML = `${face}<span class="lt-ev">${JOURNEY[k].ev}${dots(k)}</span><span class="lt-sum"><small>Lifetime revenue</small><b class="lt-n">${money(tot[k])}</b></span>`;
+      row.innerHTML = `${face}<span class="lt-ev">${JOURNEY[k].ev}${dots(k)}</span><span class="lt-sum"><small>Lifetime value</small><b class="lt-n">${money(tot[k])}</b></span>`;
       inner.insertBefore(row, inner.querySelector(".ft-go"));
     });
     const band = document.createElement("div");
     band.className = "ft-ltv"; band.setAttribute("aria-hidden", "true");
-    band.innerHTML = `<div class="lt-row"><span class="lt-sum"><small>Lifetime revenue</small><b class="lt-n">$0</b></span></div>
-      <div class="lt-track"><i class="lt-line"></i><i class="lt-fill"></i>${JOURNEY.map((x, j) => `<i class="lt-stop" style="--x:${pct(j)}"></i><span class="lt-lab" style="--x:${pct(j)}">${x.lab}</span>`).join("")}${face}</div>`;
+    // Dec 10: no profile photo on the track; the column is a blue panel headed "Lifetime value", centred track, the open step's
+    // label opens out of its node as a tag, and the total rolls in like the site's other stat counters (digit reels)
+    band.innerHTML = `<div class="lt-row"><span class="lt-sum"><small>Lifetime value</small><b class="lt-n">$0</b></span></div>
+      <div class="lt-track"><i class="lt-line"></i><i class="lt-fill"></i>${JOURNEY.map((x, j) => `<i class="lt-stop" style="--x:${pct(j)}"></i><span class="lt-lab" style="--x:${pct(j)}">${x.lab}</span>`).join("")}</div>`;
     panel.appendChild(band); panel.classList.add("has-ltv");
     // each step's tags live in the scene now, as chips over its foot that fade in one by one, instead of boxes under
     // the copy (Carey, Dec 10: "all these boxes removed and maybe incorporated a little bit more into the animation")
@@ -153,16 +155,26 @@
     const num = band.querySelector(".lt-n"), stops = [...band.querySelectorAll(".lt-stop")], labs = [...band.querySelectorAll(".lt-lab")];
     // the total changes in one move (the new figure rises into place) instead of counting up through every number
     // (Carey, Dec 10: "have the dollar ticker be one fell swoop instead of each number going up")
-    let val = 0;
+    let val = 0, rk = 0;
+    const STRIP = "0123456789".repeat(2).split("").map((c) => `<span>${c}</span>`).join("");
+    const roll = (v) => {   // each digit is a 0-9 reel that starts a few steps short and rolls up to its value
+      const txt = money(v); num.setAttribute("aria-label", txt);
+      num.innerHTML = `<span class="lt-odo">${[...txt].map((c) => {
+        if (!/\d/.test(c)) return `<span class="od-c">${c}</span>`;
+        const d = +c, to = d + 10, from = to - (2 + ((rk++ * 3 + d) % 4));
+        return `<span class="od"><span class="od-w">${c}</span><span class="od-s" style="--from:${from};--to:${to}">${STRIP}</span></span>`;
+      }).join("")}</span>`;
+      void num.offsetWidth; num.classList.add("go");
+    };
     journey = (k) => {
       chips(k);
       band.style.setProperty("--ltp", pct(k));
       stops.forEach((s, j) => s.classList.toggle("on", j <= k));
       labs.forEach((s, j) => s.classList.toggle("on", j === k));
       if (tot[k] === val) return;
-      val = tot[k]; num.textContent = money(val);
-      if (REDUCED) return;
-      num.classList.remove("swap"); void num.offsetWidth; num.classList.add("swap");
+      val = tot[k];
+      if (REDUCED) { num.textContent = money(val); return; }
+      num.classList.remove("go"); roll(val);
     };
   }
 

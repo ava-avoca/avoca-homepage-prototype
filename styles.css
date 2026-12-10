@@ -2479,3 +2479,48 @@ body[data-era="new"] .era-shade { background:
 .era-tag-scrim[hidden] { display: none; }
 @keyframes eraSheet { from { transform: translateY(100%); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .era-tag-menu { animation: none; } }
+
+/* lifetime value column (Dec 10): a blue panel, centred track, no profile photo; the open step's label opens out of its node as a
+   white tag (from the node's centre); the total rolls in on digit reels like the site's stat counters */
+.lt-odo { display: inline-block; vertical-align: top; }
+.lt-odo .od { position: relative; display: inline-block; vertical-align: top; height: 1.15em; overflow: hidden; }
+.lt-odo .od-w { visibility: hidden; }
+.lt-odo .od-s { position: absolute; left: 0; top: 0; display: block; translate: 0 calc(var(--from) * -1.15em); }
+.lt-odo .od-s > span { display: block; height: 1.15em; line-height: 1.15em; }
+.lt-n.go .od-s { translate: 0 calc(var(--to) * -1.15em); transition: translate 1.1s cubic-bezier(.22, 1, .36, 1); }
+.lt-odo .od-c, .lt-odo .od-w { display: inline-block; line-height: 1.15em; }
+@media (min-width: 1181px) {
+  #features .ft-panel.has-ltv .ft-ltv { background: var(--blue); color: #fff; border-left: 0; align-items: center; text-align: center; }
+  #features .ft-ltv .lt-row { align-self: stretch; }
+  #features .ft-ltv .lt-sum { align-items: center; }
+  #features .ft-ltv .lt-sum small { color: rgba(255, 255, 255, .78); font-weight: 500; }
+  #features .ft-ltv .lt-n { color: #fff; line-height: 1.15; }
+  #features .ft-ltv .lt-track { align-self: stretch; }
+  #features .ft-ltv .lt-track > i { left: 50%; }
+  #features .ft-ltv .lt-line { background: rgba(255, 255, 255, .3); }
+  #features .ft-ltv .lt-fill { background: #fff; }
+  #features .ft-ltv .lt-track > i.lt-stop { background: rgba(255, 255, 255, .45); }
+  #features .ft-ltv .lt-track > i.lt-stop.on { background: #fff; }
+  #features .ft-ltv .lt-lab { left: 50%; z-index: 1; translate: -50% -50%; padding: 7px 12px; background: #fff; color: var(--navy); font-weight: 600;
+    clip-path: inset(0 50% 0 50%); transition: clip-path .45s cubic-bezier(.16, 1, .3, 1); }
+  #features .ft-ltv .lt-lab.on { color: var(--navy); clip-path: inset(0 0 0 0); transition-delay: .35s; }
+}
+@media (prefers-reduced-motion: reduce) { .lt-n.go .od-s, #features .ft-ltv .lt-lab { transition: none; } }
+/* scene tags (Dec 10): a frosted glass bar under the chips instead of the cream gradient fade */
+.ft-fx .fx-set { padding-top: 14px; padding-bottom: 14px; background: rgba(255, 255, 255, .32); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  border-top: 1px solid rgba(255, 255, 255, .7); }
+@media (max-width: 1180px) { .ft-fx .fx-set { padding-top: 12px; padding-bottom: 12px; } }
+.ft-fx .fx-set > span { box-shadow: none; } /* flat chips on the glass bar */
+.ft-go .lt-ico { width: 16px; height: 16px; }
+.ft-go:hover .lt-ico { transform: none; } /* the Lottie plays its own hover state */
+/* lifetime value column, inverted (Dec 10): parchment panel; the small moments (line, nodes, open tag) are blue */
+@media (min-width: 1181px) {
+  #features .ft-panel.has-ltv .ft-ltv { background: var(--cream); color: var(--navy); border-left: 1px solid var(--rule); }
+  #features .ft-ltv .lt-sum small { color: color-mix(in srgb, var(--navy) 62%, transparent); }
+  #features .ft-ltv .lt-n { color: var(--navy); }
+  #features .ft-ltv .lt-line { background: color-mix(in srgb, var(--navy) 14%, var(--cream)); }
+  #features .ft-ltv .lt-fill { background: var(--blue); }
+  #features .ft-ltv .lt-track > i.lt-stop { background: color-mix(in srgb, var(--navy) 18%, var(--cream)); }
+  #features .ft-ltv .lt-track > i.lt-stop.on { background: var(--blue); }
+  #features .ft-ltv .lt-lab, #features .ft-ltv .lt-lab.on { background: var(--blue); color: #fff; }
+}
