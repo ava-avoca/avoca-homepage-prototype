@@ -86,7 +86,7 @@ home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
     <section class="ch-hero bp" data-frame="on">
       <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
       <div class="cms-wrap">
-        <header class="ch-head"><h1>Trusted by leading trades businesses</h1><p>Real results from the teams that run on Avoca.</p></header>
+        <header class="ch-head"><h1>The Early Adopters</h1><p>The trades teams that put AI through its paces first, and are now pulling ahead.</p></header>
         <div class="ch-feature" id="chFeature"></div>
       </div>
     </section>
