@@ -1,4 +1,4 @@
-/* "A New Era" masthead: full-bleed customer footage (Mux HLS) behind a calm, enterprise statement.
+/* "A New Era" masthead: full-bleed customer footage (local MP4) behind a calm, enterprise statement.
  * The retro carousel masthead stays in the page but is hidden and paused; ?era=retro shows it again for reference. */
 (() => {
   const retro = new URLSearchParams(location.search).get("era") === "retro";
@@ -10,7 +10,7 @@
 
   const v = document.getElementById("eraVideo");
   if (!v) return;
-  startMux();
+  v.src = "assets/home-hero.mp4?v=2"; v.play().catch(() => {}); // "opening video.mp4", 1080p H.264 (was Mux HLS: startMux() below, unused)
   function startMux() {
   const src = "https://stream.mux.com/nkEWg8sPvAhX7eK5iMjEYecLSuq02i1hiXOfTCnuabIY.m3u8"; // "Home Hero.mp4" on Mux
   const attach = () => {
