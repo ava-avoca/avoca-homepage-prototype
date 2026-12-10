@@ -1171,3 +1171,17 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 @media (min-width: 1024px) { .ob-page:not(.pr-page) .ob-bp .ob-film-frame { aspect-ratio: 3 / 1; } } /* Outbound only; product pages keep their frame */
 /* divider rails are only for pages with a product animation: video-only films (direct mail) drop the rails, dots and crossing rule */
 .ob-bp:has(.ob-film-vid) .bp-frame, .ob-bp .ob-film-vid::before { display: none; }
+
+/* "Our data backs it up" (Speed to Lead): roomier band, no white rounded cards; each stat sits on the navy between solid sharp rules
+   (a blue bar on top, cream hairlines between), big number in Special Gothic Expanded, all in brand navy / blue / cream */
+.pr-px .pr-px-in { padding-top: clamp(64px, 7vw, 112px); padding-bottom: clamp(64px, 7vw, 112px); color: var(--cream, #f8f6f2); }
+.pr-px .px-grid { column-gap: 0; }
+.pr-px .px-card { padding: clamp(24px, 2.4vw, 36px) clamp(20px, 2.4vw, 36px) 4px; background: transparent; color: var(--cream, #f8f6f2); border-radius: 0;
+  border-top: 3px solid var(--blue); border-left: 1px solid color-mix(in srgb, var(--cream, #f8f6f2) 28%, transparent); }
+.pr-px .px-card:first-child { border-left: 0; padding-left: 0; }
+.pr-px .px-card > .px-big:first-child { font: 400 clamp(56px, 5.4vw, 88px)/.95 "Special Gothic Expanded One", var(--font-sans); letter-spacing: -.02em; color: var(--cream, #f8f6f2); }
+.pr-px .px-card > .px-big:first-child + .px-line { margin-top: 18px; color: color-mix(in srgb, var(--cream, #f8f6f2) 78%, transparent); }
+@media (max-width: 1023px) {
+  .pr-px .px-grid { row-gap: 0; }
+  .pr-px .px-card, .pr-px .px-card:first-child { border-left: 0; padding: 24px 0 28px; }
+}
