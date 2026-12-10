@@ -44,7 +44,7 @@
             "line": "Thanks for calling Summit Plumbing. My name is Erin. How can I help?",
             "traits": [
               "Female",
-              "Neutral",
+              "Southern",
               "Calm"
             ]
           },
@@ -80,7 +80,7 @@
             "line": "Hi Dana! This is Tucker at Summit Heating and Air. Are you calling about your fall tune-up?",
             "traits": [
               "Male",
-              "Southern",
+              "Neutral",
               "Upbeat"
             ]
           }
