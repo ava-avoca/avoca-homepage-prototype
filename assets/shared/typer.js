@@ -30,13 +30,13 @@
     const wts = chars.map((c, i) => {
       const r = rand(i + text.length), r2 = rand(i * 3.1 + 7);
       const sib = [...c.parentNode.children], pos = sib.indexOf(c);
-      let w = .3 + r * r * r * 2.2;                                            // mostly quick keys, the odd slow one
+      let w = .6 + r * r * .9;                                                  // mostly quick keys, the odd slow one
       w *= Math.max(.6, 1 - pos * .07);                                        // rolling through a word
-      if (i && pos === 0) w += .35 + r2 * r2 * 1.6;                            // uneven beat at each new word
-      else if (r2 > .9) w += 1.1;                                              // the odd hesitation mid-word
-      else if (r2 < .25 && i) w *= .35;                                        // quick rolls of 2-3 keys
+      if (i && pos === 0) w += .3 + r2 * .7;                                    // uneven beat at each new word
+      else if (r2 > .9) w += .7;                                               // the odd hesitation mid-word
+      else if (r2 < .2 && i) w *= .7;                                          // quick rolls of 2-3 keys
       const prev = i ? chars[i - 1].textContent : '';
-      if (/[.,?!:;]/.test(prev)) w += 1.6; else if (prev === "-" && /\d/.test(c.textContent)) w += .9; // a pause after punctuation, a beat between number groups
+      if (/[.,?!:;]/.test(prev)) w += 1.1; else if (prev === "-" && /\d/.test(c.textContent)) w += .4; // a pause after punctuation, a beat between number groups
       return w;
     });
     const total = wts.slice(1).reduce((a, b) => a + b, 0) || 1, dur = Math.max(.01, o.end - o.start);
