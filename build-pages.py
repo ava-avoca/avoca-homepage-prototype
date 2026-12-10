@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "248"
+V = "249"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -2553,6 +2553,11 @@ _HX_ART = {
               hx_fan([("chartBar", "Closed revenue"), ("check", "Paid jobs"), ("user", "Customers")], "From ServiceTitan"),
               hx_ask("Where should I spend next?", [("Google", .65), ("LSA", 1), ("Angi", .25), ("Organic", .85)], "ROAS BY CHANNEL")],
 }
+def _pv_ic(n, t):  # trait icons: gender symbol (drawn), accent = globe, tone = waveform (Phosphor set in data/hiw-icons.json)
+    if n == 0:
+        g = '<circle cx="7" cy="6" r="3.6"/><path d="M7 9.6V15M4.6 12.6h4.8"/>' if t.lower().startswith("f") else '<circle cx="6.5" cy="9.5" r="3.6"/><path d="M9.1 6.9L14 2M10.2 2H14v3.8"/>'
+        return f'<svg class="pv-ti" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">{g}</svg>'
+    return f'<svg class="pv-ti" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="{_HIW["globe" if n == 1 else "waveform"]}"/></svg>'
 def _pr_voices(P):  # AI CSR hero: three V3 voices as glass tiles on the 12-column grid (4 cols each): name + length, a square play button
     # and the voice's real waveform (peaks precomputed into its .json); the bars fill as it plays (pr-voices.js). Sharp edges, no circles (Esteban, Dec 10)
     VO = P["voices"]
@@ -2562,10 +2567,10 @@ def _pr_voices(P):  # AI CSR hero: three V3 voices as glass tiles on the 12-colu
         c = _j.load(open(v["src"].replace(".mp3", ".json")))
         pk, d = c["peaks"], c["dur"]
         return (f'<li><button type="button" class="pv-card" aria-pressed="false" data-src="{v["src"]}" data-dur="{d}">'
-                f'<span class="pv-top"><span class="pv-name">{_e(v["name"])}</span><span class="pv-dur">0:{round(d):02d}</span></span>'
+                f'<span class="pv-top"><span class="pv-name">{_e(v["name"])}</span></span>'
                 f'<span class="pv-bot"><span class="pv-play" aria-hidden="true"><svg class="pv-i-play" data-lt="play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="pv-i-pause" viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></span>'
                 f'<span class="pv-wave">{wave(pk, "pv-w0")}{wave(pk, "pv-w1")}</span></span>'
-                + (f'<span class="pv-tags">' + "".join(f'<span class="pv-tag">{_e(t)}</span>' for t in v["traits"]) + '</span>' if v.get("traits") else '') +
+                + (f'<span class="pv-tags">' + "".join(f'<span class="pv-tag">{_pv_ic(n, t)}{_e(t)}</span>' for n, t in enumerate(v["traits"])) + '</span>' if v.get("traits") else '') +
                 f'<span class="sg-sr">: hear {_e(v["name"])} say \u201c{_e(v["line"])}\u201d</span></button></li>')
     return f"""    <section class="ob-film pv-film" aria-labelledby="pvTitle">
       <div class="ob-film-frame pv-frame"><video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"]["poster"]}" autoplay muted loop playsinline aria-hidden="true"></video>
