@@ -2442,8 +2442,14 @@ body[data-era="new"] .era-side p::after { transition: opacity .9s ease; }
 #features.has-fx .ft-tags { display: none; }
 .ft-fx { position: absolute; left: 0; right: 0; bottom: var(--ltv-h, 0px); height: 0; z-index: 4; pointer-events: none; container-type: inline-size; }
 .ft-fx .fx-set { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; justify-content: center;
-  gap: clamp(4px, 1.1cqi, 8px); padding: 44px clamp(6px, 2cqi, 20px) 18px; background: linear-gradient(to bottom, rgba(228, 220, 206, 0), #e4dcce 58%); opacity: 0; visibility: hidden;
+  gap: clamp(4px, 1.1cqi, 8px); padding: 44px clamp(6px, 2cqi, 20px) 18px; opacity: 0; visibility: hidden;
   transition: opacity .3s, visibility 0s .3s; }
+/* one shared fade under every step's chips: it stays in while the steps change (only the chips cross-fade) */
+.ft-fx::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 96px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(228, 220, 206, 0), #e4dcce 58%); opacity: 0; transition: opacity .3s; }
+.ft-fx:has(.fx-set.on)::before { opacity: 1; transition: opacity .3s .7s; }
+@media (max-width: 1180px) { .ft-fx::before { height: 84px; } }
+@media (max-width: 760px) { .ft-fx::before { height: 78px; } }
 .ft-fx .fx-set.on { opacity: 1; visibility: visible; transition: opacity .3s .7s; } /* waits for the scene's box to form */
 /* chips scale with the scene's width (cqi) so every set (five chips at most) stays on one row on laptops */
 .ft-fx .fx-set > span { display: flex; align-items: center; gap: clamp(4px, 1.1cqi, 8px); height: 34px; padding: 0 clamp(6px, 1.7cqi, 12px) 0 clamp(5px, 1.5cqi, 10px); box-sizing: border-box; white-space: nowrap;
