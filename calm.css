@@ -1,0 +1,32 @@
+/* Calmer homepage (Carey, Slack 2026-12-10: "Reduce animation and movement on the homepage in general").
+   Linked from index.html right after <body data-calm>, so it reaches the homepage and the industry pages (full copies of
+   index.html) and no other page. Decorative loops stop, the logo and photo strips drift at half speed, and things that
+   appear fade in where they are instead of rising and un-blurring. The product scenes, the rings build, the stories
+   videos and the hero film are left as they were. */
+
+/* 1. Decorative loops stop */
+body[data-calm] .rg-logo { animation: none; }                        /* rings: spinning Avoca mark */
+body[data-calm] .pdA.ph-call .site.cl.q { animation: none; }         /* call scene: bobbing website card */
+body[data-calm] .pdA.s2 .orb img { animation: none; }                /* outbound scene: spinning orb logo */
+
+/* 2. Strips drift at half speed (reduced-motion visitors keep them still, as before) */
+body[data-calm] .v3-logo-track { animation-duration: 90s; }          /* customer logos (was 45s) */
+body[data-calm] .ib-grid { animation-duration: 180s; }               /* industries photo strip (was 90s) */
+@media (max-width: 640px) { body[data-calm] .ib-grid { animation-duration: 140s; } }
+body[data-calm] .tl-track { animation-duration: 100s; }              /* integrations rows (were 50s / 58s) */
+body[data-calm] .tl-row.rev .tl-track { animation-duration: 116s; }
+
+/* 3. Fade in place: no rise, no blur, no zoom */
+body[data-calm] .ft-inner > * { filter: none; transform: none; transition: opacity .4s ease; }
+body[data-calm] .rg-copy { filter: none; transform: none; transition: opacity .5s ease; }
+body[data-calm] .st-player video { filter: none; transform: none; transition: opacity .6s ease; }
+body[data-calm] .stories.swap .st-num, body[data-calm] .stories.swap .st-lbl, body[data-calm] .stories.swap .st-quote q,
+body[data-calm] .stories.swap .st-who, body[data-calm] .stories.swap .st-products li { transform: none; }
+html.js body[data-calm] .rs-row:not(.go) > span, html.js body[data-calm] .rs-row:not(.go) b { transform: none; }
+body[data-calm] .rs:not(.in) h2 { transform: none; }
+body[data-calm] .rs-sp-cap { translate: none; }
+@keyframes calmFade { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  body[data-calm][data-era="new"] .era-h1, body[data-calm][data-era="new"] .era-side > *,
+  body[data-calm] .v3-logo-run img { animation-name: calmFade; }
+}
