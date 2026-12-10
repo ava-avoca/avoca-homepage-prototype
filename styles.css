@@ -2526,3 +2526,6 @@ body[data-era="new"] .era-shade { background:
 
 /* lifetime value track drives the steps: click (or tap) anywhere on it and the nearest node opens that step (features.js) */
 @media (min-width: 1181px) { #features .ft-ltv .lt-track { cursor: pointer; } #features .ft-ltv .lt-track > i.lt-stop { width: 12px; height: 12px; margin: -6px 0 0 -6px; } }
+/* the faint underline waits for the industry reel to finish, then fades in with the dot and Book a Demo */
+.era-side[data-seq="pre"] .era-tag-btn { border-bottom-color: transparent; }
+.era-side[data-seq="go"] .era-tag-btn { transition: border-color .9s ease; }
