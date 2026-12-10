@@ -3,12 +3,12 @@
 <link rel="stylesheet" href="/assets/demo/kit/module.css">
 <style>
   /* ---- shared bits ---- */
-  .okrow { display: flex; align-items: center; gap: 8px; color: var(--green); font-size: 15px; font-weight: 600; }
-  .okrow .ph { font-size: 20px; }
+  .okrow { display: flex; align-items: center; gap: 8px; color: var(--green); font-size: 17px; font-weight: 600; }
+  .okrow .ph { font-size: 22px; }
   .ch { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--panel-line); }
-  .ch .ic { width: 40px; height: 40px; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 21px; flex: none; }
-  .ch .ct { font-size: 19px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
-  .ch .cs { margin-top: 2px; font-size: 14px; color: var(--mute); }
+  .ch .ic { width: 40px; height: 40px; background: var(--blue); color: #fff; display: grid; place-items: center; font-size: 21px; flex: none; }
+  .ch .ct { font-size: 21px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
+  .ch .cs { margin-top: 3px; font-size: 16px; color: var(--mute); }
   .cur { position: absolute; left: 0; top: 0; width: 26px; height: 26px; pointer-events: none; z-index: 20; opacity: 0; }
   .cur svg { display: block; width: 26px; height: 26px; }
 
@@ -33,21 +33,21 @@
   /* ---- play 1: creative builder ---- */
   .card.cb { left: 30px; top: 24px; width: 625px; padding: 20px 20px 18px; }
   .cb .ch { padding-bottom: 14px; }
-  .cb .apv { --k: 0; margin-left: auto; height: 38px; padding: 0 16px; display: flex; align-items: center; gap: 7px; font-size: 15px;
-    font-weight: 600; border: 1px solid var(--navy); background: color-mix(in srgb, var(--blue) calc(var(--k) * 100%), #fff);
-    border-color: color-mix(in srgb, var(--blue) calc(var(--k) * 100%), var(--navy));
-    color: color-mix(in srgb, #fff calc(var(--k) * 100%), var(--navy)); }
+  .cb .apv { --k: 0; margin-left: auto; height: 38px; padding: 0 16px; display: flex; align-items: center; gap: 7px; font-size: 16px;
+    font-weight: 600; border: 1px solid var(--blue); background: color-mix(in srgb, var(--blue) calc(var(--k) * 100%), #fff);
+    border-color: var(--blue);
+    color: color-mix(in srgb, #fff calc(var(--k) * 100%), var(--blue)); }
   .cb .apv .ph { font-size: 17px; }
   .cb .pcw { position: relative; margin-top: 16px; width: 585px; height: 402px; }
   .cb .pcw .pc { transform: scale(0.92563); }
   .cb .ask { position: relative; margin-top: 14px; height: 50px; border: 1px solid var(--navy); background: #fff; display: flex;
-    align-items: center; gap: 10px; padding: 0 6px 0 14px; font-size: 16px; color: var(--ink); }
+    align-items: center; gap: 10px; padding: 0 6px 0 14px; font-size: 17px; color: var(--ink); }
   .cb .ask > .ph { font-size: 20px; color: var(--blue); flex: none; }
   .cb .ask .hint { position: absolute; left: 44px; color: var(--grey); }
   .cb .ask .caret { width: 1.5px; height: 20px; background: var(--navy); margin-left: -8px; opacity: 0; }
   .cb .ask .go { --k: 0; margin-left: auto; width: 38px; height: 38px; display: grid; place-items: center; font-size: 19px; flex: none;
-    background: color-mix(in srgb, var(--blue) calc(var(--k) * 100%), var(--navy)); color: #fff; }
-  .cb .st { position: relative; margin-top: 12px; height: 22px; font-size: 15px; color: var(--mute); }
+    background: var(--blue); color: #fff; }
+  .cb .st { position: relative; margin-top: 12px; height: 24px; font-size: 16px; color: var(--mute); }
   .cb .st > * { position: absolute; left: 0; top: 0; }
   .cb .st .busy { display: flex; align-items: center; gap: 8px; }
   .cb .st .busy .ph { font-size: 18px; color: var(--blue); }
@@ -56,26 +56,25 @@
   .card.rb { left: 30px; top: 24px; width: 625px; padding: 20px 20px 18px; }
   .rb .map { position: relative; margin-top: 16px; width: 585px; height: 316px; background: #ebe5d9; overflow: hidden; }
   .rb .map > svg { position: absolute; inset: 0; width: 585px; height: 316px; display: block; }
-  .rb .ring { position: absolute; border-radius: 50%; border: 1.5px dashed var(--navy); background: rgba(48, 112, 199, .08); pointer-events: none; }
+  .rb .ring { position: absolute; border-radius: 50%; border: 1.5px dashed var(--blue); background: rgba(48, 112, 199, .08); pointer-events: none; }
   .rb .wave { position: absolute; border-radius: 50%; border: 2px solid var(--blue); pointer-events: none; opacity: 0; }
-  .rb .pin { position: absolute; left: 278px; top: 144px; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff;
+  .rb .pin { position: absolute; left: 278px; top: 144px; width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #fff;
     display: grid; place-items: center; font-size: 16px; box-shadow: 0 0 0 4px #fff; }
-  .rb .plbl { position: absolute; left: 293px; top: 108px; transform: translateX(-50%); white-space: nowrap; font-size: 13.5px;
+  .rb .plbl { position: absolute; left: 293px; top: 108px; transform: translateX(-50%); white-space: nowrap; font-size: 15px;
     padding: 4px 10px; background: #fff; border: 1px solid var(--panel-line); color: var(--navy); font-weight: 600; }
   .rb .rad { margin-top: 18px; display: flex; align-items: center; gap: 16px; height: 30px; }
-  .rb .rad .k { width: 58px; font-size: 15px; color: var(--grey); flex: none; }
+  .rb .rad .k { width: 64px; font-size: 16px; color: var(--grey); flex: none; }
   .rb .trk { position: relative; width: 380px; height: 4px; background: var(--panel-line); }
-  .rb .trk .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--navy); display: block; }
-  .rb .trk .knob { position: absolute; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: var(--navy);
+  .rb .trk .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--blue); display: block; }
+  .rb .trk .knob { position: absolute; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: var(--blue);
     box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--panel-line); display: block; }
-  .rb .rad .val { font-size: 16px; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .rb .rad .val { font-size: 18px; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
   .rb .foot { margin-top: 16px; display: flex; align-items: center; gap: 12px; height: 42px; }
-  .rb .cnt { font-size: 15px; color: var(--mute); font-variant-numeric: tabular-nums; }
-  .rb .cnt b { font-size: 24px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; margin-right: 4px; }
-  .rb .foot .tag { font-size: 13.5px; }
-  .rb .send { --k: 0; margin-left: auto; height: 42px; padding: 0 18px; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600;
-    border: 1px solid var(--navy); background: color-mix(in srgb, var(--blue) calc(var(--k) * 100%), var(--navy));
-    border-color: color-mix(in srgb, var(--blue) calc(var(--k) * 100%), var(--navy)); color: #fff; }
+  .rb .cnt { font-size: 16px; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .rb .cnt b { font-size: 28px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; margin-right: 4px; }
+  .rb .foot .tag { font-size: 15px; }
+  .rb .send { --k: 0; margin-left: auto; height: 42px; padding: 0 18px; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 600;
+    border: 1px solid var(--blue); background: var(--blue); color: #fff; }
   .rb .send .ph { font-size: 18px; }
   .rb .st { position: relative; margin-top: 12px; height: 22px; }
 
@@ -84,18 +83,19 @@
     padding-bottom: 14px; border-bottom: 1px solid var(--panel-line); }
   .lsahead .av { width: 44px; height: 44px; border-radius: 8px; overflow: hidden; flex: none; }
   .lsahead .av img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; filter: none; }
-  .lsahead .nm { font-size: 17px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
-  .lsahead .sb { margin-top: 2px; font-size: 14px; color: var(--mute); }
+  .lsahead .nm { font-size: 19px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
+  .lsahead .sb { margin-top: 3px; font-size: 16px; color: var(--mute); }
   .m3 .thread { top: 136px; }
   .m3 .mail { align-self: center; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 4px; }
-  .m3 .mail .mini { position: relative; width: 190px; height: 130px; overflow: hidden; box-shadow: 0 4px 14px rgba(18, 32, 76, .18); }
-  .m3 .mail .mini .pc { transform: scale(0.30063); }
+  .m3 .mail .mini { position: relative; width: 140px; height: 96px; overflow: hidden; box-shadow: 0 4px 14px rgba(18, 32, 76, .18); }
+  .m3 .mail .mini .pc { transform: scale(0.22152); }
   .m3 .mail .mini .pc .fx, .m3 .mail .mini .pc .fp { --k: 1; }
-  .m3 .mail .lb { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--grey); }
-  .m3 .mail .lb .ph { font-size: 14px; }
+  .m3 .mail .lb { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--grey); }
+  .m3 .mail .lb .ph { font-size: 16px; }
   .m3 .booked { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px;
-    background: var(--green); color: #fff; font-size: 14px; font-weight: 600; }
-  .m3 .booked .ph { font-size: 16px; }
+    background: var(--green); color: #fff; font-size: 16px; font-weight: 600; }
+  .m3 .booked .ph { font-size: 18px; }
+  .m3 .bk-bot { position: absolute; left: 0; right: 0; bottom: 16px; z-index: 5; width: max-content; margin: 0 auto; height: 32px; padding: 0 12px; } /* bottom centre, as in Speed to Lead */
 </style></head>
 <body><div id="module"></div>
 <template id="scenes">
@@ -161,9 +161,9 @@
         <div class="bubble" data-in="1.2" data-type="1.3-2.7">Hi Maria, it's Brody Pennell. Did our fall tune-up card reach you? We can come Thursday, 8 to 10 AM, for $80.</div>
         <div class="bubble out" data-in="3.5">Yes, Thursday works!</div>
         <div class="bubble" data-in="4.3">You're booked for Thursday, 8 to 10 AM.</div>
-        <div class="booked" data-in="4.8"><i data-icon="CalendarCheck"></i>Booked</div>
       </div>
     </div>
+    <div class="booked bk-bot" data-in="4.8"><i data-icon="CalendarCheck"></i>Booked</div>
   </div>
 </template>
 <script>
@@ -263,7 +263,7 @@
         s.querySelector('.rad .val').textContent = fmtMi(r);
         s.querySelector('.cnt b').textContent = Math.round(1180 * r * r).toLocaleString('en-US');
         const W = (lt - SEND) / 1.5 * MI * 1.08; // mailers go out from the job, nearest homes first
-        homes.forEach(o => { const c = o.d > R ? '#cfc7b8' : (o.d < W ? '#3070c7' : '#12204c');
+        homes.forEach(o => { const c = o.d > R ? '#cfc7b8' : (o.d < W ? '#3070c7' : '#9dbbe6'); // in the radius: light blue; mailed (the send wave has passed): brand blue
           if (c !== o.c) { o.el.setAttribute('fill', c); o.c = c; } });
         const wave = s.querySelector('.wave'), wq = clamp((lt - SEND) / 1.5);
         Object.assign(wave.style, { left: (CX - W) + 'px', top: (CY - W) + 'px', width: Math.max(0, 2 * W) + 'px', height: Math.max(0, 2 * W) + 'px',
