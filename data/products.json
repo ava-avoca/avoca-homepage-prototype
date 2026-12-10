@@ -167,7 +167,8 @@
           "a": "Avoca AI follows strict security protocols, only collecting information essential to service requests or scheduling. Customer data such as addresses, account details, and service history is transmitted through secure pipelines. Escalations that require human involvement are handled safely and in compliance with privacy standards. Even while operating around the clock, supporting multiple languages, and delivering consistent messaging, Avoca AI ensures all HVAC customer information remains confidential and secure."
         }
       ],
-      "faq_note": "FAQ copy pulled verbatim from avoca.ai/inbound (Dec 10)."
+      "faq_note": "FAQ copy pulled verbatim from avoca.ai/inbound (Dec 10).",
+      "faq_title": "What to know before your AI CSR takes calls"
     },
     {
       "slug": "human-in-the-loop",
