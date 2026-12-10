@@ -209,7 +209,10 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
   sky.appendChild(vid); document.body.insertBefore(sky, document.body.firstChild);
   document.body.classList.add("has-sky");
   const fit = () => { sky.style.height = (frame.getBoundingClientRect().bottom + window.scrollY) + "px"; };
-  fit(); addEventListener("resize", fit); addEventListener("load", fit);
+  // the rails hang from the bottom of the nav bar: offset the frame by the nav's height minus where the frame's wrapper starts
+  const bp = document.querySelector(".ob-bp"), nav = document.getElementById("siteNav");
+  const hang = () => { if (bp && nav) bp.style.setProperty("--nav-h", (nav.offsetHeight - (bp.getBoundingClientRect().top + window.scrollY)) + "px"); };
+  fit(); hang(); addEventListener("resize", () => { fit(); hang(); }); addEventListener("load", () => { fit(); hang(); });
   if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
   // the navy nav bar steps aside while the page is at the top, so the sky reaches the very top; it comes back once you scroll
   const top = () => document.body.classList.toggle("at-top", window.scrollY < 8);

@@ -744,3 +744,24 @@ body.has-sky .ob-hero .sg-eyebrow, body.has-sky .ob-hero .ob-title, body.has-sky
 body.has-sky .ob-title .ob-t2 { color: #fff; }
 body.has-sky .nav.float::before { transition: background-color .3s ease, border-color .3s ease; }
 body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* ---------- Hero frame: the homepage's blueprint rails run down the hero and film; text sits on the same edges as the content below ---------- */
+.ob-bp { border-bottom: 0; }
+.ob-bp .ob-hero { padding-left: calc((100% - min(1350px, var(--fw) - 138px)) / 2); padding-right: calc((100% - min(1350px, var(--fw) - 138px)) / 2); }
+/* Frame: a rule under the nav bar, the two rails hang from it, and a rule between the headline and the film crosses them.
+   The lines stop short of the corner dots (--gap each side of a dot's centre) so the dots sit on the plain sky, no fill behind them. */
+.ob-bp { --gap: 12px; --nav-h: 72px; }
+.ob-bp .bp-frame { top: var(--nav-h); z-index: 2; border: 0; }
+.ob-bp .bp-frame::before { content: ""; position: absolute; inset: 0; border-left: 1px solid rgba(255, 255, 255, .45); border-right: 1px solid rgba(255, 255, 255, .45);
+  -webkit-mask-image: linear-gradient(180deg, transparent var(--gap), #000 var(--gap), #000 calc(100% - var(--gap)), transparent calc(100% - var(--gap)));
+          mask-image: linear-gradient(180deg, transparent var(--gap), #000 var(--gap), #000 calc(100% - var(--gap)), transparent calc(100% - var(--gap))); }
+.ob-bp .bp-frame i { width: 7px; height: 7px; background: rgba(255, 255, 255, .9); box-shadow: none; } /* just the dot: the shared 22px cream tile is not used here */
+.ob-bp .bp-frame i::after { display: none; }
+.ob-bp .bp-frame .tl { left: -3px; top: -3px; } .ob-bp .bp-frame .tr { right: -3px; top: -3px; }
+.ob-bp .bp-frame .bl { left: -3px; bottom: -3px; } .ob-bp .bp-frame .br { right: -3px; bottom: -3px; }
+.ob-bp .ob-film { border-top: 1px solid rgba(255, 255, 255, .45); }
+/* the line under the nav (the bar's own bottom border, white while the bar is transparent), broken around the rail dots */
+body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(255, 255, 255, .45);
+  --nl: calc(50vw - min(744px, 50vw - 24px)); --nr: calc(50vw + min(744px, 50vw - 24px));
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--nl) - 12px), transparent calc(var(--nl) - 12px) calc(var(--nl) + 12px), #000 calc(var(--nl) + 12px) calc(var(--nr) - 12px), transparent calc(var(--nr) - 12px) calc(var(--nr) + 12px), #000 calc(var(--nr) + 12px));
+          mask-image: linear-gradient(90deg, #000 calc(var(--nl) - 12px), transparent calc(var(--nl) - 12px) calc(var(--nl) + 12px), #000 calc(var(--nl) + 12px) calc(var(--nr) - 12px), transparent calc(var(--nr) - 12px) calc(var(--nr) + 12px), #000 calc(var(--nr) + 12px)); }
