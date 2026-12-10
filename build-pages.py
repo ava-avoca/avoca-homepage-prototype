@@ -2557,7 +2557,14 @@ def _pv_ic(n, t):  # trait icons: gender symbol (drawn), accent = globe, tone = 
     if n == 0:
         g = '<circle cx="7" cy="6" r="3.6"/><path d="M7 9.6V15M4.6 12.6h4.8"/>' if t.lower().startswith("f") else '<circle cx="6.5" cy="9.5" r="3.6"/><path d="M9.1 6.9L14 2M10.2 2H14v3.8"/>'
         return f'<svg class="pv-ti" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">{g}</svg>'
-    return f'<svg class="pv-ti" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="{_HIW["globe" if n == 1 else "waveform"]}"/></svg>'
+    if n == 1:
+        return f'<svg class="pv-ti" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="{_HIW["globe"]}"/></svg>'
+    # tone, drawn: calm = one slow wave, steady = even bars, upbeat = rising bars (anything else: the waveform)
+    TONE = {"calm": '<path d="M1.5 9.5C3.6 5.5 6 5.5 8 8s4.4 5.5 6.5 1.5"/>', "steady": '<path d="M4 4.5v7M8 4.5v7M12 4.5v7"/>',
+            "upbeat": '<path d="M2.5 13.5v-2M6.2 13.5V9M9.8 13.5V6M13.5 13.5V2.5"/>'}
+    if t.lower() in TONE:
+        return f'<svg class="pv-ti" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square">{TONE[t.lower()]}</svg>'
+    return f'<svg class="pv-ti" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="{_HIW["waveform"]}"/></svg>'
 def _pr_voices(P):  # AI CSR hero: three V3 voices as glass tiles on the 12-column grid (4 cols each): name + length, a square play button
     # and the voice's real waveform (peaks precomputed into its .json); the bars fill as it plays (pr-voices.js). Sharp edges, no circles (Esteban, Dec 10)
     VO = P["voices"]
