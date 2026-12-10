@@ -228,7 +228,8 @@ body { font-weight:500; }
 /* flat: the handoff and the booked result sit on the card on hairline rules, not in boxes of their own */
 .hand { background:none; box-shadow:none; border-radius:0; border-top:1px solid #dde0e6; border-bottom:1px solid #dde0e6; padding:20px 0 18px; }
 .booked { background:none; box-shadow:none; border-radius:0; border-top:1px solid #dde0e6; margin-top:12px; }
-.bkh { padding:16px 0 0; }
+.bkh { padding:16px 0 0; display:flex; align-items:center; gap:14px; }
+#synced { margin-left:auto; font-size:16px; font-weight:600; color:#0072ce; }
 /* after the handoff: Jackie's header bar on top (like a chat thread's contact), the AI part of the call is gone */
 .jhead { display:flex; align-items:center; gap:14px; padding-bottom:18px; border-bottom:1px solid #dde0e6; }
 .jav { position:relative; width:48px; height:48px; flex:none; }
@@ -281,7 +282,8 @@ body { font-weight:500; }
           <div class="msg me" id="m4"><div><div class="b" id="b4"></div></div></div>
           <div class="booked" id="booked">
             <div class="bkh"><div class="gchk"><i id="chkp" class="ph-bold ph-check" style="font-size:17px;color:#fff;display:block"></i></div>
-              <div class="bk1">Job booked <span>· Tomorrow 7–9 AM</span></div></div>
+              <div class="bk1">Job booked <span>· Tomorrow 7–9 AM</span></div>
+              <div class="bk2" id="synced"><i class="ph-bold ph-file-text" style="font-size:18px;display:block"></i>Synced</div></div>
           </div>
         </div>
       </div>
@@ -472,6 +474,7 @@ window.render = function (t) {
   pop($('m4'), t, 16.9);
   pop($('booked'), t, 17.9, .7);
   { const k = o3(seg(t, 18.05, 18.4)); $('chkp').style.opacity = k; $('chkp').style.transform = `scale(${.4 + .6 * k})`; }
+  { const sy = o3(seg(t, 18.4, 18.75)); $('synced').style.opacity = sy; $('synced').style.transform = `translateX(${(1 - sy) * 8}px)`; }   // summary synced, lands after the check
   t = tRun;
   // --- L2 overnight summary
   REELS.forEach((cols, k) => { const p = reelEase(seg(t, 21.0 + k * .12, 22.7)); cols.forEach(([el, a, b]) => { el.style.transform = `translateY(${-(a + (b - a) * p) * 1.2}em)`; }); });
