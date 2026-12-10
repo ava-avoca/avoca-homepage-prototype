@@ -31,6 +31,7 @@ body { font-family: InterV, -apple-system, sans-serif; font-weight:500; color: v
 .htitle { font-size:18px; font-weight:600; letter-spacing:-.01em; white-space:nowrap; }
 .hsub { font-size:13.5px; color: var(--mute); margin-top:2px; white-space:nowrap; }
 .scoring { margin-left:auto; display:flex; align-items:center; gap:10px; }
+.scoring .mark { background:none; } .scoring .mark img { width:100%; height:100%; } /* the Figma spin icon (blue, its own 134px turn box) spins on its own, no blue disc */
 .scored { position:absolute; right:0; top:50%; margin-top:-14px; }
 #L0 .hd { height:84px; padding: 0 24px 0 22px; }
 .hdw { padding-bottom:16px; border-bottom:1px solid #efe8dc; }
@@ -114,6 +115,7 @@ body { font-family: InterV, -apple-system, sans-serif; font-weight:500; color: v
 .scored { margin-top:-12px; color:#0072ce !important; font-weight:600; }
 .rows { margin-top:12px; }
 .trow { height:60px; }
+.rows { display:flex; flex-direction:column; gap:4px; } /* 4px between the transcript rows, so each tinted row reads on its own */
 .trow.cust .tt { color: var(--mute); }
 .tt { font-size:19px; }
 .tag { font-size:16px; gap:7px; padding:6px 13px 6px 10px; }
@@ -399,8 +401,8 @@ window.render = function (t) {
   }
   // --- shimmer (period 1.5 s divides T, so t=0 and t=24 match)
   const sp = (t / 1.5) % 1; shims.forEach(s => s.style.backgroundPosition = `${100 - sp * 100}% 0`);
-  // scoring: the flat spin mark (avoca-spin.svg, centred on its box) turns slowly, one full turn per 3 s (divides T, so the loop is seamless)
-  spins.forEach(m => m.style.transform = `rotate(${((t / 3) % 1) * 360}deg)`);
+  // scoring: the flat spin mark (avoca-spin.svg, centred on its box) turns slowly, one full turn per 6 s (divides T, so the loop is seamless)
+  spins.forEach(m => m.style.transform = `rotate(${((t / 6) % 1) * 360}deg)`);
   // --- L1 transcript
   TR.forEach((r, i) => {
     appear(r.el, t, RT[i], .3, 8); stream(r.w, t, RT[i] + .1, RT[i] + .1 + .1 * r.w.length);

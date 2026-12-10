@@ -598,3 +598,14 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
 #np-solutions .np-sol .np-sol-col:first-child > .np-sub:first-of-type { border-top-color: color-mix(in srgb, var(--blue) 35%, transparent); }
 #np-solutions .np-sol .np-sol-col + .np-sol-col > .np-sub:first-of-type { border-top-color: color-mix(in srgb, var(--orange, #f35920) 35%, transparent); }
 #np-solutions .np-sol .np-sol-col.np-sol-sales > .np-sub:first-of-type { border-top-color: color-mix(in srgb, var(--navy) 35%, transparent); }
+/* Solutions spotlight: the "Changelog" label is semibold */
+#np-solutions .np-spot-sol .np-spot-label { font-weight: 600; }
+/* Solutions pillar headings (Call Center / Sales / Marketing) use the same type as the other dropdown eyebrows
+   (Instrument Sans 11px, uppercase, .08em tracking), semibold, in their own pillar colours */
+#np-solutions .np-sol .np-sol-col .np-sol-h { font: 600 11px/15px "Instrument Sans", sans-serif; letter-spacing: .08em; text-transform: uppercase; -webkit-font-smoothing: antialiased; }
+/* no rule under the pillar headings: they sit like the other eyebrows, ~30px above their links */
+#np-solutions .np-sol .np-sol-col > .np-sub:first-of-type { border-top: 0; padding-top: 22px; }
+/* spotlight cards: a resting tile (a hair darker than the menu ground, no border) that turns navy on hover */
+.np-spot::before, .np-spot-item::before { opacity: 1 !important; transform: none !important; background: color-mix(in srgb, var(--navy) 4%, transparent); border: 0;
+  transition: background-color .3s cubic-bezier(.33, 1, .68, 1), border-color .3s cubic-bezier(.33, 1, .68, 1) !important; }
+.np-spot:hover::before, .np-spot:focus-visible::before, .np-spot-item:hover::before, .np-spot-item:focus-visible::before { background: var(--navy); }
