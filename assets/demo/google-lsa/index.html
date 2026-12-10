@@ -113,32 +113,6 @@
     </div>
   </div>
 
-  <!-- play 2: the Book button on the ad goes straight to the schedule -->
-  <div class="scene m2">
-    <div class="phone">
-      <div class="status"><span>9:41</span><span class="sig"><i></i></span></div>
-      <div class="pill" data-out="1.8"><i class="g" data-icon="GoogleLogo"></i>water heater repair near me<i class="mg" data-icon="MagnifyingGlass"></i></div>
-      <div class="spons" data-out="1.8">Sponsored · Local Services</div>
-      <div class="ad" data-out="1.8">
-        <div class="an">Summit Ridge Heating &amp; Air</div>
-        <div class="rt"><b>4.9</b><i data-icon="Star"></i><i data-icon="Star"></i><i data-icon="Star"></i><i data-icon="Star"></i><i data-icon="Star"></i><span>(212)</span></div>
-        <div class="gg"><i data-icon="ShieldCheck"></i>Google Guaranteed</div>
-        <div class="mt">Plumbing · Open 24 hours · Reno</div>
-        <div class="btns"><div><i data-icon="Phone"></i>Call</div><div><i data-icon="ChatCircleDots"></i>Message</div>
-          <div class="bk" data-mix="0.8"><i data-icon="CalendarDots"></i>Book</div></div>
-      </div>
-      <div class="sch">
-        <div data-in="2.0"><div class="st">Book with Summit Ridge</div><div class="ss">Open times from their schedule</div></div>
-        <div data-in="2.3"><div class="ql">What do you need?</div>
-          <div class="ans">Water heater repair<i data-icon="Check"></i></div></div>
-        <div data-in="2.6"><div class="ql">Thu, Dec 10</div>
-          <div class="slots"><div class="on" data-mix="3.3">8–10 AM</div><div>10–12 PM</div><div>1–3 PM</div></div></div>
-        <div class="conf" data-in="4.2"><div class="okrow"><i data-icon="CheckCircle"></i>You're booked</div>
-          <div class="cs">Thu, Dec 10 · 8–10 AM</div></div>
-      </div>
-    </div>
-  </div>
-
   <!-- play 3: the job lands in the CRM with full details and the Google LSA campaign -->
   <div class="scene m3">
     <div class="card job">
@@ -179,10 +153,7 @@ window.MODULE = {
     { title: 'Answer every message in seconds', desc: "Avoca replies inside Google's LSA messaging, day or night, and books the job in the thread.", dur: 7,
       chain: [{ icon: 'ChatCircleDots', label: 'Message', at: 0.2 }, { link: 'solid', label: '12 sec' },
               { icon: 'ChatTeardropDots', label: 'Reply', at: 1.2 }, { link: 'solid' }, { icon: 'CalendarCheck', label: 'Booked', at: 4.0 }] },
-    { title: 'Turn the Book button into jobs', desc: 'Avoca is a Google-approved Booking Partner. Book on your ad opens your real schedule.', dur: 7,
-      chain: [{ icon: 'CalendarDots', label: 'Book button', at: 0.8 }, { link: 'solid' },
-              { icon: 'Clock', label: 'Pick a time', at: 2.6 }, { link: 'solid' }, { icon: 'CalendarCheck', label: 'Booked', at: 4.2 }] },
-    { title: 'Land every job in your CRM', desc: 'Name, address, service and the Google LSA campaign. Dispatch has everything.', dur: 7,
+    { title: 'Land every job in your CRM', desc: 'Each job comes in with the name, address, service and LSA campaign, so dispatch has everything.', dur: 7,
       chain: [{ icon: 'IdentificationCard', label: 'Job details', at: 0.6 }, { link: 'solid' },
               { icon: 'Tag', label: 'LSA campaign', at: 2.9 }, { link: 'solid' }, { icon: 'CheckCircle', label: 'In your CRM', at: 4.0 }] },
     { title: 'Flag bad leads for a credit', desc: 'Rate spam or out-of-area leads to Google from Avoca and request the credit.', dur: 7,

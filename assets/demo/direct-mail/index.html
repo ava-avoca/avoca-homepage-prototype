@@ -1,0 +1,280 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Direct Mail: Direct mail that fills your schedule</title>
+<link rel="stylesheet" href="/assets/demo/kit/module.css">
+<style>
+  /* ---- shared bits ---- */
+  .okrow { display: flex; align-items: center; gap: 8px; color: var(--green); font-size: 15px; font-weight: 600; }
+  .okrow .ph { font-size: 20px; }
+  .ch { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--panel-line); }
+  .ch .ic { width: 40px; height: 40px; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 21px; flex: none; }
+  .ch .ct { font-size: 19px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
+  .ch .cs { margin-top: 2px; font-size: 14px; color: var(--mute); }
+  .cur { position: absolute; left: 0; top: 0; width: 26px; height: 26px; pointer-events: none; z-index: 20; opacity: 0; }
+  .cur svg { display: block; width: 26px; height: 26px; }
+
+  /* ---- the Brody Pennell postcard, drawn at its own 632 x 434 px and scaled into place ---- */
+  .pc { position: absolute; left: 0; top: 0; width: 632px; height: 434px; transform-origin: 0 0; overflow: hidden; }
+  .pc > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .pc .fx { --k: 0; position: absolute; left: 12px; top: 281px; width: 277px; height: 106px; opacity: var(--k);
+    background: rgb(16, 29, 44); border-left: 4px solid #c18a4d; padding: 10px 0 0 13px; color: #fff; font-weight: 700; }
+  .pc .fx .hd { font-size: 27px; line-height: 0.95; letter-spacing: -0.005em; text-transform: uppercase; }
+  .pc .fx .pr { margin-top: 5px; display: flex; align-items: center; gap: 9px; }
+  .pc .fx .pr b { font-size: 38px; line-height: 1; letter-spacing: -0.02em; color: #e39b50; }
+  .pc .fx .pr span { font-size: 13.5px; line-height: 1.12; text-transform: uppercase; letter-spacing: 0.01em; }
+  .pc .fp { --k: 0; position: absolute; left: 12px; top: 389px; width: 300px; height: 36px; opacity: var(--k);
+    background: rgb(15, 28, 43); padding: 3px 0 0 17px; font-size: 11px; line-height: 1.38; font-weight: 600; color: #fff; }
+  .pc .scan { position: absolute; top: 0; bottom: 0; width: 260px; left: -260px; pointer-events: none;
+    background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.34), rgba(255,255,255,0)); }
+  .pc .hl { position: absolute; left: 6px; top: 275px; width: 312px; height: 154px; border: 2.5px solid var(--blue); }
+  .pc .hl span { position: absolute; right: -2.5px; top: -31px; height: 29px; padding: 0 12px; background: var(--blue); color: #fff;
+    font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+  .pc .hl .ph { font-size: 16px; }
+
+  /* ---- play 1: creative builder ---- */
+  .card.cb { left: 30px; top: 24px; width: 625px; padding: 20px 20px 18px; }
+  .cb .ch { padding-bottom: 14px; }
+  .cb .apv { --k: 0; margin-left: auto; height: 38px; padding: 0 16px; display: flex; align-items: center; gap: 7px; font-size: 15px;
+    font-weight: 600; border: 1px solid var(--navy); background: color-mix(in srgb, var(--blue) calc(var(--k) * 100%), #fff);
+    border-color: color-mix(in srgb, var(--blue) calc(var(--k) * 100%), var(--navy));
+    color: color-mix(in srgb, #fff calc(var(--k) * 100%), var(--navy)); }
+  .cb .apv .ph { font-size: 17px; }
+  .cb .pcw { position: relative; margin-top: 16px; width: 585px; height: 402px; }
+  .cb .pcw .pc { transform: scale(0.92563); }
+  .cb .ask { position: relative; margin-top: 14px; height: 50px; border: 1px solid var(--navy); background: #fff; display: flex;
+    align-items: center; gap: 10px; padding: 0 6px 0 14px; font-size: 16px; color: var(--ink); }
+  .cb .ask > .ph { font-size: 20px; color: var(--blue); flex: none; }
+  .cb .ask .hint { position: absolute; left: 44px; color: var(--grey); }
+  .cb .ask .caret { width: 1.5px; height: 20px; background: var(--navy); margin-left: -8px; opacity: 0; }
+  .cb .ask .go { --k: 0; margin-left: auto; width: 38px; height: 38px; display: grid; place-items: center; font-size: 19px; flex: none;
+    background: color-mix(in srgb, var(--blue) calc(var(--k) * 100%), var(--navy)); color: #fff; }
+  .cb .st { position: relative; margin-top: 12px; height: 22px; font-size: 15px; color: var(--mute); }
+  .cb .st > * { position: absolute; left: 0; top: 0; }
+  .cb .st .busy { display: flex; align-items: center; gap: 8px; }
+  .cb .st .busy .ph { font-size: 18px; color: var(--blue); }
+
+  /* ---- play 2: Radius Blast ---- */
+  .card.rb { left: 30px; top: 24px; width: 625px; padding: 20px 20px 18px; }
+  .rb .map { position: relative; margin-top: 16px; width: 585px; height: 316px; background: #ebe5d9; overflow: hidden; }
+  .rb .map > svg { position: absolute; inset: 0; width: 585px; height: 316px; display: block; }
+  .rb .ring { position: absolute; border-radius: 50%; border: 1.5px dashed var(--navy); background: rgba(48, 112, 199, .08); pointer-events: none; }
+  .rb .wave { position: absolute; border-radius: 50%; border: 2px solid var(--blue); pointer-events: none; opacity: 0; }
+  .rb .pin { position: absolute; left: 278px; top: 144px; width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: #fff;
+    display: grid; place-items: center; font-size: 16px; box-shadow: 0 0 0 4px #fff; }
+  .rb .plbl { position: absolute; left: 293px; top: 108px; transform: translateX(-50%); white-space: nowrap; font-size: 13.5px;
+    padding: 4px 10px; background: #fff; border: 1px solid var(--panel-line); color: var(--navy); font-weight: 600; }
+  .rb .rad { margin-top: 18px; display: flex; align-items: center; gap: 16px; height: 30px; }
+  .rb .rad .k { width: 58px; font-size: 15px; color: var(--grey); flex: none; }
+  .rb .trk { position: relative; width: 380px; height: 4px; background: var(--panel-line); }
+  .rb .trk .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--navy); display: block; }
+  .rb .trk .knob { position: absolute; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: var(--navy);
+    box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--panel-line); display: block; }
+  .rb .rad .val { font-size: 16px; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .rb .foot { margin-top: 16px; display: flex; align-items: center; gap: 12px; height: 42px; }
+  .rb .cnt { font-size: 15px; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .rb .cnt b { font-size: 24px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; margin-right: 4px; }
+  .rb .foot .tag { font-size: 13.5px; }
+  .rb .send { --k: 0; margin-left: auto; height: 42px; padding: 0 18px; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600;
+    border: 1px solid var(--navy); background: color-mix(in srgb, var(--blue) calc(var(--k) * 100%), var(--navy));
+    border-color: color-mix(in srgb, var(--blue) calc(var(--k) * 100%), var(--navy)); color: #fff; }
+  .rb .send .ph { font-size: 18px; }
+  .rb .st { position: relative; margin-top: 12px; height: 22px; }
+
+  /* ---- play 3: follow-up text after the card lands ---- */
+  .lsahead { position: absolute; left: 18px; right: 18px; top: 58px; display: flex; align-items: center; gap: 12px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--panel-line); }
+  .lsahead .av { width: 44px; height: 44px; border-radius: 8px; overflow: hidden; flex: none; }
+  .lsahead .av img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; filter: none; }
+  .lsahead .nm { font-size: 17px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
+  .lsahead .sb { margin-top: 2px; font-size: 14px; color: var(--mute); }
+  .m3 .thread { top: 136px; }
+  .m3 .mail { align-self: center; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .m3 .mail .mini { position: relative; width: 190px; height: 130px; overflow: hidden; box-shadow: 0 4px 14px rgba(18, 32, 76, .18); }
+  .m3 .mail .mini .pc { transform: scale(0.30063); }
+  .m3 .mail .mini .pc .fx, .m3 .mail .mini .pc .fp { --k: 1; }
+  .m3 .mail .lb { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--grey); }
+  .m3 .mail .lb .ph { font-size: 14px; }
+  .m3 .booked { align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px;
+    background: var(--green); color: #fff; font-size: 14px; font-weight: 600; }
+  .m3 .booked .ph { font-size: 16px; }
+</style></head>
+<body><div id="module"></div>
+<template id="scenes">
+
+  <!-- play 1: Brody Pennell's real July A/C card in the creative builder; one line of edits makes it a fall furnace card -->
+  <div class="scene m1">
+    <div class="card cb">
+      <div class="ch"><div class="ic" data-icon="MagicWand"></div>
+        <div><div class="ct">Creative builder</div><div class="cs">Brody Pennell · Tune-up postcard</div></div>
+        <div class="apv" id="p1-ok" data-mix="6.9"><i data-icon="Check"></i>Approve</div></div>
+      <div class="pcw"><div class="pc">
+        <img src="/assets/demo/direct-mail/brody-july-front.jpg" alt="">
+        <div class="fx" data-mix="4.45"><div class="hd">Furnace<br>Tune-Up</div>
+          <div class="pr"><b>$80</b><span>Fall<br>Price</span></div></div>
+        <div class="fp" data-mix="4.45">Regular price $250. Limited-time fall offer.<br>Schedule before the first cold night.</div>
+        <div class="scan"></div>
+        <div class="hl" data-in="4.75" data-out="6.5"><span><i data-icon="MagicWand"></i>Edited</span></div>
+      </div></div>
+      <div class="ask" id="p1-ask"><i data-icon="ChatTeardropDots"></i>
+        <span class="hint" data-out="1.45">Ask for edits</span>
+        <span class="q" data-type="1.55-3.0">Make it a fall furnace tune-up</span><span class="caret"></span>
+        <div class="go" id="p1-go" data-mix="3.45"><i data-icon="ArrowRight"></i></div></div>
+      <div class="st">
+        <div class="busy" data-in="3.65" data-out="4.5"><i data-icon="MagicWand"></i>Updating the design…</div>
+        <div data-in="4.75" data-out="7.0">Same design and brand. New season and offer.</div>
+        <div class="okrow" data-in="7.15"><i data-icon="CheckCircle"></i>Approved for print</div>
+      </div>
+      <div class="cur"><svg viewBox="0 0 30 30"><path d="M5 3 L5 24.5 L10.2 19.6 L13.6 27.4 L17.4 25.8 L14.1 18.2 L21.2 18.2 Z" fill="#12204c" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+
+  <!-- play 2: Radius Blast around a finished job; the radius goes 0.25 -> 0.5 -> 1 mi, then mailers go to every home in it -->
+  <div class="scene m2">
+    <div class="card rb">
+      <div class="ch"><div class="ic" data-icon="Target"></div>
+        <div><div class="ct">Radius Blast</div><div class="cs">Mail every home around a finished job</div></div></div>
+      <div class="map"><svg viewBox="0 0 585 316"></svg>
+        <div class="ring"></div><div class="wave"></div>
+        <div class="pin"><i data-icon="Wrench"></i></div>
+        <div class="plbl">A/C install · today</div>
+      </div>
+      <div class="rad"><span class="k">Radius</span><div class="trk" id="p2-trk"><i class="fill"></i><b class="knob"></b></div><span class="val">0.25 mi</span></div>
+      <div class="foot"><span class="cnt"><b>74</b>homes</span><span class="tag">Single-family</span><span class="tag">Max 1,500</span>
+        <div class="send" id="p2-send" data-mix="4.9"><i data-icon="PaperPlaneTilt"></i>Send mailers</div></div>
+      <div class="st"><div class="okrow" data-in="6.6"><i data-icon="CheckCircle"></i>1,180 postcards on the way</div></div>
+      <div class="cur"><svg viewBox="0 0 30 30"><path d="M5 3 L5 24.5 L10.2 19.6 L13.6 27.4 L17.4 25.8 L14.1 18.2 L21.2 18.2 Z" fill="#12204c" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+
+  <!-- play 3: the card lands, a text follows up and books the job -->
+  <div class="scene m3">
+    <div class="phone">
+      <div class="status"><span>10:12</span><span class="sig"><i></i></span></div>
+      <div class="lsahead"><div class="av"><img src="/assets/demo/direct-mail/brody-logo.jpg" alt=""></div>
+        <div><div class="nm">Brody Pennell</div><div class="sb">Text message</div></div></div>
+      <div class="thread">
+        <div class="mail" data-in="0.2"><div class="mini"><div class="pc">
+            <img src="/assets/demo/direct-mail/brody-july-front.jpg" alt="">
+            <div class="fx"><div class="hd">Furnace<br>Tune-Up</div><div class="pr"><b>$80</b><span>Fall<br>Price</span></div></div>
+            <div class="fp">Regular price $250. Limited-time fall offer.<br>Schedule before the first cold night.</div>
+          </div></div>
+          <div class="lb"><i data-icon="Envelope"></i>Postcard delivered Tuesday</div></div>
+        <div class="bubble" data-in="1.2" data-type="1.3-2.7">Hi Maria, it's Brody Pennell. Did our fall tune-up card reach you? We can come Thursday, 8 to 10 AM, for $80.</div>
+        <div class="bubble out" data-in="3.5">Yes, Thursday works!</div>
+        <div class="bubble" data-in="4.3">You're booked for Thursday, 8 to 10 AM.</div>
+        <div class="booked" data-in="4.8"><i data-icon="CalendarCheck"></i>Booked</div>
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+(function () {
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const ease = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const lerpKeys = (keys, t) => { // keys: [[t, v], ...] eased between
+    if (t <= keys[0][0]) return keys[0][1];
+    for (let j = 0; j < keys.length - 1; j++) if (t < keys[j + 1][0]) {
+      const a = keys[j], b = keys[j + 1]; return a[1] + (b[1] - a[1]) * ease((t - a[0]) / (b[0] - a[0])); }
+    return keys[keys.length - 1][1];
+  };
+  // centre of an element inside its card (ignores transforms)
+  function centre(el, stop) { let x = el.offsetWidth / 2, y = el.offsetHeight / 2;
+    while (el && el !== stop) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; }
+  const cache = {};
+  const pt = (s, card, k) => Array.isArray(k) ? k : (cache[k] = cache[k] || centre(s.querySelector('#' + k), card));
+  function cursor(s, card, keys, taps, show, lt) {
+    const cur = card.querySelector('.cur'); let k = keys.length - 1;
+    for (let j = 0; j < keys.length - 1; j++) if (lt < keys[j + 1][0]) { k = j; break; }
+    const a = keys[k], b = keys[Math.min(k + 1, keys.length - 1)];
+    const p = b === a ? 1 : ease((lt - a[0]) / (b[0] - a[0]));
+    const P = typeof a[1] === 'function' ? a[1]() : pt(s, card, a[1]), Q = typeof b[1] === 'function' ? b[1]() : pt(s, card, b[1]);
+    const x = P[0] + (Q[0] - P[0]) * p, y = P[1] + (Q[1] - P[1]) * p;
+    let dip = 0; taps.forEach(t => { const q = (lt - t) / 0.22; if (q > 0 && q < 1) dip = Math.sin(q * Math.PI); });
+    const vis = clamp((lt - show[0]) / 0.3) * (1 - clamp((lt - show[1]) / 0.3));
+    cur.style.opacity = vis; cur.style.transform = `translate(${x - 4}px, ${y - 3}px) scale(${1 - 0.14 * dip})`;
+    cur.style.transformOrigin = '4px 3px';
+  }
+
+  // ---- play 2 map: streets and homes, drawn once (seeded, so every load looks the same) ----
+  const MW = 585, MH = 316, CX = 293, CY = 159, MI = 140; // 1 mile = 140 px
+  let homes = null;
+  function drawMap(svg) {
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const ys = [], xs = [];
+    for (let y = 19; y < MH; y += 42) ys.push(y);
+    for (let x = 13; x < MW; x += 56) xs.push(x);
+    let h = '';
+    ys.forEach(y => { h += `<rect x="0" y="${y - 3.5}" width="${MW}" height="7" fill="#f8f5ef"/>`; });
+    xs.forEach(x => { h += `<rect x="${x - 3.5}" y="0" width="7" height="${MH}" fill="#f8f5ef"/>`; });
+    // a park (no homes) and an avenue for some character
+    h += `<rect x="${xs[1] + 8}" y="${ys[4] + 8}" width="${56 * 2 - 16}" height="${42 - 16}" fill="#dfe3d2"/>`;
+    h += `<path d="M0 ${MH - 20} L${MW} 30" stroke="#f8f5ef" stroke-width="10" fill="none"/>`;
+    const list = [];
+    ys.forEach(y => [-11, 11].forEach(dy => {
+      for (let x = 6; x < MW - 4; x += 12) {
+        if (xs.some(sx => Math.abs(sx - x) < 10)) continue;
+        const hy = y + dy;
+        if (hy > ys[4] + 4 && hy < ys[5] - 4 && x > xs[1] && x < xs[3]) continue;     // park
+        const ay = MH - 20 + (30 - (MH - 20)) * (x / MW); if (Math.abs(hy - ay) < 11) continue; // avenue
+        if (rnd() < 0.1) continue;
+        list.push([x, hy]);
+      }
+    }));
+    homes = list.map(([x, y], n) => { h += `<rect class="hm" x="${x - 3.5}" y="${y - 3}" width="7" height="6" fill="#cfc7b8"/>`;
+      return { d: Math.hypot(x - CX, y - CY) }; });
+    svg.innerHTML = h;
+    const els = svg.querySelectorAll('.hm'); homes.forEach((o, n) => { o.el = els[n]; o.c = ''; });
+  }
+  const R_KEYS = [[0, 0.25], [1.6, 0.25], [2.4, 0.5], [3.0, 0.5], [3.9, 1.0]];
+  const RMIN = 0.1, RMAX = 1.5, SEND = 5.05;
+  const fmtMi = r => (Math.round(r * 100) / 100).toString().replace(/^0\./, '0.') + ' mi';
+
+  window.MODULE = {
+    heading: 'Direct mail that fills your schedule',
+    sub: 'Designed, approved and mailed in a day, all in one place.',
+    plays: [
+      { title: 'AI-Designed in Your Brand', desc: 'Start from your own card and make it seasonal in a minute.', dur: 9,
+        chain: [{ icon: 'ImagePlaceholder', label: 'Your card', at: 0 }, { link: 'solid' }, { icon: 'MagicWand', label: 'Ask for edits', at: 1.15 }, { link: 'solid' },
+                { icon: 'Leaf', label: 'Fall version', at: 4.75 }, { link: 'solid' }, { icon: 'CheckCircle', label: 'Approved', at: 7.15 }] },
+      { title: 'Mail the Right Homes', desc: 'Advanced targeting like Radius Blast: pick a radius around a job and mail every home in it.', dur: 9,
+        chain: [{ icon: 'Target', label: 'Radius', at: 0 }, { link: 'solid' }, { icon: 'House', label: 'Homes', at: 1.6 }, { link: 'solid' },
+                { icon: 'PaperPlaneTilt', label: 'Mailed', at: 4.9 }] },
+      { title: 'Follow Up With a Text to Close the Deal', desc: 'A text follows the card and books the job.', dur: 8,
+        chain: [{ icon: 'Envelope', label: 'Delivered', at: 0.2 }, { link: 'solid' }, { icon: 'ChatCircleDots', label: 'Text', at: 1.2 }, { link: 'solid' },
+                { icon: 'CalendarCheck', label: 'Booked', at: 4.3 }] },
+    ],
+    hook(i, lt, s) {
+      if (i === 0) {
+        const card = s.querySelector('.card');
+        cursor(s, card, [[0, [560, 600]], [0.25, [560, 600]], [0.95, [120, 520]], [1.2, [120, 520]], [3.0, 'p1-go'], [3.6, 'p1-go'],
+          [4.2, [470, 560]], [5.8, [470, 560]], [6.4, 'p1-ok'], [7.0, 'p1-ok'], [7.8, [560, 600]]], [1.1, 3.4, 6.8], [0, 7.5], lt);
+        const scan = s.querySelector('.scan'), q = clamp((lt - 3.7) / 0.9);
+        scan.style.transform = `translateX(${q * (632 + 260)}px)`; scan.style.opacity = q > 0 && q < 1 ? 1 : 0;
+        const typing = lt > 1.45 && lt < 3.5;
+        s.querySelector('.caret').style.opacity = typing && (lt < 3.0 || Math.floor(lt * 2.5) % 2 === 0) ? 1 : 0;
+      }
+      if (i === 1) {
+        const card = s.querySelector('.card'), svg = s.querySelector('.map svg');
+        if (!homes || !svg.querySelector('.hm')) { homes = null; drawMap(svg); }
+        const r = lerpKeys(R_KEYS, lt), R = r * MI;
+        const ring = s.querySelector('.ring');
+        Object.assign(ring.style, { left: (CX - R) + 'px', top: (CY - R) + 'px', width: 2 * R + 'px', height: 2 * R + 'px' });
+        const p = (r - RMIN) / (RMAX - RMIN), trk = s.querySelector('.trk');
+        trk.querySelector('.fill').style.width = (p * 100) + '%'; trk.querySelector('.knob').style.left = (p * 100) + '%';
+        s.querySelector('.rad .val').textContent = fmtMi(r);
+        s.querySelector('.cnt b').textContent = Math.round(1180 * r * r).toLocaleString('en-US');
+        const W = (lt - SEND) / 1.5 * MI * 1.08; // mailers go out from the job, nearest homes first
+        homes.forEach(o => { const c = o.d > R ? '#cfc7b8' : (o.d < W ? '#3070c7' : '#12204c');
+          if (c !== o.c) { o.el.setAttribute('fill', c); o.c = c; } });
+        const wave = s.querySelector('.wave'), wq = clamp((lt - SEND) / 1.5);
+        Object.assign(wave.style, { left: (CX - W) + 'px', top: (CY - W) + 'px', width: Math.max(0, 2 * W) + 'px', height: Math.max(0, 2 * W) + 'px',
+          opacity: wq > 0 && wq < 1 ? 0.7 * (1 - wq) : 0 });
+        const knob = () => { const c = pt(s, card, 'p2-trk'); return [c[0] - 190 + p * 380, c[1]]; };
+        cursor(s, card, [[0, [560, 600]], [0.3, [560, 600]], [1.05, knob], [3.95, knob], [4.45, 'p2-send'], [5.0, 'p2-send'], [5.9, [560, 600]]],
+          [1.3, 4.8], [0, 5.7], lt);
+      }
+    },
+  };
+})();
+</script>
+<script src="/assets/demo/kit/icons.js"></script><script src="/assets/demo/kit/module.js"></script>
+</body></html>

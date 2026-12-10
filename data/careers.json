@@ -1,26 +1,29 @@
 {
  "hero": {
   "title_top": [
-   "Power the pros"
+   "Build the",
+   "operating layer"
   ],
   "title_bottom": [
-   "who keep the",
-   "world running"
+   "for the trades"
   ],
-  "lede": "Join us as we build AI tools for the service pros running a $1 trillion+ industry.",
+  "lede": "Join us as we build the AI operating layer powering the $1 trillion+ industry.",
   "cta": "View open roles",
   "photos_top": [
    {
-    "src": "assets/placeholders/unsplash-1779031242515-205111711b23.jpg",
-    "pos": "50% 50%"
+    "src": "assets/careers/avoca-cap.jpg",
+    "pos": "50% 50%",
+    "alt": "A teammate pulling on an Avoca cap"
    },
    {
-    "src": "assets/placeholders/unsplash-1761544775659-aaa6fa2e5b3d.jpg",
-    "pos": "50% 50%"
+    "src": "assets/careers/phones.jpg",
+    "pos": "50% 40%",
+    "alt": "A teammate smiling with a phone held to each ear"
    },
    {
-    "src": "assets/placeholders/unsplash-1786480390442-ae9ce7db4c7e.jpg",
-    "pos": "50% 50%"
+    "src": "assets/careers/team-academy.jpg",
+    "pos": "50% 40%",
+    "alt": "Three Avoca teammates smiling at a table"
    }
   ],
   "photos_strip": [
@@ -40,8 +43,7 @@
     "src": "assets/placeholders/unsplash-1595351298020-038700609878.jpg",
     "pos": "50% 50%"
    }
-  ],
-  "kicker": "Help to"
+  ]
  },
  "who": {
   "num": "01",
@@ -52,6 +54,7 @@
   "alt": "Placeholder: hands shaping clay on a pottery wheel"
  },
  "backers": {
+  "label": "Backed by",
   "title": "Who's backing us",
   "body": "Backed by the investors defining the next era of AI and vertical software.",
   "logos": [
@@ -68,7 +71,7 @@
     "name": "Kleiner Perkins"
    },
    {
-    "src": "assets/about/investors/y-combinator.svg",
+    "src": "assets/about/investors/y-combinator-wordmark.webp",
     "name": "Y Combinator"
    },
    {
@@ -80,7 +83,7 @@
     "name": "Amplify Partners"
    },
    {
-    "src": "assets/about/investors/boxgroup-logo.avif",
+    "src": "assets/about/investors/boxgroup-mono.svg",
     "name": "BoxGroup"
    },
    {
@@ -121,7 +124,9 @@
   ]
  },
  "team": {
-  "video": "lG01KBOdvm7Egvhb023A3aN6EPoXQj6MZ2W02puurqz02Fw",
+  "video": "assets/careers/team-film-avoca-1210.mp4",
+  "poster": "assets/careers/team-film-avoca-1210.webp",
+  "video_note": "Local recut (Carey, Dec 10: more Avoca people, fewer customers): Tyson + Apurva and two teammates from the Series B film (Mux lG01KBOdvm7Egvhb023A3aN6EPoXQj6MZ2W02puurqz02Fw, the old video), Weber, Jillian, Grace, Tina, Troy, Brit, Tulsi and two pairs of teammates from our product launch videos, one Sila shot. A Mux playback id here still works.",
   "quotes": [
    {
     "text": "The people at Avoca are the reason I'm here. Not the market, not the tech stack, the people.",
@@ -143,8 +148,8 @@
  "join": {
   "stat": "283",
   "stat_label": "employees and counting",
-  "body": "We're the leading AI platform for the trades, a $1 trillion+ industry. The biggest names in home services already run on Avoca, and the next few years will move even faster.",
-  "milestones_note": "Orange squares: 'at' is the employee number when it happened (placeholders until confirmed). Dates: YC batch from ycombinator.com/companies/avoca; Series B from the Apr 27, 2026 announcement; Series A date not public yet (empty shows a skeleton). 'Month YYYY' dates are placeholders (First Paying Customer, Booked $1B Jobs); Booked $1B Jobs 'at' is a placeholder.",
+  "body": "",
+  "milestones_note": "Orange squares: 'at' is the employee number when it happened (placeholders until confirmed). Dates: YC batch from ycombinator.com/companies/avoca; Series B from the Apr 27, 2026 announcement; Series A date not public yet (empty shows a skeleton). 'Month YYYY' dates are placeholders (First Paying Customer, Booked $1B Jobs); Booked $1B Jobs 'at' is a placeholder. The last entry ('now') is today's headcount (stat): the grid's last square turns orange and the list shows it with no date (Carey, Dec 10). Links (Dec 10): Series A -> our 'Why We Are Building' post (announces Seed to Series B); Series B -> the Fortune exclusive; First Paying Customer has no article yet (empty href = no link).",
   "milestones": [
    {
     "label": "Got into Y Combinator",
@@ -154,26 +159,37 @@
    {
     "label": "First Paying Customer",
     "at": 5,
-    "date": "Month YYYY"
+    "date": "Month YYYY",
+    "href": "",
+    "link": "Read the story"
    },
    {
     "label": "Raised our Series A",
     "at": 90,
-    "date": "April 2026"
+    "date": "April 2026",
+    "href": "blog-post.html?slug=avoca-raises-125m-series-b-1b-valuation",
+    "link": "Read the announcement"
    },
    {
     "label": "Raised our Series B",
     "at": 200,
-    "date": "April 2026"
+    "date": "April 2026",
+    "href": "https://fortune.com/2026/04/27/avoca-ai-agents-missed-calls-hvac-plumbing-roofing-kleiner-perkins-chen-shrivastava-braswell/",
+    "link": "Read in Fortune"
    },
    {
     "label": "Booked $1B Jobs",
     "at": 280,
     "date": "Month YYYY"
+   },
+   {
+    "label": "283 employees and counting",
+    "at": 283,
+    "now": true
    }
   ],
   "title": "We’ve grown fast,\nand we’re accelerating",
-  "headcount_note": "Tag under the grid: 'N Employees · Month Year'. Months between these anchors are estimated by straight-line interpolation (careers.js), so dates before Aug 2026 are estimates until real monthly headcount (Rippling) is added here as {at, month}.",
+  "headcount_note": "Tag under the grid: 'N Employees' (no date since Carey's Dec 10 ask). The anchors below are kept for reference.",
   "headcount": [
    {
     "at": 5,
@@ -242,7 +258,7 @@
     "lead": "Rest is part of the job.",
     "items": [
      {
-      "title": "Flexible PTO",
+      "title": "Unlimited PTO",
       "text": "Vacation, sick and personal days, planned with your manager."
      },
      {

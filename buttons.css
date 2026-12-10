@@ -166,3 +166,29 @@
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn::before, .btn::after, .btn-label { transition-duration: .01ms !important; transition-delay: 0s !important; }
 }
+
+/* ================= BLOCK — nothing at rest; a block grows out of the right edge holding the Lottie arrow (plays on hover via lottie-icons.js);
+   the label slides left to make room. The fill never changes. ================= */
+.btn[data-variant="block"] { overflow: visible; }
+/* a square of the button's own height grows out of its right edge, outside the button */
+.btn-blk { position: absolute; z-index: 2; left: 100%; top: 0; bottom: 0; width: 0; overflow: hidden; background: var(--btn-sq-bg); color: var(--cream); transition: width .5s var(--ease-out); }
+.btn-blk .lt-ico, .btn-blk .btn-blk-ar { position: absolute; top: 50%; left: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+.btn-blk .btn-blk-ar { overflow: visible; }
+@media (hover: hover) {
+  .btn[data-variant="block"]:is(:hover, :focus-visible) .btn-blk { width: var(--btn-h); }
+}
+.btn[data-variant="block"][data-tone="navy"] { --btn-sq-bg: var(--blue); }
+/* no room on the right (viewport edge, clipping card, full-width button): the square grows inside, from the right edge */
+.btn[data-variant="block"]:is([data-blk="in"], [data-blk="full"]) { overflow: hidden; }
+.btn[data-variant="block"]:is([data-blk="in"], [data-blk="full"]) .btn-blk { left: auto; right: 0; }
+.btn[data-variant="block"] .btn-label { transition: transform .5s var(--ease-out); }
+@media (hover: hover) {
+  .btn[data-variant="block"][data-blk="in"]:is(:hover, :focus-visible) .btn-label { transform: translateX(calc(var(--btn-h) / -2)); }
+}
+/* the square joins the button flush, a hairline divider on its left edge (Esteban, Dec 10) */
+.btn-blk::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, #fff 40%, transparent); }
+/* in a row of buttons the square takes real space: the next button slides over instead of being covered */
+.btn[data-variant="block"]:not([data-blk]):has(+ .btn) { transition: margin-right .5s var(--ease-out); }
+@media (hover: hover) {
+  .btn[data-variant="block"]:not([data-blk]):has(+ .btn):is(:hover, :focus-visible) { margin-right: var(--btn-h); }
+}

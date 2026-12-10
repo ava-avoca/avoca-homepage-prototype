@@ -47,7 +47,7 @@
     const box = e.target.closest(".cl-vid"); if (!box || box.querySelector("video")) return;
     const v = document.createElement("video"), src = `https://stream.mux.com/${box.dataset.video}.m3u8`;
     v.controls = true; v.playsInline = true; v.autoplay = true; v.poster = box.querySelector("img")?.src || "";
-    if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src; else if (window.Hls?.isSupported()) { const h = new Hls(); h.loadSource(src); h.attachMedia(v); }
+    if (window.Hls?.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); h.loadSource(src); h.attachMedia(v); } else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src; // hls.js first: Chrome now says "maybe" to HLS but fails it
     box.querySelector("img")?.replaceWith(v); box.querySelector(".cl-play")?.remove(); v.play().catch(() => {});
   });
 

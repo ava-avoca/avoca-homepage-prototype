@@ -24,7 +24,7 @@
 }
 
 /* ================= v3 products: v1's layered stack (stack.css/stack.js) — intro centred above, only the features pin ================= */
-.sg-page .feat .ft-scroll { height: calc(100vh + 6 * 75vh) !important; }
+.sg-page .feat .ft-scroll { height: calc(100vh + 5 * 90vh) !important; }
 .sg-page .feat .ft-top { display: block !important; width: auto !important; grid-template-columns: none !important; max-width: none; margin: 0; padding: 128px 24px 24px; text-align: center; border: 0; }
 .sg-page .feat .ft-top h2 { margin: 0 auto 22px; font-size: clamp(34px, 3vw, 48px); line-height: 1.15; font-weight: 500; letter-spacing: -.02em; white-space: normal; max-width: 900px; }
 .sg-page .feat .ft-top p { margin: 0 auto; font-size: 18px; line-height: 1.6; max-width: 640px; text-wrap: balance; }
@@ -55,7 +55,7 @@
 /* .sg-feat3 for now: one- or two-word titles set big, a click-through list (no pinning) and an animated skeleton in place of the
    product animation (the stack stays in the markup, hidden, until it's swapped back in) */
 .sg-page .sg-feat3 .ft-scroll { height: auto !important; }
-.sg-page .sg-feat3 .ft-sticky { position: static !important; height: auto !important; padding: 64px 0 120px; }
+.sg-page .sg-feat3 .ft-sticky { position: static !important; height: auto !important; padding: 64px 0 240px; }
 .sg-page .sg-feat3 .ft-top { margin-bottom: 0 !important; pointer-events: auto; }
 .sg-page .sg-feat3 .ft-head { min-height: 0; padding: 14px 0; cursor: pointer; }
 .sg-page .sg-feat3 .ft-title { font-size: clamp(2rem, 3vw, 3rem); line-height: 1.05; letter-spacing: -.025em; }
@@ -189,3 +189,31 @@
 .sg-blank-sq i:nth-child(2) { background: var(--ombre-1); } .sg-blank-sq i:nth-child(3) { background: var(--blue); } .sg-blank-sq i:nth-child(4) { background: var(--ombre-3); }
 /* product list sits on the panel's bottom edge */
 @media (min-width: 1024px) { .sg-page .sg-feat3 .ft-grid { align-items: end !important; } .sg-page .sg-feat3 .ft-grid > * { align-self: end !important; } }
+
+/* product scenes in the current visual system: flat (no shadows), cream cards on the navy panel, blue as the one accent, orange only
+   for the flagged brand. Rows and bars enter as a waterfall: they start staggered (--d) and all land together, then hold. */
+.sga-card, .sga-msg.is-us { box-shadow: none; }
+.sga-msg.is-them { background: color-mix(in srgb, #fff 9%, var(--navy)); }
+.sga-avo { box-shadow: none; border-left: 4px solid #f35920; }
+.sga-bars li.on { box-shadow: inset 3px 0 0 #f35920; }
+.sga-ring { background: var(--blue); }
+.sga-brands li[data-s], .sga-brands li.is-new { transition: opacity calc(.8s - var(--d, 0s)) ease var(--d, 0s), translate calc(.8s - var(--d, 0s)) cubic-bezier(.16, 1, .3, 1) var(--d, 0s); }
+.sga-bars i { transition: width calc(1s - var(--d, 0s)) cubic-bezier(.16, 1, .3, 1) var(--d, 0s); }
+.sga-bars li:nth-child(n) i { transition-delay: var(--d, 0s); }
+.sga-bars li.on i { background: #f35920; transition-delay: var(--d, 0s); }
+.sga-live { background: var(--blue); color: #fff; }
+.sga-sq.on i { background: #8ec0f5; }
+
+/* Standardize / Test / Roll out scenes (PE): playbook + QA rubric, pilot booking rate vs today's setup, brands going live */
+.sga-play li[data-s] { transition: opacity calc(.8s - var(--d, 0s)) ease var(--d, 0s), translate calc(.8s - var(--d, 0s)) cubic-bezier(.16, 1, .3, 1) var(--d, 0s); }
+.sga-rub { display: grid; gap: 10px; align-items: stretch; }
+.sga-rub ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sga-rub li { display: flex; align-items: center; gap: 12px; font: 500 .9375rem/1.3 var(--sans); }
+.sga-tick { position: relative; flex: none; width: 20px; height: 20px; background: var(--blue); }
+.sga-tick::after { content: ""; position: absolute; left: 7px; top: 3px; width: 4px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; rotate: 45deg; }
+.sga-every { display: flex; justify-content: space-between; align-items: center; padding: 4px 2px 0; font: 600 .75rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+.sga-cmp { display: grid; align-items: stretch; gap: 16px; }
+.sga-cmp .sga-bars li { grid-template-columns: 8rem 1fr; }
+.sga-cmp .sga-bars i { height: 16px; }
+.sga-bars .is-base i { background: color-mix(in srgb, var(--navy) 28%, #fff); }
+.sga-cmp .sga-bars li.is-win span { font-weight: 600; }

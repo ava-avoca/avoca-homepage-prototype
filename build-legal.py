@@ -53,7 +53,7 @@ chrome_top = f'''<body class="cms legal-body">
 '''
 chrome_tail = f'''
 {footer}
-  <script src="btn.js?v=1"></script>
+  <script src="btn.js?v=3"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="mobile.js?v=36"></script>
   <script src="stripes.js"></script>

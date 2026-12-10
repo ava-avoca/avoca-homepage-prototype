@@ -161,6 +161,24 @@
         ],
         "createdAt": "2026-12-08T19:00:46.604Z",
         "reason": "assistant: L26 is the all-caps display h1 (line-height 1 in attract.css:141), standard for large headlines; not body text. Not user confirmed"
+      },
+      {
+        "rule": "marketing-buzzword",
+        "value": "*",
+        "files": [
+          "industry-hvac.html"
+        ],
+        "createdAt": "2026-12-10T17:13:29.577Z",
+        "reason": "Existing site headline 'World-Class Business' (build-pages.py industry template, same as home H1); not added this session"
+      },
+      {
+        "rule": "overused-font",
+        "value": "roboto",
+        "files": [
+          "outbound.css"
+        ],
+        "createdAt": "2026-12-10T23:20:00.000Z",
+        "reason": "the Google results mock (.gb-serp) deliberately uses Google's own type so it reads as a real Google SERP; not a brand font choice"
       }
     ]
   }
