@@ -2108,7 +2108,9 @@ body[data-era="new"] .era-div, body[data-era="new"] .era-mk-div { display: none;
 /* results: the row dividers run out to the section's frame edges, like the top rule (Dec 10); the list's top line too */
 .rs { --rs-edge: 69px; }
 .rs .rs-row, .rs.in .rs-row { background-image: none; }
-.rs-row::after { content: ""; position: absolute; bottom: 0; left: calc(var(--rs-x) - var(--rs-edge)); right: calc(var(--rs-x) - var(--rs-edge)); height: 1px;
+/* rows span frame edge to frame edge, so the blue row fills out to the edges too; content stays on the text column */
+.rs .rs-row { margin-left: calc(var(--rs-edge) * -1); margin-right: calc(var(--rs-edge) * -1); padding-left: var(--rs-edge); padding-right: var(--rs-edge); }
+.rs-row::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
   background: rgba(248, 246, 242, .18); transform-origin: left; scale: 0 1; transition: scale 1.2s cubic-bezier(.65, 0, .35, 1); }
 .rs.in .rs-row::after { scale: 1; }
 .rs .rs-row:last-child::after { display: none; }
