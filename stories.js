@@ -73,16 +73,19 @@
     poster.style.backgroundImage = `url(https://image.mux.com/${pid}/thumbnail.webp?time=0&width=1600)`;
     const k = 1 - front, v = vids[k], src = `https://stream.mux.com/${pid}.m3u8`;
     if (hlsOf[k]) { hlsOf[k].destroy(); hlsOf[k] = null; }
-    const attach = () => { if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); hlsOf[k] = h; h.attachMedia(v); h.loadSource(src); } else v.src = src; };
+    // play only once a source is attached (a play() before hls.js loads fails and was never retried: the story sat on its still frame)
+    const go = () => { if (tok === loadTok) v.play().catch(() => {}); };
+    const attach = () => { if (tok !== loadTok) return; if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); hlsOf[k] = h; h.attachMedia(v); h.loadSource(src); } else v.src = src; v.addEventListener("canplay", go, { once: true }); go(); };
     const hs = document.getElementById("hlsjs"); // hls.js loads async; native-HLS browsers (Safari) don't need it
-    if (!window.Hls && hs && !v.canPlayType("application/vnd.apple.mpegurl")) hs.addEventListener("load", attach, { once: true }); else attach();
+    // newer Chrome claims native HLS, which stalls on these streams: wait for hls.js wherever MediaSource exists (native only on iOS Safari)
+    const mse = !!(window.MediaSource || window.ManagedMediaSource);
+    if (!window.Hls && hs && mse) { hs.addEventListener("load", attach, { once: true }); hs.addEventListener("error", attach, { once: true }); } else attach();
     v.currentTime = 0;
     v.addEventListener("playing", () => {
       if (tok !== loadTok) return;
       const old = front; front = k; video = v;
       v.classList.add("live"); retire(old);
     }, { once: true });
-    v.play().catch(() => {});
   }
 
 
