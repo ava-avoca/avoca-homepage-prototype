@@ -11,7 +11,7 @@
         "title": "The AI workforce for\nPE-backed services",
         "sub": "Answer, book and follow up on every call across your portfolio. One playbook, rolled out brand by brand.",
         "cta": {
-          "label": "Talk to our platform team",
+          "label": "Talk to our PE team",
           "href": "demo.html"
         },
         "cards": [
@@ -75,8 +75,9 @@
         "title_hi": "The AI workforce",
         "photos": [
           {
-            "src": "assets/placeholders/unsplash-1779031242515-205111711b23.jpg",
-            "pos": "50% 50%"
+            "src": "assets/segments/brody-crew.jpg",
+            "pos": "100% 50%",
+            "alt": "Brody Pennell technician moving a new HVAC unit"
           },
           {
             "src": "assets/placeholders/unsplash-1761544775659-aaa6fa2e5b3d.jpg",
@@ -92,8 +93,10 @@
             "pos": "50% 50%"
           },
           {
-            "src": "assets/placeholders/unsplash-1547609434-b732edfee020.jpg",
-            "pos": "50% 50%"
+            "src": "assets/segments/champion-tech.jpg",
+            "pos": "50% 50%",
+            "alt": "A Champion Comfort Experts technician in front of a company van",
+            "tag": "Apex"
           },
           {
             "src": "assets/placeholders/unsplash-1788296817269-8df0458ab799.jpg",
@@ -105,7 +108,11 @@
           }
         ],
         "logos_note": "Placeholder: logos from our customer library fill the slots for TurnPoint, Authority Brands, Milestone, GBI Pools, Rescue Air and My Plumber Plus until their files arrive.",
-        "slots": [0, 2, 4],
+        "slots": [
+          0,
+          2,
+          4
+        ],
         "backers": true,
         "spot": {
           "slot": 2,
@@ -127,7 +134,14 @@
           ],
           "href": "customer.html?slug=sila-services",
           "link": "Read the story"
-        }
+        },
+        "layout": "careers",
+        "cr_photos": [
+          2,
+          4,
+          0
+        ],
+        "bk_label": "Trusted by"
       },
       "problem": {
         "title": "Every add-on comes with its own front office",
@@ -162,19 +176,21 @@
           },
           {
             "title": "Revenue leakage",
-            "text": "Start with one high-impact workflow, like after-hours calls or speed to lead, and prove the lift.",
+            "text": "Missed after-hours calls and slow follow-up quietly cost bookings at every brand.",
             "proof": {
               "quote": "We can buy three, four, or five more locations and not worry about plugging them into what we already have.",
               "by": "Lawrence Castillo, President and Operating Partner, Brody Pennell",
               "logo": "assets/customers/brody-dark.svg"
-            }
+            },
+            "flip": true
           },
           {
             "title": "SG&A pressure",
-            "text": "Roll the winning call flows, booking rules and QA rubric to every brand and each new acquisition.",
+            "text": "Every brand staffs its own front office, so cost grows as fast as the platform.",
             "proof": {
               "skeleton": "Portfolio dashboard"
-            }
+            },
+            "flip": true
           },
           {
             "title": "Uneven conversion",
@@ -187,7 +203,43 @@
           }
         ],
         "sub": "Every acquisition brings its own scripts, staffing, policies and standards.",
-        "layout": "bento"
+        "layout": "bento",
+        "solution": {
+          "title": "One AI workforce across every brand",
+          "sub": "Avoca answers, books and follows up for each brand, on one playbook.",
+          "items": [
+            {
+              "title": "One playbook",
+              "text": "Responder and Coach apply one playbook and QA rubric to every brand, including each new acquisition.",
+              "products": [
+                "Responder",
+                "Coach"
+              ]
+            },
+            {
+              "title": "Every call answered",
+              "text": "Responder picks up after hours and on overflow, so no booking walks away.",
+              "products": [
+                "Responder"
+              ]
+            },
+            {
+              "title": "Growth without headcount",
+              "text": "Responder and Outbound handle routine calls and follow-up, so volume grows without new seats.",
+              "products": [
+                "Responder",
+                "Outbound"
+              ]
+            },
+            {
+              "title": "One standard of conversion",
+              "text": "Coach scores every call against the same rubric, so gaps show up and close.",
+              "products": [
+                "Coach"
+              ]
+            }
+          ]
+        }
       },
       "story": {
         "title": "One playbook across 40+ brands",
@@ -207,7 +259,7 @@
         "band": "sila"
       },
       "rollout": {
-        "title": "From pilot brand to platform standard",
+        "title": "Live for 40 brands in 3 months",
         "steps": [
           {
             "title": "Pilot one brand",
@@ -234,7 +286,9 @@
           0.8,
           1
         ],
-        "dots_title": "Day 1 of Sila’s Pilot"
+        "dots_title": "Day 1 of Sila’s Pilot",
+        "dots_n": 102,
+        "cols": 6
       },
       "faq": [
         {
@@ -258,7 +312,7 @@
       "close": {
         "title": "Put the front office in your next 100-day plan",
         "body": "",
-        "button": "Talk to our platform team"
+        "button": "Talk to our PE team"
       },
       "flow": {
         "title": "How Avoca helps PE platforms win",
@@ -300,21 +354,115 @@
       },
       "products": [
         {
-          "title": "Grow revenue.",
-          "text": "Every call answered 24/7, through after hours, weekends, peak season and campaign spikes.",
+          "title": "Benchmark.",
+          "text": "Measure revenue leakage, staffing efficiency and performance variance across a portco.",
+          "stage": 1
+        },
+        {
+          "title": "Prioritize.",
+          "text": "Use Avoca's benchmarks to find each platform's largest gaps, and start deployment there.",
           "stage": 2
         },
         {
-          "title": "Standardize.",
-          "text": "One playbook and one QA rubric, rolled out to every brand and each new acquisition.",
+          "title": "Deploy.",
+          "text": "Start with one high-impact workflow, like after-hours calls or speed to lead, and prove the lift.",
           "stage": 4
         },
         {
-          "title": "One view.",
-          "text": "Every brand's calls, bookings and revenue in one view, with Avo flagging what changed.",
+          "title": "Standardize.",
+          "text": "Roll the winning call flows, booking rules and QA rubric to every brand and each new acquisition.",
           "stage": 5
         }
-      ]
+      ],
+      "view": {
+        "title": "One view\nEvery brand",
+        "sub": "Every brand's calls, bookings and revenue in one place",
+        "placeholder_video": true,
+        "features": [
+          {
+            "title": "Booking rate by brand",
+            "text": "See which brands convert and which fall behind."
+          },
+          {
+            "title": "One QA rubric, scored live",
+            "text": "Every call is graded against the same playbook."
+          },
+          {
+            "title": "Every brand, one dashboard",
+            "text": "Calls, bookings and revenue side by side."
+          },
+          {
+            "title": "Avo flags what changed",
+            "text": "A drop at one brand surfaces right away."
+          },
+          {
+            "title": "Totals and detail",
+            "text": "The portfolio roll-up, plus each brand's own numbers."
+          }
+        ]
+      },
+      "faq_title": "Ways we partner with PE firms",
+      "trust": {
+        "stat": "400K+ calls",
+        "stat_sub": "handled / month"
+      },
+      "hide_roll": true,
+      "backed": {
+        "title": "Backed by",
+        "line": "$125M+ raised at a $1B valuation",
+        "logos": [
+          "Amplify Partners",
+          "Kleiner Perkins",
+          "Y Combinator",
+          "General Catalyst",
+          "Meritech",
+          "BoxGroup"
+        ]
+      },
+      "modal": {
+        "title": "One front office for every brand",
+        "sub": "See in 30 minutes how Avoca answers every call and books every job across your portfolio.",
+        "consent": "I agree to receive emails and calls from Avoca about my demo. See our Privacy Policy.",
+        "trust": "Trusted by 70+ PE-backed service companies",
+        "logos": [
+          {
+            "name": "Window Nation",
+            "src": "assets/cmp/switched/window-nation.webp"
+          },
+          {
+            "name": "Apex Service Partners",
+            "src": "assets/l-apex.svg"
+          },
+          {
+            "name": "TurnPoint",
+            "src": "assets/cmp/switched/turnpoint.webp"
+          }
+        ],
+        "slides": [
+          {
+            "name": "Vertex Service Partners",
+            "img": "assets/segments/vertex-roof.jpg",
+            "logo": "assets/segments/vertex-logo.svg"
+          },
+          {
+            "name": "Brody Pennell",
+            "img": "assets/customers/brody-poster.jpg",
+            "logo": "assets/customers/brody-light.svg"
+          },
+          {
+            "name": "Sila Services",
+            "img": "assets/segments/sila-crew.jpg",
+            "logo": "assets/l-sila.svg",
+            "mono": true
+          },
+          {
+            "name": "Apex Service Partners",
+            "img": "assets/segments/champion-tech.jpg",
+            "logo": "assets/l-apex.svg",
+            "mono": true
+          }
+        ]
+      }
     },
     {
       "slug": "mid-sized",

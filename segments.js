@@ -110,6 +110,9 @@
     new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && cur < 0) sync(); }).observe(anim);
     sync();
   }
+  // ---- "One view" plane: rows rise in and the bars fill once, when the section first scrolls into view
+  const sv = document.querySelector(".sg-view");
+  if (sv) { if (reduce) sv.classList.add("in"); else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { sv.classList.add("in"); o.disconnect(); } }, { threshold: .25 }).observe(sv); }
   // ---- rollout field (careers.js builds and fills the squares): near the pointer the squares bulge and the one under it pops
   const rg = document.querySelector(".sg-roll .cr-grid100");
   if (rg && fine && !reduce) {
@@ -189,7 +192,7 @@
 // sequence from the next card. Off for reduced motion: every drawing then stays in its resting state.
 (() => {
   const grid = document.querySelector(".sg-pb-grid");
-  if (!grid || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!grid || grid.closest(".sg-pj") || matchMedia("(prefers-reduced-motion: reduce)").matches) return; // in the PE problems section scroll drives the drawings
   const cards = [...grid.children];
   let i = 0, t = 0, on = false, held = -1;
   const clear = () => { clearTimeout(t); cards.forEach((c) => c.classList.remove("is-play")); };
@@ -206,4 +209,68 @@
     if (e.isIntersecting && !on) { on = true; step(); }
     else if (!e.isIntersecting && on) { on = false; held = -1; clear(); }
   }, { threshold: 0.3 }).observe(grid);
+})();
+
+// ---- PE problems to solution: the section is tall with a pinned (sticky) stage. Scrolling past a trigger point flips it to the
+// solution (class .is-sol) and back below it; the CSS eases --pj (a registered number) from 0 to 1, which drives the header, copy,
+// grey box and drawings together, card by card. Mobile and reduced motion: no pin, both states stacked.
+(() => {
+  const s = document.querySelector(".sg-pj"), pin = s && s.querySelector(".sg-pj-pin");
+  if (!s) return;
+  const mq = matchMedia("(max-width: 1023px), (prefers-reduced-motion: reduce)");
+  // the drawings are CSS animations held at their mid frame; the trigger plays each forward to its resolved frame, or backward to the mid frame
+  const setSol = (on) => {
+    if (s.classList.contains("is-sol") === on) return;
+    s.classList.toggle("is-sol", on);
+    s.getAnimations({ subtree: true }).forEach((a) => {
+      if (!a.animationName) return;
+      const k = [...s.querySelectorAll(".sg-pb")].findIndex((c) => c.contains(a.effect.target));
+      const flip = a.effect.target.closest(".sg-pb[data-flip]") ? -1 : 1; // those drawings read the other way round: their problem is the resolved frame
+      setTimeout(() => { a.playbackRate = (on ? 1 : -1) * flip; a.play(); }, Math.max(0, k) * 110);
+    });
+  };
+  const seat = () => s.querySelectorAll(".sg-pb[data-flip]").forEach((c) => c.getAnimations({ subtree: true }).forEach((a) => { if (a.animationName && !s.classList.contains("is-sol")) { a.pause(); a.currentTime = a.effect.getComputedTiming().endTime; } }));
+  addEventListener("load", seat); requestAnimationFrame(seat);
+  const update = () => {
+    if (mq.matches) { s.classList.add("pj-flat"); return; }
+    s.classList.remove("pj-flat");
+    const top = parseFloat(getComputedStyle(pin).top) || 0, run = s.offsetHeight - pin.offsetHeight;
+    const g = (top - s.getBoundingClientRect().top) / run;
+    if (g > .3) setSol(true); else if (g < .2) setSol(false);
+  };
+  addEventListener("scroll", update, { passive: true }); addEventListener("resize", update); mq.addEventListener("change", update); update();
+})();
+
+/* Book-a-demo modal (PE): the hero CTA and the closing form open it; carousel auto-advances with a progress dot */
+(() => {
+  const dm = document.getElementById("demoModal");
+  if (!dm) return;
+  const slides = [...dm.querySelectorAll(".dm-slide")], dots = [...dm.querySelectorAll(".dm-dots i")];
+  let i = 0, t;
+  const go = (n) => {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle("is-on", k === i));
+    dots.forEach((d, k) => { d.classList.remove("is-on"); if (k === i) { void d.offsetWidth; d.classList.add("is-on"); } });
+    clearTimeout(t); if (dm.open) t = setTimeout(() => go(i + 1), 5000);
+  };
+  dm.querySelectorAll(".dm-arw").forEach((b) => b.addEventListener("click", () => go(i + +b.dataset.d)));
+  const open = (email) => {
+    if (!dm.open) dm.showModal();
+    document.documentElement.style.overflow = "hidden";
+    const inp = dm.querySelector('.cta-step1 input[type="email"]');
+    if (email && inp) { inp.value = email; inp.dispatchEvent(new Event("input")); }
+    go(0); inp?.focus({ preventScroll: true });
+  };
+  const shut = () => dm.close();
+  dm.addEventListener("close", () => { clearTimeout(t); document.documentElement.style.overflow = ""; });
+  dm.querySelector(".dm-x").addEventListener("click", shut);
+  dm.addEventListener("click", (e) => { if (e.target === dm) shut(); });
+  document.querySelectorAll('.sg-hero a[href="#talk"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(); }));
+  // the closing CTA's email + button: open the modal carrying the email instead of stepping in place
+  window.addEventListener("submit", (e) => {
+    const f = e.target;
+    if (!f.closest("#talk") || !f.classList.contains("cta-step1")) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    open(f.querySelector('input[type="email"]')?.value || "");
+  }, true);
 })();

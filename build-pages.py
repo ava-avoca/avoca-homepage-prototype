@@ -60,7 +60,7 @@ top = f'''<body class="cms">
 tail = f'''
 {cta}
 {footer}
-  <script src="btn.js?v=1"></script>
+  <script src="btn.js?v=2"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="data/customers.js?v={{V}}"></script>
@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "177"
+V = "246"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -251,7 +251,7 @@ talk = thead.replace("{TITLE}", "Talk to Avoca's AI CSR | Avoca") + "\n" + f"""<
     <section class="vox-form" id="voxForm" aria-label="Your details" hidden></section>
     <section class="vox-call" id="voxCall" aria-label="The call" hidden></section>
   </main>
-  <script src="btn.js?v=1"></script>
+  <script src="btn.js?v=2"></script>
   <script src="data/talk.js?v={{V}}"></script>
   <script src="talk.js?v={{V}}"></script>
   <script src="cta-form.js?v={{V}}"></script>
@@ -268,7 +268,7 @@ print("built talk.html")
 phead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V}" />\n</head>')
 ptail = f"""
 {footer}
-  <script src="btn.js?v=1"></script>
+  <script src="btn.js?v=2"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -404,7 +404,7 @@ print("built podcast.html")
 ehead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V}" />\n  <link rel="stylesheet" href="events.css?v={V}" />\n</head>')
 etail = f"""
 {footer}
-  <script src="btn.js?v=1"></script>
+  <script src="btn.js?v=2"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="data/events.js?v={{V}}"></script>
@@ -495,7 +495,7 @@ demo = dhead.replace("{TITLE}", "Book a Demo | Avoca") + "\n" + f"""<body class=
     <a class="dm-foot-logo" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon.svg" width="22" height="22" alt=""><img src="assets/logo-wordmark.svg" width="60" height="12" alt=""></a>
 {ticker}
   </footer>
-  <script src="btn.js?v=1"></script>
+  <script src="btn.js?v=2"></script>
   <script src="data/customers.js?v={{V}}"></script>
   <script src="demo.js?v={{V}}"></script>
   <script src="cta-form.js?v={{V}}"></script>
@@ -733,7 +733,7 @@ chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.go
 ctail = f"""
 {cta}
 {footer}
-  <script src="btn.js?v=1"></script>
+  <script src="btn.js?v=2"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="cta-form.js?v=2"></script>
   <script src="sky.js?v=1"></script>
@@ -891,11 +891,11 @@ for pf in sorted(glob.glob("data/partners/*.json")):
     print(f"built partner-{P['slug']}.html")
 
 
-# ---------------- Industry pages: a copy of the home page with the trade leading the masthead ("Plumbers run a World-Class Business") ----------------
+# ---------------- Industry pages: a copy of the home page with the trade leading the masthead ("Run a World-Class Plumbing Business") ----------------
 # One per entry in data/industries.json -> industry-<slug>.html. The trade word sits in a muted cream (.era-ind, styles.css).
 for I in _j.load(open("data/industries.json")):
     pg = open("index.html").read(); trade = _h.unescape(I["nav"])
-    pg = pg.replace('<h1 class="era-h1">Run a World-Class <br>Service Business</h1>', f'<h1 class="era-h1"><span class="era-ind">{_h.escape(I["word"])}</span> run a <br>World-Class Business</h1>', 1)
+    pg = pg.replace('<h1 class="era-h1">Run a World-Class <br>Service Business</h1>', f'<h1 class="era-h1">Run a World-Class <br><span class="era-ind">{I["nav"]}</span> Business</h1>', 1)
     pg = pg.replace("<title>Avoca — Growth Lives in Every Call</title>", f"<title>Avoca for {_h.escape(trade)} | AI Front Office</title>", 1)
     pg = pg.replace("Avoca | AI For Service Businesses", f"Avoca for {_h.escape(trade)} | AI Front Office")
     pg = pg.replace('<meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/" />', f'<meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/industry-{I["slug"]}" />', 1)
@@ -1147,13 +1147,16 @@ _roles = _json.load(open("data/careers-roles.json"))
 _e = _html.escape
 # slot geometry in vw, from the reference at 1440: desktop (left, top, width, height), mobile (or None = hidden), parallax
 # (_CR_STRIP + photos_strip are off the page: the team film sits right under the hero instead; Carey, Dec 10)
-_CR_TOP = [((44.93, 9.03, 16.18, 21.6), (0, 4.69, 40.3, 50.75), 1), ((64.44, .63, 15.21, 19.1), None, 0), ((83.13, 3.61, 23.89, 32.01), (55.64, 2.39, 53.54, 67.02), 1)]
+# each slot takes its photo's own shape (cap cropped to 3:4, team 16:9, phones 3:2), stays inside the page edge and below the hero's top fade (Esteban, Dec 10)
+# desktop: each photo snaps to the hero's 12-column grid (start column, span, its own aspect) and steps down 3vw at a time,
+# cap cols 5-6, phones cols 7-9, team from col 10 bleeding off the right edge (Esteban, Dec 10); mobile keeps vw slots
+_CR_TOP = [((44.93, 11, 14, 18.67), (0, 6, 38, 50.67), 1, (5, 2, "3/4")), ((60.4, 14, 22, 12.38), None, 0, (7, 3, "3/2")), ((83.5, 17, 24, 16), (50, 22, 56, 37.33), 1, (10, 4, "16/9"))]
 _CR_STRIP = [((-10.56, 1.53, 23.82, 22.15), (-40.99, 1.81, 82.7, 47.56), 0), ((15.49, 11.81, 21.04, 23.75), (6.37, 61.43, 47.9, 54.06), 1), ((38.75, 4.65, 39.72, 22.85), None, 0), ((80.69, 11.81, 39.51, 21.88), (61.16, 27.26, 79.75, 44.15), 1)]
 def _cr_photos(slots, photos, eager):
     out = []
-    for (d, m, par), ph in zip(slots, photos):
-        st = "--dl:%svw;--dt:%svw;--dw:%svw;--dh:%svw" % d + (";--ml:%svw;--mt:%svw;--mw:%svw;--mh:%svw" % m if m else "")
-        out.append(f'<div class="cr-ph{"" if m else " cr-dt"}" style="{st}"><div class="cr-ph-in{"" if ph["src"] else " cr-skel"}"{" data-par" if par else ""}>{f'<img src="{ph["src"]}" alt="" style="object-position:{ph["pos"]}" loading="{"eager" if eager else "lazy"}" decoding="async">' if ph["src"] else ""}</div></div>')
+    for (d, m, par, *g), ph in zip(slots, photos):
+        st = "--dl:%svw;--dt:%svw;--dw:%svw;--dh:%svw" % d + (";--ml:%svw;--mt:%svw;--mw:%svw;--mh:%svw" % m if m else "") + (";--cs:%s;--sp:%s;--ar:%s" % g[0] if g else "")
+        out.append(f'<div class="cr-ph{"" if m else " cr-dt"}{" cr-g" if g else ""}" style="{st}"><div class="cr-ph-in{"" if ph["src"] else " cr-skel"}"{" data-par" if par else ""}>{f'<img src="{ph["src"]}" alt="" style="object-position:{ph["pos"]}" loading="{"eager" if eager else "lazy"}" decoding="async">' if ph["src"] else ""}{f'<span class="cr-ph-tag">{_e(ph["tag"])}</span>' if ph.get("tag") else ""}</div></div>')
     return "\n          ".join(out)
 _RIPPLE = '<svg viewBox="0 0 100 100" aria-hidden="true">' + "".join(f'<circle cx="50" cy="50" r="49.5" style="animation-delay:{dl}s"/>' for dl in (0, -2.5, -5)) + '</svg>'
 _CR_RINGS = ["blue", "orange", "amber", "sky"]
@@ -1236,7 +1239,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
         <div class="cr-grid100" id="crGrid100" aria-hidden="true" data-n="{_e(_jn["stat"])}" data-ms="{",".join(str(m["at"]) for m in _jn["milestones"])}" data-hc="{_e(_json.dumps(_jn.get("headcount", [])))}"></div>
         <div class="cr-join-copy">
           <h2 id="crJoinTitle">{"<br>".join(_e(t) for t in _jn["title"].split(chr(10)))}</h2>
-{f'          <p>{_e(_jn["body"])}</p>{chr(10)}' if _jn.get("body") else ""}          <ol class="cr-ms">{"".join(f'<li data-at="{m["at"]}"' + (' class="now"' if m.get("now") else '') + f'><span>{_e(m["label"])}</span>' + ('' if m.get("now") else f'<time>{_e(m["date"])}</time>' if m.get("date") else '<i class="cr-skel cr-ms-skel" aria-label="Date to come"></i>') + '</li>' for m in _jn["milestones"])}</ol>
+{f'          <p>{_e(_jn["body"])}</p>{chr(10)}' if _jn.get("body") else ""}          <ol class="cr-ms">{"".join(f'<li data-at="{m["at"]}"' + (' class="now"' if m.get("now") else '') + '>' + (f'<a class="cr-ms-a" href="{_e(m["href"])}"' + (' target="_blank" rel="noopener"' if m["href"].startswith("http") else '') + '>' if m.get("href") else '') + f'<span>{_e(m["label"])}</span>' + ('' if m.get("now") else f'<time>{_e(m["date"])}</time>' if m.get("date") else '<i class="cr-skel cr-ms-skel" aria-label="Date to come"></i>') + (f'<span class="cr-ms-go">{_e(m.get("link", "Read"))}<svg data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>' if m.get("href") else '') + '</li>' for m in _jn["milestones"])}</ol>
         </div>
       </div>
     </section>
@@ -1256,7 +1259,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
     </section>
   </main>
 {{footer}}
-  <script src="btn.js?v=1"></script>
+  <script src="btn.js?v=2"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -1374,26 +1377,25 @@ print("built demo.html")
 # product scenes for .sg-feat3 (fictional brands, no figures): data-s="k" steps in at beat k, data-x="k" steps out, data-f="k" flags
 _SG_ANIM_ON = False
 _SGA_BR = ["Northline Plumbing", "Brightwire Electric", "Summit Roofing", "Coolpoint HVAC"]
+_SGA_ROWS = [("Northline Plumbing", 86, 74, "Live"), ("Brightwire Electric", 72, 61, "Live"), ("Summit Roofing", 64, 28, "Live"), ("Coolpoint HVAC", 58, 52, "Live"),
+             ("Harborview Pest Control", 77, 66, "Live"), ("Evergreen Garage Doors", 49, 41, "Rolling out"), ("Lakeshore Restoration", 68, 57, "Live"),
+             ("Metro Movers", 44, 37, "Rolling out"), ("Crestline Electric", 71, 63, "Live"), ("Ridgeview Auto", 38, 30, "Pilot")]
 _SG_ANIM = {
-    2: '<div class="sg-a sga-call-scene" data-t="850" role="img" aria-label="Avoca answers an after-hours call and books the job">'
-       '<div class="sga-top"><span class="sga-chip">Sat · 9:42 PM</span><span class="sga-chip is-ghost">Office closed</span></div>'
-       '<div class="sga-card sga-call"><span class="sga-ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="#fff"/></svg></span><div class="sga-who"><b class="sga-swap"><span data-x="1">Incoming call</span><span data-s="1">Avoca answered</span></b><small>Northline Plumbing</small></div>'
-       '<span class="sga-wave" data-s="1"><i></i><i></i><i></i><i></i><i></i></span></div>'
-       '<p class="sga-msg is-them" data-s="2">Our water heater is leaking.</p>'
-       '<p class="sga-msg is-us" data-s="3">I can get a tech out tomorrow at 8 AM. Does that work?</p>'
-       '<p class="sga-msg is-them" data-s="4">Yes, please.</p>'
-       '<div class="sga-card sga-book" data-s="5"><span class="sga-check"></span><div class="sga-who"><b>Job booked</b><small>Sun 8:00 AM · Water heater repair</small></div><span class="sga-chip is-blue">Synced to CRM</span></div>'
+    2: '<div class="sg-a sga-std-scene" data-t="700" role="img" aria-label="One playbook and one QA rubric, applied to every brand">'
+       '<div class="sga-card sga-play"><small class="sga-k">Playbook</small><ol>' + "".join(f'<li data-s="1" style="--d:{k*.1}s">{t}</li>' for k, t in enumerate(["Greet", "Qualify", "Book", "Follow up"])) + '</ol></div>'
+       '<div class="sga-card sga-rub"><small class="sga-k">QA rubric</small><ul>' + "".join(f'<li data-s="{k+2}"><span class="sga-tick"></span>{t}</li>' for k, t in enumerate(["Greeted the caller", "Asked the qualifying questions", "Confirmed the booking"])) + '</ul></div>'
+       '<div class="sga-every" data-s="5"><span>Applies to every brand</span><span class="sga-sq" data-f="6"><i></i><i></i><i></i><i></i></span></div>'
        '</div>',
-    4: '<div class="sg-a sga-std-scene" data-t="650" role="img" aria-label="One playbook rolled out to every brand and each new acquisition">'
-       '<div class="sga-card sga-play"><small class="sga-k">Playbook</small><ol><li>Greet</li><li>Qualify</li><li>Book</li><li>QA rubric</li></ol></div>'
-       '<ul class="sga-brands">' + "".join(f'<li class="in"><span>{b}</span><span class="sga-sq" data-f="{2*k+1}"><i></i><i></i><i></i><i></i></span><em class="sga-live" data-s="{2*k+2}">Live</em></li>' for k, b in enumerate(_SGA_BR))
-       + '<li class="is-new" data-s="9"><span>New acquisition</span><span class="sga-sq" data-f="10"><i></i><i></i><i></i><i></i></span><em class="sga-live" data-s="11">Live</em></li></ul>'
+    4: '<div class="sg-a sga-test-scene" data-t="800" role="img" aria-label="A pilot brand\'s booking rate against today\'s setup">'
+       '<div class="sga-top"><span class="sga-chip">Pilot brand</span><span class="sga-chip is-ghost">Northline Plumbing</span></div>'
+       '<div class="sga-card sga-cmp"><div class="sga-dh"><b>Booking rate</b><span class="sga-chip is-ghost">Same calls</span></div>'
+       '<ul class="sga-bars"><li class="is-base"><span>Today\'s setup</span><i data-f="1" style="--w:46%;--d:0s"></i></li><li class="is-win"><span>With Avoca</span><i data-f="1" style="--w:82%;--d:.14s"></i></li></ul></div>'
+       '<div class="sga-card sga-avo" data-s="3"><span class="sga-avo-tag">Avo</span><p>Booking rate is up on the pilot brand. Ready to roll out.</p></div>'
        '</div>',
-    5: '<div class="sg-a sga-view-scene" data-t="800" role="img" aria-label="Every brand in one view, with Avo flagging what changed">'
-       '<div class="sga-card sga-dash"><div class="sga-dh"><b>All brands</b><span class="sga-chip is-ghost">This week</span></div>'
-       '<ul class="sga-bars">' + "".join(f'<li{" class=is-flag data-f=3" if b == "Summit Roofing" else ""}><span>{b}</span><i data-f="1" style="--w:{w}%"></i></li>' for b, w in zip(_SGA_BR, (86, 72, 38, 64)))
-       + '</ul></div>'
-       '<div class="sga-card sga-avo" data-s="4"><span class="sga-avo-tag">Avo</span><p>Summit Roofing booked fewer jobs this week. Most missed calls came after 6 PM.</p></div>'
+    5: '<div class="sg-a sga-roll-scene" data-t="650" role="img" aria-label="Brands going live one by one, then a new acquisition">'
+       '<div class="sga-top"><span class="sga-chip">Rollout</span><span class="sga-chip is-ghost">Brand by brand</span></div>'
+       '<ul class="sga-brands">' + "".join(f'<li data-s="1" style="--d:{k*.1}s"><span>{n}</span><span class="sga-sq" data-f="{2*k+2}"><i></i><i></i><i></i><i></i></span><em class="sga-live" data-s="{2*k+3}">Live</em></li>' for k, n in enumerate(_SGA_BR))
+       + '<li class="is-new" data-s="10" style="--d:0s"><span>New acquisition</span><span class="sga-sq" data-f="11"><i></i><i></i><i></i><i></i></span><em class="sga-live" data-s="12">Live</em></li></ul>'
        '</div>',
 }
 def _sgfeat(P):
@@ -1422,6 +1424,27 @@ def _sgfeat(P):
     feat = re.sub(r'<span class="ft-prod">.*?</span>', "", re.sub(r'\s*<li class="ft-phase">.*?</li>', "", _SG_FEAT)).replace('<ol class="ft-list" data-journey>', '<ol class="ft-list">')
     return (re.sub(r'<li class="ft-item".*?</li>', item, feat, flags=re.S).replace('<section class="feat bp"', '<section class="feat bp sg-feat3"', 1)
             .replace('<div class="ft-panel">', '<div class="ft-panel">' + skel, 1))
+
+_sgview_vid = """        <video class="sg-view-video" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback inert><source src="https://static.linear.app/assets/hero/REVIEWS-v5.output.av1.crf24.mp4" type="video/mp4; codecs=av01.0.12M.08"><source src="https://static.linear.app/assets/hero/REVIEWS-v5.output.vp9.crf24.webm" type="video/webm; codecs=vp9"><source src="https://static.linear.app/assets/hero/REVIEWS-v5.output.h264.crf20.mp4" type="video/mp4"></video>
+"""  # PLACEHOLDER (Linear's Reviews hero, hotlinked) to test the concept; swap for our own footage before publishing
+def _sgview(P):
+    # "One view": a tilted product plane (all brands in one dashboard) over the navy ground, headline bottom-left (Linear Reviews hero as reference)
+    V = P.get("view")
+    if not V: return ""
+    rows = "".join(f'<li class="svr{" is-flag" if n == "Summit Roofing" else ""}" style="--i:{k}"><span class="svr-n"><i class="svr-sq"></i>{n}</span><span class="svr-bar"><i style="--w:{c}%"></i></span><span class="svr-bar is-b"><i style="--w:{j}%"></i></span><em class="svr-st{" is-live" if s == "Live" else ""}">{s}</em></li>' for k, (n, c, j, s) in enumerate(_SGA_ROWS))
+    feats = '<ul class="sg-view-feats" role="list">' + "".join(f'<li><b>{_e(f["title"])}</b><span>{_e(f["text"])}</span></li>' for f in V.get("features", [])) + '</ul>' if V.get("features") else ""
+    return f"""    <section class="sg-view" aria-labelledby="sgView">
+      <div class="sg-view-stage" aria-hidden="true">
+{_sgview_vid if V.get("placeholder_video") else ""}        <div class="sg-view-ui"{' hidden' if V.get("placeholder_video") else ''}>
+          <div class="svu-top"><b>All brands</b><span class="sga-chip">This week</span><span class="sga-chip is-ghost">Every location</span></div>
+          <div class="svu-head"><span>Brand</span><span>Calls answered</span><span>Jobs booked</span><span>Status</span></div>
+          <ul class="svu-rows">{rows}</ul>
+          <div class="svu-avo"><span class="sga-avo-tag">Avo</span><p>Summit Roofing booked fewer jobs this week. Most missed calls came after 6 PM.</p></div>
+        </div>
+      </div>
+      <div class="sg-view-copy"><h2 id="sgView">{_e(V["title"]).replace(chr(10), "<br>")}</h2><p>{_e(V["sub"])}</p></div>{feats}
+    </section>
+"""
 def _sgcred(t):
     # the credibility line: big display type on two lines (split at "|", else at the word nearest the middle), second line indented;
     # segments.js fills it letter by letter as it scrolls in
@@ -1452,7 +1475,9 @@ def _sgflow(F):
 _SG_STRIP = [((-6, 3, 22, 26), (-18, 2, 58, 44), 1), ((19, 0, 16, 20), None, 0), ((38, 9, 26, 30), (46, 12, 62, 46), 1),
              ((67, 1, 15, 19), None, 0), ((85, 7, 22, 28), (54, 66, 52, 40), 1), ((8, 33, 18, 22), (4, 58, 44, 34), 0),
              ((69, 27, 14, 18), None, 1)]
-def _sgbtn(label, href, tone="navy"):
+def _sgbtn(label, href, tone="navy", block=False):
+    if block:  # hover: a block grows out of the right edge holding the Lottie arrow (buttons.css, data-variant="block")
+        return f'<a class="btn" data-variant="block" data-tone="{tone}" href="{href}"><span class="btn-label">{_e(label)}</span><span class="btn-blk" aria-hidden="true"><svg class="btn-blk-ar" data-lt="arrow-right" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></a>'
     return f'<a class="btn" data-variant="shift" data-tone="{tone}" href="{href}"><span class="btn-label">{_e(label)}</span></a>'
 _SG_QMARK = '<svg viewBox="0 0 448 512"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64L0 216zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-136z"/></svg>'
 def _sgproof(p):
@@ -1505,6 +1530,32 @@ def _pa4():  # conversion by CSR spreads apart around the average
 _SG_PB_ART = [_pa_art(i + 1, *f()) for i, f in enumerate((_pa1, _pa2, _pa3, _pa4))]
 def _sgfaq_ld(P):
     return _json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in P["faq"]]}, ensure_ascii=False)
+def _sgmodal(P):
+    M = P.get("modal", {})
+    ar = lambda flip: f'<svg data-lt="arrow-right"{" data-lt-flip" if flip else ""} viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+    sl = "".join(f'<figure class="dm-slide{" is-on" if k == 0 else ""}"><img src="{s["img"]}" alt="" style="object-position:{s.get("pos", "50% 50%")}"{"" if k == 0 else " loading=lazy"}><img class="dm-logo{" is-mono" if s.get("mono") else ""}" src="{s["logo"]}" alt="{_e(s["name"])}"></figure>' for k, s in enumerate(M["slides"]))
+    dots = "".join(f'<i{" class=is-on" if k == 0 else ""}><b></b></i>' for k in range(len(M["slides"])))
+    n = iter(("Get Started", "Book a Demo"))
+    form = re.sub(r'<button type="submit" class="btn"[^>]*>[^<]*</button>', lambda m: f'<button type="submit" class="btn" data-variant="block" data-blk="full" data-tone="navy" data-size="lg"><span class="btn-label">{next(n)}</span>{BLK}</button>', CP_FORM)
+    form = form.replace('<p class="cta-err" hidden>', f'<label class="dm-ok"><input type="checkbox" required><span>{_e(M["consent"])}</span></label>\n          <p class="cta-err" hidden>', 1)
+    logos = "".join(f'<img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy">' for l in M["logos"])
+    return f'''  <dialog class="dm" id="demoModal" aria-labelledby="dmTitle">
+    <div class="dm-in">
+      <div class="dm-art" aria-roledescription="carousel">
+        {sl}
+        <div class="dm-nav"><button type="button" class="dm-arw" data-d="-1" aria-label="Previous">{ar(True)}</button><span class="dm-dots" aria-hidden="true">{dots}</span><button type="button" class="dm-arw" data-d="1" aria-label="Next">{ar(False)}</button></div>
+      </div>
+      <div class="dm-side">
+        <div class="dm-head"><h2 id="dmTitle">{_e(M["title"])}</h2><p>{_e(M["sub"])}</p></div>
+        <button type="button" class="dm-x" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <div class="dm-card">
+          <div class="dm-form">{form}</div>
+          <div class="dm-trust"><p>{_e(M["trust"])}</p><div class="dm-logos">{logos}</div></div>
+        </div>
+      </div>
+    </div>
+  </dialog>'''
+BLK = '<span class="btn-blk" aria-hidden="true"><svg class="btn-blk-ar" data-lt="arrow-right" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>'
 for P in _sg:
     H = P["hero"]
     t = _e(H["title"]); hi = _e(H.get("title_hi", ""))
@@ -1536,8 +1587,20 @@ for P in _sg:
     if P["pillars"].get("layout") == "bento":
         # the problems as a bento under the section header: each box is one problem (its tone, title, line) with its proof at the foot
         # four problems side by side, each with a small drawing; one square hops card to card (segments.js) to show they're one chain
-        boxes = "".join(f'<li class="sg-pb"><div class="sg-pb-art" aria-hidden="true">{_SG_PB_ART[i % 4]}</div><div class="sg-pb-body"><h3>{_e(it["title"].rstrip("."))}</h3><p class="sg-pb-text">{_e(it["text"])}</p></div></li>' for i, it in enumerate(pil))
-        pil_html = f'''    <section class="sg-pillars sg-pbento" aria-labelledby="sgPil">
+        SOL = P["pillars"].get("solution")
+        if SOL:
+            # scroll-jacked: the section pins and scrubs from the problem to the solution (segments.js sets --p 0..1): header, drawings and copy swap to the products
+            boxes = "".join(f'<li class="sg-pb" style="--k:{i}"{" data-flip" if it.get("flip") else ""}><div class="sg-pb-art" aria-hidden="true">{_SG_PB_ART[i % 4]}</div><div class="sg-pb-body"><div class="pj-t pj-prob"><h3>{_e(it["title"].rstrip("."))}</h3><p class="sg-pb-text">{_e(it["text"])}</p></div><div class="pj-t pj-sol"><h3>{_e(SOL["items"][i]["title"])}</h3><p class="sg-pb-text">{_e(SOL["items"][i]["text"])}</p><ul class="pj-prods" role="list">{"".join(f'<li class="pj-prod"><span class="pj-prod-ic">{CP_PICON.get({"Responder": "AI CSR"}.get(pn, pn), "")}</span>{_e(pn)}</li>' for pn in SOL["items"][i].get("products", []))}</ul></div></div></li>' for i, it in enumerate(pil))
+            pil_html = f'''    <section class="sg-pillars sg-pbento sg-pj" aria-labelledby="sgPil">
+      <div class="sg-pj-pin">
+        <div class="sg-pb-head"><div class="pj-stack"><h2 class="pj-t pj-prob" id="sgPil">{_e(P["pillars"]["title"])}</h2><h2 class="pj-t pj-sol">{_e(SOL["title"])}</h2></div><div class="pj-row"><div class="pj-stack"><p class="pj-t pj-prob">{_e(PS)}</p><p class="pj-t pj-sol">{_e(SOL["sub"])}</p></div><div class="pj-rail" aria-hidden="true"><span class="pj-rl-a">Problem</span><span class="pj-rl-b">Solution</span><i></i></div></div></div>
+        <ul class="sg-pb-grid" role="list">{boxes}</ul>
+      </div>
+    </section>
+'''
+        else:
+            boxes = "".join(f'<li class="sg-pb"><div class="sg-pb-art" aria-hidden="true">{_SG_PB_ART[i % 4]}</div><div class="sg-pb-body"><h3>{_e(it["title"].rstrip("."))}</h3><p class="sg-pb-text">{_e(it["text"])}</p></div></li>' for i, it in enumerate(pil))
+            pil_html = f'''    <section class="sg-pillars sg-pbento" aria-labelledby="sgPil">
       <div class="sg-pb-head"><h2 id="sgPil">{_e(P["pillars"]["title"])}</h2>{f'<p>{_e(PS)}</p>' if PS else ""}</div>
       <ul class="sg-pb-grid" role="list">{boxes}</ul>
     </section>
@@ -1560,7 +1623,7 @@ for P in _sg:
     steps = "".join(f'<li><span class="sg-num">{i + 1:02d}</span><h3>{_e(st["title"])}</h3><p>{_e(st["text"])}</p></li>' for i, st in enumerate(R["steps"]))
     # rollout as the about page's team timeline: a field of squares fills blue as it scrolls (careers.js), each step is an orange
     # milestone square spaced evenly through it, and the steps beside it light up as they're reached
-    _ND = 300  # half the old 600: still runs past a screen beside the pinned steps, with fewer dots
+    _ND = R.get("dots_n", 300)  # half the old 600: still runs past a screen beside the pinned steps, with fewer dots (PE: 90, six wide)
     # rollout.at (optional): where each step lands in the field, 0..1; PE weights it so most calls come before the wider rollout
     _ns = len(R["steps"]); _fr = R.get("at") or [k / max(1, _ns - 1) for k in range(_ns)]
     _at = [round(1 + f * (_ND - 1)) for f in _fr[:_ns]]
@@ -1579,31 +1642,55 @@ for P in _sg:
     sghead = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(P["seo_title"])} | Avoca"', sghead)
     sghead = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(P["meta"])}"', sghead)
     cta1 = H["cta"]["href"] if H["cta"]["href"] != "demo.html" else "#talk"
-    pg = sghead.replace("{TITLE}", f'{_e(P["seo_title"])} | Avoca') + "\n" + top.replace('<body class="cms">', f'<body class="cms cr-body sg-body" data-seg="{P["slug"]}">') + f"""
-  <main class="cr-page sg-page">
-    <section class="cr-hero sg-hero" aria-labelledby="sgTitle">
+    # layout "careers" (PE): the careers hero (display title bottom-left, lede right, photos upper right) with the customer
+    # logos as a line under it, visible on load; the logo grid section goes (Esteban, Dec 10)
+    hero_sec = f"""    <section class="cr-hero sg-hero" aria-labelledby="sgTitle">
       <div class="sg-hero-in">
         <p class="sg-seg sg-eyebrow">{_e(P["nav"])}</p>
         <h1 class="cr-title sg-title" id="sgTitle">{title}</h1>
-        <div class="cr-lede sg-lede"><p>{f'<b>{_e(H["eyebrow"])}.</b> ' if H["eyebrow"] else ""}{_e(H["sub"])}</p><div class="sg-ctas">{_sgbtn(H["cta"]["label"], cta1)}{_sgbtn(H["cta2"]["label"], H["cta2"]["href"], "cream") if H.get("cta2") else ""}</div></div>
+        <div class="cr-lede sg-lede"><p>{f'<b>{_e(H["eyebrow"])}.</b> ' if H["eyebrow"] else ""}{_e(H["sub"])}</p><div class="sg-ctas">{_sgbtn(H["cta"]["label"], cta1, block=H.get("layout") == "careers")}{_sgbtn(H["cta2"]["label"], H["cta2"]["href"], "cream") if H.get("cta2") else ""}</div></div>
       </div>
       <div class="cr-strip sg-strip"{f' data-n="{len(keep)}"' if keep else ""}>
           {strip}
       </div>
     </section>
-{_backers if H.get("backers") else ""}    <section class="cr-backers sg-logos" aria-labelledby="sgLogos">
+"""
+    bk_sec = f"""{_backers if H.get("backers") else ""}    <section class="cr-backers sg-logos" aria-labelledby="sgLogos">
       <div class="cr-backers-in">
         <div class="cr-backers-head"><h2 id="sgLogos" class="sg-sr">Who runs on Avoca</h2>{_sgcred(H["cred"]) if H["cred"] else ""}{badges}</div>
         <ul class="sg-bento" data-n="{min(len(H["logos"]), 8)}">{logos}</ul>
       </div>
     </section>
-{pil_html}{f"""    <section class="sg-flow" aria-labelledby="sgFlow">
+"""
+    if H.get("layout") == "careers":
+        _pe = [photos[n] for n in H["cr_photos"]]
+        _sl = [((40, 9, 17, 17), (0, 4.69, 44, 44), 1), ((61, 11.5, 17, 10.5), None, 0), ((81, 15, 19, 15), (50, 20, 48, 40), 1)]  # Sila 1:1; Shipley + Brody smaller, spread with white space between, whole photo visible (logos readable)
+        _cl = _cr_photos(_sl, _pe, True).split("\n          ")
+        _cl = "\n          ".join(_cl)
+        hero_sec = f"""    <section class="cr-hero sg-hero sg-hero-cr" aria-labelledby="sgTitle" data-strip-gone>
+      <div class="cr-hero-in">
+        <div class="cr-cluster" aria-hidden="false">
+          {_cl}
+        </div>
+        <div class="sg-hd"><p class="sg-seg sg-eyebrow">{_e(P["nav"])}</p><h1 class="cr-title sg-title" id="sgTitle">{title}</h1></div>
+        <div class="cr-lede sg-lede"><p>{f'<b>{_e(H["eyebrow"])}.</b> ' if H["eyebrow"] else ""}{_e(H["sub"])}</p><div class="sg-ctas">{_sgbtn(H["cta"]["label"], cta1, block=H.get("layout") == "careers")}{_sgbtn(H["cta2"]["label"], H["cta2"]["href"], "cream") if H.get("cta2") else ""}</div></div>
+      </div>
+    </section>
+"""
+        bk_sec = f"""    <section class="cr-bkline sg-bkline" aria-label="{_e(H["bk_label"])}">
+      <p class="cr-bkline-label">{_e(H["bk_label"])}</p>
+      <ul class="cr-bkline-logos">{"".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="eager" decoding="async"></li>' for l in H["logos"] if l["src"])}</ul>
+    </section>
+"""
+    pg = sghead.replace("{TITLE}", f'{_e(P["seo_title"])} | Avoca') + "\n" + top.replace('<body class="cms">', f'<body class="cms cr-body sg-body" data-seg="{P["slug"]}">') + f"""
+  <main class="cr-page sg-page">
+{hero_sec}{bk_sec}{pil_html}{f"""    <section class="sg-flow" aria-labelledby="sgFlow">
       <ul class="sg-flow-dots" role="list" aria-label="Problems Avoca solves">{_sgflow(P["flow"])}</ul>
       <hr class="sg-flow-line"><p class="sg-flow-cap is-p" aria-hidden="true">Before</p><p class="sg-flow-cap is-s" aria-hidden="true">With Avoca</p>
       <div class="sg-flow-head"><h2 id="sgFlow">{_e(P["flow"]["title"])}</h2>{f'<p>{_e(P["flow"]["sub"])}</p>' if P["flow"].get("sub") else ""}</div>
     </section>
 {_sgfeat(P)}
-""" if P.get("flow") else ""}{"" if P.get("flow") else f"""    <section class="sg-sec sg-problem" aria-labelledby="sgProb">
+{_sgview(P)}""" if P.get("flow") else ""}{"" if P.get("flow") else f"""    <section class="sg-sec sg-problem" aria-labelledby="sgProb">
       <div class="cr-wrap">
         <h2 class="sg-h2" id="sgProb">{_e(P["problem"]["title"])}</h2>
         <ol class="sg-cols">{prob}</ol>
@@ -1624,10 +1711,11 @@ for P in _sg:
     </section>
 {f"""    <section class="cp-band sg-band" aria-label="Customer stories">
       <div class="cp-bento cp-bx">{SG_BX_SILA if S.get("band") == "sila" else CP_BX}</div>
-    </section>
-""" if S.get("band") else ""}    <section class="cr-join sg-roll" aria-labelledby="sgRoll">
+{f"""      <div class="sg-band-faq"><div class="sg-faq-head"><p class="sg-eyebrow">FAQ</p><h2 class="sg-h2" id="sgFaq">{_e(P.get("faq_title") or "FAQ")}</h2>{f'<p>{_e(P["faq_sub"])}</p>' if P.get("faq_sub") else ""}</div><div class="sg-faq-list">{faq}</div></div>
+""" if P.get("faq_in_band") else ""}    </section>
+""" if S.get("band") else ""}{"" if P.get("hide_roll") else f"""    <section class="cr-join sg-roll" aria-labelledby="sgRoll">
       <div class="cr-join-in">
-        <div class="sg-roll-field{" has-day1" if R.get("dots_title") else ""}">{f'<span class="sg-roll-day1">{_e(R["dots_title"])}</span>' if R.get("dots_title") else ""}<div class="cr-grid100" id="crGrid100" aria-hidden="true" data-n="{_ND}" data-ms="{rms}"{rtally}></div></div>
+        <div class="sg-roll-field{" has-day1" if R.get("dots_title") else ""}{" is-cols6" if R.get("cols") == 6 else ""}">{f'<span class="sg-roll-day1">{_e(R["dots_title"])}</span>' if R.get("dots_title") else ""}<div class="cr-grid100" id="crGrid100" aria-hidden="true" data-n="{_ND}" data-ms="{rms}"{rtally}></div></div>
         <div class="cr-join-copy">
           <h2 id="sgRoll">{_e(R["title"])}</h2>
           {f'<p class="sg-roll-key">{_e(R["dots"])}</p>' if R.get("dots") else ""}
@@ -1636,22 +1724,32 @@ for P in _sg:
         </div>
       </div>
     </section>
-{f"""    <section class="sg-sec sg-hood" aria-labelledby="sgHood">
+"""}{f"""    <section class="sg-sec sg-hood" aria-labelledby="sgHood">
       <div class="cr-wrap sg-hood-in">
         <div class="sg-hood-head"><h2 id="sgHood">{_e(HD["title"])}</h2><a class="sg-xlink" href="{HD["link"]["href"]}">{_e(HD["link"]["label"])} {_ARR}</a></div>
         <ul class="sg-hood-list">{hood}</ul>
       </div>
     </section>
-""" if HD else ""}    <section class="sg-sec sg-faq" aria-labelledby="sgFaq">
+""" if HD else ""}{f"""    <section class="sg-backed" aria-label="{_e(P["backed"]["title"])}">
+      <p class="sg-backed-label">{_e(P["backed"]["title"])}</p>
+      <ul class="sg-backed-logos" role="list">{"".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy" decoding="async"></li>' for l in _bk["logos"] if l["name"] in P["backed"]["logos"])}</ul>
+    </section>
+""" if P.get("backed") else ""}{"" if P.get("faq_in_band") else f"""    <section class="sg-sec sg-faq" aria-labelledby="sgFaq">
       <div class="cr-wrap">
-        <div class="sg-faq-head"><h2 class="sg-h2" id="sgFaq">FAQ</h2>{f'<p>{_e(P["faq_sub"])}</p>' if P.get("faq_sub") else ""}</div>
+        <div class="sg-faq-head"><h2 class="sg-h2" id="sgFaq">{_e(P.get("faq_title") or "FAQ")}</h2>{f'<p>{_e(P["faq_sub"])}</p>' if P.get("faq_sub") else ""}</div>
         <div class="sg-faq-list">{faq}</div>
       </div>
     </section>
-  </main>
+"""}{f"""    <section class="sg-trust" aria-label="Security and scale">
+      <div class="cr-wrap sg-trust-in">
+        <div class="sg-trust-badges"><img src="assets/aicpa-soc.avif" alt="AICPA SOC" loading="lazy"><img src="assets/soc2.avif" alt="SOC 2 Type II, powered by Vanta" loading="lazy"></div>
+        <div class="sg-trust-stat"><b>{_e(P["trust"]["stat"])}</b><span>{_e(P["trust"]["stat_sub"])}</span></div>
+      </div>
+    </section>
+""" if P.get("trust") else ""}  </main>
 {close}
 {footer}
-  <script src="btn.js?v=1"></script>
+  <script src="btn.js?v=2"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -1666,6 +1764,8 @@ for P in _sg:
 </body>
 </html>
 """
+    if H.get("layout") == "careers":  # PE: both CTAs open the book-a-demo modal (Figma 2606:2986; segments.css .dm, segments.js)
+        pg = pg.replace("</body>", _sgmodal(P) + "\n</body>", 1)
     open(f'{P["slug"]}.html', "w").write(pg.replace("{V}", V))
     print(f'built {P["slug"]}.html')
 
@@ -1942,7 +2042,7 @@ outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" 
   </main>
 {_ob_close}
 {footer}
-  <script src="btn.js?v=1"></script>
+  <script src="btn.js?v=2"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -2519,7 +2619,7 @@ def _pr_page(P):
 ''' if stories else ""}{faq}  </main>
 {close}
 {_pr_links(footer)}
-  <script src="btn.js?v=1"></script>
+  <script src="btn.js?v=2"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -2635,7 +2735,7 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
     <div class="pt-modal-bar"><h2 id="ptModalTitle">Partner application</h2><button type="button" class="pt-modal-x" aria-label="Close" data-close><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
     <iframe title="Partner application form" loading="lazy"></iframe>
   </dialog>
-  <script src="btn.js?v=1"></script>
+  <script src="btn.js?v=2"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -2721,7 +2821,7 @@ refer = rfhead.replace("{TITLE}", f'{_e(_rf["seo_title"])} | Avoca') + "\n" + to
     </section>
   </main>
 {footer}
-  <script src="btn.js?v=1"></script>
+  <script src="btn.js?v=2"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
@@ -2910,7 +3010,7 @@ presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class=
     </section>
   </main>
 {footer}
-  <script src="btn.js?v=1"></script>
+  <script src="btn.js?v=2"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="press-kit.js?v={{V}}"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>

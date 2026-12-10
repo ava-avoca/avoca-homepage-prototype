@@ -11,16 +11,19 @@
   "cta": "View open roles",
   "photos_top": [
    {
-    "src": "assets/placeholders/unsplash-1779031242515-205111711b23.jpg",
-    "pos": "50% 50%"
+    "src": "assets/careers/avoca-cap.jpg",
+    "pos": "50% 50%",
+    "alt": "A teammate pulling on an Avoca cap"
    },
    {
-    "src": "assets/placeholders/unsplash-1761544775659-aaa6fa2e5b3d.jpg",
-    "pos": "50% 50%"
+    "src": "assets/careers/phones.jpg",
+    "pos": "50% 40%",
+    "alt": "A teammate smiling with a phone held to each ear"
    },
    {
-    "src": "assets/placeholders/unsplash-1786480390442-ae9ce7db4c7e.jpg",
-    "pos": "50% 50%"
+    "src": "assets/careers/team-academy.jpg",
+    "pos": "50% 40%",
+    "alt": "Three Avoca teammates smiling at a table"
    }
   ],
   "photos_strip": [
@@ -146,7 +149,7 @@
   "stat": "283",
   "stat_label": "employees and counting",
   "body": "",
-  "milestones_note": "Orange squares: 'at' is the employee number when it happened (placeholders until confirmed). Dates: YC batch from ycombinator.com/companies/avoca; Series B from the Apr 27, 2026 announcement; Series A date not public yet (empty shows a skeleton). 'Month YYYY' dates are placeholders (First Paying Customer, Booked $1B Jobs); Booked $1B Jobs 'at' is a placeholder. The last entry ('now') is today's headcount (stat): the grid's last square turns orange and the list shows it with no date (Carey, Dec 10).",
+  "milestones_note": "Orange squares: 'at' is the employee number when it happened (placeholders until confirmed). Dates: YC batch from ycombinator.com/companies/avoca; Series B from the Apr 27, 2026 announcement; Series A date not public yet (empty shows a skeleton). 'Month YYYY' dates are placeholders (First Paying Customer, Booked $1B Jobs); Booked $1B Jobs 'at' is a placeholder. The last entry ('now') is today's headcount (stat): the grid's last square turns orange and the list shows it with no date (Carey, Dec 10). Links (Dec 10): Series A -> our 'Why We Are Building' post (announces Seed to Series B); Series B -> the Fortune exclusive; First Paying Customer has no article yet (empty href = no link).",
   "milestones": [
    {
     "label": "Got into Y Combinator",
@@ -156,17 +159,23 @@
    {
     "label": "First Paying Customer",
     "at": 5,
-    "date": "Month YYYY"
+    "date": "Month YYYY",
+    "href": "",
+    "link": "Read the story"
    },
    {
     "label": "Raised our Series A",
     "at": 90,
-    "date": "April 2026"
+    "date": "April 2026",
+    "href": "blog-post.html?slug=avoca-raises-125m-series-b-1b-valuation",
+    "link": "Read the announcement"
    },
    {
     "label": "Raised our Series B",
     "at": 200,
-    "date": "April 2026"
+    "date": "April 2026",
+    "href": "https://fortune.com/2026/04/27/avoca-ai-agents-missed-calls-hvac-plumbing-roofing-kleiner-perkins-chen-shrivastava-braswell/",
+    "link": "Read in Fortune"
    },
    {
     "label": "Booked $1B Jobs",
@@ -249,7 +258,7 @@
     "lead": "Rest is part of the job.",
     "items": [
      {
-      "title": "Flexible PTO",
+      "title": "Unlimited PTO",
       "text": "Vacation, sick and personal days, planned with your manager."
      },
      {
