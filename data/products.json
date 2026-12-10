@@ -511,16 +511,13 @@
         "title": "How Avoca answers each button",
         "items": [
           {
-            "title": "If they tap Call, Responder answers",
-            "text": "It picks up right away and books the job while they're still on the phone."
+            "title": "Tap Call: Responder answers"
           },
           {
-            "title": "If they tap Message, Speed to Lead answers",
-            "text": "It replies in seconds inside Google's messaging and books the job in the thread."
+            "title": "Tap Message: Speed to Lead answers"
           },
           {
-            "title": "If they tap Book, Simple Scheduler opens",
-            "text": "They pick a time your team can actually take, without having to call."
+            "title": "Tap Book: Simple Scheduler"
           }
         ]
       },

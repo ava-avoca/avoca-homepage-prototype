@@ -1737,7 +1737,7 @@ def _hiw3():  # remembers your last job: the last visit's details light up, a te
           f'{_hic("check", BX + RH/2 - 9, BY + 92 + RH/2 - 9, 18, "hw-ic hw-done-ic")}<text class="hw-l hw-rl" x="{BX + RH + 12}" y="{BY + 92 + RH/2 + 4.5}">Tune-up booked</text></g>')
     return f'<svg viewBox="0 0 400 300">{o}</svg>'
 _HIW_ART = [_hiw1(), _hiw2(), _hiw3()]
-_ob_why = "".join(f'<li class="sg-pb hw-card hw-c{k + 1}"><div class="sg-pb-art oa-art hw-art" aria-hidden="true">{_HIW_ART[k % 3]}</div><div class="sg-pb-body"><h3>{_e(w["title"])}</h3><p class="sg-pb-text">{_e(w["text"])}</p></div></li>' for k, w in enumerate(_obW["items"]))
+_ob_why = "".join(f'<li class="sg-pb hw-card hw-c{k + 1}"><div class="sg-pb-art oa-art hw-art" aria-hidden="true">{_HIW_ART[k % 3]}</div><div class="sg-pb-body"><h3>{_e(w["title"])}</h3>{f'<p class="sg-pb-text">{_e(w["text"])}</p>' if w.get("text") else ""}</div></li>' for k, w in enumerate(_obW["items"]))
 
 # ---- Four plays (Sierra-style rows): copy + step rail on one side, a phone playing the real sequence on the other
 _obP = _ob.get("plays")
@@ -2434,7 +2434,7 @@ def _pr_voices(P):  # AI CSR hero: three V3 voices as circles with just the name
 def _pr_page(P):
     H, W_, F = P["hero"], P["why"], P["film"]
     art = _HX_ART.get(P["slug"], [])
-    why = "".join(f'<li class="sg-pb{" hw-card hwx" if n < len(art) else ""}"><div class="sg-pb-art oa-art{" hw-art" if n < len(art) else ""}" aria-hidden="true">{art[n] if n < len(art) else ""}</div><div class="sg-pb-body"><h3>{_e(w["title"])}</h3><p class="sg-pb-text">{_e(w["text"])}</p></div></li>' for n, w in enumerate(W_["items"]))
+    why = "".join(f'<li class="sg-pb{" hw-card hwx" if n < len(art) else ""}"><div class="sg-pb-art oa-art{" hw-art" if n < len(art) else ""}" aria-hidden="true">{art[n] if n < len(art) else ""}</div><div class="sg-pb-body"><h3>{_e(w["title"])}</h3>{f'<p class="sg-pb-text">{_e(w["text"])}</p>' if w.get("text") else ""}</div></li>' for n, w in enumerate(W_["items"]))
     ctas = _sgbtn(H["cta"]["label"], H["cta"]["href"]) + (_sgbtn(H["cta2"]["label"], H["cta2"]["href"], "cream") if H.get("cta2") else "")
     hd = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="outbound.css?v={V}" />\n</head>')
     hd = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(P["meta"])}"', hd)
