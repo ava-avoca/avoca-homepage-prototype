@@ -44,7 +44,7 @@
             "line": "Thanks for calling Summit Plumbing. My name is Erin. How can I help?",
             "traits": [
               "Female",
-              "American",
+              "Neutral",
               "Calm"
             ]
           },
@@ -62,7 +62,7 @@
             "line": "Thanks for calling Summit Heating and Air, this is Alex. How can I help?",
             "traits": [
               "Male",
-              "American",
+              "Midwestern",
               "Steady"
             ]
           },
@@ -80,12 +80,12 @@
             "line": "Hi Dana! This is Tucker at Summit Heating and Air. Are you calling about your fall tune-up?",
             "traits": [
               "Male",
-              "American",
+              "Southern",
               "Upbeat"
             ]
           }
         ],
-        "traits_note": "Voice tags (Dec 10): gender measured from each file's pitch (Erin ~229 Hz, Alex ~116 Hz, Tucker ~119 Hz); accent and tone are placeholders to confirm."
+        "traits_note": "Voice tags (Dec 10): gender measured from each file's pitch (Erin ~229 Hz, Alex ~116 Hz, Tucker ~119 Hz); accents (Neutral / Midwestern / Southern) and tones are placeholders to confirm by ear."
       },
       "why": {
         "title": "Why it works",
