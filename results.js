@@ -20,7 +20,7 @@
       return `<span class="od" aria-hidden="true"><span class="od-s" style="--from:${from};--to:${to}">${strip}</span></span>`;
     }).join("");
   });
-  if (reduce) { rs.classList.add("odo-go", "in"); rows.forEach((r) => r.classList.add("go")); rows[0]?.classList.add("hot"); return; }
+  if (reduce) { rs.classList.add("odo-go", "in"); rows.forEach((r) => r.classList.add("go")); rs.querySelector(".rs-ab")?.classList.add("ab-go"); rows[0]?.classList.add("hot"); return; }
   // heading + rules draw once the section arrives
   new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); rs.classList.add("in"); } }, { threshold: .15 }).observe(rs);
   // each row: invisible until it scrolls in, then fades up as its digits roll (rows arriving together stagger)
@@ -31,4 +31,7 @@
     });
   }, { threshold: .5 });
   rows.forEach((r) => io.observe(r));
+  // the A/B visual waits until it's well up the screen, so it plays after the sparkline instead of with it
+  const ab = rs.querySelector(".rs-ab");
+  if (ab) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); setTimeout(() => ab.classList.add("ab-go"), 200); } }, { rootMargin: "0px 0px -35% 0px" }).observe(ab);
 })();
