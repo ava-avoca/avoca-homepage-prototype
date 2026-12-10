@@ -68,7 +68,7 @@
     // accordion headline number per company, taken from each story's own ROI summary; companies without one show their summary line
     const ACC_STATS = { "Brody Pennell": ["90%", "booking rate, up from ~70%"],
       "Sila Services": ["$100M+", "revenue booked through Avoca this year"], "GBI Pools": ["<5 min", "response time, down from 24 hrs"],
-      "Shipley Energy": ["0 min", "peak-day hold time, down from 20–30 min"] };
+      "Shipley Energy": ["39", "calls handled at once on the coldest winter days"] };
     acc.innerHTML = panels.map((c, i) => { const s = ACC_STATS[c.name] ? { big: ACC_STATS[c.name][0], text: ACC_STATS[c.name][0] + " " + ACC_STATS[c.name][1] } : null;
       return `<div class="ch-pan${i ? "" : " open"}" role="listitem" data-i="${i}">
         <img class="ch-pan-img" src="${img(c.hero || c.thumb, 1400)}" alt="" ${i ? 'loading="lazy"' : ""}>
