@@ -2560,3 +2560,9 @@ body[data-era="new"] .era-shade { background:
 /* the faint underline waits for the industry reel to finish, then fades in with the dot and Book a Demo */
 .era-side[data-seq="pre"] .era-tag-btn { border-bottom-color: transparent; }
 .era-side[data-seq="go"] .era-tag-btn { transition: border-color .9s ease; }
+/* hero Book a Demo: an old `.era-cta span` rule (background none, white, auto size) was wiping the block square, which is a span.
+   Give the square back its fill; on the dark video it's cream with a navy arrow so it reads */
+.era-cta.btn[data-tone="blue"] { --btn-sq-bg: var(--cream); }
+.era-cta.btn .btn-blk { background: var(--btn-sq-bg); height: auto; color: var(--navy); }
+.era-cta.btn .btn-blk span { color: var(--navy); background: none; }
+.era-cta.btn .btn-blk::before { display: none; }
