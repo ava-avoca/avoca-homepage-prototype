@@ -609,3 +609,9 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
 .np-spot::before, .np-spot-item::before { opacity: 1 !important; transform: none !important; background: color-mix(in srgb, var(--navy) 4%, transparent); border: 0;
   transition: background-color .3s cubic-bezier(.33, 1, .68, 1), border-color .3s cubic-bezier(.33, 1, .68, 1) !important; }
 .np-spot:hover::before, .np-spot:focus-visible::before, .np-spot-item:hover::before, .np-spot-item:focus-visible::before { background: var(--navy); }
+
+/* Solutions menu: three equal columns, no changelog spotlight (Dec 10) */
+#np-solutions .np-spot-sol { display: none; }
+#np-solutions .np-sol { width: auto; gap: 48px; }
+#np-solutions .np-sol .np-sol-col, #np-solutions .np-sol .np-sol-col:first-child, #np-solutions .np-sol .np-sol-col + .np-sol-col, #np-solutions .np-sol .np-sol-col:last-child { width: 260px; padding-left: 0; padding-right: 0; }
+#np-solutions .np-sol .np-sol-col:first-child::after { display: none; }

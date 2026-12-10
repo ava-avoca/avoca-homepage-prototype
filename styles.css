@@ -1832,8 +1832,7 @@ body[data-era="new"] .nav-scrim.open { background: color-mix(in srgb, var(--crea
 @media (hover: hover) and (min-width: 761px) {
   .stories.has-full .st-player:hover .st-play, .st-play:focus-visible { opacity: 1; transform: translate(-50%, -50%); }
 }
-/* closing CTA hidden for now (markup kept) */
-body[data-era="new"] .cta { display: none; }
+/* closing CTA: shown again under the results + FAQ block (Dec 10) */
 /* features: heading centred above the list + graphic, inside the pinned block */
 @media (min-width: 1181px) {
   body[data-era="new"] .ft-sticky { flex-direction: column; justify-content: center; gap: clamp(24px, 4vh, 48px); }
@@ -2433,7 +2432,9 @@ body[data-era="new"] .era-side p::after { transition: opacity .9s ease; }
   .rs-spark::after, .rs-ab::after { content: ""; position: absolute; top: -40px; bottom: -36px; right: -24px; width: 1px; background: rgba(248, 246, 242, .18);
     transform-origin: top; scale: 1 0; transition: scale 1.2s cubic-bezier(.65, 0, .35, 1) .1s; }
   .rs.in .rs-spark::after, .rs.in .rs-ab::after { scale: 1; }
-  .rs-ab { align-items: flex-end; text-align: right; } /* right-aligned against its divider, like the sparkline */
+  .rs-row:last-child .rs-ab::after, .rs-row:last-child .rs-spark::after { bottom: -100px; } /* last divider runs down to the closing rule: cells read as a bento */
+  .rs-spark, .rs-ab { width: 300px; align-items: center; text-align: center; } /* text centred under each product animation; same column width so the dividers line up */
+  .rs-spark .rs-sp-plot { width: 220px; }
   .rs-row:has(.rs-spark) b, .rs-row:has(.rs-ab) b { min-width: 2.1em; justify-content: flex-end; } /* same figure width: the two dividers line up */
 }
 @media (max-width: 900px) { .rs-row:has(.rs-ab) { grid-template-columns: 1fr; } .rs-row:has(.rs-ab) b { order: 0; } .rs-ab { order: 1; width: min(300px, 100%); } }
@@ -2572,3 +2573,26 @@ body[data-era="new"] .era-shade { background:
 .era-cta.btn .btn-blk::before { display: none; }
 /* LTV column runs out to the frame line (69px past the content edge), so the bar sits centred between the scene and the frame */
 @media (min-width: 1181px) { #features .ft-panel.has-ltv .ft-ltv { right: -69px; width: calc(var(--ltv-w) + 69px); } }
+
+/* ============ v3: FAQ inside the navy results block (closing CTA follows) ============ */
+.hfaq-in { width: min(1488px, calc(100% - 48px)); margin: 0 auto; padding: 160px 69px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: 6vw; align-items: start; }
+.hfaq-k { margin: 0 0 18px; font: 600 14px/1 var(--font-sans); color: #8fb4ff; }
+.hfaq h2 { margin: 0; font: 500 clamp(32px, 2.6vw, 48px)/1.15 var(--font-sans); letter-spacing: -.02em; color: var(--cream); }
+.hfaq-head { position: sticky; top: 120px; }
+.hfaq-list { border-top: 1px solid rgba(248, 246, 242, .35); }
+.hfaq-i { border-bottom: 1px solid rgba(248, 246, 242, .18); }
+.hfaq-i summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; list-style: none; cursor: pointer; font: 600 20px/1.3 var(--font-sans); color: var(--cream); transition: color .25s ease; }
+.hfaq-i summary::-webkit-details-marker { display: none; }
+.hfaq-i summary:hover { color: #8fb4ff; }
+.hfaq-i summary:focus-visible { outline: 2px solid #8fb4ff; outline-offset: 2px; }
+.hfaq-ind { position: relative; width: 12px; height: 12px; flex: none; }
+.hfaq-ind::before, .hfaq-ind::after { content: ""; position: absolute; left: 0; top: 50%; width: 12px; height: 1.5px; margin-top: -.75px; background: currentColor; }
+.hfaq-ind::after { transform: rotate(90deg); transition: transform .3s; }
+.hfaq-i[open] .hfaq-ind::after { transform: rotate(180deg); }
+.hfaq-i p { margin: 0; padding: 0 0 28px; max-width: 52ch; font: 500 18px/1.55 var(--font-sans); color: rgba(248, 246, 242, .72); }
+.rs:has(.hfaq) { padding-bottom: 160px; }
+@media (max-width: 1023px) { .rs:has(.hfaq) { padding-bottom: 104px; } .hfaq-in { grid-template-columns: 1fr; row-gap: 28px; padding-top: 104px; } .hfaq-head { position: static; } }
+@media (max-width: 760px) { .rs:has(.hfaq) { padding-bottom: 88px; } .hfaq-in { width: auto; padding: 88px 16px 0; } }
+
+/* era hero menu: the "service businesses" header row has no icon */
+.era-tag-menu .era-tag-hd svg { display: none; }
