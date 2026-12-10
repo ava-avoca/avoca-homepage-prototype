@@ -615,3 +615,8 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
 #np-solutions .np-sol { width: auto; gap: 48px; }
 #np-solutions .np-sol .np-sol-col, #np-solutions .np-sol .np-sol-col:first-child, #np-solutions .np-sol .np-sol-col + .np-sol-col, #np-solutions .np-sol .np-sol-col:last-child { width: 260px; padding-left: 0; padding-right: 0; }
 #np-solutions .np-sol .np-sol-col:first-child::after { display: none; }
+/* left-aligned on the same column starts as Who We Serve (103 / 341 / 573 at 1440) */
+#np-solutions .np-sol { gap: 40px; }
+#np-solutions .np-sol .np-sol-col:first-child { width: 198px; }
+#np-solutions .np-sol .np-sol-col.np-sol-sales { width: 192px; }
+#np-solutions .np-sol .np-sol-col:last-child { width: 260px; }
