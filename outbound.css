@@ -1104,3 +1104,12 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
 .pv-tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; color: var(--navy); background: var(--cream-2, #f8f6f2); border: 0; }
 .pv-ti { width: 13px; height: 13px; flex: none; }
 .pv-w0 rect { fill: color-mix(in srgb, #fff 58%, transparent); }
+
+/* the old navy arrow block (::after, 4px gap, static arrow) is retired: these CTAs use the site-wide BLOCK hover (btn.js + buttons.css),
+   flush to the button with a hairline divider, Lottie arrow, neighbour slides via margin (Esteban, Dec 10) */
+.ob-body .sg-ctas .btn[data-tone="navy"]::after { content: none; }
+.ob-body .sg-ctas:has(.btn[data-tone="navy"]:is(:hover, :focus-visible)) .btn[data-tone="navy"] ~ .btn { transform: none; }
+/* voice trait tags, larger */
+.pv-tags { gap: 8px; }
+.pv-tag { gap: 8px; padding: 8px 12px; font-size: .9375rem; }
+.pv-ti { width: 17px; height: 17px; }
