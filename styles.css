@@ -2458,3 +2458,8 @@ body[data-era="new"] .era-side p::after { display: none; } /* replaced by .era-d
 .era-side[data-seq="pre"] .era-dot { opacity: 0; }
 @media (max-width: 560px) { .era-dot { display: none; } }
 @media (prefers-reduced-motion: reduce) { .era-dot, .era-dot b { transition: none; } }
+
+/* home hero: top scrim behind the nav (Figma Noodling 338:2092): black at ~60% fading out on an ease over ~21vw, so the nav reads on any frame */
+body[data-era="new"] .era-shade { background:
+  linear-gradient(to bottom, rgba(0,0,0,.6) 0%, rgba(0,0,0,.47) 20%, rgba(0,0,0,.3) 45%, rgba(0,0,0,.13) 70%, rgba(0,0,0,.04) 88%, rgba(0,0,0,0) 100%) top / 100% clamp(200px, 21vw, 380px) no-repeat,
+  linear-gradient(to top, rgba(0,0,0,.7) 0%, rgba(0,0,0,.35) 22%, rgba(0,0,0,0) 45%); }
