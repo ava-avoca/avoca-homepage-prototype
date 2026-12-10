@@ -13,10 +13,12 @@
   const mobile = matchMedia("(max-width: 760px)");
   let cur = -1;
 
+  let journey = null;
   function activate(i) {
     if (i === cur) return;
     cur = i;
     items.forEach((it, j) => { it.classList.toggle("on", j === i); it.classList.toggle("past", j < i); });
+    if (journey) journey(i);
   }
 
   // the diagram panel is as tall as the list with its tallest product open
@@ -100,6 +102,51 @@
     scrollTo({ top: Math.round(top + total * ((i + .5) / N)), behavior: "instant" });
     requestAnimationFrame(() => requestAnimationFrame(() => { jumping = false; }));
   }));
+
+  /* One customer through the whole journey (homepage + industry pages: their list has the "Win the customer" phases).
+   * Under the product scene, Alejandro (the caller in the call scene) moves along a track to the open step and his
+   * lifetime revenue counts up; on phones each step ends with his total so far. Illustrative numbers. */
+  const JOURNEY = [
+    { ev: "Alejandro finds you on Google", add: 0 },
+    { ev: "Alejandro books a tune-up by text", add: 129 },
+    { ev: "Alejandro calls and books an AC repair", add: 640 },
+    { ev: "Alejandro books his new system", add: 10800 },
+  ];
+  if (sec.querySelector(".ft-phase") && !clickOnly && N === JOURNEY.length) {
+    const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const money = (v) => "$" + v.toLocaleString("en-US");
+    const tot = JOURNEY.map((_, k) => JOURNEY.slice(0, k + 1).reduce((a, x) => a + x.add, 0));
+    const pct = (k) => (k / (N - 1)) * 100 + "%";
+    const face = '<span class="lt-me"><img src="assets/av3.webp" alt="" /></span>';
+    const dots = (k) => '<span class="lt-dots">' + JOURNEY.map((_, j) => `<i class="${j <= k ? "on" : ""}"></i>`).join("") + "</span>";
+    items.forEach((it, k) => {
+      const inner = it.querySelector(".ft-inner"); if (!inner) return;
+      const row = document.createElement("div");
+      row.className = "ft-ltv-m"; row.setAttribute("aria-hidden", "true");
+      row.innerHTML = `${face}<span class="lt-ev">${JOURNEY[k].ev}${dots(k)}</span><span class="lt-sum"><small>Lifetime revenue</small><b class="lt-n">${money(tot[k])}</b></span>`;
+      inner.insertBefore(row, inner.querySelector(".ft-go"));
+    });
+    const band = document.createElement("div");
+    band.className = "ft-ltv"; band.setAttribute("aria-hidden", "true");
+    band.innerHTML = `<div class="lt-row"><span class="lt-ev"></span><span class="lt-sum"><small>Lifetime revenue</small><em class="lt-add"></em><b class="lt-n">$0</b></span></div>
+      <div class="lt-track"><i class="lt-line"></i><i class="lt-fill"></i>${JOURNEY.map((_, j) => `<i class="lt-stop" style="--x:${pct(j)}"></i>`).join("")}${face}</div>`;
+    panel.appendChild(band); panel.classList.add("has-ltv");
+    const ev = band.querySelector(".lt-ev"), add = band.querySelector(".lt-add"), num = band.querySelector(".lt-n"), stops = [...band.querySelectorAll(".lt-stop")];
+    let val = 0, raf = 0, swap = 0;
+    journey = (k) => {
+      band.style.setProperty("--ltp", pct(k));
+      stops.forEach((s, j) => s.classList.toggle("on", j <= k));
+      clearTimeout(swap); ev.classList.add("swap"); add.classList.remove("on");
+      swap = setTimeout(() => {
+        ev.textContent = JOURNEY[k].ev; ev.classList.remove("swap");
+        add.textContent = JOURNEY[k].add ? "+" + money(JOURNEY[k].add) : ""; add.classList.toggle("on", !!JOURNEY[k].add);
+      }, REDUCED ? 0 : 220);
+      cancelAnimationFrame(raf);
+      const from = val, to = tot[k], t0 = performance.now(), D = REDUCED ? 0 : 1100;
+      const tick = (now) => { const q = D ? Math.min(1, (now - t0) / D) : 1; val = Math.round(from + (to - from) * (1 - Math.pow(1 - q, 3))); num.textContent = money(val); if (q < 1) raf = requestAnimationFrame(tick); };
+      raf = requestAnimationFrame(tick);
+    };
+  }
 
   // phones: everything open; the diagram steps through the layers on its own while it's on screen
   let auto = 0;

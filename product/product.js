@@ -313,7 +313,7 @@
       <div class="msgs">
         <div class="mi">
           <span class="who" style=${{ "--d": "1750ms" }}>Manager</span>
-          <p class="bub in" style=${{ "--d": "1750ms" }}>Hey Sharon! Saw the request on Google for the roofing estimate.</p>
+          <p class="bub in" style=${{ "--d": "1750ms" }}>Hey Alejandro! Saw your request on Google for an AC tune-up.</p>
           <p class="bub out" style=${{ "--d": "2700ms" }}>Yes! Can someone come look at it this week?</p>
           <p class="bub in" style=${{ "--d": "3600ms" }}>You’re booked for Thursday at 9 AM ✓</p>
         </div>
