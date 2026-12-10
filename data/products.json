@@ -221,27 +221,33 @@
         "calls": [
           [
             "AC tune-up",
-            "ai"
+            "ai",
+            "snowflake"
           ],
           [
             "No heat",
-            "ai"
+            "ai",
+            "thermometer-cold"
           ],
           [
             "Asks for a person",
-            "csr"
+            "csr",
+            "user"
           ],
           [
             "Water heater leak",
-            "ai"
+            "ai",
+            "drop"
           ],
           [
             "Warranty question",
-            "csr"
+            "csr",
+            "shield-check"
           ],
           [
             "Reschedule",
-            "ai"
+            "ai",
+            "calendar-check"
           ]
         ],
         "meter": {

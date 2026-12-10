@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "264"
+V = "271"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -2286,7 +2286,9 @@ def _pr_route(R):
     # to the right person".
     ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     ph = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>'
-    calls = "".join(f'<span class="rt-call" data-i="{i}" data-lane="{c[1]}">{ph}{_e(c[0])}</span>' for i, c in enumerate(R["calls"]))
+    # each call's icon is a Phosphor (bold) icon matching what the call is about (assets/icons/ph); phone if none is set
+    _phi = lambda n: open(f"assets/icons/ph/{n}.svg").read().replace("<svg ", '<svg aria-hidden="true" ', 1)
+    calls = "".join(f'<span class="rt-call" data-i="{i}" data-lane="{c[1]}">{_phi(c[2]) if len(c) > 2 else ph}{_e(c[0])}</span>' for i, c in enumerate(R["calls"]))
     def lane(L):
         rows = "".join(f'<li class="rt-row" data-i="{i}"><span>{_e(c[0])}</span><em>{ok}Booked</em></li>' for i, c in enumerate(R["calls"]) if c[1] == L["key"])
         return (f'<div class="rt-lane" data-lane="{L["key"]}"><div class="rt-lh"><i class="rt-av rt-av-{L["key"]}"><img src="{L["img"]}" alt=""></i>'

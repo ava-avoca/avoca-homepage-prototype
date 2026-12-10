@@ -1165,3 +1165,16 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 .pv-in { padding-bottom: clamp(48px, 6vw, 96px); }
 /* the ROI figure is a big number: Special Gothic Expanded (--font-num). The story stat (.ob-st-stat b) stays in the body font: it often carries words ("400-450 texts -> 70 jobs") */
 .ob-roi-num { font-family: var(--font-num); font-weight: 400; letter-spacing: -.02em; }
+
+/* HITL route band (Dec 10): the incoming call is plain text + icon next to "Incoming call", no pill; each call rolls up into
+   place like the key stats (in from below, out the top, faded at both edges) instead of dropping into a lane */
+.rt-calls { overflow: hidden; -webkit-mask-image: linear-gradient(transparent 0, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 22%, #000 78%, transparent 100%); }
+.rt-call { padding: 0; border-radius: 0; background: none; color: var(--navy); font: 600 18px/1 var(--font-sans); gap: 10px; transform: translate(0, 60%); }
+.rt-call svg { width: 18px; height: 18px; color: var(--blue); }
+.rt-call.rt-on { transform: translate(0, -50%); transition: opacity .45s ease, transform .7s cubic-bezier(.22, 1, .36, 1); }
+.rt-call.rt-go, .rt-call.rt-go[data-lane="ai"], .rt-call.rt-go[data-lane="csr"] { opacity: 0; transform: translate(0, -160%); transition: opacity .4s ease, transform .6s cubic-bezier(.55, 0, .75, .4); }
+@media (max-width: 760px) { .rt-call { font-size: 16px; padding: 0; } .rt-call.rt-go[data-lane="csr"] { transform: translate(0, -160%); } }
+
+/* booking-rate bar (Dec 10): the AI's (majority) share in brand blue, our CSRs' share in orange */
+.rt-sg-ai { background: var(--blue, #0072ce); }
+.rt-sg-csr { background: var(--orange, #f35920); }
