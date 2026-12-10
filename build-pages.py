@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "158"
+V = "159"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -924,11 +924,16 @@ def _climg(e, w, eager=False):
     return f'<div class="cl-thumb"><img src="{_h.escape(u)}" alt="" loading="{"eager" if eager else "lazy"}" decoding="async"></div>'
 PLAY = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>'
 ARR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+def _clrowthumb(e):  # list rows: an update with a Mux video gets a play button; a tap plays it right there in the list with sound (Carey, Dec 10)
+    t = _climg(e, 1200)
+    if not e.get("video"): return t
+    btn = f'<button type="button" class="cl-play" aria-label="Play the video: {_h.escape(e["title"])}">{PLAY}</button>'
+    return t.replace(' aria-hidden="true"', "", 1).replace('<div class="cl-thumb"', f'<div class="cl-thumb" data-video="{_h.escape(e["video"])}"', 1)[:-len("</div>")] + btn + "</div>"
 L0, rest = CL["entries"][0], CL["entries"][1:]
 rows = "\n".join(f"""        <article class="cl-row" data-type="{e["type"].lower()}"{" hidden data-more" if k >= 10 else ""}>
           <div class="cl-row-side"><time datetime="{e["date"]}">{_cldate(e["date"])}</time>{_cltree(e)}</div>
           <div class="cl-row-txt">{_cltags(e)}<h3><a class="cl-go" href="changelog-post.html?slug={_h.escape(e["slug"])}">{_h.escape(e["title"])}</a></h3>{f'<p class="cl-desc">{_h.escape(e["desc"])}</p>' if e.get("desc") else ""}</div>
-          {_climg(e, 1200)}
+          {_clrowthumb(e)}
         </article>""" for k, e in enumerate(rest))
 _types = [t for t in ["Feature", "Improvement", "Fix", "Update"] if any(e["type"] == t for e in CL["entries"])]
 chips = '<button type="button" class="cl-chip" data-f="all" aria-pressed="true">All</button>' + "".join(f'<button type="button" class="cl-chip" data-f="{t.lower()}" aria-pressed="false"><i class="cl-sq" data-type="{t.lower()}"></i>{t}</button>' for t in _types)
@@ -1028,7 +1033,18 @@ cl_page = bhead.replace("{TITLE}", "What's New | Avoca").replace("</head>", '  <
         new IntersectionObserver(([en]) => {{ if (!en.isIntersecting) v.pause(); else if (!still || !v.muted) {{ load(); v.play().catch(() => {{}}); }} }}, {{ threshold: .3 }}).observe(media);
         let loud = false; const sound = () => {{ if (loud) return; loud = true; load(); v.muted = false; v.loop = false; v.controls = true; v.currentTime = 0; v.play().catch(() => {{}}); media.querySelector(".cl-play")?.remove(); media.classList.add("is-sound"); }};
         media.addEventListener("click", sound); document.querySelector(".cl-watch")?.addEventListener("click", sound); }};
-      if (document.readyState === "loading") addEventListener("DOMContentLoaded", vid); else vid(); }})();
+      // the other updates' videos play right in the list too: a tap on the picture (or its play button) swaps in the video, with sound and controls;
+      // it pauses when it leaves the screen (scrolled away, filtered out)
+      const rowVids = () => document.querySelectorAll(".cl-row .cl-thumb[data-video]").forEach((t) => t.addEventListener("click", () => {{
+        if (t.querySelector("video")) return; const v = document.createElement("video"), src = "https://stream.mux.com/" + t.dataset.video + ".m3u8";
+        v.playsInline = true; v.controls = true; v.poster = t.querySelector("img")?.src || "";
+        if (window.Hls?.isSupported()) {{ const h = new Hls({{ capLevelToPlayerSize: true }}); h.loadSource(src); h.attachMedia(v); }} else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src;
+        t.replaceChildren(v); t.classList.add("is-on"); v.play().catch(() => {{}});
+        new IntersectionObserver(([en]) => {{ if (!en.isIntersecting) v.pause(); }}).observe(t); }}));
+      // one sound at a time: a video that starts playing with sound pauses any other that has sound
+      document.addEventListener("play", (ev) => {{ if (ev.target.muted) return; document.querySelectorAll("video").forEach((o) => {{ if (o !== ev.target && !o.muted) o.pause(); }}); }}, true);
+      const go = () => {{ vid(); rowVids(); }};
+      if (document.readyState === "loading") addEventListener("DOMContentLoaded", go); else go(); }})();
   </script>
 """ + btail.replace("</body>", '  <script src="edit.js?v={V}"></script>\n</body>')
 open("changelog.html", "w").write(cl_page.replace("{V}", V))

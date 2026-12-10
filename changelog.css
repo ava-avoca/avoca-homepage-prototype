@@ -227,6 +227,14 @@ button.cl-watch:focus-visible { outline: 2px solid var(--blue); outline-offset: 
 .cl-media .cl-play.cl-sound svg { width: 17px; height: 17px; }
 @media (max-width: 600px) { .cl-media .cl-play.cl-sound { top: 10px; right: 10px; width: 34px; height: 34px; } }
 .cl-media.is-sound { cursor: auto; }
+/* list rows: an update with a video shows a play button on its picture; a tap plays it right there (above the row's link), with controls */
+.cl-row .cl-thumb[data-video] { z-index: 2; cursor: pointer; }
+.cl-row .cl-thumb .cl-play { z-index: 2; left: 16px; bottom: 16px; width: 48px; height: 48px; }
+.cl-row .cl-thumb .cl-play svg { width: 16px; height: 16px; }
+.cl-row .cl-thumb[data-video]:hover .cl-play { background: #fff; }
+.cl-row .cl-thumb.is-on { cursor: auto; }
+.cl-thumb:has(video)::after { display: none; }
+@media (max-width: 600px) { .cl-row .cl-thumb .cl-play { left: 12px; bottom: 12px; width: 44px; height: 44px; } }
 
 /* ---------- post page (changelog-post.html): the blog post layout, plus video, tip and tree bits ---------- */
 .changelog-post .bp-meta dd .cl-tags i { height: 24px; }
