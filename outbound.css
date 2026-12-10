@@ -1132,6 +1132,12 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
    flush to the button with a hairline divider, Lottie arrow, neighbour slides via margin (Esteban, Dec 10) */
 .ob-body .sg-ctas .btn[data-tone="navy"]::after { content: none; }
 .ob-body .sg-ctas:has(.btn[data-tone="navy"]:is(:hover, :focus-visible)) .btn[data-tone="navy"] ~ .btn { transform: none; }
+/* …and the cream case-study button's old separate blue block (static arrow, 8px gap, blue outline + label) is retired the same way:
+   both hero CTAs now share the one BLOCK hover, flush square + Lottie arrow (Dec 10) */
+.ob-body .sg-ctas .btn[data-tone="cream"]::after { content: none; }
+.ob-body .sg-ctas .btn[data-tone="cream"]:is(:hover, :focus-visible) { box-shadow: none; }
+.ob-body .sg-ctas .btn[data-tone="cream"]:is(:hover, :focus-visible) :is(.btn-label, .btn-l) { color: var(--btn-fg); }
+.ob-body .sg-ctas .btn[data-tone="cream"]:is(:hover, :focus-visible) :is(.btn-blk, .btn-blk span) { color: var(--cream); }
 /* voice trait tags, larger */
 .pv-tags { gap: 8px; }
 .pv-tag { gap: 8px; padding: 8px 12px; font-size: .9375rem; }
