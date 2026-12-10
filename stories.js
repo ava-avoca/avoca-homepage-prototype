@@ -68,6 +68,9 @@
       return;
     }
     ytBox.innerHTML = "";
+    // the story's first frame shows straight away (Mux thumbnail at 0 s), so the player is never empty while the stream loads;
+    // the video then simply takes over on its first played frame
+    poster.style.backgroundImage = `url(https://image.mux.com/${pid}/thumbnail.webp?time=0&width=1600)`;
     const k = 1 - front, v = vids[k], src = `https://stream.mux.com/${pid}.m3u8`;
     if (hlsOf[k]) { hlsOf[k].destroy(); hlsOf[k] = null; }
     const attach = () => { if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); hlsOf[k] = h; h.attachMedia(v); h.loadSource(src); } else v.src = src; };
@@ -78,7 +81,6 @@
       if (tok !== loadTok) return;
       const old = front; front = k; video = v;
       v.classList.add("live"); retire(old);
-      poster.style.backgroundImage = s.img ? `url(${A}${s.img}-poster.webp)` : "none";
     }, { once: true });
     v.play().catch(() => {});
   }

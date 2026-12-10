@@ -2524,3 +2524,6 @@ body[data-era="new"] .era-shade { background:
   #features .ft-ltv .lt-track > i.lt-stop.on { background: var(--blue); }
   #features .ft-ltv .lt-lab, #features .ft-ltv .lt-lab.on { background: var(--blue); color: #fff; }
 }
+/* stories player (Dec 10): the first frame is always up (poster), and the video just starts playing over it: no blur or zoom-in */
+.st-player .st-poster { opacity: 1; transition: none; }
+.st-player video { filter: none; transform: none; transition: opacity .25s linear; }
