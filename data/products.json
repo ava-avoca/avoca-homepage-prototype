@@ -818,8 +818,8 @@
         }
       },
       "film": {
-        "label": "Product animation: one finished install mails the neighborhood and books new jobs",
-        "anim": "assets/direct-mail/hero/anim.html"
+        "label": "Direct mail video",
+        "placeholder": true
       },
       "why": {
         "title": "Why it works",
