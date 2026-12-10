@@ -188,6 +188,15 @@
         ],
         "createdAt": "2026-12-10T20:58:20.358Z",
         "reason": "Avoca brand ground: cream is the site's --cream token (tokens.css), shared by every demo module"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "assets/demo/simple-scheduler/index.html"
+        ],
+        "createdAt": "2026-12-10T21:52:00.705Z",
+        "reason": "Avoca brand: cream (--page #eee8dd) is the site's tokenised page ground, shared by every demo module; same exception already recorded for assets/demo/coach"
       }
     ]
   }
