@@ -108,8 +108,8 @@
 
   // trades list: customers home and blog home
   {
-    const TRADES = [["HVAC", "Heating, cooling and air quality"], ["Pest Control", "Recurring service and one-off treatments"], ["Energy & Fuel Delivery", "Heating oil, propane and service plans"], ["Garage Door", "Repairs, installs and new builds"], ["Automotive", "Repairs, maintenance and inspections"], ["Restoration", "Water, fire and mold damage"], ["Home Improvement", "Roofing, windows and remodels"], ["And more", "Plumbing, electrical and moving"]];
-    const trEl = document.getElementById("chTrades"); if (trEl) trEl.innerHTML = TRADES.map(([t, d]) => `<a href="#" class="ch-trade"><b>${t}</b><span>${d}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>`).join("");
+    const TRADES = [["HVAC", "Heating, cooling and air quality"], ["Pest Control", "Recurring service and one-off treatments"], ["Energy & Fuel Delivery", "Heating oil, propane and service plans"], ["Garage Door", "Repairs, installs and new builds"], ["Automotive", "Repairs, maintenance and inspections"], ["Restoration", "Water, fire and mold damage"], ["Home Improvement", "Roofing, windows and remodels"], ["And more", ""]];
+    const trEl = document.getElementById("chTrades"); if (trEl) trEl.innerHTML = TRADES.map(([t, d]) => `<a href="#" class="ch-trade"><b>${t}</b>${d ? `<span>${d}</span>` : ""}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>`).join("");
   }
 
   // ---------------- CMS story ----------------
