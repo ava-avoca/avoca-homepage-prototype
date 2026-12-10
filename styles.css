@@ -2066,9 +2066,9 @@ body[data-era="new"] .ctrl .ct-card { background: rgba(255, 255, 255, .1); borde
 .rs-rule i:first-child { left: -11.5px; } .rs-rule i:last-child { right: -11.5px; }
 @media (max-width: 760px) { .rs h2 { margin-bottom: 40px; } .rs-rule { margin: 0 -16px 40px; } .rs-rule i { display: none; } }
 /* second blueprint divider: between the last stat and Control & Security */
-.rs-rule-end { margin: 160px -69px 0; }
+.rs-rule-end { margin: 64px -69px 0; } /* tighter under the last stat (Dec 10) */
 body[data-era="new"] .rs { padding-bottom: 0; }
-@media (max-width: 760px) { .rs-rule-end { margin: 72px -16px 0; } }
+@media (max-width: 760px) { .rs-rule-end { margin: 40px -16px 0; } }
 /* integration tiles: same 10% white panel as the Control & Security cards */
 body[data-era="new"] .ctrl .tl-tile { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .12); }
 body[data-era="new"] .ctrl .tl-tile:hover { background: #fff; border-color: #fff; }
@@ -2404,20 +2404,28 @@ body[data-era="new"] .era-side p::after { transition: opacity .9s ease; }
 .rs-row:has(.rs-ab) { grid-template-columns: minmax(0, 1fr) auto auto; }
 .rs-row:has(.rs-ab) b { order: 3; }
 .rs-ab { order: 2; align-self: end; display: flex; flex-direction: column; gap: 10px; width: auto; padding-bottom: .6em; color: #fff; }
-.rs-ab-plot svg { display: block; width: 176px; max-width: 100%; height: auto; overflow: visible; } /* lanes only: the customer grid is gone (Dec 10) */
-.rs-ab-lane, .rs-ab-out { fill: none; stroke: rgba(255, 255, 255, .45); stroke-width: 1.5; stroke-linejoin: round; }
-.rs-ab-l { font: 600 11px/1 var(--font-sans); fill: rgba(255, 255, 255, .7); }
-.rs-ab-end { fill: rgba(255, 255, 255, .25); }
-.rs-ab-calls { fill: #fff; opacity: 0; }
-.rs-ab-out { stroke-dasharray: 48; stroke-dashoffset: 48; }
 .rs-ab .rs-sp-cap { white-space: nowrap; }
-/* winners, simplified (Dec 10): no moving calls or grid; B wins and rolls out, done inside 1s */
-.rs-ab-calls { display: none; }
-.rs-row.go .rs-ab-b { stroke: #fff; stroke-width: 2; transition: stroke .3s ease .15s, stroke-width .3s ease .15s; }
-.rs-row.go .rs-ab-a { stroke: rgba(255, 255, 255, .2); transition: stroke .3s ease .15s; }
-.rs-row.go .rs-ab-eb { fill: #fff; transition: fill .2s ease .35s; }
-.rs-row.go .rs-ab-out { stroke: #fff; stroke-dashoffset: 0; transition: stroke-dashoffset .3s cubic-bezier(.55, 0, .25, 1) .4s, stroke .2s ease .4s; }
-.rs-row.go .rs-ab .rs-sp-cap { transition-delay: .5s; }
+/* winners (Dec 10): two variant cards; B fills in solid while A stays faint, then grows and moves in front of A as the winner.
+   Done by ~1.4s. */
+.rs-ab-plot { position: relative; width: 176px; height: 76px; }
+.rs-ab-card { position: absolute; top: 8px; width: 84px; height: 60px; box-sizing: border-box; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px;
+  border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .06); color: #fff; }
+.rs-ab-ca { left: 0; z-index: 1; }
+.rs-ab-cb { left: 92px; z-index: 2; transform-origin: center; }
+.rs-ab-card .rs-ab-k { font: 600 11px/1 var(--font-sans); letter-spacing: .02em; }
+.rs-ab-card i { display: block; height: 4px; background: currentColor; opacity: .35; }
+.rs-ab-card i + i { width: 60%; }
+/* winner badge: Phosphor medal (fill) on B's corner, pops in once B is in front */
+.rs-ab-card em { position: absolute; right: 0; top: 0; translate: 40% -40%; display: grid; place-items: center; width: 20px; height: 20px;
+  background: var(--blue); color: #fff; scale: 0; }
+.rs-ab-card em svg { width: 12px; height: 12px; }
+.rs-ab-cb { transition: background-color .2s ease, color .2s ease, translate .2s ease, scale .2s ease; }
+.rs-row.go .rs-ab-ca { opacity: .55; transition: opacity .5s ease .1s; }
+.rs-row.go .rs-ab-cb { background-color: #fff; border-color: #fff; color: var(--navy);
+  translate: -46px 0; scale: 1.14;
+  transition: background-color .5s ease .1s, color .5s ease .1s, border-color .5s ease .1s, translate .5s cubic-bezier(.16, 1, .3, 1) .6s, scale .5s cubic-bezier(.16, 1, .3, 1) .6s; }
+.rs-row.go .rs-ab-cb em { scale: 1; transition: scale .35s cubic-bezier(.34, 1.56, .64, 1) 1s; }
+.rs-row.go .rs-ab .rs-sp-cap { transition-delay: .9s; }
 /* a rule sections each animation off from its number (same hairline as the rows, drawn top-down as the section comes in) */
 @media (min-width: 901px) {
   .rs-spark, .rs-ab { position: relative; align-self: stretch; justify-content: flex-end; }
@@ -2427,7 +2435,7 @@ body[data-era="new"] .era-side p::after { transition: opacity .9s ease; }
   .rs-row:has(.rs-spark) b, .rs-row:has(.rs-ab) b { min-width: 2.1em; justify-content: flex-end; } /* same figure width: the two dividers line up */
 }
 @media (max-width: 900px) { .rs-row:has(.rs-ab) { grid-template-columns: 1fr; } .rs-row:has(.rs-ab) b { order: 0; } .rs-ab { order: 1; width: min(300px, 100%); } }
-@media (prefers-reduced-motion: reduce) { .rs-ab *, .rs-ab-grid rect { transition: none !important; } .rs-ab-calls { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rs-ab * { transition: none !important; } }
 
 /* Journey: the step's tags are chips inside the scene, not boxes under the copy (Carey, Dec 10: "all these boxes removed and
    maybe incorporated a little bit more into the animation"). features.js copies each step's .ft-tags into .ft-fx and shows the
