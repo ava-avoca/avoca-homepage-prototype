@@ -57,6 +57,9 @@ body.cms { --cream-2: #f6f0e5; /* cards/inputs: a lighter tint of the page cream
 .ch-trade b { font-weight: 500; font-size: 18px; } .ch-trade span { grid-column: 1; font-size: 14px; color: color-mix(in srgb, var(--navy) 60%, transparent); }
 .ch-trade svg { grid-row: 1 / 3; grid-column: 2; width: 12px; height: 12px; align-self: center; transition: transform .25s; }
 .ch-trade:hover svg { transform: translate(2px, -2px); }
+.ch-trade { align-content: start; }
+@media (max-width: 900px) { .ch-trades { padding: 72px 0; } .ch-trades-in { grid-template-columns: 1fr; gap: 32px; } }
+@media (max-width: 600px) { .ch-trade-list { grid-template-columns: 1fr; } .ch-trade:nth-child(n) { padding: 18px 4px; border-right: 0; } }
 
 /* ---------- story ---------- */
 .cs-top { padding: 110px 0 120px; }
