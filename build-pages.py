@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "171"
+V = "172"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -1452,20 +1452,94 @@ def _sgflow(F):
 _SG_STRIP = [((-6, 3, 22, 26), (-18, 2, 58, 44), 1), ((19, 0, 16, 20), None, 0), ((38, 9, 26, 30), (46, 12, 62, 46), 1),
              ((67, 1, 15, 19), None, 0), ((85, 7, 22, 28), (54, 66, 52, 40), 1), ((8, 33, 18, 22), (4, 58, 44, 34), 0),
              ((69, 27, 14, 18), None, 1)]
-def _sgdeck(P):
-    # Carey's Commercial Deck (the enterprise pitch with the five-stage journey made for Jack's prospect), playable right on the page
-    # (Carey, Slack 2026-12-10). decks/enterprise/index.html is a public copy: no speaker notes, internal slides emptied.
-    D = P.get("deck")
-    if not D:
-        return ""
-    return f"""    <section class="sg-deck" aria-labelledby="sgDeck">
-      <div class="cr-wrap">
-        <div class="sg-deck-head"><h2 class="sg-h2" id="sgDeck">{_e(D["title"])}</h2><a class="sg-xlink" href="{D["src"]}" target="_blank" rel="noopener">{_e(D["full"])} {_ARR}</a></div>
-        <div class="sg-deck-frame"><iframe src="{D["src"]}" title="{_e(D["frame_title"])}" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
+# Enterprise narrative (Carey, Slack 2026-12-10: "not the deck just use that narrative"): the Commercial Deck's story as page
+# sections, in its order: customer-obsessed CEOs -> your customer at the center + one platform around the five-stage journey made
+# for Jack's prospect -> lifetime revenue -> every touchpoint (scenario -> workflow, A/B) -> one AI layer for the team -> partner.
+# segments.json `narrative`; when present it replaces the pillars, problem and numbers sections. Styles: .nr-* in segments.css.
+_NR_IC = {
+    "search": '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/>',
+    "phone": '<path d="M6 4h3l1.6 4.2-2 1.3a10 10 0 0 0 5.9 5.9l1.3-2L20 15v3a2 2 0 0 1-2 2A15 15 0 0 1 4 6a2 2 0 0 1 2-2z"/>',
+    "cal": '<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+    "tool": '<path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.6 2.6-2.8-.6-.6-2.8z"/>',
+    "loop": '<path d="M17 3l3 3-3 3M4 12v-2a4 4 0 0 1 4-4h12M7 21l-3-3 3-3M20 12v2a4 4 0 0 1-4 4H4"/>',
+}
+
+
+def _nrh(N, hid):
+    out = []
+    for i, line in enumerate(N["h"]):
+        t = _e(line); hi = _e(N.get("hi", ""))
+        if hi and hi in t:
+            t = t.replace(hi, f'<span class="nr-hi">{hi}</span>', 1)
+        out.append(f'<span{" class=nr-mute" if i == N.get("mute") else ""}>{t}</span>')
+    return f'<h2 class="nr-h2" id="{hid}">{" ".join(out)}</h2>'
+
+
+def _nrhi(text, hi):
+    t = _e(text); h = _e(hi or "")
+    return t.replace(h, f'<span class="nr-hi">{h}</span>', 1) if h and h in t else t
+
+
+def _sgnarr(P):
+    N = P["narrative"]
+    O, J, L, T, M, R = N["obsessed"], N["journey"], N["ltv"], N["touch"], N["team"], N["partner"]
+    quotes = "".join(f'<li><img class="nr-press" src="{q["img"]}" alt="{_e(q["alt"])}" loading="lazy" decoding="async"><blockquote><p>{_e(q["pre"])}<span class="nr-u">{_e(q["hi"])}</span>{_e(q["post"])}</p><footer>{_e(q["by"])}</footer></blockquote></li>' for q in O["quotes"])
+    def chip(p):
+        cls = ' class="is-soon"' if p.get("soon") else ""
+        inner = f'<a href="{p["href"]}">{_e(p["name"])}</a>' if p.get("href") else f'<span>{_e(p["name"])}</span>'
+        return f'<li{cls}>{inner}</li>'
+    stages = "".join(f'<li class="nr-st"><span class="nr-st-n">{k + 1:02d}</span><span class="nr-st-ic" aria-hidden="true"><svg viewBox="0 0 24 24">{_NR_IC[s["icon"]]}</svg></span><h3>{_e(s["name"])}</h3><p>{_e(s["sub"])}</p><ul class="nr-chips" role="list">{"".join(chip(p) for p in s["products"])}</ul></li>' for k, s in enumerate(J["stages"]))
+    facts = "".join(f'<li>{_e(x)}</li>' for x in L["facts"])
+    rev = "".join(f'<li><span>{_e(r["k"])}</span><b>{_e(r["v"])}</b></li>' for r in L["rev"])
+    texts = "".join(f'<li><span class="nr-yr">{_e(t["year"])}</span><p class="nr-bub">{_nrhi(t["msg"], t.get("hi"))}</p><span class="nr-booked"><i aria-hidden="true">&#10003;</i>Booked · {_e(t["tag"])} <b>{_e(t["amt"])}</b></span></li>' for t in L["texts"])
+    stats = "".join(f'<li><b>{_e(s["big"])}</b><span>{_e(s["label"])}</span></li>' for s in T["stats"])
+    rows = "".join(f'<li><span class="nr-sc">{_e(a)}</span><span class="nr-wf"><span>{_e(b)}</span><i class="nr-ab" aria-hidden="true"><b{" class=is-win" if w == "A" else ""}>A</b><b{" class=is-win" if w == "B" else ""}>B</b></i></span></li>' for a, b, w in T["rows"])
+    labels = "".join(f'<span>{_e(x)}</span>' for x in T["labels"])
+    def card(c):
+        tm = f'<em>{_e(c["time"])}</em>' if c.get("time") else ""
+        return f'<li><div class="nr-ui"><p class="nr-ui-top"><i class="nr-dot" aria-hidden="true"></i>{_e(c["tag"])}{tm}</p><p class="nr-ui-h">{_e(c["line"])}</p><p class="nr-ui-sub">{_e(c["sub"])}</p><span class="nr-ui-chip">{_e(c["chip"])}</span></div><div class="nr-card-foot"><h3>{_e(c["who"])}</h3><p>{_e(c["what"])}</p><span>{_e(c["product"])}</span></div></li>'
+    cards = "".join(card(c) for c in M["cards"])
+    def cell(c):
+        logos = "".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy"></li>' for l in c.get("logos", []))
+        return f'<div class="nr-pt-cell"><p class="nr-k">{_e(c["k"])}</p><div class="nr-pt-row"><b class="nr-big">{_e(c["big"])}</b>{f"<ul class=nr-inv role=list>{logos}</ul>" if logos else ""}</div><p>{_e(c["t"])}</p></div>'
+    return f"""    <section class="nr-sec nr-quotes" aria-labelledby="nrQ">
+      <div class="cr-wrap">{_nrh(O, "nrQ")}<ul class="nr-qlist" role="list">{quotes}</ul></div>
+    </section>
+    <section class="nr-sec nr-journey" aria-labelledby="nrJ">
+      <div class="cr-wrap">{_nrh(J, "nrJ")}
+        <ol class="nr-stages" role="list">{stages}</ol>
+        <div class="nr-layer"><b>{_e(J["layer"]["name"])}</b><span>{_e(J["layer"]["text"])}</span></div>
+        <p class="nr-soon-key"><i aria-hidden="true"></i>{_e(J["soon"])}</p>
       </div>
     </section>
+    <section class="nr-sec nr-ltv" aria-labelledby="nrL">
+      <div class="cr-wrap">{_nrh(L, "nrL")}
+        <div class="nr-ltv-grid">
+          <div class="nr-cust"><p class="nr-cust-h">{_e(L["customer"])}</p><ul class="nr-facts">{facts}</ul><p class="nr-rev-k">{_e(L["rev_label"])}</p><ol class="nr-rev">{rev}</ol></div>
+          <ol class="nr-texts" role="list">{texts}</ol>
+        </div>
+      </div>
+    </section>
+    <section class="nr-sec nr-touch" aria-labelledby="nrT">
+      <div class="cr-wrap">
+        <div class="nr-touch-head">{_nrh(T, "nrT")}<ul class="nr-stats" role="list">{stats}</ul></div>
+        <div class="nr-flow">
+          <div class="nr-flow-main"><p class="nr-flow-labels" aria-hidden="true">{labels}</p><ol class="nr-rows" role="list">{rows}</ol></div>
+          <div class="nr-goal"><span>{_e(T["goal_k"])}</span><b>{_e(T["goal"])}</b></div>
+        </div>
+        <div class="nr-vs"><div class="nr-vs-them"><h3>{_e(T["them"]["h"])}</h3><p>{_e(T["them"]["t"])}</p></div><div class="nr-vs-us"><h3>{_e(T["us"]["h"])}</h3><p>{_e(T["us"]["t"])}</p></div></div>
+      </div>
+    </section>
+    <section class="nr-sec nr-team" aria-labelledby="nrM">
+      <div class="cr-wrap">{_nrh(M, "nrM")}
+        <ul class="nr-cards" role="list">{cards}</ul>
+        <div class="nr-bar"><b>Avoca</b><span>{_e(M["bar"])}</span></div>
+      </div>
+    </section>
+    <section class="nr-sec nr-partner" aria-labelledby="nrP">
+      <div class="cr-wrap">{_nrh(R, "nrP")}<div class="nr-pt">{"".join(cell(c) for c in R["cells"])}</div></div>
+    </section>
 """
-
 
 def _sgbtn(label, href, tone="navy"):
     return f'<a class="btn" data-variant="shift" data-tone="{tone}" href="{href}"><span class="btn-label">{_e(label)}</span></a>'
@@ -1612,13 +1686,13 @@ for P in _sg:
         <ul class="sg-bento" data-n="{min(len(H["logos"]), 8)}">{logos}</ul>
       </div>
     </section>
-{_sgdeck(P)}{pil_html}{f"""    <section class="sg-flow" aria-labelledby="sgFlow">
+{_sgnarr(P) if P.get("narrative") else pil_html}{f"""    <section class="sg-flow" aria-labelledby="sgFlow">
       <ul class="sg-flow-dots" role="list" aria-label="Problems Avoca solves">{_sgflow(P["flow"])}</ul>
       <hr class="sg-flow-line"><p class="sg-flow-cap is-p" aria-hidden="true">Before</p><p class="sg-flow-cap is-s" aria-hidden="true">With Avoca</p>
       <div class="sg-flow-head"><h2 id="sgFlow">{_e(P["flow"]["title"])}</h2>{f'<p>{_e(P["flow"]["sub"])}</p>' if P["flow"].get("sub") else ""}</div>
     </section>
 {_sgfeat(P)}
-""" if P.get("flow") else ""}{"" if P.get("flow") else f"""    <section class="sg-sec sg-problem" aria-labelledby="sgProb">
+""" if P.get("flow") else ""}{"" if P.get("flow") or P.get("narrative") else f"""    <section class="sg-sec sg-problem" aria-labelledby="sgProb">
       <div class="cr-wrap">
         <h2 class="sg-h2" id="sgProb">{_e(P["problem"]["title"])}</h2>
         <ol class="sg-cols">{prob}</ol>
@@ -1627,7 +1701,7 @@ for P in _sg:
 """}{f"""    <section class="sg-sec sg-nums" aria-label="Results">
       <div class="cr-wrap"><ul class="sg-num-list">{nums}</ul></div>
     </section>
-""" if nums else ""}    <section class="cr-team sg-story{" has-band" if S.get("band") else ""}" aria-labelledby="sgStory">
+""" if nums and not P.get("narrative") else ""}    <section class="cr-team sg-story{" has-band" if S.get("band") else ""}" aria-labelledby="sgStory">
       <div class="sg-st-bgs" aria-hidden="true">{bgs}</div>
 {f"""      <video class="cr-team-vid sg-st-vid" id="crTeamVid" data-mux="{S["video"]}" muted loop playsinline preload="none" poster="{S["slides"][0]["img"] or ""}" aria-hidden="true"></video>
       <button class="cr-vid-btn sg-vid-btn" type="button" aria-label="Pause video" data-state="playing"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
