@@ -10,7 +10,7 @@ html:has(.cr-body) { scroll-behavior: smooth; }
 .cr-hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 150px; z-index: 1; pointer-events: none;
   background: linear-gradient(to bottom, var(--cream-2, #f8f6f2), transparent); }
 .cr-hero-in { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; column-gap: var(--pad);
-  min-height: calc(100svh - 112px); padding: 40px var(--nav-r, var(--pad)) 70px var(--nav-l, 40px); }
+  min-height: calc(100svh - 72px - var(--bk-h, 0px)); padding: 40px var(--nav-r, var(--pad)) 70px var(--nav-l, 40px); }
 .cr-cluster { position: absolute; top: 50%; left: 0; width: 100%; aspect-ratio: 1440 / 820; transform: translateY(-50%); }
 .cr-title { position: relative; z-index: 2; margin: 0; align-self: end; font-family: var(--display); font-weight: 400; text-transform: uppercase;
   font-size: 6.4vw; line-height: .86; letter-spacing: -.005em; white-space: nowrap; color: var(--ink); }
@@ -43,6 +43,17 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-logos li { display: grid; place-items: center; height: 136px; background: var(--cream-2, #f8f6f2); }
 .cr-logos img { max-width: 60%; max-height: 40px; filter: grayscale(1) brightness(.35); mix-blend-mode: multiply; }
 .cr-logos img[alt="Kleiner Perkins"] { max-height: 80px; max-width: 70%; } /* source has wide padding */
+/* careers: the backers as one straight line of logos right under the hero. Hero + line fill the first screen, so the
+   team film starts below the fold (Carey, Dec 10): the hero's min-height is the screen less the 72px nav and --bk-h. */
+.cr-page { --bk-h: 120px; }
+.cr-bkline { display: flex; align-items: center; gap: 4vw; height: var(--bk-h); padding: 0 var(--nav-r, var(--pad)) 0 var(--nav-l, var(--pad));
+  border-top: 1px solid rgba(13, 32, 79, .12); }
+.cr-bkline-label { flex: none; margin: 0; font: 500 1rem/1.2 var(--sans); color: #5b6478; white-space: nowrap; }
+.cr-bkline-logos { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 2.4vw; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.cr-bkline-logos li { display: flex; align-items: center; justify-content: center; min-width: 0; }
+.cr-bkline-logos img { display: block; width: auto; max-width: 100%; max-height: 30px; filter: grayscale(1) brightness(.35); mix-blend-mode: multiply; }
+.cr-bkline-logos img[alt="Kleiner Perkins"] { max-height: 60px; } /* source has wide padding */
+.cr-bkline-logos img[alt="Meritech"] { max-height: 22px; } /* wide, heavy wordmark */
 
 /* ---------- 01 / 02: full-screen panels that stack (each sticks; the next slides up over it) ---------- */
 .cr-num { margin: 0 0 16px; font: 600 1rem/1 var(--sans); color: var(--blue); }
@@ -213,6 +224,11 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-backers-in { grid-template-columns: 1fr; row-gap: 32px; }
   .cr-logos { grid-template-columns: repeat(2, 1fr); }
   .cr-logos li { height: 104px; }
+  .cr-bkline { flex-direction: column; align-items: stretch; gap: 18px; height: auto; padding: 28px var(--pad) 32px; }
+  .cr-bkline-label { font-size: .9375rem; }
+  .cr-bkline-logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 18px; }
+  .cr-bkline-logos img { max-height: 22px; }
+  .cr-bkline-logos img[alt="Kleiner Perkins"] { max-height: 44px; }
   .cr-panel, .cr-stack .cr-panel { position: relative; grid-template-columns: 1fr; height: auto; min-height: 0; }
   .cr-panel-img { aspect-ratio: 4 / 3; }
   .cr-flip .cr-panel-img { order: 0; }

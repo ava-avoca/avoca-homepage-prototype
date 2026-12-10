@@ -1868,7 +1868,7 @@ body[data-era="new"] .ft-replay { display: none; }
   background: var(--cream); color: var(--navy); padding: 120px 0 140px; overflow: hidden; border-bottom: 1px solid var(--rule); }
 .ic-head { text-align: center; padding: 0 24px; }
 .ic-head h2 { margin: 0 0 32px; font-size: clamp(40px, 3.6vw, 60px); line-height: 1.05; font-weight: 500; letter-spacing: -.03em; }
-.ic-head p { margin: 0 auto; max-width: 560px; font-size: 19px; line-height: 1.5; }
+.ic-head p { margin: 0 auto; max-width: 640px; font-size: 19px; line-height: 1.5; }
 .ic-ctrl { position: relative; display: flex; align-items: center; justify-content: center; height: 40px; margin: 64px 24px 56px; }
 .ic-arrow { all: unset; position: absolute; top: 50%; translate: 0 -50%; width: 36px; height: 36px; display: grid; place-items: center; cursor: pointer;
   background: color-mix(in srgb, var(--navy) 7%, transparent); color: var(--navy); transition: background-color .2s ease, color .2s ease; }

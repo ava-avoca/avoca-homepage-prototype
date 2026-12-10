@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "164"
+V = "165"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -1139,7 +1139,7 @@ open("changelog-post.html", "w").write(clp.replace("{V}", V))
 print("built changelog-post.html")
 
 # ---------------- Careers (about page): parkerici.org's home page, section by section, with the live careers copy.
-# hero -> backers -> who/how panels -> values -> team film with a quote -> journey (300 squares) -> benefits -> open roles
+# hero -> backers (one line of logos) -> team film with a quote -> values -> journey (300 squares) -> benefits -> open roles
 # (Ashby, via python3 fetch-careers.py). Copy + photos: data/careers.json.
 import json as _json, html as _html
 _cr = _json.load(open("data/careers.json"))
@@ -1171,11 +1171,11 @@ def _panel(sec, flip=False):
       </section>
 """
 _bk = _cr["backers"]
-_backers = f"""    <section class="cr-backers" aria-labelledby="crBackers">
-      <div class="cr-backers-in">
-        <div class="cr-backers-head"><h2 id="crBackers">{_e(_bk["title"])}</h2><p>{_e(_bk["body"])}</p></div>
-        <ul class="cr-logos">{"".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy"></li>' for l in _bk["logos"])}</ul>
-      </div>
+# backers: one straight line of logos right under the hero, so the hero + logos fill the first screen and the team film
+# starts below the fold (Carey, Dec 10: "shouldnt be able to see the video here maybe we put the backed by logos here")
+_backers = f"""    <section class="cr-bkline" aria-label="{_e(_bk["label"])}">
+      <p class="cr-bkline-label">{_e(_bk["label"])}</p>
+      <ul class="cr-bkline-logos">{"".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="eager" decoding="async"></li>' for l in _bk["logos"])}</ul>
     </section>
 """
 # values: tall coloured rows (as on the reference's focus areas). Hover, focus or tap a row and the column beside it
@@ -1213,7 +1213,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
         <div class="cr-lede"><p>{_e(_hv["lede"])}</p>{_btn(_hv["cta"], "#open-roles")}</div>
       </div>
     </section>
-    <section class="cr-team cr-takeover" aria-label="A word from the team">
+{_backers}    <section class="cr-team cr-takeover" aria-label="A word from the team">
       <video class="cr-team-vid" id="crTeamVid" data-mux="{_tm["video"]}" muted loop playsinline preload="none" poster="https://image.mux.com/{_tm["video"]}/thumbnail.webp?width=1920&amp;time=1" aria-hidden="true"></video>
       <div class="cr-team-quote" id="crQuotes" role="region" aria-roledescription="carousel" aria-label="Team quotes">
         <div class="cr-q-stack">{"".join(f'<figure class="cr-q{" is-on" if i == 0 else ""}" id="crQ{i}" role="tabpanel"{"" if i == 0 else " aria-hidden=\"true\""}><blockquote>{_e(q["text"])}</blockquote><figcaption><b>{_e(q["name"])}</b> {_e(q["role"])}</figcaption></figure>' for i, q in enumerate(_tm["quotes"]))}</div>
@@ -1221,7 +1221,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
       </div>
       <button class="cr-vid-btn" type="button" aria-label="Pause video" data-state="playing"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
     </section>
-{_backers}    <section class="cr-values" aria-labelledby="crValuesTitle">
+    <section class="cr-values" aria-labelledby="crValuesTitle">
       <ul class="cr-vrows" role="list">{_vrows}</ul>
       <div class="cr-vside">
         <h2 id="crValuesTitle">{_e(_vv["heading"])}</h2>
