@@ -225,6 +225,10 @@ body { font-weight:500; }
 #txw { margin-top:0; }
 .hand { padding:20px 20px 18px; }
 .booked { margin-top:6px; }
+/* flat: the handoff and the booked result sit on the card on hairline rules, not in boxes of their own */
+.hand { background:none; box-shadow:none; border-radius:0; border-top:1px solid #dde0e6; border-bottom:1px solid #dde0e6; padding:20px 0 18px; }
+.booked { background:none; box-shadow:none; border-radius:0; border-top:1px solid #dde0e6; margin-top:12px; }
+.bkh { padding:16px 0 0; }
 .bk1 span { font-weight:500; color:var(--mute); }
 .bar { width:86px; } .days span { width:86px; font-size:15px; }
 .bar:nth-child(1) i { background:#7fbcf0; } .bar:nth-child(2) i { background:#3f97df; } .bar:nth-child(3) i { background:#0072ce; } .bar:nth-child(4) i { background:#0b4a9e; } .bar:nth-child(5) i { background:#0d204f; }
