@@ -43,11 +43,17 @@
   }
   // card previews: one consistent length (~110 characters, cut on a word)
   const preview = (t, n = 110) => { t = String(t).replace(/\s+/g, " ").trim(); if (t.length <= n) return t; return t.slice(0, n).replace(/[\s,;:.–-]+\S*$/, "") + "…"; };
+  // a company with more than one story gets a short tag on its card title so the cards tell apart: the part of its
+  // Sanity title after "|", or a shorter name here when that part is long (Carey, Dec 10)
+  const TAG = { "brody-pennell-customer-service-legacy": "Customer Service" };
+  const cardName = (c) => { const t = ALL.filter((x) => x.name === c.name).length > 1
+    && (TAG[c.slug] || (c.title || "").split("|").slice(1).join("|").trim() || pname(c.products[0] || ""));
+    return esc(c.name) + (t ? ` · <span class="ch-card-prod">${esc(t)}</span>` : ""); };
   const card = (c) => `<a class="ch-card" href="${url(c)}">
       <span class="ch-card-img"><img loading="lazy" src="${img(c.thumb, 720)}" alt=""></span>
       <span class="ch-card-tags">${c.products.slice(0, 3).map((p) => `<i>${esc(pname(p))}</i>`).join("")}${c.industry ? `<i>${esc(c.industry)}</i>` : ""}</span>
       <span class="ch-card-meta">${(() => { const f = COMPANY[c.name]; return f ? [[I_TRADE, f[1]], [I_BLD, f[0]], [I_PIN, f[2]]].map(([i, t]) => `<i>${i}${esc(t)}</i>`).join("") : c.industry ? `<i>${I_TRADE}${esc(c.industry)}</i>` : ""; })()}</span>
-      <b class="ch-card-name">${esc(c.name)}</b>
+      <b class="ch-card-name">${cardName(c)}</b>
       <span class="ch-card-sum">${esc(preview(c.roiSummary || c.excerpt || ""))}</span>
     </a>`;
 

@@ -558,6 +558,10 @@ html.vx-lock { overflow: hidden; }
 .ch-list-dark .ch-filters button:hover { border-color: color-mix(in srgb, var(--cream) 35%, transparent); color: var(--cream); }
 .ch-list-dark .ch-filters button[aria-selected="true"] { background: var(--cream); color: var(--navy); border-color: var(--cream); }
 .ch-list-dark .ch-grid { gap: 32px; }
+@media (max-width: 900px) { .ch-list-dark .ch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .ch-list-dark .ch-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .ch-list-dark > .cms-wrap { width: calc(100% - 40px); } }
+.ch-card-prod { white-space: nowrap; }
 .ch-list-dark .ch-card { gap: 0; color: var(--cream); }
 .ch-list-dark .ch-card-img { aspect-ratio: 379 / 262; background: color-mix(in srgb, var(--cream) 6%, transparent); }
 .ch-list-dark .ch-card-tags, .ch-list-dark .ch-card-sum { display: none; }
