@@ -832,7 +832,7 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
 /* ---- Simple Scheduler: "Book straight from Google", a small navy banner under the feature list (_pr_gband). Copy on the
    left, a Google Local Services ad on the right in Google's own type and colors; the Book online button is tapped and a
    "You're booked" card pops up, on an 8 s loop. Per Carey, Dec 9. */
-.ob-plays:has(+ .pr-gb) { padding-bottom: clamp(48px, 5vw, 80px); }
+.ob-plays:has(+ .pr-gb) { padding-bottom: clamp(120px, 12vw, 192px); } /* same roomy gap as under Why it works */
 .pr-gb { padding: 0 var(--edge-r) 0 var(--edge-l); }
 .pr-gb-in { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(32px, 4vw, 64px); align-items: center;
   padding: clamp(36px, 3.6vw, 52px) clamp(28px, 3.6vw, 56px); background: var(--navy); color: #fff; overflow: hidden; }
