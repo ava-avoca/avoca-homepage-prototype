@@ -5,14 +5,14 @@
       "slug": "inbound",
       "live": "https://www.avoca.ai/inbound",
       "seo_title": "AI CSR",
-      "meta": "The most humanlike AI CSR. Avoca answers every call 24/7 and books the job in your CRM.",
+      "meta": "The most experienced AI CSR in the trades. Avoca picks up day or night and books the job in your CRM.",
       "hero": {
         "eyebrow": "AI CSR",
         "title": [
-          "Every call answered.",
-          "Every job booked."
+          "The most experienced",
+          "AI CSR in the trades."
         ],
-        "sub": "The most humanlike AI CSR, answering and booking 24/7.",
+        "sub": "Answer and book straight into your CRM, day or night.",
         "cta": {
           "label": "Book a Demo",
           "href": "#talk"
@@ -26,133 +26,100 @@
         "label": "Product animation: a 2 AM call answered and booked",
         "anim": "assets/inbound/hero/anim.html"
       },
+      "voices": {
+        "label": "Hear our AI CSR voices",
+        "items": [
+          {
+            "key": "erin",
+            "name": "Erin",
+            "problem": "Burst pipe at 2 AM",
+            "note": "Calms the caller and pages the on-call plumber.",
+            "src": "assets/inbound/voices/erin.mp3",
+            "colors": [
+              "#0b8fcc",
+              "#5b7fa6",
+              "#dbe9f5"
+            ],
+            "line": "Thanks for calling Summit Plumbing. My name is Erin. How can I help?"
+          },
+          {
+            "key": "alex",
+            "name": "Alex",
+            "problem": "The tech never showed",
+            "note": "Owns the miss and rebooks the same day.",
+            "src": "assets/inbound/voices/alex.mp3",
+            "colors": [
+              "#0d204f",
+              "#3b4fd8",
+              "#9fb3ff"
+            ],
+            "line": "Thanks for calling Summit Heating and Air, this is Alex. How can I help?"
+          },
+          {
+            "key": "tucker",
+            "name": "Tucker",
+            "problem": "A member calls in",
+            "note": "Knows Dana by name and books her tune-up.",
+            "src": "assets/inbound/voices/tucker.mp3",
+            "colors": [
+              "#f35920",
+              "#f59e0b",
+              "#ffe1b8"
+            ],
+            "line": "Hi Dana! This is Tucker at Summit Heating and Air. Are you calling about your fall tune-up?"
+          }
+        ]
+      },
       "why": {
         "title": "Why it works",
         "items": [
           {
-            "title": "Picks up on the first ring",
-            "text": "No hold music. No voicemail."
+            "title": "Works the way your team works",
+            "text": "Your call rules, on-call techs and handoffs."
           },
           {
-            "title": "Talks like your best CSR",
-            "text": "A natural voice, trained on how you book."
+            "title": "Sounds like your brand",
+            "text": "Your name, your greeting, your tone."
           },
           {
-            "title": "Books it in your CRM",
+            "title": "Books into your CRM",
             "text": "Reads live capacity. Never overbooks."
           }
         ]
       },
       "features": {
-        "title": "Every call answered, every job booked",
-        "sub": "Avoca picks up day or night, books the job and hands off with the full story.",
-        "demo": "inbound",
-        "items": [
-          {
-            "title": "A 2 AM emergency reaches your tech",
-            "text": "Avoca recognises the emergency and alerts your on-call tech with the details, right away.",
-            "dur": 19.3,
-            "steps": [
-              [
-                "PhoneIncoming",
-                "Answered",
-                0.3
-              ],
-              [
-                "Warning",
-                "Emergency",
-                8.3
-              ],
-              [
-                "Wrench",
-                "On-call tech",
-                10
-              ]
+        "title": "Built for the hard calls",
+        "sub": "Anyone can spin up an AI CSR nowadays.\nBut will yours book the job?",
+        "vs": {
+          "ask": "Dana asks",
+          "them": "Average AI CSR",
+          "us": "Avoca",
+          "rows": [
+            [
+              "My AC's blowing warm air.",
+              "Can I get your name and address?",
+              false,
+              "Hi Dana, let's get your AC looked at."
             ],
-            "audio": {
-              "src": "assets/demo/inbound/audio/call1.mp3",
-              "off": 0
-            }
-          },
-          {
-            "title": "The repair, booked on the first call",
-            "text": "Callers say what’s wrong in their own words. Avoca takes the address and books a window.",
-            "dur": 20.5,
-            "steps": [
-              [
-                "PhoneIncoming",
-                "Answered",
-                0.3
-              ],
-              [
-                "ClipboardText",
-                "Issue + address",
-                11.2
-              ],
-              [
-                "CalendarCheck",
-                "Booked",
-                17.4
-              ]
+            [
+              "Is that covered by my plan?",
+              "I can't see your plan.",
+              false,
+              "Yes, your Comfort Club covers it."
             ],
-            "audio": {
-              "src": "assets/demo/inbound/audio/call2.mp3",
-              "off": 0
-            }
-          },
-          {
-            "title": "Members greeted by name",
-            "text": "Avoca finds the caller in your CRM before hello, membership and address included.",
-            "dur": 22.6,
-            "steps": [
-              [
-                "IdentificationCard",
-                "Caller ID",
-                0.2
-              ],
-              [
-                "Star",
-                "Member found",
-                0.95
-              ],
-              [
-                "CalendarCheck",
-                "Booked",
-                18.7
-              ]
-            ],
-            "audio": {
-              "src": "assets/demo/inbound/audio/call3.mp3",
-              "off": 1.4
-            }
-          },
-          {
-            "title": "A handoff with the full story",
-            "text": "When a caller wants a person, your CSR sees who, what and the equipment first.",
-            "dur": 21.1,
-            "steps": [
-              [
-                "PhoneIncoming",
-                "Answered",
-                0.3
-              ],
-              [
-                "User",
-                "Needs a person",
-                6.9
-              ],
-              [
-                "Headset",
-                "CSR has the context",
-                13
-              ]
-            ],
-            "audio": {
-              "src": "assets/demo/inbound/audio/call4.mp3",
-              "off": 0
-            }
+            [
+              "Can someone come tomorrow?",
+              "I'll take a message.",
+              false,
+              "You're booked Sunday, 8 to 10 AM."
+            ]
+          ],
+          "end": {
+            "label": "How the call ends",
+            "them": "Waiting on a callback",
+            "us": "Booked and covered"
           }
-        ]
+        }
       },
       "stories": [
         "lodi-garage-door-record-months",
@@ -160,6 +127,65 @@
       ],
       "close": {
         "title": "Never miss another call",
+        "button": "Book a Demo"
+      }
+    },
+    {
+      "slug": "human-in-the-loop",
+      "live": "https://www.avoca.ai/human-in-the-loop",
+      "seo_title": "Human in the Loop",
+      "meta": "Human in the Loop is Avoca's in-house team of CSRs, trained specifically for the handoff from our AI CSR. When a call needs a person, they pick up with the full story and book the job in your CRM.",
+      "hero": {
+        "eyebrow": "Human in the Loop",
+        "title": [
+          "The AI CSR with",
+          "real people behind it."
+        ],
+        "sub": "Avoca's own in-house CSRs, trained specifically for the AI handoff.",
+        "cta": {
+          "label": "Book a Demo",
+          "href": "#talk"
+        },
+        "cta2": {
+          "label": "Why We Built It",
+          "href": "blog-post.html?slug=why-avoca-has-a-human-in-the-loop-program"
+        }
+      },
+      "film": {
+        "label": "Product animation: the AI hands a warranty call to Jackie, an Avoca CSR, with the call summary, and she books it",
+        "anim": "assets/human-in-the-loop/hero/anim.html"
+      },
+      "why": {
+        "title": "How it works",
+        "items": [
+          {
+            "title": "Our own in-house CSRs",
+            "text": "A team at Avoca that takes over when a call needs a person."
+          },
+          {
+            "title": "Trained for the Avoca handoff",
+            "text": "They know home services and our platform, and read the AI's summary before saying hello."
+          },
+          {
+            "title": "Books it in your CRM",
+            "text": "Our CSR finishes the call and books the job, just like the AI would."
+          }
+        ]
+      },
+      "stories": [],
+      "route": {
+       "title": "Each call goes where it books best",
+       "text": "Many calls can be managed with AI. If someone asks to talk to a human, the call gets passed to our CSRs.",
+       "label": "Calls come in one at a time. Routine calls like an AC tune-up go to Avoca's AI, and a caller who asks for a person or has a warranty question goes to Avoca's CSRs. Each booking fills an overall booking rate bar: the AI's bookings take it most of the way, and the CSRs' bookings take it higher than AI alone.",
+       "calls": [["AC tune-up", "ai"], ["No heat", "ai"], ["Asks for a person", "csr"], ["Water heater leak", "ai"], ["Warranty question", "csr"], ["Reschedule", "ai"]],
+       "meter": {"title": "Overall booking rate", "ai": "AI alone", "csr": "+ our CSRs", "ai_w": 72, "csr_w": 20},
+       "lanes": [
+        {"key": "ai", "name": "Avoca AI", "share": "80⁠–⁠85% of calls", "img": "assets/human-in-the-loop/hero/avoca-mark-white.svg"},
+        {"key": "csr", "name": "Avoca CSRs", "share": "15⁠–⁠20% of calls", "img": "assets/human-in-the-loop/hero/p-jackie-face.jpg"}
+       ]
+      },
+      "close": {
+        "title": "Put real people behind your AI",
         "button": "Book a Demo"
       }
     },
@@ -174,7 +200,7 @@
           "Your website",
           "books the job."
         ],
-        "sub": "Online booking on your site, live in minutes.",
+        "sub": "The highest-converting web scheduler built around how your customers want to book.",
         "cta": {
           "label": "Book a Demo",
           "href": "#talk"
@@ -194,15 +220,15 @@
         "items": [
           {
             "title": "Simple to book",
-            "text": "A few taps. No account."
+            "text": "Customers book in a few taps without having to make an account."
           },
           {
             "title": "Synced with ServiceTitan",
-            "text": "Only times your board can take."
+            "text": "It only offers the times your ServiceTitan board can actually take."
           },
           {
             "title": "Live in minutes",
-            "text": "Your logo and services. No code."
+            "text": "Add your logo and services and it's ready to put on your website."
           }
         ]
       },
@@ -212,111 +238,57 @@
         "demo": "simple-scheduler",
         "items": [
           {
-            "title": "Booked from your website in a minute",
-            "text": "Pick a service, add a number and ZIP, choose an open window.",
-            "dur": 8,
-            "steps": [
-              [
-                "Wrench",
-                "Service",
-                0.3
-              ],
-              [
-                "User",
-                "Details",
-                2.55
-              ],
-              [
-                "Clock",
-                "Window",
-                4.85
-              ],
-              [
-                "Check",
-                "Booked",
-                6.35
-              ]
-            ]
-          },
-          {
-            "title": "Booked straight from Google",
-            "text": "Customers tap Book online on Google Search, your Business Profile or your LSA ad.",
-            "dur": 8,
-            "steps": [
-              [
-                "GoogleLogo",
-                "Google",
-                0.3
-              ],
-              [
-                "gap",
-                "Book online"
-              ],
-              [
-                "CalendarCheck",
-                "Scheduler",
-                2.9
-              ],
-              [
-                "Check",
-                "Booked",
-                5.7
-              ]
-            ]
+            "title": "Built to turn visitors into booked jobs",
+            "text": "The booking flow asks only what it needs, in the order that gets the most people to book.",
+            "dur": 8
           },
           {
             "title": "Half-finished bookings still get booked",
-            "text": "Someone leaves mid-booking. A text a few minutes later helps them finish.",
-            "dur": 8,
-            "steps": [
-              [
-                "ArrowBendUpLeft",
-                "Left",
-                0.9
-              ],
-              [
-                "gap",
-                "4 min"
-              ],
-              [
-                "ChatCircleDots",
-                "Text",
-                2.7
-              ],
-              [
-                "Check",
-                "Booked",
-                5.3
-              ]
-            ]
+            "text": "If someone leaves mid-booking, a text a few minutes later helps them finish.",
+            "dur": 8
           },
           {
             "title": "Looks like part of your website",
-            "text": "Set your color and logo. The live preview updates as you go.",
-            "dur": 7,
-            "steps": [
-              [
-                "Palette",
-                "Color",
-                0.4
-              ],
-              [
-                "ImagePlaceholder",
-                "Logo",
-                3.05
-              ],
-              [
-                "CheckCircle",
-                "Saved",
-                4.9
-              ]
-            ]
+            "text": "Set your color and logo and watch the live preview update as you go.",
+            "dur": 7
           }
         ]
       },
+      "gband": {
+        "badge": "Reserve with Google Partner",
+        "title": "Book straight from Google",
+        "text": "Customers tap Book on your Local Services ad and pick a time your team can take.",
+        "link": {
+          "label": "How it works with Google LSA",
+          "href": "google-lsa.html"
+        },
+        "query": "furnace repair near me",
+        "ads": [
+          {
+            "name": "Summit Ridge Heating & Air",
+            "rating": "4.9",
+            "reviews": "318",
+            "meta": "12 years in business · Serves Denver",
+            "hours": "Open 24 hours · (720) 555-0142",
+            "book": true
+          },
+          {
+            "name": "Front Range Comfort Co.",
+            "rating": "4.7",
+            "reviews": "96",
+            "meta": "8 years in business · Serves Denver",
+            "hours": "Open · Closes 6 PM · (303) 555-0187",
+            "book": false
+          }
+        ],
+        "booked": [
+          "You're booked",
+          "Fri, Dec 11 · 10 AM–12 PM",
+          "Added to ServiceTitan"
+        ]
+      },
       "stories": [
-        "sila-services",
-        "brody-pennell-platform-consolidation"
+        "sila-simple-scheduler"
       ],
       "close": {
         "title": "Let customers book themselves",
@@ -331,10 +303,10 @@
       "hero": {
         "eyebrow": "Web Chat",
         "title": [
-          "Answer every question.",
-          "Book more jobs."
+          "A chatbot that",
+          "actually books the job."
         ],
-        "sub": "AI chat that answers, qualifies and books on your site.",
+        "sub": "It answers real questions, shares your pricing and books the visit without leaving the chat.",
         "cta": {
           "label": "Book a Demo",
           "href": "#talk"
@@ -354,127 +326,66 @@
         "items": [
           {
             "title": "Answers in seconds",
-            "text": "From your own knowledge base."
+            "text": "It pulls from your own services, pricing and policies."
           },
           {
             "title": "Qualifies the visitor",
-            "text": "Service, address and contact, captured."
+            "text": "It gets the service, address and contact details before it books."
           },
           {
             "title": "Books in your CRM",
-            "text": "In the same window. No handoff."
+            "text": "The job lands in your CRM while the visitor is still in the chat."
           }
         ]
       },
       "features": {
-        "title": "Turn site visitors into booked jobs",
-        "sub": "Answers from your own pricing, bookings from your real schedule.",
-        "demo": "web-chat",
-        "items": [
-          {
-            "title": "Answer pricing questions on the spot",
-            "text": "Prices, hours and service area, answered from your own Q&A, day or night.",
-            "dur": 6.5,
-            "steps": [
-              [
-                "ChatCircleDots",
-                "Question",
-                0.5
-              ],
-              [
-                "gap",
-                "from your Q&A"
-              ],
-              [
-                "Check",
-                "Answered",
-                1.6
-              ]
+        "title": "Where other chatbots stop",
+        "sub": "Most website chatbots can't answer a real question.\nOurs explains the job, then books it right in the chat.",
+        "vs": {
+          "ask": "Visitor asks",
+          "them": "Typical chatbot",
+          "us": "Avoca",
+          "rows": [
+            [
+              "My AC is blowing warm air.",
+              "Please choose: Sales, Service or Billing.",
+              false,
+              "Usually a bad capacitor. A quick repair."
+            ],
+            [
+              "What will that cost?",
+              "Please call our office for pricing.",
+              false,
+              "$89 for the visit, waived with the repair."
+            ],
+            [
+              "Can someone come tomorrow?",
+              "Leave your email and we'll reach out.",
+              false,
+              "Here's what's open tomorrow.",
+              {
+                "slots": [
+                  "Thu 8–10 AM",
+                  "Thu 12–2 PM",
+                  "Thu 2–4 PM"
+                ],
+                "pick": 0
+              }
             ]
-          },
-          {
-            "title": "Book the visit inside the chat",
-            "text": "It offers real openings from your schedule and books the job into your CRM.",
-            "dur": 7.5,
-            "steps": [
-              [
-                "ChatCircleDots",
-                "Request",
-                0.4
-              ],
-              [
-                "CalendarBlank",
-                "Openings",
-                1.4
-              ],
-              [
-                "CalendarCheck",
-                "Booked",
-                4.4
-              ]
-            ]
-          },
-          {
-            "title": "Win back visitors who left",
-            "text": "Details come first. If they leave before booking, Avoca can text them.",
-            "dur": 9.6,
-            "steps": [
-              [
-                "IdentificationCard",
-                "Details",
-                0.4
-              ],
-              [
-                "ChatCircleDots",
-                "Chat",
-                2.1
-              ],
-              [
-                "gap",
-                "Left"
-              ],
-              [
-                "ChatTeardropDots",
-                "Text",
-                5.1
-              ],
-              [
-                "Check",
-                "Booked",
-                7.3
-              ]
-            ]
-          },
-          {
-            "title": "Get urgent chats to your team",
-            "text": "You set what counts as urgent. Your team gets an alert with the whole chat.",
-            "dur": 7.2,
-            "steps": [
-              [
-                "ChatCircleDots",
-                "Chat",
-                0.4
-              ],
-              [
-                "Warning",
-                "Urgent",
-                1.4
-              ],
-              [
-                "Bell",
-                "Team alerted",
-                2.9
-              ]
-            ]
+          ],
+          "end": {
+            "label": "How the chat ends",
+            "them": "Visitor leaves",
+            "us": "Booked in your CRM"
           }
-        ]
+        }
       },
       "stories": [
         "brody-pennell-platform-consolidation",
         "sila-services"
       ],
       "close": {
-        "title": "Turn chats into booked jobs",
+        "title": "Book jobs from every chat",
         "button": "Book a Demo"
       }
     },
@@ -521,121 +432,52 @@
         ]
       },
       "features": {
-        "title": "Reach every new lead in a minute",
+        "title": "Reach every lead in a minute",
         "sub": "Avoca texts and calls leads from every source until the job is booked.",
         "demo": "speed-to-lead",
         "items": [
           {
-            "title": "Book marketplace leads by text",
+            "title": "Text marketplace leads",
             "text": "Angi leads get a text with open dates in about a minute, and book by reply.",
-            "dur": 6.6,
-            "steps": [
-              [
-                "Storefront",
-                "Angi lead",
-                0.2
-              ],
-              [
-                "ChatCircleDots",
-                "Text",
-                1.1
-              ],
-              [
-                "gap",
-                "Reply"
-              ],
-              [
-                "Check",
-                "Booked",
-                3.85
-              ]
-            ]
+            "dur": 6.6
           },
           {
-            "title": "Call web leads while they're still looking",
+            "title": "Call web leads instantly",
             "text": "A text with open dates, then an AI call straight away. Booked on the call.",
-            "dur": 7.2,
-            "steps": [
-              [
-                "Globe",
-                "Web form",
-                0.2
-              ],
-              [
-                "ChatCircleDots",
-                "Text",
-                1.1
-              ],
-              [
-                "Phone",
-                "AI call",
-                2.25
-              ],
-              [
-                "Check",
-                "Booked",
-                4.95
-              ]
-            ]
+            "dur": 7.2
           },
           {
-            "title": "Keep after leads who don't answer",
+            "title": "Follow up until they reply",
             "text": "No answer? Avoca follows up on your cadence and stops once they reply or book.",
-            "dur": 7.8,
-            "steps": [
-              [
-                "ChatCircleDots",
-                "Text + call",
-                1.1
-              ],
-              [
-                "gap",
-                "No answer"
-              ],
-              [
-                "ArrowsClockwise",
-                "Follow-ups",
-                2.8
-              ],
-              [
-                "Check",
-                "Booked",
-                5.85
-              ]
-            ]
+            "dur": 7.8
           },
           {
-            "title": "Book leads from your own systems",
+            "title": "Connect any lead source",
             "text": "Post leads by API or webhook. Avoca books them and writes the job to your CRM.",
-            "dur": 7,
-            "steps": [
-              [
-                "Code",
-                "API lead",
-                0.6
-              ],
-              [
-                "ChatCircleDots",
-                "Text + call",
-                1.75
-              ],
-              [
-                "CalendarCheck",
-                "Booked",
-                3.6
-              ],
-              [
-                "ArrowSquareOut",
-                "In your CRM",
-                4.4
-              ]
-            ]
+            "dur": 7
+          }
+        ]
+      },
+      "proof": {
+        "title": "Our data backs it up",
+        "items": [
+          {
+            "big": "92%",
+            "text": "of leads contacted within 30 seconds"
+          },
+          {
+            "big": "10%",
+            "text": "higher booking rate with calls and texts vs. text alone"
+          },
+          {
+            "big": "3x",
+            "text": "higher booking rate with 3⁠–⁠4 touches"
           }
         ]
       },
       "stories": [
-        "gbi-pools-outbound",
-        "sila-services"
+        "gbi-pools-stl",
+        "brody-pennell-stl"
       ],
       "close": {
         "title": "Be first to every lead",
@@ -646,14 +488,13 @@
       "slug": "google-lsa",
       "live": "https://www.avoca.ai/google-lsa",
       "seo_title": "Google LSA",
-      "meta": "Direct booking from Google Local Services Ads. Every lead called back in seconds and booked in your CRM.",
+      "meta": "Avoca answers every Call, Message and Book tap on your Google Local Services ad and books the job into your CRM.",
       "hero": {
-        "eyebrow": "Google LSA",
         "title": [
-          "Answer every lead.",
-          "Instantly."
+          "Convert every",
+          "Google LSA lead."
         ],
-        "sub": "Direct booking from Google Local Services Ads.",
+        "sub": "Avoca answers every tap on your ad, day or night, and books the job.",
         "cta": {
           "label": "Book a Demo",
           "href": "#talk"
@@ -668,19 +509,16 @@
         "anim": "assets/google-lsa/hero/anim.html"
       },
       "why": {
-        "title": "Why it works",
+        "title": "How Avoca answers each button",
         "items": [
           {
-            "title": "A lead comes in",
-            "text": "A homeowner calls or messages your ad."
+            "title": "Tap Call: Responder answers"
           },
           {
-            "title": "AI calls back in seconds",
-            "text": "Before they try the next provider."
+            "title": "Tap Message: Speed to Lead answers"
           },
           {
-            "title": "Booked in your CRM",
-            "text": "Ready to dispatch."
+            "title": "Tap Book: Simple Scheduler"
           }
         ]
       },
@@ -692,103 +530,55 @@
           {
             "title": "Answer every message in seconds",
             "text": "Avoca replies inside Google's LSA messaging, day or night, and books the job in the thread.",
-            "dur": 7,
-            "steps": [
-              [
-                "ChatCircleDots",
-                "Message",
-                0.2
-              ],
-              [
-                "gap",
-                "12 sec"
-              ],
-              [
-                "ChatTeardropDots",
-                "Reply",
-                1.2
-              ],
-              [
-                "CalendarCheck",
-                "Booked",
-                4
-              ]
-            ]
-          },
-          {
-            "title": "Turn the Book button into jobs",
-            "text": "Avoca is a Google-approved Booking Partner. Book on your ad opens your real schedule.",
-            "dur": 7,
-            "steps": [
-              [
-                "CalendarDots",
-                "Book button",
-                0.8
-              ],
-              [
-                "Clock",
-                "Pick a time",
-                2.6
-              ],
-              [
-                "CalendarCheck",
-                "Booked",
-                4.2
-              ]
-            ]
+            "dur": 7
           },
           {
             "title": "Land every job in your CRM",
-            "text": "Name, address, service and the Google LSA campaign. Dispatch has everything.",
-            "dur": 7,
-            "steps": [
-              [
-                "IdentificationCard",
-                "Job details",
-                0.6
-              ],
-              [
-                "Tag",
-                "LSA campaign",
-                2.9
-              ],
-              [
-                "CheckCircle",
-                "In your CRM",
-                4
-              ]
-            ]
+            "text": "Each job comes in with the name, address, service and LSA campaign, so dispatch has everything.",
+            "dur": 7
           },
           {
             "title": "Flag bad leads for a credit",
             "text": "Rate spam or out-of-area leads to Google from Avoca and request the credit.",
-            "dur": 7,
-            "steps": [
-              [
-                "Warning",
-                "Bad lead",
-                0.3
-              ],
-              [
-                "Star",
-                "Rated",
-                2
-              ],
-              [
-                "gap",
-                "Sent to Google"
-              ],
-              [
-                "CurrencyDollar",
-                "Credit requested",
-                4.3
-              ]
-            ]
+            "dur": 7
           }
         ]
       },
+      "gband": {
+        "badge": "Reserve with Google Partner",
+        "title": "Book straight from Google",
+        "text": "Google approved Avoca as a Booking Partner, so customers can book from your ad without calling.",
+        "link": {
+          "label": "See Simple Scheduler",
+          "href": "simple-scheduler.html"
+        },
+        "query": "furnace repair near me",
+        "ads": [
+          {
+            "name": "Summit Ridge Heating & Air",
+            "rating": "4.9",
+            "reviews": "318",
+            "meta": "12 years in business · Serves Denver",
+            "hours": "Open 24 hours · (720) 555-0142",
+            "book": true
+          },
+          {
+            "name": "Front Range Comfort Co.",
+            "rating": "4.7",
+            "reviews": "96",
+            "meta": "8 years in business · Serves Denver",
+            "hours": "Open · Closes 6 PM · (303) 555-0187",
+            "book": false
+          }
+        ],
+        "booked": [
+          "You're booked",
+          "Fri, Dec 11 · 10 AM–12 PM",
+          "Added to ServiceTitan"
+        ]
+      },
       "stories": [
-        "gbi-pools-outbound",
+        "milestone-lsa",
         "lodi-garage-door-record-months"
       ],
       "close": {
@@ -800,14 +590,13 @@
       "slug": "direct-mail",
       "live": "https://www.avoca.ai/direct-mail",
       "seo_title": "Direct Mail",
-      "meta": "Postcards designed in your brand, mailed to the right homes and tracked to revenue.",
+      "meta": "Launch a branded postcard campaign in a day, mailed to the right homes and tracked to revenue.",
       "hero": {
-        "eyebrow": "Direct Mail",
         "title": [
-          "Turn one job",
-          "into a street of them."
+          "Direct mail,",
+          "supercharged."
         ],
-        "sub": "Postcards in your brand, mailed to the right homes and tracked to revenue.",
+        "sub": "Launch branded postcards in a day.",
         "cta": {
           "label": "Book a Demo",
           "href": "#talk"
@@ -818,7 +607,7 @@
         }
       },
       "film": {
-        "label": "Product animation: one finished install mails the neighborhood and books new jobs",
+        "label": "Product animation: one finished install becomes a printed postcard mailed to the neighborhood, and new jobs book",
         "anim": "assets/direct-mail/hero/anim.html"
       },
       "why": {
@@ -840,33 +629,68 @@
       },
       "features": {
         "title": "Direct mail that fills your schedule",
-        "sub": "Designed, mailed and tracked to revenue, all in one place.",
+        "sub": "Designed, approved and mailed in a day, all in one place.",
+        "demo": "direct-mail",
         "items": [
           {
             "title": "AI-Designed in Your Brand",
-            "text": "Write a one-line offer. Get three postcards in your brand.",
-            "board": "A one-line offer becomes three postcard options in brand; the cursor picks one and nudges the headline."
+            "text": "Turn your last card into a seasonal one in a minute. Just ask for the edits.",
+            "dur": 9
           },
           {
             "title": "Mail the Right Homes",
-            "text": "Target from ServiceTitan: maintenance, unsold estimates, win-back and more.",
-            "board": "ServiceTitan in the centre; campaign types draw out (Maintenance, Unsold estimates, Thank you, Win-back, Radius Blast); Unsold estimates lights and a stack counts up."
+            "text": "Advanced targeting like Radius Blast and property filters. Pick a radius and mail every home in it.",
+            "dur": 9
           },
           {
-            "title": "One Sequence With Your Texts and Calls",
-            "text": "Postcards run in the same sequence and stop when they book.",
-            "board": "Day 1 text, Day 3 text, postcard for 3 customers; one books Day 3 and their postcard greys to Stopped · booked."
-          },
-          {
-            "title": "Track Every Piece to Revenue",
-            "text": "Tracked numbers, QR codes and address matching.",
-            "board": "A postcard's number and QR; a phone rings into a Direct bar; a second house books on the website, a dotted line matches the address and fills Matched by address; the total counts up."
+            "title": "Follow Up With a Text to Close the Deal",
+            "text": "When the card lands, a text follows up and books the job.",
+            "dur": 8
           }
         ]
       },
+      "track": {
+        "title": "Track every piece to revenue",
+        "text": "Tracked numbers, QR codes and address matching tie every call and booking back to the card.",
+        "campaign": "July tune-up mailer",
+        "range": "Last 30 days",
+        "jobs": 41,
+        "layers": [
+          [
+            "From the card",
+            41800
+          ],
+          [
+            "Matched by address",
+            22500
+          ]
+        ],
+        "marks": [
+          [
+            "Mailed",
+            0
+          ],
+          [
+            "Delivered",
+            6
+          ],
+          [
+            "Today",
+            30
+          ]
+        ],
+        "live": [
+          640,
+          189,
+          420,
+          1250,
+          189,
+          860
+        ]
+      },
       "stories": [
-        "brody-pennell-direct-mail",
-        "sila-services"
+        "brody-pennell-mail-david",
+        "brody-pennell-mail-jordan"
       ],
       "close": {
         "title": "Fill the street after every job",
@@ -890,8 +714,8 @@
           "href": "#talk"
         },
         "cta2": {
-          "label": "Granite Comfort Case Study",
-          "href": "customer.html?slug=granite-comfort"
+          "label": "GBI Pools Case Study",
+          "href": "customer.html?slug=gbi-pools-outbound"
         }
       },
       "film": {
@@ -923,105 +747,27 @@
           {
             "title": "Score every call on your scorecard",
             "text": "Each call graded against your own rubric, with the moment behind every answer.",
-            "dur": 7.5,
-            "steps": [
-              [
-                "Phone",
-                "Call",
-                0.3
-              ],
-              [
-                "ListChecks",
-                "Scorecard",
-                2
-              ],
-              [
-                "Gauge",
-                "Scored",
-                4.8
-              ]
-            ]
+            "dur": 7.5
           },
           {
             "title": "See your real booking rate",
             "text": "Coach catches calls logged wrong, like a real lead marked Excused, and fixes them.",
-            "dur": 7,
-            "steps": [
-              [
-                "Tag",
-                "Excused",
-                0.3
-              ],
-              [
-                "gap",
-                "Mismatch"
-              ],
-              [
-                "MagicWand",
-                "Suggested",
-                2.2
-              ],
-              [
-                "Check",
-                "Reclassified",
-                4.4
-              ]
-            ]
+            "dur": 7
           },
           {
             "title": "Catch the moment a job slipped",
             "text": "Every unbooked call gets a reason, the moment it slipped and a follow-up task.",
-            "dur": 7.5,
-            "steps": [
-              [
-                "PhoneIncoming",
-                "Unbooked",
-                0.3
-              ],
-              [
-                "Warning",
-                "Flagged",
-                1.8
-              ],
-              [
-                "ListChecks",
-                "Task",
-                3.6
-              ],
-              [
-                "UserCheck",
-                "Assigned",
-                4.6
-              ]
-            ]
+            "dur": 7.5
           },
           {
             "title": "Know who needs coaching this week",
             "text": "Booking rate and score for every CSR. Anyone under 60% on both gets flagged.",
-            "dur": 7,
-            "steps": [
-              [
-                "ChartBar",
-                "Booking rate",
-                0.3
-              ],
-              [
-                "Gauge",
-                "Avg score",
-                1.6
-              ],
-              [
-                "Warning",
-                "Needs review",
-                3.6
-              ]
-            ]
+            "dur": 7
           }
         ]
       },
       "stories": [
-        "granite-comfort",
-        "granite-comfort-people"
+        "brody-pennell-coach-reclass"
       ],
       "close": {
         "title": "Coach every call",
@@ -1045,8 +791,8 @@
           "href": "#talk"
         },
         "cta2": {
-          "label": "Granite Comfort Case Study",
-          "href": "customer.html?slug=granite-comfort"
+          "label": "Brody Pennell Case Study",
+          "href": "customer.html?slug=brody-pennell-direct-mail"
         }
       },
       "film": {
@@ -1097,7 +843,7 @@
         ]
       },
       "stories": [
-        "granite-comfort",
+        "brody-pennell-mail-roi",
         "sila-services"
       ],
       "close": {
@@ -1127,21 +873,30 @@
   "stories": {
     "lodi-garage-door-record-months": {
       "name": "Lodi Garage Door",
-      "stat": "Up to 70%",
-      "stat_label": "closing rate, after its best months on record",
+      "stat": "1,000+",
+      "stat_label": "calls answered in 90 days that used to go to voicemail",
+      "logo_h": 64,
       "by": "Sam Sciotto",
       "role": "President, Lodi Garage Door",
       "quote": "We had our best service month in December. We followed that with our best replacement month in probably the company's history in January.",
-      "headline": "New-build warranty, done right"
+      "headline": "Handle sales and service"
     },
     "shipley-energy-complexity": {
       "name": "Shipley Energy",
       "stat": "39 at once",
+      "logo_h": 52,
       "stat_label": "calls handled at the same time through a cold winter",
-      "by": "Matt Sommer",
-      "role": "President, Shipley Energy",
-      "quote": "Our ROI has been really fantastic.",
-      "headline": "Built for a fast fuel market"
+      "by": "Paul Maruszewski",
+      "role": "IT Director, Shipley Energy",
+      "quote": "We know the price in their area, and we're able to give them live pricing.",
+      "headline": "Keeps up with fuel and every trade"
+    },
+    "sila-simple-scheduler": {
+      "case": "sila-services",
+      "name": "Sila Services",
+      "headline": "Same websites, 3x the bookings",
+      "stat": "11% → 32%",
+      "stat_label": "of visitors booked a job after Sila swapped its old web scheduler for ours on 35+ brands"
     },
     "sila-services": {
       "name": "Sila Services",
@@ -1158,6 +913,23 @@
       "stat_label": "booking rate after moving four platforms onto Avoca",
       "headline": "Four platforms, now one"
     },
+    "gbi-pools-stl": {
+      "case": "gbi-pools-outbound",
+      "name": "GBI Pools",
+      "headline": "Web leads answered in minutes",
+      "stat": "24 hrs \u2192 <5 min",
+      "stat_label": "lead response time",
+      "by": "Jordan Battram",
+      "role": "Vice President and Director of Operations, GBI Pools",
+      "quote": "With the introduction of Avoca, our 24-hour goal becomes less than 5 minutes."
+    },
+    "brody-pennell-stl": {
+      "case": "brody-pennell-platform-consolidation",
+      "name": "Brody Pennell",
+      "headline": "Social leads reached in a minute",
+      "stat": "~15% \u2192 25%",
+      "stat_label": "Facebook and Meta lead conversion"
+    },
     "gbi-pools-outbound": {
       "name": "GBI Pools",
       "stat": "<5 min",
@@ -1167,20 +939,17 @@
       "quote": "It was just walking into the office on Monday morning and seeing all the jobs booked on the board with all the information needed.",
       "headline": "$100K booked in one weekend"
     },
-    "granite-comfort": {
-      "name": "Granite Comfort",
-      "stat": "9 → 1",
-      "stat_label": "contact centers, with a 20% revenue lift at the pilot brand",
-      "headline": "A front office, rebuilt"
-    },
-    "granite-comfort-people": {
-      "name": "Yost & Campbell",
-      "stat": "100%",
-      "stat_label": "first-ring answer rate, with revenue up 20%",
-      "by": "Sam Akinnoye",
-      "role": "President, Yost & Campbell",
-      "quote": "How do you make their job easier? How do you help them get better?",
-      "headline": "The people behind the bot"
+    "milestone-lsa": {
+      "case": "milestone-electric-scaling",
+      "name": "Milestone Electric, A/C & Plumbing",
+      "headline": "Google LSA leads answered in a minute",
+      "stat": "~1 min",
+      "stat_label": "to follow up on a new Google LSA lead",
+      "by": "Alan Tuttle",
+      "role": "Chief Business Officer, Milestone",
+      "quote": "The partner that you choose matters when it comes to implementing something as critical as AI in your business.",
+      "logo": "https://cdn.sanity.io/images/neepyjvo/production/4538845df90e83b64dc77fe8abe7a40d14338475-1201x450.png",
+      "img": "https://cdn.sanity.io/images/neepyjvo/production/b5e17ec42c1d8982b2301852a6f904d04becb54d-2526x1380.png?w=1400&auto=format"
     },
     "brody-pennell-direct-mail": {
       "name": "Brody Pennell",
@@ -1190,6 +959,44 @@
       "role": "Director of Operations, Brody Pennell",
       "quote": "Being able to launch the campaign in a day instead of waiting weeks has been huge for us.",
       "headline": "Mailers out in a day"
+    },
+    "brody-pennell-coach-reclass": {
+      "case": "brody-pennell-platform-consolidation",
+      "name": "Brody Pennell",
+      "headline": "Call types fixed automatically",
+      "stat": "7,000+",
+      "stat_label": "calls retyped in ServiceTitan in 90 days, with no one touching them",
+      "by": "Manny Andrade",
+      "role": "Call Center Manager, Brody Pennell",
+      "quote": "It gave me back at least three hours a day."
+    },
+    "brody-pennell-mail-roi": {
+      "case": "brody-pennell-direct-mail",
+      "name": "Brody Pennell",
+      "headline": "Every mailer tracked to revenue",
+      "stat": "11–12x → 16.4x",
+      "stat_label": "return on July mailers, with every call counted"
+    },
+    "brody-pennell-mail-david": {
+      "case": "brody-pennell-direct-mail",
+      "name": "Brody Pennell",
+      "headline": "Every mailer tracked to revenue",
+      "stat": "11–12x → 16.4x",
+      "stat_label": "return on July mailers, with every call counted",
+      "by": "David Salgado",
+      "role": "Director of Operations and Strategic Analytics, Brody Pennell",
+      "quote": "Tracking is everything for our company. At the end of the day, ROAS is what matters most."
+    },
+    "brody-pennell-mail-jordan": {
+      "case": "brody-pennell-direct-mail",
+      "name": "Brody Pennell",
+      "headline": "Mailers out in a day",
+      "stat": "Weeks → 1 day",
+      "stat_label": "to design and launch a campaign",
+      "by": "Jordan Davis",
+      "role": "Marketing Coordinator, Brody Pennell",
+      "quote": "It's quick. It's nice. You put your own ideas in there.",
+      "img": "assets/direct-mail/stories/jordan-davis-shoot.jpg"
     }
   }
 }

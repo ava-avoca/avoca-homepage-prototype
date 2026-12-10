@@ -13,10 +13,12 @@
   const mobile = matchMedia("(max-width: 760px)");
   let cur = -1;
 
+  let journey = null, chips = null;
   function activate(i) {
     if (i === cur) return;
     cur = i;
     items.forEach((it, j) => { it.classList.toggle("on", j === i); it.classList.toggle("past", j < i); });
+    if (journey) journey(i);
   }
 
   // the diagram panel is as tall as the list with its tallest product open
@@ -101,13 +103,76 @@
     requestAnimationFrame(() => requestAnimationFrame(() => { jumping = false; }));
   }));
 
+  /* One customer through the whole journey (homepage + industry pages: their list carries data-journey).
+   * Beside the product scene (desktop: a vertical track; tablet: a band under it), Alejandro (the caller in the call scene)
+   * moves to the open step and his lifetime revenue counts up; only the total shows, no per-step amount (Carey, Dec 10).
+   * The track has no step line above it (Carey, Dec 10: "remove this"); phones keep it in each step's row.
+   * On phones each step ends with his total so far. Illustrative numbers.
+   * Five stops: search, reach out, call, the job itself (job texts), due again.
+ * Desktop: the column sits to the right of the scene (Carey, Dec 10: "move the lifetime revenue and customer journey to the right"). */
+  const JOURNEY = [
+    { lab: "Search", ev: "Alejandro finds you on Google", add: 0 },
+    { lab: "Reach out", ev: "Alejandro books a tune-up by text", add: 129 },
+    { lab: "Call", ev: "Alejandro calls and books an AC repair", add: 640 },
+    { lab: "The job", ev: "Alejandro joins as a member after the job", add: 199 },
+    { lab: "Due again", ev: "Alejandro books a new AC", add: 10800 },
+  ];
+  if (sec.querySelector(".ft-list[data-journey]") && !clickOnly && N === JOURNEY.length) {
+    const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const money = (v) => "$" + v.toLocaleString("en-US");
+    const tot = JOURNEY.map((_, k) => JOURNEY.slice(0, k + 1).reduce((a, x) => a + x.add, 0));
+    const pct = (k) => (k / (N - 1)) * 100 + "%";
+    const face = '<span class="lt-me"><img src="assets/av3.webp" alt="" /></span>';
+    const dots = (k) => '<span class="lt-dots">' + JOURNEY.map((_, j) => `<i class="${j <= k ? "on" : ""}"></i>`).join("") + "</span>";
+    items.forEach((it, k) => {
+      const inner = it.querySelector(".ft-inner"); if (!inner) return;
+      const row = document.createElement("div");
+      row.className = "ft-ltv-m"; row.setAttribute("aria-hidden", "true");
+      row.innerHTML = `${face}<span class="lt-ev">${JOURNEY[k].ev}${dots(k)}</span><span class="lt-sum"><small>Lifetime revenue</small><b class="lt-n">${money(tot[k])}</b></span>`;
+      inner.insertBefore(row, inner.querySelector(".ft-go"));
+    });
+    const band = document.createElement("div");
+    band.className = "ft-ltv"; band.setAttribute("aria-hidden", "true");
+    band.innerHTML = `<div class="lt-row"><span class="lt-sum"><small>Lifetime revenue</small><b class="lt-n">$0</b></span></div>
+      <div class="lt-track"><i class="lt-line"></i><i class="lt-fill"></i>${JOURNEY.map((x, j) => `<i class="lt-stop" style="--x:${pct(j)}"></i><span class="lt-lab" style="--x:${pct(j)}">${x.lab}</span>`).join("")}${face}</div>`;
+    panel.appendChild(band); panel.classList.add("has-ltv");
+    // each step's tags live in the scene now, as chips over its foot that fade in one by one, instead of boxes under
+    // the copy (Carey, Dec 10: "all these boxes removed and maybe incorporated a little bit more into the animation")
+    const fx = document.createElement("div");
+    fx.className = "ft-fx"; fx.setAttribute("aria-hidden", "true");
+    const sets = items.map((it) => {
+      const g = document.createElement("div"), t = it.querySelector(".ft-tags");
+      g.className = "fx-set";
+      if (t) g.innerHTML = t.innerHTML;
+      [...g.children].forEach((c, j) => c.style.setProperty("--d", 250 + j * 110 + "ms"));
+      fx.appendChild(g);
+      return g;
+    });
+    panel.appendChild(fx); sec.classList.add("has-fx");
+    chips = (k) => sets.forEach((g, j) => g.classList.toggle("on", j === k));
+    const num = band.querySelector(".lt-n"), stops = [...band.querySelectorAll(".lt-stop")], labs = [...band.querySelectorAll(".lt-lab")];
+    // the total changes in one move (the new figure rises into place) instead of counting up through every number
+    // (Carey, Dec 10: "have the dollar ticker be one fell swoop instead of each number going up")
+    let val = 0;
+    journey = (k) => {
+      chips(k);
+      band.style.setProperty("--ltp", pct(k));
+      stops.forEach((s, j) => s.classList.toggle("on", j <= k));
+      labs.forEach((s, j) => s.classList.toggle("on", j === k));
+      if (tot[k] === val) return;
+      val = tot[k]; num.textContent = money(val);
+      if (REDUCED) return;
+      num.classList.remove("swap"); void num.offsetWidth; num.classList.add("swap");
+    };
+  }
+
   // phones: everything open; the diagram steps through the layers on its own while it's on screen
   let auto = 0;
   const mio = new IntersectionObserver(([e]) => {
     clearInterval(auto);
     if (!mobile.matches || !e.isIntersecting) return;
-    let k = 0; window.AvocaSys && window.AvocaSys.set(stage(0));
-    auto = setInterval(() => { k = (k + 1) % (N + 2); window.AvocaSys && window.AvocaSys.set(stage(Math.min(k, N - 1))); }, 3200);
+    let k = 0; window.AvocaSys && window.AvocaSys.set(stage(0)); if (chips) chips(0);
+    auto = setInterval(() => { k = (k + 1) % (N + 2); window.AvocaSys && window.AvocaSys.set(stage(Math.min(k, N - 1))); if (chips) chips(Math.min(k, N - 1)); }, 3200);
   }, { threshold: 0.4 });
   mio.observe(panel);
   mobile.addEventListener("change", () => { sizePanel(); onScroll(); });

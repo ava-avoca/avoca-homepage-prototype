@@ -251,7 +251,7 @@ img.cp-mark { display: block; flex: none; background: none; object-fit: contain;
 a:hover > .cp-mk-mono, a:focus-visible > .cp-mk-mono, .cp-pick-btn:hover > .cp-mk-mono, .cp-pick-btn[aria-expanded="true"] > .cp-mk-mono { background: var(--navy); }
 a:hover > .cp-mk-mono img, a:focus-visible > .cp-mk-mono img, .cp-pick-btn:hover > .cp-mk-mono img, .cp-pick-btn[aria-expanded="true"] > .cp-mk-mono img { opacity: 0; }
 a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn:hover > .cp-mk-mono::after, .cp-pick-btn[aria-expanded="true"] > .cp-mk-mono::after { opacity: 1; }
-/* Granite card: their logo top-left of the description box; line under it, stat pinned to the bottom */
+/* Logo card: the logo top-left of the description box; line under it, stat pinned to the bottom */
 .cp-bs-body { justify-content: flex-start; }
 .cp-bs-stat { margin-top: auto; }
 .cp-bs-logo { display: block; height: 28px; width: auto; max-width: 140px; object-fit: contain; object-position: left center; margin-bottom: 18px; }

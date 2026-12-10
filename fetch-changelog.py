@@ -1,6 +1,7 @@
 """Pulls the published changelog from Sanity (project neepyjvo, public production dataset) into data/changelog.json,
 then build-pages.py renders changelog.html from it. Re-run to pick up new entries: python3 fetch-changelog.py && python3 build-pages.py
-Media per entry: its thumbnail, else the poster of its first Mux video, else the first image in its body, else none (the page shows a skeleton).
+Video per entry: its own Mux video field (what the changelog features), else the first Mux video in its body.
+Media per entry: its thumbnail, else the poster of its body's first Mux video, else the first image in its body, else its own video's poster, else none (the page shows a skeleton).
 Hand-added fields on an entry (path, area) are kept across re-fetches, matched by slug."""
 import json, urllib.parse, urllib.request
 
@@ -11,6 +12,7 @@ Q = """{
     "thumb": thumbnail.asset->url,
     "img": body[_type == "image"][0].asset->url,
     "mux": body[_type == "inlineMuxVideo"][0].muxPlaybackId,
+    "mux0": muxPlaybackId, "muxT": muxThumbnailTime,
     "paras": body[_type == "block" && style == "normal"][0...4]{"t": array::join(children[].text, "")}.t
   }
 }"""
@@ -24,13 +26,14 @@ def media(e):
     if e.get("thumb"): return e["thumb"]
     if e.get("mux"): return f"https://image.mux.com/{e['mux']}/thumbnail.webp?time=1"
     if e.get("img"): return e["img"]
+    if e.get("mux0"): return f"https://image.mux.com/{e['mux0']}/thumbnail.webp?time={e.get('muxT') or 1}"
     return ""
 
 entries = []
 for e in res["entries"]:
     if not e.get("date") or not e.get("title"): continue
     o = {"slug": e["slug"], "date": e["date"][:10], "title": e["title"].strip(), "type": e.get("type") or "Update", "image": media(e)}
-    if e.get("mux"): o["video"] = e["mux"]
+    if e.get("mux0") or e.get("mux"): o["video"] = e.get("mux0") or e["mux"]
     desc = next((t.strip() for t in (e.get("paras") or []) if t and t.strip()), "")
     if desc: o["desc"] = desc
     keep = old.get(e["slug"], {})
