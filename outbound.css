@@ -1095,4 +1095,4 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 @media (prefers-reduced-motion: reduce) { .ob-bp .bp-frame::before, .ob-bp .ob-film::before, .ob-bp .bp-frame i { animation: none; } }
 .ob-bp .bp-frame .bl, .ob-bp .bp-frame .br { display: none; } /* no dots at the foot of the rails */
 /* product film: less sky above and below the card (3:1 instead of 5:2; outbound.js lets the card fill more of the height so it keeps its size) */
-@media (min-width: 1024px) { .ob-bp .ob-film-frame { aspect-ratio: 3 / 1; } }
+@media (min-width: 1024px) { .ob-page:not(.pr-page) .ob-bp .ob-film-frame { aspect-ratio: 3 / 1; } } /* Outbound only; product pages keep their frame */

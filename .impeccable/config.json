@@ -161,6 +161,15 @@
         ],
         "createdAt": "2026-12-08T19:00:46.604Z",
         "reason": "assistant: L26 is the all-caps display h1 (line-height 1 in attract.css:141), standard for large headlines; not body text. Not user confirmed"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "assets/demo/coach/index.html"
+        ],
+        "createdAt": "2026-12-10T20:58:20.358Z",
+        "reason": "Avoca brand ground: cream is the site's --cream token (tokens.css), shared by every demo module"
       }
     ]
   }

@@ -7,6 +7,7 @@
 //
 // Scene attributes, all in seconds from the start of that play (lt):
 //   data-in="1.2"          fade + rise in      data-out="5"        fade out
+//   data-land="1.8"        with data-in: finish the fade-in at this time (waterfall: stagger data-in, same data-land, so a group lands together)
 //   data-type="1.0-2.4"    type the text in over that span
 //   data-count="1-2.5" data-from="0" data-to="68" data-pre="$" data-suf="%" data-dec="0"
 //   data-w="1-2" data-w0="0" data-w1="72"   width in % (bars)
@@ -63,7 +64,7 @@
     if (vis <= 0.001) return;
     s.querySelectorAll('[data-in],[data-out]').forEach(n => {
       let o = 1;
-      if (n.dataset.in !== undefined) o = out((lt - +n.dataset.in) / 0.45);
+      if (n.dataset.in !== undefined) o = out((lt - +n.dataset.in) / (n.dataset.land !== undefined ? Math.max(.05, +n.dataset.land - +n.dataset.in) : 0.45));
       if (n.dataset.out !== undefined) o *= 1 - ease((lt - +n.dataset.out) / 0.35);
       n.style.opacity = o; n.style.visibility = o > 0.001 ? 'visible' : 'hidden';
       const base = n.dataset.tf || '';

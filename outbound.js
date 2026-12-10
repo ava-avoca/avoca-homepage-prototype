@@ -109,7 +109,8 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
   const set = () => {
     const w = Math.round(box.clientWidth), h = Math.round(box.clientHeight);
     if (!w || !h) return;
-    const s = Math.min(0.69 * h / 560, 0.48 * w / 864).toFixed(3); // legible: ~0.71 at 1440x900: between the old .62 (text too small) and .80 (modals too big)
+    const fill = box.closest(".ob-page:not(.pr-page)") ? 0.8 : 0.69; // Outbound: shorter frame, the card fills more of it (less empty sky above and below)
+    const s = Math.min(fill * h / 560, 0.48 * w / 864).toFixed(3); // legible: ~0.71 at 1440x900: between the old .62 (text too small) and .80 (modals too big)
     // data-ext: the animation runs this much taller than the frame (clipped by it), so content meant to touch the
     // bottom edge still does while the parallax holds it high on load
     const ext = +(f.dataset.ext || 0), hh = Math.round(h * (1 + ext)); f.style.height = hh + "px";
@@ -211,7 +212,15 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
   const fit = () => { sky.style.height = (frame.getBoundingClientRect().bottom + window.scrollY) + "px"; };
   // the rails hang from the bottom of the nav bar: offset the frame by the nav's height minus where the frame's wrapper starts
   const bp = document.querySelector(".ob-bp"), nav = document.getElementById("siteNav");
-  const hang = () => { if (bp && nav) bp.style.setProperty("--nav-h", (nav.offsetHeight - (bp.getBoundingClientRect().top + window.scrollY)) + "px"); };
+  const hang = () => { if (!bp || !nav) return; const top = nav.offsetHeight - (bp.getBoundingClientRect().top + window.scrollY), film = bp.querySelector(".ob-film");
+    bp.style.setProperty("--nav-h", top + "px");
+    if (film) {
+      const cross = film.offsetTop - top, H = bp.offsetHeight - top, vw = document.documentElement.clientWidth;
+      const fw = Math.min(1488, vw - 48), draw = .7, at = .1;
+      bp.style.setProperty("--cross", cross + "px");
+      // rail reaches the rule at cross/H of its run, the rule reaches the rail at fw/vw of its run (both start together, linear): the later one is the meeting
+      bp.style.setProperty("--cross-at", (at + draw * Math.max(cross / H, fw / vw)).toFixed(3) + "s");
+    } };
   fit(); hang(); addEventListener("resize", () => { fit(); hang(); }); addEventListener("load", () => { fit(); hang(); });
   if (window.ResizeObserver) new ResizeObserver(fit).observe(document.body);
   // the navy nav bar steps aside while the page is at the top, so the sky reaches the very top; it comes back once you scroll
