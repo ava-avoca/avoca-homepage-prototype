@@ -303,9 +303,9 @@ body { font-weight:500; }
 </div>
 <script>
 const Q = new URLSearchParams(location.search);
-const ISL0 = Q.get('island') === '1', START = ISL0 ? 0 : 2.3;
-const CUT = ISL0 ? 0 : 2.95, CUTAT = 2.6; // non-island: skip the removed caller-row beat
-const W = +(Q.get('w') || 1312), H = +(Q.get('h') || 1080), T = 28.3 - (Q.get('island') === '1' ? 0 : 2.3) - CUT, S = +(Q.get('s') || 1.3);
+const ISL0 = Q.get('island') === '1', START = ISL0 ? 0 : 8.45;   // non-island: the call opens with the first two messages already sent
+const CUT = 0, CUTAT = 99;
+const W = +(Q.get('w') || 1312), H = +(Q.get('h') || 1080), T = (ISL0 ? 28.3 : 27.25) - START - CUT, S = +(Q.get('s') || 1.3);
 const $ = id => document.getElementById(id);
 const NOBG = Q.get('bg') === '0'; // on the site: transparent, the page's own sky shows through
 if (NOBG) { document.documentElement.style.background = document.body.style.background = 'transparent'; }
@@ -383,9 +383,9 @@ function buildSZ() {
   /* consolidated: the card grows only as content lands; booked panel builds as the transcript collapses; summary arrives .5s sooner */
   SZ = [[0, 126, 37, spring], [0.9, 460, 88, io], [1.95, 460, 88, spring], [2.6, 840, hb, spring], [3.75, 840, hb, spring], [4.3, 840, hr, spring], [5.45, 840, hr, spring],
     [6.0, 840, h1, spring], [7.85, 840, h1, spring], [8.4, 840, h2, spring], [9.2, 840, h2, spring], [9.75, 840, h2b, spring], [10.5, 840, h2b, spring], [11.05, 840, hH, spring],
-    [14.25, 840, hH, spring], [14.75, 840, hJ, spring], [14.85, 840, hJ, spring], [15.4, 840, h3, spring], [16.8, 840, h3, spring], [17.35, 840, h4, spring], [17.85, 840, h4, spring], [18.4, 840, hBk, spring],
+    [13.95, 840, hH, spring], [14.45, 840, h3, spring], [16.8, 840, h3, spring], [17.35, 840, h4, spring], [17.85, 840, h4, spring], [18.4, 840, hBk, spring],
     [20.7, 840, hBk, spring], [21.5, DW, g3, spring], [26.7, DW, g3, spring], [27.35, 460, 88, spring], [27.85, 460, 88, spring], [28.3, 126, 37, spring]];
-  if (!ISL0) SZ = [[0, 840, hb, io], ...SZ.filter(e => e[0] >= 3.75 && e[0] <= 26.7), [27.35, 840, hb, spring], [28.3, 840, hb, spring]];
+  if (!ISL0) SZ = [[0, 840, h2, io], ...SZ.filter(e => e[0] >= 8.4 && e[0] <= 26.7), [27.25, 840, h2, spring], [28.3, 840, h2, spring]];
   // Jackie's lines: the card holds the handoff's height and the transcript scrolls up under the recognition row
   SC = [[0, 0, spring], [13.5, 0, spring], [14.05, h3 - hH, spring], [16.05, h3 - hH, spring], [16.6, h4 - hH, spring], [17.3, h4 - hH, spring], [17.85, hBk - hH, spring], [99, hBk - hH, spring]];
 }
@@ -395,7 +395,7 @@ const DW = 864; // results card, as outbound
 const LS = { L0: [460, 88], L1: [818, null], L2: [DW - 22, 538] };
 // visibility: [inStart, inEnd, outStart, outEnd] (one or two windows)
 /* hand-offs overlap: the next layer starts as the last one leaves, never an empty card between */
-const VIS = { L0: ISL0 ? [[-1, -1, 1.9, 2.2], [26.8, 27.15, 99, 99]] : [], L1: [[2.45, 2.85, 20.6, 20.85]], L2: [[20.75, 21.1, 26.7, 26.95]] };
+const VIS = { L0: ISL0 ? [[-1, -1, 1.9, 2.2], [26.8, 27.15, 99, 99]] : [], L1: ISL0 ? [[2.45, 2.85, 20.6, 20.85]] : [[-1, -1, 20.6, 20.85], [26.8, 27.15, 99, 99]], L2: [[20.75, 21.1, 26.7, 26.95]] };
 function vis(t, k) { let best = { o: 0, y: 0, b: 0 }; for (const [a, b, c, d] of VIS[k]) { if (t < a || t > d) continue; const pi = a < 0 ? 1 : io(seg(t, a - .1, b + .15)), po = io(seg(t, c - .05, d + .1)); const o = pi * (1 - po); if (o > best.o) best = { o, y: (1 - pi) * 12 - po * 8, b: (1 - pi) * 7 + po * 5 }; } return best; }
 
 function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
@@ -451,7 +451,8 @@ window.render = function (t) {
   const l1 = $('lab1'), l2 = $('lab2');
   l1.style.opacity = 1; l1.style.transform = 'none'; l1.style.filter = 'none';
   l2.style.opacity = 0; // no 'Answered' pill state: the island morphs straight into the call card
-  // --- L1 live call
+  // --- L1 live call (non-island: as the loop closes, the call card comes back in its opening state)
+  const tRun = t; if (!ISL0 && t > 26.5) t = START;
   pop($('m1'), t, 5.55);
   pop($('m2'), t, 7.95);
   pop($('m2b'), t, 9.3);
@@ -463,13 +464,15 @@ window.render = function (t) {
     $('hring').style.opacity = j; $('hnA').style.opacity = 1 - .55 * j;
     const s2 = io(seg(t, 13.05, 13.35)); $('hs2').style.opacity = s2; $('hs2').style.transform = `translateY(${(1 - s2) * 6}px)`; }
   // handed off: the AI part of the call clears and Jackie's thread starts under her header bar
-  { const B = t >= 14.3 && t < 26.9, fo = io(seg(t, 14.0, 14.3)); const txw = $('txw'), jp = $('jpart');
+  { const B = t >= 14.05 && t < 26.9, fo = io(seg(t, 13.85, 14.05)); const txw = $('txw'), jp = $('jpart');
+    // quick hand-over: the AI part clears in .2 s and Jackie's header and first line land straight after, so the card is never empty
     txw.style.display = B ? 'none' : 'block'; txw.style.opacity = 1 - fo; jp.style.display = B ? 'block' : 'none'; }
-  appear($('jhead'), t, 14.35, .35, 10);
-  pop($('m3'), t, 14.95);
+  appear($('jhead'), t, 13.95, .06, 0);   // already solid when it swaps in
+  pop($('m3'), t, 14.0, .45);   // Jackie's thread opens with her first line already in it, so the card is never empty
   pop($('m4'), t, 16.9);
   pop($('booked'), t, 17.9, .7);
   { const k = o3(seg(t, 18.05, 18.4)); $('chkp').style.opacity = k; $('chkp').style.transform = `scale(${.4 + .6 * k})`; }
+  t = tRun;
   // --- L2 overnight summary
   REELS.forEach((cols, k) => { const p = reelEase(seg(t, 21.0 + k * .12, 22.7)); cols.forEach(([el, a, b]) => { el.style.transform = `translateY(${-(a + (b - a) * p) * 1.2}em)`; }); });
   bb.forEach((d, i) => { const p = o5(seg(t, 21.1 + i * .1, 22.6)); d.querySelector('i').style.height = (CALLS[i] / BMAX * 140 * p) + 'px'; const lp = o3(seg(t, 21.6 + i * .08, 22.8)); const b = d.querySelector('b'); b.style.opacity = lp; b.style.transform = `translateY(${(1 - lp) * 5}px)`; });
