@@ -1021,3 +1021,7 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
 .dm .dm-head h2 { font: 500 24px/1.2 var(--sans); letter-spacing: -.01em; }
 .dm { --sans: "Instrument Sans", sans-serif; }   /* the dialog sits on <body>, outside the page wrapper that defines --sans */
 .dm-form .btn { box-sizing: border-box; }
+
+/* one view: our review film is 16:9 and its content runs to the right edge, so the box takes the film's own shape
+   (80svh tall, width from the aspect) instead of cropping it; capped to the viewport width on narrow screens */
+.sg-view-video { width: min(100%, calc(80svh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; max-height: 80svh; object-fit: contain; object-position: right bottom; }
