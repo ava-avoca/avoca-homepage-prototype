@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "271"
+V = "272"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -2171,7 +2171,13 @@ def _pr_gband(G):
                 f'<span class="gb-gg">{gg}Google Guaranteed</span><span class="gb-meta">{_e(a["meta"])}</span><span class="gb-meta">{_e(a["hours"])}</span>'
                 f'<span class="gb-btns">{btns}</span></li>')
     B = G["booked"]
-    return f"""    <section class="pr-gb" aria-labelledby="prGoogle">
+    # with "pick": a played flow instead of the CSS loop. A cursor taps Book online, a time picker opens, it taps a slot
+    # (turns blue), then the picker becomes the booked card. Driven by outbound.js (.gb-flow); reduced motion shows the booked card.
+    K = G.get("pick")
+    pick = (f'          <div class="gb-pick" aria-hidden="true"><b>{_e(K["title"])}</b><span class="gb-day">{_e(K["day"])}</span><span class="gb-slots">'
+            + "".join(f'<span class="gb-slot{" is-full" if i in K.get("full", []) else ""}{" is-pick" if i == K["choose"] else ""}">{_e(x)}</span>' for i, x in enumerate(K["slots"]))
+            + '</span></div>\n          <svg class="gb-cur" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 3 L5 24.5 L10.2 19.6 L13.6 27.4 L17.4 25.8 L14.1 18.2 L21.2 18.2 Z"/></svg>\n') if K else ""
+    return f"""    <section class="pr-gb{" gb-flow" if K else ""}" aria-labelledby="prGoogle">
       <div class="pr-gb-in">
         <div class="pr-gb-copy">
           <p class="pr-gb-badge">{_G_LOGO}<span>{_e(G["badge"])}</span></p>
@@ -2179,13 +2185,13 @@ def _pr_gband(G):
           <p class="pr-gb-text">{_e(G["text"])}</p>
           <a class="pr-gb-link" href="{_e(G["link"]["href"])}">{_e(G["link"]["label"])}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4L12.5 8l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
-        <div class="pr-gb-art" role="img" aria-label="A Google Local Services ad with a Book online button. Tapping it books the job and adds it to ServiceTitan.">
+        <div class="pr-gb-art" role="img" aria-label="A Google Local Services ad with a Book online button. Tapping it and picking a time books the job and adds it to ServiceTitan.">
           <div class="gb-serp" aria-hidden="true">
             <div class="gb-search">{_G_LOGO}<span>{_e(G["query"])}</span>{ic["srch"]}</div>
             <p class="gb-spon">Sponsored</p>
             <ul class="gb-ads">{"".join(ad(a) for a in G["ads"])}</ul>
           </div>
-          <div class="gb-done" aria-hidden="true"><i>{ic["ok"]}</i><div><b>{_e(B[0])}</b><span>{_e(B[1])}</span><em>{ic["ok"]}{_e(B[2])}</em></div></div>
+{pick}          <div class="gb-done" aria-hidden="true"><i>{ic["ok"]}</i><div><b>{_e(B[0])}</b><span>{_e(B[1])}</span><em>{ic["ok"]}{_e(B[2])}</em></div></div>
         </div>
       </div>
     </section>

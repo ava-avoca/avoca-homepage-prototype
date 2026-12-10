@@ -227,3 +227,34 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
   const top = () => document.body.classList.toggle("at-top", window.scrollY < 8);
   top(); addEventListener("scroll", top, { passive: true });
 })();
+
+// ---- Simple Scheduler Google band (.gb-flow): a cursor taps Book online, a time picker opens, it taps a slot (blue), then the booked card.
+// Class steps on .pr-gb-art drive CSS transitions; plays while in view, loops every 9 s. Reduced motion: CSS shows the booked card only.
+(() => {
+  const sec = document.querySelector(".gb-flow");
+  if (!sec || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const art = sec.querySelector(".pr-gb-art"), cur = art.querySelector(".gb-cur"), book = art.querySelector(".gb-book"), slot = art.querySelector(".gb-slot.is-pick");
+  if (!cur || !book || !slot) return;
+  const at = (el, fx = .5, fy = .55) => { const a = art.getBoundingClientRect(), r = el.getBoundingClientRect(); return [r.left - a.left + r.width * fx, r.top - a.top + r.height * fy]; };
+  const go = ([x, y], instant) => { if (instant) cur.style.transition = "none"; cur.style.setProperty("--cx", x - 4 + "px"); cur.style.setProperty("--cy", y - 3 + "px");
+    if (instant) { cur.getBoundingClientRect(); cur.style.transition = ""; } };
+  const S = ["is-cur", "is-tap", "is-pick", "is-chosen", "is-done", "is-out"];
+  let timers = [], on = false;
+  const later = (ms, f) => timers.push(setTimeout(f, ms));
+  const tap = (ms, after) => { later(ms, () => art.classList.add("is-tap")); later(ms + 160, () => { art.classList.remove("is-tap"); after && after(); }); };
+  function play() {
+    timers.forEach(clearTimeout); timers = [];
+    art.classList.remove(...S); book.classList.remove("is-press");
+    const a = art.getBoundingClientRect(); go([a.width * .92, a.height + 40], true);
+    later(300, () => { art.classList.add("is-cur"); go(at(book, .42)); });                        // glide in to Book online
+    later(1350, () => book.classList.add("is-press")); tap(1350, () => book.classList.remove("is-press"));
+    later(1650, () => art.classList.add("is-pick"));                                              // picker opens, slots waterfall in
+    later(2400, () => go(at(slot, .38)));                                                          // to the open slot
+    tap(3450, () => art.classList.add("is-chosen"));                                               // slot turns blue
+    later(4050, () => art.classList.remove("is-cur"));
+    later(4250, () => art.classList.add("is-done"));                                               // booked card
+    later(8100, () => art.classList.add("is-out"));
+    later(9000, () => on && play());
+  }
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !on) { on = true; play(); } else if (!e.isIntersecting && on) { on = false; timers.forEach(clearTimeout); } }, { threshold: .4 }).observe(art);
+})();

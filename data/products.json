@@ -373,7 +373,20 @@
           "You're booked",
           "Fri, Dec 11 · 10 AM–12 PM",
           "Added to ServiceTitan"
-        ]
+        ],
+        "pick": {
+          "title": "Pick a time",
+          "day": "Fri, Dec 11",
+          "slots": [
+            "8–10 AM",
+            "10 AM–12 PM",
+            "1–3 PM"
+          ],
+          "full": [
+            0
+          ],
+          "choose": 1
+        }
       },
       "stories": [
         "sila-simple-scheduler"
