@@ -2300,6 +2300,19 @@ body[data-era="new"] .era-side p::after { transition: opacity .9s ease; }
 .rgv-bar i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--c); transform-origin: left; transform: scaleX(0); transition: transform .3s ease; }
 .rgv-bar em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
 #ringsMount[data-v="1"] .rgv-data .rgv-bar i::after, #ringsMount[data-v="2"] .rgv-loc .rgv-bar i::after { transform: none; transition: transform .8s cubic-bezier(.16, 1, .3, 1) calc(.35s + var(--k) * .12s); }
+/* analytics: no outer box; three flat sections (number, trend, channels) joined by a blue spine that draws in between them.
+   Sections start staggered but land together (waterfall). */
+.rgv-card.rgv-split { padding: 0; gap: 3.6cqw; background: none; border: 0; box-shadow: none; }
+.rgv-split .rgv-sec { position: relative; display: grid; gap: 2.6cqw; padding: 3.4cqw 4.6cqw; background: #fff; border: 1px solid rgba(13, 32, 79, .1);
+  opacity: 0; translate: 0 1.6cqw; transition: opacity .2s ease, translate .2s ease; }
+#ringsMount[data-v="1"] .rgv-split .rgv-sec { opacity: 1; translate: 0 0;
+  transition: opacity calc(.6s - var(--s) * .14s) ease calc(var(--s) * .14s), translate calc(.75s - var(--s) * .14s) cubic-bezier(.16, 1, .3, 1) calc(var(--s) * .14s); }
+.rgv-split .rgv-sec + .rgv-sec::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 1px); width: 2px; height: 3.6cqw; margin-left: -1px;
+  background: var(--blue); transform-origin: top; scale: 1 0; transition: scale .2s ease; }
+.rgv-split .rgv-sec + .rgv-sec::after { content: ""; position: absolute; left: 50%; top: -1px; width: 1.4cqw; height: 1.4cqw; min-width: 6px; min-height: 6px;
+  translate: -50% -50%; background: var(--blue); scale: 0; transition: scale .2s ease; }
+#ringsMount[data-v="1"] .rgv-split .rgv-sec + .rgv-sec::before { scale: 1; transition: scale .4s cubic-bezier(.65, 0, .35, 1) calc(.55s + var(--s) * .2s); }
+#ringsMount[data-v="1"] .rgv-split .rgv-sec + .rgv-sec::after { scale: 1; transition: scale .3s cubic-bezier(.16, 1, .3, 1) calc(.9s + var(--s) * .2s); }
 /* a new location joins, then one setting goes out to all of them */
 .rgv-new { opacity: 0; translate: 0 6px; transition: opacity .2s ease, translate .2s ease; }
 #ringsMount[data-v="2"] .rgv-new { opacity: 1; translate: 0 0; transition: opacity .5s ease 1.3s, translate .6s cubic-bezier(.16, 1, .3, 1) 1.3s; }
