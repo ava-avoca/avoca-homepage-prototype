@@ -688,7 +688,9 @@
         }
       },
       "film": {
-        "label": "Direct mail header video"
+        "label": "Direct mail header video",
+        "video": "assets/direct-mail/film.mp4",
+        "poster": "assets/direct-mail/film-poster.jpg"
       },
       "why": {
         "title": "Why it works",

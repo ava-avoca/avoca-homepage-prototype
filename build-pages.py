@@ -2605,7 +2605,7 @@ def _pr_page(P):
     </section>
 """ if P.get("faq") else "")
     film = _pr_voices(P) if P.get("voices") else f"""    <section class="ob-film{" ob-film-vid" if not F.get("anim") else ""}" aria-label="{_e(F["label"])}">
-      <div class="ob-film-frame" role="img" aria-label="{_e(F["label"])}"><video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"]["poster"]}" autoplay muted loop playsinline aria-hidden="true"></video>{f'''<iframe class="ob-film-anim" data-src="{F["anim"]}"{f' data-ext="{F["ext"]}"' if F.get("ext") else ""} title="{_e(F["label"])}" aria-hidden="true" tabindex="-1"></iframe>''' if F.get("anim") else ""}</div>
+      <div class="ob-film-frame" role="img" aria-label="{_e(F["label"])}"><video class="ob-film-bg" src="{F.get("video", _ob["film"]["video"])}" poster="{F.get("poster", _ob["film"]["poster"])}" autoplay muted loop playsinline aria-hidden="true"></video>{f'''<iframe class="ob-film-anim" data-src="{F["anim"]}"{f' data-ext="{F["ext"]}"' if F.get("ext") else ""} title="{_e(F["label"])}" aria-hidden="true" tabindex="-1"></iframe>''' if F.get("anim") else ""}</div>
     </section>
 """
     pvjs = ('  <script src="pr-voices.js?v={V}"></script>\n' if P.get("voices") else "") + ('  <script src="pr-vs.js?v={V}"></script>\n' if P.get("features", {}).get("vs", {}).get("play") else "") + ('  <script src="pr-track.js?v={V}"></script>\n' if P.get("track") else "") + ('  <script src="pr-route.js?v={V}"></script>\n' if P.get("route") else "")
