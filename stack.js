@@ -6,7 +6,7 @@
   const items = [...document.querySelectorAll("#features .ft-item")];
   const N = items.length;
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const slabs = items.map((it, i) => ({ title: it.querySelector(".ft-title").textContent, icon: it.querySelector(".ft-mark").innerHTML }));
+  const slabs = items.map((it, i) => ({ title: it.dataset.key || it.querySelector(".ft-title").textContent, icon: it.querySelector(".ft-mark").innerHTML }));
 
   const rnd = (n) => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
   // one real product moment per slab (illustrative data), based on the original feature animations

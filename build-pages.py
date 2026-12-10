@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "157"
+V = "158"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -1400,7 +1400,9 @@ def _sgfeat(P):
     if _SG_ANIM_ON and len(sc) == len(PR): skel = '<div class="sg-anim">' + "".join(sc) + '</div>'
     # for now: a blank square in the panel (set _SG_ANIM_ON to bring the product scenes back)
     if not _SG_ANIM_ON: skel = '<div class="sg-blank" role="img" aria-label="Product animation coming soon"><span class="sg-blank-sq"><i></i><i></i><i></i><i></i></span><span class="sg-blank-t">Coming soon</span></div>'
-    return (re.sub(r'<li class="ft-item".*?</li>', item, _SG_FEAT, flags=re.S).replace('<section class="feat bp"', '<section class="feat bp sg-feat3"', 1)
+    # a page's own product list keeps its own titles: no homepage stage labels or product tags
+    feat = re.sub(r'<span class="ft-prod">.*?</span>', "", re.sub(r'\s*<li class="ft-phase">.*?</li>', "", _SG_FEAT))
+    return (re.sub(r'<li class="ft-item".*?</li>', item, feat, flags=re.S).replace('<section class="feat bp"', '<section class="feat bp sg-feat3"', 1)
             .replace('<div class="ft-panel">', '<div class="ft-panel">' + skel, 1))
 def _sgcred(t):
     # the credibility line: big display type on two lines (split at "|", else at the word nearest the middle), second line indented;

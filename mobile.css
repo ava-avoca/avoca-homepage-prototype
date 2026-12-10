@@ -209,6 +209,7 @@
   .ft-item .ft-inner > * { opacity: 1; filter: none; transform: none; }
   .ft-item .ft-inner, .ft-item.on .ft-inner { padding-bottom: 0; }
   .ft-item + .ft-item { margin-top: 56px; }
+  .ft-item + .ft-phase { margin-top: 64px; } .ft-phase + .ft-item { margin-top: 6px; }
   .ft-item::after, .ft-item.on::after { display: none; }
   .ft-mpanel { display: block; position: relative; width: 100%; aspect-ratio: 731 / 762; margin-top: 32px; background: var(--tile); border: 1px solid var(--cream-2); overflow: hidden; }
   .ft-mpanel .ft-stage { overflow: hidden; }

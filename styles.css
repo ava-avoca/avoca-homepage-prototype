@@ -1544,6 +1544,12 @@ body[data-era="new"] .ft-mark { width: 12px; height: 12px; background: color-mix
 body[data-era="new"] .ft-item.on .ft-mark { width: 40px; height: 40px; background: var(--blue); border-color: var(--blue); }
 body[data-era="new"] .ft-title { opacity: .6; }
 body[data-era="new"] .ft-item.on .ft-title, body[data-era="new"] .ft-head:hover .ft-title { opacity: 1; }
+/* customer touchpoints: the headline's two halves label the two groups, and each touchpoint names its product beside it */
+.ft-phase { margin: 0 0 4px; font-size: 14px; line-height: 1.4; font-weight: 600; letter-spacing: .01em; color: var(--blue); }
+.ft-item + .ft-phase { margin-top: 30px; }
+.ft-phase + .ft-item { margin-top: 0; }
+.ft-prod { margin-left: 14px; padding: 4px 9px; border: 1px solid color-mix(in srgb, var(--navy) 18%, transparent); font-size: 13px; line-height: 1; font-weight: 500; white-space: nowrap; opacity: .6; transition: opacity .4s ease; }
+.ft-item.on .ft-prod, .ft-head:hover .ft-prod { opacity: 1; }
 body[data-era="new"] .ft-tags { border-color: color-mix(in srgb, var(--navy) 18%, transparent); }
 body[data-era="new"] .ft-tags span { border-color: color-mix(in srgb, var(--navy) 18%, transparent); }
 
