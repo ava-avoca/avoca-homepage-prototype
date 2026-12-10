@@ -501,15 +501,15 @@ window.render = function (t) {
   // messages
   appear($('m0'), t, 2.7, .4, 8);
   appear($('m1'), t, E.send1 + .14, .3, 8);
-  appear($('m2'), t, 6.3, .3, 8); dots('d2', t, 6.3, 6.8); appear($('b2'), t, 6.8, .2, 0); stream(w2, t, 6.8, 8.4); bubbleEdge('b2', w2, t, 6.8, 8.4);
+  appear($('m2'), t, 6.3, .3, 8); dots('d2', t, 6.3, 6.8); appear($('b2'), t, 6.8, .2, 0); w2.forEach(w => { w.style.opacity = 1; }); // the reply lands whole after the dots, no word streaming
   appear($('m3'), t, E.send2 + .14, .3, 8);
-  appear($('m4'), t, 11.2, .3, 8); dots('d4', t, 11.2, 11.6); appear($('b4'), t, 11.6, .2, 0); stream(w4, t, 11.6, 12.05); bubbleEdge('b4', w4, t, 11.6, 12.05);
+  appear($('m4'), t, 11.2, .3, 8); dots('d4', t, 11.2, 11.6); appear($('b4'), t, 11.6, .2, 0); w4.forEach(w => { w.style.opacity = 1; }); // the reply lands whole after the dots, no word streaming
   wf([$('slw1'), $('slw2')], t, 12.15, .12, 12.66, 6);
   const sp = io(seg(t, E.pick, E.pick + .4)); const s1 = $('sl1');
   s1.style.background = `rgb(${lerp(255, 0, sp)},${lerp(255, 114, sp)},${lerp(255, 206, sp)})`; s1.style.color = `rgb(${lerp(0, 255, sp)},${lerp(114, 255, sp)},${lerp(206, 255, sp)})`;
   s1.style.boxShadow = `inset 0 0 0 1.5px rgb(${lerp(182, 0, sp)},${lerp(213, 114, sp)},${lerp(241, 206, sp)})`; press(s1, t, E.pick);
   $('sl2').style.opacity = 1 - .55 * sp;
-  appear($('m5'), t, 13.1, .3, 8); dots('d5', t, 13.1, 13.45); appear($('b5'), t, 13.45, .2, 0); stream(w5, t, 13.45, 14.05); bubbleEdge('b5', w5, t, 13.45, 14.05);
+  appear($('m5'), t, 13.1, .3, 8); dots('d5', t, 13.1, 13.45); appear($('b5'), t, 13.45, .2, 0); w5.forEach(w => { w.style.opacity = 1; }); // the reply lands whole after the dots, no word streaming
   appear($('m6'), t, E.send3 + .14, .3, 8);
   appear($('m7'), t, 15.75, .45, 16); wf(BKV, t, 15.95, .12, 16.6, 8);
   { const k = o3(seg(t, 16.2, 16.55)); $('chkp').style.opacity = k; $('chkp').style.transform = `scale(${.4 + .6 * k})`; }
