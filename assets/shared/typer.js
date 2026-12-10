@@ -12,7 +12,7 @@
 (function () {
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const rand = i => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
-  const FADE = .06, GLIDE = .06;
+  const FADE = 0, GLIDE = 0; // keys land instantly, the caret jumps: like a real text field
 
   window.Typer = function (el, text, opts) {
     const o = Object.assign({ start: 0, end: 1 }, opts);
@@ -30,11 +30,13 @@
     const wts = chars.map((c, i) => {
       const r = rand(i + text.length), r2 = rand(i * 3.1 + 7);
       const sib = [...c.parentNode.children], pos = sib.indexOf(c);
-      let w = .45 + r * r * 1.1;                                               // mostly quick keys, the odd slow one
+      let w = .6 + r * r * .9;                                                  // mostly quick keys, the odd slow one
       w *= Math.max(.6, 1 - pos * .07);                                        // rolling through a word
-      if (i && pos === 0) w += .55 + r2 * .7;                                  // uneven beat at each new word
+      if (i && pos === 0) w += .3 + r2 * .7;                                    // uneven beat at each new word
+      else if (r2 > .9) w += .7;                                               // the odd hesitation mid-word
+      else if (r2 < .2 && i) w *= .7;                                          // quick rolls of 2-3 keys
       const prev = i ? chars[i - 1].textContent : '';
-      if (/[.,?!:;]/.test(prev)) w += 1.6;                                     // a pause after punctuation
+      if (/[.,?!:;]/.test(prev)) w += 1.1; else if (prev === "-" && /\d/.test(c.textContent)) w += .4; // a pause after punctuation, a beat between number groups
       return w;
     });
     const total = wts.slice(1).reduce((a, b) => a + b, 0) || 1, dur = Math.max(.01, o.end - o.start);
@@ -42,7 +44,7 @@
 
     gsap.set(chars, { opacity: 0 });
     const tl = gsap.timeline({ paused: true });
-    chars.forEach((c, i) => tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: FADE, ease: 'power1.out', immediateRender: false }, times[i]));
+    chars.forEach((c, i) => tl.set(c, { opacity: 1 }, times[i] + 1e-4)); // just after its time, so seeking to 0 (idle) keeps the field empty
     tl.set({}, {}, dur + FADE);
 
     // caret position = right edge of a character, in the element's own (unscaled) coordinates
@@ -63,7 +65,7 @@
         if (f.caret === false) { caret.style.opacity = 0; return k; }
         let x, y, h;
         if (k === 0) [x, y, h] = edge(-1);
-        else { const a = edge(k - 2), b = edge(k - 1), p = clamp((lt - times[k - 1]) / GLIDE), e = 1 - Math.pow(1 - p, 3);
+        else { const a = edge(k - 2), b = edge(k - 1), p = GLIDE ? clamp((lt - times[k - 1]) / GLIDE) : 1, e = 1 - Math.pow(1 - p, 3);
           x = a[0] + (b[0] - a[0]) * (b[1] === a[1] ? e : 1); y = b[1]; h = b[2]; }
         const ch = caret.offsetHeight || h;
         caret.style.transform = `translate(${x + 1}px, ${y + (h - ch) / 2}px)`;

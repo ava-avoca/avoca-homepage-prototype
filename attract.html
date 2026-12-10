@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="mobile.css?v=42" />
   <!-- /shared nav styles -->
   <link rel="stylesheet" href="attract.css?v=4" />
+  <link rel="stylesheet" href="attract-form.css?v=2" />
 </head>
 <body class="cms as-body">
   <!-- shared nav: the site's nav bar + phone menu, filled from index.html by build-pages.py -->
@@ -112,11 +113,11 @@
                 <p class="np-sol-h">Marketing</p>
                 <div class="np-sub">
                   <div class="np-list np-big">
-                    <a href="attract.html" class="np-link">Attract</a>
                     <a href="direct-mail.html" class="np-link">Direct Mail</a>
                     <a href="speed-to-lead.html" class="np-link">Speed to Lead</a>
                     <a href="google-lsa.html" class="np-link">Google LSA</a>
                     <a href="web-chat.html" class="np-link">Web Chat</a>
+                    <a href="attract.html" class="np-link">Attract</a>
                   </div>
                 </div>
               </div>
@@ -201,32 +202,33 @@
           <p class="as-hero__lede">No more red tape.</p>
         </div>
         <div class="as-hero__action">
-          <a class="as-hero__cta as-hero__cta--lg" href="demo.html" data-demo-open aria-haspopup="dialog">Book Demo</a>
+          <a class="as-hero__cta as-hero__cta--lg" href="demo.html" data-demo-open aria-haspopup="dialog">Get Early Access</a>
         </div>
         <span class="as-rule" aria-hidden="true"><span class="as-rule__node"></span><span class="as-rule__node"></span></span>
       </section>
     </main>
-    <!-- Book Demo opens this pop-up (same fields as demo.html; prototype, nothing is sent). Without JS the button still goes to demo.html. -->
+    <!-- Get Early Access opens this pop-up: the standard two-step demo form; step 2 opens the Chili Piper inbound router (prefilled). Without JS the button still goes to demo.html. -->
     <dialog class="as-modal" id="asDemo" aria-labelledby="asDemoTitle">
-      <div class="as-signup as-modal__card">
+      <div class="as-modal__card cp-hero-card as-form-card">
         <button type="button" class="as-modal__close" data-demo-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-        <form class="as-modal__form" id="asDemoForm" novalidate>
-          <h2 class="as-signup__title" id="asDemoTitle">Book a demo</h2>
-          <p class="as-signup__note">A 30-minute walkthrough of Attract.</p>
-          <div class="as-signup__grid">
-            <input class="as-signup__field as-modal__wide" type="email" name="email" placeholder="Work email" aria-label="Work email" autocomplete="email" required />
-            <input class="as-signup__field" type="text" name="company" placeholder="Company name" aria-label="Company name" autocomplete="organization" required />
-            <input class="as-signup__field" type="tel" name="phone" placeholder="Phone number" aria-label="Phone number" autocomplete="tel" required />
-            <select class="as-signup__field" name="industry" aria-label="Industry" required><option value="" selected disabled hidden>Industry</option><option>HVAC</option><option>Plumbing</option><option>Electrical</option><option>Roofing</option><option>Pest Control</option><option>Restoration</option><option>Garage Doors &amp; Access</option><option>Energy (Oil &amp; Gas)</option><option>Auto</option><option>Home Services (General)</option><option>Other</option></select>
-            <select class="as-signup__field" name="location" aria-label="Company location" required><option value="" selected disabled hidden>Company location</option><option>United States</option><option>Canada</option><option>Australia</option></select>
-            <select class="as-signup__field as-modal__wide" name="volume" aria-label="Monthly call volume" required><option value="" selected disabled hidden>Monthly call volume</option><option>Below 100</option><option>100-300</option><option>300-1,000</option><option>1,000+</option></select>
-          </div>
-          <p class="as-form__error as-signup__error" id="asDemoErr" role="alert"></p>
-          <button type="submit" class="as-hero__cta as-hero__cta--lg as-signup__submit">Book Demo</button>
+        <div class="cta-steps" data-step="1" data-title2="Tell us about your business" data-chili="https://avoca.chilipiper.com/router/phased-demo---2026-territories---master-inbound-router">
+          <div class="cta-sub"><span class="cta-seg"><i></i></span><h2 class="cta-title" id="asDemoTitle">Get early access</h2><span class="cta-seg"><i></i></span></div>
+        <form class="cta-form cta-step1" novalidate>
+          <label class="cta-email"><input type="email" placeholder="Work Email" aria-label="Work email" autocomplete="email"><svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 2l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+          <p class="cta-err" hidden>Add in your work email.</p>
+          <button type="submit" class="btn as-form-btn">Continue</button>
         </form>
-        <div class="as-modal__done" id="asDemoDone" hidden>
-          <h2 class="as-signup__title">Request sent</h2>
-          <p class="as-signup__note">We'll be in touch shortly to set up your demo.</p>
+        <form class="cta-form cta-step2" hidden novalidate>
+          <div class="cta-fields">
+            <label class="cta-f cta-wide"><select required><option value="" selected disabled hidden>Industry</option><option>HVAC</option><option>Plumbing</option><option>Electrical</option><option>Roofing</option><option>Pest Control</option><option>Restoration</option><option>Garage Doors & Access</option><option>Energy (Oil & Gas)</option><option>Auto</option><option>Home Services (General)</option><option>Other</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+            <label class="cta-f"><input type="tel" placeholder="Phone Number" autocomplete="tel"></label>
+            <label class="cta-f"><input type="text" placeholder="Company name" autocomplete="organization"></label>
+            <label class="cta-f"><select required><option value="" selected disabled hidden>Company Location</option><option>United States</option><option>Canada</option><option>Australia</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+            <label class="cta-f"><select required><option value="" selected disabled hidden>Monthly Call Volume</option><option>Below 100</option><option>100-300</option><option>300-1,000</option><option>1,000+</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+          </div>
+          <button type="submit" class="btn as-form-btn">Pick a Time</button>
+        </form>
+        <div class="cta-done" hidden><p>Pick a time in the scheduler that just opened.</p><a class="cta-chili" href="https://avoca.chilipiper.com/router/phased-demo---2026-territories---master-inbound-router" target="_blank" rel="noopener">Open the scheduler</a></div>
         </div>
       </div>
     </dialog>
@@ -241,28 +243,15 @@
     // the site nav sits clear over the beams at the top and turns deep navy once you scroll
     const atTop = () => document.body.classList.toggle("at-top", window.scrollY < 8);
     atTop(); addEventListener("scroll", atTop, { passive: true });
-    // ---- Book Demo pop-up ----
+    // ---- Get Early Access pop-up: the site's standard two-step demo form (cta-form.js), step 2 hands off to Chili Piper ----
     const dlg = document.getElementById("asDemo");
     if (dlg && dlg.showModal) {
-      const form = document.getElementById("asDemoForm"), err = document.getElementById("asDemoErr"), done = document.getElementById("asDemoDone");
       const close = () => dlg.close();
       document.querySelectorAll("[data-demo-open]").forEach(a => a.addEventListener("click", e => {
-        e.preventDefault();
-        form.hidden = false; done.hidden = true; err.textContent = "";
-        dlg.showModal(); form.elements.email.focus();
+        e.preventDefault(); dlg.showModal(); dlg.querySelector('input[type="email"]').focus();
       }));
       dlg.querySelector("[data-demo-close]").addEventListener("click", close);
-      // a click on the dimmed backdrop (outside the card) closes it
       dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
-      form.addEventListener("input", () => { err.textContent = ""; });
-      form.addEventListener("submit", e => {
-        e.preventDefault();
-        const email = form.elements.email.value.trim();
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = "Add in your work email."; return form.elements.email.focus(); }
-        const missing = [...form.elements].find(f => f.required && !f.value.trim());
-        if (missing) { err.textContent = "Fill in every field so we can set up your demo."; return missing.focus(); }
-        err.textContent = ""; form.reset(); form.hidden = true; done.hidden = false;
-      });
     }
     // ---- beams (AttractBeams.tsx): WebGL slats of light, glow grows from the centre on load ----
     const VS = `
@@ -375,5 +364,6 @@ void main() {
   <script src="btn.js?v=3"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="mobile.js?v=36"></script>
+  <script src="cta-form.js?v=3"></script>
 </body>
 </html>

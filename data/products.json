@@ -564,15 +564,18 @@
         "items": [
           {
             "big": "92%",
-            "text": "of leads contacted within 30 seconds"
+            "text": "of leads contacted within 30 seconds",
+            "head": "Speed"
           },
           {
             "big": "10%",
-            "text": "higher booking rate with calls and texts vs. text alone"
+            "text": "higher booking rate with calls and texts vs. text alone",
+            "head": "Omni-channel"
           },
           {
             "big": "3x",
-            "text": "higher booking rate with 3⁠–⁠4 touches"
+            "text": "higher booking rate with 3⁠–⁠4 touches",
+            "head": "Multi-touch"
           }
         ]
       },
@@ -708,8 +711,16 @@
         }
       },
       "film": {
-        "label": "Product animation: one finished install becomes a printed postcard mailed to the neighborhood, and new jobs book",
-        "anim": "assets/direct-mail/hero/anim.html"
+        "label": "Direct mail header video",
+        "video": "assets/direct-mail/film.mp4",
+        "poster": "assets/direct-mail/film-poster.jpg",
+        "quote": {
+          "company": "Brody Pennell",
+          "text": "Having the ability to create our own mailers in-house has been a huge advantage for us.",
+          "by": "David Salgado, Brody Pennell",
+          "link": "Read the case study",
+          "href": "customer.html?slug=brody-pennell-direct-mail"
+        }
       },
       "why": {
         "title": "Why it works",

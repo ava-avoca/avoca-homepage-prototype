@@ -358,8 +358,8 @@ function mv(a, b, p, arc = 40) { const e = io(p); const x = lerp(a[0], b[0], e),
 
 
 // live dot: no pulse; it turns 90deg a second and morphs circle -> square -> circle on each quarter turn (seamless over T)
-function morph(el, t, vars) { const r = (t * 90) % 360, ph = (r % 90) / 90, br = 50 * Math.abs(1 - 2 * ph);
-  if (vars) { el.style.setProperty('--rot', r + 'deg'); el.style.setProperty('--br', br + '%'); } else { el.style.transform = `rotate(${r}deg)`; el.style.borderRadius = br + '%'; } }
+function morph(el, t, vars) { const ph = (t % 1), br = 50 * (0.5 + 0.5 * Math.cos(ph * 2 * Math.PI)); // circle <-> square, no rotation
+  if (vars) { el.style.setProperty('--rot', '0deg'); el.style.setProperty('--br', br + '%'); } else { el.style.transform = 'none'; el.style.borderRadius = br + '%'; } }
 window.render = function (t) {
   t = ((t % T) + T) % T;
   drawBg(t);

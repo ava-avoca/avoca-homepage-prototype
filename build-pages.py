@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "276"
+V = "277"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -2249,36 +2249,13 @@ def _pr_track(T):
     </section>
 """
 def _pr_proof(X):
-    # Speed to Lead "Our data backs it up": a navy band of three white cards, one per claim from Carey's STL data slide
-    # (Speed / Omni-channel / Multi-touch), each a big number, one line and a small static chart (Carey, Slack 2026-12-09:
-    # "lets incorporate some of this data with speed to lead page"). "pairs" = two bars per comparison (the faster or
-    # fuller one full width, the other 1/ratio of it); "cols" = a small column chart, highlighted columns in blue.
-    def pairs(V):
-        out = ""
-        for r in V["rows"]:
-            hd = f'<b>{_e(r["x"])}</b> {_e(r["what"])}' if r.get("x") else _e(r["what"])
-            out += (f'<div class="px-pair"><p class="px-ph">{hd}</p>'
-                    f'<div class="px-row px-on"><span>{_e(r["a"])}</span><i style="--w:100%"></i></div>'
-                    f'<div class="px-row"><span>{_e(r["b"])}</span><i style="--w:{100 / r["ratio"]:.1f}%"></i></div></div>')
-        return out
-    def cols(V):
-        top = max(c[1] for c in V["cols"])
-        bars = "".join(f'<li class="{"px-on" if len(c) > 2 and c[2] else ""}"><em>{c[1]:g}%</em><i style="--k:{c[1] / top:.3f}"></i><span>{_e(c[0])}</span></li>' for c in V["cols"])
-        return f'<p class="px-ph">{_e(V["title"])}</p><ul class="px-cols">{bars}</ul>'
-    # tag and viz are optional: without them a card is just the big number and one line (Carey, Slack 2026-12-09: "this is
-    # too hard to read and needs. simpler." about the version with labels and charts).
-    def viz(V): return f'<div class="px-viz">{pairs(V) if V["type"] == "pairs" else cols(V)}</div>'
-    cards = "".join(f"""
-          <li class="px-card">{f'<h3>{_e(c["tag"])}</h3>' if c.get("tag") else ""}
-            <p class="px-big">{_e(c["big"])}</p>
-            <p class="px-line">{_e(c["text"])}</p>{viz(c["viz"]) if c.get("viz") else ""}
-          </li>""" for c in X["items"])
-    return f"""    <section class="pr-gb pr-px" aria-labelledby="prProof">
-      <div class="pr-px-in">
-        <div class="pr-px-hd"><h2 id="prProof">{_e(X["title"])}</h2>{f'<p class="pr-gb-text">{_e(X["sub"])}</p>' if X.get("sub") else ""}</div>
-        <ul class="px-grid" role="list">{cards}
-        </ul>
-      </div>
+    # Speed to Lead "Our data backs it up": three claims from Carey's STL data slide (Speed / Omni-channel / Multi-touch).
+    # Dec 10 (Esteban): the partners page's results row instead of the navy band: numbers roll up on scroll (outbound.js),
+    # a small header and the one-line description under each, divider lines on the parchment
+    items = "".join(f'<li><b>{_e(c["big"])}</b><span>{_e(c.get("head", ""))}</span><em>{_e(c["text"])}</em></li>' for c in X["items"])
+    return f"""    <section class="pr-nums" aria-labelledby="prProof">
+      <h2 class="sg-h2" id="prProof">{_e(X["title"])}</h2>
+      <ul class="sg-num-list pt-nums" aria-label="{_e(X["title"])}">{items}</ul>
     </section>
 """
 def _pr_route(R):
@@ -2595,6 +2572,12 @@ def _pr_voices(P):  # AI CSR hero: three V3 voices as glass tiles on the 12-colu
       </div>
     </section>
 """
+_QMARK = '<span class="sg-qmark" aria-hidden="true"><svg viewBox="0 0 448 512"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64L0 216zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-136z"/></svg></span>'
+def _film_quote(Q):
+    # the PE page's story card (quote + "Read the story" tag), pinned bottom-left on a product page's header video
+    return (f'<figure class="cr-team-quote sg-quote ob-film-quote"><p class="sg-q-name">{_e(Q["company"])}</p>'
+            f'<blockquote class="sg-pf-q">{_QMARK}{_e(Q["text"])}</blockquote><figcaption>{_e(Q["by"])}</figcaption>'
+            f'<a class="sg-q-link" href="{Q["href"]}">{_e(Q["link"])} <svg class="cr-arr" data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a></figure>')
 def _pr_page(P):
     H, W_, F = P["hero"], P["why"], P["film"]
     art = _HX_ART.get(P["slug"], [])
@@ -2616,8 +2599,8 @@ def _pr_page(P):
       </div>
     </section>
 """ if P.get("faq") else "")
-    film = _pr_voices(P) if P.get("voices") else f"""    <section class="ob-film" aria-label="{_e(F["label"])}">
-      <div class="ob-film-frame" role="img" aria-label="{_e(F["label"])}"><video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"]["poster"]}" autoplay muted loop playsinline aria-hidden="true"></video><iframe class="ob-film-anim" data-src="{F["anim"]}"{f' data-ext="{F["ext"]}"' if F.get("ext") else ""} title="{_e(F["label"])}" aria-hidden="true" tabindex="-1"></iframe></div>
+    film = _pr_voices(P) if P.get("voices") else f"""    <section class="ob-film{" ob-film-vid" if not F.get("anim") else ""}" aria-label="{_e(F["label"])}">
+      <div class="ob-film-frame" role="img" aria-label="{_e(F["label"])}"><video class="ob-film-bg" src="{F.get("video", _ob["film"]["video"])}" poster="{F.get("poster", _ob["film"]["poster"])}" autoplay muted loop playsinline aria-hidden="true"></video>{f'''<iframe class="ob-film-anim" data-src="{F["anim"]}"{f' data-ext="{F["ext"]}"' if F.get("ext") else ""} title="{_e(F["label"])}" aria-hidden="true" tabindex="-1"></iframe>''' if F.get("anim") else ""}</div>{_film_quote(F["quote"]) if F.get("quote") else ""}
     </section>
 """
     pvjs = ('  <script src="pr-voices.js?v={V}"></script>\n' if P.get("voices") else "") + ('  <script src="pr-vs.js?v={V}"></script>\n' if P.get("features", {}).get("vs", {}).get("play") else "") + ('  <script src="pr-track.js?v={V}"></script>\n' if P.get("track") else "") + ('  <script src="pr-route.js?v={V}"></script>\n' if P.get("route") else "")

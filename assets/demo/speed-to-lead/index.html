@@ -10,6 +10,15 @@
   .lead .l2 { margin-top: 3px; font-size: 14px; color: var(--mute); }
   .lead .el { margin-left: auto; position: relative; width: 140px; height: 28px; flex: none; }
   .lead .el .tag { position: absolute; right: 0; top: 0; height: 28px; padding: 0 10px; font-size: 14px; white-space: nowrap; }
+  /* header lines up with the phone's left edge; the status tag (Just now / About 1 min / Booked) sits at the bottom centre of the panel */
+  .lead { left: 163px; padding: 0; }
+  .el-bot { position: absolute; left: 0; right: 0; bottom: 32px; height: 32px; z-index: 5; pointer-events: none; }
+  .el-bot .tag { position: absolute; left: 0; right: 0; top: 0; width: max-content; height: 32px; margin: 0 auto; padding: 0 12px; font-size: 15px; white-space: nowrap; }
+  /* one constant blue button: it fades in once and stays; only the icon + text inside swap (stacked in one grid cell, so the button
+     keeps the width of its longest state and never jumps) */
+  .el-bot .stl-tag { display: grid; height: 36px; padding: 0 14px; font-size: 16px; }
+  .el-bot .stl-tag .st { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .el-bot .stl-tag .st .ph, .el-bot .stl-tag .st svg { font-size: 20px; width: 20px; height: 20px; }
   .tag .ph { font-size: 15px; }
   .tag.won { background: var(--green); border-color: var(--green); color: #fff; }
 
@@ -50,9 +59,8 @@
   <div class="scene stl">
     <div class="card lead" data-in="0.15"><div class="src" data-icon="Storefront"></div>
       <div><div class="l1">New lead · Angi</div><div class="l2">Water heater · 80211</div></div>
-      <div class="el"><span class="tag" data-in="0.15" data-out="0.85"><i data-icon="Clock"></i>Just now</span>
-        <span class="tag on" data-in="1.0" data-out="3.75"><i data-icon="Clock"></i>About 1 min</span>
-        <span class="tag won" data-in="3.9"><i data-icon="Check"></i>Booked</span></div></div>
+      </div>
+    <div class="el el-bot"><span class="tag on stl-tag" data-in="0.15"><span class="st" data-in="0.15" data-out="0.85"><i data-icon="Clock"></i>Just now</span><span class="st" data-in="1.0" data-out="3.75"><i data-icon="Clock"></i>About 1 min</span><span class="st" data-in="3.9"><i data-icon="Check"></i>Booked</span></span></div>
     <div class="phone">
       <div class="status"><span>9:41</span><span class="sig"><i></i></span></div>
       <div class="thd" data-in="0.9"><div class="av"><img src="/assets/demo/kit/people/p-summit.jpg" alt=""></div>
@@ -69,9 +77,8 @@
   <div class="scene stl">
     <div class="card lead" data-in="0.15"><div class="src" data-icon="Globe"></div>
       <div><div class="l1">New lead · Website form</div><div class="l2">AC not cooling · 80027</div></div>
-      <div class="el"><span class="tag" data-in="0.15" data-out="0.85"><i data-icon="Clock"></i>Just now</span>
-        <span class="tag on" data-in="1.0" data-out="4.85"><i data-icon="Clock"></i>About 1 min</span>
-        <span class="tag won" data-in="5.0"><i data-icon="Check"></i>Booked</span></div></div>
+      </div>
+    <div class="el el-bot"><span class="tag on stl-tag" data-in="0.15"><span class="st" data-in="0.15" data-out="0.85"><i data-icon="Clock"></i>Just now</span><span class="st" data-in="1.0" data-out="4.85"><i data-icon="Clock"></i>About 1 min</span><span class="st" data-in="5.0"><i data-icon="Check"></i>Booked</span></span></div>
     <div class="phone">
       <div class="status"><span>9:41</span><span class="sig"><i></i></span></div>
       <div class="thd" data-in="0.9" data-out="2.0"><div class="av"><img src="/assets/demo/kit/people/p-summit.jpg" alt=""></div>
@@ -93,11 +100,8 @@
   <div class="scene stl">
     <div class="card lead" data-in="0.15"><div class="src" data-icon="FacebookLogo"></div>
       <div><div class="l1">New lead · Facebook form</div><div class="l2">Clogged drain · 80301</div></div>
-      <div class="el"><span class="tag" data-in="0.15" data-out="0.85"><i data-icon="Clock"></i>Just now</span>
-        <span class="tag on" data-in="1.0" data-out="2.55"><i data-icon="Clock"></i>About 1 min</span>
-        <span class="tag on" data-in="2.7" data-out="3.6"><i data-icon="Clock"></i>5 min later</span>
-        <span class="tag on" data-in="3.75" data-out="5.75"><i data-icon="Clock"></i>Next morning</span>
-        <span class="tag won" data-in="5.9"><i data-icon="Check"></i>Booked</span></div></div>
+      </div>
+    <div class="el el-bot"><span class="tag on stl-tag" data-in="0.15"><span class="st" data-in="0.15" data-out="0.85"><i data-icon="Clock"></i>Just now</span><span class="st" data-in="1.0" data-out="2.55"><i data-icon="Clock"></i>About 1 min</span><span class="st" data-in="2.7" data-out="3.6"><i data-icon="Clock"></i>5 min later</span><span class="st" data-in="3.75" data-out="5.75"><i data-icon="Clock"></i>Next morning</span><span class="st" data-in="5.9"><i data-icon="Check"></i>Booked</span></span></div>
     <div class="phone">
       <div class="status"><span>9:41</span><span class="sig"><i></i></span></div>
       <div class="thd" data-in="0.9"><div class="av"><img src="/assets/demo/kit/people/p-summit.jpg" alt=""></div>
@@ -120,9 +124,8 @@
   <div class="scene stl s4">
     <div class="card lead" data-in="0.15"><div class="src" data-icon="Code"></div>
       <div><div class="l1">New lead · API Webhook</div><div class="l2">Furnace tune-up · 80020</div></div>
-      <div class="el"><span class="tag" data-in="0.15" data-out="1.55"><i data-icon="Clock"></i>Just now</span>
-        <span class="tag on" data-in="1.7" data-out="3.45"><i data-icon="Clock"></i>About 1 min</span>
-        <span class="tag won" data-in="3.6"><i data-icon="Check"></i>Booked</span></div></div>
+      </div>
+    <div class="el el-bot"><span class="tag on stl-tag" data-in="0.15"><span class="st" data-in="0.15" data-out="1.55"><i data-icon="Clock"></i>Just now</span><span class="st" data-in="1.7" data-out="3.45"><i data-icon="Clock"></i>About 1 min</span><span class="st" data-in="3.6"><i data-icon="Check"></i>Booked</span></span></div>
     <div class="card jr">
       <div class="jh"><div><div class="jk">Lead Journey</div><div class="jn">Jordan Lee</div><div class="jp">(303) 555-0147</div></div>
         <div class="jb"><span class="tag ok" data-in="4.4"><i data-icon="ArrowSquareOut"></i>Job in ServiceTitan</span></div></div>

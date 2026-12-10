@@ -747,6 +747,8 @@ body.has-sky .ob-title .ob-t2 { color: #fff; }
 body.has-sky .nav.float::before { transition: background-color .3s ease, border-color .3s ease; }
 body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
 
+/* Product pages with a placeholder film (direct mail): headline on parchment, full-width 2:1 video slot underneath */
+.ob-film-vid .ob-film-frame { aspect-ratio: 2 / 1; }
 /* ---------- Hero frame: the homepage's blueprint rails run down the hero and film; text sits on the same edges as the content below ---------- */
 .ob-bp { border-bottom: 0; }
 .ob-bp .ob-hero { padding-left: calc((100% - min(1350px, var(--fw) - 138px)) / 2); padding-right: calc((100% - min(1350px, var(--fw) - 138px)) / 2); }
@@ -827,7 +829,7 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 @keyframes vsRing { 50% { background: rgba(0, 114, 206, .22); } }
 /* Web Chat: Simple Scheduler slots inside Avoca's last answer (row 5th item in products.json); the picked slot fills in a
    beat after the answer lands. */
-.vs-ans .vs-slots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.vs-ans .vs-slots { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 10px; } /* stacked under the quote, one per line */
 .vs-slot { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border: 1px solid var(--blue); background: #fff; color: var(--blue); font: 600 .875rem/1.2 var(--sans); white-space: nowrap; transition: background-color .3s, color .3s; }
 .vs-slot svg { width: 12px; height: 12px; display: none; }
 .vs-slot.is-pick { background: var(--blue); color: #fff; }
@@ -1145,6 +1147,14 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 
 /* Product FAQ: FAQ eyebrow, condensed description H2 below */
 .pr-page .sg-faq .pr-faq-k { font-weight: 600; }
+
+/* film quote: a small version of the PE page's story card (quote + "Read the story" tag on its top edge), bottom-right on the header video */
+.ob-film { position: relative; }
+.ob-film .ob-film-quote { z-index: 3; left: auto; right: calc(var(--edge-r, var(--pad)) + 8px); bottom: clamp(24px, 3vw, 48px); width: min(23rem, calc(100% - 2 * var(--pad) - 8px)); padding: 20px 22px 16px; box-shadow: 6px 6px 0 var(--blue); }
+.ob-film-quote blockquote.sg-pf-q { margin-bottom: 10px; padding-left: 24px; font-size: 1.125rem; line-height: 1.38; }
+.ob-film-quote .sg-qmark { top: 4px; }
+.ob-film-quote figcaption { font-size: .875rem; }
+@media (max-width: 767px) { .ob-film-vid .ob-film-frame { aspect-ratio: auto; height: 420px; } .ob-film .ob-film-quote { left: var(--pad); right: calc(var(--pad) + 6px); width: auto; } }
 .pr-page .sg-faq .pr-faq-h { max-width: 18ch; font-size: clamp(1.75rem, 2.5vw, 2.5rem); letter-spacing: -.025em; line-height: 1.12; }
 /* on load the lines draw themselves together (same duration, linear): rails run down from the nav rule while the crossing rule opens from the centre; each dot lands the moment its two lines meet */
 @keyframes ob-rail { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
@@ -1236,3 +1246,46 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 .gb-flow .gb-done div { font-size: 15px; } .gb-flow .gb-done b { font-size: 20px; } .gb-flow .gb-done em { font-size: 14px; }
 @media (max-width: 1023px) { .gb-flow .gb-pick, .gb-flow .gb-done { right: 0; bottom: 0; } }
 @media (prefers-reduced-motion: reduce) { .gb-flow .gb-done { display: none; } .gb-flow .gb-ad:not(.gb-ad-us) { opacity: 1; } }
+
+/* divider rails are only for pages with a product animation: video-only films (direct mail) drop the rails, dots and crossing rule */
+.ob-bp:has(.ob-film-vid) .bp-frame, .ob-bp .ob-film-vid::before { display: none; }
+
+/* "Our data backs it up" (Speed to Lead): roomier band, no white rounded cards; each stat sits on the navy between solid sharp rules
+   (a blue bar on top, cream hairlines between), big number in Special Gothic Expanded, all in brand navy / blue / cream */
+.pr-px .pr-px-in { padding-top: clamp(64px, 7vw, 112px); padding-bottom: clamp(64px, 7vw, 112px); color: var(--cream, #f8f6f2); }
+.pr-px .px-grid { column-gap: 0; }
+.pr-px .px-card { padding: clamp(24px, 2.4vw, 36px) clamp(20px, 2.4vw, 36px) 4px; background: transparent; color: var(--cream, #f8f6f2); border-radius: 0;
+  border-top: 3px solid var(--blue); border-left: 1px solid color-mix(in srgb, var(--cream, #f8f6f2) 28%, transparent); }
+.pr-px .px-card:first-child { border-left: 0; padding-left: 0; }
+.pr-px .px-card > .px-big:first-child { font: 400 clamp(56px, 5.4vw, 88px)/.95 "Special Gothic Expanded One", var(--font-sans); letter-spacing: -.02em; color: var(--cream, #f8f6f2); }
+.pr-px .px-card > .px-big:first-child + .px-line { margin-top: 18px; color: color-mix(in srgb, var(--cream, #f8f6f2) 78%, transparent); }
+@media (max-width: 1023px) {
+  .pr-px .px-grid { row-gap: 0; }
+  .pr-px .px-card, .pr-px .px-card:first-child { border-left: 0; padding: 24px 0 28px; }
+}
+
+/* "Our data backs it up" (Speed to Lead, _pr_proof): the partners page's results row on the parchment. Header above, three numbers
+   that roll up as they scroll in (outbound.js), each with a small header and a one-line description under a navy divider line. */
+.pr-nums { padding: 0 var(--edge-r) clamp(96px, 10vw, 160px) var(--edge-l); }
+.pr-nums .sg-h2 { margin: 0 0 clamp(32px, 3.4vw, 52px); }
+.pr-nums .pt-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pr-nums .sg-num-list em { line-height: 1.35; max-width: 32ch; }
+/* slot-machine digits (same as partners.css): a 0-9 reel per digit, faded top and bottom */
+.pr-nums .pt-nums b span { max-width: none; font: inherit; line-height: inherit; color: inherit; }
+.pr-nums .pt-odo { display: inline-block; margin: -.2em -.15em; padding: 0 .15em; line-height: 1.4; font-variant-numeric: tabular-nums;
+  -webkit-mask-image: linear-gradient(transparent 0, #000 16%, #000 90%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 16%, #000 90%, transparent 100%); }
+.pr-nums .pt-odo .od { display: inline-block; vertical-align: top; height: 1.4em; clip-path: inset(0 -.3em); }
+.pr-nums .pt-odo .od-c { display: inline-block; vertical-align: top; }
+.pr-nums .pt-odo .od-s { display: block; translate: 0 calc(var(--from) * -1.4em); }
+.pr-nums .pt-odo .od-s > span { display: block; height: 1.4em; }
+.pr-nums .pt-nums b.go .od-s { translate: 0 calc(var(--to) * -1.4em); transition: translate 1.25s cubic-bezier(.22, 1, .36, 1); }
+.pr-nums .pt-nums.odo b:not(.go) { opacity: 0; transform: translateY(14px); }
+.pr-nums .pt-nums b { display: inline-block; transition: opacity .6s ease, transform .9s cubic-bezier(.16, 1, .3, 1); }
+@media (max-width: 767px) { .pr-nums .pt-nums { grid-template-columns: 1fr; row-gap: 40px; } }
+.pr-nums .pt-odo.pt-done { -webkit-mask-image: none; mask-image: none; }
+.pr-nums .pt-nums b { display: block; height: 1em; } /* same height while rolling and once settled, so the labels never move */
+/* each reel is exactly as wide as its final digit (hidden .od-w), the rolling strip centred over it, so no gaps while rolling */
+.pr-nums .pt-odo { font-variant-numeric: normal; }
+.pr-nums .pt-odo .od { position: relative; }
+.pr-nums .pt-odo .od-w { display: inline-block; visibility: hidden; }
+.pr-nums .pt-odo .od-s { position: absolute; left: -.3em; right: -.3em; top: 0; text-align: center; }
