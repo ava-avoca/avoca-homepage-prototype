@@ -81,7 +81,7 @@
     ["One source of truth", "chart"],
     ["Grows with your business", "locations"],
   ];
-  const DESC = ["CSRs, dispatchers, managers and the AI share every call, text and lead.", "Calls, leads, campaigns and revenue in one dashboard.", "Every location side by side, run from one account."];
+  const DESC = ["CSRs, dispatchers, and managers work from one AI operating layer.", "Calls, leads, campaigns and revenue in one dashboard.", "Every location side by side, run from one account."];
   const list = document.createElement("aside");
   list.className = "rg-list rg-points";
   list.innerHTML = POINTS.map(([t, ic], i) =>
