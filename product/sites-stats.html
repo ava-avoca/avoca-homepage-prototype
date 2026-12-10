@@ -272,8 +272,11 @@ html,body{margin:0!important;padding:0!important;width:100%!important;height:100
 .frame{width:100%!important;height:100%!important;aspect-ratio:auto!important;border-radius:0!important;margin:0!important;background:transparent!important}
 #stage,.stage{background:transparent!important}
 .card.notrace .edges{opacity:0!important}.ready .slot.active .card .edges{opacity:1!important}
-/* product A: stats panel wider, running into the floor of the box */
-.dash{left:85px!important;width:840px!important;padding-bottom:40px!important}
+/* product A: no stats dashboard (Carey, Dec 10). Once the frames hug, the stack settles lower and larger in the room the
+   dashboard used, and the landing pages take turns in color */
+.dash{display:none!important}
+.stack{transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+.ready .stack{transform:translateY(110px)}
 </style>
 </head>
 <body>
@@ -452,7 +455,16 @@ const LAYOUTS = {
 const STEP = 118, FINAL = SITES.map((_,i) => 49 + i*STEP);
 const CENTER = (FINAL[0] + FINAL[FINAL.length-1]) / 2, SPREAD = 1.32;
 const EXP = FINAL.map(x => CENTER + (x - CENTER) * SPREAD);
-let K = 1, timers = [], ready = false, current = null;
+let K = 1, timers = [], ready = false, current = null, cyc = 0, held = false;
+const CYCLE = 1800;                               // each landing page gets its turn in color
+// only the frames you can actually see in the box take a turn (the outer ones bleed past its edges)
+const seen = (i) => { const r = slots[i].firstElementChild.getBoundingClientRect(), c = r.left + r.width / 2; return c > 0 && r.right < document.documentElement.clientWidth + 8; };
+function cycle(){ clearInterval(cyc); if (reduce) return; cyc = setInterval(() => {
+  if (!ready || held) return;
+  let n = current === null ? DEF : current;
+  for (let k = 0; k < SITES.length; k++) { n = (n + 1) % SITES.length; if (seen(n)) break; }
+  setActive(n);
+}, CYCLE); }
 const DEF = 2;                                    // Coolpoint HVAC is the site pulled out by default
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -461,21 +473,21 @@ SITES.forEach((s,i) => {
   const slot = document.createElement("div");
   slot.className = "slot";
   slot.style.zIndex = SITES.length - i;            // left frames sit in front; hover never changes this
-  slot.innerHTML = `<div class="card" tabindex="0" role="button" aria-label="${s.name}: show stats">
+  slot.innerHTML = `<div class="card" tabindex="0" role="button" aria-label="${s.name} landing page">
       <div class="chrome"><span class="grip"></span><span>${s.url}</span><span class="size">1440</span><span class="plus">+</span></div>
       <div class="site ${s.cls}"><div class="skin"></div>${LAYOUTS[s.key](s, IMAGES[s.key])}</div>
       <div class="edges"><i class="t"></i><i class="r"></i><i class="b"></i><i class="l"></i></div>
     </div>`;
   stack.appendChild(slot);
   const card = slot.querySelector(".card");
-  const go = () => ready && setActive(i);
+  const go = () => { held = true; ready && setActive(i); };
   card.addEventListener("mouseenter", go);
   card.addEventListener("focus", go);
   card.addEventListener("click", e => { e.stopPropagation(); go(); });
-  card.addEventListener("blur", () => ready && setActive(DEF));
+  card.addEventListener("blur", () => { held = false; });
 });
 const slots = [...stack.children];
-stack.addEventListener("mouseleave", () => ready && setActive(DEF));
+stack.addEventListener("mouseleave", () => { held = false; });
 document.addEventListener("click", () => ready && current !== DEF && setActive(DEF));
 
 /* ---- scale stage to viewport ---- */
@@ -543,7 +555,7 @@ function setActive(i){
 const T = { trace:0, lay:[150,600], fill:[500,1350], hug:[1150,550], stats:1550, stagger:40 }; // product A: tightened (was lay 500–1150, fill 1050–2300, hug 2050, stats 2950)
 function at(ms, fn){ timers.push(setTimeout(fn, ms)); }
 function play(){
-  timers.forEach(clearTimeout); timers = []; ready = false; tweenId++; current = null;
+  timers.forEach(clearTimeout); timers = []; ready = false; tweenId++; current = null; clearInterval(cyc); held = false;
   document.body.classList.add("resetting");
   document.body.classList.remove("hovering","ready");
   const dash = document.getElementById("dash"); dash.classList.remove("show");
@@ -583,7 +595,7 @@ function play(){
     at(ms(T.fill[0] + d), () => site.classList.add("painted"));
   });
   at(ms(T.hug[0] + T.hug[1]), () => document.body.classList.add("ready"));
-  at(ms(T.stats), () => { dash.classList.add("show"); ready = true; setActive(DEF); });
+  at(ms(T.stats), () => { ready = true; setActive(DEF); cycle(); });
   at(ms(T.stats) + 1200, () => parent.postMessage({ avocaAnimDone: true }, "*"));
 }
 // edge-trace transitions scale with slow-mo too
@@ -611,7 +623,7 @@ syncSpeed();
     jobs.forEach((j, i) => { j.due = now + j.rem; j.h = _st(() => { jobs.delete(i); j.fn(); }, j.rem); }); document.getAnimations().forEach((a) => a.play()); };
   addEventListener("message", (e) => { if (e.data && e.data.avocaPlay) thaw(); });
   // product A: stay blank until the page's dots have opened into frames, then build; {reset} blanks it again
-  function blank(){ timers.forEach(clearTimeout); timers = []; ready = false; tweenId++; current = null;
+  function blank(){ timers.forEach(clearTimeout); timers = []; ready = false; tweenId++; current = null; clearInterval(cyc); held = false;
     document.body.classList.add("resetting"); document.body.classList.remove("hovering","ready");
     document.getElementById("dash").classList.remove("show");
     slots.forEach(s => { s.getAnimations().forEach(a => a.cancel()); s.classList.remove("active"); s.style.opacity = "0"; s.firstElementChild.classList.remove("trace"); });

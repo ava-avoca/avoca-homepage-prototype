@@ -105,12 +105,14 @@
 
   /* One customer through the whole journey (homepage + industry pages: their list has the "Win the customer" phases).
    * Under the product scene, Alejandro (the caller in the call scene) moves along a track to the open step and his
-   * lifetime revenue counts up; on phones each step ends with his total so far. Illustrative numbers. */
+   * lifetime revenue counts up; on phones each step ends with his total so far. Illustrative numbers.
+   * Five stops: search, reach out, call, the job itself (Avo in the Field), due again. */
   const JOURNEY = [
     { ev: "Alejandro finds you on Google", add: 0 },
     { ev: "Alejandro books a tune-up by text", add: 129 },
     { ev: "Alejandro calls and books an AC repair", add: 640 },
-    { ev: "Alejandro books his new system", add: 10800 },
+    { ev: "Alejandro becomes a member on the job", add: 199 },
+    { ev: "Alejandro books a new AC", add: 10800 },
   ];
   if (sec.querySelector(".ft-phase") && !clickOnly && N === JOURNEY.length) {
     const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
