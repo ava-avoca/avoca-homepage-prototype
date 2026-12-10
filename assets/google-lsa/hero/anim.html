@@ -224,6 +224,15 @@ body { font-weight:500; }
 #L2 .fi { width:48px; height:48px; font-size:24px; border-radius:12px; }
 #L2 .fn { font-size:19px; line-height:24px; }
 #L2 .fs { font-size:16px; line-height:22px; margin-top:3px; }
+/* condensed: no header row, three tiles (Answered dropped), a shorter chart and two latest jobs, so the panel is less tall */
+#L2 { padding: 36px 44px; }
+#L2 .tiles { margin-top:0; }
+#L2 .tile:nth-child(2) { display:none; }
+#L2 .tile { padding: 20px 24px 18px; }
+#L2 .tv { font-size:56px; margin-top:6px; }
+#L2 .rgrid { margin-top:28px; }
+#L2 .bars { height:150px; margin-top:16px; }
+#L2 .fr { padding: 14px 0; }
 .logo.photo { background:#efe8dc url(biz.jpg) center / cover no-repeat; filter: saturate(.88) contrast(1.04); }  /* Unsplash: Joel Muniz */
 .av { overflow:hidden; }
 .av img { width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.88) contrast(1.04); }
@@ -294,7 +303,6 @@ body { font-weight:500; }
 
     <!-- ROI -->
     <div class="layer" id="L2">
-      <div class="rhead"><div><div class="rtitle">Google LSA · November</div></div><div class="livebadge"><div class="dot"></div>Live</div></div>
       <div class="tiles">
         <div class="tile"><div class="tl">Leads</div><div class="tv" id="s1"></div></div>
         <div class="tile"><div class="tl">Answered</div><div class="tv" id="s2"></div></div>
@@ -302,14 +310,13 @@ body { font-weight:500; }
         <div class="tile"><div class="tl">Cost per job</div><div class="tv" id="s4"></div></div>
       </div>
       <div class="rgrid" id="rgrid">
-        <div class="chart"><div class="chd">By week
+        <div class="chart"><div class="chd">November
             <div class="lg" id="lg"><span><i style="background:#7fbcf0"></i>Leads</span><span><i style="background:#0072ce"></i>Booked</span></div></div>
           <div class="bars" id="bars"></div>
           <div class="days"><span>Nov 1–7</span><span>Nov 8–14</span><span>Nov 15–21</span><span>Nov 22–30</span></div></div>
         <div class="feed"><div class="fhd">Latest jobs</div>
           <div class="fr"><div class="fi"><i class="ph-bold ph-flame"></i></div><div><div class="fn">Furnace repair</div><div class="fs">Dan Whitaker · Today</div></div></div>
           <div class="fr"><div class="fi"><i class="ph-bold ph-thermometer"></i></div><div><div class="fn">Heat pump check</div><div class="fs">Maria Lopez · Nov 28</div></div></div>
-          <div class="fr"><div class="fi"><i class="ph-bold ph-wrench"></i></div><div><div class="fn">Thermostat install</div><div class="fs">Sam Ortiz · Nov 27</div></div></div>
         </div>
       </div>
     </div>
