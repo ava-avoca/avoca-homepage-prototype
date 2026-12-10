@@ -32,6 +32,13 @@ html:has(.vox-body), .vox-body { height: 100%; overflow: hidden; overscroll-beha
 .vox-eb { margin: 0 0 10px; font-size: 14px; letter-spacing: .02em; color: var(--vox-dim); }
 .vox-name { margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(110px, 17vw, 260px); line-height: .8; letter-spacing: -.005em; padding-top: .04em; }
 .vox-name span { display: block; }
+/* up / down arrows beside the big name, centred on it: a hint that the voices move (and buttons for it) */
+.vox-name { position: relative; width: max-content; }
+.vox-name .vox-arrows { position: absolute; left: calc(100% + 20px); top: 50%; translate: 0 -50%; display: grid; gap: 6px; }
+.vox-arrows button { all: unset; pointer-events: auto; cursor: pointer; display: grid; place-items: center; width: 32px; height: 32px; color: var(--vox-ink);
+  border: 1px solid color-mix(in srgb, var(--vox-ink) 35%, transparent); opacity: .7; transition: opacity .2s, background-color .2s; }
+.vox-arrows button:hover, .vox-arrows button:focus-visible { opacity: 1; background: color-mix(in srgb, var(--vox-ink) 12%, transparent); }
+.vox-arrows svg { width: 16px; height: 16px; }
 /* the other voices, small and dim, stacked on top of the name; click one to roll it down into place */
 .vox-stack { list-style: none; margin: 0 0 14px; padding: 0; display: grid; justify-items: start; gap: 8px; }
 .vox-stack button { all: unset; pointer-events: auto; cursor: pointer; display: block; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(32px, 3vw, 46px); line-height: 1; color: var(--vox-ink); opacity: .3; transition: opacity .2s; }
@@ -199,3 +206,4 @@ html:has(.vox-body), .vox-body { height: 100%; overflow: hidden; overscroll-beha
 .vox-card .vox-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .vox-card .vox-fields .cta-f { min-width: 0; }
 @media (max-width: 900px) { .vox-card .vox-fields { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .vox-name .vox-arrows { display: none; } } /* phones: the Listen button sits over the name; swiping + the hint cover it */

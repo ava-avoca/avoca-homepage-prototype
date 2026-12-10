@@ -69,13 +69,16 @@
   const listen = $("voxListen"), lp = listen.querySelector(".vox-lp"), ll = listen.querySelector(".vox-ll");
   function stop() { audio.pause(); S.playing = -1; listen.classList.remove("on"); ll.textContent = "Listen"; lp.style.transform = "scaleX(0)"; }
   audio.addEventListener("ended", stop);
-  listen.addEventListener("click", () => {
-    if (S.playing === S.idx) return stop();
+  function play() {
     if (!voices[S.idx].src) return;
     hookAudio(); actx?.resume();
-    const v = voices[S.idx]; audio.src = v.src; audio.currentTime = 0;
-    audio.play().then(() => { S.playing = S.idx; listen.classList.add("on"); ll.textContent = "Pause"; }).catch(stop);
-  });
+    const v = voices[S.idx], i = S.idx; audio.src = v.src; audio.currentTime = 0;
+    audio.play().then(() => { if (S.idx !== i) return stop(); S.playing = i; listen.classList.add("on"); ll.textContent = "Pause"; }).catch(stop);
+  }
+  listen.addEventListener("click", () => { if (S.playing === S.idx) return stop(); play(); });
+  // changing voice plays the new one by itself, a beat after it lands (a quick run through several voices only plays the last)
+  let autoT = 0;
+  const autoPlay = () => { clearTimeout(autoT); autoT = setTimeout(() => { if (S.step === 1 && S.playing !== S.idx) play(); }, 450); };
   function readAudio() {
     let lvl = 0;
     if (S.playing >= 0 && an && !audio.paused) {
@@ -186,6 +189,13 @@
   // rolls the stack down; the old name rejoins the stack at the far end.
   const stack = document.createElement("ol"); stack.className = "vox-stack"; stack.setAttribute("aria-label", "Other voices");
   nameBox.before(stack);
+  // small up / down arrows beside the big name: you can move between voices (up = the voice sitting just above it)
+  const CHEV = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  const arrows = document.createElement("span"); arrows.className = "vox-arrows";
+  arrows.innerHTML = `<button type="button" aria-label="Next voice">${CHEV("M3.5 10l4.5-4.5 4.5 4.5")}</button><button type="button" aria-label="Previous voice">${CHEV("M3.5 6l4.5 4.5 4.5-4.5")}</button>`;
+  nameBox.appendChild(arrows);
+  arrows.children[0].addEventListener("click", () => pick(S.at + 1));
+  arrows.children[1].addEventListener("click", () => pick(S.at - 1));
   const sItems = voices.map((v, k) => {
     const li = document.createElement("li"); li.innerHTML = `<button type="button">${esc(v.name)}</button>`;
     li.firstChild.addEventListener("click", () => pick(S.at + wrap(k - S.idx)));
@@ -209,7 +219,9 @@
     if (Math.abs(at - S.pos) > 1.01) { // a far jump: crossfade from what's showing straight to the pick
       const [a, b, f] = pair(); S.anim = { direct: true, a: f < .5 ? a : b, b: i, t0: now, dur: 1000 }; S.pos = at;
     } else S.anim = { from: S.pos, to: at, t0: now, dur: 900 + 250 * Math.abs(at - S.pos) };
+    const changed = i !== S.idx;
     S.at = at; S.idx = i; copy(i);
+    if (changed) autoPlay();
   }
   dots.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; let d = wrap(+b.dataset.i - S.idx); if (d > N / 2) d -= N; pick(S.at + d); }); // the short way round
 
@@ -249,6 +261,8 @@
     if (e.target.closest?.("input, select, textarea")) return;
     if (S.step === 1 && e.key === "ArrowRight") pick(S.at + 1);
     if (S.step === 1 && e.key === "ArrowLeft") pick(S.at - 1);
+    if (S.step === 1 && e.key === "ArrowUp") { e.preventDefault(); pick(S.at + 1); }
+    if (S.step === 1 && e.key === "ArrowDown") { e.preventDefault(); pick(S.at - 1); }
     if (S.step === 1 && e.key === " " && !e.target.closest("button")) { e.preventDefault(); listen.click(); }
     if (e.key === "Escape") S.step > 1 ? toStep(S.step - 1) : (location.href = "index.html");
   });
