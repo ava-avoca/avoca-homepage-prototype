@@ -26,7 +26,7 @@
   <script src="tokens-live.js?v=1"></script>
   <link rel="stylesheet" href="features/rings-lib.css?v=16" />
   <link rel="stylesheet" href="buttons.css?v=4" />
-  <link rel="stylesheet" href="styles.css?v=1794973406" />
+  <link rel="stylesheet" href="styles.css?v=1794988000" />
   <link rel="stylesheet" href="stack.css?v=1" />
   <link rel="stylesheet" href="product/product.css?v=77" />
   <link rel="stylesheet" href="nav.css?v=1794972020" />
@@ -52,7 +52,7 @@
 
     <!-- A New Era masthead (Legora-style): full-bleed footage, nav over it, statement + CTA low and centred -->
     <div class="era-hero" data-lines="off" aria-hidden="false"><!-- data-lines="on|off": hero bounding lines -->
-      <div class="era-media" aria-hidden="true"><video id="eraVideo" muted playsinline loop autoplay preload="auto" poster="https://image.mux.com/nkEWg8sPvAhX7eK5iMjEYecLSuq02i1hiXOfTCnuabIY/thumbnail.webp?time=0&width=1920"></video></div>
+      <div class="era-media" aria-hidden="true"><video id="eraVideo" muted playsinline loop autoplay preload="auto" poster="assets/home-hero-poster.jpg"></video></div>
       <div class="era-shade" aria-hidden="true"></div>
       <div class="era-grid" aria-hidden="true"></div>
       <div class="era-copy">
@@ -60,7 +60,12 @@
         <i class="era-mk" style="left:0" aria-hidden="true"></i><i class="era-mk" style="left:100%" aria-hidden="true"></i><i class="era-mk era-mk-div" aria-hidden="true"></i>
         <h1 class="era-h1"><span class="era-ind">Restorers</span> run a <br>World-Class Business</h1>
         <div class="era-side">
-          <p>The 24/7 front office for top service businesses</p>
+          <p class="era-sub-line">The 24/7 front office for top
+            <span class="era-tag" id="eraTag">
+              <button type="button" class="era-tag-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="eraTagMenu"><span class="era-tag-txt" aria-live="polite">service businesses</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+              <span class="era-tag-menu" id="eraTagMenu" role="listbox" aria-label="Choose an industry" hidden></span>
+            </span>
+          </p>
           <a class="era-cta btn" data-variant="shift" data-tone="blue" data-size="sm" href="#demo">Book a Demo</a>
         </div>
       </div>
@@ -617,7 +622,7 @@
   <script src="btn.js?v=1"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="variants.js?v=15"></script>
-  <script src="era.js?v=5"></script>
+  <script src="era.js?v=17"></script>
   <script src="mast-b.js?v=3"></script>
   <script src="hero.js?v=1794972001"></script>
   <script async id="hlsjs" src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>

@@ -2196,6 +2196,33 @@ body[data-era="new"] .nav.open .nav-backdrop, body[data-era="new"] .nav-scrim.op
 /* industry pages: the trade leads the masthead in a muted, solid cream (industry-*.html) */
 .era-h1 .era-ind { color: color-mix(in srgb, var(--cream) 62%, #000); }
 
+/* hero industry tag: "top [service businesses v]" cycles trades; hover/focus opens a square menu to pick one */
+.era-tag { position: relative; display: inline-block; vertical-align: baseline; }
+.era-tag-btn { position: relative; display: inline-block; padding: 0 0 1px; margin: 0; font: inherit; line-height: inherit; color: var(--cream); background: none; border: 0; border-bottom: 1.5px solid transparent; border-radius: 0; cursor: pointer; transition: border-color .2s ease; }
+.era-tag-btn:hover, .era-tag.open .era-tag-btn, .era-tag-btn:focus-visible { border-bottom-color: var(--cream); outline: none; }
+.era-tag-btn svg { position: absolute; left: 100%; top: 50%; width: 12px; height: 12px; margin: -5px 0 0 6px; opacity: 0; transition: opacity .2s ease, transform .3s cubic-bezier(.16, 1, .3, 1); } /* out of flow: revealing it never moves the line */
+.era-tag-btn:hover svg, .era-tag.open .era-tag-btn svg, .era-tag-btn:focus-visible svg { opacity: 1; }
+.era-tag-txt { display: inline-block; transition: opacity .25s ease, transform .25s ease; }
+.era-reel-win { display: inline-block; overflow: hidden; vertical-align: top; height: 1lh; } /* 1lh from the start so the stacked rows never inflate the line */
+.era-reel { display: block; will-change: transform; }
+.era-reel > span { display: block; white-space: nowrap; height: 1lh; }
+/* load sequence: dot + Book a Demo wait for the industry reel, then fade in as the row glides to centre (era.js) */
+body[data-era="new"] .era-side p::after { transition: opacity .9s ease; }
+.era-side[data-seq="pre"] p::after { opacity: 0; }
+.era-side[data-seq="pre"] > .era-cta { opacity: 0; animation: none; pointer-events: none; }
+.era-side[data-seq="done"] > .era-cta { animation: none; } /* settled: the default load animation must not replay */
+.era-side[data-seq="go"] > .era-cta { animation: eraFadeIn .9s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes eraFadeIn { from { opacity: 0; } to { opacity: 1; } }
+.era-tag-txt.out { opacity: 0; transform: translateY(-5px); }
+.era-tag-menu { display: grid; position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 20; margin: 0; padding: 6px; min-width: 250px; max-height: min(62vh, 520px); overflow-y: auto; background: #fff; box-shadow: 6px 6px 0 #000; }
+.era-tag-menu[hidden] { display: none; }
+.era-tag-menu::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; } /* bridges the gap so the pointer can travel from tag to menu */
+.era-tag-menu button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 12px; font: inherit; font-size: 15px; line-height: 1.3; text-align: left; white-space: nowrap; color: var(--navy); background: transparent; border: 0; border-radius: 0; cursor: pointer; }
+.era-tag-menu button svg { width: 18px; height: 18px; flex: none; }
+.era-tag-menu button:hover, .era-tag-menu button:focus-visible { background: var(--cream); outline: none; }
+.era-tag-menu button[aria-selected="true"] { box-shadow: inset 3px 0 0 var(--blue); }
+@media (prefers-reduced-motion: reduce) { .era-tag-txt, .era-tag-btn svg { transition: none; } }
+
 /* announcement banner ($125M raise) hidden site-wide for now (Esteban, Dec 7); delete this rule to bring it back */
 .banner { display: none !important; }
 /* results: the divider moves up to sit between the tools marquee and this section (was under the headline); the gap above closes up */
