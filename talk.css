@@ -33,7 +33,7 @@ html:has(.vox-body), .vox-body { height: 100%; overflow: hidden; overscroll-beha
 .vox-name { margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(110px, 17vw, 260px); line-height: .8; letter-spacing: -.005em; padding-top: .04em; }
 .vox-name span { display: block; }
 /* up / down arrows on top of the voice stack: a hint that the voices move (and buttons for it) */
-.vox-arrows { display: flex; gap: 6px; margin: 0 0 16px; }
+.vox-arrows { display: flex; gap: 6px; margin: 0 0 32px; }
 .vox-arrows button { all: unset; pointer-events: auto; cursor: pointer; display: grid; place-items: center; width: 32px; height: 32px; color: var(--vox-ink);
   border: 1px solid color-mix(in srgb, var(--vox-ink) 35%, transparent); opacity: .7; transition: opacity .2s, background-color .2s; }
 .vox-arrows button:hover, .vox-arrows button:focus-visible { opacity: 1; background: color-mix(in srgb, var(--vox-ink) 12%, transparent); }
