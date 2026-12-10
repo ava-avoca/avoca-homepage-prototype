@@ -1189,6 +1189,9 @@ _vpanels = "".join(f'''      <section class="cr-panel cr-vpanel" data-tone="{_V_
 ''' for i, v in enumerate(_vv["items"]))
 _vrows = "".join(f'<li class="cr-vrow" data-tone="{_V_TONES[i % 4]}"><button type="button" data-i="{i}" aria-pressed="false" aria-controls="crVText"><span>{_e(v["name"])}</span>{_ARR}</button><template><h3>{_e(v["name"])}</h3><p>{_e(v["text"])}</p></template></li>' for i, v in enumerate(_vv["items"]))
 _tm = _cr["team"]
+# team.video: a file in the repo (data-src, own poster) or a Mux playback id (HLS + Mux thumbnail)
+_tm_vid = (f'data-src="{_e(_tm["video"])}" poster="{_e(_tm.get("poster", ""))}"' if "/" in _tm["video"]
+           else f'data-mux="{_tm["video"]}" poster="https://image.mux.com/{_tm["video"]}/thumbnail.webp?width=1920&amp;time=1"')
 _jn = _cr["join"]
 _bf = _cr["benefits"]
 _BF_TONES = ["blue", "sky", "amber", "orange", "navy", "cream"]
@@ -1214,7 +1217,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
       </div>
     </section>
 {_backers}    <section class="cr-team cr-takeover" aria-label="A word from the team">
-      <video class="cr-team-vid" id="crTeamVid" data-mux="{_tm["video"]}" muted loop playsinline preload="none" poster="https://image.mux.com/{_tm["video"]}/thumbnail.webp?width=1920&amp;time=1" aria-hidden="true"></video>
+      <video class="cr-team-vid" id="crTeamVid" {_tm_vid} muted loop playsinline preload="none" aria-hidden="true"></video>
       <div class="cr-team-quote" id="crQuotes" role="region" aria-roledescription="carousel" aria-label="Team quotes">
         <div class="cr-q-stack">{"".join(f'<figure class="cr-q{" is-on" if i == 0 else ""}" id="crQ{i}" role="tabpanel"{"" if i == 0 else " aria-hidden=\"true\""}><blockquote>{_e(q["text"])}</blockquote><figcaption><b>{_e(q["name"])}</b> {_e(q["role"])}</figcaption></figure>' for i, q in enumerate(_tm["quotes"]))}</div>
         <div class="cr-q-tabs" role="tablist" aria-label="Choose a quote">{"".join(f'<button type="button" role="tab" aria-controls="crQ{i}" aria-selected="{str(i == 0).lower()}" aria-label="Quote {i + 1}: {_e(q["name"])}"></button>' for i, q in enumerate(_tm["quotes"]))}</div>

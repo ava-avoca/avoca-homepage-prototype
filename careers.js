@@ -104,15 +104,17 @@
     list.addEventListener("focusout", (e) => !list.contains(e.relatedTarget) && show(-1));
   }
 
-  // ---- team: the Series B film (Mux HLS) plays muted while the section is on screen; the button pauses it,
+  // ---- team: the team film (repo mp4, or Mux HLS) plays muted while the section is on screen; the button pauses it,
   // and reduced motion waits for the button
   const tv = document.getElementById("crTeamVid");
   if (tv) {
-    const src = `https://stream.mux.com/${tv.dataset.mux}.m3u8`, btn = tv.parentElement.querySelector(".cr-vid-btn");
+    // data-src = an mp4 in the repo (the careers recut); data-mux = a Mux playback id
+    const file = tv.dataset.src, src = file || `https://stream.mux.com/${tv.dataset.mux}.m3u8`, btn = tv.parentElement.querySelector(".cr-vid-btn");
     let loaded = false, want = !reduce, inView = false;
     const load = () => {
       if (loaded) return; loaded = true;
-      if (window.Hls && Hls.isSupported()) { const hls = new Hls({ startLevel: -1 }); hls.loadSource(src); hls.attachMedia(tv); }
+      if (file) tv.src = file;
+      else if (window.Hls && Hls.isSupported()) { const hls = new Hls({ startLevel: -1 }); hls.loadSource(src); hls.attachMedia(tv); }
       else tv.src = src;
     };
     const apply = () => { if (want && inView) { load(); tv.play().catch(() => {}); } else tv.pause(); };
