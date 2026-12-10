@@ -44,7 +44,7 @@
 
     gsap.set(chars, { opacity: 0 });
     const tl = gsap.timeline({ paused: true });
-    chars.forEach((c, i) => tl.set(c, { opacity: 1 }, times[i]));
+    chars.forEach((c, i) => tl.set(c, { opacity: 1 }, times[i] + 1e-4)); // just after its time, so seeking to 0 (idle) keeps the field empty
     tl.set({}, {}, dur + FADE);
 
     // caret position = right edge of a character, in the element's own (unscaled) coordinates
