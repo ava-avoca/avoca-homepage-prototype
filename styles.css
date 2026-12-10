@@ -2566,3 +2566,5 @@ body[data-era="new"] .era-shade { background:
 .era-cta.btn .btn-blk { background: var(--btn-sq-bg); height: auto; color: var(--navy); }
 .era-cta.btn .btn-blk span { color: var(--navy); background: none; }
 .era-cta.btn .btn-blk::before { display: none; }
+/* LTV column runs out to the frame line (69px past the content edge), so the bar sits centred between the scene and the frame */
+@media (min-width: 1181px) { #features .ft-panel.has-ltv .ft-ltv { right: -69px; width: calc(var(--ltv-w) + 69px); } }
