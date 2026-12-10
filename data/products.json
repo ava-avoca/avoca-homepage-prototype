@@ -147,27 +147,27 @@
       },
       "faq": [
         {
-          "q": "Which CRMs does it book into?",
-          "a": "ServiceTitan and the other major field service CRMs. It reads live capacity, so it never overbooks."
+          "q": "Will customers know they are interacting with AI?",
+          "a": "That decision is entirely yours. Many HVAC businesses choose a natural sounding voice and conversational tone that aligns with their brand. Because the AI answers calls within seconds, replies quickly to text messages, schedules service appointments during the conversation, and maintains consistent messaging, most customers simply notice fast and reliable support. The experience feels professional and efficient rather than scripted or mechanical."
         },
         {
-          "q": "Can it hand calls to my team?",
-          "a": "Yes. It follows your transfer rules and pages your on-call tech."
+          "q": "Can the AI integrate with my scheduling software or CRM platforms?",
+          "a": "Yes. Avoca AI integrates with widely used HVAC CRMs, scheduling systems, and internal workflows. It books appointments in real time, updates customer records automatically, and keeps messaging consistent across calls, texts, and chat. This reduces repetitive administrative tasks for your team while supporting a seamless customer service process."
         },
         {
-          "q": "Will callers know it's AI?",
-          "a": "It answers with your company name, greeting and tone."
+          "q": "How does your AI handle urgent service requests or emergencies?",
+          "a": "Avoca AI identifies critical keywords, phrases, and customer intent instantly. When a call or message indicates an urgent heating or cooling issue, such as a system breakdown during extreme weather, the AI immediately prioritizes the request and routes it to the correct HVAC technician or service manager. Messages are flagged for faster action, and urgent texts and calls receive instant replies. With round-the-clock availability, no urgent HVAC concern sits in a queue or goes unnoticed, providing customers with peace of mind and quick solutions during high stress situations."
         },
         {
-          "q": "When does it answer?",
-          "a": "Every call, day or night, including overflow when your team is busy."
+          "q": "Can your AI manage multiple service inquiries simultaneously with AI-powered efficiency?",
+          "a": "Yes. The system is capable of handling many incoming calls, text messages, and online chat conversations at the same time. Each call is answered promptly, within two rings, and text messages receive immediate responses. Conversations feel natural and fluid, even when the volume of inquiries spikes due to seasonal demand or emergency situations. This capability ensures that the human HVAC team can focus on hands-on repairs and technical work while the AI handles scheduling, information gathering, and customer communication efficiently."
         },
         {
-          "q": "Does it know my members?",
-          "a": "Yes. It sees their plan and books what it covers."
+          "q": "How does Avoca AI protect sensitive customer information?",
+          "a": "Avoca AI follows strict security protocols, only collecting information essential to service requests or scheduling. Customer data such as addresses, account details, and service history is transmitted through secure pipelines. Escalations that require human involvement are handled safely and in compliance with privacy standards. Even while operating around the clock, supporting multiple languages, and delivering consistent messaging, Avoca AI ensures all HVAC customer information remains confidential and secure."
         }
       ],
-      "faq_note": "Draft FAQ copy (Dec 10), built from claims already on the page; confirm CRM list with product."
+      "faq_note": "FAQ copy pulled verbatim from avoca.ai/inbound (Dec 10)."
     },
     {
       "slug": "human-in-the-loop",
