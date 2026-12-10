@@ -68,7 +68,7 @@
     "name": "Kleiner Perkins"
    },
    {
-    "src": "assets/about/investors/y-combinator.svg",
+    "src": "assets/about/investors/y-combinator-wordmark.png",
     "name": "Y Combinator"
    },
    {
@@ -80,7 +80,7 @@
     "name": "Amplify Partners"
    },
    {
-    "src": "assets/about/investors/boxgroup-logo.avif",
+    "src": "assets/about/investors/boxgroup-mono.svg",
     "name": "BoxGroup"
    },
    {
@@ -143,8 +143,8 @@
  "join": {
   "stat": "283",
   "stat_label": "employees and counting",
-  "body": "We're the leading AI platform for the trades, a $1 trillion+ industry. The biggest names in home services already run on Avoca, and the next few years will move even faster.",
-  "milestones_note": "Orange squares: 'at' is the employee number when it happened (placeholders until confirmed). Dates: YC batch from ycombinator.com/companies/avoca; Series B from the Apr 27, 2026 announcement; Series A date not public yet (empty shows a skeleton). 'Month YYYY' dates are placeholders (First Paying Customer, Booked $1B Jobs); Booked $1B Jobs 'at' is a placeholder.",
+  "body": "",
+  "milestones_note": "Orange squares: 'at' is the employee number when it happened (placeholders until confirmed). Dates: YC batch from ycombinator.com/companies/avoca; Series B from the Apr 27, 2026 announcement; Series A date not public yet (empty shows a skeleton). 'Month YYYY' dates are placeholders (First Paying Customer, Booked $1B Jobs); Booked $1B Jobs 'at' is a placeholder. The last entry ('now') is today's headcount (stat): the grid's last square turns orange and the list shows it with no date (Carey, Dec 10).",
   "milestones": [
    {
     "label": "Got into Y Combinator",
@@ -170,10 +170,15 @@
     "label": "Booked $1B Jobs",
     "at": 280,
     "date": "Month YYYY"
+   },
+   {
+    "label": "283 employees and counting",
+    "at": 283,
+    "now": true
    }
   ],
   "title": "We’ve grown fast,\nand we’re accelerating",
-  "headcount_note": "Tag under the grid: 'N Employees · Month Year'. Months between these anchors are estimated by straight-line interpolation (careers.js), so dates before Aug 2026 are estimates until real monthly headcount (Rippling) is added here as {at, month}.",
+  "headcount_note": "Tag under the grid: 'N Employees' (no date since Carey's Dec 10 ask). The anchors below are kept for reference.",
   "headcount": [
    {
     "at": 5,

@@ -54,6 +54,7 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-bkline-logos img { display: block; width: auto; max-width: 100%; max-height: 30px; filter: grayscale(1) brightness(.35); mix-blend-mode: multiply; }
 .cr-bkline-logos img[alt="Kleiner Perkins"] { max-height: 60px; } /* source has wide padding */
 .cr-bkline-logos img[alt="Meritech"] { max-height: 22px; } /* wide, heavy wordmark */
+.cr-bkline-logos img[alt="Y Combinator"] { max-height: 24px; } /* wordmark: Y box + Combinator (Carey, Dec 10) */
 
 /* ---------- 01 / 02: full-screen panels that stack (each sticks; the next slides up over it) ---------- */
 .cr-num { margin: 0 0 16px; font: 600 1rem/1 var(--sans); color: var(--blue); }
@@ -144,6 +145,11 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-ms time::before { content: "\00B7"; margin-right: 8px; }
 .cr-ms-skel { display: inline-block; width: 72px; height: 10px; }
 .cr-ms li.on::before { background: var(--orange); }
+/* today's headcount, last in the list: its square pulses once lit ("and counting", Carey Dec 10) */
+.cr-ms li.now { color: var(--ink); }
+.cr-ms li.now.on::before { animation: cr-now 1.8s ease-in-out infinite; }
+@keyframes cr-now { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--orange) 45%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--orange) 0%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .cr-ms li.now.on::before { animation: none; } }
 .cr-join-copy { position: sticky; top: 120px; max-width: 34rem; }
 .cr-join-copy h2 { margin: 0; font: 600 1.875rem/1.2 var(--sans); text-wrap: balance; color: var(--ink); } /* matches .cr-bf-copy h2 */
 .cr-join-copy h2 em { font-style: normal; color: var(--blue); }
@@ -229,6 +235,7 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-bkline-logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 18px; }
   .cr-bkline-logos img { max-height: 22px; }
   .cr-bkline-logos img[alt="Kleiner Perkins"] { max-height: 44px; }
+  .cr-bkline-logos img[alt="Y Combinator"] { max-height: 16px; }
   .cr-panel, .cr-stack .cr-panel { position: relative; grid-template-columns: 1fr; height: auto; min-height: 0; }
   .cr-panel-img { aspect-ratio: 4 / 3; }
   .cr-flip .cr-panel-img { order: 0; }

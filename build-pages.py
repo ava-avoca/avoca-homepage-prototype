@@ -1233,8 +1233,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
         <div class="cr-grid100" id="crGrid100" aria-hidden="true" data-n="{_e(_jn["stat"])}" data-ms="{",".join(str(m["at"]) for m in _jn["milestones"])}" data-hc="{_e(_json.dumps(_jn.get("headcount", [])))}"></div>
         <div class="cr-join-copy">
           <h2 id="crJoinTitle">{"<br>".join(_e(t) for t in _jn["title"].split(chr(10)))}</h2>
-          <p>{_e(_jn["body"])}</p>
-          <ol class="cr-ms">{"".join(f'<li data-at="{m["at"]}"><span>{_e(m["label"])}</span>' + (f'<time>{_e(m["date"])}</time>' if m.get("date") else '<i class="cr-skel cr-ms-skel" aria-label="Date to come"></i>') + '</li>' for m in _jn["milestones"])}</ol>
+{f'          <p>{_e(_jn["body"])}</p>{chr(10)}' if _jn.get("body") else ""}          <ol class="cr-ms">{"".join(f'<li data-at="{m["at"]}"' + (' class="now"' if m.get("now") else '') + f'><span>{_e(m["label"])}</span>' + ('' if m.get("now") else f'<time>{_e(m["date"])}</time>' if m.get("date") else '<i class="cr-skel cr-ms-skel" aria-label="Date to come"></i>') + '</li>' for m in _jn["milestones"])}</ol>
         </div>
       </div>
     </section>

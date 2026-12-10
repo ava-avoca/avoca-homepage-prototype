@@ -153,7 +153,7 @@
     g.innerHTML = Array.from({ length: n }, (_, i) => (ms.includes(i + 1) ? '<i class="ms"></i>' : "<i></i>")).join("");
     const sq = [...g.children], msLi = [...document.querySelectorAll(".cr-ms li")];
     let lit = 0, raf = 0, hovering = () => 0;
-    // tag under the last lit square: "N Employees" and the date of the latest headcount entry at or below N (skeleton if none)
+    // tag under the last lit square: "N Employees" (the date was dropped, Carey Dec 10; when() is kept for the hc anchors)
     let hc = []; try { hc = JSON.parse(g.dataset.hc || "[]").sort((a, b) => a.at - b.at); } catch (e) {}
     // the tag sits after the grid in its column and sticks to the bottom of the screen while the grid scrolls past
     // careers only (the grid carries data-hc); the PE and demo rollout grids reuse this fill but have their own hover (segments.js)
@@ -173,7 +173,7 @@
     const tagAt = (k) => {
       tag.hidden = !k || !isTeam;
       if (!k) return;
-      tag.innerHTML = `<b>${k} Employee${k === 1 ? "" : "s"}</b>${hc.length ? `<span>${when(k)}</span>` : ""}`;
+      tag.innerHTML = `<b>${k} Employee${k === 1 ? "" : "s"}</b>`; // no date (Carey, Dec 10)
     };
     const set = () => {
       raf = 0;
