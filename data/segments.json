@@ -739,7 +739,7 @@
       },
       "deck": {
         "title": "The whole customer journey, on one platform",
-        "src": "decks/enterprise/",
+        "src": "decks/enterprise",
         "full": "Open full screen",
         "frame_title": "Avoca enterprise deck"
       },
