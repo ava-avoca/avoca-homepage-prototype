@@ -47,7 +47,9 @@
   }
   function show(k) {
     shown = k;
-    if (k < 0 || k >= N) return;
+    // above the section (the intro dots): the journey rests empty (no node, no tag, no chips or fade) until step 1 opens
+    if (k < 0) { if (journey) journey(-1); cur = -1; return; }
+    if (k >= N) return;
     activate(k);
     window.AvocaSys && window.AvocaSys.set(stage(k));
   }
@@ -176,11 +178,12 @@
     };
     journey = (k) => {
       chips(k);
-      band.style.setProperty("--ltp", pct(k));
+      band.style.setProperty("--ltp", k < 0 ? "0%" : pct(k));
       stops.forEach((s, j) => s.classList.toggle("on", j <= k));
       labs.forEach((s, j) => s.classList.toggle("on", j === k));
-      if (tot[k] === val) return;
-      val = tot[k];
+      const nv = k < 0 ? 0 : tot[k];
+      if (nv === val) return;
+      val = nv;
       if (REDUCED) { num.textContent = money(val); return; }
       num.classList.remove("go"); roll(val);
     };
