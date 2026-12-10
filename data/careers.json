@@ -124,9 +124,9 @@
   ]
  },
  "team": {
-  "video": "assets/careers/team-film-avoca-1210.mp4",
-  "poster": "assets/careers/team-film-avoca-1210.webp",
-  "video_note": "Local recut (Carey, Dec 10: more Avoca people, fewer customers): Tyson + Apurva and two teammates from the Series B film (Mux lG01KBOdvm7Egvhb023A3aN6EPoXQj6MZ2W02puurqz02Fw, the old video), Weber, Jillian, Grace, Tina, Troy, Brit, Tulsi and two pairs of teammates from our product launch videos, one Sila shot. A Mux playback id here still works.",
+  "video": "assets/careers/about-hero.mp4",
+  "poster": "assets/careers/about-hero.jpg",
+  "video_note": "Dec 10: Esteban's 'about-hero video' (Desktop), 1920x1080 29s, audio stripped (plays muted). Previous cut: assets/careers/team-film-avoca-1210.mp4. A Mux playback id here still works.",
   "quotes": [
    {
     "text": "The people at Avoca are the reason I'm here. Not the market, not the tech stack, the people.",
