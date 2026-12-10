@@ -24,8 +24,9 @@
     "Genz-Ryan": ["Single location", "HVAC, Plumbing & Electrical", "Burnsville, MN"],
     "Shipley Energy": ["Multi-division", "Energy & Fuel", "York, PA"],
     "Lodi Garage Door": ["3 markets", "Garage Door", "Phoenix, AZ"],
-    "Granite Comfort": ["9 brands", "HVAC & Plumbing", "6 states"],
     "Viking Pest Control": ["Multi-state", "Pest Control", "NJ, PA, DE & MD"],
+    "Milestone": ["Founded 2004", "HVAC, Plumbing & Electrical", "Dallas–Fort Worth, TX"],
+    "HL Bowman": ["Full-service", "HVAC & Plumbing", "Pennsylvania"],
   };
   const MENTIONS = [["Responder", /Responder|AI CSR|voice agent/i], ["Coach", /\bCoach\b/], ["Speed to Lead", /Speed to Lead/i], ["Outbound", /Outbound/i],
     ["Simple Scheduler", /Simple Scheduler|web schedul/i], ["Web Chat", /Web Chat|\bchat\b/i], ["Human in the Loop", /Human[- ]in[- ]the[- ]Loop/i], ["Direct Mail", /Direct Mail/i], ["Attract", /Avoca Attract/i]];
@@ -34,8 +35,11 @@
   const url = (c) => `customer.html?slug=${encodeURIComponent(c.slug)}`;
   // a headline number pulled from the story ("16.4x", "$100M+", "90%"…) for cards and stat callouts
   const STAT_RE = /(\$?\d[\d,.]*\s?(?:x|%|M\+?|K\+?|\+)|\$\d[\d,.]*)/i;
+  // bullets under a "## Before…" heading are the problem, not results: skip them (HL Bowman's "$350 cost per conversion")
   function impact(c) {
-    const lines = (c.body || "").split("\n").filter((l) => /^\s*-\s*[^"“]/.test(l) && STAT_RE.test(l));
+    let before = false;
+    const lines = (c.body || "").split("\n").filter((l) => { if (/^\s*##/.test(l)) before = /^\s*##\s*Before\b/i.test(l);
+      return !before && /^\s*-\s*[^"“]/.test(l) && STAT_RE.test(l); });
     return lines.map((l) => {
       const t = l.replace(/^\s*-\s*/, "").replace(/\*\*/g, "");
       const m = t.match(/(\d[\d,.]*\s?(?:x|%)|\$\d[\d,.]*\s?[MK]?\+?|\d[\d,]*\+)(?!.*(\d[\d,.]*\s?(?:x|%)))/i) || t.match(STAT_RE);
@@ -44,11 +48,17 @@
   }
   // card previews: one consistent length (~110 characters, cut on a word)
   const preview = (t, n = 110) => { t = String(t).replace(/\s+/g, " ").trim(); if (t.length <= n) return t; return t.slice(0, n).replace(/[\s,;:.–-]+\S*$/, "") + "…"; };
+  // a company with more than one story gets a short tag on its card title so the cards tell apart: the part of its
+  // Sanity title after "|", or a shorter name here when that part is long (Carey, Dec 10)
+  const TAG = { "brody-pennell-customer-service-legacy": "Customer Service" };
+  const cardName = (c) => { const t = ALL.filter((x) => x.name === c.name).length > 1
+    && (TAG[c.slug] || (c.title || "").split("|").slice(1).join("|").trim() || pname(c.products[0] || ""));
+    return esc(c.name) + (t ? ` · <span class="ch-card-prod">${esc(t)}</span>` : ""); };
   const card = (c) => `<a class="ch-card" href="${url(c)}">
       <span class="ch-card-img"><img loading="lazy" src="${img(c.thumb, 720)}" alt=""></span>
       <span class="ch-card-tags">${c.products.slice(0, 3).map((p) => `<i>${esc(pname(p))}</i>`).join("")}${c.industry ? `<i>${esc(c.industry)}</i>` : ""}</span>
       <span class="ch-card-meta">${(() => { const f = COMPANY[c.name]; return f ? [[I_TRADE, f[1]], [I_BLD, f[0]], [I_PIN, f[2]]].map(([i, t]) => `<i>${i}${esc(t)}</i>`).join("") : c.industry ? `<i>${I_TRADE}${esc(c.industry)}</i>` : ""; })()}</span>
-      <b class="ch-card-name">${esc(c.name)}</b>
+      <b class="ch-card-name">${cardName(c)}</b>
       <span class="ch-card-sum">${esc(preview(c.roiSummary || c.excerpt || ""))}</span>
     </a>`;
 
@@ -60,19 +70,24 @@
     const fs = impact(feat)[0];
     // horizontal accordion (Figma 3821:24487): one panel per company; the open panel shows the photo, logo, headline number and play;
     // the others are narrow portraits. Hover / focus / click opens a panel; play swaps the photo for the story's video in place.
-    const seen = new Set(), panels = [feat, ...ALL.filter((c) => c !== feat)].filter((c) => !seen.has(c.name) && seen.add(c.name)).slice(0, 6);
+    // the hero's stories, in order (Carey, Dec 10): Sila, Shipley, Brody, Viking, GBI; the first one opens
+    const HERO = ["sila-services", "shipley-energy-complexity", "brody-pennell-platform-consolidation", "viking-pest-control", "gbi-pools-outbound"];
+    const panels = HERO.map((s) => ALL.find((c) => c.slug === s)).filter(Boolean);
     const PLAY = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>';
     const acc = document.getElementById("chFeature");
     acc.className = "ch-acc"; acc.setAttribute("role", "list");
     // accordion headline number per company, taken from each story's own ROI summary; companies without one show their summary line
-    const ACC_STATS = { "Granite Comfort": ["20%", "YoY revenue lift at their pilot brand"], "Brody Pennell": ["90%", "booking rate, up from ~70%"],
-      "Sila Services": ["$100M+", "revenue booked through Avoca this year"], "GBI Pools": ["<5 min", "lead response, down from a 24-hour goal"] };
+    const ACC_STATS = { "Brody Pennell": ["90%", "booking rate, up from ~70%"],
+      "Sila Services": ["$100M+", "revenue booked through Avoca this year"], "GBI Pools": ["<5 min", "response time, down from 24 hrs"],
+      "Shipley Energy": ["39", "calls handled at once on the coldest days"] };
+    // Sanity's Brody logo is an opaque navy square, which the white logo filter turns into a blank box; use the transparent file
+    const PAN_LOGO = { "Brody Pennell": "assets/customers/brody-light.svg" };
     acc.innerHTML = panels.map((c, i) => { const s = ACC_STATS[c.name] ? { big: ACC_STATS[c.name][0], text: ACC_STATS[c.name][0] + " " + ACC_STATS[c.name][1] } : null;
       return `<div class="ch-pan${i ? "" : " open"}" role="listitem" data-i="${i}">
         <img class="ch-pan-img" src="${img(c.hero || c.thumb, 1400)}" alt="" ${i ? 'loading="lazy"' : ""}>
         <button type="button" class="ch-pan-tab" aria-expanded="${!i}" aria-label="${esc(c.name)}"></button>
         <a class="ch-pan-body" href="${url(c)}" tabindex="${i ? -1 : 0}">
-          ${c.logo ? `<img class="ch-pan-logo" src="${img(c.logo, 260)}" alt="${esc(c.name)}">` : `<b class="ch-pan-name">${esc(c.name)}</b>`}
+          ${PAN_LOGO[c.name] ? `<img class="ch-pan-logo sq" src="${PAN_LOGO[c.name]}" alt="${esc(c.name)}">` : c.logo ? `<img class="ch-pan-logo" src="${img(c.logo, 260)}" alt="${esc(c.name)}">` : `<b class="ch-pan-name">${esc(c.name)}</b>`}
           <span class="ch-pan-stat">${s ? `<b>${esc(s.big)}</b><span>${esc(preview(s.text.replace(s.big, "").replace(/^[\s,.:–-]+/, "").split(/\.\s/)[0].replace(/\s*\([^)]*\)?/g, "").replace(/\.$/, ""), 46))}</span>` : `<span>${esc(preview(c.roiSummary || c.excerpt || "", 60))}</span>`}</span>
         </a>
         ${c.youtubeId ? `<button type="button" class="ch-pan-play" aria-label="Play ${esc(c.name)} video">${PLAY}</button>` : ""}
@@ -96,8 +111,11 @@
     const fEl = document.getElementById("chFilters"), grid = document.getElementById("chGrid");
     const I_ALL = PH("M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"); // Phosphor squares-four
     fEl.innerHTML = ["All", ...products].map((p, i) => `<button type="button" role="tab" aria-selected="${!i}" data-p="${esc(p)}">${i ? P_ICONS[p] || I_PROD : I_ALL}${esc(p)}</button>`).join("");
+    // Brody Pennell keeps two cards in the grid, Platform Consolidation and Direct Mail; its Customer Service story tells
+    // the same four-vendors-into-one story, so it stays reachable by link but is off the grid (Carey, Dec 10)
+    const GRID_HIDE = ["brody-pennell-customer-service-legacy"];
     const draw = (p) => {
-      grid.innerHTML = ALL.filter((c) => p === "All" || c.products.map(pname).includes(p)).map(card).join("");
+      grid.innerHTML = ALL.filter((c) => !GRID_HIDE.includes(c.slug) && (p === "All" || c.products.map(pname).includes(p))).map(card).join("");
       fEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.p === p)));
     };
     fEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) draw(b.dataset.p); });
@@ -106,8 +124,8 @@
 
   // trades list: customers home and blog home
   {
-    const TRADES = [["HVAC", "Heating, cooling and air quality"], ["Pest Control", "Recurring service and one-off treatments"], ["Plumbing", "Repairs, installs and emergencies"], ["Garage Door", "Repairs, installs and new builds"], ["Electrical", "Wiring, panels and generators"], ["Energy & Fuel", "Heating oil, propane and delivery"]];
-    const trEl = document.getElementById("chTrades"); if (trEl) trEl.innerHTML = TRADES.map(([t, d]) => `<a href="#" class="ch-trade"><b>${t}</b><span>${d}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>`).join("");
+    const TRADES = [["HVAC", "Heating, cooling and air quality"], ["Pest Control", "Recurring service and one-off treatments"], ["Energy & Fuel Delivery", "Heating oil, propane and service plans"], ["Garage Door", "Repairs, installs and new builds"], ["Automotive", "Repairs, maintenance and inspections"], ["Restoration", "Water, fire and mold damage"], ["Home Improvement", "Roofing, windows and remodels"], ["And more", ""]];
+    const trEl = document.getElementById("chTrades"); if (trEl) trEl.innerHTML = TRADES.map(([t, d]) => `<a href="#" class="ch-trade"><b>${t}</b>${d ? `<span>${d}</span>` : ""}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>`).join("");
   }
 
   // ---------------- CMS story ----------------
@@ -135,7 +153,8 @@
     // "Booking rate: 65 to 70% → 90%, thousands more booked" → label, before, after, note, with a before / after bar pair
     // when both sides are percentages. Anything else keeps the plain number + line.
     const delta = (s) => {
-      const m = s.text.match(/^([^:]{2,48}):\s*(.+?)\s*(?:→|->)\s*([~≈]?\d[\d,.]*\s?(?:%|x)?)\s*(?:[,;.]\s*(.*))?$/i);
+      // the after side may be a range ("~80% → 85-90%", Milestone)
+      const m = s.text.match(/^([^:]{2,48}):\s*(.+?)\s*(?:→|->)\s*([~≈]?\d[\d,.]*(?:\s?[-–]\s?\d[\d,.]*)?\s?(?:%|x)?)\s*(?:[,;.]\s*(.*))?$/i);
       if (!m) return `<div class="cs-stat"><b>${esc(s.big)}</b><span>${esc(s.text)}</span></div>`;
       const [, label, before, after, note] = m;
       const pc = (t) => { const n = t.match(/\d[\d.]*/g); return /%/.test(t) && n ? Math.min(100, +n[0]) : null; };
@@ -143,7 +162,7 @@
       const bars = a != null && b != null && /%/.test(after)
         ? `<div class="cs-bars" aria-hidden="true"><span><i style="--w:${a}%"></i><em>Before</em></span><span class="is-after"><i style="--w:${b}%"></i><em>With Avoca</em></span></div>` : "";
       return `<div class="cs-stat cs-delta"><span class="cs-sl">${esc(label)}</span>`
-        + `<div class="cs-sv"><b>${esc(after.replace(/^[~≈]/, ""))}</b><span class="cs-from">from ${esc(before.replace(/\s+to\s+/, "–"))}</span></div>`
+        + `<div class="cs-sv"><b${/\d\s?[-–]\s?\d/.test(after) ? ' class="cs-rng"' : ""}>${esc(after.replace(/^[~≈]/, "").replace(/\s?-\s?/, "–"))}</b><span class="cs-from">from ${esc(before.replace(/\s+to\s+/, "–"))}</span></div>`
         + bars + (note ? `<small>${esc(note.charAt(0).toUpperCase() + note.slice(1))}</small>` : "") + `</div>`;
     };
     document.getElementById("csStats").innerHTML = stats.map(delta).join("");

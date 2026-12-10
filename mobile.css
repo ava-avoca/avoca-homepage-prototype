@@ -209,6 +209,7 @@
   .ft-item .ft-inner > * { opacity: 1; filter: none; transform: none; }
   .ft-item .ft-inner, .ft-item.on .ft-inner { padding-bottom: 0; }
   .ft-item + .ft-item { margin-top: 56px; }
+  .ft-item + .ft-phase { margin-top: 64px; } .ft-phase + .ft-item { margin-top: 6px; }
   .ft-item::after, .ft-item.on::after { display: none; }
   .ft-mpanel { display: block; position: relative; width: 100%; aspect-ratio: 731 / 762; margin-top: 32px; background: var(--tile); border: 1px solid var(--cream-2); overflow: hidden; }
   .ft-mpanel .ft-stage { overflow: hidden; }
@@ -262,12 +263,12 @@
   .cust-row .feature { display: none !important; }
   .grid { grid-auto-rows: 120px; }
   .grid > .cell.rspan2 { grid-row: auto; }
-  .grid > .cell:nth-child(3) { display: none; }            /* plain Granite logo (Granite has its own stat tile) */
+  .grid > .cell:nth-child(3) { display: none; }            /* plain Brody Pennell logo (Brody has its own stat tile) */
   .grid > .cell:nth-child(1) { order: 1; }                 /* Shipley — long */
   .grid > .cell:nth-child(4) { order: 2; } .grid > .cell:nth-child(5) { order: 3; }
   .grid > .cell:nth-child(2) { order: 4; }                 /* Genz-Ryan — long */
   .grid > .cell:nth-child(6) { order: 5; } .grid > .cell:nth-child(7) { order: 6; }
-  .grid > .cell:nth-child(8) { order: 7; }                 /* Granite — long */
+  .grid > .cell:nth-child(8) { order: 7; }                 /* Brody Pennell — long */
   .grid > .cell:nth-child(9) { order: 8; } .grid > .cell:nth-child(10) { order: 9; }
   /* Shipley as a long tile: logo top-left, stat bottom-left (same footprint as Genz-Ryan) */
   .grid > .cell:nth-child(1) .logo-tl { top: 18px; left: 18px; }

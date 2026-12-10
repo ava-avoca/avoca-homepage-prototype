@@ -4,48 +4,235 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Attract | Avoca</title>
-  <meta name="description" content="Direct mail and websites for home services, tracked to every booked job." />
+  <meta name="description" content="Marketing that finally keeps up with the pace of the trades." />
   <meta name="robots" content="noindex, nofollow" />
   <meta property="og:title" content="Avoca Attract" />
-  <meta property="og:description" content="Direct mail and websites for home services, tracked to every booked job." />
+  <meta property="og:description" content="Marketing that finally keeps up with the pace of the trades." />
   <meta property="og:image" content="assets/attract/og.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Special+Gothic+Condensed+One&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="attract.css?v=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Special+Gothic+Condensed+One&family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet" />
+  <link rel="icon" href="assets/logo-icon.svg" />
+  <!-- shared nav styles: filled from index.html by build-pages.py -->
+  <link rel="stylesheet" href="buttons.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=1796923200" />
+  <link rel="stylesheet" href="nav.css?v=1794972020" />
+  <link rel="stylesheet" href="mobile.css?v=42" />
+  <!-- /shared nav styles -->
+  <link rel="stylesheet" href="attract.css?v=4" />
 </head>
-<body>
+<body class="cms as-body">
+  <!-- shared nav: the site's nav bar + phone menu, filled from index.html by build-pages.py -->
+  <section class="hero hero-slim as-navwrap" aria-label="Avoca">
+    <div class="hero-inner">
+      <nav class="nav" id="siteNav" aria-label="Main">
+        <div class="nav-backdrop" aria-hidden="true"></div>
+
+        <div class="nav-bar">
+          <a class="brand" href="index.html" aria-label="Avoca home">
+            <span class="brand-set">
+              <img src="assets/logo-icon.svg" width="30" height="30" alt="" />
+              <img src="assets/logo-wordmark.svg" width="81" height="16" alt="" />
+            </span>
+          </a>
+          <button type="button" class="nav-link nav-item nav-trigger" data-menu="serve" aria-expanded="false" aria-controls="np-serve">Who We Serve <span class="ind" aria-hidden="true"></span></button>
+          <button type="button" class="nav-link nav-item nav-trigger" data-menu="solutions" aria-expanded="false" aria-controls="np-solutions">Solutions <span class="ind" aria-hidden="true"></span></button>
+          <button type="button" class="nav-link nav-item nav-trigger" data-menu="explore" aria-expanded="false" aria-controls="np-explore">Explore <span class="ind" aria-hidden="true"></span></button>
+          <a href="customers.html" class="nav-link nav-item nav-customers" href="customers.html">Customers</a>
+          <div class="nav-actions">
+            <a href="https://dashboard.avoca.ai/" class="btn-ghost nav-login">Log in</a>
+            <a href="demo.html" class="btn-white nav-demo btn" data-variant="shift" data-tone="cream" data-size="sm">Book a Demo</a>
+            <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+          </div>
+        </div>
+
+        <div class="nav-panels">
+          <div class="nav-rule" aria-hidden="true"></div>
+          <div class="nav-vrule" aria-hidden="true"></div>
+
+          <!-- Who We Serve -->
+          <div class="nav-panel" id="np-serve" data-panel="serve" hidden>
+            <div class="np-col np-c1">
+              <p class="np-eyebrow">Agents for all trades <i class="np-se"></i></p>
+              <div class="np-grid np-big">
+                <a href="industry-hvac.html" class="np-link">HVAC</a>
+                <a href="industry-junk-removal.html" class="np-link">Junk Removal</a>
+                <a href="industry-plumbing.html" class="np-link">Plumbing</a>
+                <a href="industry-movers.html" class="np-link">Movers</a>
+                <a href="industry-home-services.html" class="np-link">Home Services</a>
+                <a href="industry-garage-door.html" class="np-link">Garage Door</a>
+                <a href="industry-electrical.html" class="np-link">Electrical</a>
+                <a href="industry-auto.html" class="np-link">Auto</a>
+                <a href="industry-restoration.html" class="np-link">Restoration</a>
+                <a href="industry-energy.html" class="np-link">Energy &amp; Fuel</a>
+                <a href="industry-pest-control.html" class="np-link">Pest Control</a>
+                <a href="industry-roofing.html" class="np-link">Roofing</a>
+              </div>
+            </div>
+            <div class="np-col np-c2">
+              <p class="np-eyebrow">Agents for all sizes <i class="np-se"></i></p>
+              <div class="np-list np-small">
+                <a href="mid-sized.html" class="np-link has-ico"><span class="np-ibox"><img class="np-ico" src="assets/nav/house.svg" width="14" height="14" alt="" /></span>Single Location</a>
+                <a href="enterprise.html" class="np-link has-ico"><span class="np-ibox"><img class="np-ico" src="assets/nav/buildings.svg" width="14" height="14" alt="" /></span>Enterprise</a>
+                <a href="private-equity.html" class="np-link has-ico"><span class="np-ibox"><img class="np-ico" src="assets/nav/globe.svg" width="14" height="14" alt="" /></span>Private Equity</a>
+              </div>
+            </div>
+            <a href="customer.html?slug=brody-pennell-platform-consolidation" class="np-col np-spot">
+              <span class="np-spot-label">Spotlight <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
+              <span class="np-spot-title">How Brody Pennell runs one playbook</span>
+              <span class="np-spot-body">Four disconnected tools became one platform, with a 16.4x return on new customers.</span>
+              <span class="np-spot-img"><img src="assets/nav/spot-serve.webp" alt="" /></span>
+            </a>
+            <p class="np-about">The AI partner for 1,000+ businesses of every size and trade.</p>
+          </div>
+
+          <!-- Solutions -->
+          <div class="nav-panel" id="np-solutions" data-panel="solutions" hidden>
+            <div class="np-col np-c1 np-sol">
+              <div class="np-sol-col">
+                <p class="np-sol-h">Call Center</p>
+                <div class="np-sub">
+                  <p class="np-eyebrow">Book Jobs</p>
+                  <div class="np-list np-big">
+                    <a href="inbound.html" class="np-link">AI CSR</a>
+                    <a href="human-in-the-loop.html" class="np-link">Human in the Loop</a>
+                    <a href="simple-scheduler.html" class="np-link">Simple Scheduler</a>
+                  </div>
+                </div>
+              </div>
+              <div class="np-sol-col np-sol-sales">
+                <p class="np-sol-h">Sales</p>
+                <div class="np-sub">
+                  <p class="np-eyebrow">Win Customers</p>
+                  <div class="np-list np-big">
+                    <a href="outbound.html" class="np-link">Outbound</a>
+                    <a href="coach.html" class="np-link">Coach</a>
+                  </div>
+                </div>
+              </div>
+              <div class="np-sol-col">
+                <p class="np-sol-h">Marketing</p>
+                <div class="np-sub">
+                  <p class="np-eyebrow">Drive Demand</p>
+                  <div class="np-list np-big">
+                    <a href="attract.html" class="np-link">Attract</a>
+                    <a href="direct-mail.html" class="np-link">Direct Mail</a>
+                    <a href="google-lsa.html" class="np-link">Google LSA</a>
+                    <a href="speed-to-lead.html" class="np-link">Speed to Lead</a>
+                    <a href="web-chat.html" class="np-link">Web Chat</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!--cl-spot: filled from data/changelog.json by build-pages.py (latest entry)-->
+            <a href="changelog-post.html?slug=custom-capacity-booking-windows" class="np-col np-spot np-spot-sol">
+              <span class="np-spot-label">New in Avoca <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
+              <span class="np-spot-title">Custom Capacity: Book Jobs That Fit Your Board</span>
+              <span class="np-spot-img"><img src="https://cdn.sanity.io/images/neepyjvo/production/bf1e911f1361894fe519b2830b31b85edefd952d-3840x2160.jpg?w=460&amp;h=316&amp;fit=crop&amp;auto=format" alt="" /></span>
+            </a>
+            <!--/cl-spot-->
+            <p class="np-about">Your front office handled from one place. So all you see is blue skies.</p>
+          </div>
+
+          <!-- Customers (menu parked for now: no trigger points at it; restore by giving .nav-customers nav-trigger + data-menu="customers") -->
+          <div class="nav-panel" id="np-customers" data-panel="customers" hidden>
+            <div class="np-col np-c1 np-cust">
+              <p class="np-eyebrow">Featured <i class="np-se"></i></p>
+              <div class="np-cards">
+                <a href="customer.html?slug=brody-pennell-platform-consolidation" class="np-card"><span class="np-card-img"><img src="assets/customers/brody-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Brody Pennell</b><small>HVAC</small></span><img class="np-card-logo" src="assets/customers/brody-dark.svg" alt="" loading="lazy" /></span></a>
+                <a href="customer.html?slug=genz-ryan-outbound" class="np-card"><span class="np-card-img"><img src="assets/customers/genzryan-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Genz-Ryan</b><small>Plumbing</small></span><img class="np-card-logo" src="assets/customers/genzryan-logo.svg" alt="" loading="lazy" /></span></a>
+                <a href="customers.html" class="np-card"><span class="np-card-img"><img src="assets/customers/hlbowman-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>HL Bowman</b><small>HVAC</small></span><img class="np-card-logo" src="assets/customers/hlbowman-logo.svg" alt="" loading="lazy" /></span></a>
+                <a href="customer.html?slug=sila-services" class="np-card"><span class="np-card-img"><img src="assets/customers/sila-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Sila Services</b><small>Home Services</small></span><img class="np-card-logo" src="assets/customers/sila-logo.webp" alt="" loading="lazy" /></span></a>
+                <a href="customer.html?slug=lodi-garage-door-record-months" class="np-card"><span class="np-card-img"><img src="assets/customers/lodi-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Lodi Garage Doors</b><small>Garage Door</small></span><img class="np-card-logo keep" src="assets/customers/lodi-logo.webp" alt="" loading="lazy" /></span></a>
+              </div>
+            </div>
+            <div class="np-about np-cust-about"><p>1,000+ service businesses run their front office on Avoca.</p><a href="customers.html" class="np-link np-all">All customers</a></div>
+          </div>
+
+          <!-- Explore -->
+          <div class="nav-panel" id="np-explore" data-panel="explore" hidden>
+            <div class="np-col np-c1 np-pair">
+            <div class="np-sub">
+              <p class="np-eyebrow">Discover <i class="np-se"></i></p>
+              <div class="np-list np-big">
+                <a href="careers.html" class="np-link">Careers</a>
+                <a href="blog.html" class="np-link">Blog</a>
+                <a href="podcast.html" class="np-link">Podcast</a>
+              </div>
+            </div>
+            <div class="np-sub">
+              <p class="np-eyebrow">Connect <i class="np-se"></i></p>
+              <div class="np-list np-small">
+                <a href="partners.html" class="np-link">Become a Partner</a>
+                <a href="talk.html" class="np-link">Talk to the AI</a>
+                <a href="refer.html" class="np-link">Referral Program</a>
+              </div>
+            </div>
+            </div>
+            <a href="blog-post.html?slug=avoca-raises-125m-series-b-1b-valuation" class="np-col np-spot">
+              <span class="np-spot-label">Spotlight <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
+              <span class="np-spot-title">Avoca Raised $125M to supercharge growth</span>
+              <span class="np-spot-img"><img src="assets/nav/spot-explore.webp" alt="" /></span>
+            </a>
+            <div class="np-about np-mission"><p>Our mission is to help operators run world-class service businesses.</p><p>We build the AI operating layer behind your full customer journey.</p></div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </section>
+  <div class="m-menu" id="mMenu" hidden>
+    <div class="m-stage">
+      <nav class="m-links">
+        <button type="button" class="m-item" data-panel="serve"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Who We Serve</span><i class="m-chev" aria-hidden="true">›</i></button>
+        <button type="button" class="m-item" data-panel="solutions"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Solutions</span><i class="m-chev" aria-hidden="true">›</i></button>
+        <button type="button" class="m-item" data-panel="explore"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Explore</span><i class="m-chev" aria-hidden="true">›</i></button>
+        <a href="customers.html" class="m-item m-plain"><span class="m-label">Customers</span></a>
+      </nav>
+      <div class="m-sub" aria-live="polite"></div>
+    </div>
+    <div class="m-actions"><a href="https://dashboard.avoca.ai/" class="m-login">Log in</a><a href="demo.html" class="m-demo">Book a Demo</a></div>
+  </div>
+  <!-- /shared nav -->
   <!-- Ported from avoca-next PR #30986 (/attract, dark beams). The password gate is left out here. -->
   <div class="attract as" data-page="attract" data-variant="night">
     <main>
       <section class="as-hero">
         <canvas class="as-hero__beams"></canvas>
         <div class="as-hero__copy">
-          <a href="index.html" aria-label="Avoca home"><svg class="as-hero__logo" viewBox="0 0 162 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" > <path d="M56.1178 33.7879C56.9754 31.5086 59.174 29.8757 61.7536 29.8757C64.3333 29.8757 66.5318 31.5086 67.3894 33.7879H71.9089L64.5784 13.3902C64.381 12.8527 63.8705 12.4921 63.2987 12.4921H60.2426C59.6708 12.4921 59.1536 12.8527 58.963 13.3902L51.6324 33.7879H56.1178ZM58.6771 26.3173L61.7536 17.418L64.3605 24.9498L65.1841 27.3447C64.1223 26.916 62.9652 26.6779 61.7536 26.6779C60.5421 26.6779 59.3918 26.916 58.3299 27.3447L58.6839 26.3241L58.6771 26.3173Z" fill="currentColor" /> <path d="M99.4211 32.5973C97.7535 31.6652 96.433 30.3657 95.4597 28.7124C94.4864 27.0591 93.9963 25.1812 93.9963 23.0925C93.9963 21.0037 94.4864 19.1599 95.4597 17.4998C96.433 15.8465 97.7535 14.5469 99.4211 13.6148C101.089 12.6827 102.92 12.2132 104.907 12.2132C106.895 12.2132 108.753 12.6827 110.407 13.6148C112.061 14.5469 113.374 15.8465 114.341 17.4998C115.307 19.1531 115.791 21.0173 115.791 23.0925C115.791 25.1676 115.307 27.0591 114.341 28.7124C113.374 30.3657 112.061 31.6652 110.393 32.5973C108.726 33.5295 106.895 33.9989 104.907 33.9989C102.92 33.9989 101.089 33.5295 99.4211 32.5973ZM108.29 29.3179C109.263 28.7396 110.026 27.9095 110.577 26.8345C111.128 25.7595 111.401 24.5077 111.401 23.0857C111.401 21.6637 111.128 20.4186 110.577 19.3504C110.026 18.2822 109.263 17.4657 108.29 16.8942C107.317 16.3227 106.187 16.0438 104.907 16.0438C103.627 16.0438 102.491 16.3295 101.511 16.8942C100.531 17.4589 99.7546 18.2822 99.21 19.3504C98.6587 20.4186 98.3865 21.6637 98.3865 23.0857C98.3865 24.5077 98.6587 25.7595 99.21 26.8345C99.7614 27.9095 100.524 28.7396 101.511 29.3179C102.498 29.8962 103.627 30.1888 104.907 30.1888C106.187 30.1888 107.317 29.8962 108.29 29.3179Z" fill="currentColor" /> <path d="M119.65 17.4928C120.596 15.8394 121.883 14.5467 123.523 13.6214C125.157 12.6961 126.994 12.2335 129.023 12.2335C131.398 12.2335 133.481 12.8458 135.271 14.0637C137.061 15.2815 138.307 16.9689 139.021 19.1257H135.611C134.788 19.1257 133.998 18.7719 133.501 18.1187C133.1 17.588 132.617 17.1662 132.058 16.8396C131.174 16.3293 130.153 16.0776 128.995 16.0776C127.757 16.0776 126.654 16.3633 125.687 16.9485C124.721 17.5268 123.972 18.3432 123.435 19.4046C122.897 20.466 122.625 21.6975 122.625 23.1195C122.625 24.5415 122.897 25.7594 123.435 26.8207C123.972 27.8821 124.728 28.7122 125.687 29.2905C126.647 29.8688 127.757 30.1614 128.995 30.1614C130.153 30.1614 131.174 29.9028 132.058 29.3857C132.617 29.0592 133.1 28.6305 133.501 28.0999C133.998 27.4467 134.795 27.0861 135.618 27.0861H139.028C138.314 29.2633 137.075 30.9506 135.291 32.1617C133.515 33.3728 131.425 33.9783 129.023 33.9783C126.988 33.9783 125.157 33.5156 123.523 32.5903C121.889 31.665 120.596 30.3791 119.65 28.7326C118.704 27.0861 118.234 25.2151 118.234 23.1263C118.234 21.0375 118.704 19.1597 119.65 17.5064V17.4928Z" fill="currentColor" /> <path d="M146.209 33.7879C147.067 31.5086 149.265 29.8757 151.845 29.8757C154.424 29.8757 156.623 31.5086 157.48 33.7879H162L154.669 13.3902C154.472 12.8527 153.961 12.4921 153.39 12.4921H150.334C149.762 12.4921 149.245 12.8527 149.054 13.3902L141.723 33.7879H146.209ZM148.768 26.3173L151.845 17.418L154.452 24.9498L154.921 26.3173L155.275 27.3447C154.213 26.916 153.056 26.6779 151.845 26.6779C150.633 26.6779 149.483 26.916 148.421 27.3447L148.775 26.3241L148.768 26.3173Z" fill="currentColor" /> <path d="M92.2263 12.5125L84.7528 32.8898C84.5554 33.4273 84.0449 33.7811 83.4731 33.7811H80.1924C79.6207 33.7811 79.1102 33.4273 78.9128 32.8898L71.4392 12.5125H75.0399C75.6184 12.5125 76.1357 12.8799 76.3263 13.4311L81.86 29.4267L87.3665 13.4311C87.5571 12.8799 88.0744 12.5125 88.6529 12.5125H92.2263Z" fill="currentColor" /> <path d="M21.262 9.39626L20.9965 9.37587C15.388 9.12413 9.80662 8.18523 4.40905 6.58634C6.39655 8.83839 12.046 15.5129 15.1906 22.1193L15.2655 22.2758C17.6545 26.9704 19.5127 31.9304 20.7515 37.074C21.9563 33.5973 24.6925 26.3989 28.4088 20.9695L28.5585 20.745C31.4922 16.132 34.9703 11.866 38.9453 8.07633C35.2902 8.7567 27.7622 9.92015 21.2688 9.39626H21.262Z" fill="currentColor" /> <path d="M28.5175 23.9496C25.6179 28.7939 23.4534 34.4546 22.3576 37.632L21.9492 38.8091C22.5073 40.0133 24.0933 40.4148 25.1415 39.4963C27.2787 37.6388 29.4091 35.7814 31.5464 33.9172C32.1385 33.4001 32.3836 32.5972 32.1794 31.842C31.3217 28.651 30.4641 25.4601 29.6065 22.2691L28.5243 23.97L28.5106 23.9496H28.5175Z" fill="currentColor" /> <path d="M1.80893 6.20548C0.679049 6.34156 -0.198975 7.41656 0.0392529 8.63443C0.583774 11.4104 1.12826 14.1931 1.66598 16.969C1.81572 17.7379 2.39431 18.357 3.14983 18.5543C6.3557 19.4116 9.56835 20.2689 12.7742 21.1262C9.57515 15.2001 4.66767 9.44408 3.13621 7.70232L1.80893 6.19871V6.20548Z" fill="currentColor" /> <path d="M23.9096 7.81812C29.4705 7.91337 35.3649 7.00846 38.6253 6.40292L40.218 6.11037C41.13 5.02857 40.7012 3.33442 39.3263 2.86496C36.6513 1.94645 33.9696 1.02795 31.2946 0.109438C30.5527 -0.142301 29.7291 0.0481843 29.1778 0.59929C26.8092 2.9738 24.4337 5.34153 22.065 7.71605L23.93 7.79769L23.9164 7.82489L23.9096 7.81812Z" fill="currentColor" /> </svg></a>
-          <h1 class="as-hero__title">See The Customers You’re Attracting</h1>
-          <p class="as-hero__lede">Attract ties every ad, search and review to booked jobs and revenue, then shows you where to spend next.</p>
+          <a class="as-lockup" href="index.html" aria-label="Avoca Attract"><svg class="as-hero__logo" viewBox="0 0 162 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" > <path d="M56.1178 33.7879C56.9754 31.5086 59.174 29.8757 61.7536 29.8757C64.3333 29.8757 66.5318 31.5086 67.3894 33.7879H71.9089L64.5784 13.3902C64.381 12.8527 63.8705 12.4921 63.2987 12.4921H60.2426C59.6708 12.4921 59.1536 12.8527 58.963 13.3902L51.6324 33.7879H56.1178ZM58.6771 26.3173L61.7536 17.418L64.3605 24.9498L65.1841 27.3447C64.1223 26.916 62.9652 26.6779 61.7536 26.6779C60.5421 26.6779 59.3918 26.916 58.3299 27.3447L58.6839 26.3241L58.6771 26.3173Z" fill="currentColor" /> <path d="M99.4211 32.5973C97.7535 31.6652 96.433 30.3657 95.4597 28.7124C94.4864 27.0591 93.9963 25.1812 93.9963 23.0925C93.9963 21.0037 94.4864 19.1599 95.4597 17.4998C96.433 15.8465 97.7535 14.5469 99.4211 13.6148C101.089 12.6827 102.92 12.2132 104.907 12.2132C106.895 12.2132 108.753 12.6827 110.407 13.6148C112.061 14.5469 113.374 15.8465 114.341 17.4998C115.307 19.1531 115.791 21.0173 115.791 23.0925C115.791 25.1676 115.307 27.0591 114.341 28.7124C113.374 30.3657 112.061 31.6652 110.393 32.5973C108.726 33.5295 106.895 33.9989 104.907 33.9989C102.92 33.9989 101.089 33.5295 99.4211 32.5973ZM108.29 29.3179C109.263 28.7396 110.026 27.9095 110.577 26.8345C111.128 25.7595 111.401 24.5077 111.401 23.0857C111.401 21.6637 111.128 20.4186 110.577 19.3504C110.026 18.2822 109.263 17.4657 108.29 16.8942C107.317 16.3227 106.187 16.0438 104.907 16.0438C103.627 16.0438 102.491 16.3295 101.511 16.8942C100.531 17.4589 99.7546 18.2822 99.21 19.3504C98.6587 20.4186 98.3865 21.6637 98.3865 23.0857C98.3865 24.5077 98.6587 25.7595 99.21 26.8345C99.7614 27.9095 100.524 28.7396 101.511 29.3179C102.498 29.8962 103.627 30.1888 104.907 30.1888C106.187 30.1888 107.317 29.8962 108.29 29.3179Z" fill="currentColor" /> <path d="M119.65 17.4928C120.596 15.8394 121.883 14.5467 123.523 13.6214C125.157 12.6961 126.994 12.2335 129.023 12.2335C131.398 12.2335 133.481 12.8458 135.271 14.0637C137.061 15.2815 138.307 16.9689 139.021 19.1257H135.611C134.788 19.1257 133.998 18.7719 133.501 18.1187C133.1 17.588 132.617 17.1662 132.058 16.8396C131.174 16.3293 130.153 16.0776 128.995 16.0776C127.757 16.0776 126.654 16.3633 125.687 16.9485C124.721 17.5268 123.972 18.3432 123.435 19.4046C122.897 20.466 122.625 21.6975 122.625 23.1195C122.625 24.5415 122.897 25.7594 123.435 26.8207C123.972 27.8821 124.728 28.7122 125.687 29.2905C126.647 29.8688 127.757 30.1614 128.995 30.1614C130.153 30.1614 131.174 29.9028 132.058 29.3857C132.617 29.0592 133.1 28.6305 133.501 28.0999C133.998 27.4467 134.795 27.0861 135.618 27.0861H139.028C138.314 29.2633 137.075 30.9506 135.291 32.1617C133.515 33.3728 131.425 33.9783 129.023 33.9783C126.988 33.9783 125.157 33.5156 123.523 32.5903C121.889 31.665 120.596 30.3791 119.65 28.7326C118.704 27.0861 118.234 25.2151 118.234 23.1263C118.234 21.0375 118.704 19.1597 119.65 17.5064V17.4928Z" fill="currentColor" /> <path d="M146.209 33.7879C147.067 31.5086 149.265 29.8757 151.845 29.8757C154.424 29.8757 156.623 31.5086 157.48 33.7879H162L154.669 13.3902C154.472 12.8527 153.961 12.4921 153.39 12.4921H150.334C149.762 12.4921 149.245 12.8527 149.054 13.3902L141.723 33.7879H146.209ZM148.768 26.3173L151.845 17.418L154.452 24.9498L154.921 26.3173L155.275 27.3447C154.213 26.916 153.056 26.6779 151.845 26.6779C150.633 26.6779 149.483 26.916 148.421 27.3447L148.775 26.3241L148.768 26.3173Z" fill="currentColor" /> <path d="M92.2263 12.5125L84.7528 32.8898C84.5554 33.4273 84.0449 33.7811 83.4731 33.7811H80.1924C79.6207 33.7811 79.1102 33.4273 78.9128 32.8898L71.4392 12.5125H75.0399C75.6184 12.5125 76.1357 12.8799 76.3263 13.4311L81.86 29.4267L87.3665 13.4311C87.5571 12.8799 88.0744 12.5125 88.6529 12.5125H92.2263Z" fill="currentColor" /> <path d="M21.262 9.39626L20.9965 9.37587C15.388 9.12413 9.80662 8.18523 4.40905 6.58634C6.39655 8.83839 12.046 15.5129 15.1906 22.1193L15.2655 22.2758C17.6545 26.9704 19.5127 31.9304 20.7515 37.074C21.9563 33.5973 24.6925 26.3989 28.4088 20.9695L28.5585 20.745C31.4922 16.132 34.9703 11.866 38.9453 8.07633C35.2902 8.7567 27.7622 9.92015 21.2688 9.39626H21.262Z" fill="currentColor" /> <path d="M28.5175 23.9496C25.6179 28.7939 23.4534 34.4546 22.3576 37.632L21.9492 38.8091C22.5073 40.0133 24.0933 40.4148 25.1415 39.4963C27.2787 37.6388 29.4091 35.7814 31.5464 33.9172C32.1385 33.4001 32.3836 32.5972 32.1794 31.842C31.3217 28.651 30.4641 25.4601 29.6065 22.2691L28.5243 23.97L28.5106 23.9496H28.5175Z" fill="currentColor" /> <path d="M1.80893 6.20548C0.679049 6.34156 -0.198975 7.41656 0.0392529 8.63443C0.583774 11.4104 1.12826 14.1931 1.66598 16.969C1.81572 17.7379 2.39431 18.357 3.14983 18.5543C6.3557 19.4116 9.56835 20.2689 12.7742 21.1262C9.57515 15.2001 4.66767 9.44408 3.13621 7.70232L1.80893 6.19871V6.20548Z" fill="currentColor" /> <path d="M23.9096 7.81812C29.4705 7.91337 35.3649 7.00846 38.6253 6.40292L40.218 6.11037C41.13 5.02857 40.7012 3.33442 39.3263 2.86496C36.6513 1.94645 33.9696 1.02795 31.2946 0.109438C30.5527 -0.142301 29.7291 0.0481843 29.1778 0.59929C26.8092 2.9738 24.4337 5.34153 22.065 7.71605L23.93 7.79769L23.9164 7.82489L23.9096 7.81812Z" fill="currentColor" /> </svg><span class="as-lockup__bar" aria-hidden="true"></span><span class="as-lockup__name" aria-hidden="true">ATTRACT</span></a>
+          <h1 class="as-hero__title">Marketing That Finally Keeps Up With The Trades</h1>
+          <p class="as-hero__lede">No more red tape.</p>
         </div>
         <div class="as-hero__action">
-          <div id="asSignup">
-            <form class="as-form" novalidate data-step="email">
-              <label class="sr-only" for="asEmail">Work email</label>
-              <input id="asEmail" class="as-form__input" type="email" name="email" required autocomplete="email" placeholder="Your work email" />
-              <button class="as-hero__cta" type="submit">Get Early Access</button>
-              <p class="as-form__error" role="alert"></p>
-            </form>
-          </div>
-          <p class="as-hero__note">Work email required</p>
-          <a class="as-pill" href="#film">See Attract in action<span aria-hidden="true">&darr;</span></a>
+          <a class="as-hero__cta as-hero__cta--lg" href="demo.html" data-demo-open aria-haspopup="dialog">Book Demo</a>
         </div>
         <span class="as-rule" aria-hidden="true"><span class="as-rule__node"></span><span class="as-rule__node"></span></span>
       </section>
-      <section id="film" class="as-film" aria-label="Product film">
-        <div class="as-film__stage">
-          <video class="as-film__player" src="https://cdn.air.inc/bbee6b89-ae52-42e8-8576-caa67ae9471a" muted loop playsinline preload="metadata"></video>
-          <button type="button" class="as-film__play" aria-label="Play film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" /></svg></button>
-        </div>
-      </section>
     </main>
+    <!-- Book Demo opens this pop-up (same fields as demo.html; prototype, nothing is sent). Without JS the button still goes to demo.html. -->
+    <dialog class="as-modal" id="asDemo" aria-labelledby="asDemoTitle">
+      <div class="as-signup as-modal__card">
+        <button type="button" class="as-modal__close" data-demo-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        <form class="as-modal__form" id="asDemoForm" novalidate>
+          <h2 class="as-signup__title" id="asDemoTitle">Book a demo</h2>
+          <p class="as-signup__note">A 30-minute walkthrough of Attract.</p>
+          <div class="as-signup__grid">
+            <input class="as-signup__field as-modal__wide" type="email" name="email" placeholder="Work email" aria-label="Work email" autocomplete="email" required />
+            <input class="as-signup__field" type="text" name="company" placeholder="Company name" aria-label="Company name" autocomplete="organization" required />
+            <input class="as-signup__field" type="tel" name="phone" placeholder="Phone number" aria-label="Phone number" autocomplete="tel" required />
+            <select class="as-signup__field" name="industry" aria-label="Industry" required><option value="" selected disabled hidden>Industry</option><option>HVAC</option><option>Plumbing</option><option>Electrical</option><option>Roofing</option><option>Pest Control</option><option>Restoration</option><option>Garage Doors &amp; Access</option><option>Energy (Oil &amp; Gas)</option><option>Auto</option><option>Home Services (General)</option><option>Other</option></select>
+            <select class="as-signup__field" name="location" aria-label="Company location" required><option value="" selected disabled hidden>Company location</option><option>United States</option><option>Canada</option><option>Australia</option></select>
+            <select class="as-signup__field as-modal__wide" name="volume" aria-label="Monthly call volume" required><option value="" selected disabled hidden>Monthly call volume</option><option>Below 100</option><option>100-300</option><option>300-1,000</option><option>1,000+</option></select>
+          </div>
+          <p class="as-form__error as-signup__error" id="asDemoErr" role="alert"></p>
+          <button type="submit" class="as-hero__cta as-hero__cta--lg as-signup__submit">Book Demo</button>
+        </form>
+        <div class="as-modal__done" id="asDemoDone" hidden>
+          <h2 class="as-signup__title">Request sent</h2>
+          <p class="as-signup__note">We'll be in touch shortly to set up your demo.</p>
+        </div>
+      </div>
+    </dialog>
     <footer class="as-footer">
       <span>&copy; <span id="asYear">2026</span> Avoca AI</span>
       <nav class="as-footer__links" aria-label="Legal"><a href="https://www.avoca.ai/legal/terms-and-conditions">Terms</a><a href="https://www.avoca.ai/legal/privacy-policy">Privacy Policy</a></nav>
@@ -54,6 +241,32 @@
   <script>
   (() => {
     document.getElementById("asYear").textContent = new Date().getFullYear();
+    // the site nav sits clear over the beams at the top and turns deep navy once you scroll
+    const atTop = () => document.body.classList.toggle("at-top", window.scrollY < 8);
+    atTop(); addEventListener("scroll", atTop, { passive: true });
+    // ---- Book Demo pop-up ----
+    const dlg = document.getElementById("asDemo");
+    if (dlg && dlg.showModal) {
+      const form = document.getElementById("asDemoForm"), err = document.getElementById("asDemoErr"), done = document.getElementById("asDemoDone");
+      const close = () => dlg.close();
+      document.querySelectorAll("[data-demo-open]").forEach(a => a.addEventListener("click", e => {
+        e.preventDefault();
+        form.hidden = false; done.hidden = true; err.textContent = "";
+        dlg.showModal(); form.elements.email.focus();
+      }));
+      dlg.querySelector("[data-demo-close]").addEventListener("click", close);
+      // a click on the dimmed backdrop (outside the card) closes it
+      dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
+      form.addEventListener("input", () => { err.textContent = ""; });
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        const email = form.elements.email.value.trim();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { err.textContent = "Add in your work email."; return form.elements.email.focus(); }
+        const missing = [...form.elements].find(f => f.required && !f.value.trim());
+        if (missing) { err.textContent = "Fill in every field so we can set up your demo."; return missing.focus(); }
+        err.textContent = ""; form.reset(); form.hidden = true; done.hidden = false;
+      });
+    }
     // ---- beams (AttractBeams.tsx): WebGL slats of light, glow grows from the centre on load ----
     const VS = `
 attribute vec2 aPos;
@@ -160,42 +373,10 @@ void main() {
       resize(); frame = requestAnimationFrame(draw);
     }
 
-    // ---- film (AttractFilm.tsx): enters after the intro, grows to full bleed on scroll, plays when nearly all on screen ----
-    const track = document.getElementById("film"), video = track.querySelector("video"), playBtn = track.querySelector(".as-film__play");
-    const play = () => video.play().catch(() => {});
-    const reveal = () => track.setAttribute("data-ready", "");
-    setTimeout(reveal, 1800); addEventListener("scroll", reveal, { once: true, passive: true });
-    document.addEventListener("click", e => { if (e.target.closest && e.target.closest('a[href="#film"]')) { reveal(); play(); } });
-    new IntersectionObserver(([e]) => { if (e.intersectionRatio >= .9) play(); else if (!e.isIntersecting) video.pause(); }, { threshold: [0, .9] }).observe(video);
-    video.addEventListener("play", () => { playBtn.hidden = true; }); video.addEventListener("pause", () => { playBtn.hidden = false; });
-    playBtn.addEventListener("click", play);
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      let f = 0; const upd = () => { f = 0; const s = track.getBoundingClientRect().top + scrollY, end = Math.min(s, document.documentElement.scrollHeight - innerHeight);
-        const p = Math.min(Math.max(end > 0 ? scrollY / end : 1, 0), 1); track.style.setProperty("--as-film-p", (p * p * (3 - 2 * p)).toFixed(4)); };
-      const on = () => { if (!f) f = requestAnimationFrame(upd); }; upd(); addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
-    }
-    // ---- early-access signup (AttractSignup.tsx): work email, then details, then done. Prototype: nothing is sent. ----
-    const box = document.getElementById("asSignup");
-    const FREE = /@(gmail|yahoo|hotmail|outlook|aol|icloud|live|msn|me)\./i;
-    let email = "";
-    const TRADES = ["HVAC", "Plumbing", "Electrical", "Roofing", "Garage Door", "Pest Control", "Home Services (General)", "Other"];
-    box.addEventListener("submit", e => {
-      e.preventDefault(); const f = e.target, err = f.querySelector(".as-form__error");
-      if (f.dataset.step === "email") {
-        const v = f.email.value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) || FREE.test(v)) { err.textContent = "Please use your work email address."; return; }
-        email = v;
-        box.innerHTML = `<form class="as-signup" novalidate data-step="details"><p class="as-signup__title">You’re almost in</p><p class="as-signup__note">Tell us a little about your business so we can set up Attract for ${email}.</p>
-          <div class="as-signup__grid"><input class="as-signup__field" name="first_name" placeholder="First name" aria-label="First name" autocomplete="given-name" required>
-          <input class="as-signup__field" name="last_name" placeholder="Last name" aria-label="Last name" autocomplete="family-name">
-          <input class="as-signup__field" name="company" placeholder="Company" aria-label="Company" autocomplete="organization" required>
-          <select class="as-signup__field" name="industry" aria-label="Trade"><option value="" disabled selected>Trade</option>${TRADES.map(t => `<option>${t}</option>`).join("")}</select></div>
-          <button class="as-hero__cta as-signup__submit" type="submit">Join Early Access</button><p class="as-form__error as-signup__error" role="alert"></p></form>`;
-        return;
-      }
-      if (!f.first_name.value.trim() || !f.company.value.trim()) { err.textContent = "Please add your first name and company."; return; }
-      box.innerHTML = `<div class="as-signup as-signup--done" role="status"><p class="as-signup__title">You’re on the list</p><p class="as-signup__note">We’ll email ${email} as soon as Attract opens up for your business.</p></div>`;
-    });
   })();
   </script>
+  <script src="btn.js?v=1"></script>
+  <script src="nav.js?v=1794969011"></script>
+  <script src="mobile.js?v=36"></script>
 </body>
 </html>

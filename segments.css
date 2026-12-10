@@ -21,6 +21,7 @@
 .sg-lede p b { font-weight: 600; color: var(--blue-ink); }
 .sg-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
 .sg-hero .cr-strip.sg-strip { height: 58vw; }
+.sg-hero .cr-strip.sg-strip[data-n="3"] { height: 42vw; } /* PE: three photos, not seven (Carey, Dec 10) */
 
 /* ---------- Customers: the backers block, with skeleton cells for logos still to come ---------- */
 .sg-logos .cr-backers-head p { margin-bottom: 0; }
@@ -158,6 +159,7 @@
   .sg-page .sg-title, .sg-lede { grid-column: 1 / -1; }
   .sg-page .sg-title { font-size: 12.4vw; }
   .sg-hero .cr-strip.sg-strip { height: 108vw; }
+  .sg-hero .cr-strip.sg-strip[data-n="3"] { height: 108vw; }
   .sg-sec { padding: 72px 0; }
   .sg-page .sg-h2 { font-size: 1.875rem; margin-bottom: 36px; }
   .sg-cols { grid-template-columns: 1fr; row-gap: 40px; }

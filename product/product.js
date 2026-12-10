@@ -105,8 +105,10 @@
    * 2 Answer Every Call — the sources become the call: the five dots become the caller, two waiting callers and the two call
    *   buttons; the pill is just a background that fades in behind them; a line drops
    *   into the spinning Avoca core, the Human in the Loop blob extends out of it, and the panel becomes the call transcript.
-   * 3 Fill the Board — the dots become a five-touch outbound drip (text, call, direct mail, text, call). The campaign plays
-   *   through its touches on a day timeline while the totals count up; hovering a circle pauses it there to explore.
+   * 3 Fill the Board — four of the dots become Alejandro's own outbound follow-up (text, call, postcard, call on days 1, 3, 7, 10;
+   *   the fifth fades out). It plays through its touches on a day timeline; hovering a circle pauses it there to explore.
+   * 6 Do the Job (job texts, shown between the call and outbound) — the same four circles become the job day by text to
+   *   Alejandro: reminder, on-the-way ETA, wrap-up (membership), happy text.
    * 4 Coach Your Team — the circles become locations (each showing its team's score); the panel shows that location's top
    *   scored call. Plays through the locations on its own; hover a circle to pause there.
    * 5 Take the Wheel — the five circles drop into the Avoca core at the floor of the box; the city rises above it and
@@ -118,7 +120,8 @@
     hug: [192, 276, 360, 444, 528].map((x) => [x, 308]),            // …and where they end up hugged together
     leads: [[192, 120], [318, 120], [402, 120], [486, 120], [570, 120]],
     call: [[75, 91], [122, 49], [178, 140], [474, 140], [546, 140]], // waiting callers, caller, mic, end: left-to-right, so they line up with the outbound circles next
-    ob: [136, 248, 360, 472, 584].map((x) => [x, 128]),
+    ob: [150, 290, 430, 570, 570].map((x) => [x, 128]),           // four touches; the fifth dot hides on the last one
+    job: [150, 290, 430, 570, 570].map((x) => [x, 128]),
     co: [144, 252, 360, 468, 576].map((x) => [x, 128]),
     os: [0, 1, 2, 3, 4].map((k) => CUBE[k].pos),          // the five dots fly out across the city, then split into its houses
     soon: [312, 336, 360, 384, 408].map((x) => [x, 352]),           // steps 4–5 for now: the circles gather in the middle
@@ -162,18 +165,29 @@
     text: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L5 19.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
     call: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 16.4v2.6a1.8 1.8 0 0 1-2 1.8 17.6 17.6 0 0 1-7.7-2.7 17.4 17.4 0 0 1-5.3-5.4 17.6 17.6 0 0 1-2.7-7.7A1.8 1.8 0 0 1 4.6 3h2.6a1.8 1.8 0 0 1 1.8 1.5c.1.9.3 1.7.6 2.5a1.8 1.8 0 0 1-.4 1.9l-1.1 1.1a14 14 0 0 0 5.3 5.3l1.1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.5 2.5.6a1.8 1.8 0 0 1 1.5 1.8z"/></svg>',
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 7h9A4.5 4.5 0 0 1 21 11.5V18H3v-6.5A4.5 4.5 0 0 1 7.5 7z"/><path d="M7.5 7A4.5 4.5 0 0 1 12 11.5V18"/><path d="M5.5 11.5h3M15 11h3.5v2.5"/></svg>',
+    prep: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5H6.5A1.5 1.5 0 0 0 5 6v13.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H15"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg>',
+    help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.3 6.2a4.8 4.8 0 0 1-6.2 6.1l-7 7a1.9 1.9 0 0 1-2.7-2.7l7-7a4.8 4.8 0 0 1 6.1-6.2l-3 3 .5 2.3 2.3.5z"/></svg>',
+    opts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="4.5" rx="1"/><rect x="3.5" y="10" width="17" height="4.5" rx="1"/><rect x="3.5" y="16" width="17" height="4" rx="1"/><path d="m15.5 12.2 1.3 1.2 2-2.3"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M9 14.6l2.2 2.2 4-4.3"/></svg>',
+    eta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3.5 3.5v2.5h-7.5"/><circle cx="6.5" cy="17.5" r="1.9"/><circle cx="17" cy="17.5" r="1.9"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>',
+    done: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.3 2.5 2.5 5-5.2"/></svg>',
   };
-  // the drip: one touch per dot. stats: contacted, jobs booked, revenue booked
-  // the drip: one touch per dot, on a timeline. tot = campaign totals once this touch has gone out (contacted, jobs, revenue)
-  // outbound quote campaign (Comfort Air, people, times + numbers in the copy are made up; step types and how people move through them are real).
-  // tot = running Contacted / Jobs Booked / Revenue Booked: ends at 12,403 / 54 (0.44%, our real quote-campaign rate) / $1,970 a job
+  // Alejandro's own follow-up after the tech flagged his old AC (Comfort Air, times + numbers made up): one touch per circle
   const DRIP = [
-    { k: "text", name: "Check-in Text", day: "Day 1", tot: [12403, 9, 17730] },
-    { k: "call", name: "Quote Call", day: "Day 3", tot: [12403, 21, 41370] },
-    { k: "mail", name: "Reminder Postcard", day: "Day 7", tot: [12403, 36, 70920] },
-    { k: "text", name: "Cold-Snap Text", day: "Day 10", tot: [12403, 45, 88650] },
-    { k: "call", name: "Follow-up Call", day: "Day 14", tot: [12403, 54, 106380] },
+    { k: "text", name: "Replacement Text", day: "Day 1" },
+    { k: "call", name: "Quote Call", day: "Day 3" },
+    { k: "mail", name: "Reminder Postcard", day: "Day 7" },
+    { k: "call", name: "Follow-up Call", day: "Day 10" },
   ];
+  // the job day, by text to Alejandro (Comfort Air; times made up): reminder, on-the-way ETA, wrap-up with the membership, happy text
+  const FIELD = [
+    { k: "cal", name: "Appointment Reminder", day: "Day before" },
+    { k: "eta", name: "On-the-Way Text", day: "8:15 AM" },
+    { k: "done", name: "Job Wrap-Up", day: "9:30 AM" },
+    { k: "star", name: "Happy Text", day: "2:00 PM" },
+  ];
+  const ME = { name: "Alejandro A.", img: "assets/av3.webp" };
   const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
   // coaching: one location per dot. sc = team score in the circle; r = the call's scorecard; tot = calls scored, avg score, booking rate %
   const COACH = [
@@ -203,29 +217,33 @@
     }, [to]);
     return html`<b>${pre}${Math.round(v).toLocaleString("en-US")}${suf}</b>`;
   }
-  // what each touch looks like in the panel
+  // what each touch looks like in the panel: every one is Alejandro, months after the repair, about the new system
+  const bubs = (rows) => rows.map(([t, cls, ms]) => html`<p class=${"bub " + cls} style=${{ "--d": ms + "ms" }}>${t}</p>`);
+  const talk = (lines, ok) => html`<div class="tv cv">
+    ${lines.map(([w, t], j) => html`<p class=${"tl" + (w === "Avoca" || w === "Avo" ? " av" : "")} style=${{ "--d": 200 + j * 700 + "ms" }}><span>${w}</span>${t}</p>`)}
+    ${ok ? html`<span class="okp" style=${{ "--d": 200 + lines.length * 700 + 100 + "ms" }}>${ok}</span>` : null}</div>`;
   function Touch({ i }) {
-    const b = (t, cls, ms) => html`<p class=${"bub " + cls} style=${{ "--d": ms + "ms" }}>${t}</p>`;
-    // Day 1: Marcus books a visit to compare the two systems on his quote
-    if (i === 0) return html`<div class="tv">${b("Hi Marcus, it’s Comfort Air. Still deciding between the two systems we quoted?", "in", 150)}${b("Yeah. Can someone walk me through both?", "out", 1000)}${b("Booked: Thursday at 10 AM to compare them ✓", "in", 1800)}</div>`;
-    // Day 10: Priya asks for a discount, so Avo hands her to a person (Dana)
-    if (i === 3) return html`<div class="tv">${b("Hi Priya, a cold snap hits this weekend. Want your furnace in before it does?", "in", 150)}${b("Only if you can do better on the price.", "out", 1000)}${b("Let me bring in Dana, she handles pricing.", "in", 1800)}<span class="okp hand" style=${{ "--d": "2500ms" }} dangerouslySetInnerHTML=${{ __html: PEOPLE + "Handed to Dana" }}></span></div>`;
-    if (i === 1 || i === 4) {
-      // Day 3: Linda balks at the price, then books a financing walkthrough. Day 14: Nina got the postcard and books her install
-      const lines = i === 1 ? [["Avoca", "Hi Linda, following up on your AC replacement quote."], ["Linda", "Honestly, it’s more than I expected."], ["Avoca", "We offer financing. Want a quick walkthrough?"]]
-        : [["Avoca", "Hi Nina, checking in on the furnace quote we sent."], ["Nina", "Good timing. Your postcard’s been on my fridge all week."],
-           ["Avoca", "Glad it made the cut! Nights are hitting the 30s. Want it in before the weekend?"], ["Nina", "Yes please. Does Friday morning work?"],
-           ["Avoca", "You’re set for Friday at 8 AM. Mike will text when he’s on his way."]];
-      return html`<div class="tv cv">
-        ${lines.map(([w, t], j) => html`<p class=${"tl" + (w === "Avoca" ? " av" : "")} style=${{ "--d": 200 + j * 700 + "ms" }}><span>${w}</span>${t}</p>`)}
-        <span class="okp" style=${{ "--d": 200 + lines.length * 700 + 100 + "ms" }}>${i === 1 ? "✓ Financing walkthrough booked" : "✓ Install booked · Fri 8 AM"}</span></div>`;
-    }
-    // Day 7: the reminder postcard Nina gets
+    // Day 1: the tech flagged his AC on the repair, so the follow-up starts there
+    if (i === 0) return html`<div class="tv">${bubs([["Hi Alejandro, it’s Comfort Air. Dave noted your AC is near the end of its life. Want a quote on a new one?", "in", 150], ["Sure, what would that run?", "out", 1000], ["Sent you three options, starting at $8,900 ✓", "in", 1800]])}</div>`;
+    // Day 3: the price feels high, so he books a financing walkthrough
+    if (i === 1) return talk([["Avoca", "Hi Alejandro, following up on the AC quote we sent."], ["Alejandro", "Honestly, it’s more than I expected."], ["Avoca", "We offer financing. Want a quick walkthrough?"]], "✓ Financing walkthrough booked");
+    // Day 10: the postcard did its job, and he books the install
+    if (i === 3) return talk([["Avoca", "Hi Alejandro, checking in on the AC quote we sent."], ["Alejandro", "Good timing. Your postcard’s been on my fridge all week."],
+      ["Avoca", "Glad it made the cut! Want it in before summer?"], ["Alejandro", "Yes please. Does Friday morning work?"],
+      ["Avoca", "You’re set for Friday at 8 AM. Dave will text when he’s on his way."]], "✓ New system booked · Fri 8 AM");
+    // Day 7: the reminder postcard he gets
     return html`<div class="tv pv"><div class="pc">
       <div class="pc-ph"><i class="sk" style=${{ "--j": 0 }}></i></div>
       <div class="pc-tx"><i class="sk s1" style=${{ "--j": 1 }}></i><i class="sk s2" style=${{ "--j": 2 }}></i><i class="sk s3" style=${{ "--j": 3 }}></i><i class="sk s4" style=${{ "--j": 4 }}></i>
-        <span class="pc-b">Comfort Air</span><b class="pc-h">Still thinking it over, Nina?</b><span class="pc-s">Your furnace quote is saved. Lock in this year’s price before the first cold snap. Call <span style=${{ whiteSpace: "nowrap" }}>(512) 555-0142</span>.</span><span class="pc-c">Book your install</span></div>
+        <span class="pc-b">Comfort Air</span><b class="pc-h">Still thinking it over, Alejandro?</b><span class="pc-s">Your AC quote is saved. Lock in this year’s price before summer. Call <span style=${{ whiteSpace: "nowrap" }}>(512) 555-0142</span>.</span><span class="pc-c">Book your install</span></div>
     </div></div>`;
+  }
+  // the job day: Comfort Air's texts to Alejandro (business on the left, his replies on the right)
+  function JobStep({ i }) {
+    if (i === 0) return html`<div class="tv fv">${bubs([["Hi Alejandro, it’s Comfort Air. Reminder: Dave will be there tomorrow between 8 and 10 AM to fix your AC.", "in", 150], ["Perfect, see you then.", "out", 1000]])}<span class="okp" style=${{ "--d": "1700ms" }}>✓ Appointment confirmed</span></div>`;
+    if (i === 1) return html`<div class="tv fv">${bubs([["Good morning Alejandro! Dave is on his way and will be there in about 15 minutes.", "in", 150], ["Great, I’ll leave the gate open.", "out", 1000]])}<span class="okp" style=${{ "--d": "1700ms" }}>ETA 8:30 AM</span></div>`;
+    if (i === 2) return html`<div class="tv fv">${bubs([["All done! Dave replaced the capacitor and your AC is cooling again.", "in", 150], ["Members get 15% off repairs and two tune-ups a year. Join for $199?", "in", 900], ["Sure, sign me up.", "out", 1700]])}<span class="okp" style=${{ "--d": "2400ms" }}>✓ Membership added · $199 a year</span></div>`;
+    return html`<div class="tv fv">${bubs([["Thanks for choosing Comfort Air! How did Dave do today?", "in", 150], ["He was great. Quick, and he explained everything.", "out", 1000], ["So glad to hear it! Would you leave us a quick review?", "in", 1800]])}<span class="okp" style=${{ "--d": "2500ms" }}>★★★★★ New 5-star review</span></div>`;
   }
   const BOLT = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg>';
 
@@ -239,9 +257,9 @@
       if (!live) setPh("dots");
       else if (step === 0) { setPh("open"); at(HANDOFF, "hand"); }
       else if (step === 1) { setPh((cur) => (cur === "leads" || cur === "call" ? cur : "hug")); at(60, "leads"); } // sites (or the call) morph straight into the lead bubbles
-      else { const to = step === 2 ? "call" : step === 3 ? "ob" : step === 4 ? "soon" : "os"; /* Coach + AI OS parked for now ("co" / "os" kept below) */ setPh((cur) => (cur === "hand" || cur === "open" ? "hug" : cur)); at(60, to); } // straight from whatever is on screen
+      else { const to = step === 2 ? "call" : step === 3 ? "ob" : step === 6 ? "job" : step === 4 ? "soon" : "os"; /* Coach + AI OS parked for now ("co" / "os" kept below) */ setPh((cur) => (cur === "hand" || cur === "open" ? "hug" : cur)); at(60, to); } // straight from whatever is on screen
       return () => ts.forEach(clearTimeout);
-    }, [live, Math.min(step, 5)]);
+    }, [live, step]);
     return ph;
   }
 
@@ -250,9 +268,9 @@
     const send = (msg) => { const f = frame.current; f && f.contentWindow && f.contentWindow.postMessage(msg, "*"); };
     useEffect(() => { if (ph === "hand") send({ play: true }); else if (ph === "dots" || ph === "open") send({ reset: true }); }, [ph]);
     const pos = P[ph] || (ph === "fold" ? P.hug : P.open);
-    const sc = ph === "dots" ? "" : step === 1 ? " s1" : step === 2 ? " s2" : step === 3 ? " s3" : ph === "soon" ? " s6" : step === 4 ? " s3 s4" : step >= 5 ? " s5" : "";
-    const ring = ph === "ob" || ph === "co";                     // the five circles you can hover
-    const D = ph === "co" ? COACH : DRIP;
+    const sc = ph === "dots" ? "" : step === 1 ? " s1" : step === 2 ? " s2" : step === 3 || step === 6 ? " s3" : ph === "soon" ? " s6" : step === 4 ? " s3 s4" : step === 5 ? " s5" : "";
+    const ring = ph === "ob" || ph === "co" || ph === "job";     // the circles you can hover
+    const D = ph === "co" ? COACH : ph === "job" ? FIELD : DRIP, last = D.length - 1;
     // live transcript: lines arrive one by one and stack; the box scrolls to the newest once it runs out of room
     const [said, setSaid] = useState(0), tsc = useRef(null);
     useEffect(() => { setSaid(0); if (ph !== "call") return; const ts = SAY.map((_, j) => setTimeout(() => setSaid(j + 1), 1300 + j * 1400)); return () => ts.forEach(clearTimeout); }, [ph]);
@@ -260,21 +278,21 @@
     const [act, setAct] = useState(0), [hold, setHold] = useState(false);
     useEffect(() => { setAct(0); setHold(false); }, [ph]);
     // plays through on its own; hovering a circle pauses it there
-    useEffect(() => { if (!ring || hold || act >= 4) return; const t = setTimeout(() => setAct((a) => a + 1), TOUCH_MS); return () => clearTimeout(t); }, [ph, hold, act]);
+    useEffect(() => { if (!ring || hold || act >= last) return; const t = setTimeout(() => setAct((a) => a + 1), TOUCH_MS); return () => clearTimeout(t); }, [ph, hold, act]);
     const look = (i) => ph === "leads" ? ["ld " + LEADS[i].cls, LEADS[i].html] : ph === "call" ? ["cl " + CALL[i].cls, CALL[i].html]
-      : ph === "ob" ? ["ob" + (i === act ? " on" : ""), IC[DRIP[i].k]]
+      : ph === "ob" || ph === "job" ? (i > last ? ["ob x", ""] : ["ob" + (i === act ? " on" : ""), IC[D[i].k]])
       : ph === "co" ? ["ob co" + (i === act ? " on" : ""), `<b>${COACH[i].sc}</b>`] : ph === "os" ? ["os", CUBE[i].svg] : ph === "soon" ? ["sn", ""] : ["", ""];
-    const pick = (i) => { if (ring) { setAct(i); setHold(true); } };
+    const pick = (i) => { if (ring && i <= last) { setAct(i); setHold(true); } };
     const unpick = () => ring && setHold(false);
     return html`<div class=${"pdA ph-" + ph + (live ? " live" : "") + sc}>
       <div class="deck">
         ${SITES.map((s, i) => html`<div class="dw" data-i=${i} style=${{ left: pos[i][0] + "px", top: pos[i][1] + "px", zIndex: ph === "call" ? i + 1 : 10 - i }}>
           <div class=${"site " + look(i)[0]} style=${ph === "os" ? { "--i": i, "--cp0": CUBE[i].cp0, "--cp1": CUBE[i].cp1, "--cw": CUBE[i].w + "px", "--ch": CUBE[i].h + "px" } : { "--i": i }} dangerouslySetInnerHTML=${{ __html: look(i)[1] }}
-            onMouseEnter=${() => pick(i)} onMouseLeave=${unpick} onClick=${() => pick(i)} onFocus=${() => pick(i)} onBlur=${unpick} tabIndex=${ring ? 0 : -1}
-            role=${ring ? "button" : null} aria-label=${ring ? (D[i].name + (D[i].lab ? " · " + D[i].lab : "")) : null} aria-pressed=${ring ? String(i === act) : null}></div></div>`)}
+            onMouseEnter=${() => pick(i)} onMouseLeave=${unpick} onClick=${() => pick(i)} onFocus=${() => pick(i)} onBlur=${unpick} tabIndex=${ring && i <= last ? 0 : -1}
+            role=${ring && i <= last ? "button" : null} aria-label=${ring && i <= last ? (D[i].name + (D[i].lab ? " · " + D[i].lab : "")) : null} aria-pressed=${ring && i <= last ? String(i === act) : null}></div></div>`)}
         <span class="cpbg" aria-hidden="true"></span>
         <span class="soon">Coming soon</span>
-        <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=4" title="Customer sites and their live stats" loading="eager"></iframe>
+        <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=5" title="Customer landing pages" loading="eager"></iframe>
       </div>
       <svg class="wires" viewBox="0 0 720 752" aria-hidden="true">
         ${[192, 318, 402, 486, 570].map((x, k) => html`<path d=${`M${x} 156 V214`} pathLength="1" style=${{ "--d": 800 + k * 50 + "ms" }} />`)}
@@ -305,19 +323,20 @@
         <div class="avo-h"><i class="avo-mk"></i><b>Your board looks thin next week</b><i class="caret"></i></div>
         <ul class="avo-l">${AVO.map(([ic, t], j) => html`<li style=${{ "--j": j }}><span dangerouslySetInnerHTML=${{ __html: IC[ic] || ic }}></span>${t}</li>`)}</ul>
       </div>
-      <div class="days">${[0, 1, 2, 3].map((i) => html`<i class=${"lk" + (i < act ? " on" : "")} style=${{ left: P.ob[i][0] + 30 + "px", width: P.ob[i + 1][0] - P.ob[i][0] - 60 + "px", top: P.ob[i][1] + "px", "--i": i }} key=${"lk" + i}></i>`)}${D.map((d, i) => html`<span class=${i === act ? "on" : ""} style=${{ left: P.ob[i][0] + "px", "--i": i }} key=${ph + i}>${d.day || d.lab}</span>`)}</div>
+      <div class="days">${D.slice(1).map((_, i) => html`<i class=${"lk" + (i < act ? " on" : "")} style=${{ left: P.ob[i][0] + 30 + "px", width: P.ob[i + 1][0] - P.ob[i][0] - 60 + "px", top: P.ob[i][1] + "px", "--i": i }} key=${"lk" + i}></i>`)}${D.map((d, i) => html`<span class=${i === act ? "on" : ""} style=${{ left: P.ob[i][0] + "px", "--i": i }} key=${ph + i}>${d.day || d.lab}</span>`)}</div>
       <div class="ocamp">
-        <div class="cl1"><span class="pd-lab">${ph === "co" ? "Team Coaching" : "Outbound Campaign"}</span><b key=${ph + "n" + act}><i dangerouslySetInnerHTML=${{ __html: ph === "co" ? PIN : IC[DRIP[act].k] }}></i>${ph === "co" ? COACH[act].lab : DRIP[act].name}</b></div>
-        <div class="cst">${(ph === "co" ? ["Calls Scored", "Avg. Score", "Booking Rate"] : ["Contacted", "Jobs Booked", "Revenue Booked"]).map((l, k) => html`<span><${Count} to=${ring ? D[act].tot[k] : 0} pre=${ph === "ob" && k === 2 ? "$" : ""} suf=${ph === "co" && k === 2 ? "%" : ""} />${l}</span>`)}</div>
+        <div class="cl1"><span class="pd-lab">${ph === "co" ? "Team Coaching" : ph === "job" ? "Job Texts" : "Outbound Campaign"}</span><b key=${ph + "n" + act}><i dangerouslySetInnerHTML=${{ __html: ph === "co" ? PIN : IC[(D[act] || D[0]).k] }}></i>${ph === "co" ? COACH[act].lab : (D[act] || D[0]).name}</b></div>
+        ${ph === "co" ? html`<div class="cst">${["Calls Scored", "Avg. Score", "Booking Rate"].map((l, k) => html`<span><${Count} to=${COACH[act].tot[k]} suf=${k === 2 ? "%" : ""} />${l}</span>`)}</div>`
+          : html`<div class="ome"><span class="ome-f"><img src=${ME.img} alt="" /></span><span class="ome-t"><b>${ME.name}</b><small>${ph === "job" ? "AC repair with Dave, your tech" : "Due for a new AC"}</small></span></div>`}
       </div>
       <div class="msgs">
         <div class="mi">
           <span class="who" style=${{ "--d": "1750ms" }}>Manager</span>
-          <p class="bub in" style=${{ "--d": "1750ms" }}>Hey Sharon! Saw the request on Google for the roofing estimate.</p>
+          <p class="bub in" style=${{ "--d": "1750ms" }}>Hey Alejandro! Saw your request on Google for an AC tune-up.</p>
           <p class="bub out" style=${{ "--d": "2700ms" }}>Yes! Can someone come look at it this week?</p>
           <p class="bub in" style=${{ "--d": "3600ms" }}>You’re booked for Thursday at 9 AM ✓</p>
         </div>
-        <div class="obx">${ph === "ob" ? html`<${Touch} i=${act} key=${"t" + act} />` : ph === "co" ? html`<${CoachCall} i=${act} key=${"c" + act} />` : null}</div>
+        <div class="obx">${ph === "ob" ? html`<${Touch} i=${act} key=${"t" + act} />` : ph === "job" ? html`<${JobStep} i=${act} key=${"j" + act} />` : ph === "co" ? html`<${CoachCall} i=${act} key=${"c" + act} />` : null}</div>
         <div class="lg">
           <div class="lh"><b>Live transcript</b><span class="crm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7ZM12 17v5"/></svg>Synced to CRM</span></div>
           <div class="tsc" ref=${tsc}>${SAY.slice(0, said).map(([who, t, tag, ic], j) => html`<p key=${j} class=${"tl one" + (who === "Avoca" ? " av" : "")}><span>${who}</span>${t}${tag ? html`<em class="ttag" dangerouslySetInnerHTML=${{ __html: (ic === "hu" ? PEOPLE : SCAN) + tag }}></em>` : null}</p>`)}</div>
@@ -357,6 +376,7 @@
     ["Turn slow days into booked ones", "#outbound"],          // Fill the Board → Outbound
     ["Clone your best rep’s calls", "#analytics-coach"],       // Coach Your Team → Analytics & Coach
     ["Ask Avo what changed", "#avo"],                          // Take the Wheel → Avo
+    ["Every job, texted start to finish", "#outbound"],        // Do the Job → job texts
   ];
   const cta = document.querySelector("#features .ft-cta"), ctaT = cta && cta.querySelector("span");
   let ctaAt = 0, ctaTimer = 0;
@@ -367,7 +387,7 @@
   }
   if (cta) cta.href = CTA[0][1];
   const sys = window.AvocaSys;
-  window.AvocaSys = { set(i) { sys && sys.set(i); setCta(i); if (i !== step) { step = i; render(); } }, get step() { return step; } };
+  window.AvocaSys = { set(i) { sys && sys.set(i === 6 ? 2 : i); setCta(i); if (i !== step) { step = i; render(); } }, get step() { return step; } };
   // A's opening: scroll progress from "section enters" to "pinned on Drive More Traffic" lifts the dots;
   // once pinned (phones: once the panel is mostly on screen) the frames load.
   const scroller = document.querySelector("#features .ft-scroll"), panel = document.querySelector("#features .ft-panel");

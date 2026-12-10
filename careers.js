@@ -65,10 +65,13 @@
     let raf = 0;
     // as on the reference: one progress for the whole hero (0 as it enters at the bottom, 1 as it leaves the top), -30% -> +30%
     const hero = document.querySelector(".cr-hero");
+    // careers took its photo strip out (Carey, Dec 10): keep its old height (64.44svh, 120vw on phone) in the range,
+    // so the hero photos still sit and sink as before instead of sliding over the lede
+    const gone = () => (hero.hasAttribute("data-strip-gone") ? (innerWidth <= 1023 ? innerWidth * 1.2 : innerHeight * .6444) : 0);
     const set = () => {
       raf = 0;
       const r = hero.getBoundingClientRect();
-      const k = Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height + innerHeight)));
+      const k = Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height + gone() + innerHeight)));
       const t = (-30 + 60 * k).toFixed(2) + "%";
       par.forEach((el) => (el.style.transform = `translate3d(0, ${t}, 0)`));
     };
@@ -101,15 +104,17 @@
     list.addEventListener("focusout", (e) => !list.contains(e.relatedTarget) && show(-1));
   }
 
-  // ---- team: the Series B film (Mux HLS) plays muted while the section is on screen; the button pauses it,
+  // ---- team: the team film (repo mp4, or Mux HLS) plays muted while the section is on screen; the button pauses it,
   // and reduced motion waits for the button
   const tv = document.getElementById("crTeamVid");
   if (tv) {
-    const src = `https://stream.mux.com/${tv.dataset.mux}.m3u8`, btn = tv.parentElement.querySelector(".cr-vid-btn");
+    // data-src = an mp4 in the repo (the careers recut); data-mux = a Mux playback id
+    const file = tv.dataset.src, src = file || `https://stream.mux.com/${tv.dataset.mux}.m3u8`, btn = tv.parentElement.querySelector(".cr-vid-btn");
     let loaded = false, want = !reduce, inView = false;
     const load = () => {
       if (loaded) return; loaded = true;
-      if (window.Hls && Hls.isSupported()) { const hls = new Hls({ startLevel: -1 }); hls.loadSource(src); hls.attachMedia(tv); }
+      if (file) tv.src = file;
+      else if (window.Hls && Hls.isSupported()) { const hls = new Hls({ startLevel: -1 }); hls.loadSource(src); hls.attachMedia(tv); }
       else tv.src = src;
     };
     const apply = () => { if (want && inView) { load(); tv.play().catch(() => {}); } else tv.pause(); };
@@ -150,7 +155,7 @@
     g.innerHTML = Array.from({ length: n }, (_, i) => (ms.includes(i + 1) ? '<i class="ms"></i>' : "<i></i>")).join("");
     const sq = [...g.children], msLi = [...document.querySelectorAll(".cr-ms li")];
     let lit = 0, raf = 0, hovering = () => 0;
-    // tag under the last lit square: "N Employees" and the date of the latest headcount entry at or below N (skeleton if none)
+    // tag under the last lit square: "N Employees" (the date was dropped, Carey Dec 10; when() is kept for the hc anchors)
     let hc = []; try { hc = JSON.parse(g.dataset.hc || "[]").sort((a, b) => a.at - b.at); } catch (e) {}
     // the tag sits after the grid in its column and sticks to the bottom of the screen while the grid scrolls past
     // careers only (the grid carries data-hc); the PE and demo rollout grids reuse this fill but have their own hover (segments.js)
@@ -170,7 +175,7 @@
     const tagAt = (k) => {
       tag.hidden = !k || !isTeam;
       if (!k) return;
-      tag.innerHTML = `<b>${k} Employee${k === 1 ? "" : "s"}</b>${hc.length ? `<span>${when(k)}</span>` : ""}`;
+      tag.innerHTML = `<b>${k} Employee${k === 1 ? "" : "s"}</b>`; // no date (Carey, Dec 10)
     };
     const set = () => {
       raf = 0;

@@ -57,6 +57,9 @@ body.cms { --cream-2: #f6f0e5; /* cards/inputs: a lighter tint of the page cream
 .ch-trade b { font-weight: 500; font-size: 18px; } .ch-trade span { grid-column: 1; font-size: 14px; color: color-mix(in srgb, var(--navy) 60%, transparent); }
 .ch-trade svg { grid-row: 1 / 3; grid-column: 2; width: 12px; height: 12px; align-self: center; transition: transform .25s; }
 .ch-trade:hover svg { transform: translate(2px, -2px); }
+.ch-trade { align-content: start; }
+@media (max-width: 900px) { .ch-trades { padding: 72px 0; } .ch-trades-in { grid-template-columns: 1fr; gap: 32px; } }
+@media (max-width: 600px) { .ch-trade-list { grid-template-columns: 1fr; } .ch-trade:nth-child(n) { padding: 18px 4px; border-right: 0; } }
 
 /* ---------- story ---------- */
 .cs-top { padding: 110px 0 120px; }
@@ -509,6 +512,7 @@ html.vx-lock { overflow: hidden; }
   opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
 .ch-pan.open .ch-pan-body { opacity: 1; visibility: visible; transition: opacity .45s ease .25s, visibility 0s; }
 .ch-pan-logo { height: 34px; width: auto; max-width: 180px; object-fit: contain; object-position: left; filter: brightness(0) invert(1); align-self: flex-start; }
+.ch-pan-logo.sq { height: 56px; }
 .ch-pan-name { font-size: 22px; font-weight: 600; }
 .ch-pan-stat { display: grid; gap: 6px; max-width: min(420px, 70%); }
 .ch-pan-stat b { font-family: "Special Gothic Expanded One", sans-serif; font-weight: 400; font-size: clamp(36px, 3.2vw, 52px); line-height: 1; }
@@ -521,7 +525,7 @@ html.vx-lock { overflow: hidden; }
 .ch-pan-play:hover, .ch-pan-play:focus-visible { background: var(--blue); color: #fff; }
 .ch-pan iframe { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; border: 0; background: #000; }
 @media (max-width: 900px) {
-  .ch-acc { height: 420px; } .ch-pan:nth-child(n+5) { display: none; }
+  .ch-acc { height: 420px; } .ch-pan:nth-child(n+6) { display: none; }
 }
 @media (max-width: 640px) {
   .ch-acc { flex-direction: column; height: auto; } .ch-pan { flex: none; height: 64px; transition: height .5s var(--ease-out); } .ch-pan.open { height: 380px; }
@@ -555,6 +559,10 @@ html.vx-lock { overflow: hidden; }
 .ch-list-dark .ch-filters button:hover { border-color: color-mix(in srgb, var(--cream) 35%, transparent); color: var(--cream); }
 .ch-list-dark .ch-filters button[aria-selected="true"] { background: var(--cream); color: var(--navy); border-color: var(--cream); }
 .ch-list-dark .ch-grid { gap: 32px; }
+@media (max-width: 900px) { .ch-list-dark .ch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .ch-list-dark .ch-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .ch-list-dark > .cms-wrap { width: calc(100% - 40px); } }
+.ch-card-prod { white-space: nowrap; }
 .ch-list-dark .ch-card { gap: 0; color: var(--cream); }
 .ch-list-dark .ch-card-img { aspect-ratio: 379 / 262; background: color-mix(in srgb, var(--cream) 6%, transparent); }
 .ch-list-dark .ch-card-tags, .ch-list-dark .ch-card-sum { display: none; }
@@ -588,6 +596,8 @@ main .bl-head h1, main .cl-hero h1 { font-family: var(--font-sans); font-weight:
 .cs-delta .cs-sl { font: 600 19px/1.3 var(--font-sans); color: #fff; }
 .cs-delta .cs-sv { display: grid; justify-items: start; gap: 12px; margin-top: 18px; }
 .cs-stats .cs-delta .cs-sv b { font-size: clamp(64px, 6.4vw, 96px); line-height: .9; letter-spacing: -.02em; }
+/* a range ("85–90%") stays on one line */
+.cs-stats .cs-delta .cs-sv b.cs-rng { font-size: clamp(44px, 4.4vw, 68px); white-space: nowrap; }
 .cs-stats .cs-delta .cs-from { font: 600 20px/1.2 var(--font-sans); color: #fff; opacity: .8; }
 .cs-bars { display: grid; gap: 10px; margin-top: 30px; }
 .cs-bars span { display: grid; grid-template-columns: 1fr 96px; align-items: center; gap: 12px; }
