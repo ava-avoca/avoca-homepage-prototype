@@ -40,7 +40,12 @@
               "#5b7fa6",
               "#dbe9f5"
             ],
-            "line": "Thanks for calling Summit Plumbing. My name is Erin. How can I help?"
+            "line": "Thanks for calling Summit Plumbing. My name is Erin. How can I help?",
+            "traits": [
+              "Female",
+              "American",
+              "Calm"
+            ]
           },
           {
             "key": "alex",
@@ -53,7 +58,12 @@
               "#3b4fd8",
               "#9fb3ff"
             ],
-            "line": "Thanks for calling Summit Heating and Air, this is Alex. How can I help?"
+            "line": "Thanks for calling Summit Heating and Air, this is Alex. How can I help?",
+            "traits": [
+              "Male",
+              "American",
+              "Steady"
+            ]
           },
           {
             "key": "tucker",
@@ -66,9 +76,15 @@
               "#f59e0b",
               "#ffe1b8"
             ],
-            "line": "Hi Dana! This is Tucker at Summit Heating and Air. Are you calling about your fall tune-up?"
+            "line": "Hi Dana! This is Tucker at Summit Heating and Air. Are you calling about your fall tune-up?",
+            "traits": [
+              "Male",
+              "American",
+              "Upbeat"
+            ]
           }
-        ]
+        ],
+        "traits_note": "Voice tags (Dec 10): gender measured from each file's pitch (Erin ~229 Hz, Alex ~116 Hz, Tucker ~119 Hz); accent and tone are placeholders to confirm."
       },
       "why": {
         "title": "Why it works",
@@ -174,15 +190,56 @@
       },
       "stories": [],
       "route": {
-       "title": "Each call goes where it books best",
-       "text": "Many calls can be managed with AI. If someone asks to talk to a human, the call gets passed to our CSRs.",
-       "label": "Calls come in one at a time. Routine calls like an AC tune-up go to Avoca's AI, and a caller who asks for a person or has a warranty question goes to Avoca's CSRs. Each booking fills an overall booking rate bar: the AI's bookings take it most of the way, and the CSRs' bookings take it higher than AI alone.",
-       "calls": [["AC tune-up", "ai"], ["No heat", "ai"], ["Asks for a person", "csr"], ["Water heater leak", "ai"], ["Warranty question", "csr"], ["Reschedule", "ai"]],
-       "meter": {"title": "Overall booking rate", "ai": "AI alone", "csr": "+ our CSRs", "ai_w": 72, "csr_w": 20},
-       "lanes": [
-        {"key": "ai", "name": "Avoca AI", "share": "80⁠–⁠85% of calls", "img": "assets/human-in-the-loop/hero/avoca-mark-white.svg"},
-        {"key": "csr", "name": "Avoca CSRs", "share": "15⁠–⁠20% of calls", "img": "assets/human-in-the-loop/hero/p-jackie-face.jpg"}
-       ]
+        "title": "Each call goes where it books best",
+        "text": "Many calls can be managed with AI. If someone asks to talk to a human, the call gets passed to our CSRs.",
+        "label": "Calls come in one at a time. Routine calls like an AC tune-up go to Avoca's AI, and a caller who asks for a person or has a warranty question goes to Avoca's CSRs. Each booking fills an overall booking rate bar: the AI's bookings take it most of the way, and the CSRs' bookings take it higher than AI alone.",
+        "calls": [
+          [
+            "AC tune-up",
+            "ai"
+          ],
+          [
+            "No heat",
+            "ai"
+          ],
+          [
+            "Asks for a person",
+            "csr"
+          ],
+          [
+            "Water heater leak",
+            "ai"
+          ],
+          [
+            "Warranty question",
+            "csr"
+          ],
+          [
+            "Reschedule",
+            "ai"
+          ]
+        ],
+        "meter": {
+          "title": "Overall booking rate",
+          "ai": "AI alone",
+          "csr": "+ our CSRs",
+          "ai_w": 72,
+          "csr_w": 20
+        },
+        "lanes": [
+          {
+            "key": "ai",
+            "name": "Avoca AI",
+            "share": "80⁠–⁠85% of calls",
+            "img": "assets/human-in-the-loop/hero/avoca-mark-white.svg"
+          },
+          {
+            "key": "csr",
+            "name": "Avoca CSRs",
+            "share": "15⁠–⁠20% of calls",
+            "img": "assets/human-in-the-loop/hero/p-jackie-face.jpg"
+          }
+        ]
       },
       "close": {
         "title": "Put real people behind your AI",
@@ -917,7 +974,7 @@
       "case": "gbi-pools-outbound",
       "name": "GBI Pools",
       "headline": "Web leads answered in minutes",
-      "stat": "24 hrs \u2192 <5 min",
+      "stat": "24 hrs → <5 min",
       "stat_label": "lead response time",
       "by": "Jordan Battram",
       "role": "Vice President and Director of Operations, GBI Pools",
@@ -927,7 +984,7 @@
       "case": "brody-pennell-platform-consolidation",
       "name": "Brody Pennell",
       "headline": "Social leads reached in a minute",
-      "stat": "~15% \u2192 25%",
+      "stat": "~15% → 25%",
       "stat_label": "Facebook and Meta lead conversion"
     },
     "gbi-pools-outbound": {

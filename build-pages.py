@@ -2565,6 +2565,7 @@ def _pr_voices(P):  # AI CSR hero: three V3 voices as glass tiles on the 12-colu
                 f'<span class="pv-top"><span class="pv-name">{_e(v["name"])}</span><span class="pv-dur">0:{round(d):02d}</span></span>'
                 f'<span class="pv-bot"><span class="pv-play" aria-hidden="true"><svg class="pv-i-play" data-lt="play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><svg class="pv-i-pause" viewBox="0 0 16 16"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg></span>'
                 f'<span class="pv-wave">{wave(pk, "pv-w0")}{wave(pk, "pv-w1")}</span></span>'
+                + (f'<span class="pv-tags">' + "".join(f'<span class="pv-tag">{_e(t)}</span>' for t in v["traits"]) + '</span>' if v.get("traits") else '') +
                 f'<span class="sg-sr">: hear {_e(v["name"])} say \u201c{_e(v["line"])}\u201d</span></button></li>')
     return f"""    <section class="ob-film pv-film" aria-labelledby="pvTitle">
       <div class="ob-film-frame pv-frame"><video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"]["poster"]}" autoplay muted loop playsinline aria-hidden="true"></video>
