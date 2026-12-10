@@ -10,7 +10,7 @@
 
   const v = document.getElementById("eraVideo");
   if (!v) return;
-  v.src = "assets/home-hero.mp4?v=2"; v.play().catch(() => {}); // "opening video.mp4", 1080p H.264 (was Mux HLS: startMux() below, unused)
+  v.src = "assets/home-hero.mp4?v=4"; v.play().catch(() => {}); // "opening video.mp4", 1080p H.264 (was Mux HLS: startMux() below, unused)
   function startMux() {
   const src = "https://stream.mux.com/nkEWg8sPvAhX7eK5iMjEYecLSuq02i1hiXOfTCnuabIY.m3u8"; // "Home Hero.mp4" on Mux
   const attach = () => {
