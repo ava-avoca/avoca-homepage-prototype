@@ -594,8 +594,6 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
 #np-solutions .np-sol .np-sol-col.np-sol-sales .np-link:not(.has-ico)::before { background: var(--navy); }
 /* nav eyebrows: Instrument Sans Medium in a solid muted navy (the 55% see-through ink made the 500 strokes read as Regular) */
 .np-eyebrow, .np-spot-label { font-weight: 500; color: #5b6478; -webkit-font-smoothing: antialiased; }
-/* pillar title and its job on one line above the rule ("Call Center · Book Jobs"); the separate eyebrow row is gone */
-#np-solutions .np-sol .np-sol-h .np-sol-sub { opacity: .7; }
 /* pillar rules: softer, the colour at 35% */
 #np-solutions .np-sol .np-sol-col:first-child > .np-sub:first-of-type { border-top-color: color-mix(in srgb, var(--blue) 35%, transparent); }
 #np-solutions .np-sol .np-sol-col + .np-sol-col > .np-sub:first-of-type { border-top-color: color-mix(in srgb, var(--orange, #f35920) 35%, transparent); }

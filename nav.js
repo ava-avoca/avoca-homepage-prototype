@@ -57,11 +57,13 @@
 
   let current = null;
   let closeTimer = 0;
+  let openTimer = 0;
+  const OPEN_DELAY = 180;
   let openedAt = 0;
 
   function open(key) {
     if (narrow.matches) return;
-    clearTimeout(closeTimer);
+    clearTimeout(closeTimer); clearTimeout(openTimer);
     if (current === key) return;
     current = key;
     openedAt = performance.now();
@@ -100,7 +102,10 @@
 
   triggers.forEach((t) => {
     const key = t.dataset.menu;
-    t.addEventListener("mouseenter", () => open(key));
+    // hover intent: a closed menu opens only if the pointer rests on the trigger for OPEN_DELAY ms (a mouse passing over
+    // the bar no longer pops it open); once a menu is open, moving between triggers switches instantly
+    t.addEventListener("mouseenter", () => { clearTimeout(openTimer); if (current) open(key); else openTimer = setTimeout(() => open(key), OPEN_DELAY); });
+    t.addEventListener("mouseleave", () => clearTimeout(openTimer));
     t.addEventListener("focus", () => open(key));
     t.addEventListener("click", (e) => {
       // Customers is a real link: once its menu is showing, a click goes to the page
