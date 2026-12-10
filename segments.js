@@ -115,9 +115,8 @@
   // the film plays once when the section comes into view and holds on its last frame (no loop); reduced motion shows the last frame
   const svv = sv?.querySelector(".sg-view-video");
   const lastFrame = () => { if (svv && svv.duration) svv.currentTime = svv.duration; };
-  if (svv && svv.play && reduce) svv.readyState >= 1 ? lastFrame() : svv.addEventListener("loadedmetadata", lastFrame, { once: true });
-  // Dec 10: the film is now a still of its last frame (Esteban: "the video is moving, stop that"); the video hooks below skip an <img>
-  if (sv) { if (reduce) sv.classList.add("in"); else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { sv.classList.add("in"); o.disconnect(); } }, { threshold: .25 }).observe(sv); }
+  if (svv && reduce) svv.readyState >= 1 ? lastFrame() : svv.addEventListener("loadedmetadata", lastFrame, { once: true });
+  if (sv) { if (reduce) sv.classList.add("in"); else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { sv.classList.add("in"); svv?.play?.().catch(() => {}); o.disconnect(); } }, { threshold: .25 }).observe(sv); }
   // ---- rollout field (careers.js builds and fills the squares): near the pointer the squares bulge and the one under it pops
   const rg = document.querySelector(".sg-roll .cr-grid100");
   if (rg && fine && !reduce) {
