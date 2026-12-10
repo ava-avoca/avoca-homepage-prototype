@@ -65,10 +65,13 @@
     let raf = 0;
     // as on the reference: one progress for the whole hero (0 as it enters at the bottom, 1 as it leaves the top), -30% -> +30%
     const hero = document.querySelector(".cr-hero");
+    // careers took its photo strip out (Carey, Dec 10): keep its old height (64.44svh, 120vw on phone) in the range,
+    // so the hero photos still sit and sink as before instead of sliding over the lede
+    const gone = () => (hero.hasAttribute("data-strip-gone") ? (innerWidth <= 1023 ? innerWidth * 1.2 : innerHeight * .6444) : 0);
     const set = () => {
       raf = 0;
       const r = hero.getBoundingClientRect();
-      const k = Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height + innerHeight)));
+      const k = Math.min(1, Math.max(0, (innerHeight - r.top) / (r.height + gone() + innerHeight)));
       const t = (-30 + 60 * k).toFixed(2) + "%";
       par.forEach((el) => (el.style.transform = `translate3d(0, ${t}, 0)`));
     };

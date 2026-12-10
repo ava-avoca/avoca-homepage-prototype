@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "155"
+V = "156"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -1122,6 +1122,7 @@ _cr = _json.load(open("data/careers.json"))
 _roles = _json.load(open("data/careers-roles.json"))
 _e = _html.escape
 # slot geometry in vw, from the reference at 1440: desktop (left, top, width, height), mobile (or None = hidden), parallax
+# (_CR_STRIP + photos_strip are off the page: the team film sits right under the hero instead; Carey, Dec 10)
 _CR_TOP = [((44.93, 9.03, 16.18, 21.6), (0, 4.69, 40.3, 50.75), 1), ((64.44, .63, 15.21, 19.1), None, 0), ((83.13, 3.61, 23.89, 32.01), (55.64, 2.39, 53.54, 67.02), 1)]
 _CR_STRIP = [((-10.56, 1.53, 23.82, 22.15), (-40.99, 1.81, 82.7, 47.56), 0), ((15.49, 11.81, 21.04, 23.75), (6.37, 61.43, 47.9, 54.06), 1), ((38.75, 4.65, 39.72, 22.85), None, 0), ((80.69, 11.81, 39.51, 21.88), (61.16, 27.26, 79.75, 44.15), 1)]
 def _cr_photos(slots, photos, eager):
@@ -1179,7 +1180,7 @@ _rolelist = "".join(f"""<div class="cr-dept"><h3>{_e(d)} <span>{len(rs)}</span><
 crhead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("cr-intro");setTimeout(function(){document.documentElement.classList.remove("cr-intro")},2500)}</script>\n</head>')
 careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<body class="cms">', '<body class="cms cr-body">') + f"""
   <main class="cr-page">
-    <section class="cr-hero" aria-label="Careers">
+    <section class="cr-hero" aria-label="Careers" data-strip-gone>
       <div class="cr-hero-in">
         <div class="cr-cluster" aria-hidden="true">
           {_cr_photos(_CR_TOP, _hv["photos_top"], True)}
@@ -1187,11 +1188,8 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
         <h1 class="cr-title">{f'<span class="cr-kick">{_hv["kicker"]}</span>' if _hv.get("kicker") else ""}<span class="cr-top">{"<br>".join(_hv["title_top"])}</span><br>{"<br>".join(_hv["title_bottom"])}</h1>
         <div class="cr-lede"><p>{_e(_hv["lede"])}</p>{_btn(_hv["cta"], "#open-roles")}</div>
       </div>
-      <div class="cr-strip" aria-hidden="true">
-          {_cr_photos(_CR_STRIP, _hv["photos_strip"], False)}
-      </div>
     </section>
-    <section class="cr-team" aria-label="A word from the team">
+    <section class="cr-team cr-takeover" aria-label="A word from the team">
       <video class="cr-team-vid" id="crTeamVid" data-mux="{_tm["video"]}" muted loop playsinline preload="none" poster="https://image.mux.com/{_tm["video"]}/thumbnail.webp?width=1920&amp;time=1" aria-hidden="true"></video>
       <div class="cr-team-quote" id="crQuotes" role="region" aria-roledescription="carousel" aria-label="Team quotes">
         <div class="cr-q-stack">{"".join(f'<figure class="cr-q{" is-on" if i == 0 else ""}" id="crQ{i}" role="tabpanel"{"" if i == 0 else " aria-hidden=\"true\""}><blockquote>{_e(q["text"])}</blockquote><figcaption><b>{_e(q["name"])}</b> {_e(q["role"])}</figcaption></figure>' for i, q in enumerate(_tm["quotes"]))}</div>
