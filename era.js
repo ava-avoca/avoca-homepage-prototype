@@ -43,10 +43,13 @@
       "pest pros": "<path d=\"M144,92a12,12,0,1,1,12,12A12,12,0,0,1,144,92ZM100,80a12,12,0,1,0,12,12A12,12,0,0,0,100,80Zm116,64A87.76,87.76,0,0,1,213,167l22.24,9.72A8,8,0,0,1,232,192a7.89,7.89,0,0,1-3.2-.67L207.38,182a88,88,0,0,1-158.76,0L27.2,191.33A7.89,7.89,0,0,1,24,192a8,8,0,0,1-3.2-15.33L43,167A87.76,87.76,0,0,1,40,144v-8H16a8,8,0,0,1,0-16H40v-8a87.76,87.76,0,0,1,3-23L20.8,79.33a8,8,0,1,1,6.4-14.66L48.62,74a88,88,0,0,1,158.76,0l21.42-9.36a8,8,0,0,1,6.4,14.66L213,89.05a87.76,87.76,0,0,1,3,23v8h24a8,8,0,0,1,0,16H216ZM56,120H200v-8a72,72,0,0,0-144,0Zm64,95.54V136H56v8A72.08,72.08,0,0,0,120,215.54ZM200,144v-8H136v79.54A72.08,72.08,0,0,0,200,144Z\"/>",
       "roofers": "<path d=\"M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z\"/>",
     };
-    menu.innerHTML = items.map((t, i) => `<button type="button" role="option" data-i="${i}" aria-selected="${i === 0}"${i === 0 ? ' class="era-tag-hd"' : ""}><svg viewBox="0 0 256 256" aria-hidden="true" fill="currentColor">${ICON[t]}</svg><span>${t[0].toUpperCase() + t.slice(1).replace(/^hvac/, "HVAC")}</span></button>`).join("");
+    // each trade links to its industry page; "service businesses" (the header row) goes home
+    const HREF = ["index.html", "industry-hvac.html", "industry-junk-removal.html", "industry-plumbing.html", "industry-movers.html", "industry-home-services.html", "industry-garage-door.html", "industry-electrical.html", "industry-auto.html", "industry-restoration.html", "industry-energy.html", "industry-pest-control.html", "industry-roofing.html"];
+    const here = location.pathname.split("/").pop() || "index.html";
+    menu.innerHTML = items.map((t, i) => `<a href="${HREF[i]}" role="option" data-i="${i}" aria-selected="${i === (HREF.indexOf(here) > 0 ? HREF.indexOf(here) : 0)}"${HREF[i] === here ? ' aria-current="page"' : ""}${i === 0 ? ' class="era-tag-hd"' : ""}><svg viewBox="0 0 256 256" aria-hidden="true" fill="currentColor">${ICON[t]}</svg><span>${t[0].toUpperCase() + t.slice(1).replace(/^hvac/, "HVAC")}</span></a>`).join("");
     let cur = 0, picked = false, closeT = 0;
     const set = (i, instant) => {
-      cur = i; menu.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-selected", k === i));
+      cur = i; menu.querySelectorAll("[role=option]").forEach((b, k) => b.setAttribute("aria-selected", k === i));
       if (instant) { txt.textContent = items[i]; return; }
       txt.classList.add("out");
       setTimeout(() => { txt.textContent = items[i]; txt.classList.remove("out"); }, 250);
@@ -108,7 +111,8 @@
     menu.addEventListener("focusout", e => { if (!tag.contains(e.relatedTarget) && !menu.contains(e.relatedTarget)) open(false); });
     menu.addEventListener("keydown", e => { if (e.key === "Escape") { open(false); btn.focus(); } });
     tag.addEventListener("keydown", e => { if (e.key === "Escape") { open(false); btn.focus(); } });
-    menu.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; picked = true; if (stopIntro) stopIntro(true); set(+b.dataset.i, true); open(false); btn.focus(); });
+    // picking a trade follows its link to that industry page (the word updates first, for the moment before the page changes)
+    menu.addEventListener("click", e => { const b = e.target.closest("[role=option]"); if (!b) return; picked = true; if (stopIntro) stopIntro(true); set(+b.dataset.i, true); });
     intro();
   })();
 })();
