@@ -12,7 +12,7 @@
 (function () {
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const rand = i => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
-  const FADE = .06, GLIDE = .06;
+  const FADE = .11, GLIDE = .09;
 
   window.Typer = function (el, text, opts) {
     const o = Object.assign({ start: 0, end: 1 }, opts);
@@ -40,9 +40,9 @@
     const total = wts.slice(1).reduce((a, b) => a + b, 0) || 1, dur = Math.max(.01, o.end - o.start);
     const times = []; let acc = 0; wts.forEach((w, i) => { if (i) acc += w; times.push(acc / total * dur); });
 
-    gsap.set(chars, { opacity: 0 });
+    gsap.set(chars, { opacity: 0, y: 3 });
     const tl = gsap.timeline({ paused: true });
-    chars.forEach((c, i) => tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: FADE, ease: 'power1.out', immediateRender: false }, times[i]));
+    chars.forEach((c, i) => tl.fromTo(c, { opacity: 0, y: 3 }, { opacity: 1, y: 0, duration: FADE, ease: 'power2.out', immediateRender: false }, times[i]));
     tl.set({}, {}, dur + FADE);
 
     // caret position = right edge of a character, in the element's own (unscaled) coordinates

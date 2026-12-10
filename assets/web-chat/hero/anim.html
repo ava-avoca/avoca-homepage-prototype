@@ -364,7 +364,7 @@ const w2 = words($('b2'), A1), w4 = words($('b4'), A2), w5 = words($('b5'), A3);
 const WEEKS = [82, 96, 101, 106], BMAX = 112, BH = 172; const bars = $('bars'); const bb = WEEKS.map(v => { const d = document.createElement('div'); d.className = 'bar'; d.innerHTML = `<b>${v}</b><i></i>`; bars.appendChild(d); return d; });
 
 // timeline (seconds)
-const E = { click0: 1.75, focus: 3.65, ty1: [3.85, 5.45], send1: 5.8, ty2: [9.7, 10.45], send2: 10.6, pick: 12.72, ty3: [14.1, 14.9], send3: 15.0 };
+const E = { click0: 1.75, focus: 3.65, ty1: [3.85, 5.45], send1: 5.8, ty2: [9.0, 10.45], send2: 10.6, pick: 12.72, ty3: [13.85, 14.95], send3: 15.0 };
 
 // ---------- container size keys ----------
 const CH_TOP = 84, CH_BOT = 90, AMAX = 330, PW = 238, PH = 84;   // launcher: a small pill, bottom-middle of the site
@@ -488,10 +488,12 @@ window.render = function (t) {
   // input
   // typing: shared Typer (GSAP SplitText) per question; smooth per-character fade + gliding caret
   if (!TYQ) { const it = $('itext'); it.innerHTML = '<span class="ty-slot"></span><span class="ty-slot"></span><span class="ty-slot"></span><span class="phd" id="iph">Type a message…</span>';
-    const sl = it.querySelectorAll('.ty-slot'); TYQ = [[QA, E.ty1, E.send1], [QB, E.ty2, E.send2], [QC, E.ty3, E.send3]].map(([q, w, s], i) => ({ ty: Typer(sl[i], q, { start: w[0], end: w[1] }), a: w[0], e: s + .1, el: sl[i] })); }
+    const sl = it.querySelectorAll('.ty-slot'); TYQ = [[QA, E.ty1, E.send1], [QB, E.ty2, E.send2], [QC, E.ty3, E.send3]].map(([q, w, s], i) => ({ ty: Typer(sl[i], q, { start: w[0], end: w[1] }), a: w[0], e: s + .14, el: sl[i] })); }
   const caretOn = t > E.focus && t < 18.5;
   let act = TYQ.findIndex(q => t >= q.a && t < q.e), txt = '';
   TYQ.forEach((q, i) => { q.el.style.display = (act === -1 ? i === 0 : i === act) ? 'inline-block' : 'none'; });
+  // on send the typed line lifts and fades out as its bubble lands (no hard cut)
+  TYQ.forEach(q => { const k = io(seg(t, q.e - .14, q.e)); q.el.style.opacity = 1 - k; q.el.style.transform = k ? `translateY(${-5 * k}px)` : ''; });
   if (act === -1) TYQ[0].ty.at(-99, { caret: caretOn, clock: t });
   else { const n = TYQ[act].ty.at(t, { caret: caretOn, clock: t }); txt = n ? 'x' : ''; }
   $('iph').style.display = txt === '' ? 'inline' : 'none'; if (txt === '' && act === -1) TYQ[0].el.style.width = '0px'; else TYQ.forEach(q => q.el.style.width = '');
