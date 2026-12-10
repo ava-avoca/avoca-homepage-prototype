@@ -774,30 +774,7 @@
       "close": {
         "title": "Fill the street after every job",
         "button": "Book a Demo"
-      },
-      "faq": [
-        {
-          "q": "Which homes get the card?",
-          "a": "You pick them around a job, by zip code or from your CRM."
-        },
-        {
-          "q": "Who designs the postcard?",
-          "a": "AI does, using your logo, photos and offer."
-        },
-        {
-          "q": "How fast can a mailer go out?",
-          "a": "Designed, approved and mailed in a day."
-        },
-        {
-          "q": "Can I target a radius?",
-          "a": "Yes. Radius Blast and property filters mail every home in the area you pick."
-        },
-        {
-          "q": "How do I see what it earned?",
-          "a": "Every call and booking is tied back to the card."
-        }
-      ],
-      "faq_note": "Draft FAQ copy (Dec 10), built from claims already on the page; confirm the one-day turnaround with product."
+      }
     },
     {
       "slug": "coach",
