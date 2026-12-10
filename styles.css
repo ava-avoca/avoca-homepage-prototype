@@ -2034,7 +2034,7 @@ body[data-era="new"] .ctrl .ct-card { background: rgba(255, 255, 255, .1); borde
 .rs + .ctrl > .ctrl-frame :is(.tl, .tr) { display: none; }
 /* Rings head: more air above, between title and copy, and before the rings; copy wraps evenly */
 .rg-sticky { padding-top: 11vh; }
-.rg-copy h2 { margin-bottom: 24px; }
+.rg-copy h2 { margin-bottom: 24px; text-wrap: balance; }
 .rg-copy p { max-width: 640px; text-wrap: balance; }
 .rg-stage { padding: 1vh 0 3vh; } /* tight under the copy, so the rings + tags keep their full size */
 #ringsMount { width: min(var(--fw), calc((100vh - 9vh - 190px) * 1500 / 840) * .82); }
