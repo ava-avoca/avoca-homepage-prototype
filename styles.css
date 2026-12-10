@@ -2408,13 +2408,11 @@ body[data-era="new"] .era-side p::after { transition: opacity .9s ease; }
 /* winners (Dec 10): two variant cards; B fills in solid while A stays faint, then grows and moves in front of A as the winner.
    Done by ~1.4s. */
 .rs-ab-plot { position: relative; width: 176px; height: 76px; }
-.rs-ab-card { position: absolute; top: 8px; width: 84px; height: 60px; box-sizing: border-box; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px;
+.rs-ab-card { position: absolute; top: 8px; width: 84px; height: 60px; box-sizing: border-box; display: grid; place-items: center;
   border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .06); color: #fff; }
 .rs-ab-ca { left: 0; z-index: 1; }
 .rs-ab-cb { left: 92px; z-index: 2; transform-origin: center; }
-.rs-ab-card .rs-ab-k { font: 600 11px/1 var(--font-sans); letter-spacing: .02em; }
-.rs-ab-card i { display: block; height: 4px; background: currentColor; opacity: .35; }
-.rs-ab-card i + i { width: 60%; }
+.rs-ab-card .rs-ab-k { font: 500 30px/1 var(--font-sans); letter-spacing: -.02em; } /* just the letter, large (Dec 10) */
 /* winner badge: Phosphor medal (fill) on B's corner, pops in once B is in front */
 .rs-ab-card em { position: absolute; right: 0; top: 0; translate: 40% -40%; display: grid; place-items: center; width: 20px; height: 20px;
   background: var(--blue); color: #fff; scale: 0; }
@@ -2422,7 +2420,7 @@ body[data-era="new"] .era-side p::after { transition: opacity .9s ease; }
 .rs-ab-cb { transition: background-color .2s ease, color .2s ease, translate .2s ease, scale .2s ease; }
 .rs-row.go .rs-ab-ca { opacity: .55; transition: opacity .5s ease .1s; }
 .rs-row.go .rs-ab-cb { background-color: #fff; border-color: #fff; color: var(--navy);
-  translate: -46px 0; scale: 1.14;
+  translate: -30px 0; scale: 1.14;
   transition: background-color .5s ease .1s, color .5s ease .1s, border-color .5s ease .1s, translate .5s cubic-bezier(.16, 1, .3, 1) .6s, scale .5s cubic-bezier(.16, 1, .3, 1) .6s; }
 .rs-row.go .rs-ab-cb em { scale: 1; transition: scale .35s cubic-bezier(.34, 1.56, .64, 1) 1s; }
 .rs-row.go .rs-ab .rs-sp-cap { transition-delay: .9s; }
