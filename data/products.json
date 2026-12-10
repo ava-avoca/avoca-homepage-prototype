@@ -19,7 +19,8 @@
         },
         "cta2": {
           "label": "Talk to our AI",
-          "href": "talk.html"
+          "href": "talk.html",
+          "in_nav": true
         }
       },
       "film": {
