@@ -1163,3 +1163,5 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 /* AI CSR voices: the frame hugs the tiles (the 5:2 film frame left ~400px of empty sky under them); bottom padding matches the top */
 .ob-film-frame.pv-frame { aspect-ratio: auto; }
 .pv-in { padding-bottom: clamp(48px, 6vw, 96px); }
+/* the ROI figure is a big number: Special Gothic Expanded (--font-num). The story stat (.ob-st-stat b) stays in the body font: it often carries words ("400-450 texts -> 70 jobs") */
+.ob-roi-num { font-family: var(--font-num); font-weight: 400; letter-spacing: -.02em; }
