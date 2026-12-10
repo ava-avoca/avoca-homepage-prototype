@@ -818,8 +818,7 @@
         }
       },
       "film": {
-        "label": "Direct mail video",
-        "placeholder": true
+        "label": "Direct mail header video"
       },
       "why": {
         "title": "Why it works",

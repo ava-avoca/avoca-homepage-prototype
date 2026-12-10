@@ -2257,8 +2257,8 @@ def _pr_page(P):
         <div class="ob-hero-side"><p>{_e(H["sub"])}</p><div class="sg-ctas">{ctas}</div></div>
       </div>
     </section>
-    <section class="ob-film{" ob-film-vid" if F.get("placeholder") else ""}" aria-label="{_e(F["label"])}">
-      <div class="ob-film-frame{" cr-skel" if F.get("placeholder") else ""}" role="img" aria-label="{_e(F["label"])}{", to come" if F.get("placeholder") else ""}">{"" if F.get("placeholder") else f'''<video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"]["poster"]}" autoplay muted loop playsinline aria-hidden="true"></video><iframe class="ob-film-anim" data-src="{F["anim"]}"{f' data-ext="{F["ext"]}"' if F.get("ext") else ""} title="{_e(F["label"])}" aria-hidden="true" tabindex="-1"></iframe>'''}</div>
+    <section class="ob-film{" ob-film-vid" if not F.get("anim") else ""}" aria-label="{_e(F["label"])}">
+      <div class="ob-film-frame{" cr-skel" if F.get("placeholder") else ""}" role="img" aria-label="{_e(F["label"])}{", to come" if F.get("placeholder") else ""}">{"" if F.get("placeholder") else f'''<video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"]["poster"]}" autoplay muted loop playsinline aria-hidden="true"></video>{f'''<iframe class="ob-film-anim" data-src="{F["anim"]}"{f' data-ext="{F["ext"]}"' if F.get("ext") else ""} title="{_e(F["label"])}" aria-hidden="true" tabindex="-1"></iframe>''' if F.get("anim") else ""}'''}</div>
     </section>
     <section class="cr-backers sg-logos ob-logos" aria-labelledby="prLogos">
       <div class="cr-backers-in">
