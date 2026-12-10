@@ -2333,3 +2333,27 @@ body[data-era="new"] .nav.open .nav-backdrop, body[data-era="new"] .nav-scrim.op
   .ft-ltv-m .lt-sum small { font-size: 12px; }
   .ft-ltv-m .lt-n { font-size: 24px; }
 }
+
+/* results, 270+ row: how the lift happens. Live calls split into A and B, B wins and lights up, then the winner rolls out across a
+   grid of customers (Carey, Slack 2026-12-10: "A/B tests of different calls going into different sections", then "rolling out best
+   practices to every Avoca customer"). Same slot as the +33% sparkline: label | visual | figure; phones stack figure, label, visual. */
+.rs-row:has(.rs-ab) { grid-template-columns: minmax(0, 1fr) auto auto; }
+.rs-row:has(.rs-ab) b { order: 3; }
+.rs-ab { order: 2; align-self: end; display: flex; flex-direction: column; gap: 10px; width: 300px; padding-bottom: .6em; color: #fff; }
+.rs-ab-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.rs-ab-lane, .rs-ab-out { fill: none; stroke: rgba(255, 255, 255, .45); stroke-width: 1.5; stroke-linejoin: round; }
+.rs-ab-l { font: 600 11px/1 var(--font-sans); fill: rgba(255, 255, 255, .7); }
+.rs-ab-end { fill: rgba(255, 255, 255, .25); }
+.rs-ab-calls { fill: #fff; opacity: 0; }
+.rs-ab-grid rect { fill: rgba(255, 255, 255, .16); }
+.rs-ab-out { stroke-dasharray: 48; stroke-dashoffset: 48; }
+.rs-ab .rs-sp-cap { white-space: normal; }
+.rs-row.go .rs-ab-calls { opacity: 1; transition: opacity .5s ease .9s; }
+.rs-row.go .rs-ab-b { stroke: #fff; stroke-width: 2; transition: stroke .4s ease 2.6s, stroke-width .4s ease 2.6s; }
+.rs-row.go .rs-ab-a { stroke: rgba(255, 255, 255, .2); transition: stroke .4s ease 2.6s; }
+.rs-row.go .rs-ab-eb { fill: #fff; transition: fill .3s ease 2.7s; }
+.rs-row.go .rs-ab-out { stroke: #fff; stroke-dashoffset: 0; transition: stroke-dashoffset .5s cubic-bezier(.55, 0, .25, 1) 3s, stroke .2s ease 3s; }
+.rs-row.go .rs-ab-grid rect { fill: #fff; transition: fill .35s ease calc(3.4s + var(--d) * .07s); }
+.rs-row.go .rs-ab .rs-sp-cap { transition-delay: 3.6s; }
+@media (max-width: 900px) { .rs-row:has(.rs-ab) { grid-template-columns: 1fr; } .rs-row:has(.rs-ab) b { order: 0; } .rs-ab { order: 1; width: min(300px, 100%); } }
+@media (prefers-reduced-motion: reduce) { .rs-ab *, .rs-ab-grid rect { transition: none !important; } .rs-ab-calls { display: none; } }
