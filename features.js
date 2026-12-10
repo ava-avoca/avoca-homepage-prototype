@@ -151,16 +151,18 @@
     panel.appendChild(fx); sec.classList.add("has-fx");
     chips = (k) => sets.forEach((g, j) => g.classList.toggle("on", j === k));
     const num = band.querySelector(".lt-n"), stops = [...band.querySelectorAll(".lt-stop")], labs = [...band.querySelectorAll(".lt-lab")];
-    let val = 0, raf = 0;
+    // the total changes in one move (the new figure rises into place) instead of counting up through every number
+    // (Carey, Dec 10: "have the dollar ticker be one fell swoop instead of each number going up")
+    let val = 0;
     journey = (k) => {
       chips(k);
       band.style.setProperty("--ltp", pct(k));
       stops.forEach((s, j) => s.classList.toggle("on", j <= k));
       labs.forEach((s, j) => s.classList.toggle("on", j === k));
-      cancelAnimationFrame(raf);
-      const from = val, to = tot[k], t0 = performance.now(), D = REDUCED ? 0 : 1100;
-      const tick = (now) => { const q = D ? Math.min(1, (now - t0) / D) : 1; val = Math.round(from + (to - from) * (1 - Math.pow(1 - q, 3))); num.textContent = money(val); if (q < 1) raf = requestAnimationFrame(tick); };
-      raf = requestAnimationFrame(tick);
+      if (tot[k] === val) return;
+      val = tot[k]; num.textContent = money(val);
+      if (REDUCED) return;
+      num.classList.remove("swap"); void num.offsetWidth; num.classList.add("swap");
     };
   }
 
