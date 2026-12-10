@@ -241,7 +241,7 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
     b.innerHTML = `<span class="pt-odo" aria-hidden="true">${[...txt].map((c) => {
       if (!/\d/.test(c)) return `<span class="od-c">${c}</span>`;
       const d = +c, to = d + 10, from = to - (2 + ((k++ * 3 + d) % 4));
-      return `<span class="od"><span class="od-s" style="--from:${from};--to:${to}">${strip}</span></span>`;
+      return `<span class="od"><span class="od-w">${c}</span><span class="od-s" style="--from:${from};--to:${to}">${strip}</span></span>`; // od-w (hidden) sizes the reel to its final digit, so the spacing never changes
     }).join("")}</span>`;
   });
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) { nums.forEach((b) => b.classList.add("go")); return; }
