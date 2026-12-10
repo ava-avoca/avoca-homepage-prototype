@@ -1163,3 +1163,12 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 /* AI CSR voices: the frame hugs the tiles (the 5:2 film frame left ~400px of empty sky under them); bottom padding matches the top */
 .ob-film-frame.pv-frame { aspect-ratio: auto; }
 .pv-in { padding-bottom: clamp(48px, 6vw, 96px); }
+
+/* HITL route band (Dec 10): the incoming call is plain text + icon next to "Incoming call", no pill; each call rolls up into
+   place like the key stats (in from below, out the top, faded at both edges) instead of dropping into a lane */
+.rt-calls { overflow: hidden; -webkit-mask-image: linear-gradient(transparent 0, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 22%, #000 78%, transparent 100%); }
+.rt-call { padding: 0; border-radius: 0; background: none; color: var(--navy); font: 600 18px/1 var(--font-sans); gap: 10px; transform: translate(0, 60%); }
+.rt-call svg { width: 18px; height: 18px; color: var(--blue); }
+.rt-call.rt-on { transform: translate(0, -50%); transition: opacity .45s ease, transform .7s cubic-bezier(.22, 1, .36, 1); }
+.rt-call.rt-go, .rt-call.rt-go[data-lane="ai"], .rt-call.rt-go[data-lane="csr"] { opacity: 0; transform: translate(0, -160%); transition: opacity .4s ease, transform .6s cubic-bezier(.55, 0, .75, .4); }
+@media (max-width: 760px) { .rt-call { font-size: 16px; padding: 0; } .rt-call.rt-go[data-lane="csr"] { transform: translate(0, -160%); } }
