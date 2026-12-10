@@ -197,6 +197,24 @@
         ],
         "createdAt": "2026-12-10T21:46:57.434Z",
         "reason": "Avoca brand: cream (#f8f6f2 / demo kit --page/--panel) is the brand page ground set in tokens.css, not a reflex default"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "assets/demo/direct-mail/index.html"
+        ],
+        "createdAt": "2026-12-10T22:00:38.242Z",
+        "reason": "assistant: .fp is the printed fine-print strip on the mock postcard (11px inside a scaled print mock), not page body text. Not user confirmed"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "assets/demo/direct-mail/index.html"
+        ],
+        "createdAt": "2026-12-10T22:00:38.689Z",
+        "reason": "Avoca brand: cream (#f8f6f2 / demo kit --page/--panel) is the brand page ground set in tokens.css, not a reflex default"
       }
     ]
   }
