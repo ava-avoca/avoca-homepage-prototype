@@ -204,7 +204,7 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
 (() => {
   const frame = document.querySelector(".ob-film-frame");
   const vid = frame && frame.querySelector(".ob-film-bg");
-  if (!frame || !vid) return;
+  if (!frame || !vid || frame.closest(".ob-film-vid")) return; // video-only pages (direct mail): the sky stays inside its own frame under the parchment headline
   const sky = document.createElement("div"); sky.className = "pr-sky"; sky.setAttribute("aria-hidden", "true");
   sky.appendChild(vid); document.body.insertBefore(sky, document.body.firstChild);
   document.body.classList.add("has-sky");
