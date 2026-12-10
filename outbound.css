@@ -829,7 +829,7 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 @keyframes vsRing { 50% { background: rgba(0, 114, 206, .22); } }
 /* Web Chat: Simple Scheduler slots inside Avoca's last answer (row 5th item in products.json); the picked slot fills in a
    beat after the answer lands. */
-.vs-ans .vs-slots { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.vs-ans .vs-slots { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 10px; } /* stacked under the quote, one per line */
 .vs-slot { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border: 1px solid var(--blue); background: #fff; color: var(--blue); font: 600 .875rem/1.2 var(--sans); white-space: nowrap; transition: background-color .3s, color .3s; }
 .vs-slot svg { width: 12px; height: 12px; display: none; }
 .vs-slot.is-pick { background: var(--blue); color: #fff; }
