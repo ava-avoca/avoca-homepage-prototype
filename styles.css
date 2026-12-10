@@ -2309,8 +2309,6 @@ body[data-era="new"] .nav.open .nav-backdrop, body[data-era="new"] .nav-scrim.op
 .ft-ltv-m .lt-sum { display: flex; white-space: nowrap; }
 .lt-sum small { font-size: 14px; color: color-mix(in srgb, var(--navy) 62%, transparent); }
 .lt-n { font-size: 24px; line-height: 1; font-weight: 500; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-.lt-add { font-style: normal; font-size: 18px; font-weight: 500; color: var(--blue); opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .5s var(--ease); }
-.lt-add.on { opacity: 1; transform: none; }
 .ft-ltv .lt-n { font-size: clamp(34px, 3.05vw, 44px); letter-spacing: -.02em; }
 .ft-ltv .lt-track { position: relative; height: 44px; margin: 0 22px; }
 .ft-ltv .lt-track > i { position: absolute; top: 50%; left: 0; height: 3px; margin-top: -1.5px; }
@@ -2322,6 +2320,31 @@ body[data-era="new"] .nav.open .nav-backdrop, body[data-era="new"] .nav-scrim.op
 .lt-me img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
 .ft-ltv .lt-me { position: absolute; top: 50%; left: var(--ltp); width: 44px; height: 44px; margin: -22px 0 0 -22px; transition: left .9s var(--ease); }
 .ft-ltv-m { display: none; }
+.ft-ltv .lt-lab { display: none; }
+/* desktop: the revenue runs down a column beside the scene, one stop per step, total on top (Carey, Dec 10: "make it go vertical
+   next to the animation"). The grid is a container so the panel's height can follow the scene's width (720 x 752 canvas). */
+@media (min-width: 1181px) {
+  #features .ft-grid:has(> .ft-panel.has-ltv) { --fg: clamp(36px, 3.4vw, 64px); --ltv-w: clamp(170px, 13vw, 220px); container-type: inline-size;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.566fr); gap: var(--fg); }
+  #features .ft-panel.has-ltv { aspect-ratio: auto; width: 100%; max-height: none; max-width: none;
+    height: min(calc(100vh - 140px), calc(((100cqw - var(--fg)) * 1.566 / 2.566 - var(--ltv-w)) * 752 / 720 + 2px)) !important; }
+  #features .ft-panel.has-ltv #prod { inset: 0 0 0 var(--ltv-w); }
+  #features .ft-panel.has-ltv .ft-ltv { top: 0; right: auto; width: var(--ltv-w); height: auto; justify-content: flex-start; gap: 0;
+    padding: clamp(22px, 2.2vw, 32px) clamp(18px, 1.5vw, 26px) clamp(26px, 2.6vw, 38px); border-top: 0; border-right: 1px solid var(--rule); }
+  #features .ft-ltv .lt-row { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 14px; }
+  #features .ft-ltv .lt-sum { order: -1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  #features .ft-ltv .lt-n { font-size: clamp(28px, 2.35vw, 42px); }
+  #features .ft-ltv .lt-ev { padding: 0; min-height: 4.05em; font-size: clamp(14px, 1.08vw, 17px); line-height: 1.35; text-wrap: pretty; }
+  #features .ft-ltv .lt-track { flex: 1; height: auto; margin: 30px 0 0; }
+  #features .ft-ltv .lt-track > i { top: 0; left: 21px; width: 3px; height: auto; margin: 0 0 0 -1.5px; }
+  #features .ft-ltv .lt-line { bottom: 0; }
+  #features .ft-ltv .lt-track > i.lt-fill { height: var(--ltp); transition: height .9s var(--ease); }
+  #features .ft-ltv .lt-track > i.lt-stop { top: var(--x); width: 10px; height: 10px; margin: -5px 0 0 -5px; }
+  #features .ft-ltv .lt-lab { display: block; position: absolute; left: 54px; top: var(--x); translate: 0 -50%; font-size: 14px; line-height: 1.2; white-space: nowrap;
+    color: color-mix(in srgb, var(--navy) 55%, transparent); transition: color .3s; }
+  #features .ft-ltv .lt-lab.on { color: var(--navy); font-weight: 500; }
+  #features .ft-ltv .lt-me { top: var(--ltp); left: 21px; width: 42px; height: 42px; margin: -21px 0 0 -21px; transition: top .9s var(--ease); }
+}
 @media (max-width: 760px) {
   #features .ft-ltv-m { display: flex; align-items: center; gap: 12px; margin-top: 24px; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--navy) 18%, transparent); color: var(--navy); }
   .ft-ltv-m .lt-me { flex: none; }

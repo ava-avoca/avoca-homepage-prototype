@@ -103,18 +103,19 @@
     requestAnimationFrame(() => requestAnimationFrame(() => { jumping = false; }));
   }));
 
-  /* One customer through the whole journey (homepage + industry pages: their list has the "Win the customer" phases).
-   * Under the product scene, Alejandro (the caller in the call scene) moves along a track to the open step and his
-   * lifetime revenue counts up; on phones each step ends with his total so far. Illustrative numbers.
-   * Five stops: search, reach out, call, the job itself (Avo in the Field), due again. */
+  /* One customer through the whole journey (homepage + industry pages: their list carries data-journey).
+   * Beside the product scene (desktop: a vertical track; tablet: a band under it), Alejandro (the caller in the call scene)
+   * moves to the open step and his lifetime revenue counts up; only the total shows, no per-step amount (Carey, Dec 10).
+   * On phones each step ends with his total so far. Illustrative numbers.
+   * Five stops: search, reach out, call, the job itself (job texts), due again. */
   const JOURNEY = [
-    { ev: "Alejandro finds you on Google", add: 0 },
-    { ev: "Alejandro books a tune-up by text", add: 129 },
-    { ev: "Alejandro calls and books an AC repair", add: 640 },
-    { ev: "Alejandro becomes a member on the job", add: 199 },
-    { ev: "Alejandro books a new AC", add: 10800 },
+    { lab: "Search", ev: "Alejandro finds you on Google", add: 0 },
+    { lab: "Reach out", ev: "Alejandro books a tune-up by text", add: 129 },
+    { lab: "Call", ev: "Alejandro calls and books an AC repair", add: 640 },
+    { lab: "The job", ev: "Alejandro joins as a member after the job", add: 199 },
+    { lab: "Due again", ev: "Alejandro books a new AC", add: 10800 },
   ];
-  if (sec.querySelector(".ft-phase") && !clickOnly && N === JOURNEY.length) {
+  if (sec.querySelector(".ft-list[data-journey]") && !clickOnly && N === JOURNEY.length) {
     const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const money = (v) => "$" + v.toLocaleString("en-US");
     const tot = JOURNEY.map((_, k) => JOURNEY.slice(0, k + 1).reduce((a, x) => a + x.add, 0));
@@ -130,19 +131,17 @@
     });
     const band = document.createElement("div");
     band.className = "ft-ltv"; band.setAttribute("aria-hidden", "true");
-    band.innerHTML = `<div class="lt-row"><span class="lt-ev"></span><span class="lt-sum"><small>Lifetime revenue</small><em class="lt-add"></em><b class="lt-n">$0</b></span></div>
-      <div class="lt-track"><i class="lt-line"></i><i class="lt-fill"></i>${JOURNEY.map((_, j) => `<i class="lt-stop" style="--x:${pct(j)}"></i>`).join("")}${face}</div>`;
+    band.innerHTML = `<div class="lt-row"><span class="lt-ev"></span><span class="lt-sum"><small>Lifetime revenue</small><b class="lt-n">$0</b></span></div>
+      <div class="lt-track"><i class="lt-line"></i><i class="lt-fill"></i>${JOURNEY.map((x, j) => `<i class="lt-stop" style="--x:${pct(j)}"></i><span class="lt-lab" style="--x:${pct(j)}">${x.lab}</span>`).join("")}${face}</div>`;
     panel.appendChild(band); panel.classList.add("has-ltv");
-    const ev = band.querySelector(".lt-ev"), add = band.querySelector(".lt-add"), num = band.querySelector(".lt-n"), stops = [...band.querySelectorAll(".lt-stop")];
+    const ev = band.querySelector(".lt-ev"), num = band.querySelector(".lt-n"), stops = [...band.querySelectorAll(".lt-stop")], labs = [...band.querySelectorAll(".lt-lab")];
     let val = 0, raf = 0, swap = 0;
     journey = (k) => {
       band.style.setProperty("--ltp", pct(k));
       stops.forEach((s, j) => s.classList.toggle("on", j <= k));
-      clearTimeout(swap); ev.classList.add("swap"); add.classList.remove("on");
-      swap = setTimeout(() => {
-        ev.textContent = JOURNEY[k].ev; ev.classList.remove("swap");
-        add.textContent = JOURNEY[k].add ? "+" + money(JOURNEY[k].add) : ""; add.classList.toggle("on", !!JOURNEY[k].add);
-      }, REDUCED ? 0 : 220);
+      labs.forEach((s, j) => s.classList.toggle("on", j === k));
+      clearTimeout(swap); ev.classList.add("swap");
+      swap = setTimeout(() => { ev.textContent = JOURNEY[k].ev; ev.classList.remove("swap"); }, REDUCED ? 0 : 220);
       cancelAnimationFrame(raf);
       const from = val, to = tot[k], t0 = performance.now(), D = REDUCED ? 0 : 1100;
       const tick = (now) => { const q = D ? Math.min(1, (now - t0) / D) : 1; val = Math.round(from + (to - from) * (1 - Math.pow(1 - q, 3))); num.textContent = money(val); if (q < 1) raf = requestAnimationFrame(tick); };

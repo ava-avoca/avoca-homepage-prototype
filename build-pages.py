@@ -1418,8 +1418,8 @@ def _sgfeat(P):
     if _SG_ANIM_ON and len(sc) == len(PR): skel = '<div class="sg-anim">' + "".join(sc) + '</div>'
     # for now: a blank square in the panel (set _SG_ANIM_ON to bring the product scenes back)
     if not _SG_ANIM_ON: skel = '<div class="sg-blank" role="img" aria-label="Product animation coming soon"><span class="sg-blank-sq"><i></i><i></i><i></i><i></i></span><span class="sg-blank-t">Coming soon</span></div>'
-    # a page's own product list keeps its own titles: no homepage stage labels or product tags
-    feat = re.sub(r'<span class="ft-prod">.*?</span>', "", re.sub(r'\s*<li class="ft-phase">.*?</li>', "", _SG_FEAT))
+    # a page's own product list keeps its own titles: no homepage stage labels, product tags or Alejandro's journey (data-journey)
+    feat = re.sub(r'<span class="ft-prod">.*?</span>', "", re.sub(r'\s*<li class="ft-phase">.*?</li>', "", _SG_FEAT)).replace('<ol class="ft-list" data-journey>', '<ol class="ft-list">')
     return (re.sub(r'<li class="ft-item".*?</li>', item, feat, flags=re.S).replace('<section class="feat bp"', '<section class="feat bp sg-feat3"', 1)
             .replace('<div class="ft-panel">', '<div class="ft-panel">' + skel, 1))
 def _sgcred(t):
@@ -1655,7 +1655,7 @@ for P in _sg:
   <script src="lottie-icons.js?v={{V}}"></script>
 {'  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>' + chr(10) if P["story"].get("video") else ""}  <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
-{('  <script src="stack.js?v=6"></script>\n  <script src="features.js?v=27"></script>\n' + _SG_FEAT_JS) if P.get("flow") else ""}
+{('  <script src="stack.js?v=6"></script>\n  <script src="features.js?v=28"></script>\n' + _SG_FEAT_JS) if P.get("flow") else ""}
   <script src="cta-form.js?v=2"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>

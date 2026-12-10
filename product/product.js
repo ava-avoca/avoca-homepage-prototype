@@ -107,8 +107,8 @@
    *   into the spinning Avoca core, the Human in the Loop blob extends out of it, and the panel becomes the call transcript.
    * 3 Fill the Board — four of the dots become Alejandro's own outbound follow-up (text, call, postcard, call on days 1, 3, 7, 10;
    *   the fifth fades out). It plays through its touches on a day timeline; hovering a circle pauses it there to explore.
-   * 6 Do the Job (Avo in the Field, shown between the call and outbound) — the same four circles become the job day: prep,
-   *   on-site help, options, debrief, each as the tech's text thread with Avo.
+   * 6 Do the Job (job texts, shown between the call and outbound) — the same four circles become the job day by text to
+   *   Alejandro: reminder, on-the-way ETA, wrap-up (membership), happy text.
    * 4 Coach Your Team — the circles become locations (each showing its team's score); the panel shows that location's top
    *   scored call. Plays through the locations on its own; hover a circle to pause there.
    * 5 Take the Wheel — the five circles drop into the Avoca core at the floor of the box; the city rises above it and
@@ -168,6 +168,9 @@
     prep: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5H6.5A1.5 1.5 0 0 0 5 6v13.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H15"/><path d="M9 3h6v3H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg>',
     help: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.3 6.2a4.8 4.8 0 0 1-6.2 6.1l-7 7a1.9 1.9 0 0 1-2.7-2.7l7-7a4.8 4.8 0 0 1 6.1-6.2l-3 3 .5 2.3 2.3.5z"/></svg>',
     opts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="4.5" rx="1"/><rect x="3.5" y="10" width="17" height="4.5" rx="1"/><rect x="3.5" y="16" width="17" height="4" rx="1"/><path d="m15.5 12.2 1.3 1.2 2-2.3"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M9 14.6l2.2 2.2 4-4.3"/></svg>',
+    eta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3.5 3.5v2.5h-7.5"/><circle cx="6.5" cy="17.5" r="1.9"/><circle cx="17" cy="17.5" r="1.9"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>',
     done: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.3 2.5 2.5 5-5.2"/></svg>',
   };
   // Alejandro's own follow-up after the tech flagged his old AC (Comfort Air, times + numbers made up): one touch per circle
@@ -177,12 +180,12 @@
     { k: "mail", name: "Reminder Postcard", day: "Day 7" },
     { k: "call", name: "Follow-up Call", day: "Day 10" },
   ];
-  // the job day with Avo in the Field: the tech (Dave) texts Avo before, during and after Alejandro's AC repair
+  // the job day, by text to Alejandro (Comfort Air; times made up): reminder, on-the-way ETA, wrap-up with the membership, happy text
   const FIELD = [
-    { k: "prep", name: "Job Prep", day: "7:45 AM" },
-    { k: "help", name: "On-Site Help", day: "8:40 AM" },
-    { k: "opts", name: "Options", day: "9:05 AM" },
-    { k: "done", name: "Job Debrief", day: "9:30 AM" },
+    { k: "cal", name: "Appointment Reminder", day: "Day before" },
+    { k: "eta", name: "On-the-Way Text", day: "8:15 AM" },
+    { k: "done", name: "Job Wrap-Up", day: "9:30 AM" },
+    { k: "star", name: "Happy Text", day: "2:00 PM" },
   ];
   const ME = { name: "Alejandro A.", img: "assets/av3.webp" };
   const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
@@ -235,13 +238,12 @@
         <span class="pc-b">Comfort Air</span><b class="pc-h">Still thinking it over, Alejandro?</b><span class="pc-s">Your AC quote is saved. Lock in this year’s price before summer. Call <span style=${{ whiteSpace: "nowrap" }}>(512) 555-0142</span>.</span><span class="pc-c">Book your install</span></div>
     </div></div>`;
   }
-  // the job day: Dave's text thread with Avo (Avo's messages on the left, Dave's on the right)
+  // the job day: Comfort Air's texts to Alejandro (business on the left, his replies on the right)
   function JobStep({ i }) {
-    const who = (t, cls, ms) => [t, cls, ms];
-    if (i === 0) return html`<div class="tv fv">${bubs([who("Next up: Alejandro A., AC not cooling. He called yesterday. His unit is a 14-year-old Carrier.", "in", 150), who("Anything else I should know?", "out", 1000), who("He had a tune-up in March and isn’t a member yet.", "in", 1800)])}</div>`;
-    if (i === 1) return html`<div class="tv fv">${bubs([who("Capacitor’s blown. What do we charge to replace it?", "out", 150), who("$640 in your pricebook, parts and labor.", "in", 1000), who("Members get 15% off repairs. Worth mentioning.", "in", 1700)])}</div>`;
-    if (i === 2) return html`<div class="tv fv">${bubs([who("Show him two options: the repair for $640, or the repair plus a membership for $839.", "in", 150), who("He went with the membership.", "out", 1000)])}<span class="okp" style=${{ "--d": "1700ms" }}>✓ Membership added · $199 a year</span></div>`;
-    return html`<div class="tv fv">${bubs([who("All done. Replaced the capacitor. The unit won’t last much longer.", "out", 150), who("Notes and photos are in ServiceTitan. I flagged his unit for a new-system follow-up.", "in", 1000)])}<span class="okp" style=${{ "--d": "1700ms" }}>✓ Added to Outbound</span></div>`;
+    if (i === 0) return html`<div class="tv fv">${bubs([["Hi Alejandro, it’s Comfort Air. Reminder: Dave will be there tomorrow between 8 and 10 AM to fix your AC.", "in", 150], ["Perfect, see you then.", "out", 1000]])}<span class="okp" style=${{ "--d": "1700ms" }}>✓ Appointment confirmed</span></div>`;
+    if (i === 1) return html`<div class="tv fv">${bubs([["Good morning Alejandro! Dave is on his way and will be there in about 15 minutes.", "in", 150], ["Great, I’ll leave the gate open.", "out", 1000]])}<span class="okp" style=${{ "--d": "1700ms" }}>ETA 8:30 AM</span></div>`;
+    if (i === 2) return html`<div class="tv fv">${bubs([["All done! Dave replaced the capacitor and your AC is cooling again.", "in", 150], ["Members get 15% off repairs and two tune-ups a year. Join for $199?", "in", 900], ["Sure, sign me up.", "out", 1700]])}<span class="okp" style=${{ "--d": "2400ms" }}>✓ Membership added · $199 a year</span></div>`;
+    return html`<div class="tv fv">${bubs([["Thanks for choosing Comfort Air! How did Dave do today?", "in", 150], ["He was great. Quick, and he explained everything.", "out", 1000], ["So glad to hear it! Would you leave us a quick review?", "in", 1800]])}<span class="okp" style=${{ "--d": "2500ms" }}>★★★★★ New 5-star review</span></div>`;
   }
   const BOLT = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg>';
 
@@ -323,7 +325,7 @@
       </div>
       <div class="days">${D.slice(1).map((_, i) => html`<i class=${"lk" + (i < act ? " on" : "")} style=${{ left: P.ob[i][0] + 30 + "px", width: P.ob[i + 1][0] - P.ob[i][0] - 60 + "px", top: P.ob[i][1] + "px", "--i": i }} key=${"lk" + i}></i>`)}${D.map((d, i) => html`<span class=${i === act ? "on" : ""} style=${{ left: P.ob[i][0] + "px", "--i": i }} key=${ph + i}>${d.day || d.lab}</span>`)}</div>
       <div class="ocamp">
-        <div class="cl1"><span class="pd-lab">${ph === "co" ? "Team Coaching" : ph === "job" ? "Avo in the Field" : "Outbound Campaign"}</span><b key=${ph + "n" + act}><i dangerouslySetInnerHTML=${{ __html: ph === "co" ? PIN : IC[(D[act] || D[0]).k] }}></i>${ph === "co" ? COACH[act].lab : (D[act] || D[0]).name}</b></div>
+        <div class="cl1"><span class="pd-lab">${ph === "co" ? "Team Coaching" : ph === "job" ? "Job Texts" : "Outbound Campaign"}</span><b key=${ph + "n" + act}><i dangerouslySetInnerHTML=${{ __html: ph === "co" ? PIN : IC[(D[act] || D[0]).k] }}></i>${ph === "co" ? COACH[act].lab : (D[act] || D[0]).name}</b></div>
         ${ph === "co" ? html`<div class="cst">${["Calls Scored", "Avg. Score", "Booking Rate"].map((l, k) => html`<span><${Count} to=${COACH[act].tot[k]} suf=${k === 2 ? "%" : ""} />${l}</span>`)}</div>`
           : html`<div class="ome"><span class="ome-f"><img src=${ME.img} alt="" /></span><span class="ome-t"><b>${ME.name}</b><small>${ph === "job" ? "AC repair with Dave, your tech" : "Due for a new AC"}</small></span></div>`}
       </div>
@@ -374,7 +376,7 @@
     ["Turn slow days into booked ones", "#outbound"],          // Fill the Board → Outbound
     ["Clone your best rep’s calls", "#analytics-coach"],       // Coach Your Team → Analytics & Coach
     ["Ask Avo what changed", "#avo"],                          // Take the Wheel → Avo
-    ["Every tech, ready for every job", "#avo-in-the-field"],  // Do the Job → Avo in the Field
+    ["Every job, texted start to finish", "#outbound"],        // Do the Job → job texts
   ];
   const cta = document.querySelector("#features .ft-cta"), ctaT = cta && cta.querySelector("span");
   let ctaAt = 0, ctaTimer = 0;
