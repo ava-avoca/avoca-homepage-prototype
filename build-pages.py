@@ -9,7 +9,7 @@ _cli = _cl0.get("image", "")
 if "cdn.sanity.io" in _cli: _cli = _cli.split("?")[0] + "?w=460&h=316&fit=crop&auto=format"
 _cl_spot = f'''<!--cl-spot: filled from data/changelog.json by build-pages.py (latest entry)-->
             <a href="changelog-post.html?slug={_html_cl.escape(_cl0["slug"])}" class="np-col np-spot np-spot-sol">
-              <span class="np-spot-label">New in Avoca <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
+              <span class="np-spot-label">Changelog <img src="assets/nav/spot-symbol-light.svg" width="11" height="13" alt="" /></span>
               <span class="np-spot-title">{_html_cl.escape(_cl0["title"])}</span>
               <span class="np-spot-img">{f'<img src="{_html_cl.escape(_cli)}" alt="" />' if _cli else ""}</span>
             </a>
@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "300"
+V = "301"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">

@@ -4,7 +4,7 @@
 :root {
   --page: #eee8dd; --panel: #f5f0e6; --panel-line: #d9d3c7; --rule: #d5d1c9;
   --navy: #12204c; --ink: #1d2433; --mute: #5b6478; --grey: #8e94a8; --faint: #b9b6ae;
-  --blue: #3070c7; --green: #3070c7; /* never green on Avoca: success reads blue */ --amber: #c27a1a;
+  --blue: #3070c7; --green: #3070c7; /* never green on Avoca: success reads blue */ --amber: #f35920; /* Avoca orange (tokens.css --orange): warnings and "NO" answers */
   --bubble: #eae5db; --screen: #fbf9f5; --frame: #d6d4d0;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }

@@ -3,6 +3,8 @@
 <link rel="stylesheet" href="/assets/demo/kit/module.css">
 <style>
   /* Coach: flat dashboard cards (square corners, navy hard shadow), one per play */
+  /* Avoca's good moments (YES answers, Booked, the suggestion, Reclassified, highlights, bars) are brand blue #0072ce, not the kit's #3070c7 or navy */
+  .co { --blue: #0072ce; --green: #0072ce; }
   .co .card { left: 70px; width: 545px; }
   .co .hd { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px 16px;
     border-bottom: 1px solid var(--panel-line); }
@@ -22,9 +24,9 @@
   .pill.b { background: var(--blue); border-color: var(--blue); color: #fff; }
   /* transcript lines */
   .tl { display: grid; grid-template-columns: 42px 58px 1fr; align-items: baseline; font-size: 15px; line-height: 1.35;
-    padding: 8px 10px; margin: 0 -10px; background: rgba(48, 112, 199, calc(var(--k, 0) * 0.11));
-    box-shadow: inset 3px 0 0 rgba(48, 112, 199, var(--k, 0)); }
-  .tl.am { background: rgba(194, 122, 26, calc(var(--k, 0) * 0.12)); box-shadow: inset 3px 0 0 rgba(194, 122, 26, var(--k, 0)); }
+    padding: 8px 10px; margin: 0 -10px; background: rgba(0, 114, 206, calc(var(--k, 0) * 0.11));
+    box-shadow: inset 3px 0 0 rgba(0, 114, 206, var(--k, 0)); }
+  .tl.am { background: rgba(243, 89, 32, calc(var(--k, 0) * 0.12)); box-shadow: inset 3px 0 0 rgba(243, 89, 32, var(--k, 0)); }
   .tl .ts, .rr .ts { color: var(--grey); font-size: 14px; font-variant-numeric: tabular-nums; }
   .tl .sp { color: var(--mute); font-size: 14px; font-weight: 500; }
   .tl .tx { color: var(--ink); }
@@ -34,7 +36,7 @@
   .rr .nm { flex: 1; }
   .rr .ts { width: 50px; text-align: right; margin-right: 14px; }
   .ans { width: 50px; text-align: center; font-size: 14px; font-weight: 600; padding: 3px 0; border: 1px solid; letter-spacing: .02em; }
-  .ans.y { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .ans.y { background: var(--blue); border-color: var(--blue); color: #fff; }
   .ans.n { background: var(--amber); border-color: var(--amber); color: #fff; }
   .score { text-align: right; }
   .score .sl { font-size: 14px; color: var(--grey); }
@@ -43,16 +45,17 @@
   /* play 2: reclassification */
   .pillbox { position: relative; height: 28px; min-width: 128px; }
   .pillbox .pill { position: absolute; right: 0; top: 0; }
-  .rc { display: grid; grid-template-columns: 1fr 34px 1fr; align-items: end; row-gap: 8px; }
-  .rc .lab { margin: 0; }
-  .rc .arr { color: var(--grey); font-size: 18px; padding-bottom: 5px; }
-  .rc .cur { opacity: calc(1 - var(--k, 0) * 0.55); }
-  .why { margin-top: 16px; font-size: 15px; color: var(--ink); line-height: 1.4; }
+  /* one row: old type -> new type, then the reason, then the write-back (no buttons: less to read) */
+  .rc { display: flex; align-items: center; gap: 12px; }
+  .rc .arr { color: var(--grey); font-size: 18px; display: flex; }
+  .rc .cur { opacity: calc(1 - var(--k, 0) * 0.55); text-decoration: line-through; text-decoration-color: rgba(18, 32, 76, calc(var(--k, 0) * .5)); }
+  .why { margin-top: 14px; font-size: 15px; color: var(--mute); line-height: 1.4; }
   .btns { margin-top: 16px; display: flex; gap: 10px; }
   .btn { font-size: 14px; padding: 7px 14px; border: 1px solid var(--panel-line); color: var(--mute); background: #fff; }
   .btn.go { border-color: var(--navy); color: color-mix(in srgb, #fff calc(var(--k, 0) * 100%), var(--navy));
     background: color-mix(in srgb, var(--navy) calc(var(--k, 0) * 100%), #fff); }
   .done { margin-top: 14px; font-size: 14px; color: var(--navy); display: flex; align-items: center; gap: 7px; }
+  .done .ph { color: var(--blue); }
   .done .ph { font-size: 16px; }
   /* play 3: missed opportunity */
   .kv { display: flex; align-items: center; justify-content: space-between; font-size: 15px; }
@@ -77,8 +80,8 @@
   .ag .who { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--ink); }
   .ag .br { display: flex; align-items: center; gap: 10px; }
   .ag .bt { width: 108px; height: 8px; background: #e6e0d4; position: relative; }
-  .ag .bt i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--navy); display: block; }
-  .ag.flag .bt i { background: color-mix(in srgb, var(--amber) calc(var(--k, 0) * 100%), var(--navy)); }
+  .ag .bt i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--blue); display: block; } /* booking-rate bars: Avoca brand blue (tokens.css --blue) */
+  .ag.flag .bt i { background: color-mix(in srgb, var(--amber) calc(var(--k, 0) * 100%), var(--blue)); }
   .ag .bv, .ag .sc { font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
   .ag.flag .bv, .ag.flag .sc { color: color-mix(in srgb, var(--amber) calc(var(--k, 0) * 100%), var(--ink)); }
   .ag .pill { padding: 2px 8px; font-size: 14px; }
@@ -94,8 +97,7 @@
   <div class="scene co">
     <div class="card" style="top:110px">
       <div class="hd">
-        <div><div class="t1">Call #2184 · Priya S. (CSR)</div>
-          <div class="t2"><span class="pill g" data-in="0.2"><i data-icon="Check"></i>Booked</span></div></div>
+        <div><div class="t1">Call #2184 · Priya S. (CSR)</div></div>
         <div class="score"><div class="sl">Score</div>
           <div class="sv"><span data-in="1.9" data-count="1.9-2.6" data-from="0" data-to="86" data-suf="%">0%</span></div></div>
       </div>
@@ -120,21 +122,18 @@
         <div><div class="t1">Call #2179 · Marcus T. (CSR)</div><div class="t2">Inbound · 2:48</div></div>
         <div class="pillbox">
           <span class="pill a" data-in="0.5" data-out="2.5"><i data-icon="Warning"></i>Misclassified</span>
-          <span class="pill n" data-in="2.6"><i data-icon="Check"></i>Reclassified</span>
+          <span class="pill b" data-in="2.6"><i data-icon="Check"></i>Reclassified</span>
         </div>
       </div>
       <div class="sec">
         <div class="tl" data-in="0.2" data-mix="0.6"><span class="ts">0:52</span><span class="sp">Caller</span><span class="tx">How much for a new water heater?</span></div>
       </div>
       <div class="sec">
-        <div class="rc">
-          <div class="lab">Current</div><div></div><div class="lab" data-in="0.9" data-land="1.5">Coach suggestion</div>
-          <div><span class="pill cur" data-mix="2.5">Excused</span></div>
-          <div class="arr" data-in="0.9" data-land="1.5"><i data-icon="ArrowRight"></i></div>
-          <div><span class="pill b" data-in="0.95" data-land="1.5">Unbooked</span></div>
-        </div>
-        <div class="why" data-in="1.05" data-land="1.5">Asked for a quote: a real chance to book.</div>
-        <div class="btns" data-in="1.15" data-land="1.5"><span class="btn">Reject change</span><span class="btn go" data-mix="2.0">Accept change</span></div>
+        <div class="lab">Call type</div>
+        <div class="rc"><span class="pill cur" data-mix="2.5">Excused</span>
+          <span class="arr" data-in="0.9" data-land="1.4"><i data-icon="ArrowRight"></i></span>
+          <span class="pill b" data-in="0.95" data-land="1.4">Unbooked</span></div>
+        <div class="why" data-in="1.0" data-land="1.4">Asked for a quote: a real chance to book.</div>
         <div class="done" data-in="2.6"><i data-icon="CheckCircle"></i>Updated in ServiceTitan</div>
       </div>
     </div>
