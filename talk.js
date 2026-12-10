@@ -189,11 +189,12 @@
   // rolls the stack down; the old name rejoins the stack at the far end.
   const stack = document.createElement("ol"); stack.className = "vox-stack"; stack.setAttribute("aria-label", "Other voices");
   nameBox.before(stack);
-  // small up / down arrows beside the big name: you can move between voices (up = the voice sitting just above it)
-  const CHEV = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  // small up / down arrows on top of the voice stack: you can move between voices (up = the voice sitting just above the name)
+  // the site's Lottie arrow (lottie-icons.js), turned to point up / down; it plays on hover like every other arrow
+  const CHEV = (rot) => `<svg data-lt="arrow-right" data-lt-rot="${rot}" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
   const arrows = document.createElement("span"); arrows.className = "vox-arrows";
-  arrows.innerHTML = `<button type="button" aria-label="Next voice">${CHEV("M3.5 10l4.5-4.5 4.5 4.5")}</button><button type="button" aria-label="Previous voice">${CHEV("M3.5 6l4.5 4.5 4.5-4.5")}</button>`;
-  nameBox.appendChild(arrows);
+  arrows.innerHTML = `<button type="button" aria-label="Next voice">${CHEV(-90)}</button><button type="button" aria-label="Previous voice">${CHEV(90)}</button>`;
+  stack.before(arrows); // on top of all the voices
   arrows.children[0].addEventListener("click", () => pick(S.at + 1));
   arrows.children[1].addEventListener("click", () => pick(S.at - 1));
   const sItems = voices.map((v, k) => {
