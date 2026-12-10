@@ -232,7 +232,7 @@ span.ob-st-logo { width: 140px; }
 .obp-th > *, .obp-call-th > * { flex-shrink: 0; }
 .obp[data-side="r"] { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
 .obp[data-side="r"] .obp-copy { order: 2; }
-.ob-why { padding-bottom: clamp(72px, 7vw, 112px); }
+.ob-why { padding-bottom: clamp(120px, 12vw, 192px); } /* roomier gap before the next product section */
 @media (max-width: 1023px) { .obp[data-side="r"] { grid-template-columns: 1fr; } }
 .obp:first-of-type { border-top: 0; padding-top: 0; }
 
