@@ -36,7 +36,8 @@
   <link rel="stylesheet" href="layout.css" />
   <link rel="stylesheet" href="mast-b.css?v=7" />
 </head>
-<body>
+<body data-calm>
+  <link rel="stylesheet" href="calm.css?v=1" />
   <script>document.documentElement.classList.add("js");
     // masthead B: ?mast=b on, ?mast=a off, remembered in this browser (set before paint so there's no flash)
     (() => { const q = new URLSearchParams(location.search).get("mast"); let m = "a";
