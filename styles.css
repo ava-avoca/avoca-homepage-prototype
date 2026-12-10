@@ -2442,3 +2442,19 @@ body[data-era="new"] .era-side p::after { transition: opacity .9s ease; }
 @media (max-width: 760px) {
   .ft-fx .fx-set { padding-top: 36px; padding-bottom: 12px; }
 }
+
+/* hero industry picker (Dec 10): the blue square after "service businesses" is two stacked bars; hovering (or opening) the picker
+   swings them apart into the chevron. The tag always carries a faint underline, full strength on hover. */
+body[data-era="new"] .era-side p::after { display: none; } /* replaced by .era-dot (same box) */
+.era-dot { position: relative; display: inline-block; width: 5px; height: 5px; margin-left: 16px; vertical-align: middle; pointer-events: none; transition: opacity .9s ease; }
+.era-dot b { position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; background: var(--blue); transform: translate(-50%, -50%);
+  transition: width .35s cubic-bezier(.16, 1, .3, 1), height .35s cubic-bezier(.16, 1, .3, 1), transform .35s cubic-bezier(.16, 1, .3, 1), background-color .25s ease; }
+.era-tag:hover + .era-dot b, .era-tag.open + .era-dot b, .era-tag:focus-within + .era-dot b { width: 6.5px; height: 1.5px; background: var(--cream); }
+.era-tag:hover + .era-dot b:first-child, .era-tag.open + .era-dot b:first-child, .era-tag:focus-within + .era-dot b:first-child { transform: translate(-50%, -50%) translateX(-2.25px) rotate(45deg); }
+.era-tag:hover + .era-dot b:last-child, .era-tag.open + .era-dot b:last-child, .era-tag:focus-within + .era-dot b:last-child { transform: translate(-50%, -50%) translateX(2.25px) rotate(-45deg); }
+.era-tag-btn svg { display: none; }
+.era-tag-btn { border-bottom-color: color-mix(in srgb, var(--cream) 32%, transparent); transition: border-color .2s ease; }
+.era-tag-btn:hover, .era-tag.open .era-tag-btn, .era-tag-btn:focus-visible { border-bottom-color: var(--cream); }
+.era-side[data-seq="pre"] .era-dot { opacity: 0; }
+@media (max-width: 560px) { .era-dot { display: none; } }
+@media (prefers-reduced-motion: reduce) { .era-dot, .era-dot b { transition: none; } }
