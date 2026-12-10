@@ -119,6 +119,10 @@
     display: flex; align-items: center; font-size: 15px; font-weight: 600; background: #fff; }
   .p4 .saved { position: absolute; left: 106px; bottom: 32px; display: flex; align-items: center; gap: 5px; font-size: 14px; color: var(--navy); }
   .p4 .saved .ph { font-size: 15px; }
+  /* pressing Save turns the button itself blue with a check (no separate "Saved" note beside it) */
+  .p4 .save { overflow: hidden; }
+  .p4 .save-ok { position: absolute; inset: -1px; display: flex; align-items: center; justify-content: center; gap: 6px; background: var(--blue); color: #fff; }
+  .p4 .save-ok .ph { font-size: 15px; }
   .p4 .pv { position: absolute; left: 218px; right: 0; top: 40px; bottom: 0; padding: 18px 24px; background: var(--panel); }
   .p4 .mini { position: relative; margin-top: 10px; height: 292px; border: 1px solid var(--panel-line); background: #fff;
     --pri: color-mix(in srgb, var(--blue), var(--navy) calc(var(--k, 0) * 100%)); }
@@ -221,8 +225,7 @@
         <div class="lbl2" style="margin-top:24px">Logo</div>
         <div class="up" id="p4-up"><i data-icon="FileArrowUp"></i>Upload logo
           <div class="got" data-in="3.2"><div class="logo"><svg viewBox="0 0 20 20"><path d="M1.5 16.5 L7.5 6 L11 12 L13.2 9 L18.5 16.5 Z" fill="#fff"/></svg></div>summit-ridge.png</div></div>
-        <div class="save" id="p4-save">Save</div>
-        <div class="saved" data-in="5.0"><i data-icon="CheckCircle"></i>Saved</div>
+        <div class="save" id="p4-save">Save<span class="save-ok" data-in="5.0"><i data-icon="Check"></i>Saved</span></div>
       </div>
       <div class="pv">
         <div class="lbl2">Live preview</div>
