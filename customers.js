@@ -25,6 +25,8 @@
     "Shipley Energy": ["Multi-division", "Energy & Fuel", "York, PA"],
     "Lodi Garage Door": ["3 markets", "Garage Door", "Phoenix, AZ"],
     "Viking Pest Control": ["Multi-state", "Pest Control", "NJ, PA, DE & MD"],
+    "Milestone": ["Founded 2004", "HVAC, Plumbing & Electrical", "Dallas–Fort Worth, TX"],
+    "HL Bowman": ["Full-service", "HVAC & Plumbing", "Pennsylvania"],
   };
   const MENTIONS = [["Responder", /Responder|AI CSR|voice agent/i], ["Coach", /\bCoach\b/], ["Speed to Lead", /Speed to Lead/i], ["Outbound", /Outbound/i],
     ["Simple Scheduler", /Simple Scheduler|web schedul/i], ["Web Chat", /Web Chat|\bchat\b/i], ["Human in the Loop", /Human[- ]in[- ]the[- ]Loop/i], ["Direct Mail", /Direct Mail/i], ["Attract", /Avoca Attract/i]];
@@ -33,8 +35,11 @@
   const url = (c) => `customer.html?slug=${encodeURIComponent(c.slug)}`;
   // a headline number pulled from the story ("16.4x", "$100M+", "90%"…) for cards and stat callouts
   const STAT_RE = /(\$?\d[\d,.]*\s?(?:x|%|M\+?|K\+?|\+)|\$\d[\d,.]*)/i;
+  // bullets under a "## Before…" heading are the problem, not results: skip them (HL Bowman's "$350 cost per conversion")
   function impact(c) {
-    const lines = (c.body || "").split("\n").filter((l) => /^\s*-\s*[^"“]/.test(l) && STAT_RE.test(l));
+    let before = false;
+    const lines = (c.body || "").split("\n").filter((l) => { if (/^\s*##/.test(l)) before = /^\s*##\s*Before\b/i.test(l);
+      return !before && /^\s*-\s*[^"“]/.test(l) && STAT_RE.test(l); });
     return lines.map((l) => {
       const t = l.replace(/^\s*-\s*/, "").replace(/\*\*/g, "");
       const m = t.match(/(\d[\d,.]*\s?(?:x|%)|\$\d[\d,.]*\s?[MK]?\+?|\d[\d,]*\+)(?!.*(\d[\d,.]*\s?(?:x|%)))/i) || t.match(STAT_RE);
@@ -148,7 +153,8 @@
     // "Booking rate: 65 to 70% → 90%, thousands more booked" → label, before, after, note, with a before / after bar pair
     // when both sides are percentages. Anything else keeps the plain number + line.
     const delta = (s) => {
-      const m = s.text.match(/^([^:]{2,48}):\s*(.+?)\s*(?:→|->)\s*([~≈]?\d[\d,.]*\s?(?:%|x)?)\s*(?:[,;.]\s*(.*))?$/i);
+      // the after side may be a range ("~80% → 85-90%", Milestone)
+      const m = s.text.match(/^([^:]{2,48}):\s*(.+?)\s*(?:→|->)\s*([~≈]?\d[\d,.]*(?:\s?[-–]\s?\d[\d,.]*)?\s?(?:%|x)?)\s*(?:[,;.]\s*(.*))?$/i);
       if (!m) return `<div class="cs-stat"><b>${esc(s.big)}</b><span>${esc(s.text)}</span></div>`;
       const [, label, before, after, note] = m;
       const pc = (t) => { const n = t.match(/\d[\d.]*/g); return /%/.test(t) && n ? Math.min(100, +n[0]) : null; };
@@ -156,7 +162,7 @@
       const bars = a != null && b != null && /%/.test(after)
         ? `<div class="cs-bars" aria-hidden="true"><span><i style="--w:${a}%"></i><em>Before</em></span><span class="is-after"><i style="--w:${b}%"></i><em>With Avoca</em></span></div>` : "";
       return `<div class="cs-stat cs-delta"><span class="cs-sl">${esc(label)}</span>`
-        + `<div class="cs-sv"><b>${esc(after.replace(/^[~≈]/, ""))}</b><span class="cs-from">from ${esc(before.replace(/\s+to\s+/, "–"))}</span></div>`
+        + `<div class="cs-sv"><b${/\d\s?[-–]\s?\d/.test(after) ? ' class="cs-rng"' : ""}>${esc(after.replace(/^[~≈]/, "").replace(/\s?-\s?/, "–"))}</b><span class="cs-from">from ${esc(before.replace(/\s+to\s+/, "–"))}</span></div>`
         + bars + (note ? `<small>${esc(note.charAt(0).toUpperCase() + note.slice(1))}</small>` : "") + `</div>`;
     };
     document.getElementById("csStats").innerHTML = stats.map(delta).join("");
