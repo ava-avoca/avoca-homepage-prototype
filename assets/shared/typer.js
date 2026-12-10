@@ -36,7 +36,7 @@
       else if (r2 > .9) w += 1.1;                                              // the odd hesitation mid-word
       else if (r2 < .25 && i) w *= .35;                                        // quick rolls of 2-3 keys
       const prev = i ? chars[i - 1].textContent : '';
-      if (/[.,?!:;]/.test(prev)) w += 1.6; else if (prev === "-" && /\d/.test(c.textContent)) w += .9; // a beat between number groups                                     // a pause after punctuation
+      if (/[.,?!:;]/.test(prev)) w += 1.6; else if (prev === "-" && /\d/.test(c.textContent)) w += .9; // a pause after punctuation, a beat between number groups
       return w;
     });
     const total = wts.slice(1).reduce((a, b) => a + b, 0) || 1, dur = Math.max(.01, o.end - o.start);
