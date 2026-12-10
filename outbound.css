@@ -1122,5 +1122,6 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
 .pv-card:hover { border-color: color-mix(in srgb, #fff 55%, transparent); }
 .pv-card.is-on { border-color: color-mix(in srgb, #fff 70%, transparent); }
 
-/* Product FAQ: muted FAQ key + description in one H2 */
-.pr-page .sg-faq .pr-faq-k { opacity: .3; }
+/* Product FAQ: FAQ eyebrow, condensed description H2 below */
+.pr-page .sg-faq .pr-faq-k { font-weight: 600; }
+.pr-page .sg-faq .pr-faq-h { max-width: 14ch; letter-spacing: -.035em; line-height: 1.02; }

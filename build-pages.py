@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "254"
+V = "255"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -2599,7 +2599,7 @@ def _pr_page(P):
     stories = "".join(_ob_story(_pr_story(s), i) for i, s in enumerate(P["stories"]))
     faq = (f"""    <section class="sg-sec sg-faq" aria-labelledby="prFaq">
       <div class="cr-wrap">
-        <div class="sg-faq-head"><h2 class="sg-h2" id="prFaq"><span class="pr-faq-k">FAQ</span> {_e(P.get("faq_title") or f"Common questions about {P['seo_title']}")}</h2>{f'<p>{_e(P["faq_sub"])}</p>' if P.get("faq_sub") else ""}</div>
+        <div class="sg-faq-head"><p class="sg-eyebrow pr-faq-k">FAQ</p><h2 class="sg-h2 pr-faq-h" id="prFaq">{_e(P.get("faq_title") or f"Common questions about {P['seo_title']}")}</h2>{f'<p>{_e(P["faq_sub"])}</p>' if P.get("faq_sub") else ""}</div>
         <div class="sg-faq-list">{"".join(f'<details class="sg-faq-i"><summary><span>{_e(f["q"])}</span><i class="sg-ind" aria-hidden="true"></i></summary><p>{_e(f["a"])}</p></details>' for f in P["faq"])}</div>
       </div>
     </section>
