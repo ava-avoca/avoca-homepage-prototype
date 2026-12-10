@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "170"
+V = "171"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -1452,6 +1452,21 @@ def _sgflow(F):
 _SG_STRIP = [((-6, 3, 22, 26), (-18, 2, 58, 44), 1), ((19, 0, 16, 20), None, 0), ((38, 9, 26, 30), (46, 12, 62, 46), 1),
              ((67, 1, 15, 19), None, 0), ((85, 7, 22, 28), (54, 66, 52, 40), 1), ((8, 33, 18, 22), (4, 58, 44, 34), 0),
              ((69, 27, 14, 18), None, 1)]
+def _sgdeck(P):
+    # Carey's Commercial Deck (the enterprise pitch with the five-stage journey made for Jack's prospect), playable right on the page
+    # (Carey, Slack 2026-12-10). decks/enterprise/index.html is a public copy: no speaker notes, internal slides emptied.
+    D = P.get("deck")
+    if not D:
+        return ""
+    return f"""    <section class="sg-deck" aria-labelledby="sgDeck">
+      <div class="cr-wrap">
+        <div class="sg-deck-head"><h2 class="sg-h2" id="sgDeck">{_e(D["title"])}</h2><a class="sg-xlink" href="{D["src"]}" target="_blank" rel="noopener">{_e(D["full"])} {_ARR}</a></div>
+        <div class="sg-deck-frame"><iframe src="{D["src"]}" title="{_e(D["frame_title"])}" loading="lazy" allow="fullscreen" allowfullscreen></iframe></div>
+      </div>
+    </section>
+"""
+
+
 def _sgbtn(label, href, tone="navy"):
     return f'<a class="btn" data-variant="shift" data-tone="{tone}" href="{href}"><span class="btn-label">{_e(label)}</span></a>'
 _SG_QMARK = '<svg viewBox="0 0 448 512"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64L0 216zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-136z"/></svg>'
@@ -1597,7 +1612,7 @@ for P in _sg:
         <ul class="sg-bento" data-n="{min(len(H["logos"]), 8)}">{logos}</ul>
       </div>
     </section>
-{pil_html}{f"""    <section class="sg-flow" aria-labelledby="sgFlow">
+{_sgdeck(P)}{pil_html}{f"""    <section class="sg-flow" aria-labelledby="sgFlow">
       <ul class="sg-flow-dots" role="list" aria-label="Problems Avoca solves">{_sgflow(P["flow"])}</ul>
       <hr class="sg-flow-line"><p class="sg-flow-cap is-p" aria-hidden="true">Before</p><p class="sg-flow-cap is-s" aria-hidden="true">With Avoca</p>
       <div class="sg-flow-head"><h2 id="sgFlow">{_e(P["flow"]["title"])}</h2>{f'<p>{_e(P["flow"]["sub"])}</p>' if P["flow"].get("sub") else ""}</div>
@@ -1657,7 +1672,7 @@ for P in _sg:
   <script src="lottie-icons.js?v={{V}}"></script>
 {'  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>' + chr(10) if P["story"].get("video") else ""}  <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
-{('  <script src="stack.js?v=6"></script>\n  <script src="features.js?v=28"></script>\n' + _SG_FEAT_JS) if P.get("flow") else ""}
+{('  <script src="stack.js?v=6"></script>\n  <script src="features.js?v=29"></script>\n' + _SG_FEAT_JS) if P.get("flow") else ""}
   <script src="cta-form.js?v=2"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>

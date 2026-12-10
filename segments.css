@@ -602,3 +602,16 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
 /* the first day's label: an orange tag above the field, tied to the orange day-one square by a short line */
 .sg-roll-day1 { position: relative; display: block; width: max-content; margin: 0 0 34px -2px; padding: 6px 12px; background: var(--orange, #f35920); color: #fff; font: 600 .9375rem/1.2 var(--sans); white-space: nowrap; }
 .sg-roll-day1::after { content: ""; position: absolute; left: 4.5px; top: calc(100% + 6px); width: 2px; height: 20px; background: var(--orange, #f35920); }
+
+/* Enterprise page: the deck, playable in place (Carey, Dec 10) */
+.sg-deck { padding: 96px 0 24px; }
+.sg-deck-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+.sg-deck-head .sg-h2 { margin: 0; max-width: 24ch; }
+.sg-deck-head .sg-xlink { flex: none; padding-bottom: 6px; }
+.sg-deck-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #0d204f; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent); }
+.sg-deck-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+@media (max-width: 760px) {
+  .sg-deck { padding: 64px 0 8px; }
+  .sg-deck-head { flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+  .sg-deck-frame { border-radius: 10px; }
+}

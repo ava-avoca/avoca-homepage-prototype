@@ -106,6 +106,7 @@
   /* One customer through the whole journey (homepage + industry pages: their list carries data-journey).
    * Beside the product scene (desktop: a vertical track; tablet: a band under it), Alejandro (the caller in the call scene)
    * moves to the open step and his lifetime revenue counts up; only the total shows, no per-step amount (Carey, Dec 10).
+   * The track has no step line above it (Carey, Dec 10: "remove this"); phones keep it in each step's row.
    * On phones each step ends with his total so far. Illustrative numbers.
    * Five stops: search, reach out, call, the job itself (job texts), due again. */
   const JOURNEY = [
@@ -131,17 +132,15 @@
     });
     const band = document.createElement("div");
     band.className = "ft-ltv"; band.setAttribute("aria-hidden", "true");
-    band.innerHTML = `<div class="lt-row"><span class="lt-ev"></span><span class="lt-sum"><small>Lifetime revenue</small><b class="lt-n">$0</b></span></div>
+    band.innerHTML = `<div class="lt-row"><span class="lt-sum"><small>Lifetime revenue</small><b class="lt-n">$0</b></span></div>
       <div class="lt-track"><i class="lt-line"></i><i class="lt-fill"></i>${JOURNEY.map((x, j) => `<i class="lt-stop" style="--x:${pct(j)}"></i><span class="lt-lab" style="--x:${pct(j)}">${x.lab}</span>`).join("")}${face}</div>`;
     panel.appendChild(band); panel.classList.add("has-ltv");
-    const ev = band.querySelector(".lt-ev"), num = band.querySelector(".lt-n"), stops = [...band.querySelectorAll(".lt-stop")], labs = [...band.querySelectorAll(".lt-lab")];
-    let val = 0, raf = 0, swap = 0;
+    const num = band.querySelector(".lt-n"), stops = [...band.querySelectorAll(".lt-stop")], labs = [...band.querySelectorAll(".lt-lab")];
+    let val = 0, raf = 0;
     journey = (k) => {
       band.style.setProperty("--ltp", pct(k));
       stops.forEach((s, j) => s.classList.toggle("on", j <= k));
       labs.forEach((s, j) => s.classList.toggle("on", j === k));
-      clearTimeout(swap); ev.classList.add("swap");
-      swap = setTimeout(() => { ev.textContent = JOURNEY[k].ev; ev.classList.remove("swap"); }, REDUCED ? 0 : 220);
       cancelAnimationFrame(raf);
       const from = val, to = tot[k], t0 = performance.now(), D = REDUCED ? 0 : 1100;
       const tick = (now) => { const q = D ? Math.min(1, (now - t0) / D) : 1; val = Math.round(from + (to - from) * (1 - Math.pow(1 - q, 3))); num.textContent = money(val); if (q < 1) raf = requestAnimationFrame(tick); };

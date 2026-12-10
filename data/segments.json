@@ -737,6 +737,12 @@
         ],
         "logos_note": "Placeholder: logos from our customer library fill the slots for TurnPoint, Authority Brands, Milestone, GBI Pools, Rescue Air and My Plumber Plus until their files arrive."
       },
+      "deck": {
+        "title": "The whole customer journey, on one platform",
+        "src": "decks/enterprise/",
+        "full": "Open full screen",
+        "frame_title": "Avoca enterprise deck"
+      },
       "problem": {
         "title": "At your scale, the front office is the bottleneck",
         "items": [
