@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "146"
+V = "147"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -106,7 +106,7 @@ home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
     <section class="ch-trades bp" data-frame="on">
       <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
       <div class="cms-wrap ch-trades-in">
-        <div><h2 class="ch-h2">Built for every trade</h2><p>See how Avoca powers teams across the home services industry.</p></div>
+        <div><h2 class="ch-h2">Built for every trade</h2><p>See how Avoca powers teams across service industries.</p></div>
         <div class="ch-trade-list" id="chTrades"></div>
       </div>
     </section>
@@ -155,7 +155,7 @@ assert btail != tail, "blog: script swap did not apply"
 trades = f"""    <section class="ch-trades bp" data-frame="on">
       {FRAME}
       <div class="cms-wrap ch-trades-in">
-        <div><h2 class="ch-h2">Built for every trade</h2><p>See how Avoca powers teams across the home services industry.</p></div>
+        <div><h2 class="ch-h2">Built for every trade</h2><p>See how Avoca powers teams across service industries.</p></div>
         <div class="ch-trade-list" id="chTrades"></div>
       </div>
     </section>"""
