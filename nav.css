@@ -576,21 +576,25 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
 #np-solutions .np-sol-col { gap: 44px; }
 /* Convert Leads group: navy hover marker instead of blue */
 .np-sub:has(.np-link[href*="web-chat"]) .np-link::before { background: var(--navy); }
-/* Solutions pillar titles as solid colour tags (Call Centers = blue, Marketing = orange), not display type */
-#np-solutions .np-sol .np-sol-col .np-sol-h { align-self: flex-start; margin: 0; padding: 7px 11px; background: var(--c); color: #fff; border: 0; font: 600 13px/1 "Instrument Sans", sans-serif; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+/* Solutions pillar titles as semibold coloured text (Call Center = blue, Sales = navy, Marketing = orange) sitting just above their rule */
+#np-solutions .np-sol .np-sol-col .np-sol-h { align-self: flex-start; margin: 0; padding: 0; background: none; color: var(--c); border: 0; font: 600 13px/1 "Instrument Sans", sans-serif; letter-spacing: 0; text-transform: none; white-space: nowrap; }
 #np-solutions .np-sol-h::after { content: none; }
-#np-solutions .np-sol .np-sol-col:first-child .np-sol-h { background: var(--blue); }
-#np-solutions .np-sol .np-sol-col + .np-sol-col .np-sol-h { background: var(--orange, #f35920); }
+#np-solutions .np-sol .np-sol-col:first-child .np-sol-h { color: var(--blue); }
+#np-solutions .np-sol .np-sol-col + .np-sol-col .np-sol-h { color: var(--orange, #f35920); }
 /* keep the divider rule under the pillar tag, full column width */
-#np-solutions .np-sol .np-sol-col > .np-sub:first-of-type { margin-top: -30px; padding-top: 30px; border-top: 1px solid var(--rule); }
+#np-solutions .np-sol .np-sol-col > .np-sub:first-of-type { margin-top: -36px; padding-top: 30px; border-top: 2px solid var(--rule); }
 #np-solutions .np-sol .np-sol-col:first-child > .np-sub:first-of-type { border-top-color: var(--blue); }
 #np-solutions .np-sol .np-sol-col + .np-sol-col > .np-sub:first-of-type { border-top-color: var(--orange, #f35920); }
 /* Solutions in three pillars: Call Center (blue), Sales (navy), Marketing (orange), narrower so the spotlight keeps its spot */
 #np-solutions .np-sol .np-sol-col:first-child { width: 220px; }
 #np-solutions .np-sol .np-sol-col + .np-sol-col { width: 240px; }
 #np-solutions .np-sol .np-sol-col:last-child { width: 210px; }
-#np-solutions .np-sol .np-sol-col.np-sol-sales .np-sol-h { background: var(--navy); }
+#np-solutions .np-sol .np-sol-col.np-sol-sales .np-sol-h { color: var(--navy); }
 #np-solutions .np-sol .np-sol-col.np-sol-sales > .np-sub:first-of-type { border-top-color: var(--navy); }
 #np-solutions .np-sol .np-sol-col.np-sol-sales .np-link:not(.has-ico)::before { background: var(--navy); }
 /* nav eyebrows: Instrument Sans Medium in a solid muted navy (the 55% see-through ink made the 500 strokes read as Regular) */
 .np-eyebrow, .np-spot-label { font-weight: 500; color: #5b6478; -webkit-font-smoothing: antialiased; }
+/* pillar rules: softer, the colour at 35% */
+#np-solutions .np-sol .np-sol-col:first-child > .np-sub:first-of-type { border-top-color: color-mix(in srgb, var(--blue) 35%, transparent); }
+#np-solutions .np-sol .np-sol-col + .np-sol-col > .np-sub:first-of-type { border-top-color: color-mix(in srgb, var(--orange, #f35920) 35%, transparent); }
+#np-solutions .np-sol .np-sol-col.np-sol-sales > .np-sub:first-of-type { border-top-color: color-mix(in srgb, var(--navy) 35%, transparent); }

@@ -221,9 +221,17 @@ body { font-weight:500; }
 .hf { display:flex; align-items:center; gap:7px; font-size:16px; line-height:20px; padding:7px 13px 7px 10px; border-radius:999px; background:#fff; box-shadow: inset 0 0 0 1px #dde0e6; white-space:nowrap; }
 .hf i { font-size:16px; color:#0072ce; display:block; }
 #b3 { max-width:680px; } /* Jackie's line on one row */
-/* calls by hour: no value labels, small hour ticks, colour carries volume */
-.bar b { display:none; }
-.days span { font-size:13px; letter-spacing:.02em; }
+/* simplified pass (matches outbound): no caller row, no fact chips, one booked strip, 3 tiles + 5 bars */
+#txw { margin-top:0; }
+.hand { padding:20px 20px 18px; }
+.booked { margin-top:6px; }
+/* flat: the handoff and the booked result sit on the card on hairline rules, not in boxes of their own */
+.hand { background:none; box-shadow:none; border-radius:0; border-top:1px solid #dde0e6; border-bottom:1px solid #dde0e6; padding:20px 0 18px; }
+.booked { background:none; box-shadow:none; border-radius:0; border-top:1px solid #dde0e6; margin-top:12px; }
+.bkh { padding:16px 0 0; }
+.bk1 span { font-weight:500; color:var(--mute); }
+.bar { width:86px; } .days span { width:86px; font-size:15px; }
+.bar:nth-child(1) i { background:#7fbcf0; } .bar:nth-child(2) i { background:#3f97df; } .bar:nth-child(3) i { background:#0072ce; } .bar:nth-child(4) i { background:#0b4a9e; } .bar:nth-child(5) i { background:#0d204f; }
 </style></head>
 <body>
 <div id="stage">
@@ -244,13 +252,6 @@ body { font-weight:500; }
     </div>
     <!-- live call -->
     <div class="layer" id="L1">
-      <div class="caller" id="caller"><div class="av"><img src="p-maria.jpg" alt=""></div>
-        <div style="margin-left:14px"><div class="cname">Maria Lopez</div></div>
-        <div class="wave" id="wave"></div><div class="timer" id="timer">0:00</div></div>
-      <div class="recog" id="recog">
-        <div class="rico"><i class="ph-bold ph-user-check" style="font-size:18px;color:#0d204f;display:block"></i></div>
-        <div class="rfacts"><span class="rf">Gold member</span><span class="sep rf">·</span><span class="rf">Trane furnace</span><span class="sep rf">·</span><span class="rf">Under warranty</span></div>
-      </div>
       <div id="txw"><div class="tx" id="txi">
         <div class="msg agent" id="m1"><div class="mark"><img src="avoca-mark-white.svg"></div><div><div class="b" id="b1"></div></div></div>
         <div class="msg me" id="m2"><div><div class="b" id="b2"></div></div></div>
@@ -260,45 +261,29 @@ body { font-weight:500; }
             <div class="hnode" id="hnA"><div class="hav ai"><img src="avoca-mark-white.svg" alt=""></div><div class="hl">Avoca AI</div></div>
             <div class="htrack"><div class="hline"><i id="hfill"></i></div>
               <div class="hdoc" id="hdoc"><i class="ph-bold ph-file-text"></i>Call summary</div>
-              <div class="hstat"><span id="hs1">Warm transfer</span><span id="hs2">Jackie joined the call</span></div></div>
+              <div class="hstat"><span id="hs2">Jackie joined the call</span></div></div>
             <div class="hnode" id="hnB"><div class="hav hm"><img src="p-jackie-face.jpg" alt=""><i class="hring" id="hring"></i><span class="hok" id="hok"><i class="ph-bold ph-check"></i></span></div><div class="hl">Jackie, Avoca CSR</div></div>
           </div>
-          <div class="hfacts"><span class="hf"><i class="ph-bold ph-wrench"></i>Furnace under warranty</span><span class="hf"><i class="ph-bold ph-user"></i>Asked for a person</span><span class="hf"><i class="ph-bold ph-check-circle"></i>In ServiceTitan</span></div>
         </div>
-        <div class="msg agent" id="m3"><div class="mark hm"><img src="p-jackie-face.jpg" alt=""></div><div><div class="who" id="who3">Jackie, Avoca CSR</div><div class="b" id="b3"></div></div></div>
+        <div class="msg agent" id="m3"><div class="mark hm"><img src="p-jackie-face.jpg" alt=""></div><div><div class="b" id="b3"></div></div></div>
         <div class="msg me" id="m4"><div><div class="b" id="b4"></div></div></div>
+        <div class="booked" id="booked">
+          <div class="bkh"><div class="gchk"><i id="chkp" class="ph-bold ph-check" style="font-size:17px;color:#fff;display:block"></i></div>
+            <div class="bk1">Job booked <span>· Tomorrow 7–9 AM</span></div></div>
+        </div>
       </div></div>
-      <div class="booked" id="booked">
-        <div class="bkh"><div class="gchk"><i id="chkp" class="ph-bold ph-check" style="font-size:17px;color:#fff;display:block"></i></div>
-          <div class="bk1">Job booked</div>
-          <div class="bk2" id="synced"><i class="ph-bold ph-check" style="font-size:16px;color:#0072ce;display:block"></i>Added to ServiceTitan</div></div>
-        <div class="brow r"><div class="k">Job</div><div class="v">Warranty repair</div></div>
-        <div class="brow r"><div class="k">When</div><div class="v">Tomorrow, 7–9 AM</div></div>
-        <div class="brow r"><div class="k">Booked by</div><div class="v">Jackie, Avoca CSR</div></div>
-      </div>
-      <div class="sent" id="sent"><div class="sico"><i class="ph-bold ph-chat-centered-text" style="font-size:17px;color:#0d204f;display:block"></i></div>Confirmation texted
-        <div class="ok"><i class="ph-bold ph-check" style="font-size:19px;color:#0072ce;display:block"></i></div></div>
     </div>
     <!-- overnight summary -->
     <div class="layer" id="L2">
-      <div class="rhead"><div class="rtitle">Today</div></div>
+      <div class="rhead"><div class="rtitle">This week</div></div>
       <div class="tiles">
         <div class="tile"><div class="tl">Calls</div><div class="tv" id="s1">0</div></div>
         <div class="tile"><div class="tl">Booked by AI</div><div class="tv" id="s2" style="color:var(--blue)">0</div></div>
-        <div class="tile"><div class="tl">Sent to a CSR</div><div class="tv" id="s3">0</div></div>
-        <div class="tile"><div class="tl">Booked by CSR</div><div class="tv" id="s4" style="color:var(--blue)">0</div></div>
+        <div class="tile"><div class="tl">Booked by CSR</div><div class="tv" id="s3" style="color:var(--blue)">0</div></div>
       </div>
-      <div class="dgrid">
-        <div class="chart"><div class="chd">Calls by hour</div>
-          <div class="bars" id="bars"></div>
-          <div class="days" id="hours"></div></div>
-        <div class="jobs"><div class="chd">Booked jobs</div>
-          <div class="job"><div class="jic"><i class="ph-bold ph-fire"></i></div><div><div class="jn">Maria Lopez</div><div class="js">Warranty repair</div></div><div class="jt">7 AM</div></div>
-          <div class="job"><div class="jic"><i class="ph-bold ph-thermometer-cold"></i></div><div><div class="jn">Dev Patel</div><div class="js">No heat</div></div><div class="jt">8 AM</div></div>
-          <div class="job"><div class="jic"><i class="ph-bold ph-drop"></i></div><div><div class="jn">Ana Ruiz</div><div class="js">Water heater</div></div><div class="jt">9 AM</div></div>
-          <div class="job"><div class="jic"><i class="ph-bold ph-wrench"></i></div><div><div class="jn">Tom Reyes</div><div class="js">Tune-up</div></div><div class="jt">10 AM</div></div>
-        </div>
-      </div>
+      <div class="chart"><div class="chd">Booked by day</div>
+        <div class="bars" id="bars"></div>
+        <div class="days" id="hours"></div></div>
     </div>
   </div></div>
   <div id="grain"></div>
@@ -306,7 +291,8 @@ body { font-weight:500; }
 <script>
 const Q = new URLSearchParams(location.search);
 const ISL0 = Q.get('island') === '1', START = ISL0 ? 0 : 2.3;
-const W = +(Q.get('w') || 1312), H = +(Q.get('h') || 1080), T = 28.3 - (Q.get('island') === '1' ? 0 : 2.3), S = +(Q.get('s') || 1.3);
+const CUT = ISL0 ? 0 : 2.95, CUTAT = 2.6; // non-island: skip the removed caller-row beat
+const W = +(Q.get('w') || 1312), H = +(Q.get('h') || 1080), T = 28.3 - (Q.get('island') === '1' ? 0 : 2.3) - CUT, S = +(Q.get('s') || 1.3);
 const $ = id => document.getElementById(id);
 const NOBG = Q.get('bg') === '0'; // on the site: transparent, the page's own sky shows through
 if (NOBG) { document.documentElement.style.background = document.body.style.background = 'transparent'; }
@@ -362,29 +348,21 @@ const B2b = "Of course. Bringing in Jackie from our team now.";
 const B3 = "Hi Maria, it's Jackie. Marcus can be there at 7 AM, no charge.";
 const B4 = "Perfect, thank you.";
 $('b1').textContent = B1; $('b2').textContent = B2; $('b2b').textContent = B2b; $('b3').textContent = B3; $('b4').textContent = B4;
-const wave = $('wave'); const wb = []; for (let i = 0; i < 5; i++) { const e = document.createElement('i'); wave.appendChild(e); wb.push(e); }
-const HOURS = ['8A', '9A', '10A', '11A', '12P', '1P', '2P', '3P', '4P', '5P', '6P'], CALLS = [3, 5, 6, 4, 3, 2, 4, 3, 2, 3, 2], BMAX = 8;
-const bars = $('bars'); const bb = CALLS.map(v => { const d = document.createElement('div'); d.className = 'bar'; d.innerHTML = `<b>${v}</b><i></i>`; d.querySelector('i').style.background = v >= 4 ? '#0d204f' : '#7fbcf0'; bars.appendChild(d); return d; });
+const HOURS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], CALLS = [24, 27, 29, 21, 25], BMAX = 32;
+const bars = $('bars'); const bb = CALLS.map(v => { const d = document.createElement('div'); d.className = 'bar'; d.innerHTML = `<b>${v}</b><i></i>`; bars.appendChild(d); return d; });
 HOURS.forEach(h => { const s = document.createElement('span'); s.textContent = h; $('hours').appendChild(s); });
-const rf = [...document.querySelectorAll('#recog .rf')];
-const brows = [...document.querySelectorAll('#booked .r')];
-const jobs = [...document.querySelectorAll('#L2 .job')];
-const hfs = [...document.querySelectorAll('#hand .hf')];
 
 // ---------- container size keys ----------
 let SZ = [], SC = [], TXH = 0;
 function buildSZ() {
   const L1 = $('L1'); L1.style.display = 'block'; L1.style.width = '818px'; L1.style.height = 'auto'; L1.style.opacity = 0;
   const bot = el => el.offsetTop + el.offsetHeight; const txw = $('txw');
-  txw.style.height = 'auto'; txw.style.marginTop = '18px';
+  txw.style.height = 'auto';
   const P = 30 + 22;
-  const hb = bot($('caller')) + P, hr = bot($('recog')) + P, h1 = bot($('m1')) + P, h2 = bot($('m2')) + P, h2b = bot($('m2b')) + P, hH = bot($('hand')) + P, h3 = bot($('m3')) + P, h4 = bot($('m4')) + P;
-  TXH = txw.offsetHeight;
-  txw.style.height = '0px'; txw.style.marginTop = '0px';           // transcript collapsed: booked panel sits right under the recognition row
-  const hB1 = bot($('booked')) + P, hB2 = bot($('sent')) + P;
-  txw.style.height = 'auto'; txw.style.marginTop = '18px';
+  const h1 = bot($('m1')) + P, hb = h1, hr = h1, h2 = bot($('m2')) + P, h2b = bot($('m2b')) + P, hH = bot($('hand')) + P, h3 = bot($('m3')) + P, h4 = bot($('m4')) + P;
+  TXH = txw.offsetHeight; const hB1 = hH, hB2 = hH, hBk = bot($('booked')) + P;
   const L2 = $('L2'); L2.style.display = 'block'; L2.style.width = LS.L2[0] + 'px'; L2.style.height = 'auto'; L2.style.opacity = 0;
-  const r3 = bot(document.querySelector('#L2 .dgrid')) + 30; LS.L2[1] = r3; const g3 = r3 + 22;
+  const r3 = bot(document.querySelector('#L2 .chart')) + 30; LS.L2[1] = r3; const g3 = r3 + 22;
   window.__h = [hb, hr, h1, h2, h2b, hH, h3, h4, hB1, hB2, g3];
   /* consolidated: the card grows only as content lands; booked panel builds as the transcript collapses; summary arrives .5s sooner */
   SZ = [[0, 126, 37, spring], [0.9, 460, 88, io], [1.95, 460, 88, spring], [2.6, 840, hb, spring], [3.75, 840, hb, spring], [4.3, 840, hr, spring], [5.45, 840, hr, spring],
@@ -393,11 +371,11 @@ function buildSZ() {
     [20.7, 840, hB2, spring], [21.5, DW, g3, spring], [26.7, DW, g3, spring], [27.35, 460, 88, spring], [27.85, 460, 88, spring], [28.3, 126, 37, spring]];
   if (!ISL0) SZ = [[0, 840, hb, io], ...SZ.filter(e => e[0] >= 3.75 && e[0] <= 26.7), [27.35, 840, hb, spring], [28.3, 840, hb, spring]];
   // Jackie's lines: the card holds the handoff's height and the transcript scrolls up under the recognition row
-  SC = [[0, 0, spring], [13.5, 0, spring], [14.05, h3 - hH, spring], [16.05, h3 - hH, spring], [16.6, h4 - hH, spring], [99, h4 - hH, spring]];
+  SC = [[0, 0, spring], [13.5, 0, spring], [14.05, h3 - hH, spring], [16.05, h3 - hH, spring], [16.6, h4 - hH, spring], [17.3, h4 - hH, spring], [17.85, hBk - hH, spring], [99, hBk - hH, spring]];
 }
 function scr(t) { for (let i = 0; i < SC.length - 1; i++) { const [a, v0, e] = SC[i], [b, v1] = SC[i + 1]; if (t <= b) return lerp(v0, v1, e(seg(t, a, b))); } return 0; }
 function size(t) { for (let i = 0; i < SZ.length - 1; i++) { const [a, w0, h0, e] = SZ[i], [b, w1, h1] = SZ[i + 1]; if (t <= b) { const p = e(seg(t, a, b)); return [lerp(w0, w1, p), lerp(h0, h1, p)]; } } return [126, 37]; }
-const DW = 1000; // fits the 1312 frame at S 1.3 // overnight summary opens up to a wider dashboard
+const DW = 864; // results card, as outbound
 const LS = { L0: [460, 88], L1: [818, null], L2: [DW - 22, 538] };
 // visibility: [inStart, inEnd, outStart, outEnd] (one or two windows)
 /* hand-offs overlap: the next layer starts as the last one leaves, never an empty card between */
@@ -413,12 +391,12 @@ const soft = bez(.22, 1, .36, 1);
 function pop(el, t, a, d = .6) { const p = soft(seg(t, a, a + d)); el.style.opacity = io(seg(t, a, a + d * .6)); el.style.transform = `translateY(${(1 - p) * 14}px) scale(${.96 + .04 * p})`; el.style.filter = 'none'; }
 // slot-machine digits, as in outbound's results: each digit is a 0-9 reel that rolls up
 const reelEase = bez(.22, 1, .36, 1), REEL = '0123456789'.repeat(2).split('').map(c => `<span>${c}</span>`).join('');
-const REELS = [['s1', 37], ['s2', 21], ['s3', 6], ['s4', 4]].map(([id, v]) => { const el = $(id), txt = typeof v === 'string' ? v : v.toLocaleString('en-US'); let k = 0; const cols = [];
+const REELS = [['s1', 186], ['s2', 104], ['s3', 22]].map(([id, v]) => { const el = $(id), txt = typeof v === 'string' ? v : v.toLocaleString('en-US'); let k = 0; const cols = [];
   el.setAttribute('aria-label', txt); el.innerHTML = `<span class="odo">${[...txt].map(c => /\d/.test(c) ? '<span class="od"><span class="od-s">' + REEL + '</span></span>' : '<span class="od-c">' + c + '</span>').join('')}</span>`;
   el.querySelectorAll('.od-s').forEach((s, i) => { const d = +txt.replace(/\D/g, '')[i], to = d + 10; cols.push([s, to - (2 + ((k++ * 3 + d) % 4)), to]); }); return cols; });
 
 window.render = function (t) {
-  t = ((t % T) + T) % T + START;
+  t = ((t % T) + T) % T + START; if (t > CUTAT) t += CUT;
   drawBg(t);
   const gi = Math.floor(t * 12) % 4; const gr = $('grain'); gr.style.backgroundImage = `url(${grains[gi]})`;
   // container
@@ -458,9 +436,6 @@ window.render = function (t) {
   l1.style.opacity = 1; l1.style.transform = 'none'; l1.style.filter = 'none';
   l2.style.opacity = 0; // no 'Answered' pill state: the island morphs straight into the call card
   // --- L1 live call
-  const secs = Math.max(0, Math.floor(t - 1.95)); /* real-time call clock (was 2.5x) */ $('timer').textContent = `0:${String(Math.min(secs, 59)).padStart(2, '0')}`;
-  appear($('recog'), t, 3.85, .4, 10);
-  rf.forEach((r, i) => appearTo(r, t, 3.95 + i * .1, 4.8, 6));
   pop($('m1'), t, 5.55);
   pop($('m2'), t, 7.95);
   pop($('m2b'), t, 9.3);
@@ -468,31 +443,20 @@ window.render = function (t) {
   appear($('hand'), t, 10.55, .4, 14);
   { const k = io(seg(t, 11.3, 12.9)); $('hfill').style.width = (k * 100) + '%'; const d = $('hdoc'); d.style.left = `calc(${k * 100}% + ${(1 - 2 * k) * 74}px)`;
     d.style.opacity = io(seg(t, 11.0, 11.3)) * (1 - io(seg(t, 12.9, 13.2))); }
-  hfs.forEach((f, i) => appear(f, t, 11.45 + i * .45, .3, 8));
   { const j = o3(seg(t, 12.95, 13.3)); $('hok').style.opacity = j; $('hok').style.transform = `scale(${.4 + .6 * j})`;
     $('hring').style.opacity = j; $('hnA').style.opacity = 1 - .55 * j;
-    $('hs1').style.opacity = 1 - io(seg(t, 12.9, 13.15)); const s2 = io(seg(t, 13.05, 13.35)); $('hs2').style.opacity = s2; $('hs2').style.transform = `translateY(${(1 - s2) * 6}px)`; }
+    const s2 = io(seg(t, 13.05, 13.35)); $('hs2').style.opacity = s2; $('hs2').style.transform = `translateY(${(1 - s2) * 6}px)`; }
   pop($('m3'), t, 13.6);
   pop($('m4'), t, 16.2);
-  // transcript scrolls under the recognition row (soft top edge), then fades and collapses in lock-step with the container, making room for the booked panel
-  const cp = spring(seg(t, 17.3, 18.1)), tf = o3(seg(t, 17.3, 17.75)); const txw = $('txw'), txi = $('txi'); const sc = scr(t);
+  // transcript scrolls up under a soft top edge as Jackie's lines and the booked strip land
+  const txw = $('txw'), txi = $('txi'); const sc = scr(t);
   txi.style.transform = `translateY(${-sc}px)`;
   const fm = sc > 1 ? `linear-gradient(transparent 0, #000 ${Math.min(36, sc)}px)` : 'none'; txw.style.webkitMaskImage = txw.style.maskImage = fm;
-  txw.style.height = cp <= 0 ? 'auto' : ((TXH - sc) * (1 - cp)) + 'px'; txw.style.marginTop = (18 * (1 - cp)) + 'px';
-  txi.style.opacity = 1 - tf; txi.style.filter = 'none';
-  appear($('booked'), t, 17.4, .45, 18);
-  { const k = o3(seg(t, 17.55, 17.9)); $('chkp').style.opacity = k; $('chkp').style.transform = `scale(${.4 + .6 * k})`; }
-  const sy = o3(seg(t, 17.9, 18.25)); $('synced').style.opacity = sy; $('synced').style.transform = `translateX(${(1 - sy) * 8}px)`;
-  brows.forEach((r, i) => appearTo(r, t, 17.6 + i * .1, 18.25, 6));
-  appear($('sent'), t, 18.75, .4, 12);
-  const agentTalk = Math.max(io(seg(t, 5.55, 5.95)) * (1 - io(seg(t, 7.4, 7.8))), io(seg(t, 9.3, 9.7)) * (1 - io(seg(t, 10.2, 10.6))), io(seg(t, 13.6, 14.0)) * (1 - io(seg(t, 15.65, 16.05))));
-  const custTalk = Math.max(io(seg(t, 7.9, 8.3)) * (1 - io(seg(t, 8.8, 9.2))), io(seg(t, 16.15, 16.5)) * (1 - io(seg(t, 16.5, 16.85))));
-  wb.forEach((e, i) => { const n = .5 + .5 * Math.sin(i * 1.35 + t * 2.2), amp = Math.max(agentTalk, custTalk);   // 5 bars, slow sine, eased in and out
-    e.style.height = (5 + amp * 30 * n) + 'px'; e.style.background = agentTalk > custTalk && amp > .05 ? '#0072ce' : (amp > .05 ? '#7a849e' : '#dde0e6'); });
+  pop($('booked'), t, 17.35, .7);
+  { const k = o3(seg(t, 17.5, 17.85)); $('chkp').style.opacity = k; $('chkp').style.transform = `scale(${.4 + .6 * k})`; }
   // --- L2 overnight summary
   REELS.forEach((cols, k) => { const p = reelEase(seg(t, 21.0 + k * .12, 22.7)); cols.forEach(([el, a, b]) => { el.style.transform = `translateY(${-(a + (b - a) * p) * 1.2}em)`; }); });
-  bb.forEach((d, i) => { const p = o5(seg(t, 20.9 + i * .08, 22.6)); d.querySelector('i').style.height = (CALLS[i] / BMAX * 176 * p) + 'px'; const lp = o3(seg(t, 21.6 + i * .08, 22.8)); const b = d.querySelector('b'); b.style.opacity = lp; b.style.transform = `translateY(${(1 - lp) * 5}px)`; });
-  jobs.forEach((r, i) => appearTo(r, t, 21.05 + i * .12, 22.0, 8));
+  bb.forEach((d, i) => { const p = o5(seg(t, 21.1 + i * .1, 22.6)); d.querySelector('i').style.height = (CALLS[i] / BMAX * 140 * p) + 'px'; const lp = o3(seg(t, 21.6 + i * .08, 22.8)); const b = d.querySelector('b'); b.style.opacity = lp; b.style.transform = `translateY(${(1 - lp) * 5}px)`; });
   // no cursor in this animation: the AI acts on its own
 };
 document.fonts.ready.then(() => { buildSZ(); window.render(13.5); window.render(+(Q.get('t') || 0)); window.__ready = true; });

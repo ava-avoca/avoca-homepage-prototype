@@ -179,6 +179,15 @@
         ],
         "createdAt": "2026-12-10T23:20:00.000Z",
         "reason": "the Google results mock (.gb-serp) deliberately uses Google's own type so it reads as a real Google SERP; not a brand font choice"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "assets/demo/coach/index.html"
+        ],
+        "createdAt": "2026-12-10T20:58:20.358Z",
+        "reason": "Avoca brand ground: cream is the site's --cream token (tokens.css), shared by every demo module"
       }
     ]
   }

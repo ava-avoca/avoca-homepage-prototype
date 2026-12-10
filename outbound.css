@@ -749,6 +749,26 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
 
 /* Product pages with a placeholder film (direct mail): headline on parchment, full-width 2:1 video slot underneath */
 .ob-film-vid .ob-film-frame { aspect-ratio: 2 / 1; }
+/* ---------- Hero frame: the homepage's blueprint rails run down the hero and film; text sits on the same edges as the content below ---------- */
+.ob-bp { border-bottom: 0; }
+.ob-bp .ob-hero { padding-left: calc((100% - min(1350px, var(--fw) - 138px)) / 2); padding-right: calc((100% - min(1350px, var(--fw) - 138px)) / 2); }
+/* Frame: a rule under the nav bar, the two rails hang from it, and a rule between the headline and the film crosses them.
+   The dots sit on that second crossing, and the lines stop short of them (--gap each side of a dot's centre), so the dots sit on the plain sky with no fill behind them. */
+.ob-bp { --gap: 12px; --nav-h: 72px; --cross: 400px; --rl: calc(50% - var(--fw) / 2); --rr: calc(50% + var(--fw) / 2); }
+.ob-bp .bp-frame { top: var(--nav-h); z-index: 2; border: 0; }
+.ob-bp .bp-frame::before { content: ""; position: absolute; inset: 0; border-left: 1px solid rgba(255, 255, 255, .45); border-right: 1px solid rgba(255, 255, 255, .45);
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(var(--cross) - var(--gap)), transparent calc(var(--cross) - var(--gap)) calc(var(--cross) + var(--gap)), #000 calc(var(--cross) + var(--gap)) calc(100% - var(--gap)), transparent calc(100% - var(--gap)));
+          mask-image: linear-gradient(180deg, #000 calc(var(--cross) - var(--gap)), transparent calc(var(--cross) - var(--gap)) calc(var(--cross) + var(--gap)), #000 calc(var(--cross) + var(--gap)) calc(100% - var(--gap)), transparent calc(100% - var(--gap))); }
+.ob-bp .bp-frame i { width: 7px; height: 7px; background: rgba(255, 255, 255, .9); box-shadow: none; } /* just the dot: the shared 22px cream tile is not used here */
+.ob-bp .bp-frame i::after { display: none; }
+.ob-bp .bp-frame .tl { left: -3px; top: calc(var(--cross) - 3px); } .ob-bp .bp-frame .tr { right: -3px; top: calc(var(--cross) - 3px); }
+.ob-bp .bp-frame .bl { left: -3px; bottom: -3px; } .ob-bp .bp-frame .br { right: -3px; bottom: -3px; }
+.ob-bp .ob-film::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(255, 255, 255, .45); pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--rl) - var(--gap)), transparent calc(var(--rl) - var(--gap)) calc(var(--rl) + var(--gap)), #000 calc(var(--rl) + var(--gap)) calc(var(--rr) - var(--gap)), transparent calc(var(--rr) - var(--gap)) calc(var(--rr) + var(--gap)), #000 calc(var(--rr) + var(--gap)));
+          mask-image: linear-gradient(90deg, #000 calc(var(--rl) - var(--gap)), transparent calc(var(--rl) - var(--gap)) calc(var(--rl) + var(--gap)), #000 calc(var(--rl) + var(--gap)) calc(var(--rr) - var(--gap)), transparent calc(var(--rr) - var(--gap)) calc(var(--rr) + var(--gap)), #000 calc(var(--rr) + var(--gap))); }
+/* the line under the nav is the bar's own bottom border, white while the bar is transparent: unbroken */
+body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(255, 255, 255, .45); }
+          mask-image: linear-gradient(90deg, #000 calc(var(--nl) - 12px), transparent calc(var(--nl) - 12px) calc(var(--nl) + 12px), #000 calc(var(--nl) + 12px) calc(var(--nr) - 12px), transparent calc(var(--nr) - 12px) calc(var(--nr) + 12px), #000 calc(var(--nr) + 12px)); }
 
 /* ---------- AI CSR hero: three V3 voices, just click to listen (pr-voices.js) ---------- */
 .pv-frame { aspect-ratio: auto; display: grid; }
@@ -1127,7 +1147,6 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
 
 /* Product FAQ: FAQ eyebrow, condensed description H2 below */
 .pr-page .sg-faq .pr-faq-k { font-weight: 600; }
-.pr-page .sg-faq .pr-faq-h { max-width: 14ch; letter-spacing: -.035em; line-height: 1.02; }
 
 /* film quote: a small version of the PE page's story card (quote + "Read the story" tag on its top edge), bottom-right on the header video */
 .ob-film { position: relative; }
@@ -1136,3 +1155,17 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
 .ob-film-quote .sg-qmark { top: 4px; }
 .ob-film-quote figcaption { font-size: .8125rem; }
 @media (max-width: 767px) { .ob-film-vid .ob-film-frame { aspect-ratio: auto; height: 420px; } .ob-film .ob-film-quote { left: var(--pad); right: calc(var(--pad) + 6px); width: auto; } }
+.pr-page .sg-faq .pr-faq-h { max-width: 18ch; font-size: clamp(1.75rem, 2.5vw, 2.5rem); letter-spacing: -.025em; line-height: 1.12; }
+/* on load the lines draw themselves together (same duration, linear): rails run down from the nav rule while the crossing rule opens from the centre; each dot lands the moment its two lines meet */
+@keyframes ob-rail { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes ob-rule { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0); } }
+@keyframes ob-dot { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: none; } }
+.ob-bp { --draw: .7s; --draw-at: .1s; --dot-at: calc(var(--draw-at) + var(--draw)); }
+.ob-bp .bp-frame::before { animation: ob-rail var(--draw) linear var(--draw-at) both; }
+.ob-bp .ob-film::before { animation: ob-rule var(--draw) linear var(--draw-at) both; }
+.ob-bp .bp-frame i { animation: ob-dot .4s cubic-bezier(.22, 1, .36, 1) var(--dot-at) both; }
+.ob-bp .bp-frame .tl, .ob-bp .bp-frame .tr { animation-delay: var(--cross-at, var(--dot-at)); } /* the dot lands when the rail and the rule actually meet (outbound.js) */
+@media (prefers-reduced-motion: reduce) { .ob-bp .bp-frame::before, .ob-bp .ob-film::before, .ob-bp .bp-frame i { animation: none; } }
+.ob-bp .bp-frame .bl, .ob-bp .bp-frame .br { display: none; } /* no dots at the foot of the rails */
+/* product film: less sky above and below the card (3:1 instead of 5:2; outbound.js lets the card fill more of the height so it keeps its size) */
+@media (min-width: 1024px) { .ob-page:not(.pr-page) .ob-bp .ob-film-frame { aspect-ratio: 3 / 1; } } /* Outbound only; product pages keep their frame */

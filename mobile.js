@@ -13,7 +13,7 @@ const M_ICONS = Object.assign({"Speed to Lead": "<svg viewBox=\"0 0 256 256\" fi
     let html = "";
     panel.querySelectorAll(".np-col, .np-sub").forEach((col) => {
       if (col.querySelector(".np-sub")) return;
-      const eb = col.querySelector(".np-eyebrow"), ls = [...col.querySelectorAll(".np-link")];
+      const eb = col.querySelector(".np-eyebrow") || (col.closest(".np-sol-col") && col.closest(".np-sol-col").querySelector(".np-sol-h")), ls = [...col.querySelectorAll(".np-link")];
       if (!ls.length) return;
       html += `<div class="m-group">${eb ? `<p class="m-eb">${eb.textContent.trim()}</p>` : ""}${ls.map((a) => { const t = a.textContent.trim(), img = a.querySelector(".np-ico");
         const icon = M_ICONS[t] ? `<i class="m-ic">${M_ICONS[t]}</i>` : img ? `<i class="m-ic"><span class="m-mask" style="-webkit-mask-image:url(${img.getAttribute("src")});mask-image:url(${img.getAttribute("src")})"></span></i>` : "";

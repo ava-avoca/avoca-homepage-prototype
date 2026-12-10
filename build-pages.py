@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "255"
+V = "260"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -1425,7 +1425,7 @@ def _sgfeat(P):
     return (re.sub(r'<li class="ft-item".*?</li>', item, feat, flags=re.S).replace('<section class="feat bp"', '<section class="feat bp sg-feat3"', 1)
             .replace('<div class="ft-panel">', '<div class="ft-panel">' + skel, 1))
 
-_sgview_vid = """        <video class="sg-view-video" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback inert poster="assets/segments/every-brand-review.jpg"><source src="assets/segments/every-brand-review.mp4" type="video/mp4"></video>
+_sgview_vid = """        <img class="sg-view-video" src="assets/segments/every-brand-review.jpg" alt="" width="2560" height="1920" loading="lazy" decoding="async">
 """  # our every-brand review film (Esteban, Dec 10; 2560px H.264 cut from the 4K master), replacing the Linear placeholder
 def _sgview(P):
     # "One view": a tilted product plane (all brands in one dashboard) over the navy ground, headline bottom-left (Linear Reviews hero as reference)
@@ -2014,6 +2014,7 @@ _ob_roi = f"""    <section class="ob-roi" aria-labelledby="obRoi">
 """
 outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" + _obtop + f"""
   <main class="cr-page sg-page ob-page">
+    <div class="bp ob-bp"><div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
     <section class="ob-hero" aria-labelledby="obTitle">
       <div class="ob-hero-in">
         <div class="ob-hero-main"><p class="sg-eyebrow ob-eyebrow">{_e(_obH["eyebrow"])}</p>
@@ -2024,6 +2025,7 @@ outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" 
     <section class="ob-film" aria-label="{_e(_ob["film"]["label"])}">
       <div class="ob-film-frame" role="img" aria-label="{_e(_ob["film"]["label"])}{"" if _ob["film"].get("anim") else " to come"}">{f'<video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"].get("poster", _ob["film"]["bg"])}" autoplay muted loop playsinline aria-hidden="true"></video>' if _ob["film"].get("video") else f'<img class="ob-film-bg" src="{_ob["film"]["bg"]}" alt="" loading="eager" decoding="async">'}{f'<iframe class="ob-film-anim" data-src="{_ob["film"]["anim"]}" title="Avoca outbound campaign animation" aria-hidden="true" tabindex="-1"></iframe>' if _ob["film"].get("anim") else ""}</div>
     </section>
+    </div>
     <section class="cr-backers sg-logos ob-logos" aria-labelledby="obLogos">
       <div class="cr-backers-in">
         <h2 id="obLogos" class="sg-sr">Who runs on Avoca</h2>
@@ -2618,6 +2620,7 @@ def _pr_page(P):
     if P.get("faq"): hd = hd.replace("</head>", f'  <script type="application/ld+json">{_sgfaq_ld(P)}</script>\n</head>', 1)
     return hd.replace("{TITLE}", f'{_e(P["seo_title"])} | Avoca') + "\n" + tp + f"""
   <main class="cr-page sg-page ob-page pr-page">
+    <div class="bp ob-bp"><div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
     <section class="ob-hero" aria-labelledby="prTitle">
       <div class="ob-hero-in">
         <div class="ob-hero-main">{f'<p class="sg-eyebrow ob-eyebrow">{_e(H["eyebrow"])}</p>' if H.get("eyebrow") else ""}
@@ -2625,7 +2628,8 @@ def _pr_page(P):
         <div class="ob-hero-side"><p>{_e(H["sub"])}</p><div class="sg-ctas">{ctas}</div></div>
       </div>
     </section>
-{film}    <section class="cr-backers sg-logos ob-logos" aria-labelledby="prLogos">
+{film}    </div>
+    <section class="cr-backers sg-logos ob-logos" aria-labelledby="prLogos">
       <div class="cr-backers-in">
         <h2 id="prLogos" class="sg-sr">Who runs on Avoca</h2>
         <div class="ob-marq"><ul class="ob-marq-row">{_ob_logos}</ul><ul class="ob-marq-row" aria-hidden="true">{_ob_logos.replace(' alt="', ' alt="" data-alt="')}</ul></div>
