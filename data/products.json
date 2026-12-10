@@ -690,7 +690,11 @@
       "film": {
         "label": "Direct mail header video",
         "video": "assets/direct-mail/film.mp4",
-        "poster": "assets/direct-mail/film-poster.jpg"
+        "poster": "assets/direct-mail/film-poster.jpg",
+        "tag": {
+          "label": "Read the Brody Pennell case study",
+          "href": "customer.html?slug=brody-pennell-direct-mail"
+        }
       },
       "why": {
         "title": "Why it works",

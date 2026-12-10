@@ -1128,3 +1128,10 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
 /* Product FAQ: FAQ eyebrow, condensed description H2 below */
 .pr-page .sg-faq .pr-faq-k { font-weight: 600; }
 .pr-page .sg-faq .pr-faq-h { max-width: 14ch; letter-spacing: -.035em; line-height: 1.02; }
+
+/* film tag: the PE page's "Read the story" chip, pinned to the bottom-left of the header video */
+.ob-film { position: relative; }
+.ob-film-link { position: absolute; z-index: 3; left: var(--edge-l, 24px); bottom: clamp(20px, 2.4vw, 36px); display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--blue); color: #fff;
+  font: 600 .75rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background-color .2s ease; }
+.ob-film-link:hover, .ob-film-link:focus-visible { background: var(--navy); }
+.ob-film-link .cr-arr, .ob-film-link .lt-ico { width: 14px; height: 14px; }
