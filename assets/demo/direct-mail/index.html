@@ -181,6 +181,7 @@
     while (el && el !== stop) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; }
   const cache = {};
   const pt = (s, card, k) => Array.isArray(k) ? k : (cache[k] = cache[k] || centre(s.querySelector('#' + k), card));
+  const OFF = [700, 690]; // card coords just past the panel's bottom-right corner (the panel clips)
   function cursor(s, card, keys, taps, show, lt) {
     const cur = card.querySelector('.cur'); let k = keys.length - 1;
     for (let j = 0; j < keys.length - 1; j++) if (lt < keys[j + 1][0]) { k = j; break; }
@@ -189,8 +190,8 @@
     const P = typeof a[1] === 'function' ? a[1]() : pt(s, card, a[1]), Q = typeof b[1] === 'function' ? b[1]() : pt(s, card, b[1]);
     const x = P[0] + (Q[0] - P[0]) * p, y = P[1] + (Q[1] - P[1]) * p;
     let dip = 0; taps.forEach(t => { const q = (lt - t) / 0.22; if (q > 0 && q < 1) dip = Math.sin(q * Math.PI); });
-    // only on screen around a click (or a drag): fades in on the approach, out right after
-    const vis = Math.max(0, ...show.map(([a, b]) => clamp((lt - a) / 0.25) * (1 - clamp((lt - b) / 0.25))));
+    // as in the Google LSA hero: the cursor slides in from off the panel (bottom right) for each click, then back out; no fades
+    const vis = show.some(([a, b]) => lt >= a && lt <= b) ? 1 : 0;
     cur.style.opacity = vis; cur.style.transform = `translate(${x - 4}px, ${y - 3}px) scale(${1 - 0.14 * dip})`;
     cur.style.transformOrigin = '4px 3px';
   }
@@ -246,8 +247,8 @@
     hook(i, lt, s) {
       if (i === 0) {
         const card = s.querySelector('.card');
-        cursor(s, card, [[0, [560, 600]], [0.25, [560, 600]], [0.95, [120, 520]], [1.2, [120, 520]], [3.0, 'p1-go'], [3.6, 'p1-go'],
-          [4.2, [470, 560]], [5.8, [470, 560]], [6.4, 'p1-ok'], [7.0, 'p1-ok'], [7.8, [560, 600]]], [1.1, 3.4, 6.8], [[0.55, 1.45], [2.6, 3.75], [5.95, 7.15]], lt);
+        cursor(s, card, [[0, OFF], [0.25, OFF], [0.95, [120, 520]], [1.2, [120, 520]], [1.75, OFF], [2.4, OFF], [3.0, 'p1-go'], [3.6, 'p1-go'],
+          [4.15, OFF], [5.8, OFF], [6.4, 'p1-ok'], [7.0, 'p1-ok'], [7.6, OFF]], [1.1, 3.4, 6.8], [[0, 99]], lt);
         const scan = s.querySelector('.scan'), q = clamp((lt - 3.7) / 0.9);
         scan.style.transform = `translateX(${q * (632 + 260)}px)`; scan.style.opacity = q > 0 && q < 1 ? 1 : 0;
         const typing = lt > 1.45 && lt < 3.5;
@@ -270,8 +271,8 @@
         Object.assign(wave.style, { left: (CX - W) + 'px', top: (CY - W) + 'px', width: Math.max(0, 2 * W) + 'px', height: Math.max(0, 2 * W) + 'px',
           opacity: wq > 0 && wq < 1 ? 0.7 * (1 - wq) : 0 });
         const knob = () => { const c = pt(s, card, 'p2-trk'); return [c[0] - 190 + p * 380, c[1]]; };
-        cursor(s, card, [[0, [560, 600]], [0.3, [560, 600]], [1.05, knob], [3.95, knob], [4.45, 'p2-send'], [5.0, 'p2-send'], [5.9, [560, 600]]],
-          [1.3, 4.8], [[0.6, 5.15]], lt);
+        cursor(s, card, [[0, OFF], [0.3, OFF], [1.05, knob], [3.95, knob], [4.45, 'p2-send'], [5.0, 'p2-send'], [5.65, OFF]],
+          [1.3, 4.8], [[0, 99]], lt);
       }
     },
   };
