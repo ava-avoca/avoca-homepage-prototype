@@ -185,3 +185,10 @@
 @media (hover: hover) {
   .btn[data-variant="block"][data-blk="in"]:is(:hover, :focus-visible) .btn-label { transform: translateX(calc(var(--btn-h) / -2)); }
 }
+/* the square joins the button flush, a hairline divider on its left edge (Esteban, Dec 10) */
+.btn-blk::before { content: ""; position: absolute; z-index: 1; left: 0; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, #fff 40%, transparent); }
+/* in a row of buttons the square takes real space: the next button slides over instead of being covered */
+.btn[data-variant="block"]:not([data-blk]):has(+ .btn) { transition: margin-right .5s var(--ease-out); }
+@media (hover: hover) {
+  .btn[data-variant="block"]:not([data-blk]):has(+ .btn):is(:hover, :focus-visible) { margin-right: var(--btn-h); }
+}

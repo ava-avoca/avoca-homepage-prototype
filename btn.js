@@ -2,6 +2,7 @@
 // The main CTA (data-variant="shift") gets the BLOCK hover (Esteban, Dec 10): a square in the button's second colour grows out of
 // its right edge holding the Lottie arrow (buttons.css). Where there's no room on the right (viewport edge, a clipping card, a
 // full-width button) the square grows inside the button instead: data-blk="in" (label steps left) or "full" (label stays).
+// Nav bar buttons are left alone. Next to another button, the square joins flush with a hairline divider and the neighbour slides over.
 (() => {
   const ARROW = '<svg class="btn-blk-ar" data-lt="arrow-right" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
   const fresh = [];
@@ -13,6 +14,7 @@
       b.appendChild(s);
     });
     root.querySelectorAll('.btn[data-variant="shift"], .btn[data-variant="block"]:not(:has(> .btn-blk))').forEach((b) => {
+      if (b.closest("nav, header, .nav, .m-menu") || b.classList.contains("nav-demo")) return; // nav bar buttons keep the plain shift hover (Esteban, Dec 10)
       b.dataset.variant = "block";
       if (!b.querySelector(":scope > .btn-blk")) { b.insertAdjacentHTML("beforeend", `<span class="btn-blk" aria-hidden="true">${ARROW}</span>`); fresh.push(b); }
     });
