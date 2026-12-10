@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "251"
+V = "252"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -2599,7 +2599,7 @@ def _pr_page(P):
     stories = "".join(_ob_story(_pr_story(s), i) for i, s in enumerate(P["stories"]))
     faq = (f"""    <section class="sg-sec sg-faq" aria-labelledby="prFaq">
       <div class="cr-wrap">
-        <div class="sg-faq-head"><h2 class="sg-h2" id="prFaq">FAQ</h2></div>
+        <div class="sg-faq-head"><h2 class="sg-h2" id="prFaq">{_e(P.get("faq_title") or "FAQ")}</h2>{f'<p>{_e(P["faq_sub"])}</p>' if P.get("faq_sub") else ""}</div>
         <div class="sg-faq-list">{"".join(f'<details class="sg-faq-i"><summary><span>{_e(f["q"])}</span><i class="sg-ind" aria-hidden="true"></i></summary><p>{_e(f["a"])}</p></details>' for f in P["faq"])}</div>
       </div>
     </section>
@@ -2609,6 +2609,7 @@ def _pr_page(P):
     </section>
 """
     pvjs = ('  <script src="pr-voices.js?v={V}"></script>\n' if P.get("voices") else "") + ('  <script src="pr-vs.js?v={V}"></script>\n' if P.get("features", {}).get("vs", {}).get("play") else "") + ('  <script src="pr-track.js?v={V}"></script>\n' if P.get("track") else "") + ('  <script src="pr-route.js?v={V}"></script>\n' if P.get("route") else "")
+    if P.get("faq"): hd = hd.replace("</head>", f'  <script type="application/ld+json">{_sgfaq_ld(P)}</script>\n</head>', 1)
     return hd.replace("{TITLE}", f'{_e(P["seo_title"])} | Avoca') + "\n" + tp + f"""
   <main class="cr-page sg-page ob-page pr-page">
     <section class="ob-hero" aria-labelledby="prTitle">
