@@ -2585,6 +2585,12 @@ def _pr_voices(P):  # AI CSR hero: three V3 voices as glass tiles on the 12-colu
       </div>
     </section>
 """
+_QMARK = '<span class="sg-qmark" aria-hidden="true"><svg viewBox="0 0 448 512"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64L0 216zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-136z"/></svg></span>'
+def _film_quote(Q):
+    # the PE page's story card (quote + "Read the story" tag), pinned bottom-left on a product page's header video
+    return (f'<figure class="cr-team-quote sg-quote ob-film-quote"><p class="sg-q-name">{_e(Q["company"])}</p>'
+            f'<blockquote class="sg-pf-q">{_QMARK}{_e(Q["text"])}</blockquote><figcaption>{_e(Q["by"])}</figcaption>'
+            f'<a class="sg-q-link" href="{Q["href"]}">{_e(Q["link"])} <svg class="cr-arr" data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a></figure>')
 def _pr_page(P):
     H, W_, F = P["hero"], P["why"], P["film"]
     art = _HX_ART.get(P["slug"], [])
@@ -2605,7 +2611,7 @@ def _pr_page(P):
     </section>
 """ if P.get("faq") else "")
     film = _pr_voices(P) if P.get("voices") else f"""    <section class="ob-film{" ob-film-vid" if not F.get("anim") else ""}" aria-label="{_e(F["label"])}">
-      <div class="ob-film-frame" role="img" aria-label="{_e(F["label"])}"><video class="ob-film-bg" src="{F.get("video", _ob["film"]["video"])}" poster="{F.get("poster", _ob["film"]["poster"])}" autoplay muted loop playsinline aria-hidden="true"></video>{f'''<iframe class="ob-film-anim" data-src="{F["anim"]}"{f' data-ext="{F["ext"]}"' if F.get("ext") else ""} title="{_e(F["label"])}" aria-hidden="true" tabindex="-1"></iframe>''' if F.get("anim") else ""}</div>{f'<a class="ob-film-link" href="{F["tag"]["href"]}">{_e(F["tag"]["label"])} <svg class="cr-arr" data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a>' if F.get("tag") else ""}
+      <div class="ob-film-frame" role="img" aria-label="{_e(F["label"])}"><video class="ob-film-bg" src="{F.get("video", _ob["film"]["video"])}" poster="{F.get("poster", _ob["film"]["poster"])}" autoplay muted loop playsinline aria-hidden="true"></video>{f'''<iframe class="ob-film-anim" data-src="{F["anim"]}"{f' data-ext="{F["ext"]}"' if F.get("ext") else ""} title="{_e(F["label"])}" aria-hidden="true" tabindex="-1"></iframe>''' if F.get("anim") else ""}</div>{_film_quote(F["quote"]) if F.get("quote") else ""}
     </section>
 """
     pvjs = ('  <script src="pr-voices.js?v={V}"></script>\n' if P.get("voices") else "") + ('  <script src="pr-vs.js?v={V}"></script>\n' if P.get("features", {}).get("vs", {}).get("play") else "") + ('  <script src="pr-track.js?v={V}"></script>\n' if P.get("track") else "") + ('  <script src="pr-route.js?v={V}"></script>\n' if P.get("route") else "")

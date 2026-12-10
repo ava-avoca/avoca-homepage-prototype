@@ -691,8 +691,11 @@
         "label": "Direct mail header video",
         "video": "assets/direct-mail/film.mp4",
         "poster": "assets/direct-mail/film-poster.jpg",
-        "tag": {
-          "label": "Read the Brody Pennell case study",
+        "quote": {
+          "company": "Brody Pennell",
+          "text": "Having the ability to create our own mailers in-house has been a huge advantage for us. If we have a new promotion or want to change the message, we don't have to wait on multiple rounds of approvals anymore.",
+          "by": "David Salgado, Director of Operations and Strategic Analytics, Brody Pennell",
+          "link": "Read the case study",
           "href": "customer.html?slug=brody-pennell-direct-mail"
         }
       },

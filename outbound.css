@@ -1129,9 +1129,8 @@ body.has-sky.at-top .nav.float:not(.open)::before { background: transparent; bor
 .pr-page .sg-faq .pr-faq-k { font-weight: 600; }
 .pr-page .sg-faq .pr-faq-h { max-width: 14ch; letter-spacing: -.035em; line-height: 1.02; }
 
-/* film tag: the PE page's "Read the story" chip, pinned to the bottom-left of the header video */
+/* film quote: the PE page's story card (quote + "Read the story" tag on its top edge), bottom-left on the header video */
 .ob-film { position: relative; }
-.ob-film-link { position: absolute; z-index: 3; left: var(--edge-l, 24px); bottom: clamp(20px, 2.4vw, 36px); display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--blue); color: #fff;
-  font: 600 .75rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background-color .2s ease; }
-.ob-film-link:hover, .ob-film-link:focus-visible { background: var(--navy); }
-.ob-film-link .cr-arr, .ob-film-link .lt-ico { width: 14px; height: 14px; }
+.ob-film .ob-film-quote { z-index: 3; left: var(--edge-l, var(--pad)); right: auto; bottom: clamp(24px, 3vw, 48px); width: min(30rem, calc(100% - 2 * var(--pad) - 8px)); }
+.ob-film-quote .sg-q-link { left: -1px; right: auto; } /* tag sits on the card's top-left corner */
+@media (max-width: 767px) { .ob-film-vid .ob-film-frame { aspect-ratio: auto; height: 560px; } .ob-film .ob-film-quote { left: var(--pad); right: var(--pad); width: auto; } }
