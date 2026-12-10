@@ -112,7 +112,11 @@
   }
   // ---- "One view" plane: rows rise in and the bars fill once, when the section first scrolls into view
   const sv = document.querySelector(".sg-view");
-  if (sv) { if (reduce) sv.classList.add("in"); else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { sv.classList.add("in"); o.disconnect(); } }, { threshold: .25 }).observe(sv); }
+  // the film plays once when the section comes into view and holds on its last frame (no loop); reduced motion shows the last frame
+  const svv = sv?.querySelector(".sg-view-video");
+  const lastFrame = () => { if (svv && svv.duration) svv.currentTime = svv.duration; };
+  if (svv && reduce) svv.readyState >= 1 ? lastFrame() : svv.addEventListener("loadedmetadata", lastFrame, { once: true });
+  if (sv) { if (reduce) sv.classList.add("in"); else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { sv.classList.add("in"); svv?.play().catch(() => {}); o.disconnect(); } }, { threshold: .25 }).observe(sv); }
   // ---- rollout field (careers.js builds and fills the squares): near the pointer the squares bulge and the one under it pops
   const rg = document.querySelector(".sg-roll .cr-grid100");
   if (rg && fine && !reduce) {

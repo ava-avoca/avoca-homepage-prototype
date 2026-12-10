@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "246"
+V = "247"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -1425,7 +1425,7 @@ def _sgfeat(P):
     return (re.sub(r'<li class="ft-item".*?</li>', item, feat, flags=re.S).replace('<section class="feat bp"', '<section class="feat bp sg-feat3"', 1)
             .replace('<div class="ft-panel">', '<div class="ft-panel">' + skel, 1))
 
-_sgview_vid = """        <video class="sg-view-video" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback inert poster="assets/segments/every-brand-review.jpg"><source src="assets/segments/every-brand-review.mp4" type="video/mp4"></video>
+_sgview_vid = """        <video class="sg-view-video" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback inert poster="assets/segments/every-brand-review.jpg"><source src="assets/segments/every-brand-review.mp4" type="video/mp4"></video>
 """  # our every-brand review film (Esteban, Dec 10; 2560px H.264 cut from the 4K master), replacing the Linear placeholder
 def _sgview(P):
     # "One view": a tilted product plane (all brands in one dashboard) over the navy ground, headline bottom-left (Linear Reviews hero as reference)
