@@ -138,6 +138,14 @@
     band.innerHTML = `<div class="lt-row"><span class="lt-sum"><small>Lifetime value</small><b class="lt-n">$0</b></span></div>
       <div class="lt-track"><i class="lt-line"></i><i class="lt-fill"></i>${JOURNEY.map((x, j) => `<i class="lt-stop" style="--x:${pct(j)}"></i><span class="lt-lab" style="--x:${pct(j)}">${x.lab}</span>`).join("")}</div>`;
     panel.appendChild(band); panel.classList.add("has-ltv");
+    // the track is a control too: clicking near a node opens that step on the left (same as clicking its heading)
+    const trk = band.querySelector(".lt-track");
+    trk.addEventListener("click", (e) => {
+      const r = trk.getBoundingClientRect(), vert = r.height > r.width;
+      const f = vert ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width;
+      const k = Math.max(0, Math.min(N - 1, Math.round(f * (N - 1))));
+      const h = items[k] && items[k].querySelector(".ft-head"); if (h) h.click();
+    });
     // each step's tags live in the scene now, as chips over its foot that fade in one by one, instead of boxes under
     // the copy (Carey, Dec 10: "all these boxes removed and maybe incorporated a little bit more into the animation")
     const fx = document.createElement("div");

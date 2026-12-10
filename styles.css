@@ -2506,10 +2506,6 @@ body[data-era="new"] .era-shade { background:
   #features .ft-ltv .lt-lab.on { color: var(--navy); clip-path: inset(0 0 0 0); transition-delay: .35s; }
 }
 @media (prefers-reduced-motion: reduce) { .lt-n.go .od-s, #features .ft-ltv .lt-lab { transition: none; } }
-/* scene tags (Dec 10): a frosted glass bar under the chips instead of the cream gradient fade */
-.ft-fx .fx-set { padding-top: 14px; padding-bottom: 14px; background: rgba(255, 255, 255, .32); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
-  border-top: 1px solid rgba(255, 255, 255, .7); }
-@media (max-width: 1180px) { .ft-fx .fx-set { padding-top: 12px; padding-bottom: 12px; } }
 .ft-fx .fx-set > span { box-shadow: none; } /* flat chips on the glass bar */
 .ft-go .lt-ico { width: 16px; height: 16px; }
 .ft-go:hover .lt-ico { transform: none; } /* the Lottie plays its own hover state */
@@ -2527,3 +2523,6 @@ body[data-era="new"] .era-shade { background:
 /* stories player (Dec 10): the first frame is always up (poster), and the video just starts playing over it: no blur or zoom-in */
 .st-player .st-poster { opacity: 1; transition: none; }
 .st-player video { filter: none; transform: none; transition: opacity .25s linear; }
+
+/* lifetime value track drives the steps: click (or tap) anywhere on it and the nearest node opens that step (features.js) */
+@media (min-width: 1181px) { #features .ft-ltv .lt-track { cursor: pointer; } #features .ft-ltv .lt-track > i.lt-stop { width: 12px; height: 12px; margin: -6px 0 0 -6px; } }
