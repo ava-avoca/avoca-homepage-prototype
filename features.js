@@ -13,7 +13,7 @@
   const mobile = matchMedia("(max-width: 760px)");
   let cur = -1;
 
-  let journey = null;
+  let journey = null, chips = null;
   function activate(i) {
     if (i === cur) return;
     cur = i;
@@ -108,7 +108,8 @@
    * moves to the open step and his lifetime revenue counts up; only the total shows, no per-step amount (Carey, Dec 10).
    * The track has no step line above it (Carey, Dec 10: "remove this"); phones keep it in each step's row.
    * On phones each step ends with his total so far. Illustrative numbers.
-   * Five stops: search, reach out, call, the job itself (job texts), due again. */
+   * Five stops: search, reach out, call, the job itself (job texts), due again.
+ * Desktop: the column sits to the right of the scene (Carey, Dec 10: "move the lifetime revenue and customer journey to the right"). */
   const JOURNEY = [
     { lab: "Search", ev: "Alejandro finds you on Google", add: 0 },
     { lab: "Reach out", ev: "Alejandro books a tune-up by text", add: 129 },
@@ -135,9 +136,24 @@
     band.innerHTML = `<div class="lt-row"><span class="lt-sum"><small>Lifetime revenue</small><b class="lt-n">$0</b></span></div>
       <div class="lt-track"><i class="lt-line"></i><i class="lt-fill"></i>${JOURNEY.map((x, j) => `<i class="lt-stop" style="--x:${pct(j)}"></i><span class="lt-lab" style="--x:${pct(j)}">${x.lab}</span>`).join("")}${face}</div>`;
     panel.appendChild(band); panel.classList.add("has-ltv");
+    // each step's tags live in the scene now, as chips over its foot that fade in one by one, instead of boxes under
+    // the copy (Carey, Dec 10: "all these boxes removed and maybe incorporated a little bit more into the animation")
+    const fx = document.createElement("div");
+    fx.className = "ft-fx"; fx.setAttribute("aria-hidden", "true");
+    const sets = items.map((it) => {
+      const g = document.createElement("div"), t = it.querySelector(".ft-tags");
+      g.className = "fx-set";
+      if (t) g.innerHTML = t.innerHTML;
+      [...g.children].forEach((c, j) => c.style.setProperty("--d", 250 + j * 110 + "ms"));
+      fx.appendChild(g);
+      return g;
+    });
+    panel.appendChild(fx); sec.classList.add("has-fx");
+    chips = (k) => sets.forEach((g, j) => g.classList.toggle("on", j === k));
     const num = band.querySelector(".lt-n"), stops = [...band.querySelectorAll(".lt-stop")], labs = [...band.querySelectorAll(".lt-lab")];
     let val = 0, raf = 0;
     journey = (k) => {
+      chips(k);
       band.style.setProperty("--ltp", pct(k));
       stops.forEach((s, j) => s.classList.toggle("on", j <= k));
       labs.forEach((s, j) => s.classList.toggle("on", j === k));
@@ -153,8 +169,8 @@
   const mio = new IntersectionObserver(([e]) => {
     clearInterval(auto);
     if (!mobile.matches || !e.isIntersecting) return;
-    let k = 0; window.AvocaSys && window.AvocaSys.set(stage(0));
-    auto = setInterval(() => { k = (k + 1) % (N + 2); window.AvocaSys && window.AvocaSys.set(stage(Math.min(k, N - 1))); }, 3200);
+    let k = 0; window.AvocaSys && window.AvocaSys.set(stage(0)); if (chips) chips(0);
+    auto = setInterval(() => { k = (k + 1) % (N + 2); window.AvocaSys && window.AvocaSys.set(stage(Math.min(k, N - 1))); if (chips) chips(Math.min(k, N - 1)); }, 3200);
   }, { threshold: 0.4 });
   mio.observe(panel);
   mobile.addEventListener("change", () => { sizePanel(); onScroll(); });

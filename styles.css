@@ -2380,3 +2380,37 @@ body[data-era="new"] .nav.open .nav-backdrop, body[data-era="new"] .nav-scrim.op
 .rs-row.go .rs-ab .rs-sp-cap { transition-delay: 3.6s; }
 @media (max-width: 900px) { .rs-row:has(.rs-ab) { grid-template-columns: 1fr; } .rs-row:has(.rs-ab) b { order: 0; } .rs-ab { order: 1; width: min(300px, 100%); } }
 @media (prefers-reduced-motion: reduce) { .rs-ab *, .rs-ab-grid rect { transition: none !important; } .rs-ab-calls { display: none; } }
+
+/* Journey: the step's tags are chips inside the scene, not boxes under the copy (Carey, Dec 10: "all these boxes removed and
+   maybe incorporated a little bit more into the animation"). features.js copies each step's .ft-tags into .ft-fx and shows the
+   open step's set: the scene's foot fades into its own background and the chips fade in one by one, no movement. */
+#features.has-fx .ft-tags { display: none; }
+.ft-fx { position: absolute; left: 0; right: 0; bottom: var(--ltv-h, 0px); height: 0; z-index: 4; pointer-events: none; }
+.ft-fx .fx-set { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: center;
+  gap: 8px; padding: 44px 20px 18px; background: linear-gradient(to bottom, rgba(228, 220, 206, 0), #e4dcce 58%); opacity: 0; visibility: hidden;
+  transition: opacity .3s, visibility 0s .3s; }
+.ft-fx .fx-set.on { opacity: 1; visibility: visible; transition: opacity .3s; }
+.ft-fx .fx-set > span { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px 0 10px; box-sizing: border-box; white-space: nowrap;
+  font-size: clamp(12px, 1vw, 14px); font-weight: 500; color: var(--navy); background: #fff; border: 1px solid color-mix(in srgb, var(--navy) 12%, transparent);
+  box-shadow: 0 6px 16px -10px rgba(15, 30, 60, .35); opacity: 0; transition: opacity .45s; }
+.ft-fx .fx-set.on > span { opacity: 1; transition-delay: var(--d, 0ms); }
+.ft-fx svg, .ft-fx .mk { width: 16px; height: 16px; flex: none; color: var(--blue); }
+.ft-fx .mk { background: currentColor; -webkit-mask-size: 260%; mask-size: 260%; -webkit-mask-position: center; mask-position: center;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+/* desktop: the revenue column moves to the right of the scene (Carey, Dec 10: "move the lifetime revenue and customer journey to the
+   right of the animation") */
+@media (min-width: 1181px) {
+  #features .ft-panel.has-ltv #prod { inset: 0 var(--ltv-w) 0 0; }
+  #features .ft-panel.has-ltv .ft-ltv { left: auto; right: 0; border-right: 0; border-left: 1px solid var(--rule); }
+  #features .ft-panel.has-ltv .ft-fx { right: var(--ltv-w); bottom: 0; }
+}
+@media (max-width: 1180px) {
+  .ft-fx .fx-set { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 40px 12px 14px; }
+  .ft-fx .fx-set > span { height: 30px; font-size: 13px; padding: 0 10px 0 8px; gap: 6px; }
+  .ft-fx svg, .ft-fx .mk { width: 14px; height: 14px; }
+}
+@media (max-width: 760px) {
+  .ft-fx .fx-set { padding: 36px 10px 12px; }
+  .ft-fx .fx-set > span { height: 30px; font-size: 13px; padding: 0 10px 0 8px; gap: 6px; }
+  .ft-fx svg, .ft-fx .mk { width: 14px; height: 14px; }
+}
