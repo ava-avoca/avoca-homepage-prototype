@@ -160,7 +160,7 @@
   function setNight(on) {
     if (S) S.night = on;
     body.classList.toggle("vr-night", on);
-    if (!S || !S.fly) msgEl.textContent = on ? "After hours. Avo's still answering." : "";
+    if (!S || !S.fly) msgEl.textContent = on ? "It's after hours and Avo's still answering." : "";
   }
 
   // ---------- the van

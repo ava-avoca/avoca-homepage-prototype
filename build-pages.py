@@ -463,7 +463,7 @@ demo = dhead.replace("{TITLE}", "Book a Demo | Avoca") + "\n" + f"""<body class=
     <section class="dm-left">
       <div class="dm-copy">
         <a class="dm-logo" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon.svg" width="30" height="30" alt=""><img src="assets/logo-wordmark.svg" width="81" height="16" alt=""></a>
-        <h1>Capture every lead.<br>Win every customer.</h1>
+        <h1>Capture every lead<br>and win every customer</h1>
         <p class="dm-sub">See in 30 minutes how Avoca's AI can answer every call, fill every board and grow your revenue.</p>
         <div class="dm-rule"><i></i><span id="dmTitle">Get a personalized demo</span><i></i></div>
         <div class="dm-form" id="dmForm" data-step="1">
@@ -641,7 +641,8 @@ def _cpwhy(c):
 def _h1dim(s):
     # hero headline: one run of text, no break; with two sentences the first is dimmed (50%)
     a, sep, b = str(s).partition(". ")
-    return f'<span class="cp-h1-dim">{_h.escape(a)}.</span> <span class="cp-h1-fill">{_h.escape(b)}</span>' if sep and b else _h.escape(s)
+    if not (sep and b): a, sep, b = str(s).partition(", ")
+    return f'<span class="cp-h1-dim">{_h.escape(a)}{sep.strip()}</span> <span class="cp-h1-fill">{_h.escape(b)}</span>' if sep and b else _h.escape(s)
 def _t(s):
     s = str(s or "")
     return f'<span class="cp-tbc">{_h.escape(s[4:].strip() or "TBC")}</span>' if s.startswith("TBC") else _h.escape(s)
@@ -915,7 +916,7 @@ for pf in sorted(glob.glob("data/partners/*.json")):
     pg = pg.replace("</head>", f'  <meta name="avoca-copy" content="{pf}" />\n</head>', 1)
     i = pg.index('<a class="dm-logo"'); j = pg.index("</a>", i) + 4
     pg = pg[:i] + f'<div class="dm-cobrand">{pg[i:j]}<span class="dm-x" aria-hidden="true">×</span><img class="dm-partner" src="{P["logo"]}" alt="{_h.escape(P["name"])}"></div>' + pg[j:]
-    pg = pg.replace("<h1>Capture every lead.<br>Win every customer.</h1>", f"<h1>{P['headline']}</h1>")
+    pg = pg.replace("<h1>Capture every lead<br>and win every customer</h1>", f"<h1>{P['headline']}</h1>")
     pg = pg.replace('<p class="dm-sub">See in 30 minutes how Avoca\'s AI can answer every call, fill every board and grow your revenue.</p>', f'<p class="dm-sub">{_h.escape(P["subheading"])}</p>')
     pg = pg.replace('<span id="dmTitle">Get a personalized demo</span>', f'<span id="dmTitle">{_t(P["offer"])}</span>')
     pg = pg.replace('data-size="lg">Book a Demo</button>', f'data-size="lg">{_h.escape(P["button"])}</button>', 1)
