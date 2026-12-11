@@ -621,12 +621,13 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
 .sg-page .sg-roll .sg-roll-ms { margin-top: 44px; }
 @media (max-width: 760px) { .sg-roll-field.is-cols6 .cr-grid100 { grid-template-columns: repeat(6, 8px); justify-content: space-between; column-gap: 0; row-gap: 28px; } .sg-roll-field.is-cols6 .cr-grid100 i { width: 8px; height: 8px; } .sg-roll-field.is-cols6 .sg-roll-day1 { position: relative; bottom: auto; margin: 0 0 34px -2px; } }
 .sg-bkline .cr-bkline-logos img[alt="Brody Pennell"] { max-height: 60px; } /* mark + stacked wordmark reads small at 30px */
+.sg-bkline .cr-bkline-logos img[alt="Call Dad"] { max-height: 24px; } /* wide, heavy wordmark */
 
 /* PE: customer logos under the hero, larger */
 .sg-hero-cr ~ .sg-bkline { height: 150px; }
 .sg-page:has(.sg-hero-cr) { --bk-h: 150px; }
 .sg-bkline .cr-bkline-logos img { max-height: 46px; }
-@media (max-width: 760px) { .sg-bkline .cr-bkline-logos img { max-height: 30px; } .sg-bkline .cr-bkline-logos img[alt="Brody Pennell"] { max-height: 40px; } }
+@media (max-width: 760px) { .sg-bkline .cr-bkline-logos img { max-height: 30px; } .sg-bkline .cr-bkline-logos img[alt="Brody Pennell"] { max-height: 40px; } .sg-bkline .cr-bkline-logos img[alt="Call Dad"] { max-height: 16px; } }
 
 /* "One view" (PE): a tilted dashboard plane over the navy ground with the headline bottom-left (Linear Reviews hero as reference).
    Flat panel, no blur or glow; the plane just fades out toward the left. Rows rise in staggered and land together when it scrolls in. */

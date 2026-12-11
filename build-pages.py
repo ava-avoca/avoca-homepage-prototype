@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "315"
+V = "316"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -727,6 +727,39 @@ SG_BX_SILA = "".join([
     _bx_said(CP_SILA, "I didn’t realize you were a digital assistant… I thought you were human, so well done.", "A caller to Astacio, a Sila brand in New York"),
     _bx_photo(CP_SILA, "assets/segments/sila-stock.jpg?v=2", "95%+", "of callers stay with the AI", "bx-narrow"),
 ])
+# Enterprise and owner-operator bands (Carey, Dec 11: those pages in the PE page's format, "case studies that are relevant"):
+# the same five-card bento as Sila's, one customer per card. Stories not on this site link to their avoca.ai case study.
+# Figures from the published case studies (Sanity futureStatement / roiSummary).
+_AVCS = "https://www.avoca.ai/customers/"
+_SAN = "https://cdn.sanity.io/images/neepyjvo/production/"
+def _bx_to(html, href): return re.sub(r'href="customer\.html\?slug=[^"]*"', f'href="{href}"', html, count=1)
+def _bx_says(href, logo, name, text, who):
+    return (f'<a class="bx bx-quote" href="{href}"><img class="bx-qlogo" src="{logo}" alt="{_h.escape(name)}" loading="lazy">'
+            f'<blockquote>“{_h.escape(text)}”</blockquote><span class="bx-who">{_h.escape(who)}</span></a>')
+CP_MILE = next(x for x in _cs if x["slug"] == "milestone-electric-scaling")
+CP_SHIP = next(x for x in _cs if x["slug"] == "shipley-energy-complexity")
+CP_LODI = next(x for x in _cs if x["slug"] == "lodi-garage-door-record-months")
+SG_BX_ENT = "".join([
+    _bx_case(CP_BRODY, "A legacy of service, on one system", ["HVAC", "Los Angeles, CA"],
+             "Brody Pennell moved calls, texts, chat, web booking and outbound onto Avoca. Its booking rate rose from ~70% to 90%."),
+    _bx_tall(CP_MILE, "1,000+", ["Jobs booked a month by AI", "Dallas–Fort Worth"],
+             "Milestone's AI booking rate rose from ~80% to 85–90%. Out of thousands of calls a week, only 2 or 3 callers mention the AI voice.",
+             src="assets/customers/milestone.jpg"),
+    _bx_photo(CP_SHIP, "assets/segments/shipley-truck.jpg", "0 min", "on hold on the coldest days, down from 20–30 minutes"),
+    _bx_said(CP_MILE, "The partner that you choose matters when it comes to implementing something as critical as AI in your business.", "Alan Tuttle, Chief Business Officer, Milestone").replace('alt="Sila Services"', 'alt="Milestone"', 1),
+    _bx_to(_bx_photo(CP_SHIP, _SAN + "60c9d6034e02eb81621a2dbc853f99e28f662c18-1806x1806.heif?w=900&fm=jpg&q=80", "+17%", "booking rate on overflow calls at My Plumber Plus", "bx-narrow"), _AVCS + "my-plumber-plus"),
+])
+SG_BX_OWN = "".join([
+    _bx_to(_bx_case(CP_LODI, "After hours became the best channel", ["Electrical", "Florida"],
+                    "Top Flight Electric's after-hours booking rate went from 10% to 75%: $175K from calls that used to go unanswered, and 4 new technicians hired to keep up.",
+                    src=_SAN + "57dabdd40432ab5eeede955efbd6ab7ef65c0f18-3222x1806.heif?w=900&fm=jpg&q=80"), _AVCS + "top-flight-electric"),
+    _bx_tall(CP_GBI, "<5 min", ["Lead response", "down from a 24-hour goal"],
+             "GBI Pools' first Outbound campaign booked over $100,000 in a single week.", src="assets/customers/gbi-tall.jpg?v=4"),
+    _bx_to(_bx_photo(CP_LODI, "assets/customers/aireserv-poster.jpg", "58 → 208", "after-hours bookings at Aire Serv of Sevierville"), _AVCS + "aire-serv"),
+    _bx_says(_AVCS + "hl-bowman", "assets/customers/hlbowman-logo.svg", "HL Bowman", "The best decision I've ever made for the business.", "Bryan Enders, President, HL Bowman"),
+    _bx_photo(CP_LODI, _SAN + "1a94d10562b4e2507446aa9555618202aabb646e-2510x1362.png?w=900&fm=jpg&q=80", "1,000+", "calls in 90 days that used to go to voicemail", "bx-narrow"),
+])
+SG_BANDS = {"sila": SG_BX_SILA, "enterprise": SG_BX_ENT, "owner": SG_BX_OWN}
 CP_LOGOS = [("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
             ("l-lodi.svg", "Lodi"), ("l-omnia.svg", "Omnia"), ("l-sila.svg", "Sila"), ("l-straightaway.svg", "Straightaway")]
 chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap" />\n  <link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')
@@ -1710,7 +1743,7 @@ for P in _sg:
       </div>
     </section>
 {f"""    <section class="cp-band sg-band" aria-label="Customer stories">
-      <div class="cp-bento cp-bx">{SG_BX_SILA if S.get("band") == "sila" else CP_BX}</div>
+      <div class="cp-bento cp-bx">{SG_BANDS.get(S.get("band"), CP_BX)}</div>
 {f"""      <div class="sg-band-faq"><div class="sg-faq-head"><p class="sg-eyebrow">FAQ</p><h2 class="sg-h2" id="sgFaq">{_e(P.get("faq_title") or "FAQ")}</h2>{f'<p>{_e(P["faq_sub"])}</p>' if P.get("faq_sub") else ""}</div><div class="sg-faq-list">{faq}</div></div>
 """ if P.get("faq_in_band") else ""}    </section>
 """ if S.get("band") else ""}{"" if P.get("hide_roll") else f"""    <section class="cr-join sg-roll" aria-labelledby="sgRoll">
