@@ -1208,3 +1208,7 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
 .sg-pj .sg-pj-pin > .bp-frame .tl { top: -11.5px; } .sg-pj .sg-pj-pin > .bp-frame .tr { top: -11.5px; }
 .sg-pj .pj-stack h2 { border-bottom-color: transparent; }
 @media (min-width: 761px) { .sg-view-video { width: 65%; aspect-ratio: auto; object-fit: cover; object-position: 30% center; } } /* (Dec 11) video takes the right 65% only, less overlap with the copy */
+/* (Dec 11) PE problems: much more room above the section; the header rule runs edge to edge (the frame squares stay on the rails) */
+.sg-pj.bp { margin-top: clamp(120px, 14vw, 220px); }
+.sg-pj .sg-pj-pin::before { content: ""; position: absolute; left: 0; right: 0; top: var(--pj-rule, 0px); height: 1px; background: var(--rule); pointer-events: none; }
+.sg-pj.pj-flat .sg-pj-pin::before { display: none; }

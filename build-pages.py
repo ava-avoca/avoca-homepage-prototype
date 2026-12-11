@@ -90,7 +90,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "436"  # bumped Dec 11 (customers film + bento, Lottie arrows)
+V = "437"  # bumped Dec 11 (customers film + bento, Lottie arrows)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
