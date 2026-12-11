@@ -278,3 +278,26 @@
     open(f.querySelector('input[type="email"]')?.value || "");
   }, true);
 })();
+
+// Enterprise "Built around your customer": one stop round the ring lights at a time (its outcome chip shows), stepping on every
+// 2.6 s while the ring is on screen; hovering a stop holds it there. Phones show the lit stop in the middle (.cc-now).
+(() => {
+  const ring = document.querySelector(".cc-ring");
+  if (!ring) return;
+  const dots = [...ring.querySelectorAll(".cc-dot")], labs = [...ring.querySelectorAll(".cc-lab")], now = ring.querySelector(".cc-now");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let k = 0, t = null, held = false, seen = false;
+  const set = (i) => {
+    k = i;
+    dots.forEach((d, j) => d.classList.toggle("is-on", j === i));
+    labs.forEach((l, j) => l.classList.toggle("is-on", j === i));
+    if (now) now.innerHTML = labs[i].innerHTML;
+  };
+  const run = () => { clearInterval(t); if (seen && !held && !still) t = setInterval(() => set((k + 1) % labs.length), 2600); };
+  labs.forEach((l, i) => {
+    l.addEventListener("mouseenter", () => { held = true; set(i); run(); });
+    l.addEventListener("mouseleave", () => { held = false; run(); });
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: 0.3 }).observe(ring);
+  set(0);
+})();

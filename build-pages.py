@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "316"
+V = "317"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -1478,6 +1478,38 @@ def _sgview(P):
       <div class="sg-view-copy"><h2 id="sgView">{_e(V["title"]).replace(chr(10), "<br>")}</h2><p>{_e(V["sub"])}</p></div>{feats}
     </section>
 """
+# Enterprise "Built around your customer" (Carey, Dec 11: "tackle the full customer journey in one platform… use kind of the circle:
+# you focus on the customer and their journey"): the homepage rings' look, the customer in the middle and one stop per touchpoint
+# round the ring (touchpoint + product; the lit one shows its outcome chip), the four points beside it. segments.js steps the light.
+import math
+_RG_IC = dict(re.findall(r'"([a-zA-Z]+)": "(M[^"]+)"', open("rings.js").read()))  # the rings list's icons (team, sync, view, score…)
+_CC_OK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+def _sgcirc(P):
+    C = P.get("circle")
+    if not C: return ""
+    n = len(C["stops"]); dots = []; stops = []
+    for k, s in enumerate(C["stops"]):
+        a = math.radians(-90 + k * 360 / n); c, si = math.cos(a), math.sin(a)
+        side = "t" if si < -.9 else "b" if si > .9 else "r" if c > 0 else "l"
+        dots.append(f'<i class="cc-dot" style="left:{50 + 38 * c:.2f}%;top:{50 + 38 * si:.2f}%"></i>')
+        stops.append(f'<li class="cc-lab" data-side="{side}" style="left:{50 + 45.5 * c:.2f}%;top:{50 + 45.5 * si:.2f}%"><b>{_e(s["t"])}</b><em>{_e(s["p"])}</em>'
+                     f'<span class="cc-ok">{_CC_OK}{_e(s["ok"])}</span></li>')
+    pts = "".join(f'<li><span class="cc-ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="{_RG_IC.get(p["icon"], "")}"/></svg></span>'
+                  f'<div><h3>{_e(p["title"])}</h3><p>{_e(p["text"])}</p></div></li>' for p in C["points"])
+    return f"""    <section class="sg-circ" aria-labelledby="sgCirc">
+      <div class="sg-circ-in">
+        <div class="cc-copy"><h2 id="sgCirc">{_e(C["title"])}</h2><p class="cc-sub">{_e(C["sub"])}</p><ul class="cc-pts" role="list">{pts}</ul></div>
+        <div class="cc-stage">
+          <div class="cc-ring">
+            <svg class="cc-rings" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41" class="r1"/><circle cx="50" cy="50" r="38.6" class="r2"/><circle cx="50" cy="50" r="36.5" class="r3"/><circle cx="50" cy="50" r="34.6" class="r4"/></svg>
+            {"".join(dots)}
+            <div class="cc-me"><img src="assets/av3.webp" alt="" width="103" height="103" loading="lazy" decoding="async"><span class="cc-who">{_e(C["who"])}</span><div class="cc-now" aria-hidden="true"></div></div>
+            <ol class="cc-stops" aria-label="Your customer's journey">{"".join(stops)}</ol>
+          </div>
+        </div>
+      </div>
+    </section>
+"""
 def _sgcred(t):
     # the credibility line: big display type on two lines (split at "|", else at the word nearest the middle), second line indented;
     # segments.js fills it letter by letter as it scrolls in
@@ -1717,7 +1749,7 @@ for P in _sg:
 """
     pg = sghead.replace("{TITLE}", f'{_e(P["seo_title"])} | Avoca') + "\n" + top.replace('<body class="cms">', f'<body class="cms cr-body sg-body" data-seg="{P["slug"]}">') + f"""
   <main class="cr-page sg-page">
-{hero_sec}{bk_sec}{pil_html}{f"""    <section class="sg-flow" aria-labelledby="sgFlow">
+{hero_sec}{bk_sec}{_sgcirc(P)}{pil_html}{f"""    <section class="sg-flow" aria-labelledby="sgFlow">
       <ul class="sg-flow-dots" role="list" aria-label="Problems Avoca solves">{_sgflow(P["flow"])}</ul>
       <hr class="sg-flow-line"><p class="sg-flow-cap is-p" aria-hidden="true">Before</p><p class="sg-flow-cap is-s" aria-hidden="true">With Avoca</p>
       <div class="sg-flow-head"><h2 id="sgFlow">{_e(P["flow"]["title"])}</h2>{f'<p>{_e(P["flow"]["sub"])}</p>' if P["flow"].get("sub") else ""}</div>

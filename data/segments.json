@@ -814,12 +814,12 @@
       "slug": "enterprise",
       "nav": "Enterprise",
       "icon": "buildings",
-      "seo_title": "Enterprise AI for Home Services Contact Centers",
-      "meta": "First-ring, overflow and after-hours AI across every location, with SOC 2 Type 2, SSO and a dedicated deployment team.",
+      "seo_title": "Enterprise: The Full Customer Journey in One Platform",
+      "meta": "Avoca has something for every customer touchpoint, from the first search to the next visit: one platform, one login for your whole team, systems that talk to each other. SOC 2 Type 2 and SSO.",
       "hero": {
         "eyebrow": "",
-        "title": "Your brand at its best,\nat every location",
-        "sub": "A best-in-class customer experience on every call, in your brand's voice, rolled out location by location.",
+        "title": "The full customer journey,\nin one platform",
+        "sub": "Something for every touchpoint, from the first search to the next visit. One seamless experience for your customers, one login for your team.",
         "cta": {
           "label": "Talk to our enterprise team",
           "href": "demo.html"
@@ -878,7 +878,7 @@
         ],
         "cred": "",
         "badges": [],
-        "title_hi": "Your brand at its best",
+        "title_hi": "The full customer journey",
         "photos": [
           {
             "src": "https://cdn.sanity.io/images/neepyjvo/production/b5e17ec42c1d8982b2301852a6f904d04becb54d-2526x1380.png?w=1200&fm=jpg&q=80",
@@ -981,9 +981,27 @@
         }
       },
       "story": {
-        "title": "White-glove service at Milestone's scale",
-        "body": "Milestone's AI CSR books 1,000+ jobs a month, so its team spends more time on white-glove service.",
+        "title": "One platform, start to finish",
+        "body": "Brody Pennell moved four platforms onto Avoca. HL Bowman runs every touchpoint on one stack.",
         "slides": [
+          {
+            "name": "Brody Pennell",
+            "img": "https://cdn.sanity.io/images/neepyjvo/production/ff6f52fd07b6be4ddb80294681a2c6264e887cbc-2542x1456.png?w=1920&fm=jpg&q=80",
+            "big": "~70% → 90%",
+            "label": "booking rate after moving four platforms onto Avoca",
+            "quote": "We can buy three, four, or five more locations and not worry about plugging them into what we already have. This was a fire I didn't need burning. Now my customers are happy, my employees are happy, and I'm happy because of that.",
+            "by": "Lawrence Castillo, President, Brody Pennell",
+            "href": "customer.html?slug=brody-pennell-platform-consolidation"
+          },
+          {
+            "name": "HL Bowman",
+            "img": "assets/customers/hlbowman-poster.jpg",
+            "big": "$350 → $215",
+            "label": "cost per conversion, with one stack across every touchpoint",
+            "quote": "The best decision I've ever made for the business.",
+            "by": "Bryan Enders, President, HL Bowman",
+            "href": "customer.html?slug=hl-bowman"
+          },
           {
             "name": "Milestone",
             "img": "https://cdn.sanity.io/images/neepyjvo/production/b5e17ec42c1d8982b2301852a6f904d04becb54d-2526x1380.png?w=1920&fm=jpg&q=80",
@@ -992,15 +1010,6 @@
             "quote": "The partner that you choose matters when it comes to implementing something as critical as AI in your business. The quality of the product matters. And then also the flexibility of that team to listen to what you're trying to achieve.",
             "by": "Alan Tuttle, Chief Business Officer, Milestone",
             "href": "customer.html?slug=milestone-electric-scaling"
-          },
-          {
-            "name": "Shipley Energy",
-            "img": "https://cdn.sanity.io/images/neepyjvo/production/1285d3f8b2de680665ab60c1481541030a6cbba8-2412x1410.png?w=1920&fm=jpg&q=80",
-            "big": "0 min",
-            "label": "on hold on the coldest days, down from 20–30",
-            "quote": "This past winter, which was particularly cold in the Northeast, we were able to run 39 instances simultaneously, and there was just no way that with our call center size we would be able to accommodate that many additional calls at the same time.",
-            "by": "Matt Sommer, President, Shipley Energy",
-            "href": "customer.html?slug=shipley-energy-complexity"
           }
         ],
         "band": "enterprise"
@@ -1034,6 +1043,10 @@
           "a": "Yes. Each location gets your greeting, voice, services, fees and booking rules, and you choose when the agent says it's a digital assistant."
         },
         {
+          "q": "Do we have to move everything at once?",
+          "a": "No. Most teams start with one touchpoint, often calls or leads, prove it at one location, then add the next. Every product you add runs on the same platform and login."
+        },
+        {
           "q": "Does Avoca replace our contact center?",
           "a": "It doesn't have to. Most enterprise teams start with overflow and after hours, then decide call type by call type what the AI handles first."
         },
@@ -1051,85 +1064,90 @@
         }
       ],
       "close": {
-        "title": "Your best experience, at every location",
+        "title": "Every touchpoint. One platform.",
         "body": "",
         "button": "Talk to our enterprise team"
       },
       "flow": {
-        "title": "How Avoca raises the bar at every location",
-        "sub": "One customer experience, in your brand's voice, wherever they call.",
+        "title": "One platform, from first search to repeat visit",
+        "sub": "Every step hands the next one the full story.",
         "items": [
           {
-            "p": "Each location sounds different",
-            "s": "Your brand's voice, everywhere"
+            "p": "A different tool per channel",
+            "s": "One platform, every touchpoint"
+          },
+          {
+            "p": "Leads wait hours",
+            "s": "Answered in 30 seconds"
           },
           {
             "p": "Callers on hold at peak",
             "s": "Answered on the first ring"
           },
           {
-            "p": "After hours goes to voicemail",
-            "s": "Answered 24/7"
+            "p": "Customers repeat themselves",
+            "s": "Every handoff keeps the context"
           },
           {
-            "p": "QA hears a sliver of calls",
-            "s": "Every call scored"
+            "p": "A login for every system",
+            "s": "One login for the whole team"
           },
           {
-            "p": "Months to launch a location",
-            "s": "Live in weeks"
+            "p": "Silence before the job",
+            "s": "Texts before, during and after"
           },
           {
-            "p": "Scripts drift by location",
-            "s": "One playbook, every location"
+            "p": "Data stuck in silos",
+            "s": "One record of every customer"
           },
           {
-            "p": "Leads wait hours",
-            "s": "Called back in seconds"
-          },
-          {
-            "p": "A different tool per channel",
-            "s": "One system, every channel"
+            "p": "Past customers forgotten",
+            "s": "Reached when they're due"
           }
         ]
       },
       "products": [
         {
-          "title": "Sound like you.",
-          "text": "Load your greeting, voice, services and booking rules, so every call sounds like your best CSR.",
+          "title": "They search.",
+          "text": "Attract puts you wherever they look: AI answers, Google, ads and your website.",
+          "stage": 0
+        },
+        {
+          "title": "They reach out.",
+          "text": "Speed to Lead replies to every form, text and lead site in 30 seconds, before they call someone else.",
           "stage": 1
         },
         {
-          "title": "Pilot one location.",
-          "text": "Start with one location or call type and measure booking rate against today's setup.",
+          "title": "They call.",
+          "text": "AI CSR answers every call in your brand's voice, day or night, and books it straight into your CRM.",
           "stage": 2
         },
         {
-          "title": "Roll out.",
-          "text": "Take the same playbook location by location, each with its own hours, fees and service area.",
-          "stage": 4
+          "title": "You do the job.",
+          "text": "Reminders, ETA texts and a thank-you after, so every customer hears from you before, during and after the job.",
+          "stage": 6
         },
         {
-          "title": "Raise the bar.",
-          "text": "Coach scores every call, AI and CSR, so the experience keeps getting better everywhere.",
-          "stage": 5
+          "title": "They're due again.",
+          "text": "Outbound reaches them when they're due for maintenance, a renewal or the estimate they never booked.",
+          "stage": 3
         }
       ],
       "view": {
-        "title": "One view\nEvery location",
-        "sub": "Every location's calls, bookings and call quality in one place",
+        "title": "One login\nEvery location",
+        "sub": "Your whole team sees every location's calls, leads, bookings and call quality in one place",
         "features": [
+          {
+            "title": "One login for the whole team",
+            "text": "CSRs, dispatch, marketing and managers, each with their own view."
+          },
+          {
+            "title": "Every customer's full history",
+            "text": "Calls, texts, bookings and jobs on one record."
+          },
           {
             "title": "Booking rate by location",
             "text": "See which locations convert and which fall behind."
-          },
-          {
-            "title": "One QA rubric, scored live",
-            "text": "Every call is graded against the same standard."
-          },
-          {
-            "title": "Every location, one dashboard",
-            "text": "Calls, bookings and revenue side by side."
           },
           {
             "title": "Avo flags what changed",
@@ -1162,8 +1180,8 @@
         "stat_sub": "handled / month"
       },
       "modal": {
-        "title": "One customer experience at every location",
-        "sub": "See in 30 minutes how Avoca answers every call in your brand's voice, across every location.",
+        "title": "The full customer journey in one platform",
+        "sub": "See in 30 minutes how Avoca covers every touchpoint, with one login for your whole team.",
         "consent": "I agree to receive emails and calls from Avoca about my demo. See our Privacy Policy.",
         "trust": "Trusted by leading service companies",
         "logos": [
@@ -1203,6 +1221,65 @@
             "img": "assets/segments/sila-crew.jpg",
             "logo": "assets/l-sila.svg",
             "mono": true
+          }
+        ]
+      },
+      "circle": {
+        "title": "Built around your customer",
+        "sub": "We built something for every touchpoint of their journey, so it all feels like one seamless experience.",
+        "who": "Your customer",
+        "stops": [
+          {
+            "t": "They search",
+            "p": "Attract",
+            "ok": "Found you on Google"
+          },
+          {
+            "t": "They reach out",
+            "p": "Speed to Lead",
+            "ok": "Texted back in 30s"
+          },
+          {
+            "t": "They call",
+            "p": "AI CSR",
+            "ok": "Answered on the first ring"
+          },
+          {
+            "t": "They book online",
+            "p": "Simple Scheduler",
+            "ok": "Booked for Tue, 9–11"
+          },
+          {
+            "t": "You do the job",
+            "p": "Avo in the Field",
+            "ok": "On the way, ETA 8:15"
+          },
+          {
+            "t": "They're due again",
+            "p": "Outbound",
+            "ok": "Tune-up booked"
+          }
+        ],
+        "points": [
+          {
+            "icon": "view",
+            "title": "Something for every touchpoint",
+            "text": "Search, leads, calls, booking, the job and the next visit, all from Avoca."
+          },
+          {
+            "icon": "score",
+            "title": "A seamless customer experience",
+            "text": "Customers get the same fast answer in your brand's voice, wherever they reach you."
+          },
+          {
+            "icon": "team",
+            "title": "One login for your whole team",
+            "text": "CSRs, dispatchers, marketers and managers work from one place."
+          },
+          {
+            "icon": "sync",
+            "title": "Systems that talk to each other",
+            "text": "Each step passes the customer's history to the next, so no one starts over."
           }
         ]
       }

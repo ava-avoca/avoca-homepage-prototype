@@ -1031,3 +1031,72 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
 @media (max-width: 760px) { .sg-view-video { width: 100%; } }
 /* one view (Dec 10): the 4:3 film's last frame, still, full section height (100svh), pinned right */
 @media (min-width: 761px) { .sg-view-video { top: 0; bottom: auto; right: 0; left: auto; height: 100svh; width: auto; max-width: none; aspect-ratio: 4 / 3; object-fit: cover; object-position: right center; } }
+/* Enterprise "Built around your customer" (Carey, Dec 11): the homepage rings' look with the customer in the middle and a stop per
+   touchpoint round the ring; the lit stop shows its outcome chip (segments.js steps it). Copy + four points beside it. */
+.sg-circ { padding: clamp(80px, 8vw, 128px) var(--nav-r, var(--pad)) clamp(64px, 6vw, 96px) var(--nav-l, var(--pad)); }
+.sg-circ-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(32px, 4vw, 72px); align-items: center; max-width: 1440px; margin: 0 auto; }
+.cc-copy h2 { margin: 0; padding-bottom: 24px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); font: 500 clamp(2rem, 2.8vw, 3rem)/1.1 var(--sans); letter-spacing: -.03em; color: var(--ink); }
+.cc-sub { margin: 24px 0 0; max-width: 34ch; font: 500 1.125rem/1.45 var(--sans); color: #5b6478; }
+.cc-pts { margin: 36px 0 0; padding: 0; list-style: none; }
+.cc-pts li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; padding: 18px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.cc-pts li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+.cc-ic { width: 24px; height: 24px; margin-top: 1px; color: var(--blue); }
+.cc-ic svg { display: block; width: 100%; height: 100%; }
+.cc-pts h3 { margin: 0; font: 600 1.125rem/1.3 var(--sans); color: var(--ink); }
+.cc-pts p { margin: 6px 0 0; font: 400 .9375rem/1.45 var(--sans); color: #5b6478; }
+.cc-stage { padding: 64px clamp(130px, 11vw, 160px); }
+.cc-ring { position: relative; width: 100%; max-width: 480px; aspect-ratio: 1; margin: 0 auto; }
+.cc-rings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cc-rings circle { fill: none; }
+.cc-rings .r1 { stroke: var(--blue); stroke-width: 2.6; }
+.cc-rings .r2 { stroke: var(--navy); stroke-width: 2.2; }
+.cc-rings .r3 { stroke: color-mix(in srgb, var(--blue) 55%, var(--sky)); stroke-width: 2; }
+.cc-rings .r4 { stroke: var(--sky); stroke-width: 1.8; }
+.cc-dot { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; background: #fff; border: 2px solid var(--navy); box-sizing: border-box; transition: background .4s, border-color .4s; }
+.cc-dot.is-on { background: var(--blue); border-color: #fff; }
+.cc-me { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.cc-me img { display: block; width: clamp(72px, 7vw, 104px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px color-mix(in srgb, var(--sky) 30%, transparent); }
+.cc-who { padding: 6px 10px; background: var(--navy); color: #fff; font: 500 .8125rem/1 var(--sans); white-space: nowrap; }
+.cc-now { display: none; }
+.cc-stops { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.cc-lab { position: absolute; display: flex; flex-direction: column; gap: 3px; width: max-content; max-width: 150px; pointer-events: auto; cursor: default; }
+.cc-lab[data-side="t"] { transform: translate(-50%, -100%); align-items: center; text-align: center; }
+.cc-lab[data-side="b"] { transform: translate(-50%, 0); align-items: center; text-align: center; }
+.cc-lab[data-side="r"] { transform: translate(0, -50%); align-items: flex-start; }
+.cc-lab[data-side="l"] { transform: translate(-100%, -50%); align-items: flex-end; text-align: right; }
+.cc-lab b, .cc-now b { font: 600 .9375rem/1.2 var(--sans); color: var(--ink); transition: color .4s; }
+.cc-lab em, .cc-now em { font: 500 .8125rem/1.2 var(--sans); font-style: normal; color: #5b6478; }
+.cc-lab.is-on b { color: var(--blue); }
+.cc-ok { position: absolute; display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; background: #fff; color: var(--ink); font: 500 .75rem/1 var(--sans); white-space: nowrap;
+  box-shadow: 0 6px 18px -8px rgba(13, 32, 79, .35); opacity: 0; transition: opacity .45s; }
+.cc-ok svg { width: 12px; height: 12px; color: var(--blue); flex: none; }
+.cc-lab .cc-ok { top: calc(100% + 8px); }
+.cc-lab[data-side="t"] .cc-ok { top: auto; bottom: calc(100% + 8px); }
+.cc-lab[data-side="l"] .cc-ok { right: 0; }
+.cc-lab[data-side="r"] .cc-ok { left: 0; }
+.cc-lab.is-on .cc-ok { opacity: 1; }
+@media (max-width: 1180px) {
+  /* stacked: headline and sub, then the ring, then the points */
+  .sg-circ-in { grid-template-columns: 1fr; row-gap: 0; }
+  .cc-copy { display: contents; }
+  .cc-copy h2 { order: 1; max-width: 20ch; }
+  .cc-sub { order: 2; }
+  .cc-stage { order: 3; }
+  .cc-pts { order: 4; }
+  .cc-pts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .cc-pts li:nth-last-child(2) { border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+  .cc-stage { padding: 72px 150px; }
+}
+/* phones: no labels round the ring; the lit stop shows in the middle under the customer */
+@media (max-width: 767px) {
+  .cc-pts { display: block; }
+  .cc-pts li:nth-last-child(2) { border-bottom: 0; }
+  .cc-stage { padding: 8px 0 0; }
+  .cc-ring { max-width: 340px; }
+  .cc-stops { display: none; }
+  .cc-me { gap: 8px; }
+  .cc-me img { width: 64px; }
+  .cc-now { display: flex; flex-direction: column; align-items: center; gap: 3px; min-height: 74px; text-align: center; }
+  .cc-now .cc-ok { position: static; margin-top: 6px; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .cc-dot, .cc-lab b, .cc-ok { transition: none; } }
