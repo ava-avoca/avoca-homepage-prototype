@@ -63,7 +63,7 @@
   --ls-heading: -.02em;
 
   /* ---------- Layout (Figma 1728 frame) ---------- */
-  --fw: min(1488px, calc(100% - 48px));   /* blueprint rails */
+  --fw: min(1488px, calc(100% - 80px));   /* blueprint rails */
   --content: 1350px;                       /* content column, 12 col */
   --gutter: 24px;
 

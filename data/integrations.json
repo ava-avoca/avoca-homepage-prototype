@@ -6,51 +6,196 @@
   },
   "bento": {
     "title": "Built into your board.",
-    "feature": {"title": "Certified ServiceTitan app with real-time, two-way booking", "body": "The job is on the board when the call ends.", "link": ["See the ServiceTitan integration", "https://www.avoca.ai/integrations/servicetitan"]},
+    "feature": {
+      "title": "Certified ServiceTitan app with real-time, two-way booking",
+      "body": "The job is on the board when the call ends.",
+      "link": [
+        "See the ServiceTitan integration",
+        "https://www.avoca.ai/integrations/servicetitan"
+      ]
+    },
     "stats": [
-      {"num": "20+", "label": "tools connected"},
-      {"num": "24/7", "label": "booking, straight to your board"}
+      {
+        "num": "20+",
+        "label": "tools connected"
+      },
+      {
+        "num": "24/7",
+        "label": "booking, straight to your board"
+      }
     ],
-    "leads": {"title": "Every lead source, answered.", "body": "Google LSA, Thumbtack, Yelp and Facebook leads get a call or text back from Avoca."}
+    "leads": {
+      "title": "Every lead source, answered.",
+      "body": "Google LSA, Thumbtack, Yelp and Facebook leads get a call or text back from Avoca.",
+      "sources": [
+        {
+          "name": "Google",
+          "logo": "google"
+        },
+        {
+          "name": "Thumbtack",
+          "logo": "thumbtack"
+        },
+        {
+          "name": "Yelp",
+          "logo": "yelp"
+        },
+        {
+          "name": "Facebook",
+          "logo": "facebook"
+        }
+      ]
+    }
   },
   "shelves": [
-    {"title": "Field service software", "lede": "Book, reschedule and update jobs where your team already works.", "apps": [
-      ["ServiceTitan", "service_titan", "Certified app with real-time, two-way booking.", "https://www.avoca.ai/integrations/servicetitan"],
-      ["Housecall Pro", "house_call_pro", "Books jobs straight into Housecall Pro."],
-      ["Jobber", "jobber", "Books jobs straight into Jobber."],
-      ["FieldRoutes", "fieldroutes", "Books jobs straight into FieldRoutes."],
-      ["Workiz", "workiz", "Books jobs straight into Workiz."]
-    ]},
-    {"title": "Lead sources", "lede": "New leads get a call or text back while they're still deciding.", "apps": [
-      ["Google LSA", "google", "Answer and book Local Services leads.", "https://www.avoca.ai/google-lsa"],
-      ["Thumbtack", "thumbtack", "Native replies to Thumbtack requests."],
-      ["Yelp", "yelp", "Follow up on Yelp requests fast."],
-      ["Facebook Lead Ads", "facebook", "Call back Facebook leads in seconds."]
-    ]},
-    {"title": "CRM", "lede": "Every call and lead logged where your sales team looks.", "apps": [
-      ["HubSpot", "hubspot", "Calls and leads logged in HubSpot."],
-      ["Salesforce", "salesforce", "Calls and leads logged in Salesforce."],
-      ["Dynamics 365", "dynamics365_scalable", "Calls and leads logged in Dynamics 365."]
-    ]},
-    {"title": "Auto shop software", "lede": "Appointments booked into the shop system your advisors use.", "apps": [
-      ["Shopmonkey", "shopmonkey", "Books appointments into Shopmonkey."],
-      ["Tekmetric", "tekmetric", "Books appointments into Tekmetric."],
-      ["AutoLeap", "autoleap", "Books appointments into AutoLeap."],
-      ["AutoOps", "autoops", "Books appointments into AutoOps."],
-      ["CCC ONE", "cccone", "Works alongside CCC ONE."]
-    ]},
-    {"title": "Phones and calendars", "lede": "Keep your numbers and your calendar. Avoca works with both.", "apps": [
-      ["Twilio", "twilio", "Works with your Twilio numbers."],
-      ["Vonage", "vonage", "Works with your Vonage phones."],
-      ["Google Calendar", "google_calendar", "Books appointments into Google Calendar."]
-    ]}
+    {
+      "title": "Field service software",
+      "lede": "Book, reschedule and update jobs where your team already works.",
+      "apps": [
+        [
+          "ServiceTitan",
+          "service_titan",
+          "Certified app with real-time, two-way booking.",
+          "https://www.avoca.ai/integrations/servicetitan"
+        ],
+        [
+          "Housecall Pro",
+          "house_call_pro",
+          "Books jobs straight into Housecall Pro."
+        ],
+        [
+          "Jobber",
+          "jobber",
+          "Books jobs straight into Jobber."
+        ],
+        [
+          "FieldRoutes",
+          "fieldroutes",
+          "Books jobs straight into FieldRoutes."
+        ],
+        [
+          "Workiz",
+          "workiz",
+          "Books jobs straight into Workiz."
+        ]
+      ]
+    },
+    {
+      "title": "Lead sources",
+      "lede": "New leads get a call or text back while they're still deciding.",
+      "apps": [
+        [
+          "Google LSA",
+          "google",
+          "Answer and book Local Services leads.",
+          "https://www.avoca.ai/google-lsa"
+        ],
+        [
+          "Thumbtack",
+          "thumbtack",
+          "Native replies to Thumbtack requests."
+        ],
+        [
+          "Yelp",
+          "yelp",
+          "Follow up on Yelp requests fast."
+        ],
+        [
+          "Facebook Lead Ads",
+          "facebook",
+          "Call back Facebook leads in seconds."
+        ]
+      ]
+    },
+    {
+      "title": "CRM",
+      "lede": "Every call and lead logged where your sales team looks.",
+      "apps": [
+        [
+          "HubSpot",
+          "hubspot",
+          "Calls and leads logged in HubSpot."
+        ],
+        [
+          "Salesforce",
+          "salesforce",
+          "Calls and leads logged in Salesforce."
+        ],
+        [
+          "Dynamics 365",
+          "dynamics365_scalable",
+          "Calls and leads logged in Dynamics 365."
+        ]
+      ]
+    },
+    {
+      "title": "Auto shop software",
+      "lede": "Appointments booked into the shop system your advisors use.",
+      "apps": [
+        [
+          "Shopmonkey",
+          "shopmonkey",
+          "Books appointments into Shopmonkey."
+        ],
+        [
+          "Tekmetric",
+          "tekmetric",
+          "Books appointments into Tekmetric."
+        ],
+        [
+          "AutoLeap",
+          "autoleap",
+          "Books appointments into AutoLeap."
+        ],
+        [
+          "AutoOps",
+          "autoops",
+          "Books appointments into AutoOps."
+        ],
+        [
+          "CCC ONE",
+          "cccone",
+          "Works alongside CCC ONE."
+        ]
+      ]
+    },
+    {
+      "title": "Phones and calendars",
+      "lede": "Keep your numbers and your calendar. Avoca works with both.",
+      "apps": [
+        [
+          "Twilio",
+          "twilio",
+          "Works with your Twilio numbers."
+        ],
+        [
+          "Vonage",
+          "vonage",
+          "Works with your Vonage phones."
+        ],
+        [
+          "Google Calendar",
+          "google_calendar",
+          "Books appointments into Google Calendar."
+        ]
+      ]
+    }
   ],
   "trust": {
     "title": "Secure by default.",
     "cards": [
-      {"title": "SOC 2 Type II", "body": "Independently audited security controls."},
-      {"title": "Your data stays yours.", "body": "We only sync what Avoca needs to book the job."},
-      {"title": "Set up with you.", "body": "Our team connects and tests every integration with you."}
+      {
+        "title": "SOC 2 Type II",
+        "body": "Independently audited security controls."
+      },
+      {
+        "title": "Your data stays yours.",
+        "body": "We only sync what Avoca needs to book the job."
+      },
+      {
+        "title": "Set up with you.",
+        "body": "Our team connects and tests every integration with you."
+      }
     ]
   }
 }

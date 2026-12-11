@@ -74,13 +74,13 @@
     return head + `<span class="ib-line"><strong>${esc(m.l)}</strong><small>${esc(m.d)}</small></span>`;
   };
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-  const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>';
+  const arrow = '<svg data-lt="arrow-right" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>';
   const place = (t) => { const [c, cs, r, rs] = t.d, [mc, mcs, mr, mrs] = t.mb; return `--c:${c};--cs:${cs};--r:${r};--rs:${rs};--mc:${mc};--mcs:${mcs};--mr:${mr};--mrs:${mrs}`; };
   const tileHtml = (t) => {
     const big = !!t.m; /* the hero carries the product / customer card; every tile gets an industry tag */
     return `<a class="ib-tile" style="${place(t)}" href="customers.html" aria-label="${esc(t.ind)}" draggable="false">
       <img src="${t.img}" alt="" loading="lazy" decoding="async" draggable="false"${t.pos ? ` style="object-position:${t.pos}"` : ""}>
-      ${big ? `<span class="ib-card mo${t.m.logo ? " has-logo" : ""}">${t.m.logo ? `<span class="ib-logo"><img src="${t.m.logo}" alt="${esc(t.m.co || "")}" loading="lazy"></span>` : ""}<span class="ib-mo-main">${moment(t.m)}</span></span>` : ""}<span class="ib-card tag${big ? " top" : ""}"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}</span></a>`;
+      ${big ? `<span class="ib-card mo${t.m.logo ? " has-logo" : ""}">${t.m.logo ? `<span class="ib-logo"><img src="${t.m.logo}" alt="${esc(t.m.co || "")}" loading="lazy"></span>` : ""}<span class="ib-mo-main">${moment(t.m)}</span></span>` : ""}<span class="ib-card tag${big ? " top" : ""}"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}<span class="btn-blk" aria-hidden="true"><svg class="btn-blk-ar" data-lt="arrow-right" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span></a>`;
   };
   let tiles = [];
   if (SLIDER) {
@@ -120,8 +120,8 @@
     const [c, cs, r, rs] = t.at, big = cs === 4 && rs === 4, /* product moments only on the big callout squares; the rest get an industry tag */ place = `grid-column:${c + pass * PASS} / span ${cs};grid-row:${r} / span ${rs}`;
     return `<a class="ib-tile" style="${place}" href="customers.html" ${pass ? 'aria-hidden="true" tabindex="-1"' : `aria-label="${esc(t.ind)}"`}>
       <img src="${t.img}" alt="" loading="lazy" decoding="async"${t.pos ? ` style="object-position:${t.pos}"` : ""}>
-      ${big ? `<span class="ib-card mo${t.m.logo ? " has-logo" : ""}">${t.m.logo ? `<span class="ib-logo"><img src="${t.m.logo}" alt="${esc(t.m.co || "")}" loading="lazy"></span>` : ""}<span class="ib-mo-main">${moment(t.m)}</span></span><span class="ib-card tag top"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}</span>`
-        : `<span class="ib-card tag"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}</span>`}</a>`;
+      ${big ? `<span class="ib-card mo${t.m.logo ? " has-logo" : ""}">${t.m.logo ? `<span class="ib-logo"><img src="${t.m.logo}" alt="${esc(t.m.co || "")}" loading="lazy"></span>` : ""}<span class="ib-mo-main">${moment(t.m)}</span></span><span class="ib-card tag top"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}<span class="btn-blk" aria-hidden="true"><svg class="btn-blk-ar" data-lt="arrow-right" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span>`
+        : `<span class="ib-card tag"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}<span class="btn-blk" aria-hidden="true"><svg class="btn-blk-ar" data-lt="arrow-right" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span>`}</a>`;
   }).join("")).join("");
   grid.style.setProperty("--ib-pass", PASS);
   tiles = [...grid.children];

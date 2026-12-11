@@ -255,7 +255,7 @@ body.dm-body { min-height: 100vh; display: flex; flex-direction: column; }
 }
 
 /* Call accordion: same edges as the security section's frame lines below it */
-.dm-calls > .cr-wrap { box-sizing: border-box; width: min(1488px, calc(100% - 48px)); margin-inline: auto; padding-inline: 0; }
+.dm-calls > .cr-wrap { box-sizing: border-box; width: var(--fw); margin-inline: auto; padding-inline: 0; }
 /* Step two: a gap above the submit button */
 .dm-s2 .cta-fields { margin-bottom: 8px; }
 

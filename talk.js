@@ -1,4 +1,4 @@
-/* Talk to AI (talk.html): a full-screen takeover. Each voice is a generative object drawn on one canvas, on its own ground:
+/* Talk to our AI (talk.html): a full-screen takeover. Each voice is a generative object drawn on one canvas, on its own ground:
  *   one orb of particles for every voice; each voice has its own particle shape, colours and ground:
  *   Erin – squares on deep navy · Alex – circles on bright blue · Tucker – plus marks on rust orange
  * Drag / swipe / arrow keys / wheel move between voices; the ground and the ink blend as you go. Listen plays the voice and
@@ -21,12 +21,12 @@
   const SPARE = [LOOK.erin, LOOK.neal, LOOK.tucker, LOOK.carey];
   // PLACEHOLDER: a fourth voice slot for the navy world. Sanity only has three demo voices with recordings, so this has no audio
   // and can't be chosen yet; swap it for the real voice (and drop it from here) once one exists in Sanity.
-  const PLACEHOLDERS = [{ slug: "carey", name: "Carey", blurb: "Sample coming soon", placeholder: true }];
+  const PLACEHOLDERS = []; // (Dec 11) Carey removed from the voices
   // Gender and language per voice. Sanity's voice docs don't carry these yet: CONFIRM before publishing.
   const META = { erin: { gender: "Female", lang: "English" }, neal: { gender: "Male", lang: "English" }, tucker: { gender: "Male", lang: "English" }, carey: { lang: "English" } };
   const ICO = { female: "M208,96a80,80,0,1,0-88,79.6V200H88a8,8,0,0,0,0,16h32v24a8,8,0,0,0,16,0V216h32a8,8,0,0,0,0-16H136V175.6A80.11,80.11,0,0,0,208,96ZM64,96a64,64,0,1,1,64,64A64.07,64.07,0,0,1,64,96Z", male: "M216,32H168a8,8,0,0,0,0,16h28.69L154.62,90.07a80,80,0,1,0,11.31,11.31L208,59.32V88a8,8,0,0,0,16,0V40A8,8,0,0,0,216,32ZM149.24,197.29a64,64,0,1,1,0-90.53A64.1,64.1,0,0,1,149.24,197.29Z", lang: "M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm87.62,96H175.79C174,83.49,159.94,57.67,148.41,42.4A88.19,88.19,0,0,1,215.63,120ZM96.23,136h63.54c-2.31,41.61-22.23,67.11-31.77,77C118.45,203.1,98.54,177.6,96.23,136Zm0-16C98.54,78.39,118.46,52.89,128,43c9.55,9.93,29.46,35.43,31.77,77Zm11.36-77.6C96.06,57.67,82,83.49,80.21,120H40.37A88.19,88.19,0,0,1,107.59,42.4ZM40.37,136H80.21c1.82,36.51,15.85,62.33,27.38,77.6A88.19,88.19,0,0,1,40.37,136Zm108,77.6c11.53-15.27,25.56-41.09,27.38-77.6h39.84A88.19,88.19,0,0,1,148.41,213.6Z" }; // Phosphor Regular: gender-female, gender-male, globe-simple
   const ico = (path) => `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="${path}"/></svg>`;
-  const ORDER = ["erin", "carey", "neal", "tucker"]; // blue, navy, baby blue, orange; Erin starts; the strip loops, so every voice has neighbours
+  const ORDER = ["erin", "neal", "tucker"]; // blue, navy, baby blue, orange; Erin starts; the strip loops, so every voice has neighbours
   const voices = [...(D.voices || []), ...PLACEHOLDERS].sort((x, y) => (ORDER.indexOf(x.slug) + 99) % 99 - (ORDER.indexOf(y.slug) + 99) % 99)
     .map((v, i) => ({ ...v, look: LOOK[v.slug] || SPARE[i % SPARE.length], src: v.placeholder ? "" : LOOK[v.slug] ? `assets/talk/${v.slug}.mp3` : v.audio }));
   const N = voices.length; if (!N) return;

@@ -192,3 +192,15 @@
 @media (hover: hover) {
   .btn[data-variant="block"]:not([data-blk]):has(+ .btn):is(:hover, :focus-visible) { margin-right: var(--btn-h); }
 }
+/* site controls (load more, play, subscribe…): a plain hue change, no arrow (btn.js marks them data-plain) */
+.btn[data-plain] { transition: background-color .3s var(--ease-out), color .3s ease; }
+@media (hover: hover) { .btn[data-plain]:is(:hover, :focus-visible) { background: var(--btn-hover-bg); color: var(--btn-hover-fg); filter: none; } }
+.btn[data-plain] .btn-label { transform: none !important; }
+/* parchment (cream) buttons with the plain hover go to white, not blue (Dec 11) */
+.btn[data-plain]:is([data-tone="cream"], :not([data-tone])) { --btn-hover-bg: #fff; --btn-hover-fg: var(--navy); }
+/* (Dec 11) BLOCK square on a dark ground (btn.js sets data-sq="light" when the square would match the ground): white square, navy arrow */
+.btn[data-sq="light"] { --btn-sq-bg: #fff; }
+.btn[data-sq="light"] .btn-blk { background: #fff; color: var(--navy); }
+.btn[data-sq="light"] .btn-blk::before { background: color-mix(in srgb, var(--navy) 15%, transparent); }
+.btn[data-sq="dark"] { --btn-sq-bg: var(--navy); }
+.btn[data-sq="dark"] .btn-blk { background: var(--navy); color: var(--cream); }

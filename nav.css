@@ -609,3 +609,44 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
 .np-spot::before, .np-spot-item::before { opacity: 1 !important; transform: none !important; background: color-mix(in srgb, var(--navy) 4%, transparent); border: 0;
   transition: background-color .3s cubic-bezier(.33, 1, .68, 1), border-color .3s cubic-bezier(.33, 1, .68, 1) !important; }
 .np-spot:hover::before, .np-spot:focus-visible::before, .np-spot-item:hover::before, .np-spot-item:focus-visible::before { background: var(--navy); }
+
+/* Solutions menu: three equal columns, no changelog spotlight (Dec 10) */
+#np-solutions .np-spot-sol { display: none; }
+#np-solutions .np-sol { width: auto; gap: 48px; }
+#np-solutions .np-sol .np-sol-col, #np-solutions .np-sol .np-sol-col:first-child, #np-solutions .np-sol .np-sol-col + .np-sol-col, #np-solutions .np-sol .np-sol-col:last-child { width: 260px; padding-left: 0; padding-right: 0; }
+#np-solutions .np-sol .np-sol-col:first-child::after { display: none; }
+/* left-aligned on the same column starts as Who We Serve (103 / 341 / 573 at 1440) */
+#np-solutions .np-sol { gap: 40px; }
+#np-solutions .np-sol .np-sol-col:first-child { width: 198px; }
+#np-solutions .np-sol .np-sol-col.np-sol-sales { width: 192px; }
+#np-solutions .np-sol .np-sol-col:last-child { width: 260px; }
+/* Solutions: the latest-changelog spotlight takes the mission line's place past the divider, sized like Who We Serve's (Dec 11) */
+#np-solutions .np-about { display: none; }
+#np-solutions .np-spot-sol { display: flex; left: 1009px; right: 0; width: auto; }
+#np-solutions .np-spot-sol .np-spot-img { width: 100%; height: auto; aspect-ratio: 17 / 10; }
+/* spotlight cards: the little square grows on hover into a blue tile holding the Lottie arrow, pointing up-right (Dec 11) */
+.np-spot-label::after { content: none !important; }
+.np-sq { position: relative; flex: none; display: grid; place-items: center; width: 7px; height: 7px; margin: 0; overflow: hidden; background: currentColor; opacity: .7;
+  transition: width .45s cubic-bezier(.33, 1, .68, 1), height .45s cubic-bezier(.33, 1, .68, 1), margin .45s cubic-bezier(.33, 1, .68, 1), background-color .45s cubic-bezier(.33, 1, .68, 1), opacity .45s; }
+.np-sq .np-sq-ar { width: 13px; height: 13px; flex: none; color: var(--cream); opacity: 0; transition: opacity .3s ease; }
+:is(.np-spot, .np-spot-item):is(:hover, :focus-visible) .np-sq { width: 24px; height: 24px; margin: -8.5px 0; background: var(--blue); opacity: 1; }
+:is(.np-spot, .np-spot-item):is(:hover, :focus-visible) .np-sq .np-sq-ar { opacity: 1; transition-delay: .12s; }
+.np-spot-stack:hover .np-spot-item:not(:hover) .np-sq { width: 7px; height: 7px; margin: 0; background: currentColor; opacity: .7; }
+/* nav links, long hover (.75s): the square grows left into a box holding the up-right Lottie arrow (btn.js adds .np-lk-sq) */
+.np-lk-sq { position: absolute; top: 50%; right: calc(100% + 9px); width: 6px; height: 6px; translate: 0 -50%; display: grid; place-items: center; overflow: hidden;
+  background: var(--lk-sq, var(--blue)); color: var(--cream); opacity: 0; pointer-events: none;
+  transition: width .4s cubic-bezier(.33, 1, .68, 1), height .4s cubic-bezier(.33, 1, .68, 1), opacity .2s ease; }
+.np-big .np-lk-sq { right: calc(100% + 11px); width: 8px; height: 8px; }
+.np-lk-sq .np-lk-ar { width: 12px; height: 12px; flex: none; opacity: 0; transition: opacity .25s ease; }
+.np-link:is(:hover, :focus-visible) .np-lk-sq { width: 22px; height: 22px; opacity: 1; transition-delay: .75s, .75s, .75s; }
+.np-link:is(:hover, :focus-visible) .np-lk-sq .np-lk-ar { opacity: 1; transition-delay: .9s; }
+/* column colours carry over to the grown box */
+#np-solutions .np-sol-col + .np-sol-col .np-link { --lk-sq: var(--orange, #f35920); }
+#np-solutions .np-sol .np-sol-col.np-sol-sales .np-link, .np-sub:has(.np-link[href*="web-chat"]) .np-link { --lk-sq: var(--navy); }
+/* (Dec 11) plain "Log in" text link left of "Talk to our AI"; inherits the nav-link colour in every nav state */
+.nav .nav-actions { align-items: center; }
+.nav .nav-signin { display: inline-flex; align-items: center; height: 38px; padding: 0 10px; font-size: 14px; font-weight: 500; letter-spacing: -.01em; text-transform: none; white-space: nowrap; }
+@media (max-width: 1040px) { .nav .nav-signin { display: none; } }
+.m-actions .m-signin { align-self: center; padding: 0 8px; font-weight: 500; color: inherit; text-decoration: none; }
+.nav .nav-actions .nav-signin { width: auto; min-width: 0; justify-content: center; margin-right: 6px; }
+.nav .nav-actions .nav-signin::after, .nav .nav-actions .nav-signin::before { display: none; }

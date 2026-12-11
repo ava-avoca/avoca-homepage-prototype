@@ -177,9 +177,10 @@ body[data-prod="a"] #sys, body[data-prod="b"] #sys, body[data-prod="c"] #sys { v
 body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA { position: absolute; inset: 0; --grey: #d9d7d2; }
 /* the grey box forms once the sites open, then stays for every later step; only its contents change */
-.pdA .deck { position: absolute; inset: 0; overflow: hidden; isolation: isolate; border: 1px solid transparent; background: rgba(229, 221, 207, 0);
-  transition: background .5s ease, border-color .5s ease; }
-.pdA.live .deck { background: #e5ddcf; border-color: rgba(13, 32, 79, .12); transition: background .8s ease .9s, border-color .8s ease .9s; }
+/* border drawn as an outline, outside the box, so the chip fade (.ft-fx::before, painted over the deck's foot) never covers it */
+.pdA .deck { position: absolute; inset: 0; overflow: hidden; isolation: isolate; outline: 1px solid transparent; outline-offset: 0; background: rgba(229, 221, 207, 0);
+  transition: background .5s ease, outline-color .5s ease; }
+.pdA.live .deck { background: #e5ddcf; outline-color: rgba(13, 32, 79, .12); transition: background .8s ease .9s, outline-color .8s ease .9s; }
 .pdA .dw { position: absolute; width: 0; height: 0; will-change: transform; transition: left .85s var(--io), top .85s var(--io); }
 /* frame / dot / lead source: one element per dot */
 .pdA .site { position: absolute; left: 0; top: 0; width: 16px; height: 16px; background: var(--grey); display: grid; place-items: center; overflow: hidden; color: var(--navy);

@@ -261,3 +261,14 @@
 .pk-co-values li.pk-cpw > .pk-cp, .pk-co-investors li.pk-cpw > .pk-cp { position: absolute; top: 8px; right: 0; margin: 0; }
 .pk-co-investors li.pk-cpw > .pk-cp { right: 8px; color: var(--navy); }
 @media (hover: none) { .pk-cp { opacity: 1; } }
+/* (Dec 11) minimal top bar: white logo, "Become a Partner" outline + "Contact Us" (mailto) over the navy hero */
+.pk-bar { --pk-pad: clamp(24px, 4vw, 64px); position: absolute; z-index: 10; top: 0; left: 0; right: 0; }
+.pk-bar-in { display: flex; align-items: center; justify-content: space-between; height: 88px; }
+.pk-bar-logo img { display: block; height: 28px; width: auto; }
+.pk-bar-acts { display: flex; align-items: center; gap: 10px; }
+.pk-bar-ghost { display: inline-flex; align-items: center; height: 38px; padding: 0 17px; font-size: 14px; font-weight: 500; letter-spacing: -.01em;
+  color: var(--cream); text-decoration: none; border: 1px solid color-mix(in srgb, var(--cream) 20%, transparent); transition: border-color .2s ease, background-color .2s ease; }
+.pk-bar-ghost:hover { border-color: color-mix(in srgb, var(--cream) 60%, transparent); background: rgba(255, 255, 255, .1); }
+.pk-bar .btn { height: 38px; font-size: 14px; }
+@media (max-width: 560px) { .pk-bar-ghost { display: none; } .pk-bar-in { height: 72px; } }
+.pk-bar .pk-wrap.pk-bar-in { padding: 0 var(--pk-pad); }

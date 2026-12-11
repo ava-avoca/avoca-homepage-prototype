@@ -1,0 +1,206 @@
+{
+  "label": "Trusted by 70+ PE-backed service companies",
+  "note": "Must-have PE-backed platforms (Dec 11). row1: the small logo bar on page load (before the Trusted by tile). size: xl 2x2, wide 2x1, tall 1x2, '' 1x1. logo '' = no file yet.",
+  "companies": [
+    {
+      "name": "APEX Service Partners",
+      "pe": "Alpine Investors",
+      "logo": "assets/l-apex.svg",
+      "size": "",
+      "row1": true
+    },
+    {
+      "name": "Sila Services",
+      "pe": "Goldman Sachs Alternatives",
+      "logo": "assets/l-sila.svg",
+      "size": "",
+      "row1": true
+    },
+    {
+      "name": "TurnPoint Services",
+      "pe": "OMERS Private Equity",
+      "logo": "assets/cmp/switched/turnpoint.webp",
+      "size": "",
+      "row1": true
+    },
+    {
+      "name": "Straightaway Tire & Auto",
+      "pe": "O2 Investment Partners",
+      "logo": "assets/l-straightaway.svg",
+      "size": "",
+      "row1": true
+    },
+    {
+      "name": "Authority Brands",
+      "pe": "Apax Partners",
+      "logo": "assets/pe-logos/authority-brands.png",
+      "size": "",
+      "row1": true
+    },
+    {
+      "name": "NearU Services",
+      "pe": "Freeman Spogli & Co.",
+      "logo": "assets/pe-logos/nearu.png",
+      "size": "",
+      "row1": true
+    },
+    {
+      "name": "Blue Cardinal Home Services Group",
+      "pe": "Percheron Capital",
+      "logo": "assets/pe-logos/blue-cardinal.webp",
+      "size": ""
+    },
+    {
+      "name": "Champions Group Holdings",
+      "pe": "Blackstone",
+      "logo": "assets/pe-logos/champions-group.png",
+      "size": "xl",
+      "shape": "stack"
+    },
+    {
+      "name": "Classic Collision",
+      "pe": "TPG",
+      "logo": "assets/pe-logos/classic-collision.svg",
+      "size": "xl"
+    },
+    {
+      "name": "Columbia Home Services",
+      "pe": "Tenex Capital Management",
+      "logo": "assets/pe-logos/columbia-home-services.png",
+      "size": "tall",
+      "shape": "stack"
+    },
+    {
+      "name": "Flint Group",
+      "pe": "Permira",
+      "logo": "assets/pe-logos/flint-group.png",
+      "size": "wide"
+    },
+    {
+      "name": "HomeTown Services",
+      "pe": "CenterOak Partners",
+      "logo": "assets/pe-logos/hometown-services.png",
+      "size": ""
+    },
+    {
+      "name": "Intermountain Home Services",
+      "pe": "Bestige Holdings",
+      "logo": "assets/pe-logos/intermountain.svg",
+      "size": ""
+    },
+    {
+      "name": "Landmark Foundation Group",
+      "pe": "Tenex Capital Management",
+      "logo": "assets/pe-logos/landmark-foundation.png",
+      "size": ""
+    },
+    {
+      "name": "Leap Service Partners",
+      "pe": "Concentric Equity Partners",
+      "logo": "assets/pe-logos/leap-service-partners.png",
+      "size": "wide",
+      "shape": "stack"
+    },
+    {
+      "name": "Left Lane Automotive",
+      "pe": "Bertram Capital",
+      "logo": "assets/pe-logos/left-lane-automotive.png",
+      "size": ""
+    },
+    {
+      "name": "Legacy Service Partners",
+      "pe": "Gridiron Capital",
+      "logo": "assets/pe-logos/legacy-service-partners.svg",
+      "size": ""
+    },
+    {
+      "name": "Master Trades Group",
+      "pe": "L Catterton",
+      "logo": "assets/pe-logos/master-trades-group.png",
+      "size": "wide"
+    },
+    {
+      "name": "OGD Overhead Garage Door",
+      "pe": "The Sterling Group",
+      "logo": "assets/pe-logos/ogd.png",
+      "size": "tall"
+    },
+    {
+      "name": "P3 Services",
+      "pe": "Stellex Capital Management",
+      "logo": "assets/pe-logos/p3-services.svg",
+      "size": "",
+      "shape": "stack"
+    },
+    {
+      "name": "Right Time Group of Companies",
+      "pe": "Gryphon Investors",
+      "logo": "assets/pe-logos/right-time.svg",
+      "size": ""
+    },
+    {
+      "name": "Reliable Residential",
+      "pe": "Franchise Equity Partners",
+      "logo": "assets/pe-logos/reliable-residential.png",
+      "size": ""
+    },
+    {
+      "name": "T3 Services Group",
+      "pe": "The Riverside Company",
+      "logo": "assets/pe-logos/t3-services.webp",
+      "size": ""
+    },
+    {
+      "name": "The SEER Group",
+      "pe": "Genstar Capital",
+      "logo": "assets/pe-logos/seer-group.png",
+      "size": "wide",
+      "shape": "stack"
+    },
+    {
+      "name": "United Comfort Group",
+      "pe": "Littlejohn & Co.",
+      "logo": "assets/pe-logos/united-comfort-group.png",
+      "size": ""
+    },
+    {
+      "name": "USA Hometown Experts",
+      "pe": "GHK Capital Partners",
+      "logo": "assets/pe-logos/usa-hometown-experts.png",
+      "size": "",
+      "shape": "stack"
+    }
+  ],
+  "label_lines": [
+    "Trusted by",
+    "70+ PE-backed",
+    "service companies"
+  ],
+  "pe_slugs": {
+    "Alpine Investors": "alpine-investors",
+    "Goldman Sachs Alternatives": "goldman-sachs-alternatives",
+    "OMERS Private Equity": "omers",
+    "O2 Investment Partners": "o2-investment-partners",
+    "Apax Partners": "apax",
+    "Freeman Spogli & Co.": "freeman-spogli",
+    "Percheron Capital": "percheron-capital",
+    "Blackstone": "blackstone",
+    "TPG": "tpg",
+    "Tenex Capital Management": "tenex-capital",
+    "Permira": "permira",
+    "CenterOak Partners": "centeroak",
+    "Bestige Holdings": "bestige-holdings",
+    "Concentric Equity Partners": "concentric-equity",
+    "Bertram Capital": "bertram-capital",
+    "Gridiron Capital": "gridiron-capital",
+    "L Catterton": "l-catterton",
+    "The Sterling Group": "sterling-group",
+    "Stellex Capital Management": "stellex-capital",
+    "Gryphon Investors": "gryphon-investors",
+    "Franchise Equity Partners": "franchise-equity-partners",
+    "The Riverside Company": "riverside-company",
+    "Genstar Capital": "genstar-capital",
+    "Littlejohn & Co.": "littlejohn",
+    "GHK Capital Partners": "ghk-capital"
+  }
+}

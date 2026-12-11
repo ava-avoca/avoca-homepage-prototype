@@ -20,7 +20,8 @@
         "cta2": {
           "label": "Talk to our AI",
           "href": "talk.html",
-          "in_nav": true
+          "in_nav": true,
+          "in_hero": true
         }
       },
       "film": {

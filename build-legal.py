@@ -43,7 +43,7 @@ chrome_top = f'''<body class="cms legal-body">
     <div class="banner banner-blue">
       <span>Avoca raised $125M to get you more from every opportunity</span>
       <a href="blog-post.html?slug=avoca-raises-125m-series-b-1b-valuation" class="banner-link">learn more</a>
-      <svg class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      <svg data-lt="arrow-right" data-lt-rot="-45" class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
     </div>
     <div class="hero-inner">
 {nav}
@@ -53,7 +53,7 @@ chrome_top = f'''<body class="cms legal-body">
 '''
 chrome_tail = f'''
 {footer}
-  <script src="btn.js?v=3"></script>
+  <script src="btn.js?v=14"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="mobile.js?v=36"></script>
   <script src="stripes.js"></script>
@@ -76,9 +76,9 @@ NAV_ORDER = [("privacy-policy", "Privacy Policy"), ("call-info-extension-privacy
              ("data-processing-agreement", "Data Processing Agreement"), ("referrals-terms-and-conditions", "Referral Program Terms"), ("auto-campaign-terms", "Dial In, Drive Out Promotion Terms"),
              ("subject-rights", "Subject Rights")]
 SHORT = dict(NAV_ORDER)  # page H1: the short name, without the "Avoca, " prefix the source titles carry
-ARROW = '<svg class="lg-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
+ARROW = '<svg data-lt="arrow-right" class="lg-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
 
-BACK = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
+BACK = '<svg data-lt="arrow-right" data-lt-rot="-135" viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
 
 def _ico(d): return f'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>'
 I_CAL, I_CLK, I_TAG = _ico("M2.5 3.5h11v10h-11zM2.5 6.5h11M5.5 2v3M10.5 2v3"), _ico("M8 14.2A6.2 6.2 0 1 1 8 1.8a6.2 6.2 0 0 1 0 12.4zM8 4.6V8l2.4 1.6"), _ico("M2 2h6l6 6-6 6-6-6zM5 5h.01")
@@ -217,7 +217,7 @@ nf_body = f"""<body class="nf-body">
         <path id="nfDrops" class="w-drop"/>
       </g>
     </svg>
-    <a class="nf-home" href="index.html">Back home<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    <a class="nf-home" href="index.html">Back home<svg data-lt="arrow-right" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
   </main>
   <script src="404.js?v={V}"></script>
 </body>
@@ -258,7 +258,7 @@ nw_body = f"""<body class="nf-body">
       <g clip-path="url(#nwDigClip)"><text id="nwD0" class="nf-4">4</text><text id="nwD1" class="nf-4">0</text><text id="nwD2" class="nf-4">4</text></g>
       <path id="nfDrops" class="w-drop"/>
     </svg>
-    <a class="nf-home" href="index.html">Back home<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    <a class="nf-home" href="index.html">Back home<svg data-lt="arrow-right" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
   </main>
   <script src="404-walk.js?v={V}"></script>
 </body>
@@ -355,7 +355,7 @@ industries = sorted(matrix)
 mx_count = sum(len(v) for v in matrix.values())
 
 LABEL = {"built": "Built", "template": "Template only", "todo": "Not built"}
-EXT = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
+EXT = '<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
 def live_link(p):
     if p.startswith("(") or "[" in p: return f'<span class="si-path">{html.escape(p)}</span>'
     return f'<a class="si-path" href="https://www.avoca.ai{p}" target="_blank" rel="noopener">{html.escape(p)}{EXT}</a>'
@@ -374,7 +374,10 @@ mx = f'''<section class="si-group si-mx-group" id="g-product-industry" data-stat
       <div class="si-mx" style="--cols:{len(PRODUCTS)}"><span></span>{"".join(f'<span class="si-mx-h">{l}</span>' for _, l in PRODUCTS)}
       {"".join(f'<span class="si-mx-r">{nice(i)}</span>{cells(i)}' for i in industries)}</div></section>'''
 
-sitemap_rows = [r for k in ("Core pages", "Products", "Industries", "Customers", "Blog", "Changelog", "Integrations") for r in groups[k]]
+# (Dec 11) integrations is hidden from launch: no rows link to it or its /integrations/* children
+HIDE = lambda r: "/integrations" in str(r[1]) or (r[2] or "").startswith("integrations")
+for k in list(groups): groups[k] = [r for r in groups[k] if not HIDE(r)]
+sitemap_rows = [r for k in ("Core pages", "Products", "Industries", "Customers", "Blog", "Changelog") for r in groups[k]]
 off_rows = [r for k in ("Legal", "Utility", "Campaign") for r in groups[k]]
 allrows = sitemap_rows + off_rows
 tally = {s: sum(1 for r in allrows if r[3] == s) for s in LABEL}
@@ -386,7 +389,7 @@ import datetime as _dt
 def _toc_li(k, n): return f'<li><a href="#g-{re.sub(r"[^a-z]+", "-", k.lower()).strip("-")}">{html.escape(k)} <span>{n}</span></a></li>'
 si_toc = ('<aside class="lg-toc"><p class="lg-toc-h">On the sitemap</p><nav aria-label="Sitemap sections"><ul>'
           + "".join(_toc_li(k, len(groups[k])) for k in ("Core pages", "Products", "Industries")) + _toc_li("Product × industry", mx_count)
-          + "".join(_toc_li(k, len(groups[k])) for k in ("Customers", "Blog", "Changelog", "Integrations"))
+          + "".join(_toc_li(k, len(groups[k])) for k in ("Customers", "Blog", "Changelog"))
           + '</ul></nav><p class="lg-toc-h si-toc-h2">Off the sitemap</p><nav aria-label="Off-sitemap sections"><ul>'
           + "".join(_toc_li(k, len(groups[k])) for k in ("Legal", "Utility", "Campaign")) + "</ul></nav></aside>")
 snap = _dt.date.fromisoformat(SI["snapshot"]).strftime("%b %-d, %Y")
@@ -410,7 +413,7 @@ body = f'''
         <h2 class="si-part">On the sitemap <span>{len(SI["sitemap"])}</span></h2>
         {"".join(group(k, groups[k]) for k in ("Core pages", "Products", "Industries"))}
         {mx}
-        {"".join(group(k, groups[k]) for k in ("Customers", "Blog", "Changelog", "Integrations"))}
+        {"".join(group(k, groups[k]) for k in ("Customers", "Blog", "Changelog"))}
         <h2 class="si-part">Off the sitemap, still needed <span>{len(off_rows)}</span></h2>
         {"".join(group(k, groups[k]) for k in ("Legal", "Utility", "Campaign"))}
         <p class="si-empty" hidden>No pages match.</p>

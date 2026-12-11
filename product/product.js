@@ -394,13 +394,14 @@
     raf = 0;
     if (variant !== "a") return;
     const r = scroller.getBoundingClientRect();
-    const p = phone.matches ? (panelSeen ? 1 : Math.min(1, Math.max(0, (innerHeight - panel.getBoundingClientRect().top) / (innerHeight * .8))))
+    const byView = phone.matches || !!scroller.closest(".ft-timed");  // (Dec 11) timed homepage list: no pin, so start when the panel is on screen
+    const p = byView ? (panelSeen ? 1 : Math.min(1, Math.max(0, (innerHeight - panel.getBoundingClientRect().top) / (innerHeight * .8))))
       : Math.min(1, Math.max(0, 1 - r.top / innerHeight));
     mount.querySelectorAll(".dw").forEach((el) => {
       const i = +el.dataset.i, q = Math.max(0, (p - .12) / .88), e = 1 - Math.pow(1 - q, 1.8 * DOT_POW[i]);
       el.style.transform = `translateY(${((1 - e) * DOT_FROM[i]).toFixed(1)}px)`;
     });
-    const now = phone.matches ? panelSeen : (r.top <= 1 || step > 0);
+    const now = byView ? (panelSeen || step > 0) : (r.top <= 1 || step > 0);
     if (now !== live) { live = now; render(); }
   }
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });

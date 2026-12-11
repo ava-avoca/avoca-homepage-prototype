@@ -50,7 +50,7 @@
   // two stacked players: the next loop loads underneath and blur-fades in once it's actually playing (no flash)
   const video1 = video0.cloneNode(); video0.after(video1);
   const vids = [video0, video1], hlsOf = [null, null];
-  let front = 0, cur = -1, timer = 0, loadTok = 0;
+  let front = 0, cur = -1, timer = 0, loadTok = 0, onScreen = false, next = null;
   let video = video0;
   const DWELL = 10000;
 
@@ -74,7 +74,9 @@
     const k = 1 - front, v = vids[k], src = `https://stream.mux.com/${pid}.m3u8`;
     if (hlsOf[k]) { hlsOf[k].destroy(); hlsOf[k] = null; }
     // play only once a source is attached (a play() before hls.js loads fails and was never retried: the story sat on its still frame)
-    const go = () => { if (tok === loadTok) v.play().catch(() => {}); };
+    // primed before the section is on screen: buffer only; the visibility observer plays it on entry
+    next = v;
+    const go = () => { if (tok === loadTok && onScreen) v.play().catch(() => {}); };
     const attach = () => { if (tok !== loadTok) return; if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); hlsOf[k] = h; h.attachMedia(v); h.loadSource(src); } else v.src = src; v.addEventListener("canplay", go, { once: true }); go(); };
     const hs = document.getElementById("hlsjs"); // hls.js loads async; native-HLS browsers (Safari) don't need it
     // newer Chrome claims native HLS, which stalls on these streams: wait for hls.js wherever MediaSource exists (native only on iOS Safari)
@@ -83,7 +85,7 @@
     v.currentTime = 0;
     v.addEventListener("playing", () => {
       if (tok !== loadTok) return;
-      const old = front; front = k; video = v;
+      const old = front; front = k; video = v; next = null;
       v.classList.add("live"); retire(old);
     }, { once: true });
   }
@@ -91,6 +93,7 @@
 
   function show(i, user) {
     if (i === cur) return;
+    const first = cur === -1;
     cur = i;
     const s = STORIES[i];
     root.querySelectorAll(".st-tile").forEach((t, j) => t.classList.toggle("on", j === i));
@@ -120,7 +123,7 @@
       ul.style.height = "auto"; const to = ul.offsetHeight;
       ul.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 450, easing: "cubic-bezier(.16,1,.3,1)" });
       root.classList.remove("swap");
-    }, 280);
+    }, first ? 0 : 280); // first story: no swap delay, its poster has to be up already
     clearTimeout(timer);
     timer = setTimeout(() => show((cur + 1) % STORIES.length), user ? DWELL * 2 : DWELL);
   }
@@ -128,7 +131,7 @@
   const playerEl = root.querySelector(".st-player");
   playerEl.insertAdjacentHTML("beforeend",
     `<button type="button" class="st-play" aria-label="Watch the full story"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></button>` +
-    `<a href="#" class="st-more st-tag">Read more <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>`);
+    `<a href="#" class="st-more st-tag">Read Case Study<span class="btn-blk" aria-hidden="true"><svg class="btn-blk-ar" data-lt="arrow-right" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></a>`);
   const lb = document.createElement("div"); lb.className = "st-lightbox"; lb.hidden = true;
   lb.innerHTML = `<div class="st-lb-frame"></div><button type="button" class="st-lb-close" aria-label="Close video"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>`;
   document.body.appendChild(lb);
@@ -189,5 +192,15 @@
   const info = root.querySelector(".st-info");
   new IntersectionObserver(([e]) => { if (e.isIntersecting) info.classList.add("in"); }, { threshold: .35 }).observe(info);
   // only autoplay while the section is on screen
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (cur === -1) show(0); video.play().catch(() => {}); } else video.pause(); }, { threshold: .25 }).observe(root);
+  // prime the first story well before the section scrolls in (poster + stream buffering), so the player is never empty on arrival;
+  // the rotation timer only starts once it's actually on screen
+  const prime = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; prime.disconnect(); if (cur === -1) { show(0); clearTimeout(timer); timer = 0; } }, { rootMargin: "1500px 0px" });
+  prime.observe(root);
+  new IntersectionObserver(([e]) => {
+    onScreen = e.isIntersecting;
+    if (onScreen) {
+      if (cur === -1) show(0); else if (!timer) timer = setTimeout(() => show((cur + 1) % STORIES.length), DWELL);
+      (next || video).play().catch(() => {});
+    } else vids.forEach((v) => v.pause());
+  }, { threshold: .25 }).observe(root);
 })();

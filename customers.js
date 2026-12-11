@@ -63,6 +63,24 @@
     </a>`;
 
   // ---------------- CMS home ----------------
+  // shared by the customers grid and the story page's More Stories (Dec 11)
+  const IND_ICON = {"HVAC":"<path d=\"M233,135a60,60,0,0,0-89.62-35.45l16.39-65.44a8,8,0,0,0-3.45-8.68A60,60,0,1,0,95.69,128.91L30.82,147.44a8,8,0,0,0-5.8,7.32,60,60,0,0,0,44.42,60.66,60.52,60.52,0,0,0,15.62,2.07,60.07,60.07,0,0,0,59.88-62l48.48,46.92a8,8,0,0,0,9.25,1.35A60,60,0,0,0,233,135Zm-121-7a16,16,0,1,1,16,16A16,16,0,0,1,112,128ZM80,76a44,44,0,0,1,62.75-39.82L127.77,96A32,32,0,0,0,99.85,112.8,43.85,43.85,0,0,1,80,76Zm27,119.57a44,44,0,0,1-65.86-34.43l59.31-16.94A32,32,0,0,0,128,160l.91,0A43.82,43.82,0,0,1,107,195.57Zm106.17-23a43.92,43.92,0,0,1-13,14.14l-44.32-42.89a31.91,31.91,0,0,0-.59-32.57,44,44,0,0,1,57.91,61.32Z\"/>","Plumbing":"<path d=\"M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z\"/>","Electrical":"<path d=\"M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z\"/>","Pest Control":"<path d=\"M144,92a12,12,0,1,1,12,12A12,12,0,0,1,144,92ZM100,80a12,12,0,1,0,12,12A12,12,0,0,0,100,80Zm116,64A87.76,87.76,0,0,1,213,167l22.24,9.72A8,8,0,0,1,232,192a7.89,7.89,0,0,1-3.2-.67L207.38,182a88,88,0,0,1-158.76,0L27.2,191.33A7.89,7.89,0,0,1,24,192a8,8,0,0,1-3.2-15.33L43,167A87.76,87.76,0,0,1,40,144v-8H16a8,8,0,0,1,0-16H40v-8a87.76,87.76,0,0,1,3-23L20.8,79.33a8,8,0,1,1,6.4-14.66L48.62,74a88,88,0,0,1,158.76,0l21.42-9.36a8,8,0,0,1,6.4,14.66L213,89.05a87.76,87.76,0,0,1,3,23v8h24a8,8,0,0,1,0,16H216ZM56,120H200v-8a72,72,0,0,0-144,0Zm64,95.54V136H56v8A72.08,72.08,0,0,0,120,215.54ZM200,144v-8H136v79.54A72.08,72.08,0,0,0,200,144Z\"/>","Garage Door":"<path d=\"M240,192h-8V98.67a16,16,0,0,0-7.12-13.31l-88-58.67a16,16,0,0,0-17.75,0l-88,58.67A16,16,0,0,0,24,98.67V192H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM40,98.67,128,40l88,58.66V192H192V136a8,8,0,0,0-8-8H72a8,8,0,0,0-8,8v56H40ZM176,144v16H136V144Zm-56,16H80V144h40ZM80,176h40v16H80Zm56,0h40v16H136Z\"/>","Energy & Fuel":"<path d=\"M183.89,153.34a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68ZM216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z\"/>","Pools":"<path d=\"M88,149.39a8,8,0,0,0,8-8V128h64v15.29a8,8,0,0,0,16,0V32a8,8,0,0,0-16,0V48H96V32a8,8,0,0,0-16,0V141.39A8,8,0,0,0,88,149.39ZM96,112V96h64v16Zm64-48V80H96V64ZM24,168a8,8,0,0,1,8-8c14.42,0,22.19,5.18,28.44,9.34C66,173.06,70.42,176,80,176s14-2.94,19.56-6.66c6.24-4.16,14-9.34,28.43-9.34s22.2,5.18,28.44,9.34c5.58,3.72,10,6.66,19.57,6.66s14-2.94,19.56-6.66c6.25-4.16,14-9.34,28.44-9.34a8,8,0,0,1,0,16c-9.58,0-14,2.94-19.56,6.66-6.25,4.16-14,9.34-28.44,9.34s-22.2-5.18-28.44-9.34C142,178.94,137.57,176,128,176s-14,2.94-19.56,6.66c-6.24,4.16-14,9.34-28.43,9.34s-22.19-5.18-28.44-9.34C46,178.94,41.58,176,32,176A8,8,0,0,1,24,168Zm208,40a8,8,0,0,1-8,8c-9.58,0-14,2.94-19.56,6.66-6.25,4.16-14,9.34-28.44,9.34s-22.2-5.18-28.44-9.34C142,218.94,137.57,216,128,216s-14,2.94-19.56,6.66c-6.24,4.16-14,9.34-28.43,9.34s-22.19-5.18-28.44-9.34C46,218.94,41.58,216,32,216a8,8,0,0,1,0-16c14.42,0,22.19,5.18,28.44,9.34C66,213.06,70.42,216,80,216s14-2.94,19.56-6.66c6.24-4.16,14-9.34,28.43-9.34s22.2,5.18,28.44,9.34c5.58,3.72,10,6.66,19.57,6.66s14-2.94,19.56-6.66c6.25-4.16,14-9.34,28.44-9.34A8,8,0,0,1,232,208Z\"/>"};
+  const indIco = (n) => `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${IND_ICON[n] || ""}</svg>`;
+  const industriesOf = (c) => { const t = (COMPANY[c.name] || [])[1] || c.industry || "";
+    return t.replace(/Energy & Fuel( Delivery)?/, "Energy+Fuel").split(/,\s*|\s*&\s*/).map((x) => x.trim().replace("Energy+Fuel", "Energy & Fuel")).filter(Boolean); };
+  // one-line card titles (Dec 11); the long story titles stay on the story pages
+  const CARD_T = { "milestone-electric-scaling": "Milestone: Start Small, Scale Fast", "hl-bowman": "HL Bowman: The Best Decision",
+    "viking-pest-control": "Viking Pest: Deep CRM Integration", "brody-pennell-direct-mail": "Brody Pennell: Direct Mail at Speed",
+    "sila-services": "Sila: One Playbook, 40+ Brands", "gbi-pools-outbound": "GBI Pools: $100K in One Weekend",
+    "genz-ryan-outbound": "Genz-Ryan: 115 Jobs in Month One", "shipley-energy-complexity": "Shipley Energy: Fuel Market, Handled",
+    "lodi-garage-door-record-months": "Lodi: New-Build Warranty, Done Right", "brody-pennell-platform-consolidation": "Brody Pennell: Four Platforms to One",
+    "brody-pennell-customer-service-legacy": "Brody Pennell: Customer Service Legacy" };
+  // white logo shown over the navy hover; local transparent files where Sanity's logo has a solid ground
+  const CARD_LOGO = { "Brody Pennell": "assets/customers/brody-white.svg", "GBI Pools": "assets/customers/gbi-logo.png?v=4", "Shipley Energy": "assets/customers/shipley-white.png?v=1" };
+  const blCard = (c) => { const ind = industriesOf(c)[0], co = COMPANY[c.name];
+    const logo = CARD_LOGO[c.name] || (c.logo ? img(c.logo, 400) : "");
+    return `<a class="bl-card ch-card2" href="${url(c)}"><span class="bl-card-img"><img loading="lazy" src="${img(c.thumb, 720)}" alt="">${logo ? `<span class="ch-card2-lg"><img loading="lazy" src="${logo}" alt=""></span>` : ""}<span class="ch-card2-go" aria-hidden="true">Read more<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span>
+    <span class="bl-card-txt"><b title="${esc(c.title || c.name)}">${esc(CARD_T[c.slug] || c.headline || c.title || c.name)}</b><span class="bl-meta ch-card2-tags"><span class="ch-card2-tag">${ind ? indIco(ind) : ""}<span>${esc(ind || "Home services")}</span></span>${co ? `<span class="ch-card2-tag">${I_BLD}<span>${esc(co[0])}</span></span><span class="ch-card2-tag">${I_PIN}<span>${esc(co[2])}</span></span>` : ""}</span></span></a>`; };
   const home = document.getElementById("cmsHome");
   if (home) {
     const feat = ALL.find((c) => c.featured && c.youtubeId) || ALL.find((c) => c.youtubeId) || ALL[0];
@@ -71,61 +89,161 @@
     // horizontal accordion (Figma 3821:24487): one panel per company; the open panel shows the photo, logo, headline number and play;
     // the others are narrow portraits. Hover / focus / click opens a panel; play swaps the photo for the story's video in place.
     // the hero's stories, in order (Carey, Dec 10): Sila, Shipley, Brody, Viking, GBI; the first one opens
-    const HERO = ["sila-services", "shipley-energy-complexity", "brody-pennell-platform-consolidation", "viking-pest-control", "gbi-pools-outbound"];
+    const HERO = ["brody-pennell-platform-consolidation", "sila-services", "shipley-energy-complexity", "gbi-pools-outbound", "viking-pest-control"];
     const panels = HERO.map((s) => ALL.find((c) => c.slug === s)).filter(Boolean);
-    const PLAY = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>';
+    // the open panel's button: the Lottie arrow turned up-right (Dec 11); static svg until the Lottie mounts (btn.js / lottie-icons.js)
+    // the open panel's tag (Dec 11): "Read More"; on hover the BLOCK square with the Lottie arrow grows out of it (buttons.css .btn-blk)
+    const ARR_BLK = '<svg class="btn-blk-ar" data-lt="arrow-right" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
     const acc = document.getElementById("chFeature");
     acc.className = "ch-acc"; acc.setAttribute("role", "list");
     // accordion headline number per company, taken from each story's own ROI summary; companies without one show their summary line
     const ACC_STATS = { "Brody Pennell": ["90%", "booking rate, up from ~70%"],
       "Sila Services": ["$100M+", "revenue booked through Avoca this year"], "GBI Pools": ["<5 min", "response time, down from 24 hrs"],
-      "Shipley Energy": ["39", "calls handled at once on the coldest days"] };
+      "Shipley Energy": ["39 calls", "handled at once on the coldest days"] };
     // Sanity's Brody logo is an opaque navy square, which the white logo filter turns into a blank box; use the transparent file
-    const PAN_LOGO = { "Brody Pennell": "assets/customers/brody-light.svg" };
+    // hero stills picked over the Sanity hero (Dec 11): Sila = the warehouse hand-truck frame from the Sila film
+    const PAN_IMG = { "Sila Services": "assets/segments/sila-stock.jpg?v=2", "Brody Pennell": "assets/customers/brody-main.jpg?v=1",
+      "Shipley Energy": "assets/customers/shipley-main.jpg?v=1", "GBI Pools": "assets/customers/gbi-main.jpg?v=1" };
+    const PAN_LOGO = { "Brody Pennell": "assets/customers/brody-white.svg" };
+    const PAN_LOGO_W = { "Shipley Energy": "assets/customers/shipley-white.png?v=1" }; // wide logos pre-whitened with their layers kept
     acc.innerHTML = panels.map((c, i) => { const s = ACC_STATS[c.name] ? { big: ACC_STATS[c.name][0], text: ACC_STATS[c.name][0] + " " + ACC_STATS[c.name][1] } : null;
       return `<div class="ch-pan${i ? "" : " open"}" role="listitem" data-i="${i}">
-        <img class="ch-pan-img" src="${img(c.hero || c.thumb, 1400)}" alt="" ${i ? 'loading="lazy"' : ""}>
+        <img class="ch-pan-img" src="${PAN_IMG[c.name] || img(c.hero || c.thumb, 1400)}" alt="" ${i ? 'loading="lazy"' : ""}>
         <button type="button" class="ch-pan-tab" aria-expanded="${!i}" aria-label="${esc(c.name)}"></button>
         <a class="ch-pan-body" href="${url(c)}" tabindex="${i ? -1 : 0}">
-          ${PAN_LOGO[c.name] ? `<img class="ch-pan-logo sq" src="${PAN_LOGO[c.name]}" alt="${esc(c.name)}">` : c.logo ? `<img class="ch-pan-logo" src="${img(c.logo, 260)}" alt="${esc(c.name)}">` : `<b class="ch-pan-name">${esc(c.name)}</b>`}
+          ${PAN_LOGO[c.name] ? `<img class="ch-pan-logo sq" src="${PAN_LOGO[c.name]}" alt="${esc(c.name)}">` : PAN_LOGO_W[c.name] ? `<img class="ch-pan-logo" src="${PAN_LOGO_W[c.name]}" alt="${esc(c.name)}">` : c.logo ? `<img class="ch-pan-logo" src="${img(c.logo, 260)}" alt="${esc(c.name)}">` : `<b class="ch-pan-name">${esc(c.name)}</b>`}
           <span class="ch-pan-stat">${s ? `<b>${esc(s.big)}</b><span>${esc(preview(s.text.replace(s.big, "").replace(/^[\s,.:–-]+/, "").split(/\.\s/)[0].replace(/\s*\([^)]*\)?/g, "").replace(/\.$/, ""), 46))}</span>` : `<span>${esc(preview(c.roiSummary || c.excerpt || "", 60))}</span>`}</span>
         </a>
-        ${c.youtubeId ? `<button type="button" class="ch-pan-play" aria-label="Play ${esc(c.name)} video">${PLAY}</button>` : ""}
+        <a class="ch-pan-more" href="${url(c)}" tabindex="${i ? -1 : 0}" aria-label="Read the ${esc(c.name)} story">Read More<span class="btn-blk" aria-hidden="true">${ARR_BLK}</span></a>
       </div>`; }).join("");
     const open = (p) => { if (p.classList.contains("open")) return; acc.querySelectorAll(".ch-pan").forEach((x) => { const on = x === p; x.classList.toggle("open", on);
-      x.querySelector(".ch-pan-tab").setAttribute("aria-expanded", String(on)); x.querySelector(".ch-pan-body").tabIndex = on ? 0 : -1;
-      if (!on) x.querySelector("iframe")?.remove(); }); };
+      x.querySelector(".ch-pan-tab").setAttribute("aria-expanded", String(on)); x.querySelector(".ch-pan-body").tabIndex = on ? 0 : -1; const m = x.querySelector(".ch-pan-more"); if (m) m.tabIndex = on ? 0 : -1;
+      if (!on) x.querySelector("iframe")?.remove(); vidFor(x, on);
+      // the Read More block waits until the panel has finished opening, then plays (if the pointer is still on it)
+      clearTimeout(x._st); x.classList.remove("settled");
+      if (on) x._st = setTimeout(() => { x.classList.add("settled"); if (x.matches(":hover")) x.querySelector(".ch-pan-more")?.dispatchEvent(new PointerEvent("pointerenter")); }, 650); }); };
+    // active panel: opens on its still, then the story's loop (Mux) blur-fades in after 1s; closed panels pause and drop back to the still
+    const PAN_VID = { "Sila Services": "y6i7zoryusYRIUq00o3n2lfUXuP012GEC583OOOJw3Mm4", "Brody Pennell": "mB02QvuewYlR26fkzu780202R01WQq556fxH016ucXi17gQs" };
+    const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function vidFor(x, on) {
+      clearTimeout(x._vt); const id = PAN_VID[panels[+x.dataset.i]?.name]; if (!id || RM) return;
+      let v = x.querySelector(".ch-pan-vid");
+      if (!on) { x.classList.remove("vid-on"); if (v) { v.classList.remove("on"); setTimeout(() => { if (!x.classList.contains("open")) v.pause(); }, 2000); } return; }
+      x._vt = setTimeout(() => {
+        if (!v) { v = document.createElement("video"); v.className = "ch-pan-vid"; v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("aria-hidden", "true");
+          x.querySelector(".ch-pan-img").after(v); const src = `https://stream.mux.com/${id}.m3u8`;
+          if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); h.attachMedia(v); h.loadSource(src); } else v.src = src; }
+        const show = () => { if (x.classList.contains("open")) { v.classList.add("on"); x.classList.add("vid-on"); } };
+        v.play().catch(() => {}); if (v.readyState >= 3) show(); else v.addEventListener("playing", show, { once: true });
+      }, 500);
+    }
+    vidFor(acc.querySelector(".ch-pan.open"), true); acc.querySelector(".ch-pan.open")?.classList.add("settled");
+    // hovering anywhere on a panel plays the Read More block + its Lottie arrow (the arrow's own host is the Read More link)
+    acc.querySelectorAll(".ch-pan").forEach((p) => {
+      const m = p.querySelector(".ch-pan-more"); if (!m) return;
+      // the arrow's Lottie starts a beat after the box has begun sliding out
+      p.addEventListener("pointerenter", (e) => { if (e.target === p && p.classList.contains("settled")) m.dispatchEvent(new PointerEvent("pointerenter")); });
+      p.addEventListener("pointerleave", (e) => { if (e.target === p) { clearTimeout(p._lt); m.dispatchEvent(new PointerEvent("pointerleave")); } });
+    });
     acc.addEventListener("mouseover", (e) => { const p = e.target.closest(".ch-pan"); if (p && matchMedia("(hover: hover)").matches) open(p); });
     acc.addEventListener("focusin", (e) => { const p = e.target.closest(".ch-pan"); if (p) open(p); });
     acc.addEventListener("click", (e) => {
       const p = e.target.closest(".ch-pan"); if (!p) return;
       if (e.target.closest(".ch-pan-tab")) { open(p); p.querySelector(".ch-pan-body").focus({ preventScroll: true }); return; }
-      if (e.target.closest(".ch-pan-play")) { const c = panels[+p.dataset.i]; open(p);
-        p.insertAdjacentHTML("beforeend", `<iframe src="https://www.youtube-nocookie.com/embed/${c.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${esc(c.name)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`); }
     });
 
     // Early adopters video: early.js
 
-    // filters: by product, plus All
-    const products = [...new Set(ALL.flatMap((c) => c.products.map(pname)))];
-    const fEl = document.getElementById("chFilters"), grid = document.getElementById("chGrid");
-    const I_ALL = PH("M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"); // Phosphor squares-four
-    fEl.innerHTML = ["All", ...products].map((p, i) => `<button type="button" role="tab" aria-selected="${!i}" data-p="${esc(p)}">${i ? P_ICONS[p] || I_PROD : I_ALL}${esc(p)}</button>`).join("");
-    // Brody Pennell keeps two cards in the grid, Platform Consolidation and Direct Mail; its Customer Service story tells
-    // the same four-vendors-into-one story, so it stays reachable by link but is off the grid (Carey, Dec 10)
+    // Early adopters film: the PE story card, swiping through customer quotes (Dec 11). Crossfades every 8s; tabs, arrow keys and swipe move it.
+    {
+      const qBox = document.getElementById("chQuotes");
+      const Q_SLUGS = ["brody-pennell-customer-service-legacy", "gbi-pools-outbound", "lodi-garage-door-record-months", "shipley-energy-complexity", "hl-bowman"];
+      const QS = Q_SLUGS.map((s) => ALL.find((c) => c.slug === s)).filter((c) => c && c.quote && c.quoteAuthorName);
+      const QMARK = '<span class="ch-qmark" aria-hidden="true"><svg viewBox="0 0 448 512"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64L0 216zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-136z"/></svg></span>';
+      const ARR = '<svg data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+      // the moment that matters in each quote, highlighted (Dec 11)
+      const HI = { "brody-pennell-customer-service-legacy": ["now it's one, flexible system"], "gbi-pools-outbound": ["all the jobs booked on the board"],
+        "lodi-garage-door-record-months": ["closing rates are up to 70%"], "shipley-energy-complexity": ["run 39 instances simultaneously"],
+        "hl-bowman": ["The best decision I've ever made"] };
+      // condensed for the card (Dec 11): the speaker's own words, trimmed with an ellipsis, so the card never runs past ~4 lines
+      const SHORT = { "brody-pennell-customer-service-legacy": "We had four platforms that didn't talk to each other, and now it's one, flexible system.",
+        "gbi-pools-outbound": "It was just walking into the office on Monday morning and seeing all the jobs booked on the board.",
+        "lodi-garage-door-record-months": "We had our best service month in December… Our closing rates are up to 70%.",
+        "shipley-energy-complexity": "This past winter… we were able to run 39 instances simultaneously.",
+        "hl-bowman": "The best decision I've ever made for the business." };
+      const hiQ = (c) => (HI[c.slug] || []).reduce((t, h) => t.replace(esc(h), `<mark>${esc(h)}</mark>`), esc(SHORT[c.slug] || c.quote));
+      const who = (c) => esc(c.quoteAuthorName) + (c.quoteAuthorTitle ? ", " + esc(c.quoteAuthorTitle) : "") + ((c.quoteAuthorTitle || "").includes(c.name) ? "" : ", " + esc(c.name));
+      if (qBox && QS.length) {
+        qBox.innerHTML = `<div class="ch-q-stack">${QS.map((c, i) => `<figure class="ch-q${i ? "" : " is-on"}" role="tabpanel" id="chQ${i}" aria-hidden="${!!i}">
+            <blockquote>${QMARK}${hiQ(c)}</blockquote><figcaption>${who(c)}</figcaption>
+            <a class="ch-q-link" href="${url(c)}" tabindex="${i ? -1 : 0}">Read the story ${ARR}</a></figure>`).join("")}</div>`
+          + (QS.length > 1 ? `<div class="ch-q-tabs" role="tablist" aria-label="Choose a quote">${QS.map((c, i) => `<button type="button" role="tab" aria-selected="${!i}" aria-controls="chQ${i}" aria-label="${esc(c.name)}"></button>`).join("")}</div>` : "");
+        const figs = [...qBox.querySelectorAll(".ch-q")], tabs = [...qBox.querySelectorAll(".ch-q-tabs button")];
+        let qi = 0, qt = 0;
+        const go = (k) => { qi = (k + figs.length) % figs.length;
+          figs.forEach((f, j) => { f.classList.toggle("is-on", j === qi); f.setAttribute("aria-hidden", String(j !== qi)); f.querySelector("a").tabIndex = j === qi ? 0 : -1; });
+          tabs.forEach((t, j) => t.setAttribute("aria-selected", String(j === qi))); arm(); };
+        const arm = () => { clearTimeout(qt); if (figs.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches && !qBox.matches(":hover")) qt = setTimeout(() => go(qi + 1), 8000); };
+        tabs.forEach((t, j) => t.addEventListener("click", () => go(j)));
+        qBox.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(qi + 1); if (e.key === "ArrowLeft") go(qi - 1); });
+        qBox.addEventListener("mouseenter", () => clearTimeout(qt)); qBox.addEventListener("mouseleave", arm);
+        let sx = null;
+        qBox.addEventListener("pointerdown", (e) => { sx = e.clientX; });
+        qBox.addEventListener("pointerup", (e) => { if (sx === null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 40) go(qi + (d < 0 ? 1 : -1)); });
+        arm();
+      }
+    }
+
+
+    // ---- more customers, blog style (Dec 11): industry chips (from each company's trades), search, product filter, sort, grid / list ----
+    // Brody Pennell keeps two cards, Platform Consolidation and Direct Mail; its Customer Service story tells the same
+    // four-vendors-into-one story, so it stays reachable by link but is off the grid (Carey, Dec 10)
     const GRID_HIDE = ["brody-pennell-customer-service-legacy"];
-    const draw = (p) => {
-      grid.innerHTML = ALL.filter((c) => !GRID_HIDE.includes(c.slug) && (p === "All" || c.products.map(pname).includes(p))).map(card).join("");
-      fEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.p === p)));
-    };
-    fEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) draw(b.dataset.p); });
-    draw("All");
+    const POOL = ALL.filter((c) => !GRID_HIDE.includes(c.slug));
+    const INDS = Object.keys(IND_ICON).filter((n) => POOL.some((c) => industriesOf(c).includes(n)));
+    const PRODS = [...new Set(POOL.flatMap((c) => c.products.map(pname)))].sort();
+    const PAGE = 9, st = { ind: "", q: "", prod: "", sort: "new", shown: PAGE };
+    try { st.view = localStorage.getItem("avoca-customers-view") || "grid"; } catch (e) { st.view = "grid"; }
+    const tEl = document.getElementById("blTopics"), bgrid = document.getElementById("blGrid");
+    const SORTS = [["new", "Newest"], ["old", "Oldest"], ["az", "A–Z"]];
+    // default order leads with Brody Pennell's platform story (Dec 11); the other sorts are untouched
+    const PIN = "brody-pennell-platform-consolidation";
+    const sorter = { new: (a, b) => (b.slug === PIN) - (a.slug === PIN) || String(b._createdAt).localeCompare(String(a._createdAt)), old: (a, b) => String(a._createdAt).localeCompare(String(b._createdAt)), az: (a, b) => a.name.localeCompare(b.name) };
+    const listC = () => { const q = st.q.trim().toLowerCase();
+      return POOL.slice().sort(sorter[st.sort]).filter((c) => (!st.ind || industriesOf(c).includes(st.ind)) && (!st.prod || c.products.map(pname).includes(st.prod))
+        && (!q || `${c.name} ${c.headline || ""} ${c.title || ""} ${c.excerpt || ""} ${industriesOf(c).join(" ")}`.toLowerCase().includes(q))); };
+    const drawC = () => { const l = listC(); bgrid.innerHTML = l.slice(0, st.shown).map(blCard).join("");
+      document.getElementById("blEmpty").hidden = !!l.length; document.getElementById("blMoreWrap").hidden = l.length <= st.shown; };
+    const renderInds = () => { tEl.innerHTML = INDS.map((n) => `<button type="button" class="bl-topic" aria-pressed="${st.ind === n}" data-t="${esc(n)}">${indIco(n)}${esc(n)}</button>`).join(""); };
+    tEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.ind = st.ind === b.dataset.t ? "" : b.dataset.t; st.shown = PAGE; renderInds(); drawC(); });
+    let tmr; document.getElementById("blSearch").addEventListener("input", (e) => { clearTimeout(tmr); tmr = setTimeout(() => { st.q = e.target.value; st.shown = PAGE; drawC(); }, 120); });
+    document.getElementById("blMore").addEventListener("click", () => { st.shown += PAGE; drawC(); });
+    const sec = document.querySelector(".ch-more"), pops = [...sec.querySelectorAll(".bl-pop")];
+    const closeAll = (except) => pops.forEach((p) => { if (p === except) return; p.querySelector(".bl-menu").hidden = true; p.querySelector(".bl-tool").setAttribute("aria-expanded", "false"); });
+    pops.forEach((p) => p.querySelector(".bl-tool").addEventListener("click", (e) => { e.stopPropagation(); const m = p.querySelector(".bl-menu"), open = m.hidden; closeAll(p); m.hidden = !open; e.currentTarget.setAttribute("aria-expanded", String(open)); }));
+    document.addEventListener("click", (e) => { if (!e.target.closest(".bl-pop")) closeAll(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
+    const fMenu = document.getElementById("blFilterMenu"), sMenu = document.getElementById("blSortMenu"), fBtn = document.getElementById("blFilterBtn");
+    const renderMenus = () => {
+      fMenu.innerHTML = `<p class="bl-menu-h">Avoca product</p>` + [["", "Any product"], ...PRODS.map((p) => [p, p])].map(([k, l]) => `<button type="button" role="menuitemradio" aria-checked="${st.prod === k}" data-prod="${esc(k)}">${esc(l)}</button>`).join("");
+      sMenu.innerHTML = SORTS.map(([k, l]) => `<button type="button" role="menuitemradio" aria-checked="${st.sort === k}" data-sort="${k}">${l}</button>`).join("");
+      document.getElementById("blSortLbl").textContent = st.sort === "new" ? "Sort" : SORTS.find(([k]) => k === st.sort)[1];
+      fBtn.classList.toggle("on", !!st.prod); };
+    fMenu.addEventListener("click", (e) => { const b = e.target.closest("[data-prod]"); if (!b) return; st.prod = b.dataset.prod; st.shown = PAGE; renderMenus(); drawC(); closeAll(); });
+    sMenu.addEventListener("click", (e) => { const b = e.target.closest("[data-sort]"); if (!b) return; st.sort = b.dataset.sort; st.shown = PAGE; renderMenus(); drawC(); closeAll(); });
+    const views = [...sec.querySelectorAll(".bl-view")];
+    const setView = (v) => { st.view = v; bgrid.dataset.view = v; views.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === v))); try { localStorage.setItem("avoca-customers-view", v); } catch (e) {} };
+    views.forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
+    const sw = document.getElementById("blSearchWrap"), si = document.getElementById("blSearch");
+    sw.addEventListener("click", () => { sw.classList.add("open"); si.focus(); });
+    si.addEventListener("blur", () => { if (!si.value) sw.classList.remove("open"); });
+    setView(st.view); renderMenus(); renderInds(); drawC();
   }
 
   // trades list: customers home and blog home
   {
-    const TRADES = [["HVAC", "Heating, cooling and air quality"], ["Pest Control", "Recurring service and one-off treatments"], ["Energy & Fuel Delivery", "Heating oil, propane and service plans"], ["Garage Door", "Repairs, installs and new builds"], ["Automotive", "Repairs, maintenance and inspections"], ["Restoration", "Water, fire and mold damage"], ["Home Improvement", "Roofing, windows and remodels"], ["And more", ""]];
-    const trEl = document.getElementById("chTrades"); if (trEl) trEl.innerHTML = TRADES.map(([t, d]) => `<a href="#" class="ch-trade"><b>${t}</b>${d ? `<span>${d}</span>` : ""}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>`).join("");
+    const TRADES = [["HVAC", "Heating, cooling and air quality"], ["Pest Control", "Recurring service and one-off treatments"], ["Energy & Fuel Delivery", "Heating oil, propane and service plans"], ["Garage Door", "Repairs, installs and new builds"], ["Automotive", "Repairs, maintenance and inspections"], ["Restoration", "Water, fire and mold damage"], ["Home Improvement", "Roofing, windows and remodels"], ["Plumbing", "Drains, leaks and water heaters"]];
+    const trEl = document.getElementById("chTrades"); if (trEl) trEl.innerHTML = TRADES.map(([t, d]) => `<a href="#" class="ch-trade"><b>${t}</b>${d ? `<span>${d}</span>` : ""}<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>`).join("");
   }
 
   // ---------------- CMS story ----------------
@@ -135,6 +253,9 @@
     const c = ALL.find((x) => x.slug === slug) || ALL[0];
     document.title = `${c.name} | Avoca customer story`;
     document.getElementById("csTitle").textContent = c.headline;
+    // one-line description under the title: the story's ROI summary, else the excerpt's first sentence
+    const lede = document.getElementById("csLede");
+    if (lede) { const t = c.roiSummary || (c.excerpt || "").split(/(?<=\.)\s/)[0]; lede.textContent = t; lede.hidden = !t; }
     document.title = `${c.headline} | ${c.name} case study | Avoca`;
     const ld = document.createElement("script"); ld.type = "application/ld+json";
     ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Article", headline: c.headline, name: `${c.name} case study`,
@@ -148,26 +269,58 @@
     if (v) v.addEventListener("click", () => {
       v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${esc(c.name)} customer story" allow="autoplay; encrypted-media; fullscreen" allowfullscreen frameborder="0"></iframe>`;
     }, { once: true });
-    const stats = impact(c).slice(0, 2);
+    // every impact bullet that isn't "label: before → after" still renders as number / label / grey line (Dec 11): the Sanity
+    // bullets come in a few shapes ("Label: $10M+ (quarterly)", "100% call answer rate, with …", "From 11–12x to 16.4x return: …",
+    // "… with a 24% booking rate over …"); quotes never become a stat, and two bullets with the same number show once
+    const cap1 = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+    const short = (t) => { t = t.replace(/^[\s,;:.–-]+|[\s,;:.–-]+$/g, "").replace(/^\((.*)\)$/, "$1"); if (t.length > 64) t = t.split(/[;,]\s|\.\s/)[0]; return t.length > 64 ? preview(t, 64) : t; };
+    const gist = ({ big, text }) => {
+      const t = text.trim(), bq = big.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      let m = t.match(/^from\s+(.+?)\s+to\s+(\S+)\s+([^:]{2,40}):/i);
+      if (m) return { num: m[2], label: cap1(m[3]), sub: `from ${m[1]}` };
+      m = t.match(/^([^:]{2,48}):\s*(.+)$/);
+      if (m) { const [, label, rest] = m, ar = rest.split(/\s*(?:→|->)\s*/);
+        if (ar.length > 1) return { num: big, label, sub: short(`from ${ar[0].replace(/\s+to\s+/, "–")}`) };
+        return { num: big, label, sub: short(rest.replace(new RegExp(`^(up to\\s+)?${bq}`, "i"), "")) }; }
+      m = t.match(new RegExp(`^${bq}\\s+([^,;.]+?)(?:\\s+(with|during|over|for)\\s+|[,;.]\\s*|$)(.*)$`, "i"));
+      if (m) return { num: big, label: cap1(m[1]), sub: short(((m[2] ? m[2] + " " : "") + m[3]).trim()) };
+      m = t.match(new RegExp(`${bq}\\s+([a-z][a-z\\s-]{2,40}?)(?:\\s+(?:over|with|on|for|in|and)\\b|[,;.]|$)`, "i"));
+      return { num: big, label: m ? cap1(m[1]) : short(t), sub: "" };
+    };
+    const seen = new Set();
+    const stats = impact(c).filter((x) => !/^["“]/.test(x.text) && !seen.has(x.big) && seen.add(x.big)).slice(0, 2);
     document.getElementById("csStats").insertAdjacentHTML("afterend", `<div class="cs-rule" aria-hidden="true"><i></i><i></i></div>`);
     // "Booking rate: 65 to 70% → 90%, thousands more booked" → label, before, after, note, with a before / after bar pair
     // when both sides are percentages. Anything else keeps the plain number + line.
     const delta = (s) => {
       // the after side may be a range ("~80% → 85-90%", Milestone)
       const m = s.text.match(/^([^:]{2,48}):\s*(.+?)\s*(?:→|->)\s*([~≈]?\d[\d,.]*(?:\s?[-–]\s?\d[\d,.]*)?\s?(?:%|x)?)\s*(?:[,;.]\s*(.*))?$/i);
-      if (!m) return `<div class="cs-stat"><b>${esc(s.big)}</b><span>${esc(s.text)}</span></div>`;
+      if (!m) { const g = gist(s); return `<div class="cs-stat cs-delta"><div class="cs-sv"><b>${esc(g.num)}</b></div><span class="cs-sl">${esc(g.label)}</span>${g.sub ? `<span class="cs-from">${esc(g.sub)}</span>` : ""}</div>`; }
       const [, label, before, after, note] = m;
       const pc = (t) => { const n = t.match(/\d[\d.]*/g); return /%/.test(t) && n ? Math.min(100, +n[0]) : null; };
       const a = pc(before + (/%/.test(before) ? "" : "%")), b = pc(after);
       const bars = a != null && b != null && /%/.test(after)
         ? `<div class="cs-bars" aria-hidden="true"><span><i style="--w:${a}%"></i><em>Before</em></span><span class="is-after"><i style="--w:${b}%"></i><em>With Avoca</em></span></div>` : "";
-      return `<div class="cs-stat cs-delta"><span class="cs-sl">${esc(label)}</span>`
-        + `<div class="cs-sv"><b${/\d\s?[-–]\s?\d/.test(after) ? ' class="cs-rng"' : ""}>${esc(after.replace(/^[~≈]/, "").replace(/\s?-\s?/, "–"))}</b><span class="cs-from">from ${esc(before.replace(/\s+to\s+/, "–"))}</span></div>`
-        + bars + (note ? `<small>${esc(note.charAt(0).toUpperCase() + note.slice(1))}</small>` : "") + `</div>`;
+      // number first, then the label, then "from …" (Dec 11)
+      return `<div class="cs-stat cs-delta"><div class="cs-sv"><b${/\d\s?[-–]\s?\d/.test(after) ? ' class="cs-rng"' : ""}>${esc(after.replace(/^[~≈]/, "").replace(/\s?-\s?/, "–"))}</b></div>`
+        + `<span class="cs-sl">${esc(label)}</span><span class="cs-from">from ${esc(before.replace(/\s+to\s+/, "–"))}</span>`
+        + `</div>`; // bars + note dropped (Dec 11): label, number, "from" only
     };
     document.getElementById("csStats").innerHTML = stats.map(delta).join("");
-    const sio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); sio.unobserve(e.target); } }), { threshold: .4 });
+    // the site's stat counter: each digit is a 0-9 reel that rolls up into place when the stat scrolls into view (as features.js)
+    const STRIP = "0123456789".repeat(2).split("").map((d) => `<span>${d}</span>`).join("");
+    let rk = 0;
+    document.querySelectorAll("#csStats .cs-sv b").forEach((b) => {
+      const txt = b.textContent; b.setAttribute("aria-label", txt);
+      b.innerHTML = `<span class="lt-odo" aria-hidden="true">${[...txt].map((ch) => {
+        if (!/\d/.test(ch)) return `<span class="od-c">${ch}</span>`;
+        const d = +ch, to = d + 10, from = to - (4 + ((rk++ * 3 + d) % 4));
+        return `<span class="od"><span class="od-w">${ch}</span><span class="od-s" style="--from:${from};--to:${to}">${STRIP}</span></span>`;
+      }).join("")}</span>`;
+    });
+    const sio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); sio.unobserve(e.target); } }), { rootMargin: "0px 0px -15% 0px", threshold: 0 }); // counts once the stat is 15svh up the screen
     document.querySelectorAll("#csStats .cs-delta").forEach((el) => sio.observe(el));
+
 
     // body: the Sanity field is lightweight markdown (## headings, - bullets, **bold**, quote bullets, [image n] placeholders)
     const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
@@ -227,7 +380,12 @@
     // stat banner: big number, then (when the stat is a quote) the quote with its speaker and title on their own lines,
     // set against a full-height line with the slab quote mark sitting in a break at its top
     const bandQ = st && st.text.match(/^["“](.+?)["”]\s*[—–-]\s*([^,]+)(?:,\s*(.+))?$/);
-    const statBanner = st ? `<div class="cs-band${bandQ ? " has-q" : ""}"><b>${esc(st.big)}</b>${bandQ
+    // small context line under the band number: "Booking rate, up from 65–70%" (label and starting value from the impact bullet)
+    // per-story context where the band number comes from a quote rather than a "label: before → after" bullet
+    const BAND_CTX = { "brody-pennell-platform-consolidation": "of call grading done in minutes" };
+    const bandCtx = BAND_CTX[c.slug] || (st ? (() => { const [lab, rest = ""] = st.text.split(/:\s*/, 2), from = (rest.split(/→|->/)[0] || "").trim().replace(/\s+to\s+/, "–");
+      return /→|->/.test(rest) ? `${lab}, up from ${from}` : lab.length < 60 ? lab : ""; })() : "");
+    const statBanner = st ? `<div class="cs-band${bandQ ? " has-q" : ""}"><div class="cs-band-n"><b>${esc(st.big)}</b>${bandCtx ? `<span>${esc(bandCtx)}</span>` : ""}</div>${bandQ
       ? `<figure class="cs-band-q">${QM}<blockquote>${esc(bandQ[1])}</blockquote><figcaption>${caption(bandQ[2].trim(), (bandQ[3] || "").trim())}</figcaption></figure>`
       : `<i></i><span>${esc(st.text)}</span>`}<div class="cs-band-stripes"><i></i><i></i><i></i><i></i></div></div>` : "";
     const h2s = out.map((h, k) => (h.startsWith("<h2") ? k : -1)).filter((k) => k >= 0);
@@ -248,14 +406,14 @@
     const co = COMPANY[c.name] || [null, c.industry, null];
     const row = (ic, t) => (t ? `<li><span class="ic">${ic}</span>${esc(t)}</li>` : "");
     document.getElementById("csSide").innerHTML = `
-      <a class="cs-back" href="customers.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>All Customers</a>
+      <a class="cs-back" href="customers.html"><svg data-lt="arrow-right" data-lt-rot="-135" viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>All Customers</a>
       <div class="cs-brand" itemscope itemtype="https://schema.org/Organization">${c.logo ? `<img src="${img(c.logo, 160)}" alt="${esc(c.name)} logo" itemprop="logo">` : ""}<span class="cs-brand-txt"><span class="cs-brand-name" itemprop="name">${esc(c.name)}</span><span class="cs-brand-sub">Case study</span></span></div>
       <div class="cs-group"><p class="cs-eb">Company</p><ul>${row(I_BLD, co[0])}${row(I_TRADE, co[1] || c.industry)}${row(I_PIN, co[2])}</ul></div>
       ${productsOf(c).length ? `<div class="cs-group"><p class="cs-eb">Avoca products</p><ul>${productsOf(c).map((p) => row(P_ICONS[p] || I_PROD, p)).join("")}</ul></div>` : ""}
       <div class="cs-stick">
         ${toc.length ? `<nav class="cs-toc" aria-label="On this page">${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</nav>` : ""}
         <div class="cs-form" id="csForm">
-          <form class="cs-f1" novalidate><label class="cta-f cs-email"><input type="email" placeholder="Work Email" autocomplete="email"></label><p class="cs-err" hidden>Add in your work email.</p><button type="submit" class="btn" data-variant="shift" data-tone="navy">Book a Demo</button></form>
+          <form class="cs-f1" novalidate><label class="cta-f cs-email"><input type="email" placeholder="Work Email" autocomplete="email"></label><p class="cs-err" hidden>Add in your work email.</p><button type="submit" class="btn" data-variant="shift" data-tone="navy">Get Started</button></form>
           <form class="cs-f2" hidden novalidate><div class="cs-fields">${(document.querySelector("#ctaStep2 .cta-fields") || {}).innerHTML || ""}</div><button type="submit" class="btn" data-variant="shift" data-tone="navy">Book a Demo</button></form>
           <p class="cs-done" hidden>Thanks, we’ll be in touch shortly.</p>
         </div>
@@ -268,7 +426,8 @@
       sf.querySelector(".cs-err").hidden = ok; if (!ok) return;
       f1.querySelector("button").hidden = true; f2.hidden = false; sf.classList.add("open");
     });
-    f2.addEventListener("submit", (e) => { e.preventDefault(); f1.hidden = f2.hidden = true; sf.querySelector(".cs-done").hidden = false; });
+    // step 2 hands the lead to Chili Piper's scheduler (cta-form.js), like every other demo form on the site
+    f2.addEventListener("submit", (e) => { e.preventDefault(); window.avocaBook?.(f2, f1.querySelector("input").value); f1.hidden = f2.hidden = true; sf.querySelector(".cs-done").hidden = false; });
     // the pinned block starts level with the article (below the divider under the stats)
     // quote highlights wipe in once the card is 20% up into the viewport
     const qio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); qio.unobserve(e.target); } }), { rootMargin: "0px 0px -20% 0px" });
@@ -279,6 +438,9 @@
     const align = () => {
       stick.style.marginTop = "0px"; rule.style.marginTop = "";
       if (matchMedia("(max-width: 900px)").matches) return;
+      // measure the block where it sits in the flow, not where it's pinned: run while scrolled, the stuck position pushed the
+      // divider far down the page (blank gap under the stats) or left the contents list above it (Dec 11)
+      stick.style.position = "static";
       const over = stick.getBoundingClientRect().top + 40 - rule.getBoundingClientRect().top;
       if (over > 0) rule.style.marginTop = parseFloat(getComputedStyle(rule).marginTop) + over + "px";
       // the article starts as far below the divider as it sits in from the left rail (equal top / side spacing)
@@ -289,6 +451,7 @@
       art.style.marginTop = parseFloat(getComputedStyle(art).marginTop) + (gapX - gapY) + "px";
       const d = art.getBoundingClientRect().top - stick.getBoundingClientRect().top;
       stick.style.marginTop = Math.max(0, d) + "px";
+      stick.style.position = "";
     };
     addEventListener("load", align); addEventListener("resize", align); align();
     document.fonts?.ready.then(align);
@@ -354,10 +517,30 @@
       const score = (x) => { const tx = tagsOf(x); return want.reduce((s, t) => s + (tx.some((u) => u.k === t.k && u.label === t.label) ? (t.k === "trade" ? 3 : t.k === "product" ? 2 : 1) : 0), 0); };
       const picks = others.map((x, i) => ({ x, s: score(x), i })).sort((a, b) => b.s - a.s || a.i - b.i).slice(0, 3).map((o) => o.x);
       grid.classList.add("swap");
-      setTimeout(() => { grid.innerHTML = picks.map((x) => `<div class="mc-card">${card(x)}</div>`).join(""); grid.classList.remove("swap"); }, grid.children.length ? 180 : 0);
+      setTimeout(() => { grid.innerHTML = picks.map(blCard).join(""); grid.classList.remove("swap"); }, grid.children.length ? 180 : 0);
     }
     tagEl.addEventListener("click", (e) => { const b = e.target.closest(".mc-tag"); if (!b) return; on.delete(b.dataset.k); renderMore(); });
     renderMore();
   }
 })();
 
+
+// "More customer stories": the frame's top corner squares sit where the rails meet the line under the filter tags
+(() => {
+  const sec = document.querySelector(".ch-more"), bar = sec && sec.querySelector(".bl-bar");
+  if (!sec || !bar) return;
+  const place = () => { const y = bar.getBoundingClientRect().bottom - sec.getBoundingClientRect().top - 11.5;
+    sec.querySelectorAll(".bp-frame .tl, .bp-frame .tr").forEach((i) => { i.style.top = y + "px"; });
+    // the line under the tags runs out to the frame rails
+    const f = sec.querySelector(".bp-frame"), fr = (f || sec).getBoundingClientRect(), br = bar.getBoundingClientRect();
+    bar.style.setProperty("--to-l", (br.left - fr.left) + "px"); bar.style.setProperty("--to-r", (fr.right - br.right) + "px"); };
+  place(); addEventListener("resize", place); document.fonts && document.fonts.ready.then(place);
+})();
+
+// topic tags row: mark which edges are clipped so blog.css fades them (the row scrolls instead of squashing the tags)
+(() => {
+  const t = document.querySelector(".blog-home .bl-topics"); if (!t) return;
+  const set = () => { const l = t.scrollLeft > 2, r = t.scrollLeft + t.clientWidth < t.scrollWidth - 2; t.dataset.fade = [l && "l", r && "r"].filter(Boolean).join(" "); };
+  t.addEventListener("scroll", set, { passive: true }); addEventListener("resize", set);
+  new ResizeObserver(set).observe(t); new MutationObserver(set).observe(t, { childList: true }); set();
+})();

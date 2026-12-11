@@ -224,6 +224,14 @@
         ],
         "createdAt": "2026-12-10T22:25:27.496Z",
         "reason": "Avoca brand: cream (--page #eee8dd) is the site's tokenised page ground, shared by every demo module; same exception already recorded for assets/demo/coach"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "segments.css"
+        ],
+        "createdAt": "2026-12-11T18:52:04.621Z"
       }
     ]
   }

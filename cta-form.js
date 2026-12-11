@@ -1,3 +1,39 @@
+/* Chili Piper (Dec 11): every demo form's last step hands the lead to the inbound router so the real booking flow can be
+ * tested. Loads Chili Piper's concierge script once, then opens its in-page scheduler prefilled with what was typed;
+ * if the script can't load (blocked/offline) it falls back to the router page in a new tab. */
+window.AVOCA_CHILI = window.AVOCA_CHILI || { tenant: "avoca", router: "phased-demo---2026-territories---master-inbound-router" };
+/* Matches the live avoca.ai /demo form (avoca-next DemoStepForm + RegisterChiliPiperFormTwo, Dec 11): the same concierge script, the
+ * same router, and the lead keyed by the HubSpot field names Chili Piper's form mapping reads ("0-1/…" contact, "0-2/…" company),
+ * with HubSpot's enum values rather than the visible labels (avoca-next src/lib/hubspot/formOptions.ts). */
+(() => {
+  if (document.querySelector('script[src*="chilipiper.com/concierge-js"]')) return;
+  const s = document.createElement("script"); s.src = "https://avoca.chilipiper.com/concierge-js/cjs/concierge.js"; s.crossOrigin = "anonymous"; s.async = true;
+  document.head.appendChild(s);
+})();
+window.AVOCA_HS_VALUES = {
+  industry: { "HVAC": "HVAC Services", "Plumbing": "Plumbing Services", "Electrical": "Electrical Services", "Roofing": "Roofing Services",
+    "Pest Control": "Pest Control Services", "Restoration": "Restoration Services", "Garage Doors & Access": "Garage Doors & Access",
+    "Home Services (General)": "Home Services (General)", "Auto": "Auto", "Energy (Oil & Gas)": "Energy (Oil & Gas)", "Other": "Other" },
+  country: { "United States": "United States of America", "Canada": "Canada", "Australia": "Australia" },
+  volume: { "Below 100": "Below 100", "100-300": "100 - 300", "300-1,000": "300 - 1000", "1,000+": "1000+" },
+};
+window.avocaBook = (scope, emailVal) => {
+  const C = window.AVOCA_CHILI, M = window.AVOCA_HS_VALUES, v = (sel) => (scope.querySelector(sel)?.value || "").trim();
+  const sels = [...scope.querySelectorAll("select")].map((x) => x.value.trim());
+  const map = (t, k) => (k ? M[t][k] || M[t][k.replace(/\s*&\s*.*$/, " & Access")] || k : "");
+  const lead = { "0-1/email": (emailVal || v('input[type="email"]')).trim(), "0-1/phone": v('input[type="tel"]'), "0-2/name": v('input[autocomplete="organization"]') };
+  if (sels[0]) lead["0-2/verticals"] = map("industry", sels[0]);
+  if (sels[1]) lead["0-2/country_dropdown"] = map("country", sels[1]);
+  if (sels[2]) lead["0-2/monthly_call_volume_new_range"] = map("volume", sels[2]);
+  const url = `https://${C.tenant}.chilipiper.com/router/${C.router}?` + new URLSearchParams({ email: lead["0-1/email"] }).toString();
+  const go = (n = 0) => {
+    if (window.ChiliPiper && typeof ChiliPiper.submit === "function") { ChiliPiper.submit(C.tenant, C.router, { lead, map: true }); return; }
+    if (n < 40) setTimeout(() => go(n + 1), 50); else window.open(url, "_blank", "noopener"); // script still loading → wait up to 2s, then the router page
+  };
+  go();
+  return url;
+};
+
 /* Two-step demo form (closing CTA, and any copy of it such as the compare hero) — prototype, nothing is submitted.
  * Mirrors /demo's DemoStepForm: left rule fills when the email field is focused/filled; step 2's fields stagger in;
  * right rule fills as each field gets a value. Every .cta-steps block runs on its own (scoped queries, no ids). */
@@ -26,15 +62,9 @@ document.querySelectorAll(".cta-steps").forEach((root) => {
   s2.addEventListener("submit", (e) => {
     e.preventDefault();
     s2.hidden = true; root.querySelector(".cta-done").hidden = false; if (segR) segR.style.width = "100%";
-    // data-chili="<router url>": step 2 hands off to Chili Piper to pick a time, prefilled with what they typed
-    if (root.dataset.chili) {
-      const v = (sel) => (s2.querySelector(sel)?.value || "").trim(), sels = [...s2.querySelectorAll("select")].map((x) => x.value);
-      const q = new URLSearchParams({ email: email.value.trim(), phone: v('input[type="tel"]'), company: v('input[autocomplete="organization"]') });
-      if (sels[0]) q.set("verticals", sels[0]); if (sels[1]) q.set("country_dropdown", sels[1]); if (sels[2]) q.set("monthly_call_volume", sels[2]);
-      const url = root.dataset.chili + "?" + q.toString(), link = root.querySelector(".cta-chili");
-      if (link) link.href = url;
-      window.open(url, "_blank", "noopener");
-    }
+    // step 2 hands off to Chili Piper to pick a time, prefilled with what they typed (every demo form)
+    const url = window.avocaBook(s2, email.value), link = root.querySelector(".cta-chili");
+    if (link) link.href = url;
   });
 });
 
@@ -48,7 +78,8 @@ document.querySelectorAll(".cta-steps").forEach((root) => {
   f.addEventListener("submit", (e) => {
     e.preventDefault();
     if (f.classList.contains("open")) {          // step 2 submit
-      // submitted: form leaves, pillar tabs come back; the carousel stays paused on its current stage
+      // submitted: form leaves, pillar tabs come back; the carousel stays paused on its current stage; Chili Piper opens
+      window.avocaBook(s2, email.value);
       f.classList.add("sent");
       document.querySelector(".hero").classList.remove("demo-open");
       setTimeout(() => (f.style.display = "none"), 500);
@@ -74,7 +105,7 @@ document.querySelectorAll(".cta-steps").forEach((root) => {
 })();
 
 const AVOCA_INDUSTRY_ICONS = {"HVAC": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M233,135a60,60,0,0,0-89.62-35.45l16.39-65.44a8,8,0,0,0-3.45-8.68A60,60,0,1,0,95.69,128.91L30.82,147.44a8,8,0,0,0-5.8,7.32,60,60,0,0,0,44.42,60.66,60.52,60.52,0,0,0,15.62,2.07,60.07,60.07,0,0,0,59.88-62l48.48,46.92a8,8,0,0,0,9.25,1.35A60,60,0,0,0,233,135Zm-121-7a16,16,0,1,1,16,16A16,16,0,0,1,112,128ZM80,76a44,44,0,0,1,62.75-39.82L127.77,96A32,32,0,0,0,99.85,112.8,43.85,43.85,0,0,1,80,76Zm27,119.57a44,44,0,0,1-65.86-34.43l59.31-16.94A32,32,0,0,0,128,160l.91,0A43.82,43.82,0,0,1,107,195.57Zm106.17-23a43.92,43.92,0,0,1-13,14.14l-44.32-42.89a31.91,31.91,0,0,0-.59-32.57,44,44,0,0,1,57.91,61.32Z\"/></svg>", "Plumbing": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z\"/></svg>", "Electrical": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z\"/></svg>", "Roofing": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z\"/></svg>", "Pest Control": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M144,92a12,12,0,1,1,12,12A12,12,0,0,1,144,92ZM100,80a12,12,0,1,0,12,12A12,12,0,0,0,100,80Zm116,64A87.76,87.76,0,0,1,213,167l22.24,9.72A8,8,0,0,1,232,192a7.89,7.89,0,0,1-3.2-.67L207.38,182a88,88,0,0,1-158.76,0L27.2,191.33A7.89,7.89,0,0,1,24,192a8,8,0,0,1-3.2-15.33L43,167A87.76,87.76,0,0,1,40,144v-8H16a8,8,0,0,1,0-16H40v-8a87.76,87.76,0,0,1,3-23L20.8,79.33a8,8,0,1,1,6.4-14.66L48.62,74a88,88,0,0,1,158.76,0l21.42-9.36a8,8,0,0,1,6.4,14.66L213,89.05a87.76,87.76,0,0,1,3,23v8h24a8,8,0,0,1,0,16H216ZM56,120H200v-8a72,72,0,0,0-144,0Zm64,95.54V136H56v8A72.08,72.08,0,0,0,120,215.54ZM200,144v-8H136v79.54A72.08,72.08,0,0,0,200,144Z\"/></svg>", "Restoration": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,152V136a96.37,96.37,0,0,0-64-90.51V40a16,16,0,0,0-16-16H112A16,16,0,0,0,96,40v5.49A96.37,96.37,0,0,0,32,136v16a16,16,0,0,0-16,16v24a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V168A16,16,0,0,0,224,152Zm-16-16v16H160V62.67A80.36,80.36,0,0,1,208,136ZM144,40V152H112V40ZM48,136A80.36,80.36,0,0,1,96,62.67V152H48Zm176,56H32V168H224v24Z\"/></svg>", "Garage Doors & Access": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M240,192h-8V98.67a16,16,0,0,0-7.12-13.31l-88-58.67a16,16,0,0,0-17.75,0l-88,58.67A16,16,0,0,0,24,98.67V192H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM40,98.67,128,40l88,58.66V192H192V136a8,8,0,0,0-8-8H72a8,8,0,0,0-8,8v56H40ZM176,144v16H136V144Zm-56,16H80V144h40ZM80,176h40v16H80Zm56,0h40v16H136Z\"/></svg>", "Energy (Oil & Gas)": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M183.89,153.34a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68ZM216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z\"/></svg>", "Auto": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M240,104H229.2L201.42,41.5A16,16,0,0,0,186.8,32H69.2a16,16,0,0,0-14.62,9.5L26.8,104H16a8,8,0,0,0,0,16h8v80a16,16,0,0,0,16,16H64a16,16,0,0,0,16-16V184h96v16a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V120h8a8,8,0,0,0,0-16ZM69.2,48H186.8l24.89,56H44.31ZM64,200H40V184H64Zm128,0V184h24v16Zm24-32H40V120H216ZM56,144a8,8,0,0,1,8-8H80a8,8,0,0,1,0,16H64A8,8,0,0,1,56,144Zm112,0a8,8,0,0,1,8-8h16a8,8,0,0,1,0,16H176A8,8,0,0,1,168,144Z\"/></svg>", "Home Services (General)": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251.34,112,183.88,44.08a96.1,96.1,0,0,0-135.77,0l-.09.09L34.25,58.4A8,8,0,0,0,45.74,69.53L59.47,55.35a79.92,79.92,0,0,1,18.71-13.9L124.68,88l-96,96a16,16,0,0,0,0,22.63l20.69,20.69a16,16,0,0,0,22.63,0l96-96,14.34,14.34h0L200,163.3a16,16,0,0,0,22.63,0l28.69-28.69A16,16,0,0,0,251.34,112ZM60.68,216,40,195.31l68-68L128.68,148ZM162.34,114.32,140,136.67,119.31,116l22.35-22.35a8,8,0,0,0,0-11.32L94.32,35a80,80,0,0,1,78.23,20.41l44.22,44.51L188,128.66l-14.34-14.34A8,8,0,0,0,162.34,114.32Zm49,37.66-12-12L228,111.25l12,12Z\"/></svg>", "Other": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm12-88a12,12,0,1,1-12-12A12,12,0,0,1,140,128Zm44,0a12,12,0,1,1-12-12A12,12,0,0,1,184,128Zm-88,0a12,12,0,1,1-12-12A12,12,0,0,1,96,128Z\"/></svg>"};
-/* The Talk to AI form's industry labels (Sanity hubspotField 'verticals'): same Phosphor Regular set, reusing an icon where the trade matches. */
+/* The Talk to our AI form's industry labels (Sanity hubspotField 'verticals'): same Phosphor Regular set, reusing an icon where the trade matches. */
 Object.assign(AVOCA_INDUSTRY_ICONS, {
   "HVAC Services": AVOCA_INDUSTRY_ICONS["HVAC"],
   "Plumbing Services": AVOCA_INDUSTRY_ICONS["Plumbing"],

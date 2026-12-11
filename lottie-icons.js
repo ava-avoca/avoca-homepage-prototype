@@ -28,14 +28,21 @@
       box.setAttribute("aria-hidden", "true");
       const anim = lottie.loadAnimation({ container: box, renderer: "svg", loop: false, autoplay: false, animationData: JSON.parse(JSON.stringify(data)) });
       anim.addEventListener("DOMLoaded", () => { anim.goToAndStop(0, true); svg.replaceWith(box); });
-      const host = svg.closest("a, button, [data-lt-host]"); // data-lt-host: a non-link parent that should play it on hover
+      const host = svg.closest("a, button, label, [data-lt-host]"); // data-lt-host: a non-link parent that should play it on hover; label: a form field (plays on focus)
       const still = svg.closest("[data-lt-still]"); // e.g. the compare rows on phones: arrows stay put
       if (!host || RM || (still && matchMedia(still.dataset.ltStill).matches)) return;
       const MID = Math.round((anim.totalFrames - 1) / 2);
-      let over = false;
-      const enter = () => { if (host.disabled || over) return; over = true; anim.playSegments([0, MID], true); };
+      let over = false, t = 0;
+      // arrows inside a growing box (button BLOCK square, nav spotlight square) wait until the box is nearly open; data-lt-delay overrides (ms)
+      const delay = svg.dataset.ltDelay != null ? +svg.dataset.ltDelay : (svg.closest(".btn-blk, .np-sq, .ch-card2-go") ? 240 : 0);
+      const enter = () => { if (host.disabled || over) return; over = true; clearTimeout(t); t = setTimeout(() => { if (over) anim.playSegments([0, MID], true); }, delay); };
       // leaving snaps back to rest, no return animation
-      const leave = () => { if (!over) return; over = false; anim.stop(); anim.goToAndStop(0, true); };
+      const leave = () => { if (!over) return; over = false; clearTimeout(t); anim.stop(); anim.goToAndStop(0, true); };
+      if (host.tagName === "LABEL") { // fields: focus plays the whole pinch once (no hover); leaving the field resets it
+        let on = false;
+        host.addEventListener("focusin", () => { if (on) return; on = true; anim.playSegments([0, anim.totalFrames - 1], true); });
+        host.addEventListener("focusout", (e) => { if (host.contains(e.relatedTarget)) return; on = false; anim.stop(); anim.goToAndStop(0, true); });
+        return; }
       host.addEventListener("pointerenter", enter); host.addEventListener("pointerleave", leave);
       host.addEventListener("focus", enter); host.addEventListener("blur", leave);
     }).catch(() => { delete svg.dataset.ltDone; });

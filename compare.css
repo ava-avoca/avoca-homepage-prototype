@@ -941,3 +941,9 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
   .cp-story.sg-story { min-height: 880px; }
   .cp-story .sg-quote { left: 20px; right: 28px; width: auto; bottom: 32px; }
 }
+/* customer logo, top-left of every bento box, white over the photo */
+.cp-bx > .bx { position: relative; }
+.cp-bx > .bx > .bx-logo { position: absolute; z-index: 3; top: clamp(20px, 2vw, 28px); left: clamp(20px, 2vw, 28px); width: auto !important; height: 30px !important; max-width: 140px; object-fit: contain; object-position: left top; filter: brightness(0) invert(1); transform: none !important; pointer-events: none; }
+.cp-bx > .bx-tall::before { content: ""; position: absolute; z-index: 2; inset: 0 0 auto; height: 120px; background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,0)); pointer-events: none; }
+.cp-bx > .bx-case .bx-img::after { content: ""; position: absolute; inset: 0 0 auto; height: 120px; background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,0)); }
+img:is([src*="brody-white"], [src*="shipley-white"]) { filter: none !important; } /* layered white Brody logo: no flat-white filter */
