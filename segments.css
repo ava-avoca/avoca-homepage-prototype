@@ -1144,3 +1144,6 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
 .cc-lab[data-side="t"], .cc-lab[data-side="b"] { max-width: 230px; }
 .cc-lab[data-side="t"] .cc-msg, .cc-lab[data-side="b"] .cc-msg { width: 236px; }
 .cc-msg > span { text-wrap: pretty; }
+
+/* enterprise circle laps (Carey Dec 11): only the current lap's title + message show */
+.cc-ring [data-lap][hidden] { display: none !important; }

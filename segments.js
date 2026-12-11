@@ -291,23 +291,41 @@
   // total swaps to the new figure in one move (no counting through the numbers in between)
   const svg = ring.querySelector(".cc-rings"), arc = ring.querySelector(".g1"), val = ring.querySelector(".cc-v");
   const money = (v) => "$" + (+v).toLocaleString("en-US");
-  const set = (i) => {
-    const wrap = i < k;
+  // laps: with data-laps the same stops come round again as the next visit (their titles, messages and values move on)
+  const laps = +ring.dataset.laps || 1, vars = [...ring.querySelectorAll("[data-lap]")];
+  let lap = 0, ct = null;
+  const set = (i, close) => {
+    const back = i < k && !close;
     k = i;
+    vars.forEach((e) => { e.hidden = +e.dataset.lap !== lap; });
     dots.forEach((d, j) => { d.classList.toggle("is-on", j === i); d.classList.toggle("is-past", j < i); });
     labs.forEach((l, j) => l.classList.toggle("is-on", j === i));
     if (now) now.innerHTML = labs[i].innerHTML;
     if (arc) {
-      svg.classList.toggle("no-t", wrap);
-      arc.style.strokeDashoffset = 100 - (i / labs.length) * 100;
-      if (wrap) requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.remove("no-t")));
+      clearTimeout(ct);
+      const snap = () => requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.remove("no-t")));
+      if (close) {
+        // close the circle back to the top, then clear it for the new lap
+        svg.classList.remove("no-t"); arc.style.strokeDashoffset = 0;
+        ct = setTimeout(() => { svg.classList.add("no-t"); arc.style.strokeDashoffset = 100; snap(); }, 1000);
+      } else {
+        svg.classList.toggle("no-t", back);
+        arc.style.strokeDashoffset = 100 - (i / labs.length) * 100;
+        if (back) snap();
+      }
     }
-    if (val && labs[i].dataset.v != null) {
-      const txt = money(labs[i].dataset.v);
+    const vs = labs[i].dataset.vs, v = vs ? vs.split(",")[lap] : labs[i].dataset.v;
+    if (val && v != null) {
+      const txt = money(v);
       if (val.textContent !== txt) { val.textContent = txt; val.classList.remove("is-swap"); void val.offsetWidth; if (!still) val.classList.add("is-swap"); }
     }
   };
-  const run = () => { clearInterval(t); if (seen && !held && !still) t = setInterval(() => set((k + 1) % labs.length), 2600); };
+  const next = () => {
+    if (k + 1 < labs.length) return set(k + 1);
+    lap = (lap + 1) % laps;
+    set(0, true);
+  };
+  const run = () => { clearInterval(t); if (seen && !held && !still) t = setInterval(next, 2600); };
   labs.forEach((l, i) => {
     l.addEventListener("mouseenter", () => { held = true; set(i); run(); });
     l.addEventListener("mouseleave", () => { held = false; run(); });

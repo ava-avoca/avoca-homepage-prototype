@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "320"
+V = "321"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -1502,20 +1502,30 @@ def _sgcirc(P):
         a = math.radians(-90 + k * 360 / n); c, si = math.cos(a), math.sin(a)
         side = "t" if si < -.9 else "b" if si > .9 else "r" if c > 0 else "l"
         dots.append(f'<i class="cc-dot" style="left:{50 + 38 * c:.2f}%;top:{50 + 38 * si:.2f}%"></i>')
-        stops.append(f'<li class="cc-lab" data-side="{side}"' + (f' data-v="{s["v"]}"' if "v" in s else "") + f' style="left:{50 + 45.5 * c:.2f}%;top:{50 + 45.5 * si:.2f}%"><b>{_e(s["t"])}</b><em>{_e(s["p"])}</em>'
+        # a stop with `laps` changes on every trip round the ring (segments.js shows lap L's title, message and value)
+        L = s.get("laps") or [s]
+        if s.get("laps"): s = dict(s, v=L[0]["v"])
+        hid = lambda j: f' data-lap="{j}"' + (" hidden" if j else "") if len(L) > 1 else ""
+        tts = [x.get("t", s["t"]) for x in L]
+        ttl = "".join(f'<b{hid(j)}>{_e(t)}</b>' for j, t in enumerate(tts)) if len(set(tts)) > 1 else f'<b>{_e(tts[0])}</b>'
+        stops.append(f'<li class="cc-lab" data-side="{side}"' + (f' data-v="{s["v"]}"' if "v" in s else "")
+                     + (f' data-vs="{",".join(str(x["v"]) for x in L)}"' if len(L) > 1 else "")
+                     + f' style="left:{50 + 45.5 * c:.2f}%;top:{50 + 45.5 * si:.2f}%">{ttl}<em>{_e(s["p"])}</em>'
                      + (f'<span class="cc-ok">{_CC_OK}{_e(s["ok"])}</span>' if s.get("ok") else "")
-                     + (f'<span class="cc-ok cc-msg">{_CC_CH.get(s.get("ch"), "")}<span>{_cc_msg(s["msg"])}</span></span>' if s.get("msg") else "") + '</li>')
+                     + "".join(f'<span class="cc-ok cc-msg"{hid(j)}>{_CC_CH.get(x.get("ch"), "")}<span>{_cc_msg(x["msg"])}</span></span>' for j, x in enumerate(L) if x.get("msg")) + '</li>')
+    laps = max(len(s.get("laps") or [s]) for s in C["stops"])
     pts = "".join(f'<li><span class="cc-ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="{_RG_IC.get(p["icon"], "")}"/></svg></span>'
                   f'<div><h3>{_e(p["title"])}</h3><p>{_e(p["text"])}</p></div></li>' for p in C["points"])
     # lifetime value: the one ring is the gauge; it fills to the lit stop and the total under the customer rises in one move (segments.js)
-    lv = C.get("ltv"); has = lv and all("v" in s for s in C["stops"])
+    lv = C.get("ltv"); has = lv and all("v" in s or "laps" in s for s in C["stops"])
+    v0 = C["stops"][0]["laps"][0]["v"] if "laps" in C["stops"][0] else C["stops"][0].get("v", 0)
     gauge = '<circle cx="50" cy="50" r="38" class="g0"/>' + ('<circle cx="50" cy="50" r="38" class="g1" pathLength="100" transform="rotate(-90 50 50)"/>' if has else "")
-    ltv = f'<span class="cc-ltv"><small>{_e(lv)}</small><b class="cc-v">${C["stops"][0]["v"]:,}</b></span>' if has else ""
+    ltv = f'<span class="cc-ltv"><small>{_e(lv)}</small><b class="cc-v">${v0:,}</b></span>' if has else ""
     return f"""    <section class="sg-circ" aria-labelledby="sgCirc">
       <div class="sg-circ-in">
         <div class="cc-copy"><h2 id="sgCirc">{_e(C["title"])}</h2><p class="cc-sub">{_e(C["sub"])}</p><ul class="cc-pts" role="list">{pts}</ul></div>
         <div class="cc-stage">
-          <div class="cc-ring">
+          <div class="cc-ring"{f' data-laps="{laps}"' if laps > 1 else ""}>
             <svg class="cc-rings" viewBox="0 0 100 100" aria-hidden="true">{gauge}</svg>
             {"".join(dots)}
             <div class="cc-me"><img src="assets/av3.webp" alt="" width="103" height="103" loading="lazy" decoding="async">{f'<span class="cc-who">{_e(C["who"])}</span>' if C.get("who") else ""}{ltv}</div>
