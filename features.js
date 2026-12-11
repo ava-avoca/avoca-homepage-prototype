@@ -19,6 +19,7 @@
     cur = i;
     items.forEach((it, j) => { it.classList.toggle("on", j === i); it.classList.toggle("past", j < i); });
     if (journey) journey(i);
+    if (chips) chips(i);
   }
 
   // the diagram panel is as tall as the list with its tallest product open
@@ -123,6 +124,22 @@
     { lab: "The job", ev: "Alejandro joins as a member after the job", add: 199 },
     { lab: "Due again", ev: "Alejandro books a new AC", add: 10800 },
   ];
+  if (sec.querySelector(".ft-list[data-journey]") && (!clickOnly || timed)) {
+    // (Dec 11) kept independent of the saved LTV track: each step's tags live in the scene now, as chips over its foot that fade in one by one, instead of boxes under
+    // the copy (Carey, Dec 10: "all these boxes removed and maybe incorporated a little bit more into the animation")
+    const fx = document.createElement("div");
+    fx.className = "ft-fx"; fx.setAttribute("aria-hidden", "true");
+    const sets = items.map((it) => {
+      const g = document.createElement("div"), t = it.querySelector(".ft-tags");
+      g.className = "fx-set";
+      if (t) g.innerHTML = t.innerHTML;
+      [...g.children].forEach((c, j) => c.style.setProperty("--d", 250 + j * 110 + "ms"));
+      fx.appendChild(g);
+      return g;
+    });
+    panel.appendChild(fx); sec.classList.add("has-fx");
+    chips = (k) => sets.forEach((g, j) => g.classList.toggle("on", j === k));
+  }
   /* SAVED COMPONENT: "LTV track" (lifetime-value journey column). Turned off Dec 11 (Esteban: "remove the LTV section but tag it
    * as a component to save"). Everything below is intact; set LTV_TRACK = true to bring it back. */
   const LTV_TRACK = false;
@@ -155,20 +172,6 @@
       const k = Math.max(0, Math.min(N - 1, Math.round(f * (N - 1))));
       const h = items[k] && items[k].querySelector(".ft-head"); if (h) h.click();
     });
-    // each step's tags live in the scene now, as chips over its foot that fade in one by one, instead of boxes under
-    // the copy (Carey, Dec 10: "all these boxes removed and maybe incorporated a little bit more into the animation")
-    const fx = document.createElement("div");
-    fx.className = "ft-fx"; fx.setAttribute("aria-hidden", "true");
-    const sets = items.map((it) => {
-      const g = document.createElement("div"), t = it.querySelector(".ft-tags");
-      g.className = "fx-set";
-      if (t) g.innerHTML = t.innerHTML;
-      [...g.children].forEach((c, j) => c.style.setProperty("--d", 250 + j * 110 + "ms"));
-      fx.appendChild(g);
-      return g;
-    });
-    panel.appendChild(fx); sec.classList.add("has-fx");
-    chips = (k) => sets.forEach((g, j) => g.classList.toggle("on", j === k));
     const num = band.querySelector(".lt-n"), stops = [...band.querySelectorAll(".lt-stop")], labs = [...band.querySelectorAll(".lt-lab")];
     // the total changes in one move (the new figure rises into place) instead of counting up through every number
     // (Carey, Dec 10: "have the dollar ticker be one fell swoop instead of each number going up")

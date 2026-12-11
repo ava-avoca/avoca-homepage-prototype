@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- (Dec 11) Talk to our AI page transition: the blue cover paints before anything else (tt-in: lifts off talk.html; tt-out: drops off the page you return to) -->
+  <style>html.tt-in::after,html.tt-out::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#0072ce;pointer-events:none}html.tt-in::after{animation:ttUp .5s cubic-bezier(.65,0,.35,1) .05s both}html.tt-out::after{animation:ttDown .5s cubic-bezier(.65,0,.35,1) .05s both}@keyframes ttUp{to{transform:translateY(-100%)}}@keyframes ttDown{to{transform:translateY(100%)}}@media (prefers-reduced-motion:reduce){html.tt-in::after,html.tt-out::after{display:none}}</style>
+  <script>try{var s=sessionStorage,c=s.getItem("ttIn")?"tt-in":s.getItem("ttOut")?"tt-out":"";if(c){s.removeItem("ttIn");s.removeItem("ttOut");document.documentElement.classList.add(c)}}catch(e){}</script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Styles | Avoca</title>
@@ -34,16 +37,16 @@
   <link rel="stylesheet" href="ind-grid.css?v=3" />
   <link rel="stylesheet" href="layout.css" />
   <link rel="stylesheet" href="mast-b.css?v=7" />
-  <link rel="stylesheet" href="customers.css?v=438" />
-  <link rel="stylesheet" href="buttons.css?v=438" />
-  <link rel="stylesheet" href="styles-page.css?v=438" />
+  <link rel="stylesheet" href="customers.css?v=449" />
+  <link rel="stylesheet" href="buttons.css?v=449" />
+  <link rel="stylesheet" href="styles-page.css?v=449" />
 </head>
 <body class="cms sg-body">
 
   <main class="sg-page"><div class="sg-app" id="sgRoot"></div></main>
 
-  <script src="tokens-model.js?v=438"></script>
-  <script src="styles-page.js?v=438"></script>
+  <script src="tokens-model.js?v=449"></script>
+  <script src="styles-page.js?v=449"></script>
   <script src="mobile.js?v=36"></script>
 </body>
 </html>

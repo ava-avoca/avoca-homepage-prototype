@@ -70,7 +70,7 @@ top = f'''<body class="cms">
 tail = f'''
 {cta}
 {footer}
-  <script src="btn.js?v=14"></script>
+  <script src="btn.js?v=15"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="data/customers.js?v={{V}}"></script>
@@ -90,7 +90,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "438"  # bumped Dec 11 (carey-edits merged with v3 at 5608cf2)
+V = "449"  # bumped Dec 11 (carey-edits merged with v3 at 5f7a244)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -280,7 +280,7 @@ talk = thead.replace("{TITLE}", "Talk to Avoca's AI CSR | Avoca") + "\n" + f"""<
     <section class="vox-form" id="voxForm" aria-label="Your details" hidden></section>
     <section class="vox-call" id="voxCall" aria-label="The call" hidden></section>
   </main>
-  <script src="btn.js?v=14"></script>
+  <script src="btn.js?v=15"></script>
   <script src="data/talk.js?v={{V}}"></script>
   <script src="talk.js?v={{V}}"></script>
   <script src="cta-form.js?v={{V}}"></script>
@@ -289,7 +289,6 @@ talk = thead.replace("{TITLE}", "Talk to Avoca's AI CSR | Avoca") + "\n" + f"""<
 </body>
 </html>
 """
-talk = talk.replace("</head>", '  <script>try{if(sessionStorage.getItem("ttIn")){sessionStorage.removeItem("ttIn");document.documentElement.classList.add("tt-in")}}catch(e){}</script>\n</head>', 1)  # (Dec 11) page transition, part 2
 open("talk.html", "w").write(talk.replace("{V}", V))
 print("built talk.html")
 
@@ -298,7 +297,7 @@ print("built talk.html")
 phead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V}" />\n</head>')
 ptail = f"""
 {footer}
-  <script src="btn.js?v=14"></script>
+  <script src="btn.js?v=15"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -434,7 +433,7 @@ print("built podcast.html")
 ehead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V}" />\n  <link rel="stylesheet" href="events.css?v={V}" />\n</head>')
 etail = f"""
 {footer}
-  <script src="btn.js?v=14"></script>
+  <script src="btn.js?v=15"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="data/events.js?v={{V}}"></script>
@@ -525,7 +524,7 @@ demo = dhead.replace("{TITLE}", "Book a Demo | Avoca") + "\n" + f"""<body class=
     <a class="dm-foot-logo" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon.svg" width="22" height="22" alt=""><img src="assets/logo-wordmark.svg" width="60" height="12" alt=""></a>
 {ticker}
   </footer>
-  <script src="btn.js?v=14"></script>
+  <script src="btn.js?v=15"></script>
   <script src="data/customers.js?v={{V}}"></script>
   <script src="demo.js?v={{V}}"></script>
   <script src="cta-form.js?v={{V}}"></script>
@@ -808,7 +807,7 @@ chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.go
 ctail = f"""
 {cta}
 {footer}
-  <script src="btn.js?v=14"></script>
+  <script src="btn.js?v=15"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="cta-form.js?v=5"></script>
   <script src="sky.js?v=1"></script>
@@ -1339,7 +1338,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
     </section>
   </main>
 {{footer}}
-  <script src="btn.js?v=14"></script>
+  <script src="btn.js?v=15"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -1742,11 +1741,11 @@ for P in _sg:
         SOL = P["pillars"].get("solution")
         if SOL:
             # scroll-jacked: the section pins and scrubs from the problem to the solution (segments.js sets --p 0..1): header, drawings and copy swap to the products
-            boxes = "".join(f'<li class="sg-pb" style="--k:{i}"{" data-flip" if it.get("flip") else ""}><div class="sg-pb-art" aria-hidden="true">{_SG_PB_ART[i % 4]}</div><div class="sg-pb-body"><div class="pj-t pj-prob"><h3>{_e(it["title"].rstrip("."))}</h3><p class="sg-pb-text">{_e(it["text"])}</p></div><div class="pj-t pj-sol"><h3>{_e(SOL["items"][i]["title"])}</h3><p class="sg-pb-text">{_e(SOL["items"][i]["text"])}</p><ul class="pj-prods" role="list">{"".join(f'<li class="pj-prod"><span class="pj-prod-ic">{CP_PICON.get({"Responder": "AI CSR", "Avo for Technicians": "Avo", "Simple Scheduler & Webchat": "Simple Scheduler"}.get(pn, pn), "")}</span>{_e(pn)}</li>' for pn in SOL["items"][i].get("products", []))}</ul></div></div></li>' for i, it in enumerate(pil))
+            boxes = "".join(f'<li class="sg-pb" style="--k:{i}"{" data-flip" if it.get("flip") else ""}><div class="sg-pb-art" aria-hidden="true">{_SG_PB_ART[i % 4]}</div><div class="sg-pb-body"><div class="pj-t pj-prob"><h3>{_e(it["title"].rstrip("."))}</h3><p class="sg-pb-text">{_e(it["text"])}</p></div><div class="pj-t pj-sol"><h3>{_e(SOL["items"][i]["title"])}</h3><p class="sg-pb-text">{_e(SOL["items"][i]["text"])}</p></div></div><div class="pj-foot"><ul class="pj-prods" role="list">{"".join(f'<li class="pj-prod"><span class="pj-prod-ic">{CP_PICON.get({"Responder": "AI CSR", "Avo for Technicians": "Avo", "Simple Scheduler & Webchat": "Simple Scheduler"}.get(pn, pn), "")}</span>{_e(pn)}</li>' for pn in SOL["items"][i].get("products", []))}</ul></div></li>' for i, it in enumerate(pil))
             pil_html = f'''    <section class="sg-pillars sg-pbento sg-pj bp" data-frame="on" aria-labelledby="sgPil">
       <div class="sg-pj-pin">
         <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i></div>
-        <div class="sg-pb-head"><div class="pj-stack"><h2 class="pj-t pj-prob" id="sgPil">{_e(P["pillars"]["title"])}</h2><h2 class="pj-t pj-sol">{_e(SOL["title"])}</h2></div><div class="pj-row"><div class="pj-stack"><p class="pj-t pj-prob">{_e(PS)}</p><p class="pj-t pj-sol">{_e(SOL["sub"])}</p></div><div class="pj-rail" aria-hidden="true"><span class="pj-rl-a">Problem</span><span class="pj-rl-b">Solution</span><i></i></div></div></div>
+        <div class="sg-pb-head"><div class="pj-stack"><h2 class="pj-t pj-prob" id="sgPil">{_e(P["pillars"]["title"]).replace(chr(10), "<br>")}</h2><h2 class="pj-t pj-sol">{_e(SOL["title"]).replace(chr(10), "<br>")}</h2></div><div class="pj-row"><div class="pj-stack"><p class="pj-t pj-prob">{_e(PS)}</p><p class="pj-t pj-sol">{_e(SOL["sub"])}</p></div><div class="pj-rail" aria-hidden="true"><span class="pj-rl-a">Problem</span><span class="pj-rl-b">Solution</span><i></i></div></div></div>
         <ul class="sg-pb-grid" role="list">{boxes}</ul>
       </div>
     </section>
@@ -1754,7 +1753,7 @@ for P in _sg:
         else:
             boxes = "".join(f'<li class="sg-pb"><div class="sg-pb-art" aria-hidden="true">{_SG_PB_ART[i % 4]}</div><div class="sg-pb-body"><h3>{_e(it["title"].rstrip("."))}</h3><p class="sg-pb-text">{_e(it["text"])}</p></div></li>' for i, it in enumerate(pil))
             pil_html = f'''    <section class="sg-pillars sg-pbento" aria-labelledby="sgPil">
-      <div class="sg-pb-head"><h2 id="sgPil">{_e(P["pillars"]["title"])}</h2>{f'<p>{_e(PS)}</p>' if PS else ""}</div>
+      <div class="sg-pb-head"><h2 id="sgPil">{_e(P["pillars"]["title"]).replace(chr(10), "<br>")}</h2>{f'<p>{_e(PS)}</p>' if PS else ""}</div>
       <ul class="sg-pb-grid" role="list">{boxes}</ul>
     </section>
 '''
@@ -1762,7 +1761,7 @@ for P in _sg:
         pil_html = f'''    <section class="cr-values sg-pillars" aria-labelledby="sgPil">
       <ul class="cr-vrows" role="list">{rows}</ul>
       <div class="cr-vside sg-side">
-        <h2 id="sgPil">{_e(P["pillars"]["title"])}</h2>
+        <h2 id="sgPil">{_e(P["pillars"]["title"]).replace(chr(10), "<br>")}</h2>
         <div class="cr-vtext sg-side-out" id="sgSide" aria-live="polite">{side0}</div>
       </div>
     </section>
@@ -1787,7 +1786,7 @@ for P in _sg:
     rsteps = "".join(f'<li data-at="{_at[i]}"><div><h3>{_e(st["title"])}</h3><p>{_e(st["text"])}</p></div></li>' for i, st in enumerate(R["steps"]))
     HD = P.get("hood")
     hood = "".join(f'<li><h3>{_e(h["title"])}</h3><p>{_e(h["text"])}</p></li>' for h in HD["items"]) if HD else ""
-    faq = "".join(f'<details class="sg-faq-i"><summary><span>{_e(f["q"])}</span><i class="sg-ind" aria-hidden="true"></i></summary><p>{_e(f["a"])}</p></details>' for f in P["faq"])
+    faq = "".join(f'<details class="sg-faq-i"{" open" if _i == 0 else ""}><summary><span>{_e(f["q"])}</span><i class="sg-ind" aria-hidden="true"></i></summary><p>{_e(f["a"])}</p></details>' for _i, f in enumerate(P["faq"]))
     C = P["close"]
     close = cta.replace('<section class="cta"', '<section class="cta" id="talk"', 1).replace("<h2>Never Miss a Moment</h2>", f'<h2>{_e(C["title"])}</h2>' + (f'\n      <p class="sg-close-body">{_e(C["body"])}</p>' if C.get("body") else "") + (f'\n      <p class="sg-close-alt"><a href="{C["link"]["href"]}">{_e(C["link"]["label"])} {_ARR}</a></p>' if C.get("link") else ""))
     sghead = head.replace("</head>", f'  <link rel="stylesheet" href="careers.css?v={{V}}" />\n  <link rel="stylesheet" href="segments.css?v={{V}}" />\n  <link rel="stylesheet" href="feat-sg.css?v={{V}}" />\n{'  <link rel="stylesheet" href="compare.css?v={V}" />'+chr(10) if P["story"].get("band") else ""}  <script type="application/ld+json">{_sgfaq_ld(P)}</script>\n</head>')
@@ -1848,7 +1847,7 @@ for P in _sg:
                         else f'<b class="pf-firm-name">{_e(n)}</b>')
             _pft = lambda c: (f'<li class="pf-tile{" has-logo" if c["logo"] else ""}{" is-stack" if c.get("shape") == "stack" else ""}"{f' data-size="{c["size"]}"' if c.get("size") else ""} tabindex="0">'
                               f'<div class="pf-mark">{_pt(c)}</div><p class="pf-pe"><span>Backed by </span>{_e(c["pe"])}</p>'
-                              f'<div class="pf-hov" aria-hidden="true"><span class="pf-hov-e">{_e(c["name"])} backed by:</span>{_pfirm(c["pe"])}</div></li>')
+                              f'<div class="pf-hov" aria-hidden="true"><span class="pf-hov-e"><u>{_e(c["name"])}</u> backed by:</span>{_pfirm(c["pe"])}</div></li>')
             bk_sec = f"""    <section class="pf-bento" aria-label="{_e(_pf["label"])}">
       <ul class="pf-grid" role="list">{"".join(_pft(c) for c in _pf["companies"] if c.get("row1"))}<li class="pf-lead"><p class="sg-cred pf-cred" data-reveal><span class="sg-sr">{_e(_pf["label"])}</span>{"".join(f'<span class="sg-cred-l" aria-hidden="true">{_e(l)}</span>' for l in _pf["label_lines"])}</p><a href="customer.html?slug=sila-services" class="pf-case">Read our Sila case study <svg data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a></li>{"".join(_pft(c) for c in _pf["companies"] if not c.get("row1"))}</ul>
     </section>
@@ -1920,13 +1919,13 @@ for P in _sg:
 """ if P.get("trust") else ""}  </main>
 {close}
 {footer}
-  <script src="btn.js?v=14"></script>
+  <script src="btn.js?v=15"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
 {'  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>' + chr(10) if P["story"].get("video") else ""}  <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
-{('  <script src="stack.js?v=6"></script>\n  <script src="features.js?v=35"></script>\n' + _SG_FEAT_JS) if P.get("flow") else ""}
+{('  <script src="stack.js?v=6"></script>\n  <script src="features.js?v=36"></script>\n' + _SG_FEAT_JS) if P.get("flow") else ""}
   <script src="cta-form.js?v=5"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
@@ -2220,7 +2219,7 @@ outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" 
   </main>
 {_ob_close}
 {footer}
-  <script src="btn.js?v=14"></script>
+  <script src="btn.js?v=15"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -2771,7 +2770,7 @@ def _pr_page(P):
     faq = (f"""    <section class="sg-sec sg-faq" aria-labelledby="prFaq">
       <div class="cr-wrap">
         <div class="sg-faq-head"><p class="sg-eyebrow pr-faq-k">FAQ</p><h2 class="sg-h2 pr-faq-h" id="prFaq">{_e(P.get("faq_title") or f"Common questions about {P['seo_title']}")}</h2>{f'<p>{_e(P["faq_sub"])}</p>' if P.get("faq_sub") else ""}</div>
-        <div class="sg-faq-list">{"".join(f'<details class="sg-faq-i"><summary><span>{_e(f["q"])}</span><i class="sg-ind" aria-hidden="true"></i></summary><p>{_e(f["a"])}</p></details>' for f in P["faq"])}</div>
+        <div class="sg-faq-list">{"".join(f'<details class="sg-faq-i"{" open" if _i == 0 else ""}><summary><span>{_e(f["q"])}</span><i class="sg-ind" aria-hidden="true"></i></summary><p>{_e(f["a"])}</p></details>' for _i, f in enumerate(P["faq"]))}</div>
       </div>
     </section>
 """ if P.get("faq") else "")
@@ -2810,7 +2809,7 @@ def _pr_page(P):
 ''' if stories else ""}{faq}  </main>
 {close}
 {_pr_links(footer)}
-  <script src="btn.js?v=14"></script>
+  <script src="btn.js?v=15"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -2926,7 +2925,7 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
     <div class="pt-modal-bar"><h2 id="ptModalTitle">Partner application</h2><button type="button" class="pt-modal-x" aria-label="Close" data-close><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
     <iframe title="Partner application form" loading="lazy"></iframe>
   </dialog>
-  <script src="btn.js?v=14"></script>
+  <script src="btn.js?v=15"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -3012,7 +3011,7 @@ refer = rfhead.replace("{TITLE}", f'{_e(_rf["seo_title"])} | Avoca') + "\n" + to
     </section>
   </main>
 {footer}
-  <script src="btn.js?v=14"></script>
+  <script src="btn.js?v=15"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
@@ -3208,7 +3207,7 @@ presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class=
     </section>
   </main>
 {footer}
-  <script src="btn.js?v=14"></script>
+  <script src="btn.js?v=15"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="press-kit.js?v={{V}}"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>

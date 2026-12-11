@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- (Dec 11) Talk to our AI page transition: the blue cover paints before anything else (tt-in: lifts off talk.html; tt-out: drops off the page you return to) -->
+  <style>html.tt-in::after,html.tt-out::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#0072ce;pointer-events:none}html.tt-in::after{animation:ttUp .5s cubic-bezier(.65,0,.35,1) .05s both}html.tt-out::after{animation:ttDown .5s cubic-bezier(.65,0,.35,1) .05s both}@keyframes ttUp{to{transform:translateY(-100%)}}@keyframes ttDown{to{transform:translateY(100%)}}@media (prefers-reduced-motion:reduce){html.tt-in::after,html.tt-out::after{display:none}}</style>
+  <script>try{var s=sessionStorage,c=s.getItem("ttIn")?"tt-in":s.getItem("ttOut")?"tt-out":"";if(c){s.removeItem("ttIn");s.removeItem("ttOut");document.documentElement.classList.add(c)}}catch(e){}</script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Marketing Analytics | Avoca</title>
@@ -34,10 +37,10 @@
   <link rel="stylesheet" href="ind-grid.css?v=3" />
   <link rel="stylesheet" href="layout.css" />
   <link rel="stylesheet" href="mast-b.css?v=7" />
-  <link rel="stylesheet" href="customers.css?v=438" />
-  <link rel="stylesheet" href="careers.css?v=438" />
-  <link rel="stylesheet" href="segments.css?v=438" />
-  <link rel="stylesheet" href="outbound.css?v=438" />
+  <link rel="stylesheet" href="customers.css?v=449" />
+  <link rel="stylesheet" href="careers.css?v=449" />
+  <link rel="stylesheet" href="segments.css?v=449" />
+  <link rel="stylesheet" href="outbound.css?v=449" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which channels does it track?", "acceptedAnswer": {"@type": "Answer", "text": "Google Ads, Local Services Ads, Angi and organic search, side by side."}}, {"@type": "Question", "name": "Where does the revenue come from?", "acceptedAnswer": {"@type": "Answer", "text": "Closed revenue comes straight from ServiceTitan, so ROAS is on real paid jobs."}}, {"@type": "Question", "name": "Does it work with other CRMs?", "acceptedAnswer": {"@type": "Answer", "text": "Talk to us about your CRM and we'll walk you through the setup."}}, {"@type": "Question", "name": "Does it replace my agency?", "acceptedAnswer": {"@type": "Answer", "text": "No. It shows what every channel your agency runs actually earns."}}]}</script>
 </head>
 <body class="cms cr-body sg-body ob-body pr-body pr-analytics">
@@ -315,7 +318,7 @@
     <section class="sg-sec sg-faq" aria-labelledby="prFaq">
       <div class="cr-wrap">
         <div class="sg-faq-head"><p class="sg-eyebrow pr-faq-k">FAQ</p><h2 class="sg-h2 pr-faq-h" id="prFaq">Common questions about Marketing Analytics</h2></div>
-        <div class="sg-faq-list"><details class="sg-faq-i"><summary><span>Which channels does it track?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>Google Ads, Local Services Ads, Angi and organic search, side by side.</p></details><details class="sg-faq-i"><summary><span>Where does the revenue come from?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>Closed revenue comes straight from ServiceTitan, so ROAS is on real paid jobs.</p></details><details class="sg-faq-i"><summary><span>Does it work with other CRMs?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>Talk to us about your CRM and we&#x27;ll walk you through the setup.</p></details><details class="sg-faq-i"><summary><span>Does it replace my agency?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>No. It shows what every channel your agency runs actually earns.</p></details></div>
+        <div class="sg-faq-list"><details class="sg-faq-i" open><summary><span>Which channels does it track?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>Google Ads, Local Services Ads, Angi and organic search, side by side.</p></details><details class="sg-faq-i"><summary><span>Where does the revenue come from?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>Closed revenue comes straight from ServiceTitan, so ROAS is on real paid jobs.</p></details><details class="sg-faq-i"><summary><span>Does it work with other CRMs?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>Talk to us about your CRM and we&#x27;ll walk you through the setup.</p></details><details class="sg-faq-i"><summary><span>Does it replace my agency?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>No. It shows what every channel your agency runs actually earns.</p></details></div>
       </div>
     </section>
   </main>
@@ -373,12 +376,12 @@
       </div>
     </div>
   </footer>
-  <script src="btn.js?v=14"></script>
+  <script src="btn.js?v=15"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
-  <script src="lottie-icons.js?v=438"></script>
-  <script src="careers.js?v=438"></script>
-  <script src="outbound.js?v=438"></script>
+  <script src="lottie-icons.js?v=449"></script>
+  <script src="careers.js?v=449"></script>
+  <script src="outbound.js?v=449"></script>
   <script src="cta-form.js?v=5"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
