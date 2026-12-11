@@ -1234,19 +1234,16 @@
             "p": "AI CSR",
             "laps": [
               {
-                "t": "They book their first job",
                 "v": 0,
                 "ch": "call",
                 "msg": "Hi [Alejandro], Mike can fix your [AC] Tuesday, 9–11."
               },
               {
-                "t": "They book again",
                 "v": 389,
                 "ch": "call",
                 "msg": "Welcome back, [Alejandro]. [Mike] again, Thursday 1–3?"
               },
               {
-                "t": "They book a new system",
                 "v": 578,
                 "ch": "call",
                 "msg": "Good to hear from you, [Alejandro]. Your [new AC] goes in Friday."

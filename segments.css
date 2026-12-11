@@ -1147,3 +1147,20 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
 
 /* enterprise circle laps (Carey Dec 11): only the current lap's title + message show */
 .cc-ring [data-lap][hidden] { display: none !important; }
+
+/* enterprise circle, easier to read (Carey, Dec 11: "too hard to read"): the lit stop's message sits in one place under the
+   ring (not beside each stop), plain text, bigger; phones keep it under the ring in .cc-now */
+.cc-lab .cc-msg { display: none; }
+.cc-say { position: absolute; left: 50%; top: calc(100% - 22px); transform: translateX(-50%); width: 340px; max-width: 100%; display: flex; align-items: flex-start; gap: 10px;
+  padding: 14px 16px; background: #fff; box-shadow: 0 6px 18px -8px rgba(13, 32, 79, .35); color: var(--ink); font: 500 1rem/1.4 var(--sans); }
+.cc-say:empty { display: none; }
+.cc-say svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--blue); }
+.cc-say > span { text-wrap: pretty; }
+.cc-say.is-in { animation: cc-say-in .45s cubic-bezier(.2, .7, .2, 1); }
+@keyframes cc-say-in { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.cc-stage { padding-bottom: 116px; }
+@media (max-width: 767px) {
+  .cc-say { display: none; }
+  .cc-stage { padding-bottom: 172px; }
+  .cc-now .cc-msg { font-size: .9375rem; }
+}

@@ -280,11 +280,11 @@
 })();
 
 // Enterprise "Built around your customer": one stop round the ring lights at a time (its outcome chip shows), stepping on every
-// 2.6 s while the ring is on screen; hovering a stop holds it there. Phones show the lit stop in the middle (.cc-now).
+// 4.2 s while the ring is on screen; hovering a stop holds it there. Phones show the lit stop in the middle (.cc-now).
 (() => {
   const ring = document.querySelector(".cc-ring");
   if (!ring) return;
-  const dots = [...ring.querySelectorAll(".cc-dot")], labs = [...ring.querySelectorAll(".cc-lab")], now = ring.querySelector(".cc-now");
+  const dots = [...ring.querySelectorAll(".cc-dot")], labs = [...ring.querySelectorAll(".cc-lab")], now = ring.querySelector(".cc-now"), say = ring.querySelector(".cc-say");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let k = 0, t = null, held = false, seen = false;
   // lifetime value: the gauge round the customer reaches the lit stop's angle, stops already passed stay filled, and the
@@ -301,6 +301,9 @@
     dots.forEach((d, j) => { d.classList.toggle("is-on", j === i); d.classList.toggle("is-past", j < i); });
     labs.forEach((l, j) => l.classList.toggle("is-on", j === i));
     if (now) now.innerHTML = labs[i].innerHTML;
+    // desktop: the lit stop's message always shows in the same place, under the ring
+    const m = labs[i].querySelector(".cc-msg:not([hidden])");
+    if (say) { say.innerHTML = m ? m.innerHTML : ""; say.classList.remove("is-in"); void say.offsetWidth; if (!still) say.classList.add("is-in"); }
     if (arc) {
       clearTimeout(ct);
       const snap = () => requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.remove("no-t")));
@@ -325,7 +328,7 @@
     lap = (lap + 1) % laps;
     set(0, true);
   };
-  const run = () => { clearInterval(t); if (seen && !held && !still) t = setInterval(next, 2600); };
+  const run = () => { clearInterval(t); if (seen && !held && !still) t = setInterval(next, 4200); };
   labs.forEach((l, i) => {
     l.addEventListener("mouseenter", () => { held = true; set(i); run(); });
     l.addEventListener("mouseleave", () => { held = false; run(); });

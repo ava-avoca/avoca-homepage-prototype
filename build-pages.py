@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "321"
+V = "322"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -1493,8 +1493,8 @@ _CC_CH = {k: f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="c
     "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
     "field": '<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10.5 18h3"/>',
 }.items()}
-# a message's personal details sit in [brackets] in segments.json and show in blue
-def _cc_msg(m): return re.sub(r"\[(.+?)\]", r'<i class="cc-pz">\1</i>', _e(m))
+# a message's personal details sit in [brackets] in segments.json; they read as plain text (Carey, Dec 11: blue words were "too hard to read")
+def _cc_msg(m): return re.sub(r"\[(.+?)\]", r"\1", _e(m))
 def _sgcirc(P):
     C = P.get("circle")
     if not C: return ""
@@ -1532,6 +1532,7 @@ def _sgcirc(P):
             <div class="cc-me"><img src="assets/av3.webp" alt="" width="103" height="103" loading="lazy" decoding="async">{f'<span class="cc-who">{_e(C["who"])}</span>' if C.get("who") else ""}{ltv}</div>
             <ol class="cc-stops" aria-label="Your customer's journey">{"".join(stops)}</ol>
             <div class="cc-now" aria-hidden="true"></div>
+            <div class="cc-say" aria-hidden="true"></div>
           </div>
         </div>
       </div>
