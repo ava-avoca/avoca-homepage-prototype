@@ -120,7 +120,7 @@
     hug: [192, 276, 360, 444, 528].map((x) => [x, LINE]),           // (same line: the frames no longer drop as they hug)            // …and where they end up hugged together
     leads: [[192, 120], [318, 120], [402, 120], [486, 120], [570, 120]],
     call: [[75, 91], [122, 49], [178, 140], [474, 140], [546, 140]], // waiting callers, caller, mic, end: left-to-right, so they line up with the outbound circles next
-    ob: [150, 290, 430, 570, 570].map((x) => [x, 128]),           // four touches; the fifth dot hides on the last one
+    ob: [150, 360, 570, 570, 570].map((x) => [x, 128]),           // three touches (no Day 3, Carey Dec 11); the last two dots hide on the third
     job: [150, 290, 430, 570, 570].map((x) => [x, 128]),
     co: [144, 252, 360, 468, 576].map((x) => [x, 128]),
     os: [0, 1, 2, 3, 4].map((k) => CUBE[k].pos),          // the five dots fly out across the city, then split into its houses
@@ -176,7 +176,6 @@
   // Alejandro's own follow-up after the tech flagged his old AC (Comfort Air, times + numbers made up): one touch per circle
   const DRIP = [
     { k: "text", name: "Replacement Text", day: "Day 1" },
-    { k: "call", name: "Quote Call", day: "Day 3" },
     { k: "mail", name: "Reminder Postcard", day: "Day 7" },
     { k: "call", name: "Follow-up Call", day: "Day 10" },
   ];
@@ -225,10 +224,8 @@
   function Touch({ i }) {
     // Day 1: the tech flagged his AC on the repair, so the follow-up starts there
     if (i === 0) return html`<div class="tv">${bubs([["Hi Alejandro, it’s Comfort Air. Dave noted your AC is near the end of its life. Want a quote on a new one?", "in", 150], ["Sure, what would that run?", "out", 1000], ["Sent you three options, starting at $8,900 ✓", "in", 1800]])}</div>`;
-    // Day 3: the price feels high, so he books a financing walkthrough
-    if (i === 1) return talk([["Avoca", "Hi Alejandro, following up on the AC quote we sent."], ["Alejandro", "Honestly, it’s more than I expected."], ["Avoca", "We offer financing. Want a quick walkthrough?"]], "✓ Financing walkthrough booked");
     // Day 10: the postcard did its job, and he books the install
-    if (i === 3) return talk([["Avoca", "Hi Alejandro, checking in on the AC quote we sent."], ["Alejandro", "Good timing. Your postcard’s been on my fridge all week."],
+    if (i === 2) return talk([["Avoca", "Hi Alejandro, checking in on the AC quote we sent."], ["Alejandro", "Good timing. Your postcard’s been on my fridge all week."],
       ["Avoca", "Glad it made the cut! Want it in before summer?"], ["Alejandro", "Yes please. Does Friday morning work?"],
       ["Avoca", "You’re set for Friday at 8 AM. Dave will text when he’s on his way."]], "✓ New system booked · Fri 8 AM");
     // Day 7: the reminder postcard he gets
@@ -270,7 +267,7 @@
     const pos = P[ph] || (ph === "fold" ? P.hug : P.open);
     const sc = ph === "dots" ? "" : step === 1 ? " s1" : step === 2 ? " s2" : step === 3 || step === 6 ? " s3" : ph === "soon" ? " s6" : step === 4 ? " s3 s4" : step === 5 ? " s5" : "";
     const ring = ph === "ob" || ph === "co" || ph === "job";     // the circles you can hover
-    const D = ph === "co" ? COACH : ph === "job" ? FIELD : DRIP, last = D.length - 1;
+    const D = ph === "co" ? COACH : ph === "job" ? FIELD : DRIP, last = D.length - 1, R = ph === "ob" ? P.ob : P.job; // where the day labels + links sit
     // live transcript: lines arrive one by one and stack; the box scrolls to the newest once it runs out of room
     const [said, setSaid] = useState(0), tsc = useRef(null);
     useEffect(() => { setSaid(0); if (ph !== "call") return; const ts = SAY.map((_, j) => setTimeout(() => setSaid(j + 1), 1300 + j * 1400)); return () => ts.forEach(clearTimeout); }, [ph]);
@@ -323,7 +320,7 @@
         <div class="avo-h"><i class="avo-mk"></i><b>Your board looks thin next week</b><i class="caret"></i></div>
         <ul class="avo-l">${AVO.map(([ic, t], j) => html`<li style=${{ "--j": j }}><span dangerouslySetInnerHTML=${{ __html: IC[ic] || ic }}></span>${t}</li>`)}</ul>
       </div>
-      <div class="days">${D.slice(1).map((_, i) => html`<i class=${"lk" + (i < act ? " on" : "")} style=${{ left: P.ob[i][0] + 30 + "px", width: P.ob[i + 1][0] - P.ob[i][0] - 60 + "px", top: P.ob[i][1] + "px", "--i": i }} key=${"lk" + i}></i>`)}${D.map((d, i) => html`<span class=${i === act ? "on" : ""} style=${{ left: P.ob[i][0] + "px", "--i": i }} key=${ph + i}>${d.day || d.lab}</span>`)}</div>
+      <div class="days">${D.slice(1).map((_, i) => html`<i class=${"lk" + (i < act ? " on" : "")} style=${{ left: R[i][0] + 30 + "px", width: R[i + 1][0] - R[i][0] - 60 + "px", top: R[i][1] + "px", "--i": i }} key=${"lk" + i}></i>`)}${D.map((d, i) => html`<span class=${i === act ? "on" : ""} style=${{ left: R[i][0] + "px", "--i": i }} key=${ph + i}>${d.day || d.lab}</span>`)}</div>
       <div class="ocamp">
         <div class="cl1"><span class="pd-lab">${ph === "co" ? "Team Coaching" : ph === "job" ? "Job Texts" : "Outbound Campaign"}</span><b key=${ph + "n" + act}><i dangerouslySetInnerHTML=${{ __html: ph === "co" ? PIN : IC[(D[act] || D[0]).k] }}></i>${ph === "co" ? COACH[act].lab : (D[act] || D[0]).name}</b></div>
         ${ph === "co" ? html`<div class="cst">${["Calls Scored", "Avg. Score", "Booking Rate"].map((l, k) => html`<span><${Count} to=${COACH[act].tot[k]} suf=${k === 2 ? "%" : ""} />${l}</span>`)}</div>`
