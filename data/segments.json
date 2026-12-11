@@ -473,7 +473,7 @@
       "hero": {
         "eyebrow": "",
         "title": "Who's picking up\nyour calls this weekend?",
-        "sub": "Avoca answers every call, nights and weekends too, and books the job. That's found money you'd never have seen.",
+        "sub": "Avoca answers every call and books the job.",
         "cta": {
           "label": "Book a demo",
           "href": "demo.html"
@@ -577,8 +577,8 @@
         ]
       },
       "pillars": {
-        "title": "Every missed call is a job for the next shop on Google",
-        "sub": "When you're on a job, at dinner or off for the weekend, the phone keeps ringing.",
+        "title": "Calls don't wait until you're free",
+        "sub": "They come in on the job, at dinner and all weekend.",
         "layout": "bento",
         "items": [
           {
