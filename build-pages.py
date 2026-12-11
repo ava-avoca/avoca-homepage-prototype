@@ -90,7 +90,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "448"  # bumped Dec 11 (customers film + bento, Lottie arrows)
+V = "449"  # bumped Dec 11 (carey-edits merged with v3 at 5f7a244)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -492,7 +492,7 @@ demo = dhead.replace("{TITLE}", "Book a Demo | Avoca") + "\n" + f"""<body class=
     <section class="dm-left">
       <div class="dm-copy">
         <a class="dm-logo" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon.svg" width="30" height="30" alt=""><img src="assets/logo-wordmark.svg" width="81" height="16" alt=""></a>
-        <h1>Capture every lead.<br>Win every customer.</h1>
+        <h1>Capture every lead<br>and win every customer</h1>
         <p class="dm-sub">See in 30 minutes how Avoca's AI can answer every call, fill every board and grow your revenue.</p>
         <div class="dm-rule"><i></i><span id="dmTitle">Get a personalized demo</span><i></i></div>
         <div class="dm-form" id="dmForm" data-step="1">
@@ -670,7 +670,8 @@ def _cpwhy(c):
 def _h1dim(s):
     # hero headline: one run of text, no break; with two sentences the first is dimmed (50%)
     a, sep, b = str(s).partition(". ")
-    return f'<span class="cp-h1-dim">{_h.escape(a)}.</span> <span class="cp-h1-fill">{_h.escape(b)}</span>' if sep and b else _h.escape(s)
+    if not (sep and b): a, sep, b = str(s).partition(", ")
+    return f'<span class="cp-h1-dim">{_h.escape(a)}{sep.strip()}</span> <span class="cp-h1-fill">{_h.escape(b)}</span>' if sep and b else _h.escape(s)
 def _t(s):
     s = str(s or "")
     return f'<span class="cp-tbc">{_h.escape(s[4:].strip() or "TBC")}</span>' if s.startswith("TBC") else _h.escape(s)
@@ -767,6 +768,39 @@ SG_BX_SILA = "".join([
     _bx_said(CP_SILA, "I didn’t realize you were a digital assistant… I thought you were human, so well done.", "A caller to Astacio, a Sila brand in New York"),
     _bx_photo(CP_SILA, "assets/segments/sila-stock.jpg?v=2", "95%+", "of callers stay with the AI", "bx-narrow"),
 ])
+# Enterprise and owner-operator bands (Carey, Dec 11: those pages in the PE page's format, "case studies that are relevant"):
+# the same five-card bento as Sila's, one customer per card. Stories not on this site link to their avoca.ai case study.
+# Figures from the published case studies (Sanity futureStatement / roiSummary).
+_AVCS = "https://www.avoca.ai/customers/"
+_SAN = "https://cdn.sanity.io/images/neepyjvo/production/"
+def _bx_to(html, href): return re.sub(r'href="customer\.html\?slug=[^"]*"', f'href="{href}"', html, count=1)
+def _bx_says(href, logo, name, text, who):
+    return (f'<a class="bx bx-quote" href="{href}"><img class="bx-qlogo" src="{logo}" alt="{_h.escape(name)}" loading="lazy">'
+            f'<blockquote>“{_h.escape(text)}”</blockquote><span class="bx-who">{_h.escape(who)}</span></a>')
+CP_MILE = next(x for x in _cs if x["slug"] == "milestone-electric-scaling")
+CP_SHIP = next(x for x in _cs if x["slug"] == "shipley-energy-complexity")
+CP_LODI = next(x for x in _cs if x["slug"] == "lodi-garage-door-record-months")
+SG_BX_ENT = "".join([
+    _bx_case(CP_BRODY, "A legacy of service, on one system", ["HVAC", "Los Angeles, CA"],
+             "Brody Pennell moved calls, texts, chat, web booking and outbound onto Avoca. Its booking rate rose from ~70% to 90%."),
+    _bx_tall(CP_MILE, "1,000+", ["Jobs booked a month by AI", "Dallas–Fort Worth"],
+             "Milestone's AI booking rate rose from ~80% to 85–90%. Out of thousands of calls a week, only 2 or 3 callers mention the AI voice.",
+             src="assets/customers/milestone.jpg"),
+    _bx_photo(CP_SHIP, "assets/segments/shipley-truck.jpg", "0 min", "on hold on the coldest days, down from 20–30 minutes"),
+    _bx_said(CP_MILE, "The partner that you choose matters when it comes to implementing something as critical as AI in your business.", "Alan Tuttle, Chief Business Officer, Milestone").replace('alt="Sila Services"', 'alt="Milestone"', 1),
+    _bx_to(_bx_photo(CP_SHIP, _SAN + "60c9d6034e02eb81621a2dbc853f99e28f662c18-1806x1806.heif?w=900&fm=jpg&q=80", "+17%", "booking rate on overflow calls at My Plumber Plus", "bx-narrow"), _AVCS + "my-plumber-plus"),
+])
+SG_BX_OWN = "".join([
+    _bx_to(_bx_case(CP_LODI, "After hours became the best channel", ["Electrical", "Florida"],
+                    "Top Flight Electric's after-hours booking rate went from 10% to 75%: $175K from calls that used to go unanswered, and 4 new technicians hired to keep up.",
+                    src=_SAN + "57dabdd40432ab5eeede955efbd6ab7ef65c0f18-3222x1806.heif?w=900&fm=jpg&q=80"), _AVCS + "top-flight-electric"),
+    _bx_tall(CP_GBI, "<5 min", ["Lead response", "down from a 24-hour goal"],
+             "GBI Pools' first Outbound campaign booked over $100,000 in a single week.", src="assets/customers/gbi-tall.jpg?v=4"),
+    _bx_to(_bx_photo(CP_LODI, "assets/customers/aireserv-poster.jpg", "58 → 208", "after-hours bookings at Aire Serv of Sevierville"), _AVCS + "aire-serv"),
+    _bx_says(_AVCS + "hl-bowman", "assets/customers/hlbowman-logo.svg", "HL Bowman", "The best decision I've ever made for the business.", "Bryan Enders, President, HL Bowman"),
+    _bx_photo(CP_LODI, _SAN + "1a94d10562b4e2507446aa9555618202aabb646e-2510x1362.png?w=900&fm=jpg&q=80", "1,000+", "calls in 90 days that used to go to voicemail", "bx-narrow"),
+])
+SG_BANDS = {"sila": SG_BX_SILA, "enterprise": SG_BX_ENT, "owner": SG_BX_OWN}
 CP_LOGOS = [("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
             ("l-lodi.svg", "Lodi"), ("l-omnia.svg", "Omnia"), ("l-sila.svg", "Sila"), ("l-straightaway.svg", "Straightaway")]
 chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap" />\n  <link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')
@@ -922,7 +956,7 @@ for pf in sorted(glob.glob("data/partners/*.json")):
     pg = pg.replace("</head>", f'  <meta name="avoca-copy" content="{pf}" />\n</head>', 1)
     i = pg.index('<a class="dm-logo"'); j = pg.index("</a>", i) + 4
     pg = pg[:i] + f'<div class="dm-cobrand">{pg[i:j]}<span class="dm-x" aria-hidden="true">×</span><img class="dm-partner" src="{P["logo"]}" alt="{_h.escape(P["name"])}"></div>' + pg[j:]
-    pg = pg.replace("<h1>Capture every lead.<br>Win every customer.</h1>", f"<h1>{P['headline']}</h1>")
+    pg = pg.replace("<h1>Capture every lead<br>and win every customer</h1>", f"<h1>{P['headline']}</h1>")
     pg = pg.replace('<p class="dm-sub">See in 30 minutes how Avoca\'s AI can answer every call, fill every board and grow your revenue.</p>', f'<p class="dm-sub">{_h.escape(P["subheading"])}</p>')
     pg = pg.replace('<span id="dmTitle">Get a personalized demo</span>', f'<span id="dmTitle">{_t(P["offer"])}</span>')
     pg = pg.replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
@@ -1490,6 +1524,65 @@ def _sgview(P):
       <div class="sg-view-copy"><h2 id="sgView">{_e(V["title"]).replace(chr(10), "<br>")}</h2><p>{_e(V["sub"])}</p></div>{feats}
     </section>
 """
+# Enterprise "Built around your customer" (Carey, Dec 11: "tackle the full customer journey in one platform… use kind of the circle:
+# you focus on the customer and their journey"): the homepage rings' look, the customer in the middle and one stop per touchpoint
+# round the ring (touchpoint + product; the lit one shows its outcome chip), the four points beside it. segments.js steps the light.
+import math
+_RG_IC = dict(re.findall(r'"([a-zA-Z]+)": "(M[^"]+)"', open("rings.js").read()))  # the rings list's icons (team, sync, view, score…)
+_CC_OK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+# channel icons for each touchpoint's personalized message on the enterprise circle
+_CC_CH = {k: f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{v}</svg>' for k, v in {
+    "call": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    "text": '<path d="M4 5h16v11H9l-5 4z"/>',
+    "web": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    "field": '<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10.5 18h3"/>',
+}.items()}
+# a message's personal details sit in [brackets] in segments.json; they read as plain text (Carey, Dec 11: blue words were "too hard to read")
+def _cc_msg(m): return re.sub(r"\[(.+?)\]", r"\1", _e(m))
+def _sgcirc(P):
+    C = P.get("circle")
+    if not C: return ""
+    n = len(C["stops"]); dots = []; stops = []
+    for k, s in enumerate(C["stops"]):
+        a = math.radians(-90 + k * 360 / n); c, si = math.cos(a), math.sin(a)
+        side = "t" if si < -.9 else "b" if si > .9 else "r" if c > 0 else "l"
+        dots.append(f'<i class="cc-dot" style="left:{50 + 38 * c:.2f}%;top:{50 + 38 * si:.2f}%"></i>')
+        # a stop with `laps` changes on every trip round the ring (segments.js shows lap L's title, message and value)
+        L = s.get("laps") or [s]
+        if s.get("laps"): s = dict(s, v=L[0]["v"])
+        hid = lambda j: f' data-lap="{j}"' + (" hidden" if j else "") if len(L) > 1 else ""
+        tts = [x.get("t", s["t"]) for x in L]
+        ttl = "".join(f'<b{hid(j)}>{_e(t)}</b>' for j, t in enumerate(tts)) if len(set(tts)) > 1 else f'<b>{_e(tts[0])}</b>'
+        stops.append(f'<li class="cc-lab" data-side="{side}"' + (f' data-v="{s["v"]}"' if "v" in s else "")
+                     + (f' data-vs="{",".join(str(x["v"]) for x in L)}"' if len(L) > 1 else "")
+                     + f' style="left:{50 + 45.5 * c:.2f}%;top:{50 + 45.5 * si:.2f}%">{ttl}<em>{_e(s["p"])}</em>'
+                     + (f'<span class="cc-ok">{_CC_OK}{_e(s["ok"])}</span>' if s.get("ok") else "")
+                     + "".join(f'<span class="cc-ok cc-msg"{hid(j)}>{_CC_CH.get(x.get("ch"), "")}<span>{_cc_msg(x["msg"])}</span></span>' for j, x in enumerate(L) if x.get("msg")) + '</li>')
+    laps = max(len(s.get("laps") or [s]) for s in C["stops"])
+    pts = "".join(f'<li><span class="cc-ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="{_RG_IC.get(p["icon"], "")}"/></svg></span>'
+                  f'<div><h3>{_e(p["title"])}</h3><p>{_e(p["text"])}</p></div></li>' for p in C["points"])
+    # lifetime value: the one ring is the gauge; it fills to the lit stop and the total under the customer rises in one move (segments.js)
+    lv = C.get("ltv"); has = lv and all("v" in s or "laps" in s for s in C["stops"])
+    v0 = C["stops"][0]["laps"][0]["v"] if "laps" in C["stops"][0] else C["stops"][0].get("v", 0)
+    gauge = '<circle cx="50" cy="50" r="38" class="g0"/>' + ('<circle cx="50" cy="50" r="38" class="g1" pathLength="100" transform="rotate(-90 50 50)"/>' if has else "")
+    ltv = f'<span class="cc-ltv"><small>{_e(lv)}</small><b class="cc-v">${v0:,}</b></span>' if has else ""
+    return f"""    <section class="sg-circ" aria-labelledby="sgCirc">
+      <div class="sg-circ-in">
+        <div class="cc-copy"><h2 id="sgCirc">{_e(C["title"])}</h2><p class="cc-sub">{_e(C["sub"])}</p><ul class="cc-pts" role="list">{pts}</ul></div>
+        <div class="cc-stage">
+          <div class="cc-ring"{f' data-laps="{laps}"' if laps > 1 else ""}>
+            <svg class="cc-rings" viewBox="0 0 100 100" aria-hidden="true">{gauge}</svg>
+            {"".join(dots)}
+            <div class="cc-me"><img src="assets/av3.webp" alt="" width="103" height="103" loading="lazy" decoding="async">{f'<span class="cc-who">{_e(C["who"])}</span>' if C.get("who") else ""}{ltv}</div>
+            <ol class="cc-stops" aria-label="Your customer's journey">{"".join(stops)}</ol>
+            <div class="cc-now" aria-hidden="true"></div>
+            <div class="cc-say" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+"""
 def _sgcred(t):
     # the credibility line: big display type on two lines (split at "|", else at the word nearest the middle), second line indented;
     # segments.js fills it letter by letter as it scrolls in
@@ -1761,7 +1854,7 @@ for P in _sg:
 """
     pg = sghead.replace("{TITLE}", f'{_e(P["seo_title"])} | Avoca') + "\n" + top.replace('<body class="cms">', f'<body class="cms cr-body sg-body" data-seg="{P["slug"]}">') + f"""
   <main class="cr-page sg-page">
-{hero_sec}{bk_sec}{pil_html}{f"""    <section class="sg-flow" aria-labelledby="sgFlow">
+{hero_sec}{bk_sec}{pil_html}{_sgcirc(P)}{f"""    <section class="sg-flow" aria-labelledby="sgFlow">
       <ul class="sg-flow-dots" role="list" aria-label="Problems Avoca solves">{_sgflow(P["flow"])}</ul>
       <hr class="sg-flow-line">
       <div class="sg-flow-head"><h2 id="sgFlow">{_e(P["flow"]["title"])}</h2>{f'<p>{_e(P["flow"]["sub"])}</p>' if P["flow"].get("sub") else ""}</div>
@@ -1787,7 +1880,7 @@ for P in _sg:
       </div>
     </section>
 {f"""    <section class="cp-band sg-band" aria-label="Customer stories">
-      <div class="cp-bento cp-bx">{SG_BX_SILA if S.get("band") == "sila" else CP_BX}</div>
+      <div class="cp-bento cp-bx">{SG_BANDS.get(S.get("band"), CP_BX)}</div>
 {f"""      <div class="sg-band-faq"><div class="sg-faq-head"><p class="sg-eyebrow">FAQ</p><h2 class="sg-h2" id="sgFaq">{_e(P.get("faq_title") or "FAQ")}</h2>{f'<p>{_e(P["faq_sub"])}</p>' if P.get("faq_sub") else ""}</div><div class="sg-faq-list">{faq}</div></div>
 """ if P.get("faq_in_band") else ""}    </section>
 """ if S.get("band") else ""}{"" if P.get("hide_roll") else f"""    <section class="cr-join sg-roll" aria-labelledby="sgRoll">
@@ -2943,7 +3036,7 @@ _PK_COLORS = [  # name, hex, text on it, what it's for, size
     ("Light Blue", "#7FBCF0", "#0D204F", "The light end of the blue ombre.", ""),
     ("Deep Blue", "#0B4A9E", "#FFFFFF", "The step between Avoca Blue and navy.", ""),
     ("Parchment", "#EFE8DC", "#0D204F", "Page ground and muted panels.", ""),
-    ("Orange", "#F35920", "#0D204F", "The one warm accent. Use sparingly.", ""),
+    ("Orange", "#F35920", "#0D204F", "The one warm accent, used sparingly.", ""),
 ]
 _PK_COPY_ICON = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg>'
 _PK_DL_ICON = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>'

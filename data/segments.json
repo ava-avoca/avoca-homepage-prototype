@@ -344,22 +344,22 @@
       },
       "products": [
         {
-          "title": "Benchmark.",
+          "title": "Benchmark",
           "text": "Measure revenue leakage, staffing efficiency and performance variance across a portco.",
           "stage": 1
         },
         {
-          "title": "Prioritize.",
+          "title": "Prioritize",
           "text": "Use Avoca's benchmarks to find each platform's largest gaps, and start deployment there.",
           "stage": 2
         },
         {
-          "title": "Deploy.",
+          "title": "Deploy",
           "text": "Start with one high-impact workflow, like after-hours calls or speed to lead, and prove the lift.",
           "stage": 4
         },
         {
-          "title": "Standardize.",
+          "title": "Standardize",
           "text": "Roll the winning call flows, booking rules and QA rubric to every brand and each new acquisition.",
           "stage": 5
         }
@@ -464,14 +464,14 @@
     },
     {
       "slug": "mid-sized",
-      "nav": "Single Location",
+      "nav": "SMB",
       "icon": "house",
       "seo_title": "AI Receptionist and Call Booking for Growing Service Businesses",
       "meta": "Answer every call, book jobs into ServiceTitan or Housecall Pro, and follow up on every lead, without hiring another CSR.",
       "hero": {
-        "eyebrow": "For growing service businesses",
-        "title": "Too big to miss calls. Too small for a call center",
-        "sub": "Avoca answers on the first ring and books into your CRM, so your CSRs take only the calls that need a person.",
+        "eyebrow": "",
+        "title": "The AI team behind\ngrowing operators",
+        "sub": "Your front office, 24/7, delivering the best experience to your customers.",
         "cta": {
           "label": "Book a demo",
           "href": "demo.html"
@@ -512,8 +512,12 @@
             "src": "assets/l-lodi.svg"
           },
           {
-            "name": "Top Flight Electric",
-            "src": "assets/customers/topflight-logo.svg"
+            "name": "HL Bowman",
+            "src": "assets/customers/hlbowman-logo.svg"
+          },
+          {
+            "name": "Call Dad",
+            "src": "assets/customers/calldad-wordmark.svg"
           },
           {
             "name": "Genz-Ryan",
@@ -522,50 +526,36 @@
           {
             "name": "Straightaway",
             "src": "assets/l-straightaway.svg"
-          },
-          {
-            "name": "Call Dad",
-            "src": "assets/customers/calldad-logo.svg"
-          },
-          {
-            "name": "Aire Serv Granbury",
-            "src": "assets/customers/aireserv-logo.webp"
           }
         ],
         "cred": "Trusted by 1,000+ service leaders.",
         "badges": [],
-        "title_hi": "Too big to miss calls.",
+        "title_hi": "The AI team",
         "photos": [
           {
-            "src": "assets/placeholders/unsplash-1609881583302-61548332039c.jpg",
-            "pos": "50% 50%"
+            "src": "https://cdn.sanity.io/images/neepyjvo/production/090eed694d0132ac7b884a5054b9fe8bc01055f5-1059x690.webp?w=1000&fm=jpg&q=80",
+            "pos": "68% 40%",
+            "alt": "Bryan Enders, President of HL Bowman, in front of a company truck"
           },
           {
-            "src": "assets/placeholders/unsplash-1547609434-b732edfee020.jpg",
-            "pos": "50% 50%"
+            "src": "https://cdn.sanity.io/images/neepyjvo/production/28acf184a08b2c0572877fa9bc38583428d8ce25-1200x630.jpg?w=1000&fm=jpg&q=80",
+            "pos": "50% 55%",
+            "alt": "A Call Dad van in a driveway"
           },
           {
-            "src": "assets/placeholders/unsplash-1788296817269-8df0458ab799.jpg",
-            "pos": "50% 50%"
-          },
-          {
-            "src": "assets/placeholders/unsplash-1595351298020-038700609878.jpg",
-            "pos": "50% 50%"
-          },
-          {
-            "src": "assets/placeholders/unsplash-1771523350488-32af5ba560e6.jpg",
-            "pos": "50% 50%"
-          },
-          {
-            "src": "assets/placeholders/unsplash-1759523146335-0069847ceb16.jpg",
-            "pos": "50% 50%"
-          },
-          {
-            "src": "assets/placeholders/unsplash-1779031242515-205111711b23.jpg",
-            "pos": "50% 50%"
+            "src": "https://cdn.sanity.io/images/neepyjvo/production/1318f857b6e2411899b520dbe34bad7d84c5c735-3222x1806.heif?w=1000&fm=jpg&q=80",
+            "pos": "40% 40%",
+            "alt": "Aire Serv's office"
           }
         ],
-        "logos_note": "Placeholder: logos from our customer library fill the slots for TurnPoint, Authority Brands, Milestone, GBI Pools, Rescue Air and My Plumber Plus until their files arrive."
+        "logos_note": "Placeholder: logos from our customer library fill the slots for TurnPoint, Authority Brands, Milestone, GBI Pools, Rescue Air and My Plumber Plus until their files arrive.",
+        "cr_photos": [
+          0,
+          1,
+          2
+        ],
+        "layout": "careers",
+        "bk_label": "Trusted by"
       },
       "problem": {
         "title": "The phones are the bottleneck",
@@ -585,110 +575,78 @@
         ]
       },
       "pillars": {
-        "title": "A front office that never takes a day off",
+        "title": "Calls don't wait until you're free",
+        "sub": "They come in on the job, at dinner and all weekend.",
+        "layout": "bento",
         "items": [
           {
-            "title": "Answer every call, 24/7.",
-            "text": "First ring, every time. The agent knows your services, fees and service area, books into ServiceTitan or Housecall Pro, and transfers to your team when a call needs a person.",
-            "proof": {
-              "big": "90%+",
-              "label": "booking rate through peak summer, with one CSR",
-              "by": "Aire Serv Granbury",
-              "logo": "assets/customers/aireserv-logo.webp"
-            }
+            "title": "Weekend calls",
+            "text": "Saturday's no-AC call goes to voicemail, and the caller books whoever picks up."
           },
           {
-            "title": "Get to every lead first.",
-            "text": "Speed to Lead calls and texts new leads from your website, Google and other sources within seconds, day or night.",
-            "proof": {
-              "big": "< 5 min",
-              "label": "lead response, down from a 24-business-hour goal",
-              "by": "GBI Pools"
-            }
+            "title": "Calls you miss on the job",
+            "text": "You can't answer from a crawlspace. By the time you call back, they've booked someone else."
           },
           {
-            "title": "Fill the board when it's slow.",
-            "text": "Outbound campaigns reach past customers, open estimates and members, and pause when you're full.",
-            "proof": {
-              "big": "$100K+",
-              "label": "booked in a single week from a first Outbound campaign",
-              "by": "GBI Pools"
-            }
+            "title": "Leads that wait",
+            "text": "Web and Google leads sit until tonight, and the fastest shop wins the job."
           },
           {
-            "title": "Make your team better.",
-            "text": "Coach scores every call your CSRs take and shows exactly what to fix.",
-            "proof": {
-              "big": "2",
-              "label": "agents promoted at Rescue Air",
-              "by": "Rescue Air & Plumbing"
-            }
+            "title": "The cost of hiring",
+            "text": "A CSR costs a salary, takes months to train and still doesn't cover nights or weekends."
           }
-        ]
-      },
-      "proof": [
-        {
-          "big": "90%+",
-          "label": "booking rate through peak summer, with one CSR",
-          "src": "Aire Serv Granbury"
-        },
-        {
-          "big": "75%",
-          "label": "booking rate",
-          "src": "Top Flight Electric"
-        },
-        {
-          "big": "$100K+",
-          "label": "booked in one week from a first Outbound campaign",
-          "src": "GBI Pools"
-        },
-        {
-          "big": "43%",
-          "label": "of AI-booked jobs at growing shops come in at night or on weekends",
-          "src": ""
+        ],
+        "solution": {
+          "title": "A front office that never takes a day off",
+          "sub": "Avoca answers, books and follows up for you, 24/7.",
+          "items": [
+            {
+              "title": "Answered all weekend",
+              "text": "Responder picks up nights, weekends and holidays, and books the job into your calendar.",
+              "products": [
+                "Responder"
+              ]
+            },
+            {
+              "title": "Answered while you work",
+              "text": "Every call is picked up on the first ring, so you can finish the job in front of you.",
+              "products": [
+                "Responder"
+              ]
+            },
+            {
+              "title": "Leads called in seconds",
+              "text": "Speed to Lead calls and texts new leads from your website and Google, day or night.",
+              "products": [
+                "Speed to Lead"
+              ]
+            },
+            {
+              "title": "Found money",
+              "text": "Jobs you'd have missed are on your board Monday morning, with no new hire.",
+              "products": [
+                "Responder",
+                "Outbound"
+              ]
+            }
+          ]
         }
-      ],
+      },
       "story": {
-        "title": "Peak season, with one CSR",
-        "body": "After losing two of three office staff, Aire Serv Granbury held a 90%+ booking rate through peak summer with one CSR and Avoca.",
+        "title": "“I can actually have a weekend now”",
+        "body": "Calls that used to go to voicemail now add up to Lodi's best months on record.",
         "slides": [
           {
-            "name": "Aire Serv Granbury",
-            "img": "assets/customers/aireserv-poster.jpg",
-            "big": "90%+",
-            "label": "booking rate through peak summer, with one CSR",
-            "quote": "One of the smoothest seasons we've ever had in terms of booking and scheduling service calls.",
-            "by": "Aire Serv Granbury",
-            "href": ""
-          },
-          {
-            "name": "Rescue Air & Plumbing",
-            "img": "assets/placeholders/unsplash-1788296817269-8df0458ab799.jpg",
-            "big": "",
-            "label": "",
-            "quote": "If you want to sleep at night knowing every call is going to be captured and booked into your CRM, Avoca is the clear winner.",
-            "by": "Andreas Boris, Director of Operations, Rescue Air & Plumbing",
-            "href": ""
-          },
-          {
-            "name": "GBI Pools",
-            "img": "assets/customers/gbi-van.jpg",
-            "big": "$100K+",
-            "label": "booked in a single week from a first Outbound campaign",
-            "quote": "It was just walking into the office on Monday morning and seeing all the jobs booked on the board with all the information needed.",
-            "by": "Garrett Incze, President, GBI Pools",
-            "href": "customer.html?slug=gbi-pools-outbound"
-          },
-          {
             "name": "Lodi Garage Door",
-            "img": "assets/customers/lodi-poster.jpg",
-            "big": "",
-            "label": "",
-            "quote": "We had our best service month in December. We followed that with our best replacement month in probably the company's history in January.",
-            "by": "Sam Sciotto, President, Lodi Garage Door",
+            "img": "https://cdn.sanity.io/images/neepyjvo/production/1a94d10562b4e2507446aa9555618202aabb646e-2510x1362.png?w=1920&fm=jpg&q=80",
+            "big": "1,000+",
+            "label": "calls in 90 days that used to go to voicemail",
+            "quote": "Before Avoca AI, it was all me. I took the calls, answered the emails, whatever. I can actually have a weekend now. I can rely on it. It's a big difference.",
+            "by": "Sarah Trumpe, Service Manager, Lodi Garage Door",
             "href": "customer.html?slug=lodi-garage-door-record-months"
           }
-        ]
+        ],
+        "band": "owner"
       },
       "rollout": {
         "title": "Live in weeks, not months. No prompts to write",
@@ -713,51 +671,22 @@
         "note": "",
         "dots": "Each square is a successful call."
       },
-      "hood": {
-        "title": "Under the hood",
-        "items": [
-          {
-            "title": "Books into your CRM",
-            "text": "ServiceTitan Certified App, Housecall Pro, FieldRoutes, PestPac and more."
-          },
-          {
-            "title": "A person when it matters",
-            "text": "Warm transfers to your team, with human backup for calls AI shouldn't take."
-          },
-          {
-            "title": "Built for home services",
-            "text": "HVAC, plumbing, electrical, garage doors, pest, roofing and more."
-          },
-          {
-            "title": "SOC 2 Type 2",
-            "text": "Independently audited security controls."
-          }
-        ],
-        "link": {
-          "label": "Talk to our AI",
-          "href": "talk.html"
-        }
-      },
       "faq": [
-        {
-          "q": "Will my customers know it's AI?",
-          "a": "You decide. The agent can say it's a digital assistant right after it introduces itself, toward the end of the call, or only when asked."
-        },
         {
           "q": "Does it actually book jobs, or just take messages?",
           "a": "It books. It checks your availability, picks the right job type and puts the job on your board in your CRM."
         },
         {
           "q": "What happens when a caller needs a person?",
-          "a": "It transfers to your team, or takes a detailed message when no one's available, based on rules you set."
+          "a": "It transfers to you or your team, or takes a detailed message when no one's available, based on rules you set."
         },
         {
-          "q": "Do I need to replace my CSRs?",
-          "a": "No. Most shops use Avoca so their CSRs can focus on the calls that need them, and so they don't have to hire for every busy season."
-        },
-        {
-          "q": "Can I start with just after-hours?",
+          "q": "Can I start with just nights and weekends?",
           "a": "Yes. Many shops start with nights, weekends and overflow, then expand."
+        },
+        {
+          "q": "Will my customers know it's AI?",
+          "a": "You decide. The agent can say it's a digital assistant right after it introduces itself, toward the end of the call, or only when asked."
         },
         {
           "q": "What does it cost?",
@@ -766,31 +695,132 @@
       ],
       "close": {
         "title": "Hear it answer your calls",
-        "body": "Call our AI in one click, or book a 20-minute demo on your own call types.",
-        "button": "Book a demo",
-        "link": {
-          "label": "Talk to our AI",
-          "href": "talk.html"
+        "body": "",
+        "button": "Book a demo"
+      },
+      "flow": {
+        "title": "How Avoca helps owners win",
+        "sub": "Every call answered and booked, even when you can't pick up.",
+        "items": [
+          {
+            "p": "Weekend calls hit voicemail",
+            "s": "Answered all weekend"
+          },
+          {
+            "p": "Missed calls on the job",
+            "s": "Picked up on the first ring"
+          },
+          {
+            "p": "Leads wait until tonight",
+            "s": "Called back in seconds"
+          },
+          {
+            "p": "Callers book the next shop",
+            "s": "Booked into your calendar"
+          },
+          {
+            "p": "Answering services take messages",
+            "s": "Jobs booked, not messages"
+          },
+          {
+            "p": "A new CSR costs a salary",
+            "s": "No new hire"
+          },
+          {
+            "p": "Slow weeks, empty board",
+            "s": "Past customers called back"
+          },
+          {
+            "p": "Your cell rings at dinner",
+            "s": "Your evenings back"
+          }
+        ]
+      },
+      "products": [
+        {
+          "title": "Answer",
+          "text": "Every call picked up on the first ring, nights, weekends and holidays too.",
+          "stage": 0
+        },
+        {
+          "title": "Book",
+          "text": "Jobs go straight onto your board in ServiceTitan, Housecall Pro and more, with the details your tech needs.",
+          "stage": 1
+        },
+        {
+          "title": "Follow up",
+          "text": "New leads get a call and a text within seconds, day or night.",
+          "stage": 2
+        },
+        {
+          "title": "Fill the board",
+          "text": "On slow weeks, Outbound reaches past customers and open estimates.",
+          "stage": 3
         }
+      ],
+      "hide_roll": true,
+      "faq_title": "Questions owners ask",
+      "faq_sub": "",
+      "modal": {
+        "title": "Never miss another weekend call",
+        "sub": "See in 30 minutes how Avoca answers your calls and books the jobs you'd have missed.",
+        "consent": "I agree to receive emails and calls from Avoca about my demo. See our Privacy Policy.",
+        "trust": "Trusted by 1,000+ service businesses",
+        "logos": [
+          {
+            "name": "Lodi Garage Door",
+            "src": "assets/l-lodi.svg"
+          },
+          {
+            "name": "HL Bowman",
+            "src": "assets/customers/hlbowman-logo.svg"
+          },
+          {
+            "name": "Genz-Ryan",
+            "src": "assets/l-genzryan.svg"
+          }
+        ],
+        "slides": [
+          {
+            "name": "HL Bowman",
+            "img": "https://cdn.sanity.io/images/neepyjvo/production/090eed694d0132ac7b884a5054b9fe8bc01055f5-1059x690.webp?w=1400&fm=jpg&q=80",
+            "logo": "assets/customers/hlbowman-logo.svg",
+            "mono": true
+          },
+          {
+            "name": "Aire Serv",
+            "img": "assets/customers/aireserv-poster.jpg",
+            "logo": "assets/customers/aireserv-logo.webp",
+            "mono": true
+          },
+          {
+            "name": "Top Flight Electric",
+            "img": "assets/customers/topflight-tile.jpg",
+            "logo": "assets/customers/topflight-logo.svg",
+            "mono": true
+          },
+          {
+            "name": "Lodi Garage Door",
+            "img": "https://cdn.sanity.io/images/neepyjvo/production/1a94d10562b4e2507446aa9555618202aabb646e-2510x1362.png?w=1400&fm=jpg&q=80",
+            "logo": "assets/l-lodi.svg",
+            "mono": true
+          }
+        ]
       }
     },
     {
       "slug": "enterprise",
       "nav": "Enterprise",
       "icon": "buildings",
-      "seo_title": "Enterprise AI for Home Services Contact Centers",
-      "meta": "First-ring, overflow and after-hours AI across every location, with SOC 2 Type 2, SSO and a dedicated deployment team.",
+      "seo_title": "Enterprise: The Full Customer Journey in One Platform",
+      "meta": "Avoca has something for every customer touchpoint, from the first search to the next visit: one platform, one login for your whole team, systems that talk to each other. SOC 2 Type 2 and SSO.",
       "hero": {
-        "eyebrow": "Avoca Enterprise",
-        "title": "AI for the contact center you already run",
-        "sub": "Avoca covers first-ring, overflow and after-hours calls at every location, with the security and controls IT expects.",
+        "eyebrow": "",
+        "title": "The full customer journey,\nin one platform",
+        "sub": "Deliver the best customer experience with one seamless journey.",
         "cta": {
           "label": "Talk to our enterprise team",
           "href": "demo.html"
-        },
-        "cta2": {
-          "label": "Read the Shipley story",
-          "href": "customer.html?slug=shipley-energy-complexity"
         },
         "cards": [
           {
@@ -820,68 +850,58 @@
         ],
         "logos": [
           {
-            "name": "Sila Services",
-            "src": "assets/l-sila.svg"
-          },
-          {
-            "name": "Apex Service Partners",
-            "src": "assets/l-apex.svg"
-          },
-          {
             "name": "Shipley Energy",
             "src": "assets/l-shipley.svg"
-          },
-          {
-            "name": "Window Nation",
-            "src": "assets/l-windownation.svg"
           },
           {
             "name": "Brody Pennell",
             "src": "assets/customers/brody-dark.svg"
           },
           {
-            "name": "HL Bowman",
-            "src": "assets/customers/hlbowman-logo.svg"
+            "name": "Sila Services",
+            "src": "assets/l-sila.svg"
+          },
+          {
+            "name": "Window Nation",
+            "src": "assets/l-windownation.svg"
+          },
+          {
+            "name": "Apex Service Partners",
+            "src": "assets/l-apex.svg"
+          },
+          {
+            "name": "Omnia",
+            "src": "assets/l-omnia.svg"
           }
         ],
         "cred": "",
-        "badges": [
-          "SOC 2 Type 2",
-          "ServiceTitan Certified App",
-          "SSO"
-        ],
-        "title_hi": "AI for the contact center",
+        "badges": [],
+        "title_hi": "The full customer journey",
         "photos": [
           {
-            "src": "assets/placeholders/unsplash-1595351298020-038700609878.jpg",
-            "pos": "50% 50%"
+            "src": "https://cdn.sanity.io/images/neepyjvo/production/b5e17ec42c1d8982b2301852a6f904d04becb54d-2526x1380.png?w=1200&fm=jpg&q=80",
+            "pos": "38% 50%",
+            "alt": "Milestone's fleet outside its Dallas–Fort Worth headquarters"
           },
           {
-            "src": "assets/placeholders/unsplash-1771523350488-32af5ba560e6.jpg",
-            "pos": "50% 50%"
+            "src": "assets/segments/shipley-truck.jpg",
+            "pos": "45% 60%",
+            "alt": "A Shipley Energy fuel truck"
           },
           {
-            "src": "assets/placeholders/unsplash-1759523146335-0069847ceb16.jpg",
-            "pos": "50% 50%"
-          },
-          {
-            "src": "assets/placeholders/unsplash-1779031242515-205111711b23.jpg",
-            "pos": "50% 50%"
-          },
-          {
-            "src": "assets/placeholders/unsplash-1761544775659-aaa6fa2e5b3d.jpg",
-            "pos": "50% 50%"
-          },
-          {
-            "src": "assets/placeholders/unsplash-1786480390442-ae9ce7db4c7e.jpg",
-            "pos": "50% 50%"
-          },
-          {
-            "src": "assets/placeholders/unsplash-1609881583302-61548332039c.jpg",
-            "pos": "50% 50%"
+            "src": "assets/customers/brody-poster.jpg",
+            "pos": "50% 50%",
+            "alt": "Brody Pennell's team at its Avoca rollout"
           }
         ],
-        "logos_note": "Placeholder: logos from our customer library fill the slots for TurnPoint, Authority Brands, Milestone, GBI Pools, Rescue Air and My Plumber Plus until their files arrive."
+        "logos_note": "Placeholder: logos from our customer library fill the slots for TurnPoint, Authority Brands, Milestone, GBI Pools, Rescue Air and My Plumber Plus until their files arrive.",
+        "cr_photos": [
+          0,
+          1,
+          2
+        ],
+        "layout": "careers",
+        "bk_label": "Trusted by"
       },
       "problem": {
         "title": "At your scale, the front office is the bottleneck",
@@ -901,98 +921,96 @@
         ]
       },
       "pillars": {
-        "title": "Built for operations at scale",
+        "title": "Scale multiplies complexity",
+        "sub": "More volume, more people.",
+        "layout": "bento",
         "items": [
           {
-            "title": "Capacity that scales with the weather.",
-            "text": "Avoca answers as many calls at once as come in, routed by location, call type and time of day: first ring, overflow or after hours.",
-            "proof": {
-              "big": "39",
-              "label": "calls at once through a cold Northeast winter",
-              "by": "Shipley Energy",
-              "logo": "assets/l-shipley.svg"
-            }
+            "title": "Off-brand experiences",
+            "text": "Everyone does it their own way."
           },
           {
-            "title": "One system for every channel.",
-            "text": "Calls, texts, web chat, speed to lead, outbound and QA on one platform with one record of every customer conversation.",
-            "proof": {
-              "big": "70% → 90%",
-              "label": "booking rate after replacing four platforms with Avoca",
-              "by": "Brody Pennell",
-              "logo": "assets/customers/brody-dark.svg"
-            }
+            "title": "Missed peaks",
+            "text": "Spikes send customers elsewhere."
           },
           {
-            "title": "Consistent quality at every location.",
-            "text": "Every location starts from the same proven playbook. Enterprise Coach shows call quality for every location in one place, and you can copy your Coach rubrics from one location to the rest.",
-            "proof": {
-              "big": "~5,000",
-              "label": "jobs booked a month with Avoca",
-              "by": "Milestone"
-            }
+            "title": "Slow to scale",
+            "text": "New teams take months to ramp up."
           },
           {
-            "title": "Works with your stack.",
-            "text": "ServiceTitan (Certified App), Housecall Pro, FieldRoutes, PestPac and custom integrations; API, event webhooks and scheduled data export into your warehouse.",
-            "proof": {
-              "logos": [
-                "assets/integrations/service_titan.svg",
-                "assets/integrations/house_call_pro.svg",
-                "assets/integrations/fieldroutes.svg",
-                "assets/integrations/salesforce.svg",
-                "assets/integrations/hubspot.svg",
-                "assets/integrations/dynamics365_scalable.svg"
+            "title": "Uneven quality",
+            "text": "It all depends on who's working."
+          }
+        ],
+        "solution": {
+          "title": "Simplicity at any scale",
+          "sub": "Your brand and your standards, on every call.",
+          "items": [
+            {
+              "title": "Your brand everywhere",
+              "text": "Same voice, prices and promises.",
+              "products": [
+                "Responder"
+              ]
+            },
+            {
+              "title": "Every customer answered",
+              "text": "A fast answer, even at the peak.",
+              "products": [
+                "Responder"
+              ]
+            },
+            {
+              "title": "Scale up in weeks",
+              "text": "Built from your proven playbook.",
+              "products": [
+                "Responder",
+                "Coach"
+              ]
+            },
+            {
+              "title": "Every team at its best",
+              "text": "Coach scores them all on one rubric.",
+              "products": [
+                "Coach"
               ]
             }
-          }
-        ]
-      },
-      "proof": [
-        {
-          "big": "39",
-          "label": "calls handled at once during winter peak",
-          "src": "Shipley Energy"
-        },
-        {
-          "big": "~5,000",
-          "label": "jobs booked a month",
-          "src": "Milestone"
-        },
-        {
-          "big": "1M+",
-          "label": "minutes handled",
-          "src": "Sila"
-        },
-        {
-          "big": "4 → 1",
-          "label": "platforms consolidated, booking rate about 70% to 90%",
-          "src": "Brody Pennell"
+          ]
         }
-      ],
+      },
       "story": {
-        "title": "39 calls at once, through the coldest winter",
-        "body": "Shipley Energy runs a multi-division fuel business. When a cold Northeast winter hit, Avoca took the overflow its call center couldn't.",
+        "title": "One platform, start to finish",
+        "body": "Brody Pennell moved four platforms onto Avoca. HL Bowman runs every touchpoint on one stack.",
         "slides": [
           {
-            "name": "Shipley Energy",
-            "img": "https://cdn.sanity.io/images/neepyjvo/production/1285d3f8b2de680665ab60c1481541030a6cbba8-2412x1410.png?w=1600&auto=format",
-            "big": "39",
-            "label": "calls handled at once during winter peak",
-            "quote": "Our ROI has been really fantastic. This past winter, which was particularly cold in the Northeast, we were able to run 39 instances simultaneously, and there was just no way that with our call center size we would be able to accommodate that many additional calls.",
-            "by": "Matt Sommer, President, Shipley Energy",
-            "href": "customer.html?slug=shipley-energy-complexity"
+            "name": "Brody Pennell",
+            "img": "https://cdn.sanity.io/images/neepyjvo/production/ff6f52fd07b6be4ddb80294681a2c6264e887cbc-2542x1456.png?w=1920&fm=jpg&q=80",
+            "big": "~70% → 90%",
+            "label": "booking rate after moving four platforms onto Avoca",
+            "quote": "We can buy three, four, or five more locations and not worry about plugging them into what we already have. This was a fire I didn't need burning. Now my customers are happy, my employees are happy, and I'm happy because of that.",
+            "by": "Lawrence Castillo, President, Brody Pennell",
+            "href": "customer.html?slug=brody-pennell-platform-consolidation"
+          },
+          {
+            "name": "HL Bowman",
+            "img": "assets/customers/hlbowman-poster.jpg",
+            "big": "$350 → $215",
+            "label": "cost per conversion, with one stack across every touchpoint",
+            "quote": "The best decision I've ever made for the business.",
+            "by": "Bryan Enders, President, HL Bowman",
+            "href": "customer.html?slug=hl-bowman"
           },
           {
             "name": "Milestone",
-            "img": "assets/customers/milestone.jpg",
-            "big": "~5,000",
-            "label": "jobs booked a month",
-            "quote": "The partner that you choose matters when it comes to implementing something as critical as AI in your business.",
+            "img": "https://cdn.sanity.io/images/neepyjvo/production/b5e17ec42c1d8982b2301852a6f904d04becb54d-2526x1380.png?w=1920&fm=jpg&q=80",
+            "big": "~80% → 85–90%",
+            "label": "AI booking rate",
+            "quote": "The partner that you choose matters when it comes to implementing something as critical as AI in your business. The quality of the product matters. And then also the flexibility of that team to listen to what you're trying to achieve.",
             "by": "Alan Tuttle, Chief Business Officer, Milestone",
-            "href": ""
+            "href": "customer.html?slug=milestone-electric-scaling"
           }
-        ]
+        ],
+        "band": "enterprise"
       },
       "rollout": {
         "title": "A deployment team, not a login",
@@ -1017,65 +1035,280 @@
         "note": "",
         "dots": "Each square is a successful call."
       },
-      "hood": {
-        "title": "Security and control",
-        "items": [
-          {
-            "title": "SOC 2 Type 2",
-            "text": "Audited controls across the platform."
-          },
-          {
-            "title": "Single sign-on",
-            "text": "Okta, Microsoft Entra or Google, plus role defaults by enterprise and by location."
-          },
-          {
-            "title": "AI disclosure you control",
-            "text": "Right after the introduction, toward the end, or only when asked."
-          },
-          {
-            "title": "Human backup",
-            "text": "Trained CSRs behind the agent for calls AI shouldn't take."
-          },
-          {
-            "title": "Your data, your systems",
-            "text": "API keys scoped by location or enterprise, event webhooks and scheduled exports."
-          }
-        ],
-        "link": {
-          "label": "Running a portfolio of brands?",
-          "href": "private-equity.html"
-        }
-      },
       "faq": [
+        {
+          "q": "Will it sound like our brand?",
+          "a": "Yes. Each location gets your greeting, voice, services, fees and booking rules, and you choose when the agent says it's a digital assistant."
+        },
+        {
+          "q": "Do we have to move everything at once?",
+          "a": "No. Most teams start with one touchpoint, often calls or leads, prove it at one location, then add the next. Every product you add runs on the same platform and login."
+        },
         {
           "q": "Does Avoca replace our contact center?",
           "a": "It doesn't have to. Most enterprise teams start with overflow and after hours, then decide call type by call type what the AI handles first."
         },
         {
           "q": "Does it work with our phone system?",
-          "a": "Yes. Calls forward to Avoca from your existing system (Five9 included) and transfer back to your team, and Coach can score recordings from Dialpad, RingCentral, Five9, 8x8, Nextiva, Vonage, Genesys and 3CX. We map your routing in discovery."
+          "a": "Yes. Calls forward to Avoca from your existing system (Five9 included) and transfer back to your team. We map your routing in discovery."
         },
         {
-          "q": "Is it secure enough for our IT team?",
-          "a": "Avoca is SOC 2 Type 2 and supports SSO. We'll complete your security questionnaire during discovery."
+          "q": "Will it pass our IT and security review?",
+          "a": "Avoca is SOC 2 Type 2 and supports single sign-on (Okta, Microsoft Entra, Google). We'll complete your security questionnaire during discovery."
         },
         {
-          "q": "How do you keep quality consistent across locations?",
-          "a": "Every location starts from the same proven playbook, and Enterprise Coach puts call quality for every location in one place, scored against your rubric."
-        },
-        {
-          "q": "Can we get the data into our own warehouse?",
-          "a": "Yes, through scheduled data export, event webhooks and the API."
-        },
-        {
-          "q": "How long does an enterprise rollout take?",
+          "q": "How long does a rollout take?",
           "a": "A pilot comes first. After that, new locations typically take live calls within about three weeks of setup, and we plan the order with you."
         }
       ],
       "close": {
-        "title": "Bring us your hardest calls",
-        "body": "Show us your call volume, locations and systems. We'll come back with a pilot plan and the booking-rate upside.",
+        "title": "Every touchpoint on one platform",
+        "body": "",
         "button": "Talk to our enterprise team"
+      },
+      "flow": {
+        "title": "One platform, from first search to repeat visit",
+        "sub": "Every step hands the next one the full story.",
+        "items": [
+          {
+            "p": "A different tool per channel",
+            "s": "One platform, every touchpoint"
+          },
+          {
+            "p": "Leads wait hours",
+            "s": "Answered in 30 seconds"
+          },
+          {
+            "p": "Callers on hold at peak",
+            "s": "Answered on the first ring"
+          },
+          {
+            "p": "Customers repeat themselves",
+            "s": "Every handoff keeps the context"
+          },
+          {
+            "p": "A login for every system",
+            "s": "One login for the whole team"
+          },
+          {
+            "p": "Silence before the job",
+            "s": "Texts before, during and after"
+          },
+          {
+            "p": "Data stuck in silos",
+            "s": "One record of every customer"
+          },
+          {
+            "p": "Past customers forgotten",
+            "s": "Reached when they're due"
+          }
+        ]
+      },
+      "products": [
+        {
+          "title": "They search",
+          "text": "Attract puts you wherever they look: AI answers, Google, ads and your website.",
+          "stage": 0
+        },
+        {
+          "title": "They reach out",
+          "text": "Speed to Lead replies to every form, text and lead site in 30 seconds, before they call someone else.",
+          "stage": 1
+        },
+        {
+          "title": "They call",
+          "text": "AI CSR answers every call in your brand's voice, day or night, and books it straight into your CRM.",
+          "stage": 2
+        },
+        {
+          "title": "You do the job",
+          "text": "Reminders, ETA texts and a thank-you after, so every customer hears from you before, during and after the job.",
+          "stage": 6
+        },
+        {
+          "title": "They're due again",
+          "text": "Outbound reaches them when they're due for maintenance, a renewal or the estimate they never booked.",
+          "stage": 3
+        }
+      ],
+      "view": {
+        "title": "One login\nEvery location",
+        "sub": "Your whole team sees every location's calls, leads, bookings and call quality in one place",
+        "features": [
+          {
+            "title": "One login for the whole team",
+            "text": "CSRs, dispatch, marketing and managers, each with their own view."
+          },
+          {
+            "title": "Every customer's full history",
+            "text": "Calls, texts, bookings and jobs on one record."
+          },
+          {
+            "title": "Booking rate by location",
+            "text": "See which locations convert and which fall behind."
+          },
+          {
+            "title": "Avo flags what changed",
+            "text": "A drop at one location surfaces right away."
+          },
+          {
+            "title": "Totals and detail",
+            "text": "The company roll-up, plus each location's own numbers."
+          }
+        ],
+        "video": true
+      },
+      "hide_roll": true,
+      "backed": {
+        "title": "Backed by",
+        "line": "$125M+ raised at a $1B valuation",
+        "logos": [
+          "Amplify Partners",
+          "Kleiner Perkins",
+          "Y Combinator",
+          "General Catalyst",
+          "Meritech",
+          "BoxGroup"
+        ]
+      },
+      "faq_title": "Questions from enterprise teams",
+      "faq_sub": "What contact center and operations leaders ask before rolling Avoca out.",
+      "trust": {
+        "stat": "400K+ calls",
+        "stat_sub": "handled / month"
+      },
+      "modal": {
+        "title": "The full customer journey in one platform",
+        "sub": "See in 30 minutes how Avoca covers every touchpoint, with one login for your whole team.",
+        "consent": "I agree to receive emails and calls from Avoca about my demo. See our Privacy Policy.",
+        "trust": "Trusted by leading service companies",
+        "logos": [
+          {
+            "name": "Shipley Energy",
+            "src": "assets/l-shipley.svg"
+          },
+          {
+            "name": "Brody Pennell",
+            "src": "assets/customers/brody-dark.svg"
+          },
+          {
+            "name": "Window Nation",
+            "src": "assets/cmp/switched/window-nation.webp"
+          }
+        ],
+        "slides": [
+          {
+            "name": "Milestone",
+            "img": "https://cdn.sanity.io/images/neepyjvo/production/b5e17ec42c1d8982b2301852a6f904d04becb54d-2526x1380.png?w=1400&fm=jpg&q=80",
+            "logo": "https://cdn.sanity.io/images/neepyjvo/production/4538845df90e83b64dc77fe8abe7a40d14338475-1201x450.png?w=600&fm=png",
+            "mono": true
+          },
+          {
+            "name": "Brody Pennell",
+            "img": "assets/customers/brody-poster.jpg",
+            "logo": "assets/customers/brody-light.svg"
+          },
+          {
+            "name": "Shipley Energy",
+            "img": "assets/segments/shipley-truck.jpg",
+            "logo": "assets/l-shipley.svg",
+            "mono": true
+          },
+          {
+            "name": "Sila Services",
+            "img": "assets/segments/sila-crew.jpg",
+            "logo": "assets/l-sila.svg",
+            "mono": true
+          }
+        ]
+      },
+      "circle": {
+        "title": "You put your customer at the center.",
+        "sub": "So we did too.",
+        "who": "",
+        "stops": [
+          {
+            "t": "They book a job",
+            "p": "AI CSR",
+            "laps": [
+              {
+                "v": 0,
+                "ch": "call",
+                "msg": "Hi [Alejandro], Mike can fix your [AC] Tuesday, 9–11."
+              },
+              {
+                "v": 389,
+                "ch": "call",
+                "msg": "Welcome back, [Alejandro]. [Mike] again, Thursday 1–3?"
+              },
+              {
+                "v": 578,
+                "ch": "call",
+                "msg": "Good to hear from you, [Alejandro]. Your [new AC] goes in Friday."
+              }
+            ]
+          },
+          {
+            "t": "You do the job",
+            "p": "Avo in the Field",
+            "laps": [
+              {
+                "v": 389,
+                "ch": "field",
+                "msg": "[Alejandro]'s AC is [12 years old]. Mention the plan."
+              },
+              {
+                "v": 578,
+                "ch": "field",
+                "msg": "[Alejandro]'s AC [turns 13] soon. Leave a quote."
+              },
+              {
+                "v": 12578,
+                "ch": "field",
+                "msg": "[Alejandro]'s [new AC] is in. Register the [10-year warranty]."
+              }
+            ]
+          },
+          {
+            "t": "They get nurtured",
+            "p": "Outbound",
+            "laps": [
+              {
+                "v": 389,
+                "ch": "text",
+                "msg": "Hi [Alejandro], [98° this week]. How's the AC holding up?"
+              },
+              {
+                "v": 578,
+                "ch": "mail",
+                "msg": "[Alejandro], your AC [turns 13] this spring. Time for a new one?"
+              },
+              {
+                "v": 12578,
+                "ch": "text",
+                "msg": "Hi [Alejandro], your [new AC]'s first tune-up is due. Book it?"
+              }
+            ]
+          }
+        ],
+        "points": [
+          {
+            "icon": "score",
+            "title": "One seamless experience",
+            "text": "Your brand's voice, wherever they reach you."
+          },
+          {
+            "icon": "sync",
+            "title": "Every step knows their history",
+            "text": "No one asks them the same thing twice."
+          },
+          {
+            "icon": "revenue",
+            "title": "More lifetime value per customer",
+            "text": "Every touch personalized to what you learn."
+          }
+        ],
+        "ltv": "Lifetime value"
       }
     }
   ]

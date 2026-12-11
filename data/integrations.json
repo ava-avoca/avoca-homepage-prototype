@@ -1,13 +1,13 @@
 {
   "hero": {
     "eyebrow": "Integrations",
-    "title": "The tools you run on. Connected.",
+    "title": "Connected to the tools you already run on",
     "lede": "Avoca plugs into your field service software, CRM, lead sources and phones, so every call ends as a booked job on your board."
   },
   "bento": {
     "title": "Built into your board.",
     "feature": {
-      "title": "Certified ServiceTitan app. Real-time, two-way booking.",
+      "title": "Certified ServiceTitan app with real-time, two-way booking",
       "body": "The job is on the board when the call ends.",
       "link": [
         "See the ServiceTitan integration",
