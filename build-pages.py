@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "319"
+V = "320"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -1484,6 +1484,16 @@ def _sgview(P):
 import math
 _RG_IC = dict(re.findall(r'"([a-zA-Z]+)": "(M[^"]+)"', open("rings.js").read()))  # the rings list's icons (team, sync, view, score…)
 _CC_OK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+# channel icons for each touchpoint's personalized message on the enterprise circle
+_CC_CH = {k: f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{v}</svg>' for k, v in {
+    "call": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    "text": '<path d="M4 5h16v11H9l-5 4z"/>',
+    "web": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    "field": '<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M10.5 18h3"/>',
+}.items()}
+# a message's personal details sit in [brackets] in segments.json and show in blue
+def _cc_msg(m): return re.sub(r"\[(.+?)\]", r'<i class="cc-pz">\1</i>', _e(m))
 def _sgcirc(P):
     C = P.get("circle")
     if not C: return ""
@@ -1493,7 +1503,8 @@ def _sgcirc(P):
         side = "t" if si < -.9 else "b" if si > .9 else "r" if c > 0 else "l"
         dots.append(f'<i class="cc-dot" style="left:{50 + 38 * c:.2f}%;top:{50 + 38 * si:.2f}%"></i>')
         stops.append(f'<li class="cc-lab" data-side="{side}"' + (f' data-v="{s["v"]}"' if "v" in s else "") + f' style="left:{50 + 45.5 * c:.2f}%;top:{50 + 45.5 * si:.2f}%"><b>{_e(s["t"])}</b><em>{_e(s["p"])}</em>'
-                     + (f'<span class="cc-ok">{_CC_OK}{_e(s["ok"])}</span>' if s.get("ok") else "") + '</li>')
+                     + (f'<span class="cc-ok">{_CC_OK}{_e(s["ok"])}</span>' if s.get("ok") else "")
+                     + (f'<span class="cc-ok cc-msg">{_CC_CH.get(s.get("ch"), "")}<span>{_cc_msg(s["msg"])}</span></span>' if s.get("msg") else "") + '</li>')
     pts = "".join(f'<li><span class="cc-ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="{_RG_IC.get(p["icon"], "")}"/></svg></span>'
                   f'<div><h3>{_e(p["title"])}</h3><p>{_e(p["text"])}</p></div></li>' for p in C["points"])
     # lifetime value: the one ring is the gauge; it fills to the lit stop and the total under the customer rises in one move (segments.js)

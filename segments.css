@@ -1129,3 +1129,18 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
   .cc-stage { padding-bottom: 64px; }
   .cc-now { min-height: 0; }
 }
+/* lifecycle ring (Carey, Dec 11): the lit touchpoint shows the message the customer (or the tech) gets, personal details in blue */
+.cc-msg { width: clamp(168px, 14vw, 212px); align-items: flex-start; gap: 8px; padding: 10px 12px; white-space: normal; text-align: left; font: 500 .8125rem/1.35 var(--sans); }
+.cc-msg svg { width: 15px; height: 15px; margin-top: 1px; }
+.cc-pz { font-style: normal; color: var(--blue); }
+.cc-lab[data-side="t"] .cc-msg, .cc-lab[data-side="b"] .cc-msg { left: 50%; transform: translateX(-50%); }
+.cc-lab[data-side="l"] .cc-msg, .cc-lab[data-side="r"] .cc-msg { top: calc(100% + 10px); }
+.cc-lab { max-width: 156px; }
+@media (max-width: 767px) {
+  .cc-stage { padding-bottom: 172px; }
+  .cc-now .cc-msg { width: min(280px, 100%); margin-top: 10px; transform: none; }
+}
+.cc-lab b { text-wrap: balance; }
+.cc-lab[data-side="t"], .cc-lab[data-side="b"] { max-width: 230px; }
+.cc-lab[data-side="t"] .cc-msg, .cc-lab[data-side="b"] .cc-msg { width: 236px; }
+.cc-msg > span { text-wrap: pretty; }
