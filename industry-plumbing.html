@@ -41,7 +41,7 @@
 </head>
 <body data-calm>
   <link rel="stylesheet" href="calm.css?v=1" />
-  <link rel="stylesheet" href="growth.css?v=3" />
+  <link rel="stylesheet" href="growth.css?v=4" />
   <script>document.documentElement.classList.add("js");
     // masthead B: ?mast=b on, ?mast=a off, remembered in this browser (set before paint so there's no flash)
     (() => { const q = new URLSearchParams(location.search).get("mast"); let m = "a";
@@ -389,7 +389,8 @@
   <!-- ============ One customer -> lifetime revenue -> your business: one module, three rows on one shared timeline, no headlines
        (Carey, Dec 11: "remove the two headlines… a single section… show how things map… three experiences but under one module";
        then four stops, "search call / the first job / tune up / then nurture", then "just label it Profit Margin" and one headline over the
-       module, "something like Avoca helps get customers and keep them for life but a little differently").
+       module, "something like Avoca helps get customers and keep them for life but a little differently"; then "too many moving parts add
+       the number to the graph itself": the big rolling total is gone, each step's total sits on the chart by its dot).
        The journey is the saved LTV track's from features.js; the dashed playhead ties each stop to what it adds below. ============ -->
   <section class="gw" id="growth" aria-label="From one customer to your whole business">
     <div class="gw-in">
@@ -400,8 +401,8 @@
           <div class="gw-c"><i class="gw-ph"></i><div class="gw-track"><i class="gw-line"></i><i class="gw-fill"></i><i class="gw-stop" style="--x:0%"></i><i class="gw-stop" style="--x:33.3333%"></i><i class="gw-stop" style="--x:66.6667%"></i><i class="gw-stop" style="--x:100%"></i><span class="gw-lab" style="--x:0%" data-ev="Alejandro finds you on Google and calls" data-v="0">Search call</span><span class="gw-lab" style="--x:33.3333%" data-ev="Your tech fixes Alejandro's AC" data-v="640">The first job</span><span class="gw-lab" style="--x:66.6667%" data-ev="Alejandro books his yearly tune-up" data-v="129">Tune-up</span><span class="gw-lab" style="--x:100%" data-ev="Alejandro hears from you and buys a new AC" data-v="10999">Nurture</span><span class="lt-me gw-me"><img src="assets/av3.webp" alt="" /></span></div></div>
         </div>
         <div class="gw-row gw-r2" aria-hidden="true">
-          <div class="gw-k"><small>Lifetime revenue</small><b class="lt-n">$11,768</b></div>
-          <div class="gw-c"><i class="gw-ph"></i><div class="gw-plot"><svg class="gw-clip" viewBox="0 0 1000 100" preserveAspectRatio="none"><defs><linearGradient id="gwFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fbcf0" stop-opacity=".26"/><stop offset="1" stop-color="#7fbcf0" stop-opacity="0"/></linearGradient></defs><line class="gw-base" x1="0" y1="99.5" x2="1000" y2="99.5"/><path class="gw-area" d="M0 97.0 H333.333 V76.5 H666.667 V74.5 H1000 V9.0 V100 H0 Z"/><path class="gw-path" d="M0 97.0 H333.333 V76.5 H666.667 V74.5 H1000 V9.0"/></svg><i class="gw-d" data-k="0" style="--x:0%;--y:97.0%"></i><i class="gw-d" data-k="1" style="--x:33.3333%;--y:76.5%"></i><i class="gw-d" data-k="2" style="--x:66.6667%;--y:74.5%"></i><i class="gw-d" data-k="3" style="--x:100%;--y:9.0%"></i></div></div>
+          <div class="gw-k"><small>Lifetime revenue</small></div>
+          <div class="gw-c"><i class="gw-ph"></i><div class="gw-plot"><svg class="gw-clip" viewBox="0 0 1000 100" preserveAspectRatio="none"><defs><linearGradient id="gwFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fbcf0" stop-opacity=".26"/><stop offset="1" stop-color="#7fbcf0" stop-opacity="0"/></linearGradient></defs><line class="gw-base" x1="0" y1="99.5" x2="1000" y2="99.5"/><path class="gw-area" d="M0 97.0 H333.333 V76.5 H666.667 V74.5 H1000 V9.0 V100 H0 Z"/><path class="gw-path" d="M0 97.0 H333.333 V76.5 H666.667 V74.5 H1000 V9.0"/></svg><i class="gw-d" data-k="0" style="--x:0%;--y:97.0%"></i><span class="gw-v" data-k="0" style="--x:0%;--y:97.0%">$0</span><i class="gw-d" data-k="1" style="--x:33.3333%;--y:76.5%"></i><span class="gw-v" data-k="1" style="--x:33.3333%;--y:76.5%">$640</span><i class="gw-d" data-k="2" style="--x:66.6667%;--y:74.5%"></i><span class="gw-v" data-k="2" style="--x:66.6667%;--y:74.5%">$769</span><i class="gw-d" data-k="3" style="--x:100%;--y:9.0%"></i><span class="gw-v" data-k="3" style="--x:100%;--y:9.0%">$11,768</span></div></div>
         </div>
         <div class="gw-row gw-r3" aria-hidden="true">
           <div class="gw-k"><small>Your business</small><p class="gw-key"><span class="gw-k-rev">Sustained revenue</span><span class="gw-k-mar">Profit margin</span></p></div>
@@ -411,36 +412,25 @@
     </div>
     <script>(() => {
       // Alejandro moves along the track; at each stop the playhead carries down through all three rows: his line changes, his
-      // lifetime revenue rolls up (digit reels, like the site's other counters) and the business lines draw to the same point.
+      // lifetime revenue steps up with its total on the chart, and the business lines draw to the same point.
       // Loops while it's on screen.
       const s = document.getElementById("growth"); if (!s) return;
-      const box = s.querySelector(".gw-map"), ev = s.querySelector(".gw-ev"), num = s.querySelector(".gw-r2 .lt-n");
-      const stops = [...s.querySelectorAll(".gw-stop")], labs = [...s.querySelectorAll(".gw-lab")], dots = [...s.querySelectorAll(".gw-d")], N = labs.length;
+      const box = s.querySelector(".gw-map"), ev = s.querySelector(".gw-ev");
+      const stops = [...s.querySelectorAll(".gw-stop")], labs = [...s.querySelectorAll(".gw-lab")], dots = [...s.querySelectorAll(".gw-d")];
+      const vals = [...s.querySelectorAll(".gw-v")], N = labs.length;
       if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       s.classList.add("gw-js");
-      let sum = 0, rk = 0, k = 0, t = 0;
-      const tot = labs.map((l) => (sum += +l.dataset.v));
-      const money = (v) => "$" + v.toLocaleString("en-US");
-      const STRIP = "0123456789".repeat(2).split("").map((c) => `<span>${c}</span>`).join("");
-      const roll = (v) => {
-        num.classList.remove("go");
-        num.innerHTML = `<span class="lt-odo">${[...money(v)].map((c) => {
-          if (!/\d/.test(c)) return `<span class="od-c">${c}</span>`;
-          const d = +c, to = d + 10, from = to - (2 + ((rk++ * 3 + d) % 4));
-          return `<span class="od"><span class="od-w">${c}</span><span class="od-s" style="--from:${from};--to:${to}">${STRIP}</span></span>`;
-        }).join("")}</span>`;
-        void num.offsetWidth; num.classList.add("go");
-      };
+      let k = 0, t = 0;
       const show = (j) => {
         box.style.setProperty("--ltp", (j / (N - 1)) * 100 + "%");
         stops.forEach((x, i) => x.classList.toggle("on", i <= j));
         labs.forEach((x, i) => x.classList.toggle("on", i === j));
         dots.forEach((x) => x.classList.toggle("on", +x.dataset.k <= j));
+        vals.forEach((x) => { x.classList.toggle("on", +x.dataset.k <= j); x.classList.toggle("now", +x.dataset.k === j); });
         ev.classList.add("swap");
         setTimeout(() => { ev.textContent = labs[j].dataset.ev; ev.classList.remove("swap"); }, 220);
-        roll(tot[j]);
       };
-      box.style.setProperty("--ltp", "0%"); ev.textContent = labs[0].dataset.ev; num.textContent = "$0";
+      box.style.setProperty("--ltp", "0%"); ev.textContent = labs[0].dataset.ev;
       const tick = () => { show(k); t = setTimeout(tick, k === N - 1 ? 4200 : 2000); k = (k + 1) % N; };
       new IntersectionObserver(([e]) => { clearTimeout(t); if (e.isIntersecting) tick(); }, { threshold: 0.4 }).observe(box);
     })();</script>

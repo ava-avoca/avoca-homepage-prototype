@@ -1,8 +1,8 @@
 /* Homepage "one customer -> your business" module (#growth), under Win The Customer (#features), replacing the 3-box value block.
    Carey, Dec 11: first "Book every job" + "Grow a sustainable, profitable business" (two headlines), then "remove the two headlines…
    a single section… show how things map… three experiences but under one module". One panel, three rows on one shared x axis:
-   Alejandro's journey (the saved LTV track's stops, face .lt-me and digit reels .lt-odo from styles.css), his lifetime revenue
-   (staircase), your business (sustained revenue + profit margin). One H2 over the panel (.gw-h). A dashed playhead ties each stop to what it adds below; the inline
+   Alejandro's journey (the saved LTV track's stops, face .lt-me from styles.css), his lifetime revenue
+   (staircase, each step's total labelled on the chart), your business (sustained revenue + profit margin). One H2 over the panel (.gw-h). A dashed playhead ties each stop to what it adds below; the inline
    script in index.html plays it. Start/hidden states apply only once the script adds `.gw-js` (never under reduced motion).
    Linked after <body data-calm>: homepage + industry pages. */
 .gw { position: relative; z-index: 3; background: var(--navy); color: var(--cream); padding: 104px 0 112px; overflow: hidden; }
@@ -16,7 +16,6 @@
 .gw-k small { display: block; margin-bottom: 10px; font-size: 14px; line-height: 1.2; color: color-mix(in srgb, var(--cream) 62%, transparent); }
 .gw-ev { min-height: 2.6em; margin: 0; font-size: 19px; line-height: 1.3; font-weight: 500; color: #fff; text-wrap: balance; transition: opacity .22s, transform .22s; }
 .gw-ev.swap { opacity: 0; transform: translateY(4px); }
-.gw-r2 .lt-n { display: block; font-size: clamp(40px, 3.4vw, 52px); line-height: 1.05; letter-spacing: -.02em; color: #fff; white-space: nowrap; }
 .gw-key { display: flex; flex-direction: column; gap: 8px; margin: 0; font-size: 17px; line-height: 1.25; font-weight: 500; color: #fff; }
 .gw-key span { display: flex; align-items: center; gap: 10px; }
 .gw-key span::before { content: ""; width: 18px; height: 3px; border-radius: 2px; background: var(--ombre-1); }
@@ -52,6 +51,17 @@
 .gw-d { position: absolute; left: var(--x); top: var(--y); width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--ombre-1); box-shadow: 0 0 0 3px var(--panel); transition: opacity .3s .5s, scale .45s .5s cubic-bezier(.34, 1.56, .64, 1); }
 .gw-d-mar { background: var(--orange); }
 .gw-js .gw-d:not(.on) { opacity: 0; scale: .4; transition-delay: 0s; }
+/* lifetime revenue: each step's total sits on the chart above its dot (Carey, Dec 11: "too many moving parts add the number to the graph
+   itself"), so there's no separate counter. Earlier totals stay, dimmed; the newest is bright. */
+.gw-r2 .gw-plot { margin-top: 28px; }
+.gw-v { position: absolute; z-index: 2; left: var(--x); top: var(--y); translate: -50% calc(-100% - 12px); font-size: 20px; line-height: 1; font-weight: 500;
+  letter-spacing: -.01em; white-space: nowrap; color: color-mix(in srgb, var(--cream) 55%, transparent); transition: opacity .3s .5s, color .3s; }
+.gw-v[data-k="0"] { translate: -6px calc(-100% - 12px); }
+.gw-v[data-k="3"] { translate: calc(-100% + 6px) calc(-100% - 12px); }
+.gw-v.now, .gw-v[data-k="3"] { color: #fff; }
+.gw-v[data-k="3"] { font-size: 28px; }
+.gw-js .gw-v:not(.on) { opacity: 0; transition-delay: 0s; }
+.gw-js .gw-v:not(.now) { color: color-mix(in srgb, var(--cream) 55%, transparent); }
 
 @media (max-width: 900px) {
   .gw-map { padding: 0 32px; }
@@ -65,7 +75,10 @@
   .gw-row { display: block; padding: 24px 0 28px; }
   .gw-k small { margin-bottom: 6px; font-size: 13px; }
   .gw-ev { font-size: 17px; text-wrap: pretty; }
-  .gw-r2 .lt-n { font-size: 40px; }
+  .gw-r2 .gw-plot { margin-top: 30px; }
+  .gw-v { font-size: 15px; translate: -50% calc(-100% - 9px); }
+  .gw-v[data-k="0"] { translate: -4px calc(-100% - 9px); }
+  .gw-v[data-k="3"] { font-size: 20px; translate: calc(-100% + 4px) calc(-100% - 9px); }
   .gw-key { gap: 6px; font-size: 15px; }
   .gw-c { margin: 18px 18px 0; }
   .gw-ph { top: -6px; bottom: -6px; }
