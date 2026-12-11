@@ -41,7 +41,7 @@
 </head>
 <body data-calm>
   <link rel="stylesheet" href="calm.css?v=1" />
-  <link rel="stylesheet" href="growth.css?v=2" />
+  <link rel="stylesheet" href="growth.css?v=3" />
   <script>document.documentElement.classList.add("js");
     // masthead B: ?mast=b on, ?mast=a off, remembered in this browser (set before paint so there's no flash)
     (() => { const q = new URLSearchParams(location.search).get("mast"); let m = "a";
@@ -388,11 +388,13 @@
 
   <!-- ============ One customer -> lifetime revenue -> your business: one module, three rows on one shared timeline, no headlines
        (Carey, Dec 11: "remove the two headlines… a single section… show how things map… three experiences but under one module";
-       then four stops, "search call / the first job / tune up / then nurture", and "dont label higher margin": the orange line stays unlabelled).
+       then four stops, "search call / the first job / tune up / then nurture", then "just label it Profit Margin" and one headline over the
+       module, "something like Avoca helps get customers and keep them for life but a little differently").
        The journey is the saved LTV track's from features.js; the dashed playhead ties each stop to what it adds below. ============ -->
   <section class="gw" id="growth" aria-label="From one customer to your whole business">
     <div class="gw-in">
-      <div class="gw-map" role="img" aria-label="As Avoca books every job for one customer, from the first search call to a new AC, their lifetime revenue grows from $0 to $11,768, and across every customer your business gets sustained revenue">
+      <h2 class="gw-h">Turn every first call into a customer for life</h2>
+      <div class="gw-map" role="img" aria-label="As Avoca books every job for one customer, from the first search call to a new AC, their lifetime revenue grows from $0 to $11,768, and across every customer your business gets sustained revenue and a healthier profit margin">
         <div class="gw-row gw-r1" aria-hidden="true">
           <div class="gw-k"><small>One customer</small><p class="gw-ev">Alejandro hears from you and buys a new AC</p></div>
           <div class="gw-c"><i class="gw-ph"></i><div class="gw-track"><i class="gw-line"></i><i class="gw-fill"></i><i class="gw-stop" style="--x:0%"></i><i class="gw-stop" style="--x:33.3333%"></i><i class="gw-stop" style="--x:66.6667%"></i><i class="gw-stop" style="--x:100%"></i><span class="gw-lab" style="--x:0%" data-ev="Alejandro finds you on Google and calls" data-v="0">Search call</span><span class="gw-lab" style="--x:33.3333%" data-ev="Your tech fixes Alejandro's AC" data-v="640">The first job</span><span class="gw-lab" style="--x:66.6667%" data-ev="Alejandro books his yearly tune-up" data-v="129">Tune-up</span><span class="gw-lab" style="--x:100%" data-ev="Alejandro hears from you and buys a new AC" data-v="10999">Nurture</span><span class="lt-me gw-me"><img src="assets/av3.webp" alt="" /></span></div></div>
@@ -402,7 +404,7 @@
           <div class="gw-c"><i class="gw-ph"></i><div class="gw-plot"><svg class="gw-clip" viewBox="0 0 1000 100" preserveAspectRatio="none"><defs><linearGradient id="gwFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fbcf0" stop-opacity=".26"/><stop offset="1" stop-color="#7fbcf0" stop-opacity="0"/></linearGradient></defs><line class="gw-base" x1="0" y1="99.5" x2="1000" y2="99.5"/><path class="gw-area" d="M0 97.0 H333.333 V76.5 H666.667 V74.5 H1000 V9.0 V100 H0 Z"/><path class="gw-path" d="M0 97.0 H333.333 V76.5 H666.667 V74.5 H1000 V9.0"/></svg><i class="gw-d" data-k="0" style="--x:0%;--y:97.0%"></i><i class="gw-d" data-k="1" style="--x:33.3333%;--y:76.5%"></i><i class="gw-d" data-k="2" style="--x:66.6667%;--y:74.5%"></i><i class="gw-d" data-k="3" style="--x:100%;--y:9.0%"></i></div></div>
         </div>
         <div class="gw-row gw-r3" aria-hidden="true">
-          <div class="gw-k"><small>Your business</small><p class="gw-key"><span class="gw-k-rev">Sustained revenue</span></p></div>
+          <div class="gw-k"><small>Your business</small><p class="gw-key"><span class="gw-k-rev">Sustained revenue</span><span class="gw-k-mar">Profit margin</span></p></div>
           <div class="gw-c"><i class="gw-ph"></i><div class="gw-plot"><svg class="gw-clip" viewBox="0 0 1000 100" preserveAspectRatio="none"><line class="gw-base" x1="0" y1="99.5" x2="1000" y2="99.5"/><path class="gw-area" d="M0 83.7 C55.6 80.2, 222.2 69.7, 333.333 62.6 C444.4 55.5, 555.6 49.3, 666.667 41.4 C777.8 33.5, 944.4 19.4, 1000 15.0 V100 H0 Z"/><path class="gw-path" d="M0 83.7 C55.6 80.2, 222.2 69.7, 333.333 62.6 C444.4 55.5, 555.6 49.3, 666.667 41.4 C777.8 33.5, 944.4 19.4, 1000 15.0"/><path class="gw-path gw-mar" d="M0 91.6 C55.6 89.8, 222.2 84.8, 333.333 81.0 C444.4 77.2, 555.6 74.1, 666.667 68.7 C777.8 63.3, 944.4 51.9, 1000 48.5"/></svg><i class="gw-d" data-k="0" style="--x:0%;--y:83.7%"></i><i class="gw-d" data-k="1" style="--x:33.3333%;--y:62.6%"></i><i class="gw-d" data-k="2" style="--x:66.6667%;--y:41.4%"></i><i class="gw-d" data-k="3" style="--x:100%;--y:15.0%"></i><i class="gw-d gw-d-mar" data-k="0" style="--x:0%;--y:91.6%"></i><i class="gw-d gw-d-mar" data-k="1" style="--x:33.3333%;--y:81.0%"></i><i class="gw-d gw-d-mar" data-k="2" style="--x:66.6667%;--y:68.7%"></i><i class="gw-d gw-d-mar" data-k="3" style="--x:100%;--y:48.5%"></i></div></div>
         </div>
       </div>

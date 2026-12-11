@@ -2,12 +2,13 @@
    Carey, Dec 11: first "Book every job" + "Grow a sustainable, profitable business" (two headlines), then "remove the two headlines…
    a single section… show how things map… three experiences but under one module". One panel, three rows on one shared x axis:
    Alejandro's journey (the saved LTV track's stops, face .lt-me and digit reels .lt-odo from styles.css), his lifetime revenue
-   (staircase), your business (sustained revenue + higher margins). A dashed playhead ties each stop to what it adds below; the inline
+   (staircase), your business (sustained revenue + profit margin). One H2 over the panel (.gw-h). A dashed playhead ties each stop to what it adds below; the inline
    script in index.html plays it. Start/hidden states apply only once the script adds `.gw-js` (never under reduced motion).
    Linked after <body data-calm>: homepage + industry pages. */
 .gw { position: relative; z-index: 3; background: var(--navy); color: var(--cream); padding: 104px 0 112px; overflow: hidden; }
 .gw-in { width: min(1180px, calc(100% - 96px)); margin: 0 auto; }
 
+.gw-h { margin: 0 0 48px; font-size: var(--fs-h2); line-height: 1.22; font-weight: 500; letter-spacing: -.02em; color: #fff; text-wrap: balance; }
 .gw-map { --ltp: 100%; --ease: cubic-bezier(.16, 1, .3, 1); --panel: #1c2d58; padding: 0 48px; background: var(--panel); border: 1px solid rgba(255, 255, 255, .1); }
 .gw-row { display: grid; grid-template-columns: 280px 1fr; column-gap: 40px; align-items: center; padding: 36px 0; }
 .gw-row + .gw-row { border-top: 1px solid rgba(255, 255, 255, .1); }
@@ -59,6 +60,7 @@
 @media (max-width: 720px) {
   .gw { padding: 72px 0 80px; }
   .gw-in { width: calc(100% - 40px); }
+  .gw-h { margin-bottom: 28px; font-size: 30px; }
   .gw-map { padding: 0 20px; }
   .gw-row { display: block; padding: 24px 0 28px; }
   .gw-k small { margin-bottom: 6px; font-size: 13px; }
