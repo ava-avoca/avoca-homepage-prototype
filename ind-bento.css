@@ -169,3 +169,11 @@ body .ab-toggle.ab-ind { display: flex !important; bottom: 16px !important; }
    which caught the tag's industry icon; the arrow square now fades in place instead of sliding out */
 .ib-card.tag > svg, .ib-tile:hover .ib-card.tag > svg { translate: none; transition: none; }
 .ib-card.tag::after, .ib-tile:hover .ib-card.tag::after, .ib-tile:focus-visible .ib-card.tag::after { translate: none; }
+
+/* industry tags (Dec 11): the arrow square is the shared BLOCK (.btn-blk, buttons.css), growing flush out of the tag's right edge with the Lottie arrow */
+.ib-card.tag { height: 28px; box-sizing: border-box; }
+.ib-card.tag::after { display: none; }
+.ib-card.tag .btn-blk { background: var(--blue); color: var(--cream); }
+.ib-card.tag .btn-blk::before { display: none; }
+.ib-card.tag .btn-blk :is(.btn-blk-ar, .lt-ico) { width: 12px; height: 12px; margin: -6px 0 0 -6px; }
+@media (hover: hover) { .ib-tile:is(:hover, :focus-visible) .ib-card.tag .btn-blk { width: 28px; } }

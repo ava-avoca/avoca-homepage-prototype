@@ -10,7 +10,7 @@
     ["Lawn Care", "lawn"], ["Restoration", "restoration"], ["Cleaning", "cleaning"], ["Home Services", "home-services"]];
   const N = IND.length, src = (k) => `assets/industries-lg/${IND[k][1]}.webp`, nn = (k) => String(k + 1).padStart(2, "0");
   const esc = (t) => t.replace(/&/g, "&amp;");
-  const ARW = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d > 0 ? "M3 8h10M9 4l4 4-4 4" : "M13 8H3M7 4L3 8l4 4"}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>`;
+  const ARW = (d) => `<svg data-lt="arrow-right"${d > 0 ? "" : " data-lt-flip"} viewBox="0 0 16 16" aria-hidden="true"><path d="${d > 0 ? "M3 8h10M9 4l4 4-4 4" : "M13 8H3M7 4L3 8l4 4"}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>`;
   const arrows = `<div class="ig-arr"><button type="button" class="prev" aria-label="Previous industry">${ARW(-1)}</button><button type="button" class="next" aria-label="Next industry">${ARW(1)}</button></div>`;
   const AUTO = 5200;
 

@@ -20,6 +20,7 @@
     s2.addEventListener("change", (e) => e.target.closest(".cta-f")?.classList.toggle("has", !!e.target.value));
     s2.addEventListener("submit", (e) => {
       e.preventDefault();
+      window.avocaBook?.(s2, email.value); // Chili Piper scheduler (cta-form.js)
       s1.hidden = s2.hidden = true; root.querySelector(".dm-done").hidden = false; title.textContent = "You're booked in";
     });
   }
@@ -30,8 +31,8 @@
   if (!media || !ALL.length) return;
   let i = 0, timer = 0;
   media.innerHTML = ALL.map((c, k) => `<img class="dm-slide${k ? "" : " on"}" src="${img(c.hero || c.thumb, 1400)}" alt="" ${k ? 'loading="lazy"' : ""}>`).join("") + `
-    <button type="button" class="dm-arrow dm-prev" aria-label="Previous story"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
-    <button type="button" class="dm-arrow dm-next" aria-label="Next story"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
+    <button type="button" class="dm-arrow dm-prev" aria-label="Previous story"><svg data-lt="arrow-right" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
+    <button type="button" class="dm-arrow dm-next" aria-label="Next story"><svg data-lt="arrow-right" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button>
     <div class="dm-dots" role="tablist" aria-label="Stories">${ALL.map((c, k) => `<button type="button" role="tab" aria-label="${esc(c.name)}" aria-selected="${!k}"></button>`).join("")}</div>`;
   const show = (k) => {
     i = (k + ALL.length) % ALL.length; const c = ALL[i];
@@ -41,7 +42,7 @@
     setTimeout(() => {
       story.innerHTML = `${c.logo ? `<img class="dm-slogo" src="${img(c.logo, 240)}" alt="${esc(c.name)}">` : `<b class="dm-sname">${esc(c.name)}</b>`}
         <p class="dm-quote">${esc(c.roiSummary || c.excerpt || "")}</p>
-        <a class="dm-read" href="customer.html?slug=${encodeURIComponent(c.slug)}">Read the ${esc(c.name)} story<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg></a>`;
+        <a class="dm-read" href="customer.html?slug=${encodeURIComponent(c.slug)}">Read the ${esc(c.name)} story<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg></a>`;
       story.classList.remove("swap");
     }, story.children.length ? 200 : 0);
   };

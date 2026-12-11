@@ -14,10 +14,16 @@ document.querySelectorAll(".ch-early, .ch-film").forEach((ea) => {
     if (window.Hls?.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); h.loadSource(hls); h.attachMedia(v); }
     else v.src = hls;
   };
-  const sync = () => ea.querySelectorAll("[data-v]").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.v === "play") === !v.paused)));
+  const sync = () => ea.querySelectorAll("[data-v]").forEach((b) => { b.setAttribute("aria-pressed", String((b.dataset.v === "play") === !v.paused)); if ("toggle" in b.dataset) b.setAttribute("aria-label", v.paused ? "Play video" : "Pause video"); });
   v.addEventListener("play", sync); v.addEventListener("pause", sync);
   new IntersectionObserver(([e]) => { load(); if (e.isIntersecting && !RM && user !== "pause") v.play().catch(() => {}); else if (!e.isIntersecting) v.pause(); }, { threshold: .35 }).observe(ea);
-  ea.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; user = b.dataset.v; load(); user === "play" ? v.play().catch(() => {}) : v.pause(); });
+  // sound toggle (top right): unmuting also starts playback, since the click counts as a user gesture
+  const snd = ea.querySelector("[data-snd]");
+  if (snd) snd.addEventListener("click", () => { load(); v.muted = !v.muted; if (!v.muted) { user = "play"; v.play().catch(() => {}); }
+    snd.setAttribute("aria-pressed", String(!v.muted)); snd.setAttribute("aria-label", v.muted ? "Unmute video" : "Mute video"); ea.classList.toggle("is-sound", !v.muted); });
+  // muted again once it scrolls away, so sound never plays off screen
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting && snd && !v.muted) snd.click(); }, { threshold: 0 }).observe(ea);
+  ea.addEventListener("click", (e) => { const b = e.target.closest("[data-v]"); if (!b) return; user = "toggle" in b.dataset ? (v.paused ? "play" : "pause") : b.dataset.v; load(); user === "play" ? v.play().catch(() => {}) : v.pause(); });
 });
 
 /* Navy bands under the films (.cp-band, .ch-list-dark): a black veil covers the gradient and lifts as the band scrolls in,

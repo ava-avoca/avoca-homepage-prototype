@@ -54,7 +54,7 @@
   // side rail: back link, contents, subscribe (same markup as the blog post)
   const toc = B.toc || [];
   document.getElementById("csSide").innerHTML = `
-    <a class="cs-back" href="changelog.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>All updates</a>
+    <a class="cs-back" href="changelog.html"><svg data-lt="arrow-right" data-lt-rot="-135" viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>All updates</a>
     ${sideFacts}
     <div class="cs-stick">
       ${toc.length > 1 ? `<nav class="cs-toc" aria-label="On this page">${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</nav>` : ""}

@@ -235,6 +235,9 @@
   };
   const seat = () => s.querySelectorAll(".sg-pb[data-flip]").forEach((c) => c.getAnimations({ subtree: true }).forEach((a) => { if (a.animationName && !s.classList.contains("is-sol")) { a.pause(); a.currentTime = a.effect.getComputedTiming().endTime; } }));
   addEventListener("load", seat); requestAnimationFrame(seat);
+  // (Dec 11) the rails start on the rule under the header: the frame's top edge (with the square intersections) sits on the h2 rule
+  const rule = () => { const h = pin.querySelector(".pj-stack h2"); if (h) pin.style.setProperty("--pj-rule", Math.round(h.getBoundingClientRect().bottom - pin.getBoundingClientRect().top) + "px"); };
+  rule(); addEventListener("resize", rule); addEventListener("load", rule); document.fonts && document.fonts.ready.then(rule);
   const update = () => {
     if (mq.matches) { s.classList.add("pj-flat"); return; }
     s.classList.remove("pj-flat");
@@ -246,8 +249,8 @@
 })();
 
 /* Book-a-demo modal (PE): the hero CTA and the closing form open it; carousel auto-advances with a progress dot */
-(() => {
-  const dm = document.getElementById("demoModal");
+((run) => document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", run) : run())(() => {
+  const dm = document.getElementById("demoModal");  // the modal is printed after the scripts, so wait for the DOM
   if (!dm) return;
   const slides = [...dm.querySelectorAll(".dm-slide")], dots = [...dm.querySelectorAll(".dm-dots i")];
   let i = 0, t;
@@ -261,7 +264,7 @@
   const open = (email) => {
     if (!dm.open) dm.showModal();
     document.documentElement.style.overflow = "hidden";
-    const inp = dm.querySelector('.cta-step1 input[type="email"]');
+    const inp = dm.querySelector('.cta-step1 input[type="email"], .pe-form input[type="email"]');
     if (email && inp) { inp.value = email; inp.dispatchEvent(new Event("input")); }
     go(0); inp?.focus({ preventScroll: true });
   };
@@ -269,7 +272,7 @@
   dm.addEventListener("close", () => { clearTimeout(t); document.documentElement.style.overflow = ""; });
   dm.querySelector(".dm-x").addEventListener("click", shut);
   dm.addEventListener("click", (e) => { if (e.target === dm) shut(); });
-  document.querySelectorAll('.sg-hero a[href="#talk"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(); }));
+  document.querySelectorAll('.sg-hero a[href="#talk"], .nav-demo[href="#talk"], .m-actions a[href="#talk"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(); }));
   // the closing CTA's email + button: open the modal carrying the email instead of stepping in place
   window.addEventListener("submit", (e) => {
     const f = e.target;
@@ -277,4 +280,4 @@
     e.preventDefault(); e.stopImmediatePropagation();
     open(f.querySelector('input[type="email"]')?.value || "");
   }, true);
-})();
+});

@@ -204,7 +204,7 @@
   const toc = p.toc || [];
   document.getElementById("csSide").innerHTML = `
     <div class="bp-top"><div class="bp-facts">
-    <a class="cs-back" href="blog.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>All articles</a>
+    <a class="cs-back" href="blog.html"><svg data-lt="arrow-right" data-lt-rot="-135" viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>All articles</a>
     ${sideFacts}
     </div></div>
     <div class="cs-stick">
@@ -294,4 +294,12 @@
   }
   tagEl.addEventListener("click", (e) => { const b = e.target.closest(".mc-tag"); if (!b) return; on.delete(b.dataset.k); renderRelated(); });
   renderRelated();
+})();
+
+// topic tags row: mark which edges are clipped so blog.css fades them (the row scrolls instead of squashing the tags)
+(() => {
+  const t = document.querySelector(".blog-home .bl-topics"); if (!t) return;
+  const set = () => { const l = t.scrollLeft > 2, r = t.scrollLeft + t.clientWidth < t.scrollWidth - 2; t.dataset.fade = [l && "l", r && "r"].filter(Boolean).join(" "); };
+  t.addEventListener("scroll", set, { passive: true }); addEventListener("resize", set);
+  new ResizeObserver(set).observe(t); new MutationObserver(set).observe(t, { childList: true }); set();
 })();

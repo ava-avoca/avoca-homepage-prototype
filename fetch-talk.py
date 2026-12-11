@@ -1,4 +1,4 @@
-"""Talk to AI page data: the demo voices and the step-2 form fields, from the old site's Sanity (neepyjvo / production,
+"""Talk to our AI page data: the demo voices and the step-2 form fields, from the old site's Sanity (neepyjvo / production,
 public CDN), the same documents /try-avoca reads (voice where isDemo, hubspotField). Writes data/talk.js (window.AVOCA_TALK).
 Usage: python3 fetch-talk.py && python3 build-pages.py"""
 import json, urllib.parse, urllib.request

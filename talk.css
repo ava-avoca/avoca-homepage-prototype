@@ -205,3 +205,19 @@ html:has(.vox-body), .vox-body { height: 100%; overflow: hidden; overscroll-beha
 .vox-card .vox-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .vox-card .vox-fields .cta-f { min-width: 0; }
 @media (max-width: 900px) { .vox-card .vox-fields { grid-template-columns: minmax(0, 1fr); } }
+
+/* (Dec 11) arriving through the Talk to our AI transition (btn.js): the blue that filled the last page lifts off the top,
+   then the page comes in piece by piece */
+html.tt-in::after { content: ""; position: fixed; inset: 0; z-index: 2147483647; background: var(--blue, #0072ce); pointer-events: none;
+  animation: ttLift .62s cubic-bezier(.76, 0, .24, 1) .12s both; }
+@keyframes ttLift { to { transform: translateY(-100%); } }
+html.tt-in :is(.vox-cv, .vox-bar, .vox-copy, .vox-lwrap, .vox-acts, .vox-pager) { animation: ttRise .8s cubic-bezier(.16, 1, .3, 1) both; }
+html.tt-in .vox-cv { animation-name: ttFade; animation-delay: .5s; }
+html.tt-in .vox-bar { animation-delay: .52s; }
+html.tt-in .vox-copy { animation-delay: .6s; }
+html.tt-in .vox-lwrap { animation-delay: .7s; }
+html.tt-in .vox-acts { animation-delay: .78s; }
+html.tt-in .vox-pager { animation-delay: .86s; }
+@keyframes ttRise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes ttFade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html.tt-in::after { display: none; } html.tt-in * { animation-delay: 0s !important; } }

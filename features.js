@@ -62,7 +62,11 @@
     }, QUIET);
   }
   // a section with its own short product list (.sg-feat3) doesn't pin or step with the scroll: clicking a title opens it
-  const clickOnly = sec.classList.contains("sg-feat3");
+  // (Dec 11) the homepage list (data-timed) doesn't scroll-jack either: each step plays on a timer, the rail line on the left
+  // filling down the open step as the countdown; clicking a step jumps there and restarts its timer
+  const timed = sec.hasAttribute("data-timed") && !sec.classList.contains("sg-feat3");
+  if (timed) sec.classList.add("ft-timed");
+  const clickOnly = sec.classList.contains("sg-feat3") || timed;
   function onScroll() {
     ticking = false;
     if (mobile.matches || clickOnly) return;
@@ -119,7 +123,10 @@
     { lab: "The job", ev: "Alejandro joins as a member after the job", add: 199 },
     { lab: "Due again", ev: "Alejandro books a new AC", add: 10800 },
   ];
-  if (sec.querySelector(".ft-list[data-journey]") && !clickOnly && N === JOURNEY.length) {
+  /* SAVED COMPONENT: "LTV track" (lifetime-value journey column). Turned off Dec 11 (Esteban: "remove the LTV section but tag it
+   * as a component to save"). Everything below is intact; set LTV_TRACK = true to bring it back. */
+  const LTV_TRACK = false;
+  if (LTV_TRACK && sec.querySelector(".ft-list[data-journey]") && (!clickOnly || timed) && N === JOURNEY.length) {
     const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const money = (v) => "$" + v.toLocaleString("en-US");
     const tot = JOURNEY.map((_, k) => JOURNEY.slice(0, k + 1).reduce((a, x) => a + x.add, 0));
@@ -200,6 +207,17 @@
   mio.observe(panel);
   mobile.addEventListener("change", () => { sizePanel(); onScroll(); });
 
+  if (timed) {
+    // each step carries a tick on the rail; its CSS fill (--ft-t long) ending is the timer, so pause and resume stay in sync
+    items.forEach((it, i) => {
+      const tk = document.createElement("i"); tk.className = "ft-tick"; tk.setAttribute("aria-hidden", "true"); it.appendChild(tk);
+      tk.addEventListener("animationend", () => { if (cur === i) show((i + 1) % N); });
+    });
+    new IntersectionObserver(([e]) => sec.classList.toggle("ft-idle", !e.isIntersecting), { threshold: 0.35 }).observe(sec.querySelector(".ft-list") || sec);
+    const list = sec.querySelector(".ft-list");
+    list.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") sec.classList.add("ft-hold"); });
+    list.addEventListener("pointerleave", () => sec.classList.remove("ft-hold"));
+  }
   sizePanel();
   activate(0);
   if (clickOnly) show(0);

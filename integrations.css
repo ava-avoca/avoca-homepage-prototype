@@ -100,3 +100,13 @@ a.ig-app:hover { border-color: var(--navy); }
   .ig-trust-grid { grid-template-columns: 1fr; } .ig-trust-grid .ig-card { min-height: 0; } .ig-badges { margin-bottom: 16px; }
 }
 @media (max-width: 760px) { .cms-wrap { width: calc(100% - 40px); } .ig-lede { font-size: 17px; } }
+/* (Dec 11) page-load entrance, App Store style: every tile falls into place from above, the centre columns first and each column
+   top to bottom, then the columns keep their slow drift. Label without the Avoca icon */
+.ig-tile { animation: igIn .95s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(var(--c, 0) * 90ms + var(--r, 0) * 55ms + 120ms); }
+@keyframes igIn { from { opacity: 0; transform: translateY(-72px) scale(.9); } to { opacity: 1; transform: none; } }
+.ig-mark { gap: 0; font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .ig-tile { animation: none; } }
+/* (Dec 11) lead sources: navy marks on the card, no boxes; wraps when the list grows */
+.ig-lead-logos { flex-wrap: wrap; align-items: center; gap: 22px 30px; }
+.ig-ll { display: block; width: 40px; height: 40px; background: var(--navy); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.ig-ll-name { font: 600 17px/1 var(--font-sans); letter-spacing: -.01em; color: var(--navy); }
