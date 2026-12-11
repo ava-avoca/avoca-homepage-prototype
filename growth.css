@@ -1,10 +1,11 @@
 /* Homepage "one customer -> your business" module (#growth), under Win The Customer (#features), replacing the 3-box value block.
    Carey, Dec 11: first "Book every job" + "Grow a sustainable, profitable business" (two headlines), then "remove the two headlines…
    a single section… show how things map… three experiences but under one module", then "get rid of all the subtext under this and have
-   the lines labeled directly in the graph and just get rid of the Alejandro part". One H2 over one panel, two charts on one shared x axis:
-   a customer's lifetime revenue (staircase, each step's total on the chart, stages as the x axis, a "New unit installed" blip on the
-   last jump) and your business (sustained revenue + profit margin). Every line carries its own label (.gw-ln). A dashed playhead ties
-   each stage to both charts; the inline script in index.html plays it. Start/hidden states apply only once the script adds `.gw-js`
+   the lines labeled directly in the graph and just get rid of the Alejandro part", then "I liked having the three things with the guy's
+   face in there… put the top one back". One H2 over one panel, three rows on one shared x axis, no text column: his face moving along the
+   four stages (face .lt-me from styles.css), his lifetime revenue (staircase, each step's total on the chart, a "New unit installed"
+   blip on the last jump) and your business (sustained revenue + profit margin). Every line carries its own label (.gw-ln). A dashed
+   playhead drops from his face through both charts; the inline script in index.html plays it. Start/hidden states apply only once the script adds `.gw-js`
    (never under reduced motion). Linked after <body data-calm>: homepage + industry pages. */
 .gw { position: relative; z-index: 3; background: var(--navy); color: var(--cream); padding: 104px 0 112px; overflow: hidden; }
 .gw-in { width: min(1180px, calc(100% - 96px)); margin: 0 auto; }
@@ -14,14 +15,27 @@
 .gw-row { padding: 36px 0; }
 .gw-row + .gw-row { border-top: 1px solid rgba(255, 255, 255, .1); }
 
-/* the shared x axis: both charts have the same inset, so 0–100% lines up from one to the other */
+/* the shared x axis: every row has the same inset, so 0–100% lines up from row to row */
 .gw-c { position: relative; margin: 0 28px; }
 .gw-ph { position: absolute; z-index: 0; left: var(--ltp); top: -36px; bottom: -36px; width: 1px; margin-left: -.5px;
   background: repeating-linear-gradient(to bottom, rgba(127, 188, 240, .5) 0 4px, transparent 4px 9px); transition: left .9s var(--ease); }
 
-/* the charts, drawn up to the playhead */
+/* row 1: his face moves along the four stages (labels above, so the playhead drops from his face through the charts) */
+.gw-r1 .gw-c { padding-top: 32px; }
+.gw-r1 .gw-ph { top: 84px; }
+.gw-track { position: relative; z-index: 1; height: 48px; }
+.gw-track > i { position: absolute; top: 50%; left: 0; height: 3px; margin-top: -1.5px; }
+.gw-line { right: 0; background: rgba(255, 255, 255, .14); }
+.gw-fill { width: var(--ltp); background: var(--ombre-1); transition: width .9s var(--ease); }
+.gw-track > i.gw-stop { left: var(--x); width: 12px; height: 12px; margin: -6px 0 0 -6px; background: var(--ombre-1); transition: background .3s .45s; }
+.gw-js .gw-track > i.gw-stop:not(.on) { background: #3a4a72; }
+.gw-lab { position: absolute; bottom: calc(50% + 32px); left: var(--x); translate: -50% 0; font-size: 15px; line-height: 1.2; white-space: nowrap; color: color-mix(in srgb, var(--cream) 58%, transparent); transition: color .3s; }
+.gw-lab.on { color: #fff; font-weight: 500; }
+.gw-me.lt-me { position: absolute; top: 50%; left: var(--ltp); width: 48px; height: 48px; margin: -24px 0 0 -24px; box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--ombre-1); transition: left .9s var(--ease); }
+
+/* rows 2 and 3: the charts, drawn up to the playhead */
 .gw-plot { position: relative; z-index: 1; height: 124px; }
-.gw-r1 .gw-plot { margin-top: 28px; }
+.gw-r2 .gw-c { padding-top: 28px; } /* padding, not the plot's margin: a margin collapses through .gw-c and cuts the playhead short */
 .gw-plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .gw-base { stroke: rgba(255, 255, 255, .16); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .gw-area { fill: url(#gwFade); }
@@ -63,13 +77,6 @@
   to { box-shadow: 0 0 0 3px var(--panel), 0 0 0 18px color-mix(in srgb, var(--orange) 0%, transparent); } }
 .gw-js .gw-blip:not(.on) { opacity: 0; scale: .6; transition-delay: 0s; }
 
-/* the stages, as the lifetime revenue chart's x axis */
-.gw-ax { position: relative; z-index: 1; height: 18px; margin-top: 16px; }
-.gw-t { position: absolute; top: 0; left: var(--x); translate: -50% 0; padding: 0 8px; font-size: 15px; line-height: 18px; white-space: nowrap; background: var(--panel);
-  color: color-mix(in srgb, var(--cream) 58%, transparent); transition: color .3s; }
-.gw-t.on { color: #fff; font-weight: 500; }
-.gw-js .gw-t:not(.on) { font-weight: 400; }
-
 @media (max-width: 900px) {
   .gw-map { padding: 0 32px; }
 }
@@ -82,7 +89,12 @@
   .gw-c { margin: 0 18px; }
   .gw-ph { top: -24px; bottom: -28px; }
   .gw-plot { height: 100px; }
-  .gw-r1 .gw-plot { margin-top: 30px; }
+  .gw-r2 .gw-c { padding-top: 30px; }
+  .gw-r1 .gw-c { padding-top: 26px; }
+  .gw-r1 .gw-ph { top: 64px; }
+  .gw-track { height: 36px; }
+  .gw-lab { bottom: calc(50% + 26px); font-size: 12px; }
+  .gw-me.lt-me { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
   .gw-v { font-size: 15px; translate: -50% calc(-100% - 9px); }
   .gw-v[data-k="0"] { translate: -4px calc(-100% - 9px); }
   .gw-v[data-k="3"] { font-size: 20px; translate: calc(-100% + 4px) calc(-100% - 9px); }
@@ -91,6 +103,4 @@
   .gw-ln-rev { translate: calc(-100% + 5px) calc(-100% - 10px); }
   .gw-ln-mar { translate: calc(-100% + 5px) 24px; }
   .gw-blip { --gap: 12px; top: 34%; padding: 5px 8px; font-size: 11px; }
-  .gw-ax { margin-top: 12px; height: 16px; }
-  .gw-t { padding: 0 4px; font-size: 12px; line-height: 16px; }
 }
