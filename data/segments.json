@@ -923,21 +923,21 @@
         ]
       },
       "pillars": {
-        "title": "The more locations you run, the harder it is to sound like one company",
-        "sub": "Every location hires, trains and runs its own way.",
+        "title": "The bigger you get, the more complex it gets",
+        "sub": "More calls, more people, more moving parts.",
         "layout": "bento",
         "items": [
           {
             "title": "Off-brand experiences",
-            "text": "Each location does things its own way."
+            "text": "Everyone does it their own way."
           },
           {
             "title": "Missed peaks",
             "text": "Spikes send customers elsewhere."
           },
           {
-            "title": "Slow rollouts",
-            "text": "New ones take months to sound like you."
+            "title": "Slow to scale",
+            "text": "New teams take months to ramp up."
           },
           {
             "title": "Uneven quality",
@@ -945,8 +945,8 @@
           }
         ],
         "solution": {
-          "title": "Sound like one company, everywhere",
-          "sub": "Your voice and your standards, at every location.",
+          "title": "Stay simple as you grow",
+          "sub": "Your voice and your standards, however big you get.",
           "items": [
             {
               "title": "Your brand everywhere",
@@ -963,7 +963,7 @@
               ]
             },
             {
-              "title": "New locations in weeks",
+              "title": "Scale up in weeks",
               "text": "Built from your proven playbook.",
               "products": [
                 "Responder",
@@ -971,7 +971,7 @@
               ]
             },
             {
-              "title": "Every location at its best",
+              "title": "Every team at its best",
               "text": "Coach scores them all on one rubric.",
               "products": [
                 "Coach"
