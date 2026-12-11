@@ -923,7 +923,7 @@
         ]
       },
       "pillars": {
-        "title": "The bigger you get, the more complex it gets",
+        "title": "Scale multiplies complexity",
         "sub": "More calls, more people, more moving parts.",
         "layout": "bento",
         "items": [
@@ -945,8 +945,8 @@
           }
         ],
         "solution": {
-          "title": "Stay simple as you grow",
-          "sub": "Your voice and your standards, however big you get.",
+          "title": "Simplicity at any scale",
+          "sub": "Your brand and your standards, on every call.",
           "items": [
             {
               "title": "Your brand everywhere",
