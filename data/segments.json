@@ -819,7 +819,7 @@
       "hero": {
         "eyebrow": "",
         "title": "The full customer journey,\nin one platform",
-        "sub": "Something for every touchpoint, from the first search to the next visit. One seamless experience for your customers, one login for your team.",
+        "sub": "Something for every touchpoint, and one login for your whole team.",
         "cta": {
           "label": "Talk to our enterprise team",
           "href": "demo.html"
@@ -924,55 +924,55 @@
       },
       "pillars": {
         "title": "The more locations you run, the harder it is to sound like one company",
-        "sub": "Every location hires its own CSRs, writes its own scripts and treats callers its own way.",
+        "sub": "Every location hires, trains and runs its own way.",
         "layout": "bento",
         "items": [
           {
-            "title": "Off-brand calls",
-            "text": "Each location greets, quotes and books its own way, so callers meet a different company depending on who picks up."
+            "title": "Off-brand experiences",
+            "text": "Each location does things its own way."
           },
           {
             "title": "Missed peaks",
-            "text": "A cold snap or a heat wave triples calls overnight, and every caller on hold tries someone else."
+            "text": "Spikes send customers elsewhere."
           },
           {
             "title": "Slow rollouts",
-            "text": "Every new location means hiring, scripts and months of training before it sounds like you."
+            "text": "New ones take months to sound like you."
           },
           {
             "title": "Uneven quality",
-            "text": "The experience depends on who answers, and QA hears a sliver of the calls."
+            "text": "It all depends on who's working."
           }
         ],
         "solution": {
-          "title": "One customer experience at every location",
-          "sub": "Avoca answers, books and follows up in your brand's voice, the same way everywhere.",
+          "title": "Sound like one company, everywhere",
+          "sub": "Your voice and your standards, at every location.",
           "items": [
             {
-              "title": "Your brand on every call",
-              "text": "Responder greets, quotes and books in your brand's voice, with each location's own hours, fees and service area.",
+              "title": "Your brand everywhere",
+              "text": "Same voice, prices and promises.",
               "products": [
                 "Responder"
               ]
             },
             {
-              "title": "Every caller answered",
-              "text": "Responder takes as many calls at once as come in: first ring, overflow or after hours.",
+              "title": "Every customer answered",
+              "text": "A fast answer, even at the peak.",
               "products": [
                 "Responder"
               ]
             },
             {
               "title": "New locations in weeks",
-              "text": "Each location starts from your proven playbook and takes live calls in weeks, not months.",
+              "text": "Built from your proven playbook.",
               "products": [
                 "Responder",
                 "Coach"
               ]
             },
             {
-              "title": "Every call to your standard",
-              "text": "Coach scores every call, AI and CSR, against one rubric, so gaps show up and close.",
+              "title": "Every location at its best",
+              "text": "Coach scores them all on one rubric.",
               "products": [
                 "Coach"
               ]
@@ -1225,8 +1225,8 @@
         ]
       },
       "circle": {
-        "title": "Built around your customer",
-        "sub": "We built something for every touchpoint of their journey, so it all feels like one seamless experience.",
+        "title": "The best experience, at every location",
+        "sub": "A product at every step, working as one.",
         "who": "Your customer",
         "stops": [
           {
@@ -1264,22 +1264,27 @@
           {
             "icon": "view",
             "title": "Something for every touchpoint",
-            "text": "Search, leads, calls, booking, the job and the next visit, all from Avoca."
+            "text": "From the first search to the next visit."
           },
           {
             "icon": "score",
             "title": "A seamless customer experience",
-            "text": "Customers get the same fast answer in your brand's voice, wherever they reach you."
+            "text": "Your brand's voice, wherever they reach you."
+          },
+          {
+            "icon": "revenue",
+            "title": "More lifetime value per customer",
+            "text": "Every touch personalized to what you learn."
           },
           {
             "icon": "team",
             "title": "One login for your whole team",
-            "text": "CSRs, dispatchers, marketers and managers work from one place."
+            "text": "Every role and every location in one place."
           },
           {
             "icon": "sync",
             "title": "Systems that talk to each other",
-            "text": "Each step passes the customer's history to the next, so no one starts over."
+            "text": "Each step knows the customer's history."
           }
         ]
       }
