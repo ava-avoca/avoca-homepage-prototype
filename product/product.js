@@ -121,7 +121,7 @@
     leads: [[192, 120], [318, 120], [402, 120], [486, 120], [570, 120]],
     call: [[75, 91], [122, 49], [178, 140], [474, 140], [546, 140]], // waiting callers, caller, mic, end: left-to-right, so they line up with the outbound circles next
     ob: [150, 360, 570, 570, 570].map((x) => [x, 128]),           // three touches (no Day 3, Carey Dec 11); the last two dots hide on the third
-    job: [150, 290, 430, 570, 570].map((x) => [x, 128]),
+    job: [150, 360, 570, 570, 570].map((x) => [x, 128]),          // three texts (no Job Wrap-Up, Carey Dec 11), lined up with the Reminders / ETA / Happy tags
     co: [144, 252, 360, 468, 576].map((x) => [x, 128]),
     os: [0, 1, 2, 3, 4].map((k) => CUBE[k].pos),          // the five dots fly out across the city, then split into its houses
     soon: [312, 336, 360, 384, 408].map((x) => [x, 352]),           // steps 4–5 for now: the circles gather in the middle
@@ -179,11 +179,10 @@
     { k: "mail", name: "Reminder Postcard", day: "Day 7" },
     { k: "call", name: "Follow-up Call", day: "Day 10" },
   ];
-  // the job day, by text to Alejandro (Comfort Air; times made up): reminder, on-the-way ETA, wrap-up with the membership, happy text
+  // the job day, by text to Alejandro (Comfort Air; times made up): reminder, on-the-way ETA, happy text
   const FIELD = [
     { k: "cal", name: "Appointment Reminder", day: "Day before" },
     { k: "eta", name: "On-the-Way Text", day: "8:15 AM" },
-    { k: "done", name: "Job Wrap-Up", day: "9:30 AM" },
     { k: "star", name: "Happy Text", day: "2:00 PM" },
   ];
   const ME = { name: "Alejandro A.", img: "assets/av3.webp" };
@@ -239,7 +238,6 @@
   function JobStep({ i }) {
     if (i === 0) return html`<div class="tv fv">${bubs([["Hi Alejandro, it’s Comfort Air. Reminder: Dave will be there tomorrow between 8 and 10 AM to fix your AC.", "in", 150], ["Perfect, see you then.", "out", 1000]])}<span class="okp" style=${{ "--d": "1700ms" }}>✓ Appointment confirmed</span></div>`;
     if (i === 1) return html`<div class="tv fv">${bubs([["Good morning Alejandro! Dave is on his way and will be there in about 15 minutes.", "in", 150], ["Great, I’ll leave the gate open.", "out", 1000]])}<span class="okp" style=${{ "--d": "1700ms" }}>ETA 8:30 AM</span></div>`;
-    if (i === 2) return html`<div class="tv fv">${bubs([["All done! Dave replaced the capacitor and your AC is cooling again.", "in", 150], ["Members get 15% off repairs and two tune-ups a year. Join for $199?", "in", 900], ["Sure, sign me up.", "out", 1700]])}<span class="okp" style=${{ "--d": "2400ms" }}>✓ Membership added · $199 a year</span></div>`;
     return html`<div class="tv fv">${bubs([["Thanks for choosing Comfort Air! How did Dave do today?", "in", 150], ["He was great. Quick, and he explained everything.", "out", 1000], ["So glad to hear it! Would you leave us a quick review?", "in", 1800]])}<span class="okp" style=${{ "--d": "2500ms" }}>★★★★★ New 5-star review</span></div>`;
   }
   const BOLT = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></svg>';
