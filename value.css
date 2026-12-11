@@ -79,3 +79,17 @@
   .vl-viz { height: 200px; }
   .vx-chat p { font-size: 14px; }
 }
+
+/* icon bullets under each title (Carey, Dec 11: "bullets with some kind of visuals"), in place of the one-line sub */
+.vl-pts { list-style: none; margin: 4px 16px 0; padding: 0; display: grid; gap: 12px; }
+.vl-pts li { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 1.35; color: color-mix(in srgb, var(--cream) 86%, transparent); }
+.vl-pts svg { flex: none; width: 32px; height: 32px; padding: 7px; box-sizing: border-box; color: var(--ombre-1); background: rgba(0, 114, 206, .2); border: 1px solid rgba(127, 188, 240, .22); }
+.vx-js .vl-col .vl-pts li { opacity: 0; }
+.vx-js .vl-col.in .vl-pts li { opacity: 1; transition: opacity .45s ease calc(.3s + var(--n, 0) * .12s); }
+.vx-js .vl-col.in .vl-pts li:nth-child(2) { --n: 1; }
+.vx-js .vl-col.in .vl-pts li:nth-child(3) { --n: 2; }
+@media (max-width: 1180px) {
+  .vl-pts { margin: 2px 10px 0; gap: 10px; }
+  .vl-pts li { font-size: 15px; gap: 10px; }
+  .vl-pts svg { width: 30px; height: 30px; padding: 6px; }
+}
