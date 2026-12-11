@@ -1,0 +1,56 @@
+/* Homepage "Book every job" (#growth), under Win The Customer (#features), replacing the 3-box value block
+   (Carey, Dec 11: "take the customer lifetime revenue slider and make a new section below customer touchpoint… Book every job…
+   lifetime revenue going up in a timeline that's horizontal… then 'Grow a sustainable profitable business' and a line under that").
+   Navy band like the old block. The timeline reuses the saved LTV track's journey (features.js JOURNEY), face (.lt-me) and
+   digit reels (.lt-odo in styles.css); the inline script in index.html plays it. Hidden/start states apply only once the
+   script adds `.gw-js` (never under reduced motion). Linked after <body data-calm>: homepage + industry pages. */
+.gw { position: relative; z-index: 3; background: var(--navy); color: var(--cream); padding: 112px 0 128px; overflow: hidden; }
+.gw-in { width: min(1180px, calc(100% - 96px)); margin: 0 auto; }
+.gw h2 { margin: 0 0 48px; text-align: center; font-size: clamp(34px, 3.2vw, 48px); line-height: 1.12; font-weight: 500; letter-spacing: -.02em; text-wrap: balance; }
+.gw h2.gw-h2b { margin: 112px 0 0; }
+
+/* one customer, five stops: the open stop's line on the left, lifetime revenue on the right, the track under them */
+.gw-ltv { --ltp: 100%; --ease: cubic-bezier(.16, 1, .3, 1); padding: 40px 56px 44px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); }
+.gw-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.gw-ev { margin: 0; padding-bottom: 4px; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.3; font-weight: 500; color: #fff; text-wrap: balance; transition: opacity .22s, transform .22s; }
+.gw-ev.swap { opacity: 0; transform: translateY(4px); }
+.gw-sum { flex: none; margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; white-space: nowrap; }
+.gw-sum small { font-size: 14px; color: color-mix(in srgb, var(--cream) 62%, transparent); }
+.gw-sum .lt-n { font-size: clamp(40px, 3.6vw, 56px); letter-spacing: -.02em; color: #fff; }
+.gw-track { position: relative; height: 48px; margin: 44px 30px 44px; }
+.gw-track > i { position: absolute; top: 50%; left: 0; height: 3px; margin-top: -1.5px; }
+.gw-line { right: 0; background: rgba(255, 255, 255, .14); }
+.gw-fill { width: var(--ltp); background: var(--ombre-1); transition: width .9s var(--ease); }
+.gw-track > i.gw-stop { left: var(--x); width: 12px; height: 12px; margin: -6px 0 0 -6px; background: var(--ombre-1); transition: background .3s .45s; }
+.gw-js .gw-track > i.gw-stop:not(.on) { background: #3a4a72; }
+.gw-lab { position: absolute; top: calc(50% + 34px); left: var(--x); translate: -50% 0; font-size: 15px; line-height: 1.2; white-space: nowrap; color: color-mix(in srgb, var(--cream) 58%, transparent); transition: color .3s; }
+.gw-lab.on { color: #fff; font-weight: 500; }
+.gw-me.lt-me { position: absolute; top: 50%; left: var(--ltp); width: 48px; height: 48px; margin: -24px 0 0 -24px; box-shadow: 0 0 0 2px var(--navy), 0 0 0 4px var(--ombre-1); transition: left .9s var(--ease); }
+
+/* the business: a line that keeps climbing, drawn once when it comes into view */
+.gw-grow { position: relative; height: clamp(120px, 13vw, 190px); margin-top: 44px; }
+.gw-grow svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.gw-base { stroke: rgba(255, 255, 255, .18); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.gw-area { fill: url(#gwFade); }
+.gw-path { fill: none; stroke: var(--ombre-1); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.gw-dot { position: absolute; right: 0; top: 7%; width: 14px; height: 14px; margin: -7px -7px 0 0; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 5px rgba(243, 89, 32, .22); }
+.gw-js .gw-draw { clip-path: inset(-10px 100% -10px 0); }
+.gw-js .gw-grow.in .gw-draw { clip-path: inset(-10px 0 -10px 0); transition: clip-path 1.8s cubic-bezier(.65, 0, .35, 1); }
+.gw-js .gw-dot { opacity: 0; scale: .4; }
+.gw-js .gw-grow.in .gw-dot { opacity: 1; scale: 1; transition: opacity .3s 1.7s, scale .5s 1.7s cubic-bezier(.34, 1.56, .64, 1); }
+
+@media (max-width: 720px) {
+  .gw { padding: 80px 0 88px; }
+  .gw-in { width: calc(100% - 40px); }
+  .gw h2 { margin-bottom: 32px; }
+  .gw h2.gw-h2b { margin-top: 72px; font-size: 30px; }
+  .gw-ltv { padding: 24px 20px 28px; }
+  .gw-top { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .gw-sum { order: -1; align-items: flex-start; gap: 6px; }
+  .gw-sum .lt-n { font-size: 40px; }
+  .gw-ev { min-height: 2.6em; padding: 0; font-size: 17px; text-wrap: pretty; }
+  .gw-track { margin: 28px 20px 38px; }
+  .gw-lab { top: calc(50% + 28px); font-size: 12px; }
+  .gw-me.lt-me { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
+  .gw-grow { height: 110px; margin-top: 32px; }
+}
