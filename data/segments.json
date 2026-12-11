@@ -354,22 +354,22 @@
       },
       "products": [
         {
-          "title": "Benchmark.",
+          "title": "Benchmark",
           "text": "Measure revenue leakage, staffing efficiency and performance variance across a portco.",
           "stage": 1
         },
         {
-          "title": "Prioritize.",
+          "title": "Prioritize",
           "text": "Use Avoca's benchmarks to find each platform's largest gaps, and start deployment there.",
           "stage": 2
         },
         {
-          "title": "Deploy.",
+          "title": "Deploy",
           "text": "Start with one high-impact workflow, like after-hours calls or speed to lead, and prove the lift.",
           "stage": 4
         },
         {
-          "title": "Standardize.",
+          "title": "Standardize",
           "text": "Roll the winning call flows, booking rules and QA rubric to every brand and each new acquisition.",
           "stage": 5
         }
@@ -740,22 +740,22 @@
       },
       "products": [
         {
-          "title": "Answer.",
+          "title": "Answer",
           "text": "Every call picked up on the first ring, nights, weekends and holidays too.",
           "stage": 0
         },
         {
-          "title": "Book.",
+          "title": "Book",
           "text": "Jobs go straight onto your board in ServiceTitan, Housecall Pro and more, with the details your tech needs.",
           "stage": 1
         },
         {
-          "title": "Follow up.",
+          "title": "Follow up",
           "text": "New leads get a call and a text within seconds, day or night.",
           "stage": 2
         },
         {
-          "title": "Fill the board.",
+          "title": "Fill the board",
           "text": "On slow weeks, Outbound reaches past customers and open estimates.",
           "stage": 3
         }
@@ -1108,27 +1108,27 @@
       },
       "products": [
         {
-          "title": "They search.",
+          "title": "They search",
           "text": "Attract puts you wherever they look: AI answers, Google, ads and your website.",
           "stage": 0
         },
         {
-          "title": "They reach out.",
+          "title": "They reach out",
           "text": "Speed to Lead replies to every form, text and lead site in 30 seconds, before they call someone else.",
           "stage": 1
         },
         {
-          "title": "They call.",
+          "title": "They call",
           "text": "AI CSR answers every call in your brand's voice, day or night, and books it straight into your CRM.",
           "stage": 2
         },
         {
-          "title": "You do the job.",
+          "title": "You do the job",
           "text": "Reminders, ETA texts and a thank-you after, so every customer hears from you before, during and after the job.",
           "stage": 6
         },
         {
-          "title": "They're due again.",
+          "title": "They're due again",
           "text": "Outbound reaches them when they're due for maintenance, a renewal or the estimate they never booked.",
           "stage": 3
         }

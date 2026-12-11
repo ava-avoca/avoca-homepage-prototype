@@ -2953,7 +2953,7 @@ _PK_COLORS = [  # name, hex, text on it, what it's for, size
     ("Light Blue", "#7FBCF0", "#0D204F", "The light end of the blue ombre.", ""),
     ("Deep Blue", "#0B4A9E", "#FFFFFF", "The step between Avoca Blue and navy.", ""),
     ("Parchment", "#EFE8DC", "#0D204F", "Page ground and muted panels.", ""),
-    ("Orange", "#F35920", "#0D204F", "The one warm accent. Use sparingly.", ""),
+    ("Orange", "#F35920", "#0D204F", "The one warm accent, used sparingly.", ""),
 ]
 _PK_COPY_ICON = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></svg>'
 _PK_DL_ICON = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>'
