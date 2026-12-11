@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- (Dec 11) Talk to our AI page transition: the blue cover paints before anything else (tt-in: lifts off talk.html; tt-out: drops off the page you return to) -->
+  <style>html.tt-in::after,html.tt-out::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#0072ce;pointer-events:none}html.tt-in::after{animation:ttUp .5s cubic-bezier(.65,0,.35,1) .05s both}html.tt-out::after{animation:ttDown .5s cubic-bezier(.65,0,.35,1) .05s both}@keyframes ttUp{to{transform:translateY(-100%)}}@keyframes ttDown{to{transform:translateY(100%)}}@media (prefers-reduced-motion:reduce){html.tt-in::after,html.tt-out::after{display:none}}</style>
+  <script>try{var s=sessionStorage,c=s.getItem("ttIn")?"tt-in":s.getItem("ttOut")?"tt-out":"";if(c){s.removeItem("ttIn");s.removeItem("ttOut");document.documentElement.classList.add(c)}}catch(e){}</script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Avoca vs Broccoli: AI Front Office for Growing Service Businesses</title>
@@ -34,12 +37,12 @@
   <link rel="stylesheet" href="ind-grid.css?v=3" />
   <link rel="stylesheet" href="layout.css" />
   <link rel="stylesheet" href="mast-b.css?v=7" />
-  <link rel="stylesheet" href="customers.css?v=437" />
+  <link rel="stylesheet" href="customers.css?v=448" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap" />
-  <link rel="stylesheet" href="stack.css?v=437" />
-  <link rel="stylesheet" href="careers.css?v=437" />
-  <link rel="stylesheet" href="segments.css?v=437" />
-  <link rel="stylesheet" href="compare.css?v=437" />
+  <link rel="stylesheet" href="stack.css?v=448" />
+  <link rel="stylesheet" href="careers.css?v=448" />
+  <link rel="stylesheet" href="segments.css?v=448" />
+  <link rel="stylesheet" href="compare.css?v=448" />
   <meta name="avoca-copy" content="data/compare/avoca-vs-broccoli.json" />
 </head>
 <body class="cms">
@@ -365,7 +368,7 @@
       document.addEventListener("keydown", (e) => { if (m.hidden) return; if (e.key === "Escape") { set(false); b.focus(); }
         if (/^Arrow(Up|Down|Left|Right)$/.test(e.key)) { e.preventDefault(); const L = links(), i = L.indexOf(document.activeElement), d = /Down|Right/.test(e.key) ? 1 : -1; L[(i + d + L.length) % L.length].focus(); } }); })();
   </script>
-  <script src="data/customers.js?v=437"></script>
+  <script src="data/customers.js?v=448"></script>
   <script>
 </script>
 
@@ -423,26 +426,26 @@
       </div>
     </div>
   </footer>
-  <script src="btn.js?v=14"></script>
+  <script src="btn.js?v=15"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="cta-form.js?v=5"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
   <script src="mobile.js?v=36"></script>
-  <script src="xray.js?v=437"></script>
+  <script src="xray.js?v=448"></script>
   <script src="devgrid.js?v=5"></script>
   <script src="tokens-model.js?v=2"></script>
   <script src="tokens-panel.js?v=5"></script>
   <script src="layout-editor.js?v=4"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
-  <script src="early.js?v=437"></script>
-  <script src="stack.js?v=437"></script>
-  <script src="cp-moments.js?v=437"></script>
+  <script src="early.js?v=448"></script>
+  <script src="stack.js?v=448"></script>
+  <script src="cp-moments.js?v=448"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
-  <script src="lottie-icons.js?v=437"></script>
-  <script src="segments.js?v=437"></script>
-  <script src="compare-calc.js?v=437"></script>
-  <script src="edit.js?v=437"></script>
+  <script src="lottie-icons.js?v=448"></script>
+  <script src="segments.js?v=448"></script>
+  <script src="compare-calc.js?v=448"></script>
+  <script src="edit.js?v=448"></script>
 </body>
 </html>

@@ -78,7 +78,7 @@
             "src": "assets/segments/brody-crew.jpg",
             "pos": "45% 30%",
             "alt": "Brody Pennell technician moving a new HVAC unit",
-            "zoom": 2
+            "zoom": 1.4
           },
           {
             "src": "assets/placeholders/unsplash-1761544775659-aaa6fa2e5b3d.jpg",
@@ -88,7 +88,7 @@
             "src": "assets/segments/sila-crew.jpg",
             "pos": "32% 28%",
             "alt": "Sila Services technicians unloading a Lennox unit from a truck",
-            "zoom": 1.8
+            "zoom": 1.3
           },
           {
             "src": "assets/placeholders/unsplash-1609881583302-61548332039c.jpg",
@@ -98,7 +98,7 @@
             "src": "assets/segments/champion-tech.jpg",
             "pos": "82% 32%",
             "alt": "A Champion Comfort Experts technician in front of a company van",
-            "zoom": 2.1
+            "zoom": 1.45
           },
           {
             "src": "assets/placeholders/unsplash-1788296817269-8df0458ab799.jpg",
@@ -163,7 +163,7 @@
         ]
       },
       "pillars": {
-        "title": "Front-office complexity compounds as service platforms scale",
+        "title": "Front-office complexity\ncompounds as service platforms scale",
         "items": [
           {
             "title": "M&A fragmentation and uneven conversion",
@@ -198,7 +198,7 @@
         "sub": "Every acquisition brings its own scripts, staffing, policies and standards.",
         "layout": "bento",
         "solution": {
-          "title": "One AI workforce across every brand",
+          "title": "One AI workforce\nacross every brand",
           "sub": "Avoca answers, books and follows up for each brand, on one playbook.",
           "items": [
             {

@@ -74,23 +74,55 @@
   new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) { wrap(n.parentNode || document); mount(); } }))).observe(document.body, { childList: true, subtree: true });
 })();
 
-/* (Dec 11) Talk to our AI page transition, part 1: clicking any link to talk.html fills the screen with Avoca Blue from
-   the bottom up, then navigates; talk.html picks it up (talk.css html.tt-in) and lifts the blue off the top. */
+/* (Dec 11) Talk to our AI page transition.
+   In:  any link to talk.html fills the screen with Avoca Blue from the bottom up (420ms), then navigates; the shared head snippet
+        paints the blue on talk.html before anything else and lifts it off the top while the page rises in.
+   Out: leaving talk.html (close, logo, any link) drops the blue down from the top, then returns to the page you came from
+        (history.back when it is the previous entry, so the browser restores it instantly), and the blue slides off the bottom. */
 (() => {
   if (window.__ttGo) return; window.__ttGo = 1;
-  const isTalk = (a) => { try { const u = new URL(a.href, location.href); return u.origin === location.origin && /\/talk(\.html)?$/.test(u.pathname) && !/\/talk(\.html)?$/.test(location.pathname); } catch { return false; } };
+  const RM = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const onTalk = /\/talk(\.html)?$/.test(location.pathname);
+  const url = (a) => { try { return new URL(a.href, location.href); } catch { return null; } };
+  const isTalkUrl = (u) => u && u.origin === location.origin && /\/talk(\.html)?$/.test(u.pathname);
+  const cover = (from) => { // from: "bottom" grows up, "top" grows down
+    const f = document.createElement("div");
+    f.className = "tt-cover"; f.setAttribute("aria-hidden", "true");
+    f.style.cssText = `position:fixed;inset:0;z-index:2147483647;background:#0072ce;transform:scaleY(0);transform-origin:50% ${from === "top" ? "0" : "100%"};pointer-events:all`;
+    document.body.appendChild(f);
+    return f.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: 420, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" }).finished.then(() => f);
+  };
+  // warm the talk page so it is ready the moment the blue lands
+  let warmed = false;
+  const warm = (u) => { if (warmed || onTalk) return; warmed = true; const l = document.createElement("link"); l.rel = "prefetch"; l.href = u.href; document.head.appendChild(l); };
+  document.addEventListener("pointerover", (e) => { const a = e.target.closest && e.target.closest("a[href]"); const u = a && url(a); if (isTalkUrl(u)) warm(u); }, { passive: true });
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a[href]");
-    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (a.target && a.target !== "_self") || !isTalk(a)) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    e.preventDefault();
-    const f = document.createElement("div");
-    f.setAttribute("aria-hidden", "true");
-    f.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:#0072ce;transform:scaleY(0);transform-origin:50% 100%;pointer-events:all";
-    document.body.appendChild(f);
-    try { sessionStorage.setItem("ttIn", "1"); } catch {}
-    f.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: 560, easing: "cubic-bezier(.76,0,.24,1)", fill: "forwards" })
-      .finished.then(() => { location.href = a.href; });
-    addEventListener("pageshow", (ev) => { if (ev.persisted) f.remove(); }, { once: true }); // back button from talk: no stuck blue
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+    const u = url(a); if (!u || u.origin !== location.origin || u.hash && u.pathname === location.pathname) return;
+    if (RM()) return;
+    if (!onTalk && isTalkUrl(u)) { // in
+      e.preventDefault();
+      try { sessionStorage.setItem("ttIn", "1"); sessionStorage.setItem("ttFrom", location.href); } catch {}
+      cover("bottom").then(() => { location.href = u.href; });
+    } else if (onTalk && !isTalkUrl(u)) { // out
+      e.preventDefault();
+      let from = null; try { from = sessionStorage.getItem("ttFrom"); sessionStorage.setItem("ttOut", "1"); } catch {}
+      const home = a.matches(".vox-close, .vox-logo"); // closing goes back to where you were
+      cover("top").then(() => {
+        if (home && from && document.referrer === from && history.length > 1) history.back();
+        else location.href = home && from ? from : u.href;
+      });
+    }
   }, true);
+  // coming back from talk.html through the browser cache: the blue we left on screen slides off the bottom
+  addEventListener("pageshow", (ev) => {
+    if (!ev.persisted) return;
+    const f = document.querySelector(".tt-cover");
+    let out = false; try { out = !!sessionStorage.getItem("ttOut"); sessionStorage.removeItem("ttOut"); } catch {}
+    if (!f) return;
+    if (!out || RM()) { f.remove(); return; }
+    f.style.transformOrigin = "50% 100%";
+    f.animate([{ transform: "translateY(0)" }, { transform: "translateY(100%)" }], { duration: 500, delay: 40, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" }).finished.then(() => f.remove());
+  });
 })();

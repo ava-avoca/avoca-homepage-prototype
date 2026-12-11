@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- (Dec 11) Talk to our AI page transition: the blue cover paints before anything else (tt-in: lifts off talk.html; tt-out: drops off the page you return to) -->
+  <style>html.tt-in::after,html.tt-out::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#0072ce;pointer-events:none}html.tt-in::after{animation:ttUp .5s cubic-bezier(.65,0,.35,1) .05s both}html.tt-out::after{animation:ttDown .5s cubic-bezier(.65,0,.35,1) .05s both}@keyframes ttUp{to{transform:translateY(-100%)}}@keyframes ttDown{to{transform:translateY(100%)}}@media (prefers-reduced-motion:reduce){html.tt-in::after,html.tt-out::after{display:none}}</style>
+  <script>try{var s=sessionStorage,c=s.getItem("ttIn")?"tt-in":s.getItem("ttOut")?"tt-out":"";if(c){s.removeItem("ttIn");s.removeItem("ttOut");document.documentElement.classList.add(c)}}catch(e){}</script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>AI Receptionist and Call Booking for Growing Service Businesses | Avoca</title>
@@ -34,10 +37,10 @@
   <link rel="stylesheet" href="ind-grid.css?v=3" />
   <link rel="stylesheet" href="layout.css" />
   <link rel="stylesheet" href="mast-b.css?v=7" />
-  <link rel="stylesheet" href="customers.css?v=437" />
-  <link rel="stylesheet" href="careers.css?v=437" />
-  <link rel="stylesheet" href="segments.css?v=437" />
-  <link rel="stylesheet" href="feat-sg.css?v=437" />
+  <link rel="stylesheet" href="customers.css?v=448" />
+  <link rel="stylesheet" href="careers.css?v=448" />
+  <link rel="stylesheet" href="segments.css?v=448" />
+  <link rel="stylesheet" href="feat-sg.css?v=448" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will my customers know it's AI?", "acceptedAnswer": {"@type": "Answer", "text": "You decide. The agent can say it's a digital assistant right after it introduces itself, toward the end of the call, or only when asked."}}, {"@type": "Question", "name": "Does it actually book jobs, or just take messages?", "acceptedAnswer": {"@type": "Answer", "text": "It books. It checks your availability, picks the right job type and puts the job on your board in your CRM."}}, {"@type": "Question", "name": "What happens when a caller needs a person?", "acceptedAnswer": {"@type": "Answer", "text": "It transfers to your team, or takes a detailed message when no one's available, based on rules you set."}}, {"@type": "Question", "name": "Do I need to replace my CSRs?", "acceptedAnswer": {"@type": "Answer", "text": "No. Most shops use Avoca so their CSRs can focus on the calls that need them, and so they don't have to hire for every busy season."}}, {"@type": "Question", "name": "Can I start with just after-hours?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Many shops start with nights, weekends and overflow, then expand."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on your call volume and which products you use. Book a demo for a quote."}}]}</script>
 </head>
 <body class="cms cr-body sg-body" data-seg="mid-sized">
@@ -284,7 +287,7 @@
     <section class="sg-sec sg-faq" aria-labelledby="sgFaq">
       <div class="cr-wrap">
         <div class="sg-faq-head"><h2 class="sg-h2" id="sgFaq">FAQ</h2></div>
-        <div class="sg-faq-list"><details class="sg-faq-i"><summary><span>Will my customers know it&#x27;s AI?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>You decide. The agent can say it&#x27;s a digital assistant right after it introduces itself, toward the end of the call, or only when asked.</p></details><details class="sg-faq-i"><summary><span>Does it actually book jobs, or just take messages?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>It books. It checks your availability, picks the right job type and puts the job on your board in your CRM.</p></details><details class="sg-faq-i"><summary><span>What happens when a caller needs a person?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>It transfers to your team, or takes a detailed message when no one&#x27;s available, based on rules you set.</p></details><details class="sg-faq-i"><summary><span>Do I need to replace my CSRs?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>No. Most shops use Avoca so their CSRs can focus on the calls that need them, and so they don&#x27;t have to hire for every busy season.</p></details><details class="sg-faq-i"><summary><span>Can I start with just after-hours?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>Yes. Many shops start with nights, weekends and overflow, then expand.</p></details><details class="sg-faq-i"><summary><span>What does it cost?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>It depends on your call volume and which products you use. Book a demo for a quote.</p></details></div>
+        <div class="sg-faq-list"><details class="sg-faq-i" open><summary><span>Will my customers know it&#x27;s AI?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>You decide. The agent can say it&#x27;s a digital assistant right after it introduces itself, toward the end of the call, or only when asked.</p></details><details class="sg-faq-i"><summary><span>Does it actually book jobs, or just take messages?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>It books. It checks your availability, picks the right job type and puts the job on your board in your CRM.</p></details><details class="sg-faq-i"><summary><span>What happens when a caller needs a person?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>It transfers to your team, or takes a detailed message when no one&#x27;s available, based on rules you set.</p></details><details class="sg-faq-i"><summary><span>Do I need to replace my CSRs?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>No. Most shops use Avoca so their CSRs can focus on the calls that need them, and so they don&#x27;t have to hire for every busy season.</p></details><details class="sg-faq-i"><summary><span>Can I start with just after-hours?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>Yes. Many shops start with nights, weekends and overflow, then expand.</p></details><details class="sg-faq-i"><summary><span>What does it cost?</span><i class="sg-ind" aria-hidden="true"></i></summary><p>It depends on your call volume and which products you use. Book a demo for a quote.</p></details></div>
       </div>
     </section>
   </main>
@@ -344,12 +347,12 @@
       </div>
     </div>
   </footer>
-  <script src="btn.js?v=14"></script>
+  <script src="btn.js?v=15"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
-  <script src="lottie-icons.js?v=437"></script>
-  <script src="careers.js?v=437"></script>
-  <script src="segments.js?v=437"></script>
+  <script src="lottie-icons.js?v=448"></script>
+  <script src="careers.js?v=448"></script>
+  <script src="segments.js?v=448"></script>
 
   <script src="cta-form.js?v=5"></script>
   <script src="sky.js?v=1"></script>

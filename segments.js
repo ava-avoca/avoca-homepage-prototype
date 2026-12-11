@@ -156,7 +156,8 @@
       const small = el.classList.contains("sg-fl-amb");
       return { ph: seed(i) * 6.28, ph2: seed(i + 9) * 6.28, sp: (small ? .45 : .3) + seed(i + 3) * (small ? .5 : .3), r: small ? 14 + seed(i + 5) * 22 : 8 + seed(i + 5) * 10 };
     });
-    let p = 0, on = true;
+    let p = 0, on = true, lift = 0;
+    const LIFT = flow.previousElementSibling && flow.previousElementSibling.matches(".sg-pj") && !reduce ? 240 : 0;
     const place = (t) => {
       const m = !wide.matches, h = flow.offsetHeight;
       dots.forEach((el, i) => {
@@ -169,7 +170,7 @@
         // the wander moves the dot but doesn't decide which side of the line it's on, so labels don't flicker at the crossing
         const wx = reduce ? 0 : Math.sin(t * f.sp + f.ph) * f.r + Math.sin(t * f.sp * 2.3 + f.ph2) * f.r * .25;
         const wy = reduce ? 0 : Math.cos(t * f.sp * .8 + f.ph2) * f.r * .7 + Math.sin(t * f.sp * 1.7 + f.ph) * f.r * .2;
-        const y = a + (z - a) * p + (oy / h) * 100;
+        const y = a + (z - a) * p + ((oy - lift) / h) * 100;
         el.style.left = x + "%"; el.style.top = a + "%";
         el.style.transform = `translate3d(${(ox + wx).toFixed(1)}px, ${(((y - a) / 100) * h + wy).toFixed(1)}px, 0)`;
         // which side of the line a dot is on follows where its label's middle is drawn (wander included), with a few px of hysteresis so a dot
@@ -182,6 +183,9 @@
     const loop = (now) => {
       const r = flow.getBoundingClientRect();
       p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+      // (Dec 11) after the pinned PE problems stage, the field rides up as it enters (parallax), so the run from the frame
+      // into the first labels reads tight; the lift eases out by the time the section's top reaches the nav
+      if (LIFT) { const q = Math.min(1, Math.max(0, (innerHeight - r.top) / innerHeight)); lift = 110 + LIFT * (1 - q); }
       place(now / 1000);
       if (on && !reduce) requestAnimationFrame(loop);
     };
@@ -236,7 +240,12 @@
   const seat = () => s.querySelectorAll(".sg-pb[data-flip]").forEach((c) => c.getAnimations({ subtree: true }).forEach((a) => { if (a.animationName && !s.classList.contains("is-sol")) { a.pause(); a.currentTime = a.effect.getComputedTiming().endTime; } }));
   addEventListener("load", seat); requestAnimationFrame(seat);
   // (Dec 11) the rails start on the rule under the header: the frame's top edge (with the square intersections) sits on the h2 rule
-  const rule = () => { const h = pin.querySelector(".pj-stack h2"); if (h) pin.style.setProperty("--pj-rule", Math.round(h.getBoundingClientRect().bottom - pin.getBoundingClientRect().top) + "px"); };
+  // (Dec 11, later) the rule now sits ABOVE the header, and the rails line up with the outer edges of the logo grid above
+  const rule = () => {
+    const h = pin.querySelector(".pj-stack h2"), P = pin.getBoundingClientRect(), g = document.querySelector(".pf-grid");
+    if (h) pin.style.setProperty("--pj-rule", Math.round(h.getBoundingClientRect().top - P.top - (parseFloat(getComputedStyle(pin).getPropertyValue("--pj-pad")) || 60)) + "px");
+    if (g) { const G = g.getBoundingClientRect(); pin.style.setProperty("--pj-fl", Math.round(G.left - P.left) + "px"); pin.style.setProperty("--pj-fw", Math.round(G.width) + "px"); }
+  };
   rule(); addEventListener("resize", rule); addEventListener("load", rule); document.fonts && document.fonts.ready.then(rule);
   const update = () => {
     if (mq.matches) { s.classList.add("pj-flat"); return; }

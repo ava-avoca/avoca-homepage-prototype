@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- (Dec 11) Talk to our AI page transition: the blue cover paints before anything else (tt-in: lifts off talk.html; tt-out: drops off the page you return to) -->
+  <style>html.tt-in::after,html.tt-out::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#0072ce;pointer-events:none}html.tt-in::after{animation:ttUp .5s cubic-bezier(.65,0,.35,1) .05s both}html.tt-out::after{animation:ttDown .5s cubic-bezier(.65,0,.35,1) .05s both}@keyframes ttUp{to{transform:translateY(-100%)}}@keyframes ttDown{to{transform:translateY(100%)}}@media (prefers-reduced-motion:reduce){html.tt-in::after,html.tt-out::after{display:none}}</style>
+  <script>try{var s=sessionStorage,c=s.getItem("ttIn")?"tt-in":s.getItem("ttOut")?"tt-out":"";if(c){s.removeItem("ttIn");s.removeItem("ttOut");document.documentElement.classList.add(c)}}catch(e){}</script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Direct Mail | Avoca</title>
@@ -34,10 +37,10 @@
   <link rel="stylesheet" href="ind-grid.css?v=3" />
   <link rel="stylesheet" href="layout.css" />
   <link rel="stylesheet" href="mast-b.css?v=7" />
-  <link rel="stylesheet" href="customers.css?v=437" />
-  <link rel="stylesheet" href="careers.css?v=437" />
-  <link rel="stylesheet" href="segments.css?v=437" />
-  <link rel="stylesheet" href="outbound.css?v=437" />
+  <link rel="stylesheet" href="customers.css?v=448" />
+  <link rel="stylesheet" href="careers.css?v=448" />
+  <link rel="stylesheet" href="segments.css?v=448" />
+  <link rel="stylesheet" href="outbound.css?v=448" />
 </head>
 <body class="cms cr-body sg-body ob-body pr-body pr-direct-mail">
   <section class="hero hero-slim" aria-label="Avoca">
@@ -268,7 +271,7 @@
         </ol>
         </div>
         <div class="obp-stage" id="directmailStage">
-          <iframe src="assets/demo/direct-mail/index.html?stage&amp;v=437" title="Direct mail that fills your schedule: product demo" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+          <iframe src="assets/demo/direct-mail/index.html?stage&amp;v=448" title="Direct mail that fills your schedule: product demo" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
           
         </div>
       </article>
@@ -382,13 +385,13 @@
       </div>
     </div>
   </footer>
-  <script src="btn.js?v=14"></script>
+  <script src="btn.js?v=15"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
-  <script src="lottie-icons.js?v=437"></script>
-  <script src="careers.js?v=437"></script>
-  <script src="outbound.js?v=437"></script>
-  <script src="pr-track.js?v=437"></script>
+  <script src="lottie-icons.js?v=448"></script>
+  <script src="careers.js?v=448"></script>
+  <script src="outbound.js?v=448"></script>
+  <script src="pr-track.js?v=448"></script>
   <script src="cta-form.js?v=5"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
