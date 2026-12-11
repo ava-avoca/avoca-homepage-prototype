@@ -287,11 +287,25 @@
   const dots = [...ring.querySelectorAll(".cc-dot")], labs = [...ring.querySelectorAll(".cc-lab")], now = ring.querySelector(".cc-now");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let k = 0, t = null, held = false, seen = false;
+  // lifetime value: the gauge round the customer reaches the lit stop's angle, stops already passed stay filled, and the
+  // total swaps to the new figure in one move (no counting through the numbers in between)
+  const svg = ring.querySelector(".cc-rings"), arc = ring.querySelector(".g1"), val = ring.querySelector(".cc-v");
+  const money = (v) => "$" + (+v).toLocaleString("en-US");
   const set = (i) => {
+    const wrap = i < k;
     k = i;
-    dots.forEach((d, j) => d.classList.toggle("is-on", j === i));
+    dots.forEach((d, j) => { d.classList.toggle("is-on", j === i); d.classList.toggle("is-past", j < i); });
     labs.forEach((l, j) => l.classList.toggle("is-on", j === i));
     if (now) now.innerHTML = labs[i].innerHTML;
+    if (arc) {
+      svg.classList.toggle("no-t", wrap);
+      arc.style.strokeDashoffset = 100 - (i / labs.length) * 100;
+      if (wrap) requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.remove("no-t")));
+    }
+    if (val && labs[i].dataset.v != null) {
+      const txt = money(labs[i].dataset.v);
+      if (val.textContent !== txt) { val.textContent = txt; val.classList.remove("is-swap"); void val.offsetWidth; if (!still) val.classList.add("is-swap"); }
+    }
   };
   const run = () => { clearInterval(t); if (seen && !held && !still) t = setInterval(() => set((k + 1) % labs.length), 2600); };
   labs.forEach((l, i) => {

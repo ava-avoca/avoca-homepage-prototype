@@ -80,7 +80,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "317"
+V = "318"
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero bp" data-frame="on">
@@ -1492,19 +1492,24 @@ def _sgcirc(P):
         a = math.radians(-90 + k * 360 / n); c, si = math.cos(a), math.sin(a)
         side = "t" if si < -.9 else "b" if si > .9 else "r" if c > 0 else "l"
         dots.append(f'<i class="cc-dot" style="left:{50 + 38 * c:.2f}%;top:{50 + 38 * si:.2f}%"></i>')
-        stops.append(f'<li class="cc-lab" data-side="{side}" style="left:{50 + 45.5 * c:.2f}%;top:{50 + 45.5 * si:.2f}%"><b>{_e(s["t"])}</b><em>{_e(s["p"])}</em>'
+        stops.append(f'<li class="cc-lab" data-side="{side}"' + (f' data-v="{s["v"]}"' if "v" in s else "") + f' style="left:{50 + 45.5 * c:.2f}%;top:{50 + 45.5 * si:.2f}%"><b>{_e(s["t"])}</b><em>{_e(s["p"])}</em>'
                      f'<span class="cc-ok">{_CC_OK}{_e(s["ok"])}</span></li>')
     pts = "".join(f'<li><span class="cc-ic"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="{_RG_IC.get(p["icon"], "")}"/></svg></span>'
                   f'<div><h3>{_e(p["title"])}</h3><p>{_e(p["text"])}</p></div></li>' for p in C["points"])
+    # lifetime value: a gauge round the customer fills to the lit stop's angle and the total under them rises in one move (segments.js)
+    lv = C.get("ltv"); has = lv and all("v" in s for s in C["stops"])
+    gauge = '<circle cx="50" cy="50" r="29.5" class="g0"/><circle cx="50" cy="50" r="29.5" class="g1" pathLength="100" transform="rotate(-90 50 50)"/>' if has else ""
+    ltv = f'<span class="cc-ltv"><small>{_e(lv)}</small><b class="cc-v">${C["stops"][0]["v"]:,}</b></span>' if has else ""
     return f"""    <section class="sg-circ" aria-labelledby="sgCirc">
       <div class="sg-circ-in">
         <div class="cc-copy"><h2 id="sgCirc">{_e(C["title"])}</h2><p class="cc-sub">{_e(C["sub"])}</p><ul class="cc-pts" role="list">{pts}</ul></div>
         <div class="cc-stage">
           <div class="cc-ring">
-            <svg class="cc-rings" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41" class="r1"/><circle cx="50" cy="50" r="38.6" class="r2"/><circle cx="50" cy="50" r="36.5" class="r3"/><circle cx="50" cy="50" r="34.6" class="r4"/></svg>
+            <svg class="cc-rings" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41" class="r1"/><circle cx="50" cy="50" r="38.6" class="r2"/><circle cx="50" cy="50" r="36.5" class="r3"/><circle cx="50" cy="50" r="34.6" class="r4"/>{gauge}</svg>
             {"".join(dots)}
-            <div class="cc-me"><img src="assets/av3.webp" alt="" width="103" height="103" loading="lazy" decoding="async"><span class="cc-who">{_e(C["who"])}</span><div class="cc-now" aria-hidden="true"></div></div>
+            <div class="cc-me"><img src="assets/av3.webp" alt="" width="103" height="103" loading="lazy" decoding="async"><span class="cc-who">{_e(C["who"])}</span>{ltv}</div>
             <ol class="cc-stops" aria-label="Your customer's journey">{"".join(stops)}</ol>
+            <div class="cc-now" aria-hidden="true"></div>
           </div>
         </div>
       </div>

@@ -819,7 +819,7 @@
       "hero": {
         "eyebrow": "",
         "title": "The full customer journey,\nin one platform",
-        "sub": "Something for every touchpoint, and one login for your whole team.",
+        "sub": "Deliver the best customer experience with one seamless journey.",
         "cta": {
           "label": "Talk to our enterprise team",
           "href": "demo.html"
@@ -1225,56 +1225,62 @@
         ]
       },
       "circle": {
-        "title": "The best experience, at every location",
-        "sub": "A product at every step, working as one.",
+        "title": "You put your customer at the center, so why shouldn't we?",
+        "sub": "Every touch adds to their lifetime value.",
         "who": "Your customer",
         "stops": [
           {
             "t": "They search",
             "p": "Attract",
-            "ok": "Found you on Google"
+            "ok": "Found you on Google",
+            "v": 0
           },
           {
             "t": "They reach out",
             "p": "Speed to Lead",
-            "ok": "Texted back in 30s"
+            "ok": "Texted back in 30s",
+            "v": 129
           },
           {
             "t": "They call",
             "p": "AI CSR",
-            "ok": "Answered on the first ring"
+            "ok": "Answered on the first ring",
+            "v": 769
           },
           {
             "t": "They book online",
             "p": "Simple Scheduler",
-            "ok": "Booked for Tue, 9–11"
+            "ok": "Booked for Tue, 9–11",
+            "v": 918
           },
           {
             "t": "You do the job",
             "p": "Avo in the Field",
-            "ok": "On the way, ETA 8:15"
+            "ok": "On the way, ETA 8:15",
+            "v": 1117
           },
           {
             "t": "They're due again",
             "p": "Outbound",
-            "ok": "Tune-up booked"
+            "ok": "New AC booked",
+            "v": 11917
           }
         ],
         "points": [
           {
             "icon": "view",
-            "title": "Something for every touchpoint",
+            "title": "No touchpoint left uncovered",
             "text": "From the first search to the next visit."
           },
           {
             "icon": "score",
-            "title": "A seamless customer experience",
+            "title": "One seamless experience",
             "text": "Your brand's voice, wherever they reach you."
           },
           {
-            "icon": "revenue",
-            "title": "More lifetime value per customer",
-            "text": "Every touch personalized to what you learn."
+            "icon": "sync",
+            "title": "Every step knows their history",
+            "text": "No one asks them the same thing twice."
           },
           {
             "icon": "team",
@@ -1282,11 +1288,12 @@
             "text": "Every role and every location in one place."
           },
           {
-            "icon": "sync",
-            "title": "Systems that talk to each other",
-            "text": "Each step knows the customer's history."
+            "icon": "revenue",
+            "title": "More lifetime value per customer",
+            "text": "Every touch personalized to what you learn."
           }
-        ]
+        ],
+        "ltv": "Lifetime value"
       }
     }
   ]
