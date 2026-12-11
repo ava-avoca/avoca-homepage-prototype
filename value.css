@@ -1,5 +1,5 @@
 /* Homepage "How Avoca helps operators build incredible businesses" (#value): navy band, 3 cards with a graphic each, under Win The Customer (#features)
-   (Carey, Dec 11: one block, 3 columns; then "a little bit more visual maybe or impactful"; no sub, the headline leads into the cards). Graphics play once when their card is in view
+   (Carey, Dec 11: one block, 3 columns; then "a little bit more visual maybe or impactful"; no sub, the headline leads into the cards; no bullets, just graphic + title). Graphics play once when their card is in view
    (`.in`, set by the inline script in index.html; hidden states only apply once it adds `.vx-js`, and never under reduced motion).
    Linked after <body data-calm> in index.html, so only the homepage and the industry pages load it. */
 .vl { position: relative; z-index: 3; background: var(--navy); color: var(--cream); padding: 112px 0 120px; overflow: hidden; }
@@ -9,7 +9,7 @@
 .vl-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .vl-col { display: flex; flex-direction: column; padding: 16px 16px 32px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); }
 .vl-viz { position: relative; height: 216px; margin-bottom: 28px; display: grid; place-items: center; background: rgba(8, 20, 47, .55); border: 1px solid rgba(255, 255, 255, .06); overflow: hidden; }
-.vl-col h3 { margin: 0 16px 10px; font-size: 22px; line-height: 1.25; font-weight: 500; letter-spacing: -.01em; color: #fff; }
+.vl-col h3 { margin: 0 16px; font-size: 22px; line-height: 1.25; font-weight: 500; letter-spacing: -.01em; color: #fff; }
 .vl-col > p { margin: 0 16px; font-size: 16px; line-height: 1.5; color: color-mix(in srgb, var(--cream) 72%, transparent); text-wrap: pretty; }
 
 /* 1 · customer experience: a question, an instant booked reply, five stars */
@@ -33,6 +33,10 @@
 .vx-key span { display: inline-flex; align-items: center; gap: 7px; }
 .vx-key b { width: 10px; height: 10px; background: var(--blue); }
 .vx-key b.k2 { background: var(--ombre-1); }
+.vx-key b.k3 { width: 16px; height: 3px; border-radius: 2px; background: var(--orange); }
+/* lifetime revenue climbs over the bars (Carey, Dec 11: "make sure the lifetime revenue and repeat jobs shows up in the graph") */
+.vx-chart .vx-ltv { fill: none; stroke: var(--orange); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.vx-chart .vx-dot { fill: var(--orange); stroke: var(--navy); stroke-width: 2; }
 
 /* 3 · teams: Avoca fans out to every role */
 .vx-hub { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; width: min(300px, 86%); height: 172px; }
@@ -49,12 +53,15 @@
 /* play once in view */
 .vx-js .vl-col .vx-q, .vx-js .vl-col .vx-a, .vx-js .vl-col .vx-stars i, .vx-js .vl-col .vx-roles li, .vx-js .vl-col .vx-roles em { opacity: 0; }
 .vx-js .vl-col .vx-b { transform: scaleY(0); }
-.vx-js .vl-col .vx-lines path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.vx-js .vl-col .vx-lines path, .vx-js .vl-col .vx-ltv { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.vx-js .vl-col .vx-dot { opacity: 0; }
 .vx-js .vl-col.in .vx-q { opacity: 1; transition: opacity .5s ease .1s; }
 .vx-js .vl-col.in .vx-a { opacity: 1; transition: opacity .5s ease .8s; }
 .vx-js .vl-col.in .vx-stars i { opacity: 1; transition: opacity .35s ease calc(1.4s + var(--i) * .12s); }
 .vx-js .vl-col.in .vx-b { transform: none; transition: transform .7s cubic-bezier(.2, .7, .2, 1) calc(.1s + var(--i) * .09s); }
 .vx-js .vl-col.in .vx-lines path { stroke-dashoffset: 0; transition: stroke-dashoffset .6s ease calc(.2s + var(--i) * .15s); }
+.vx-js .vl-col.in .vx-ltv { stroke-dashoffset: 0; transition: stroke-dashoffset .9s ease .9s; }
+.vx-js .vl-col.in .vx-dot { opacity: 1; transition: opacity .3s ease 1.7s; }
 .vx-js .vl-col.in .vx-roles li { opacity: 1; transition: opacity .45s ease calc(.6s + var(--i) * .15s); }
 .vx-js .vl-col.in .vx-roles em { opacity: 1; transition: opacity .35s ease calc(1.1s + var(--i) * .15s); }
 
@@ -63,7 +70,7 @@
   .vl-cols { gap: 12px; }
   .vl-col { padding: 12px 12px 28px; }
   .vl-viz { height: 196px; margin-bottom: 24px; }
-  .vl-col h3 { margin: 0 10px 8px; font-size: 20px; }
+  .vl-col h3 { margin: 0 10px; font-size: 20px; }
   .vl-col > p { margin: 0 10px; font-size: 15px; }
   .vx-chat p { font-size: 13px; padding: 9px 12px; }
   .vx-chat .vx-a { gap: 6px; }
@@ -78,18 +85,4 @@
   .vl h2 { margin-bottom: 32px; font-size: 30px; }
   .vl-viz { height: 200px; }
   .vx-chat p { font-size: 14px; }
-}
-
-/* icon bullets under each title (Carey, Dec 11: "bullets with some kind of visuals"), in place of the one-line sub */
-.vl-pts { list-style: none; margin: 4px 16px 0; padding: 0; display: grid; gap: 12px; }
-.vl-pts li { display: flex; align-items: center; gap: 12px; font-size: 16px; line-height: 1.35; color: color-mix(in srgb, var(--cream) 86%, transparent); }
-.vl-pts svg { flex: none; width: 32px; height: 32px; padding: 7px; box-sizing: border-box; color: var(--ombre-1); background: rgba(0, 114, 206, .2); border: 1px solid rgba(127, 188, 240, .22); }
-.vx-js .vl-col .vl-pts li { opacity: 0; }
-.vx-js .vl-col.in .vl-pts li { opacity: 1; transition: opacity .45s ease calc(.3s + var(--n, 0) * .12s); }
-.vx-js .vl-col.in .vl-pts li:nth-child(2) { --n: 1; }
-.vx-js .vl-col.in .vl-pts li:nth-child(3) { --n: 2; }
-@media (max-width: 1180px) {
-  .vl-pts { margin: 2px 10px 0; gap: 10px; }
-  .vl-pts li { font-size: 15px; gap: 10px; }
-  .vl-pts svg { width: 30px; height: 30px; padding: 6px; }
 }
