@@ -22,3 +22,6 @@ data/partners
 
 # photos used by pages and animations (portraits, demo people, hero stills)
 !assets/**/*.jpg
+
+# internal notes, not for the public site
+DESIGN-PASS.md

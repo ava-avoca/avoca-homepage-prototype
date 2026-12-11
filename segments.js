@@ -110,6 +110,28 @@
     new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis && cur < 0) sync(); }).observe(anim);
     sync();
   }
+  // ---- (Dec 11) abstract bars scene (.sgx): one chart through every step; data-st follows the open product, .in once on screen
+  const sgx = document.querySelector(".sg-feat3 .sgx");
+  if (sgx) {
+    const items = [...document.querySelectorAll(".sg-feat3 .ft-item:not([hidden])")];
+    // (Dec 11) Standardize: each brand's marker grows into a blue box and a check draws in it (Lordicon check, assets/lottie/check.json)
+    let cks = [], ckT = [];
+    const checks = (on) => {
+      ckT.forEach(clearTimeout); ckT = [];
+      cks.forEach((a, i) => { a.stop(); a.goToAndStop(on && reduce ? a.totalFrames - 1 : 0, true); if (on && !reduce) ckT.push(setTimeout(() => a.playSegments([0, a.totalFrames - 1], true), 1000 + i * 90)); });
+    };
+    const ckInit = () => fetch("assets/lottie/check.json").then((r) => r.json()).then((d) => {
+      cks = [...sgx.querySelectorAll(".sgx-ck")].map((el) => lottie.loadAnimation({ container: el, renderer: "svg", loop: false, autoplay: false, animationData: JSON.parse(JSON.stringify(d)) }));
+      if (sgx.dataset.st === "3") checks(true);
+    }).catch(() => {});
+    const ckWait = (n = 0) => window.lottie ? ckInit() : n < 40 && setTimeout(() => ckWait(n + 1), 250);
+    ckWait();
+    const sync = () => { const st = String(Math.max(0, items.findIndex((x) => x.classList.contains("on")))); if (st !== sgx.dataset.st) { sgx.dataset.st = st; checks(st === "3"); } };
+    items.forEach((x) => new MutationObserver(sync).observe(x, { attributes: true, attributeFilter: ["class"] }));
+    sync();
+    if (reduce) sgx.classList.add("in");
+    else new IntersectionObserver(([e], o) => { if (e.isIntersecting) { sgx.classList.add("in"); o.disconnect(); } }, { threshold: .3 }).observe(sgx);
+  }
   // ---- "One view" plane: rows rise in and the bars fill once, when the section first scrolls into view
   const sv = document.querySelector(".sg-view");
   // the film plays once when the section comes into view and holds on its last frame (no loop); reduced motion shows the last frame
@@ -157,7 +179,7 @@
       return { ph: seed(i) * 6.28, ph2: seed(i + 9) * 6.28, sp: (small ? .45 : .3) + seed(i + 3) * (small ? .5 : .3), r: small ? 14 + seed(i + 5) * 22 : 8 + seed(i + 5) * 10 };
     });
     let p = 0, on = true, lift = 0;
-    const LIFT = flow.previousElementSibling && flow.previousElementSibling.matches(".sg-pj") && !reduce ? 240 : 0;
+    const AFTER_PJ = !!(flow.previousElementSibling && flow.previousElementSibling.matches(".sg-pj")), LIFT = 0;
     const place = (t) => {
       const m = !wide.matches, h = flow.offsetHeight;
       dots.forEach((el, i) => {
@@ -170,7 +192,11 @@
         // the wander moves the dot but doesn't decide which side of the line it's on, so labels don't flicker at the crossing
         const wx = reduce ? 0 : Math.sin(t * f.sp + f.ph) * f.r + Math.sin(t * f.sp * 2.3 + f.ph2) * f.r * .25;
         const wy = reduce ? 0 : Math.cos(t * f.sp * .8 + f.ph2) * f.r * .7 + Math.sin(t * f.sp * 1.7 + f.ph) * f.r * .2;
-        const y = a + (z - a) * p + ((oy - lift) / h) * 100;
+        // (Dec 11) after the PE stage the drift runs a bit ahead so the labels cross the line while the section is in view;
+        // the entry lift never pushes a label above the section's top edge (it would clip)
+        const pp = AFTER_PJ ? Math.min(1, p * 1.3) : p;
+        let y = a + (z - a) * pp + ((oy - lift) / h) * 100;
+        if (LIFT) y = Math.max(y, Math.min(a + (z - a) * pp, (14 / h) * 100));
         el.style.left = x + "%"; el.style.top = a + "%";
         el.style.transform = `translate3d(${(ox + wx).toFixed(1)}px, ${(((y - a) / 100) * h + wy).toFixed(1)}px, 0)`;
         // which side of the line a dot is on follows where its label's middle is drawn (wander included), with a few px of hysteresis so a dot
@@ -185,7 +211,7 @@
       p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
       // (Dec 11) after the pinned PE problems stage, the field rides up as it enters (parallax), so the run from the frame
       // into the first labels reads tight; the lift eases out by the time the section's top reaches the nav
-      if (LIFT) { const q = Math.min(1, Math.max(0, (innerHeight - r.top) / innerHeight)); lift = 110 + LIFT * (1 - q); }
+      if (LIFT) { const q = Math.min(1, Math.max(0, (innerHeight - r.top) / innerHeight)); lift = LIFT * (1 - q); }
       place(now / 1000);
       if (on && !reduce) requestAnimationFrame(loop);
     };
@@ -252,7 +278,7 @@
     s.classList.remove("pj-flat");
     const top = parseFloat(getComputedStyle(pin).top) || 0, run = s.offsetHeight - pin.offsetHeight;
     const g = (top - s.getBoundingClientRect().top) / run;
-    if (g > .3) setSol(true); else if (g < .2) setSol(false);
+    if (g > .5) setSol(true); else if (g < .4) setSol(false); // (Dec 11) later switch on a shorter run: the problem state still holds, and the floating problems follow the products straight away
   };
   addEventListener("scroll", update, { passive: true }); addEventListener("resize", update); mq.addEventListener("change", update); update();
 })();

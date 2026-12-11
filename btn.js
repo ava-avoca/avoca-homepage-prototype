@@ -109,10 +109,9 @@
       e.preventDefault();
       let from = null; try { from = sessionStorage.getItem("ttFrom"); sessionStorage.setItem("ttOut", "1"); } catch {}
       const home = a.matches(".vox-close, .vox-logo"); // closing goes back to where you were
-      cover("top").then(() => {
-        if (home && from && document.referrer === from && history.length > 1) history.back();
-        else location.href = home && from ? from : u.href;
-      });
+      // (Dec 11) one wipe only: leave straight away; the page you land on starts under the blue and wipes it off downward
+      if (home && from && document.referrer === from && history.length > 1) history.back();
+      else location.href = home && from ? from : u.href;
     }
   }, true);
   // coming back from talk.html through the browser cache: the blue we left on screen slides off the bottom

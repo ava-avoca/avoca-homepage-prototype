@@ -79,7 +79,7 @@
   const CARD_LOGO = { "Brody Pennell": "assets/customers/brody-white.svg", "GBI Pools": "assets/customers/gbi-logo.png?v=4", "Shipley Energy": "assets/customers/shipley-white.png?v=1" };
   const blCard = (c) => { const ind = industriesOf(c)[0], co = COMPANY[c.name];
     const logo = CARD_LOGO[c.name] || (c.logo ? img(c.logo, 400) : "");
-    return `<a class="bl-card ch-card2" href="${url(c)}"><span class="bl-card-img"><img loading="lazy" src="${img(c.thumb, 720)}" alt="">${logo ? `<span class="ch-card2-lg"><img loading="lazy" src="${logo}" alt=""></span>` : ""}<span class="ch-card2-go" aria-hidden="true">Read more<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span>
+    return `<a class="bl-card ch-card2" href="${url(c)}"><span class="bl-card-img${c.thumb ? "" : " cr-skel"}">${c.thumb ? `<img loading="lazy" src="${img(c.thumb, 720)}" alt="">` : ""}${logo ? `<span class="ch-card2-lg"><img loading="lazy" src="${logo}" alt=""></span>` : ""}<span class="ch-card2-go" aria-hidden="true">Read more<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span>
     <span class="bl-card-txt"><b title="${esc(c.title || c.name)}">${esc(CARD_T[c.slug] || c.headline || c.title || c.name)}</b><span class="bl-meta ch-card2-tags"><span class="ch-card2-tag">${ind ? indIco(ind) : ""}<span>${esc(ind || "Home services")}</span></span>${co ? `<span class="ch-card2-tag">${I_BLD}<span>${esc(co[0])}</span></span><span class="ch-card2-tag">${I_PIN}<span>${esc(co[2])}</span></span>` : ""}</span></span></a>`; };
   const home = document.getElementById("cmsHome");
   if (home) {
@@ -264,7 +264,7 @@
     document.head.appendChild(ld);
     document.getElementById("csMedia").innerHTML = c.youtubeId
       ? `<div class="cs-video" data-yt="${esc(c.youtubeId)}"><img src="${img(c.hero, 1600)}" alt=""><button type="button" class="ch-play" aria-label="Play the ${esc(c.name)} story"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg></button></div>`
-      : `<img src="${img(c.hero, 1600)}" alt="">`;
+      : c.hero ? `<img src="${img(c.hero, 1600)}" alt="">` : `<div class="cs-ph cr-skel" aria-hidden="true"></div>`; // no photo in Sanity yet: skeleton, never a stand-in
     const v = story.querySelector(".cs-video");
     if (v) v.addEventListener("click", () => {
       v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${esc(c.name)} customer story" allow="autoplay; encrypted-media; fullscreen" allowfullscreen frameborder="0"></iframe>`;

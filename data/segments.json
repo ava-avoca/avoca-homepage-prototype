@@ -342,6 +342,7 @@
           }
         ]
       },
+      "products_anim": "bars",
       "products": [
         {
           "title": "Benchmark",

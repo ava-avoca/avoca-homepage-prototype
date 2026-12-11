@@ -70,7 +70,7 @@ top = f'''<body class="cms">
 tail = f'''
 {cta}
 {footer}
-  <script src="btn.js?v=15"></script>
+  <script src="btn.js?v=16"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="data/customers.js?v={{V}}"></script>
@@ -90,7 +90,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "449"  # bumped Dec 11 (carey-edits merged with v3 at 5f7a244)
+V = "451"  # bumped Dec 11 (Carey merge pulled into v3 + team-1 work)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -280,7 +280,7 @@ talk = thead.replace("{TITLE}", "Talk to Avoca's AI CSR | Avoca") + "\n" + f"""<
     <section class="vox-form" id="voxForm" aria-label="Your details" hidden></section>
     <section class="vox-call" id="voxCall" aria-label="The call" hidden></section>
   </main>
-  <script src="btn.js?v=15"></script>
+  <script src="btn.js?v=16"></script>
   <script src="data/talk.js?v={{V}}"></script>
   <script src="talk.js?v={{V}}"></script>
   <script src="cta-form.js?v={{V}}"></script>
@@ -297,7 +297,7 @@ print("built talk.html")
 phead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V}" />\n</head>')
 ptail = f"""
 {footer}
-  <script src="btn.js?v=15"></script>
+  <script src="btn.js?v=16"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -424,7 +424,9 @@ podcast = phead.replace("{TITLE}", "Trade Secrets: From the Ground Up | Avoca Po
     </div>
   </main>
 """ + ptail
-podcast = podcast.replace("</head>", _more_css + "</head>", 1).replace("  </main>\n", "  </main>\n" + _pod_more, 1).replace('  <script src="podcast.js?v={V}"></script>', '  <script src="podcast.js?v={V}"></script>\n' + _more_js.rstrip("\n"), 1)
+# (Dec 11) nothing under the fold on the podcast page: the story band, episodes band and footer are gone (Esteban)
+podcast = podcast.replace(footer, "", 1)
+podcast = podcast.replace("</head>", _more_css + "</head>", 1).replace('  <script src="podcast.js?v={V}"></script>', '  <script src="podcast.js?v={V}"></script>\n' + _more_js.rstrip("\n"), 1)
 open("podcast.html", "w").write(podcast.replace("{V}", V).replace("{{V}}", V))
 print("built podcast.html")
 
@@ -433,7 +435,7 @@ print("built podcast.html")
 ehead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V}" />\n  <link rel="stylesheet" href="events.css?v={V}" />\n</head>')
 etail = f"""
 {footer}
-  <script src="btn.js?v=15"></script>
+  <script src="btn.js?v=16"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="data/events.js?v={{V}}"></script>
@@ -524,7 +526,7 @@ demo = dhead.replace("{TITLE}", "Book a Demo | Avoca") + "\n" + f"""<body class=
     <a class="dm-foot-logo" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon.svg" width="22" height="22" alt=""><img src="assets/logo-wordmark.svg" width="60" height="12" alt=""></a>
 {ticker}
   </footer>
-  <script src="btn.js?v=15"></script>
+  <script src="btn.js?v=16"></script>
   <script src="data/customers.js?v={{V}}"></script>
   <script src="demo.js?v={{V}}"></script>
   <script src="cta-form.js?v={{V}}"></script>
@@ -807,7 +809,7 @@ chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.go
 ctail = f"""
 {cta}
 {footer}
-  <script src="btn.js?v=15"></script>
+  <script src="btn.js?v=16"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="cta-form.js?v=5"></script>
   <script src="sky.js?v=1"></script>
@@ -1338,7 +1340,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
     </section>
   </main>
 {{footer}}
-  <script src="btn.js?v=15"></script>
+  <script src="btn.js?v=16"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -1497,8 +1499,14 @@ def _sgfeat(P):
     # a product without one keeps the skeleton
     sc = [_SG_ANIM[x["stage"]] for x in PR if x["stage"] in _SG_ANIM]
     if _SG_ANIM_ON and len(sc) == len(PR): skel = '<div class="sg-anim">' + "".join(sc) + '</div>'
+    # (Dec 11) "bars": one abstract chart that carries through every step (segments.js sets data-st to the open step):
+    # brands as bars under a benchmark line -> the biggest gaps light up -> the first one fills -> every brand rises to the line
+    if P.get("products_anim") == "bars":
+        H = [62, 88, 40, 76, 55, 82]; C = ["#d6e8fb", "#a9d0f5", "#7fbcf0", "#5b9bea", "#2f86e0", "#0072ce"]
+        bars = "".join(f'<li class="{"is-hot" if k in (2, 4) else ""}{" is-first" if k == 2 else ""}" style="--h:{h};--i:{k};--c:{C[k]}"><span class="sgx-gap"></span><span class="sgx-bar"></span><b class="sgx-pin"><span class="sgx-ck"></span></b></li>' for k, h in enumerate(H))
+        skel = f'<div class="sgx" data-st="0" role="img" aria-label="Every brand measured against one benchmark, the biggest gaps fixed first, then every brand brought up to it"><div class="sgx-chart"><i class="sgx-line"></i><ul class="sgx-bars">{bars}</ul><i class="sgx-base"></i></div></div>'
     # for now: a blank square in the panel (set _SG_ANIM_ON to bring the product scenes back)
-    if not _SG_ANIM_ON: skel = '<div class="sg-blank" role="img" aria-label="Product animation coming soon"><span class="sg-blank-sq"><i></i><i></i><i></i><i></i></span><span class="sg-blank-t">Coming soon</span></div>'
+    elif not _SG_ANIM_ON: skel = '<div class="sg-blank" role="img" aria-label="Product animation coming soon"><span class="sg-blank-sq"><i></i><i></i><i></i><i></i></span><span class="sg-blank-t">Coming soon</span></div>'
     # a page's own product list keeps its own titles: no homepage stage labels, product tags or Alejandro's journey (data-journey)
     feat = re.sub(r'<span class="ft-prod">.*?</span>', "", re.sub(r'\s*<li class="ft-phase">.*?</li>', "", _SG_FEAT)).replace('<ol class="ft-list" data-journey>', '<ol class="ft-list">')
     return (re.sub(r'<li class="ft-item".*?</li>', item, feat, flags=re.S).replace('<section class="feat bp"', '<section class="feat bp sg-feat3"', 1)
@@ -1745,7 +1753,7 @@ for P in _sg:
             pil_html = f'''    <section class="sg-pillars sg-pbento sg-pj bp" data-frame="on" aria-labelledby="sgPil">
       <div class="sg-pj-pin">
         <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i></div>
-        <div class="sg-pb-head"><div class="pj-stack"><h2 class="pj-t pj-prob" id="sgPil">{_e(P["pillars"]["title"]).replace(chr(10), "<br>")}</h2><h2 class="pj-t pj-sol">{_e(SOL["title"]).replace(chr(10), "<br>")}</h2></div><div class="pj-row"><div class="pj-stack"><p class="pj-t pj-prob">{_e(PS)}</p><p class="pj-t pj-sol">{_e(SOL["sub"])}</p></div><div class="pj-rail" aria-hidden="true"><span class="pj-rl-a">Problem</span><span class="pj-rl-b">Solution</span><i></i></div></div></div>
+        <div class="sg-pb-head"><div class="pj-row"><div class="pj-stack"><div class="pj-t pj-prob pj-hd"><h2 id="sgPil">{_e(P["pillars"]["title"]).replace(chr(10), "<br>")}</h2><p>{_e(PS)}</p></div><div class="pj-t pj-sol pj-hd"><h2>{_e(SOL["title"]).replace(chr(10), "<br>")}</h2><p>{_e(SOL["sub"])}</p></div></div><div class="pj-rail" aria-hidden="true"><span class="pj-rl-a">Problem</span><span class="pj-rl-b">Solution</span><i></i></div></div></div>
         <ul class="sg-pb-grid" role="list">{boxes}</ul>
       </div>
     </section>
@@ -1919,7 +1927,7 @@ for P in _sg:
 """ if P.get("trust") else ""}  </main>
 {close}
 {footer}
-  <script src="btn.js?v=15"></script>
+  <script src="btn.js?v=16"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -2219,7 +2227,7 @@ outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" 
   </main>
 {_ob_close}
 {footer}
-  <script src="btn.js?v=15"></script>
+  <script src="btn.js?v=16"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -2809,7 +2817,7 @@ def _pr_page(P):
 ''' if stories else ""}{faq}  </main>
 {close}
 {_pr_links(footer)}
-  <script src="btn.js?v=15"></script>
+  <script src="btn.js?v=16"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -2925,7 +2933,7 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
     <div class="pt-modal-bar"><h2 id="ptModalTitle">Partner application</h2><button type="button" class="pt-modal-x" aria-label="Close" data-close><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
     <iframe title="Partner application form" loading="lazy"></iframe>
   </dialog>
-  <script src="btn.js?v=15"></script>
+  <script src="btn.js?v=16"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -3011,7 +3019,7 @@ refer = rfhead.replace("{TITLE}", f'{_e(_rf["seo_title"])} | Avoca') + "\n" + to
     </section>
   </main>
 {footer}
-  <script src="btn.js?v=15"></script>
+  <script src="btn.js?v=16"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
@@ -3207,7 +3215,7 @@ presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class=
     </section>
   </main>
 {footer}
-  <script src="btn.js?v=15"></script>
+  <script src="btn.js?v=16"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="press-kit.js?v={{V}}"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>

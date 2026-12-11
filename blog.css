@@ -331,3 +331,8 @@ main .bl-head h1 { font-size: clamp(36px, 3.2vw, 52px); }
 .blog-home .bl-topics[data-fade~="r"] { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
 .blog-home .bl-topics[data-fade~="l"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px); mask-image: linear-gradient(90deg, transparent, #000 56px); }
 .blog-home .bl-topics[data-fade~="l"][data-fade~="r"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
+/* (Dec 11) author cards at the top of the post (above the fold), side by side when there's room */
+.bp-authors.bp-authors-top { margin: 4px 0 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.bp-authors-top .bp-eb { grid-column: 1 / -1; margin: 0 0 2px; }
+.bp-authors-top .bp-author { margin: 0; padding: 16px 18px; gap: 14px; grid-template-columns: 48px 1fr auto; }
+.bp-authors-top .bp-author img, .bp-authors-top .bp-ph { width: 48px; height: 48px; }

@@ -1422,3 +1422,87 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
 /* (Dec 11) backer hover: firm logo centred in every tile, company name underlined */
 .pf-grid > li:nth-child(n) .pf-hov { align-items: center; padding: 30px 18px; }
 .pf-hov-e u { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; color: var(--cream); }
+/* (Dec 11) PE header: title and description share one block (per state), tighter together, more room above the cards */
+.sg-pj .pj-hd { display: block; }
+.sg-pj .pj-hd h2 { padding-bottom: 0; }
+.sg-pj .sg-pb-head .pj-hd p { margin-top: 16px; color: #5b6478; }
+.sg-pj .sg-pb-head { margin-bottom: clamp(40px, 5svh, 64px); }
+@media (min-width: 1024px) and (max-height: 1000px) { .sg-pj .sg-pb-head { margin-bottom: 36px; } .sg-pj .sg-pb-head .pj-hd p { margin-top: 12px; } }
+.sg-pj.pj-flat .pj-hd.pj-sol { margin-top: 32px; }
+/* (Dec 11) after the PE stage the problem field starts tucked under the product blocks (the pin sits above it), so the
+   navy band arrives sooner; the labels drift out from behind the cards as the page scrolls */
+@media (min-width: 1024px) {
+  .sg-pj + .sg-flow { margin-top: -240px; z-index: 0; }
+  .sg-pj .sg-pj-pin { z-index: 2; }
+}
+@media (min-width: 1024px) {
+  /* the strips stay opaque (fading from the page ground to parchment) so labels tucked underneath never show through */
+  .sg-pj:not(.pj-flat) .pj-foot { opacity: 1; background: color-mix(in srgb, var(--cream-2) calc(var(--b, 1) * 100%), var(--cream)); }
+  .sg-pj:not(.pj-flat) .pj-foot > * { opacity: var(--b, 1); }
+}
+/* (Dec 11) PE cards: drawing panel and text panel both on elevated parchment */
+@media (min-width: 1024px) { .sg-pj .sg-pb-grid:has(> li:nth-child(3):last-child) > .sg-pb::before { background: var(--cream-2); } }
+.sg-pj .sg-pb, .sg-pj .sg-pb-art { background-color: var(--cream-2); }
+/* (Dec 11) PE cards: one 12px gap everywhere (between columns and between card and product strip) */
+@media (min-width: 1024px) {
+  .sg-pj .sg-pb-grid:has(> li:nth-child(3):last-child) > .sg-pb > .pj-foot { margin-top: 12px; }
+}
+/* (Dec 11) the drawing panel sits on the base parchment inside the elevated card */
+.sg-pj .sg-pb-art { background-color: var(--cream); }
+/* (Dec 11) tighter: one 6px gap between columns and between card and strip (matches the drawing panel's inset) */
+.sg-pj .sg-pb-grid { column-gap: 6px; }
+@media (min-width: 1024px) { .sg-pj .sg-pb-grid:has(> li:nth-child(3):last-child) > .sg-pb > .pj-foot { margin-top: 6px; } }
+/* (Dec 11) PE stage: a shorter hold after Solution, so the floating problems come up as the products land (no dead scroll) */
+@media (min-width: 1024px) { .sg-pj.bp:not(.pj-flat) { height: 170svh; } }
+
+/* ---------- (Dec 11) PE steps: one abstract chart through all four steps ----------
+   0 Benchmark: brands rise as bars, the benchmark line draws across, every shortfall shows as a dashed gap
+   1 Prioritize: the two biggest gaps light up (flag above), the rest step back
+   2 Deploy: the first one fills to the line in Avoca blue
+   3 Standardize: every brand rises to the line, the line goes solid */
+.sgx { position: absolute; inset: 0; display: grid; place-items: center; }
+.sgx-chart { position: relative; width: 62%; height: 54%; }
+.sgx-bars { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 5%; margin: 0; padding: 0; list-style: none; }
+.sgx-bars li { position: relative; flex: 1; height: 78%; }
+.sgx-bar { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--h) * 1%); background: rgba(255, 255, 255, .2); transform: scaleY(0); transform-origin: bottom;
+  transition: transform .8s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * .07s), height .9s cubic-bezier(.65, 0, .35, 1), background-color .5s, opacity .5s; }
+.sgx-gap { position: absolute; left: 0; right: 0; top: 0; bottom: calc(var(--h) * 1%); border: 1px dashed rgba(255, 255, 255, .4); border-bottom: 0; opacity: 0;
+  transition: opacity .4s, background-color .4s, border-color .4s, bottom .9s cubic-bezier(.65, 0, .35, 1); }
+.sgx-pin { position: absolute; left: 50%; top: -18%; width: 10px; height: 10px; margin-left: -5px; background: #7fbcf0; opacity: 0; translate: 0 -8px; transition: opacity .35s, translate .5s cubic-bezier(.2, .7, .2, 1); }
+.sgx-line { position: absolute; left: -5%; right: -5%; top: 22%; border-top: 1.5px dashed rgba(255, 255, 255, .6); transform: scaleX(0); transform-origin: left; transition: transform .9s cubic-bezier(.65, 0, .35, 1) .55s, border-color .5s; }
+.sgx-base { position: absolute; left: -5%; right: -5%; bottom: 0; height: 1.5px; background: rgba(255, 255, 255, .3); }
+.sgx.in .sgx-bar { transform: scaleY(1); }
+.sgx.in .sgx-line { transform: scaleX(1); }
+/* 0: every shortfall */
+.sgx.in[data-st="0"] .sgx-gap { opacity: 1; transition-delay: calc(1.3s + var(--i) * .06s); }
+/* 1: the biggest gaps */
+.sgx[data-st="1"] li:not(.is-hot) .sgx-bar { opacity: .35; }
+.sgx[data-st="1"] li.is-hot .sgx-gap { opacity: 1; background: rgba(127, 188, 240, .18); border-color: #7fbcf0; }
+.sgx[data-st="1"] li.is-hot .sgx-pin { opacity: 1; translate: 0 0; }
+.sgx[data-st="1"] li.is-hot:not(.is-first) .sgx-pin { opacity: .45; }
+/* 2: the first one fills */
+.sgx[data-st="2"] li:not(.is-first) .sgx-bar { opacity: .35; }
+.sgx[data-st="2"] li.is-hot:not(.is-first) .sgx-gap { opacity: .6; }
+.sgx[data-st="2"] li.is-first .sgx-bar { height: 100%; background: #0072ce; }
+.sgx[data-st="2"] li.is-first .sgx-gap { bottom: 100%; }
+.sgx[data-st="2"] li.is-first .sgx-pin { opacity: 1; translate: 0 0; background: #fff; }
+/* 3: every brand at the line */
+.sgx[data-st="3"] .sgx-bar { height: 100%; background: var(--c); transition-delay: calc(var(--i) * .09s); }
+.sgx[data-st="3"] .sgx-gap { bottom: 100%; }
+.sgx[data-st="3"] .sgx-line { border-top-style: solid; border-color: #7fbcf0; }
+.sgx[data-st="3"] .sgx-pin { opacity: 1; translate: 0 0; width: 6px; height: 6px; margin-left: -3px; background: var(--blue); transition-delay: calc(.5s + var(--i) * .09s); }
+@media (prefers-reduced-motion: reduce) { .sgx * { transition: none !important; } }
+.sg-page .sg-feat3 .ft-panel:has(.sgx) { min-height: 0; aspect-ratio: 1 / 1; align-self: center; }
+.sgx { background: color-mix(in srgb, #fff 5%, var(--navy)); border: 1px solid color-mix(in srgb, #fff 16%, transparent); }
+/* (Dec 11) Standardize: the markers grow into brand-blue boxes with a white check drawn in each */
+.sgx-pin { transition: opacity .35s, translate .5s cubic-bezier(.2, .7, .2, 1), width .4s cubic-bezier(.2, .7, .2, 1), height .4s cubic-bezier(.2, .7, .2, 1), margin .4s cubic-bezier(.2, .7, .2, 1), top .4s cubic-bezier(.2, .7, .2, 1), background-color .3s; }
+.sgx-ck { position: absolute; inset: 3px; color: #fff; opacity: 0; transition: opacity .2s; }
+.sgx-ck svg { display: block; width: 100% !important; height: 100% !important; }
+.sgx-ck path { fill: currentColor; }
+.sgx[data-st="3"] .sgx-pin { width: 26px; height: 26px; margin-left: -13px; top: calc(-18% - 8px); background: var(--blue); }
+.sgx[data-st="3"] .sgx-ck { opacity: 1; transition-delay: calc(.9s + var(--i) * .09s); }
+.sgx-ck { inset: 4px; scale: 1; } .sgx-ck svg { overflow: hidden; } .sgx-pin { overflow: hidden; } /* check stays inside its box */
+/* (Dec 11) the problem tags fade in as they come out from under the product blocks (soft top edge, no hard cut) */
+@media (min-width: 1024px) {
+  .sg-pj + .sg-flow .sg-flow-dots { -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 200px, #000 340px); mask-image: linear-gradient(to bottom, transparent 0, transparent 200px, #000 340px); }
+}

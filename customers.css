@@ -1008,3 +1008,8 @@ html .blog-post .cs-body .bp-quote, html .blog-post .bp-author { background: var
 /* (Dec 11) stat band: the ROI number in SemiBold; with no quote, the divider runs the band's full height */
 html .cms-story .cs-band .cs-band-n b { font-weight: 600; }
 html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 0; width: 1.5px; background: var(--cs-edge); }
+/* (Dec 11) big result figures never wrap ("100,000+" stays one line); they shrink with the tile instead */
+.cs-stats .cs-sv { container-type: inline-size; min-width: 0; width: 100%; justify-self: stretch; }
+.cs-stats .cs-sv b { white-space: nowrap; }
+.cs-stats .cs-delta .cs-sv b { font-size: min(clamp(64px, 6.4vw, 96px), 18cqi); }
+.cs-ph { width: 100%; aspect-ratio: 16 / 9; }

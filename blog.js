@@ -165,7 +165,8 @@
   const dek = document.getElementById("bpDek"); if (p.excerpt) dek.textContent = p.excerpt; else dek.remove();
   const byline = p.authors.length ? p.authors.map((a) => esc(a.name)).join(", ") : "Avoca team";
   // "Written by" at the top of the post, under the title and dek
-  document.querySelector(".bp-actions")?.insertAdjacentHTML("beforebegin", `<p class="bp-by">Written by <b>${byline}</b></p>`);
+  // (Dec 11) with named authors, their cards (below) move up here instead of this single line
+  if (!p.authors.length) document.querySelector(".bp-actions")?.insertAdjacentHTML("beforebegin", `<p class="bp-by">Written by <b>${byline}</b></p>`);
   // the facts live in the sidebar as icon lists (same as the customer story's Company / Avoca products groups)
   const I_PER = ico("M8 8a2.8 2.8 0 1 0 0-5.6A2.8 2.8 0 0 0 8 8zM2.6 14c.5-2.6 2.7-4.3 5.4-4.3s4.9 1.7 5.4 4.3");
   const I_CAL = ico("M2.5 3.5h11v10h-11zM2.5 6.5h11M5.5 2v3M10.5 2v3"), I_CLK = ico("M8 14.2A6.2 6.2 0 1 1 8 1.8a6.2 6.2 0 0 1 0 12.4zM8 4.6V8l2.4 1.6");
@@ -198,6 +199,9 @@
         <div class="bp-au-txt"><b>${esc(a.name)}</b><span>${esc(a.role)}</span>${a.linkedin ? `<a class="bp-li" href="${esc(a.linkedin)}" target="_blank" rel="noopener" aria-label="${esc(a.name)} on LinkedIn">${LI}</a>` : ""}</div>
         ${a.slug ? `<a class="btn" data-variant="shift" data-tone="blue" data-size="sm" href="blog.html?author=${encodeURIComponent(a.slug)}">More from ${esc(a.name.split(" ")[0])}</a>` : ""}
       </div>`).join("");
+    // (Dec 11) the author cards sit at the top of the post, above the fold, under the title and dek
+    const acts = document.querySelector(".bp-actions");
+    if (acts) { au.classList.add("bp-authors-top"); acts.before(au); }
   } else au.remove();
 
   // side rail: contents ruler + subscribe
