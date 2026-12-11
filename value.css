@@ -1,4 +1,4 @@
-/* Homepage "What Avoca does for you" (#value): one block, 3 columns, right under the logo bar (Carey, Dec 11).
+/* Homepage "Helping operators grow incredible businesses" (#value): one block, 3 columns, under Win The Customer (#features) (Carey, Dec 11).
    Linked after <body data-calm> in index.html, so only the homepage and the industry pages load it. */
 .vl { background: var(--cream); color: var(--navy); padding: 104px 0 112px; }
 .vl-in { width: min(1180px, calc(100% - 96px)); margin: 0 auto; }
