@@ -1116,3 +1116,16 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
 @keyframes cc-rise { from { opacity: 0; transform: translateY(8px); } }
 .cc-copy h2 { text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) { .cc-dot, .cc-lab b, .cc-ok, .cc-rings .g1 { transition: none; } .cc-v.is-swap { animation: none; } }
+/* simpler ring (Carey, Dec 11): one thin track with the lifetime value gauge running along it, no outcome chips, round dots */
+.cc-rings .g0 { stroke: color-mix(in srgb, var(--ink) 12%, transparent); stroke-width: 1.4; }
+.cc-rings .g1 { stroke: var(--blue); stroke-width: 1.4; }
+.cc-dot { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--ink) 30%, #fff); }
+.cc-dot.is-past { background: var(--blue); border-color: var(--blue); }
+.cc-dot.is-on { background: #fff; border-color: var(--blue); box-shadow: 0 0 0 5px color-mix(in srgb, var(--blue) 18%, transparent); }
+.cc-me { gap: 14px; }
+.cc-me img { box-shadow: none; }
+.cc-ltv { margin-top: 0; }
+@media (max-width: 767px) {
+  .cc-stage { padding-bottom: 64px; }
+  .cc-now { min-height: 0; }
+}

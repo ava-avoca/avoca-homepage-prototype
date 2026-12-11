@@ -1225,53 +1225,42 @@
         ]
       },
       "circle": {
-        "title": "You put your customer at the center, so why shouldn't we?",
-        "sub": "Every touch adds to their lifetime value.",
-        "who": "Your customer",
+        "title": "You put your customer at the center.",
+        "sub": "So why shouldn’t we? Every touch adds to their lifetime value.",
+        "who": "",
         "stops": [
           {
             "t": "They search",
             "p": "Attract",
-            "ok": "Found you on Google",
             "v": 0
           },
           {
             "t": "They reach out",
             "p": "Speed to Lead",
-            "ok": "Texted back in 30s",
             "v": 129
           },
           {
             "t": "They call",
             "p": "AI CSR",
-            "ok": "Answered on the first ring",
             "v": 769
           },
           {
             "t": "They book online",
             "p": "Simple Scheduler",
-            "ok": "Booked for Tue, 9–11",
             "v": 918
           },
           {
             "t": "You do the job",
             "p": "Avo in the Field",
-            "ok": "On the way, ETA 8:15",
             "v": 1117
           },
           {
             "t": "They're due again",
             "p": "Outbound",
-            "ok": "New AC booked",
             "v": 11917
           }
         ],
         "points": [
-          {
-            "icon": "view",
-            "title": "No touchpoint left uncovered",
-            "text": "From the first search to the next visit."
-          },
           {
             "icon": "score",
             "title": "One seamless experience",
@@ -1281,11 +1270,6 @@
             "icon": "sync",
             "title": "Every step knows their history",
             "text": "No one asks them the same thing twice."
-          },
-          {
-            "icon": "team",
-            "title": "One login for your whole team",
-            "text": "Every role and every location in one place."
           },
           {
             "icon": "revenue",
