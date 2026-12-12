@@ -1,6 +1,6 @@
 {
   "seo_title": "Outbound Messaging",
-  "meta": "Texts, AI calls, emails and postcards that book unsold estimates, tune-ups and renewals.",
+  "meta": "Texts, AI calls and postcards that book unsold estimates, tune-ups and renewals.",
   "hero": {
     "eyebrow": "Outbound Messaging",
     "title": [
@@ -58,11 +58,11 @@
     "items": [
       {
         "title": "Every channel, one sequence",
-        "text": "Text, AI call, email and mail, in the order you set."
+        "text": "Text, AI call and mail, in the order you set."
       },
       {
-        "title": "Audiences from ServiceTitan",
-        "text": "Matches your system of record, so every message fits."
+        "title": "Preview every audience before it sends",
+        "text": "See who's in it, and why anyone was left out."
       },
       {
         "title": "Remembers your last job",
@@ -106,7 +106,7 @@
       {
         "logo": "https://cdn.sanity.io/images/neepyjvo/production/69a05c7b1a4655f2c9372ff6be8419118c25723a-486x310.webp",
         "name": "GBI Pools",
-        "title": "$100K booked in one weekend",
+        "title": "$100K booked in one week",
         "stat": "85% replied → 70% booked",
         "quote": "It was just walking into the office on Monday morning and seeing all the jobs booked on the board with all the information needed.",
         "by": "Garrett Incze",

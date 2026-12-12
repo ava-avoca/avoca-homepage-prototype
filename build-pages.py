@@ -90,7 +90,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "451"  # bumped Dec 11 (Carey merge pulled into v3 + team-1 work)
+V = "452"  # bumped Dec 11 (copy fixes from the site review: wrong stats, #demo links, PNG logos)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -767,7 +767,7 @@ CP_BX = "".join([
              src="assets/customers/gbi-tall.jpg?v=4"),  # GBI shot for the tall card
     _bx_photo(CP_SILA, "assets/segments/sila-unload.jpg", "$100M+", "revenue booked through Avoca this year"),
     _bx_quote(CP_SILA),
-    _bx_photo(CP_GENZ, "assets/customers/genzryan-still.jpg", "100%", "of incoming calls handled", "bx-narrow"),
+    _bx_photo(CP_GENZ, "assets/customers/genzryan-still.jpg", "115", "jobs booked by AI in month one", "bx-narrow"),
 ])
 # customers page: the same customer bento sits under the Early adopters film
 _ch = open("customers.html").read()

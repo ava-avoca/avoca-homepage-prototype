@@ -9,7 +9,7 @@
       quote: "I can set it and forget it, and it will just help me fill the board when I need the capacity and pause when I don’t need the capacity.",
       author: "Autumn Brekke", role: "Genz-Ryan", products: ["Outbound Campaign", "Coach", "Human-in-the-loop"], extra: ["24%", P("Label needed in Sanity")] },
     { slug: "brody-pennell", loopMux: "mB02QvuewYlR26fkzu780202R01WQq556fxH016ucXi17gQs", name: "Brody Pennell", logo: "brody-logo.webp", yt: "W18M8r7EPLc", img: "brody",
-      tags: [["industry", "HVAC"], ["size", "California"]], stat: ["16.4x", "Return on new customers"],
+      tags: [["industry", "HVAC"], ["size", "California"]], stat: ["16.4x", "Return on Direct Mail, up from 11–12x"],
       quote: "We had four platforms that didn’t talk to each other, and now it’s one, flexible system. Our customers feel the difference, and so does my team.",
       author: "Lawrence Castillo", role: "President and Operating Partner", products: ["Outbound Campaign", "Responder", "Coach"], extra: ["1 day", "To launch a campaign, down from weeks"] },
     { slug: "sila-services", loopMux: "y6i7zoryusYRIUq00o3n2lfUXuP012GEC583OOOJw3Mm4", name: "Sila Services", logo: "sila-logo.webp", yt: "_5KhxicpUAk", img: "sila",
