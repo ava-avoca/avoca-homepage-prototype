@@ -677,6 +677,22 @@ def _h1dim(s):
 def _t(s):
     s = str(s or "")
     return f'<span class="cp-tbc">{_h.escape(s[4:].strip() or "TBC")}</span>' if s.startswith("TBC") else _h.escape(s)
+# Sanity FAQ answers hold "\n" between sentences and [label](url) links written for avoca.ai: render the links to
+# this site's own pages (demo, talk, a built compare page), keep anything else as is, and join the lines like the live page
+import os as _os
+_CP_URL = {"https://www.avoca.ai/demo": "demo.html", "https://www.avoca.ai/try-avoca": "talk.html"}
+def _cpurl(u):
+    u = _CP_URL.get(u.rstrip("/"), u)
+    m = re.match(r"https://www\.avoca\.ai/compare/([\w-]+)$", u)
+    return f"compare-{m[1]}.html" if m and _os.path.exists(f"data/compare/{m[1]}.json") else u
+def _md(s):
+    s = " ".join(x.strip() for x in str(s or "").split("\n") if x.strip())
+    if s.startswith("TBC"): return _t(s)
+    out, i = [], 0
+    for m in re.finditer(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", s):
+        out += [_h.escape(s[i:m.start()]), f'<a href="{_h.escape(_cpurl(m[2]))}">{_h.escape(m[1])}</a>']; i = m.end()
+    return "".join(out) + _h.escape(s[i:])
+def _plain(s): return re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", " ".join(x.strip() for x in str(s or "").split("\n") if x.strip()))
 CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 ARW = '<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg>'  # Phosphor arrow-up-right, fill
 CP_YES = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
@@ -833,6 +849,9 @@ CP_MONO = {x["name"] for x in _cpd if x.get("hoverMono")}
 CP_ALL = {x["name"]: x.get("page") for x in _cpd}
 for x in _cps: CP_ALL[x["competitorName"]] = CP_ALL.get(x["competitorName"]) or f"compare-{x['slug']}.html"
 CP_ALL = sorted(CP_ALL.items(), key=lambda kv: kv[0].lower())
+def _cprel(u):  # a compare-<slug>.html with no data/compare/<slug>.json isn't built here (the fetch skips it): link the live page
+    m = re.match(r"compare-([\w-]+)\.html$", u or "")
+    return u if not m or _os.path.exists(f"data/compare/{m[1]}.json") else f"https://www.avoca.ai/compare/{m[1]}"
 def _cpmark(n, color=False):
     if color and CP_LOGO.get(n):  # dropdown: the competitor's full-colour logo (assets/cmp/color)
         return f'<img class="cp-mark" src="{CP_LOGO[n].replace("assets/cmp/", "assets/cmp/color/")}?v=1" alt="" width="22" height="22">'
@@ -845,7 +864,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
     # sections hidden on the current design; a page fetched from Sanity (fetch-compare.py) doesn't carry them
     for k, v in {"glance": {"title": "", "columns": [], "rows": []}, "cost": {"title": "", "note": "", "columns": [], "rows": []},
                  "why": {"title": "", "rows": []}, "shortAnswer": {"title": "", "body": ""}, "platform": {"title": "", "cards": []}}.items(): c.setdefault(k, v)
-    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in c["faqs"] if not f["a"].startswith("TBC")]}
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": _plain(f["a"])}} for f in c["faqs"] if not f["a"].startswith("TBC")]}
     body = f"""
   <main class="cp" id="comparePage">
     <section class="cp-hero bp" data-frame="off">
@@ -901,8 +920,8 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
       {_cpsbs(c)}
       <div class="cp-faq-in cp-band-faq">
           <div><h2 class="cp-h2">Frequently asked questions</h2>
-            {f'<nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p>{"".join(f"<a href=\"{u}\">{_h.escape(l)}{ARW}</a>" for l, u in c["related"])}</nav>' if c.get("related") else ""}</div>
-          <div class="cp-faq">{"".join(f'<details{" open" if not i else ""}><summary><span>{_h.escape(f["q"])}</span><i aria-hidden="true"></i></summary><p>{_t(f["a"])}</p></details>' for i, f in enumerate(c['faqs']))}</div>
+            {f'<nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p>{"".join(f"<a href=\"{u}\">{_h.escape(l)}{ARW}</a>" for l, u in [(l, _cprel(u)) for l, u in c["related"]])}</nav>' if c.get("related") else ""}</div>
+          <div class="cp-faq">{"".join(f'<details{" open" if not i else ""}><summary><span>{_h.escape(f["q"])}</span><i aria-hidden="true"></i></summary><p>{_md(f["a"])}</p></details>' for i, f in enumerate(c['faqs']))}</div>
         </div>
       </div>
     </section>

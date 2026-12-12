@@ -227,6 +227,8 @@ img.cp-mark { display: block; flex: none; background: none; object-fit: contain;
 .cp-band-faq .cp-related a svg { color: color-mix(in srgb, var(--cream) 70%, transparent); }
 .cp-band-faq .cp-faq, .cp-band-faq .cp-faq details { border-color: color-mix(in srgb, var(--cream) 16%, transparent); }
 .cp-band-faq .cp-faq details p { color: color-mix(in srgb, var(--cream) 72%, transparent); }
+.cp-faq details p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.cp-band-faq .cp-faq details p a { color: var(--cream); }
 .cp-band-faq .cp-faq summary:focus-visible { outline-color: var(--cream); }
 .cp-band-faq .cp-tbc { color: inherit; }
 /* hairline above the FAQ, full content width */

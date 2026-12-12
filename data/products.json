@@ -149,24 +149,24 @@
       },
       "faq": [
         {
-          "q": "Will customers know they are interacting with AI?",
-          "a": "That decision is entirely yours. Many HVAC businesses choose a natural sounding voice and conversational tone that aligns with their brand. Because the AI answers calls within seconds, replies quickly to text messages, schedules service appointments during the conversation, and maintains consistent messaging, most customers simply notice fast and reliable support. The experience feels professional and efficient rather than scripted or mechanical."
+          "q": "Will customers know they're talking to AI?",
+          "a": "You decide. The agent can say it's a digital assistant right after it introduces itself, toward the end of the call, or only when asked. At Milestone, only 2 to 3 callers out of thousands a week mention the AI voice."
         },
         {
-          "q": "Can the AI integrate with my scheduling software or CRM platforms?",
-          "a": "Yes. Avoca AI integrates with widely used HVAC CRMs, scheduling systems, and internal workflows. It books appointments in real time, updates customer records automatically, and keeps messaging consistent across calls, texts, and chat. This reduces repetitive administrative tasks for your team while supporting a seamless customer service process."
+          "q": "Does it work with my CRM?",
+          "a": "Yes. It books into ServiceTitan, Housecall Pro, Jobber, FieldRoutes, PestPac and more, using your real availability and job types."
         },
         {
-          "q": "How does your AI handle urgent service requests or emergencies?",
-          "a": "Avoca AI identifies critical keywords, phrases, and customer intent instantly. When a call or message indicates an urgent heating or cooling issue, such as a system breakdown during extreme weather, the AI immediately prioritizes the request and routes it to the correct HVAC technician or service manager. Messages are flagged for faster action, and urgent texts and calls receive instant replies. With round-the-clock availability, no urgent HVAC concern sits in a queue or goes unnoticed, providing customers with peace of mind and quick solutions during high stress situations."
+          "q": "How does it handle emergencies?",
+          "a": "It follows your emergency rules. It books the job, quotes your after-hours fee if you charge one, and transfers the call or alerts your on-call team when you want a person on it."
         },
         {
-          "q": "Can your AI manage multiple service inquiries simultaneously with AI-powered efficiency?",
-          "a": "Yes. The system is capable of handling many incoming calls, text messages, and online chat conversations at the same time. Each call is answered promptly, within two rings, and text messages receive immediate responses. Conversations feel natural and fluid, even when the volume of inquiries spikes due to seasonal demand or emergency situations. This capability ensures that the human HVAC team can focus on hands-on repairs and technical work while the AI handles scheduling, information gathering, and customer communication efficiently."
+          "q": "Can it handle a lot of calls at once?",
+          "a": "Yes. Every call gets answered, however many come in. In a cold snap, Shipley Energy had 39 calls going at the same time."
         },
         {
-          "q": "How does Avoca AI protect sensitive customer information?",
-          "a": "Avoca AI follows strict security protocols, only collecting information essential to service requests or scheduling. Customer data such as addresses, account details, and service history is transmitted through secure pipelines. Escalations that require human involvement are handled safely and in compliance with privacy standards. Even while operating around the clock, supporting multiple languages, and delivering consistent messaging, Avoca AI ensures all HVAC customer information remains confidential and secure."
+          "q": "Is customer data secure?",
+          "a": "Avoca is SOC 2 Type 2 and supports single sign-on with Okta, Microsoft Entra or Google."
         }
       ],
       "faq_note": "FAQ copy pulled verbatim from avoca.ai/inbound (Dec 10).",
