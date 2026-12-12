@@ -344,9 +344,9 @@
         ]
       },
       "gband": {
-        "badge": "Reserve with Google Partner",
+        "badge": "Reserve with Google",
         "title": "Book straight from Google",
-        "text": "Customers tap Book on your Local Services ad and pick a time your team can take.",
+        "text": "Customers tap Book on Google and pick an open time.",
         "link": {
           "label": "How it works with Google LSA",
           "href": "google-lsa.html"
@@ -452,7 +452,7 @@
               "My AC is blowing warm air.",
               "Please choose: Sales, Service or Billing.",
               false,
-              "Usually a bad capacitor. A quick repair."
+              "We can have a tech check it today."
             ],
             [
               "What will that cost?",
@@ -499,8 +499,8 @@
       "hero": {
         "eyebrow": "Speed to Lead",
         "title": [
-          "Book every lead",
-          "within 30 seconds."
+          "Text every new lead",
+          "within a minute."
         ],
         "sub": "AI reaches every new lead in seconds and books the job.",
         "cta": {
@@ -633,7 +633,7 @@
         "demo": "google-lsa",
         "items": [
           {
-            "title": "Answer every message in seconds",
+            "title": "Reply to every LSA message in under a minute",
             "text": "Avoca replies inside Google's LSA messaging, day or night, and books the job in the thread.",
             "dur": 7
           },
@@ -650,7 +650,7 @@
         ]
       },
       "gband": {
-        "badge": "Reserve with Google Partner",
+        "badge": "Reserve with Google",
         "title": "Book straight from Google",
         "text": "Google approved Avoca as a Booking Partner, so customers can book from your ad without calling.",
         "link": {
@@ -874,7 +874,7 @@
           },
           {
             "title": "Know who needs coaching this week",
-            "text": "Booking rate and score for every CSR. Anyone under 60% on both gets flagged.",
+            "text": "Booking rate and score for every CSR. Set your own red, yellow and green lines.",
             "dur": 7
           }
         ]
@@ -1007,9 +1007,9 @@
     "sila-simple-scheduler": {
       "case": "sila-services",
       "name": "Sila Services",
-      "headline": "Same websites, 3x the bookings",
-      "stat": "11% → 32%",
-      "stat_label": "of visitors booked a job after Sila swapped its old web scheduler for ours on 35+ brands"
+      "headline": "Same websites, 4x the booking rate",
+      "stat": "4x",
+      "stat_label": "booking rate at half the cost of its old web scheduler, rolled out on 35+ brands"
     },
     "sila-services": {
       "name": "Sila Services",
@@ -1050,7 +1050,7 @@
       "by": "Garrett Incze",
       "role": "President, GBI Pools",
       "quote": "It was just walking into the office on Monday morning and seeing all the jobs booked on the board with all the information needed.",
-      "headline": "$100K booked in one weekend"
+      "headline": "$100K booked in one week"
     },
     "milestone-lsa": {
       "case": "milestone-electric-scaling",

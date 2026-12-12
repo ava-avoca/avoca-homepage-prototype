@@ -71,7 +71,7 @@
   // one-line card titles (Dec 11); the long story titles stay on the story pages
   const CARD_T = { "milestone-electric-scaling": "Milestone: Start Small, Scale Fast", "hl-bowman": "HL Bowman: The Best Decision",
     "viking-pest-control": "Viking Pest: Deep CRM Integration", "brody-pennell-direct-mail": "Brody Pennell: Direct Mail at Speed",
-    "sila-services": "Sila: One Playbook, 40+ Brands", "gbi-pools-outbound": "GBI Pools: $100K in One Weekend",
+    "sila-services": "Sila: One Playbook, 40+ Brands", "gbi-pools-outbound": "GBI Pools: $100K in One Week",
     "genz-ryan-outbound": "Genz-Ryan: 115 Jobs in Month One", "shipley-energy-complexity": "Shipley Energy: Fuel Market, Handled",
     "lodi-garage-door-record-months": "Lodi: New-Build Warranty, Done Right", "brody-pennell-platform-consolidation": "Brody Pennell: Four Platforms to One",
     "brody-pennell-customer-service-legacy": "Brody Pennell: Customer Service Legacy" };

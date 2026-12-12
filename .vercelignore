@@ -20,6 +20,13 @@ data/partners
 # press kit logo downloads
 !assets/press/*.png
 
+# PNG logos on the partners, PE and customers pages (they 404'd live under *.png)
+!assets/pe-logos/*
+!assets/pe-firms/*
+!assets/partners/*
+!assets/customers/gbi-logo.png
+!assets/customers/shipley-white.png
+
 # photos used by pages and animations (portraits, demo people, hero stills)
 !assets/**/*.jpg
 

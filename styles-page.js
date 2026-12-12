@@ -181,7 +181,7 @@
       <div class="sg-c"><span class="sg-k">Navy button</span><span class="sg-btn navy">Book a Demo</span></div>
       <div class="sg-c"><span class="sg-k">Outline on navy</span><span class="sg-dark"><span class="sg-btn ghost">Log in</span></span></div>
       <div class="sg-c wide"><span class="sg-k">Email CTA · hard shadow</span><span class="sg-email"><span>Work Email</span><b>Get Started ↗</b></span></div>
-      <div class="sg-c"><span class="sg-k">Stat</span><span class="sg-stat"><b>115</b><span>Unsold estimates sold in month one</span></span></div>
+      <div class="sg-c"><span class="sg-k">Stat</span><span class="sg-stat"><b>115</b><span>Jobs booked in month one</span></span></div>
       <div class="sg-c"><span class="sg-k">Chips</span><span class="sg-chips"><span class="on">All</span><span>AI CSR</span><span>Coach</span></span></div>
       <div class="sg-c"><span class="sg-k">Brand stripes</span><span class="sg-fx-stripe"></span></div>
       <div class="sg-c wide"><span class="sg-k">Quote card</span><blockquote class="sg-quote">“We doubled our booked calls <mark>without adding a CSR</mark>.”<cite>Owner, Coolpoint HVAC</cite></blockquote></div></div>`;
