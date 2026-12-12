@@ -253,3 +253,6 @@ button.cl-watch:focus-visible { outline: 2px solid var(--blue); outline-offset: 
 /* tighter gap between the latest card and the list's top rail */
 .cl-latest, .cl-latest:has(+ .cl-stats[hidden]:not(.ed-hidden)) { padding-bottom: 72px; }
 @media (max-width: 900px) { .cl-latest, .cl-latest:has(+ .cl-stats[hidden]:not(.ed-hidden)) { padding-bottom: 48px; } }
+
+/* scaling pass (Dec 11): phones, the four filter chips stay on one row */
+@media (max-width: 420px) { .cl-chips { gap: 5px; } .cl-chip { padding: 0 9px; gap: 6px; } }

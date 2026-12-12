@@ -1013,3 +1013,8 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
 .cs-stats .cs-sv b { white-space: nowrap; }
 .cs-stats .cs-delta .cs-sv b { font-size: min(clamp(64px, 6.4vw, 96px), 18cqi); }
 .cs-ph { width: 100%; aspect-ratio: 16 / 9; }
+
+/* scaling pass (Dec 11): phones, story cards fit the screen (a 1fr track grew to the card's one-line title, so cards ran
+   ~300px off the right edge), and "More stories" on a story page uses the phone gutter like the other sections */
+@media (max-width: 900px) { .blog-home .bl-grid, .cs-more .bl-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .cs-more > .cms-wrap { width: calc(100% - 40px); } }

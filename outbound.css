@@ -1295,3 +1295,7 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 .pr-nums .pt-odo .od { position: relative; }
 .pr-nums .pt-odo .od-w { display: inline-block; visibility: hidden; }
 .pr-nums .pt-odo .od-s { position: absolute; left: -.3em; right: -.3em; top: 0; text-align: center; }
+
+/* scaling pass (Dec 11): phones, the hero copy sits on the same 16px gutter as every section under it (the desktop
+   blueprint inset kept it in a ~190px column, 109px in from the left) */
+@media (max-width: 760px) { .ob-bp .ob-hero { padding-left: var(--edge-l); padding-right: var(--edge-r); } }
