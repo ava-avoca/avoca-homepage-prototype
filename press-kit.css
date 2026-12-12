@@ -272,3 +272,7 @@
 .pk-bar .btn { height: 38px; font-size: 14px; }
 @media (max-width: 560px) { .pk-bar-ghost { display: none; } .pk-bar-in { height: 72px; } }
 .pk-bar .pk-wrap.pk-bar-in { padding: 0 var(--pk-pad); }
+
+/* scaling pass (Dec 11): phones, one logo tile per row (two-up, the PNG / SVG / EPS / download row was wider than a tile
+   and ran into the next one) */
+@media (max-width: 520px) { .pk-tiles, .pk-tiles[data-n="3"] { grid-template-columns: minmax(0, 1fr); } }

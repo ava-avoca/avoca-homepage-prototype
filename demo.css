@@ -340,3 +340,9 @@ body.dm-body { min-height: 100vh; display: flex; flex-direction: column; }
 .dm-after .sg-roll-key { max-width: 40ch; margin: 0 0 8px; font: 500 .9375rem/1.4 var(--sans); color: color-mix(in srgb, var(--ink) 65%, transparent); }
 .dm-after .cr-join-copy h2 { font-weight: 500; }
 @media (max-width: 1023px) { .dm-after { padding: 72px 24px; } }
+
+/* scaling pass (Dec 11): the email field's mail icon once btn.js swaps in the animated (Lottie) icon keeps the field's
+   20px right-edge spot (unsized, it rendered ~90px wide over the field and the button and pushed the page sideways) */
+.dm-email .lt-ico.cta-mail { position: absolute; right: 20px; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: var(--navy); pointer-events: none; }
+/* one column (≤1000px) is a minmax(0, 1fr) track, so the partner page's form and story card fit a phone (1fr grew to 375px) */
+@media (max-width: 1000px) { .dm { grid-template-columns: minmax(0, 1fr); } .dm-right > .dm-card { min-width: 0; } }

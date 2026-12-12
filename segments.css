@@ -1506,3 +1506,15 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
 @media (min-width: 1024px) {
   .sg-pj + .sg-flow .sg-flow-dots { -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 200px, #000 340px); mask-image: linear-gradient(to bottom, transparent 0, transparent 200px, #000 340px); }
 }
+
+/* ================= scaling pass (Dec 11) ================= */
+/* phones: the pillars bento uses the 20px phone gutter (it kept the desktop blueprint inset, ~80px a side, so the cards
+   were 230px wide and their product tags broke onto 2–3 rows) */
+@media (max-width: 760px) { .sg-pj.bp .sg-pj-pin { --pj-in: 20px; } }
+/* phones: the one-login view's copy and feature list stack in flow; both were pinned absolutely to a 100svh box, so on
+   a phone the five features ran up under the intro copy */
+@media (max-width: 760px) {
+  .sg-view { height: auto; min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 56px;
+    padding: clamp(72px, 12vh, 140px) var(--nav-r, var(--pad)) clamp(56px, 10vh, 96px) var(--nav-l, var(--pad)); }
+  .sg-view-copy, .sg-view-feats { position: relative; inset: auto; }
+}

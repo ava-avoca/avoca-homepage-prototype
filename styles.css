@@ -2664,3 +2664,12 @@ html.js .rs-row:not(.go) :is(.rs-ab, .rs-spark) > * { opacity: 0; translate: 0 1
 .rs-row.go .rs-sp-plot svg { transition-delay: 1.5s; }
 .rs-row.go .rs-sp-dot { transition-delay: 3s, 3s; }
 .rs-row.go .rs-sp-cap { transition-delay: 3.1s, 3.1s; }
+
+/* ================= v3 scaling pass 2 (Dec 11) ================= */
+/* industries heading: one line from 641px up (scales with the viewport under ~800px instead of overrunning its padding);
+   on phones it wraps, balanced, instead of running off the right edge */
+@media (min-width: 641px) and (max-width: 860px) { #industriesB.v3-bento .ic-head h2 { font-size: min(var(--fs-h2), 6vw); } }
+@media (max-width: 640px) { #industriesB.v3-bento .ic-head h2 { white-space: normal; text-wrap: balance; } }
+/* stories 761–1180: the logo tiles sit in a row under the video, as the ≤1180 rule intends
+   (the later "1fr 220px" rule was overriding it and squeezing all five tiles into a 220px strip beside the video) */
+@media (min-width: 761px) and (max-width: 1180px) { .st-media { grid-template-columns: 1fr; } }
