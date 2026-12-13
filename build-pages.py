@@ -893,6 +893,29 @@ for pf in sorted(glob.glob("data/partners/*.json")):
 
 # ---------------- Industry pages: a copy of the home page with the trade leading the masthead ("Run a World-Class Plumbing Business") ----------------
 # One per entry in data/industries.json -> industry-<slug>.html. The trade word sits in a muted cream (.era-ind, styles.css).
+# data/iuc-demos.json (written by iuc-src/build.mjs) lists which of Call / Speed to Lead / Outbound / Coach each industry has.
+# A Call only ships once its account owner has cleared it (Ava's README); its MP3 is assets/industry-demos/<slug>-call.mp3.
+import os as _os
+_IUC = _j.load(open("data/iuc-demos.json")) if _os.path.exists("data/iuc-demos.json") else {}
+_IUC_KINDS = [("call", "Call", "AI CSR"), ("stl", "Speed to Lead", "Speed to Lead"), ("out", "Outbound", "Outbound"), ("coach", "Coach AI", "Coach")]
+def _iuc_section(I):
+    have = _IUC.get(I["slug"], {})
+    if not have: return ""
+    ps = []
+    for k, label, icon in _IUC_KINDS:
+        if k not in have: continue
+        audio = f' data-audio="assets/industry-demos/{I["slug"]}-call.mp3"' if k == "call" else ""
+        tag = have[k].get("tag") or label
+        ps.append(f'<article class="iuc-p{" is-open" if not ps else ""}" data-kind="{k}"{audio}>'
+                  f'<button class="iuc-cover" type="button" aria-expanded="{"true" if not ps else "false"}" aria-label="Play the {_h.escape(label)} demo">'
+                  f'<span class="iuc-chip" title="{_h.escape(tag)}">{CP_PICON[icon]}<span>{_h.escape(tag)}</span></span>'
+                  f'<span class="iuc-prod"><span class="iuc-ic">{CP_PICON[icon]}</span>{_h.escape(label)}</span></button>'
+                  f'<div class="iuc-stage"></div></article>')
+    sub = I.get("ucSub") or f"Calls, texts and coaching, built for {_h.unescape(I['word']).lower() if I['word'] != 'HVAC Pros' else 'HVAC pros'}."
+    return (f'<section class="iuc bp" data-frame="on" id="use-cases" aria-label="Industry use cases" data-slug="{I["slug"]}" data-v="{V}">\n'
+            f'    <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>\n'
+            f'    <div class="iuc-wrap"><header class="iuc-head"><h2>Industry-Specific Use Cases</h2><p>{_h.escape(sub)}</p></header>\n'
+            f'    <div class="iuc-row">{"".join(ps)}</div></div>\n  </section>\n')
 for I in _j.load(open("data/industries.json")):
     pg = open("index.html").read(); trade = _h.unescape(I["nav"])
     pg = pg.replace('<h1 class="era-h1">Run a World-Class <br>Service Business</h1>', f'<h1 class="era-h1">Run a World-Class <br><span class="era-ind">{I["nav"]}</span> Business</h1>', 1)
@@ -900,6 +923,14 @@ for I in _j.load(open("data/industries.json")):
     pg = pg.replace("Avoca | AI For Service Businesses", f"Avoca for {_h.escape(trade)} | AI Front Office")
     pg = pg.replace('<meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/" />', f'<meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/industry-{I["slug"]}" />', 1)
     assert 'class="era-ind"' in pg
+    # own hero footage when Esteban has given one ("video" in data/industries.json); otherwise the home video
+    if I.get("video"):
+        pg = pg.replace('<video id="eraVideo"', f'<video id="eraVideo" data-src="{I["video"]}"', 1)
+    # Industry-Specific Use Cases (Figma Website 3509:4544) right after the product suite: Ava's demos, bundled by iuc-src
+    pg = pg.replace("  <!-- ============ CUSTOMER STORIES", _iuc_section(I) + "\n  <!-- ============ CUSTOMER STORIES", 1)
+    pg = pg.replace("</head>", f'  <link rel="stylesheet" href="iuc.css?v={V}" />\n</head>', 1)
+    pg = pg.replace("</body>", f'  <script src="iuc.js?v={V}"></script>\n</body>', 1)
+    assert 'class="iuc ' in pg
     open(f"industry-{I['slug']}.html", "w").write(pg)
     print(f"built industry-{I['slug']}.html")
 

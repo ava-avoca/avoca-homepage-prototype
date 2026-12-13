@@ -1,0 +1,54 @@
+/* Industry-Specific Use Cases (industry pages only, after the product suite). Figma Website 3509:4544.
+ * One open panel plays Ava's demo (iuc/dist/<slug>.js); the others are closed columns: tag chip on top, icon + product low.
+ * Click a closed column to open it. The open panel is 16:9 so the demo fills it without letterboxing. */
+.iuc { position: relative; background: var(--cream-2); color: var(--navy); }
+.iuc-wrap { position: relative; z-index: 1; width: calc(var(--fw) - 96px); margin: 0 auto; padding: 120px 0; }
+.iuc-head { text-align: center; margin: 0 auto 60px; max-width: 900px; }
+.iuc-head h2 { margin: 0 0 18px; font-size: var(--fs-h2, 48px); line-height: 1.15; font-weight: 500; letter-spacing: -.02em; }
+.iuc-head p { margin: 0 auto; max-width: 595px; font-size: 18px; line-height: 1.5; letter-spacing: -.01em; font-weight: 500; }
+
+/* row height = open panel at 16:9: width x .58 x 9/16 */
+.iuc-row { display: flex; gap: 9px; aspect-ratio: 1 / .32625; }
+.iuc-p { position: relative; flex: 1 1 0; min-width: 0; background: var(--cream); border: 1px solid var(--cream-2); overflow: hidden;
+  transition: flex-grow .55s cubic-bezier(.65, 0, .35, 1), flex-basis .55s cubic-bezier(.65, 0, .35, 1); }
+.iuc-p.is-open { flex: 0 0 58%; border: 1.5px solid #fff; }
+
+/* closed column */
+.iuc-cover { all: unset; box-sizing: border-box; position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 24px 20px 32px; cursor: pointer; transition: opacity .25s ease; }
+.iuc-cover:focus-visible { outline: 2px solid var(--blue); outline-offset: -4px; }
+.iuc-p.is-open .iuc-cover { opacity: 0; pointer-events: none; }
+.iuc-chip { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px 10px 12px; background: #f5f5f5; box-shadow: 3px 3px 0 var(--navy);
+  font-size: 12px; font-weight: 500; line-height: 1.2; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.iuc-chip > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.iuc-chip svg { width: 16px; height: 16px; flex: none; }
+.iuc-prod { display: flex; flex-direction: column; align-items: center; gap: 16px; font-size: 16px; font-weight: 500; text-align: center; }
+.iuc-ic { display: grid; place-items: center; width: 40px; height: 40px; background: rgba(0, 0, 0, .1); transition: background .2s ease, color .2s ease; }
+.iuc-ic svg { width: 16px; height: 16px; }
+.iuc-cover:hover .iuc-ic { background: var(--navy); color: var(--cream); }
+
+/* open panel: the demo */
+.iuc-stage { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .35s ease .25s; }
+.iuc-p.is-open .iuc-stage { opacity: 1; pointer-events: auto; }
+.iuc-stage.is-loading { background: linear-gradient(90deg, var(--cream) 0%, #e6dfd2 50%, var(--cream) 100%); background-size: 200% 100%; animation: iuc-sk 1.4s linear infinite; }
+@keyframes iuc-sk { to { background-position: -200% 0; } }
+
+@media (max-width: 1100px) {
+  .iuc-wrap { padding: 96px 0; width: calc(100% - 48px); }
+  .iuc-row { aspect-ratio: 1 / .34875; }
+  .iuc-p.is-open { flex-basis: 62%; }
+  .iuc-chip { display: none; }
+}
+/* phone: stacked. Closed panels are slim rows; the open one takes the demo's mobile stage (1080 x 1280) */
+@media (max-width: 760px) {
+  .iuc-wrap { padding: 72px 0; width: calc(100% - 32px); }
+  .iuc-head { margin-bottom: 36px; }
+  .iuc-head h2 { font-size: 32px; }
+  .iuc-head p { font-size: 16px; }
+  .iuc-row { flex-direction: column; aspect-ratio: auto; gap: 8px; }
+  .iuc-p { flex: none; height: 64px; transition: height .5s cubic-bezier(.65, 0, .35, 1); }
+  .iuc-p.is-open { flex: none; height: auto; aspect-ratio: 1080 / 1280; }
+  .iuc-cover { flex-direction: row; justify-content: flex-start; padding: 12px 16px; }
+  .iuc-prod { flex-direction: row; gap: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .iuc-p, .iuc-stage, .iuc-cover { transition: none; } .iuc-stage.is-loading { animation: none; } }
