@@ -893,29 +893,33 @@ for pf in sorted(glob.glob("data/partners/*.json")):
 
 # ---------------- Industry pages: a copy of the home page with the trade leading the masthead ("Run a World-Class Plumbing Business") ----------------
 # One per entry in data/industries.json -> industry-<slug>.html. The trade word sits in a muted cream (.era-ind, styles.css).
-# data/iuc-demos.json (written by iuc-src/build.mjs) lists which of Call / Speed to Lead / Outbound / Coach each industry has.
-# A Call only ships once its account owner has cleared it (Ava's README); its MP3 is assets/industry-demos/<slug>-call.mp3.
+# Industry-Specific Use Cases: the demos come from Sanity ("industryDemo" documents) via fetch-iuc.py -> data/iuc/<slug>.json,
+# in section order; a hidden demo isn't in the file, so the section closes up around it. The players are one bundle
+# (iuc/dist/players.js, built by iuc-src from Ava's components); each page carries its own demos as JSON.
 import os as _os
-_IUC = _j.load(open("data/iuc-demos.json")) if _os.path.exists("data/iuc-demos.json") else {}
-_IUC_KINDS = [("call", "Call", "AI CSR"), ("stl", "Speed to Lead", "Speed to Lead"), ("out", "Outbound", "Outbound"), ("coach", "Coach AI", "Coach")]
+if not _os.environ.get("NO_SANITY"):
+    try: print(_sp.run([_sys.executable, "fetch-iuc.py"], check=True, timeout=60, capture_output=True, text=True).stdout.strip())
+    except Exception as _e: print("iuc: Sanity fetch skipped, using data/iuc as saved:", _e)
+_IUC_KINDS = {"call": ("Call", "AI CSR"), "speedToLead": ("Speed to Lead", "Speed to Lead"), "outbound": ("Outbound", "Outbound"), "coach": ("Coach AI", "Coach")}
 def _iuc_section(I):
-    have = _IUC.get(I["slug"], {})
-    if not have: return ""
+    f = f"data/iuc/{I['slug']}.json"
+    demos = _j.load(open(f)) if _os.path.exists(f) else []
+    if not demos: return ""
     ps = []
-    for k, label, icon in _IUC_KINDS:
-        if k not in have: continue
-        audio = f' data-audio="assets/industry-demos/{I["slug"]}-call.mp3"' if k == "call" else ""
-        tag = have[k].get("tag") or label
-        ps.append(f'<article class="iuc-p{" is-open" if not ps else ""}" data-kind="{k}"{audio}>'
-                  f'<button class="iuc-cover" type="button" aria-expanded="{"true" if not ps else "false"}" aria-label="Play the {_h.escape(label)} demo">'
+    for n, d in enumerate(demos):
+        label, icon = _IUC_KINDS[d["kind"]]; tag = d.get("tag") or label
+        ps.append(f'<article class="iuc-p{" is-open" if not n else ""}" data-kind="{d["kind"]}" data-i="{n}">'
+                  f'<button class="iuc-cover" type="button" aria-expanded="{"true" if not n else "false"}" aria-label="Play the {_h.escape(label)} demo">'
                   f'<span class="iuc-chip" title="{_h.escape(tag)}">{CP_PICON[icon]}<span>{_h.escape(tag)}</span></span>'
                   f'<span class="iuc-prod"><span class="iuc-ic">{CP_PICON[icon]}</span>{_h.escape(label)}</span></button>'
                   f'<div class="iuc-stage"></div></article>')
+    data = _j.dumps(demos, separators=(",", ":")).replace("</", "<\\/")
     sub = I.get("ucSub") or f"Calls, texts and coaching, built for {_h.unescape(I['word']).lower() if I['word'] != 'HVAC Pros' else 'HVAC pros'}."
-    return (f'<section class="iuc bp" data-frame="on" id="use-cases" aria-label="Industry use cases" data-slug="{I["slug"]}" data-v="{V}">\n'
+    return (f'<section class="iuc bp" data-frame="on" id="use-cases" aria-label="Industry use cases" data-v="{V}">\n'
             f'    <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>\n'
             f'    <div class="iuc-wrap"><header class="iuc-head"><h2>Industry-Specific Use Cases</h2><p>{_h.escape(sub)}</p></header>\n'
-            f'    <div class="iuc-row">{"".join(ps)}</div></div>\n  </section>\n')
+            f'    <div class="iuc-row">{"".join(ps)}</div></div>\n'
+            f'    <script type="application/json" class="iuc-data">{data}</script>\n  </section>\n')
 for I in _j.load(open("data/industries.json")):
     pg = open("index.html").read(); trade = _h.unescape(I["nav"])
     pg = pg.replace('<h1 class="era-h1">Run a World-Class <br>Service Business</h1>', f'<h1 class="era-h1">Run a World-Class <br><span class="era-ind">{I["nav"]}</span> Business</h1>', 1)

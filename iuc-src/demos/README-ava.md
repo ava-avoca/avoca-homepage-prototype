@@ -1,21 +1,24 @@
 # Avoca industry demos (Framer code components)
 
+**Code-only copy (Dec 13):** the .tsx files and this README. The call MP3s are shared separately (one per industry,
+same file names as below) and the `_Call-previews-mp4/` videos are left out. Content is the same as the Nov 16 zip.
+
 One folder per industry. Each .tsx is standalone: in Framer, Assets → Code → New file, name it as the file,
 paste it in, then drag the component onto the page. Layout control: Auto (16:9 on desktop, stacked on mobile),
-Desktop 16:9 or Mobile. Text and Coach demos run on their own clock; the call needs its .mp3 in the Audio control.
+Desktop 16:9 or Mobile. Text and Coach demos run on their own clock; the call needs its .mp3 in the Audio control
+(the `audio` prop: any URL to the file works outside Framer too).
 "Illustrative" = little or no real usage of that product in that industry yet, so the thread is written to match
 the product, not copied from real threads. All names, companies, addresses and prices in texts and Coach are made up.
 
 ## Before it goes live
 - Four tabs per industry, matching the "Industry-Specific Use Cases" section: Call, Speed to Lead, Outbound (text), Coach AI.
 - Calls in this folder are cleared for the site by each account's owner at Avoca: HVAC, Plumbing, Automotive,
-  Garage-Door, Energy, Restoration, Roofing, Pest-Control.
-- Restoration, Roofing and Pest-Control are anonymous only: never name or credit the business behind them in page copy,
+  Garage-Door, Energy, Restoration, Roofing, Pest-Control, Home-Improvement.
+- Restoration, Roofing, Pest-Control and Home-Improvement are anonymous only: never name or credit the business behind them in page copy,
   alt text or file names. The audio and captions already leave the business and caller out.
-- Not in this folder yet: the Electrical, Home-Improvement, Junk-Removal and Movers calls (still waiting on a sign-off).
+- Not in this folder yet: the Electrical, Junk-Removal and Movers calls (still waiting on a sign-off).
   Their Speed to Lead, Outbound and Coach demos are here (all made up), so those tabs can go up now.
 - Dealership-Service has no call.
-- `_Call-previews-mp4/` has a 16:9 video of each cleared call, to show how the call component plays.
 
 ## HVAC
 - HVACCall.tsx + HVACCall.mp3: 81 s
@@ -60,7 +63,7 @@ the product, not copied from real threads. All names, companies, addresses and p
 - RestorationCoach.tsx: 58 s
 
 ## Home-Improvement
-- HomeImprovementCall: held back, waiting on a sign-off
+- HomeImprovementCall.tsx + HomeImprovementCall.mp3: 84 s
 - HomeImprovementSpeedToLead.tsx: 38 s
 - HomeImprovementOutboundText.tsx: 35 s
 - HomeImprovementCoach.tsx: 56 s

@@ -1,14 +1,15 @@
 /* Industry-Specific Use Cases: accordion of Ava's demos (Call, Speed to Lead, Outbound, Coach AI).
- * The industry's bundle (iuc/dist/<slug>.js, built by iuc-src) loads when the section nears the viewport.
+ * Content comes from Sanity (industryDemo documents, fetched into the page by build-pages.py as .iuc-data JSON);
+ * the players (iuc/dist/players.js, built by iuc-src from Ava's components) load when the section nears the viewport.
  * Only the open panel has a live demo; opening another unmounts it (so its audio stops). */
 (() => {
-  const sec = document.querySelector(".iuc[data-slug]");
+  const sec = document.querySelector(".iuc");
   if (!sec) return;
-  const slug = sec.dataset.slug, ver = sec.dataset.v || "1";
+  const ver = sec.dataset.v || "1", demos = JSON.parse(sec.querySelector(".iuc-data").textContent);
   const panels = [...sec.querySelectorAll(".iuc-p")];
   let mod = null, unmount = null, loading = null;
 
-  const load = () => loading || (loading = import(`./iuc/dist/${slug}.js?v=${ver}`).then((m) => (mod = m)));
+  const load = () => loading || (loading = import(`./iuc/dist/players.js?v=${ver}`).then((m) => (mod = m)));
 
   function show(p, autoPlay) {
     if (unmount) { unmount(); unmount = null; }
@@ -22,8 +23,10 @@
     load().then(() => {
       if (!p.classList.contains("is-open")) return;
       stage.classList.remove("is-loading");
-      const props = { layout: "auto", autoPlay, endCard: true };
-      if (p.dataset.audio) props.audio = p.dataset.audio;
+      const d = demos[+p.dataset.i];
+      const props = { data: d.data, layout: "auto", autoPlay, endCard: true };
+      if (d.audio) props.audio = d.audio;
+      if (d.label) props[d.kind === "call" ? "voiceLabel" : "agentLabel"] = d.label;
       unmount = mod.mount(stage, p.dataset.kind, props);
     });
   }
