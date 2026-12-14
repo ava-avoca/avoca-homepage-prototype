@@ -1825,7 +1825,7 @@ def _iuc_section(I, first=None):
     sub = I.get("ucSub") or f"Calls, texts and coaching, built for {_h.unescape(I['word']).lower() if I['word'] != 'HVAC Pros' else 'HVAC pros'}."
     return (f'<section class="iuc bp" data-frame="on" id="use-cases" aria-label="Industry use cases" data-v="{V}">\n'
             f'    <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>\n'
-            f'    <div class="iuc-wrap"><header class="iuc-head"><h2>Industry-Specific Use Cases</h2><p>{_h.escape(sub)}</p></header>\n'
+            f'    <div class="iuc-wrap"><header class="iuc-head"><h2>See it in action</h2><p>{_h.escape(sub)}</p></header>\n'
             f'    <div class="iuc-row">{"".join(ps)}</div></div>\n'
             f'    <script type="application/json" class="iuc-data">{data}</script>\n  </section>\n')
 for I in _j.load(open("data/industries.json")):
