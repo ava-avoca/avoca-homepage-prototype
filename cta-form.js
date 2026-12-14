@@ -5,11 +5,7 @@ window.AVOCA_CHILI = window.AVOCA_CHILI || { tenant: "avoca", router: "phased-de
 /* Matches the live avoca.ai /demo form (avoca-next DemoStepForm + RegisterChiliPiperFormTwo, Dec 11): the same concierge script, the
  * same router, and the lead keyed by the HubSpot field names Chili Piper's form mapping reads ("0-1/…" contact, "0-2/…" company),
  * with HubSpot's enum values rather than the visible labels (avoca-next src/lib/hubspot/formOptions.ts). */
-(() => {
-  if (document.querySelector('script[src*="chilipiper.com/concierge-js"]')) return;
-  const s = document.createElement("script"); s.src = "https://avoca.chilipiper.com/concierge-js/cjs/concierge.js"; s.crossOrigin = "anonymous"; s.async = true;
-  document.head.appendChild(s);
-})();
+/* (Dec 14) the concierge script is loaded by consent.js once Osano allows ESSENTIAL (as on live), not here */
 window.AVOCA_HS_VALUES = {
   industry: { "HVAC": "HVAC Services", "Plumbing": "Plumbing Services", "Electrical": "Electrical Services", "Roofing": "Roofing Services",
     "Pest Control": "Pest Control Services", "Restoration": "Restoration Services", "Garage Doors & Access": "Garage Doors & Access",

@@ -65,6 +65,12 @@ def relink_files(paths):
             t = t.replace("<head>", '<head>\n  <base href="/">\n  ' + HASH_JS, 1)
         if 'name="avoca-page"' not in t:  # the page's file stem + the runtime link map (liveurls.js)
             t = t.replace('<base href="/">', f'<base href="/">\n  <meta name="avoca-page" content="{stem}">\n  <script src="/liveurls.js?v=1"></script>', 1)
+        # pages built from index.html's chrome inherit its head: always re-stamp this page's own stem
+        t = re.sub(r'<meta name="avoca-page" content="[^"]*">', f'<meta name="avoca-page" content="{stem}">', t)
+        if 'id="osano-preload"' not in t:  # (Dec 14) consent + tracking, exactly as the live site's root layout (see consent.js)
+            t = t.replace("<head>", "<head>\n" + CONSENT_HEAD, 1)
+        if "ns.html?id=GTM" not in t:
+            t = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + GTM_NOSCRIPT, t, count=1)
         if t != s: open(f, "w").write(t); n += 1
     return n
 
@@ -72,3 +78,41 @@ def relink_files(paths):
 HASH_JS = ('<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(\'a[href^="#"]\');'
            'if(!a||e.defaultPrevented)return;e.preventDefault();var h=a.getAttribute("href");if(h.length<2)return;'
            'var t=document.getElementById(decodeURIComponent(h.slice(1)));if(t){t.scrollIntoView({behavior:"smooth"});history.replaceState(null,"",h)}});</script>')
+
+# ---- consent + tracking head (Dec 14): avoca-next OsanoHeadScripts.tsx + GTMHeadScript, in the same order. Osano's loader stub is the
+# first script in the document; Consent Mode defaults run before any Google tag; GTM after them. osano.js itself loads deferred,
+# like live's afterInteractive. Tracking IDs (GTM here, the rest in consent.js) only run on www.avoca.ai or with ?tracking=1.
+import time as _t
+_OSANO = "https://cmp.osano.com/Lv65TThgA6/518078e9-f2ac-4ad0-9f34-4d7cde38cac5/osano.js?v=" + str(int(_t.time()))
+GTM_ID = "GTM-PVTB7CCB"
+CONSENT_HEAD = f"""  <script id="osano-preload">
+        (function (w, o, d) {{
+          w[o] = w[o] || function () {{ w[o][d].push(arguments); }};
+          w[o][d] = w[o][d] || [];
+        }})(window, 'Osano', 'data');
+  </script>
+  <script id="google-consent-defaults">
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){{window.dataLayer.push(arguments);}}
+        gtag('consent', 'default', {{
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+          functionality_storage: 'denied',
+          personalization_storage: 'denied',
+          security_storage: 'granted',
+          wait_for_update: 500
+        }});
+  </script>
+  <script>window.AVOCA_TRACK = location.hostname === "www.avoca.ai" || /[?&]tracking=1/.test(location.search);</script>
+  <script id="gtm">if (window.AVOCA_TRACK)
+      (function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
+      new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      }})(window,document,'script','dataLayer','{GTM_ID}');
+  </script>
+  <script id="osano-cmp" src="{_OSANO}" defer></script>
+  <script src="/consent.js?v=1" defer></script>"""
+GTM_NOSCRIPT = f'\n  <noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'
