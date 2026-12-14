@@ -9,6 +9,7 @@
   },
   {
    "name": "Hatch",
+   "page": "compare-avoca-vs-hatch.html",
    "logo": "assets/cmp/hatch.svg"
   },
   {
@@ -17,6 +18,7 @@
   },
   {
    "name": "Netic",
+   "page": "compare-avoca-vs-netic.html",
    "logo": "assets/cmp/netic.svg"
   },
   {
@@ -25,8 +27,9 @@
    "logo": "assets/cmp/podium.svg"
   },
   {
-   "name": "Sameday AI",
-   "logo": "assets/cmp/sameday.svg"
+   "name": "SameDay",
+   "page": "compare-avoca-vs-sameday.html",
+   "logo": "https://cdn.sanity.io/images/neepyjvo/production/6ba6d1ccee6b7292b10d5142a733b68c32f17202-32x32.svg"
   },
   {
    "name": "Zyra / Snapshot",

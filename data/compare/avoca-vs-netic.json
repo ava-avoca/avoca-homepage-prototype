@@ -1,0 +1,350 @@
+{
+ "slug": "avoca-vs-netic",
+ "competitorName": "Netic",
+ "seo": {
+  "seoTitle": "Avoca vs Netic (2026): What Operators Told Us",
+  "metaDescription": "Compare Avoca and Netic on rollout time, price, making changes and ServiceTitan match rate, and pick the right fit for your business."
+ },
+ "hero": {
+  "eyebrow": "Compare",
+  "headline": "Netic rollouts take months. Avoca gets you live in weeks.",
+  "subheading": "Netic puts a team on site for weeks, then rollouts drag on for months. Avoca builds your AI agent around your rules, and you can change it anytime.",
+  "primary": [
+   "Book a Demo",
+   "demo.html"
+  ],
+  "stat": {
+   "num": "20+",
+   "label": "home service businesses have chosen Avoca over Netic since 2025.",
+   "from": "Jan 2025",
+   "to": "Today"
+  },
+  "switched": {
+   "title": "Just some of the industry leaders that chose Avoca over Netic",
+   "logos": [
+    [
+     "https://cdn.sanity.io/images/neepyjvo/production/0a30d08c229be7d38106e27d99ce3f96fae62a6f-780x201.webp",
+     "Sila Services"
+    ],
+    [
+     "https://cdn.sanity.io/images/neepyjvo/production/61953f5ea6c3e538131875c6b52cb6359b20ee9a-960x960.jpg",
+     "Brody Pennell"
+    ],
+    [
+     "https://cdn.sanity.io/images/neepyjvo/production/fa02665f105a880d9408f53ca39c379e77e8f809-1607x575.png",
+     "Windows Nation"
+    ],
+    [
+     "https://cdn.sanity.io/images/neepyjvo/production/7b252b04d1de6410d46b37cf5a6ca54d95abae18-128x128.png",
+     "Milestone Electric"
+    ],
+    [
+     "https://cdn.sanity.io/images/neepyjvo/production/69b0b5aeefc17a996fea2eac5cefda1cb1e311ac-800x237.png",
+     "Authority Brands"
+    ],
+    [
+     "https://cdn.sanity.io/images/neepyjvo/production/f4e9c3654f1dcc0d895ab4b16ee7a8e570683a23-301x112.svg",
+     "Genz-Ryan"
+    ],
+    [
+     "https://cdn.sanity.io/images/neepyjvo/production/07aad6956e4b718594880c38c04c53ec13146bc5-2501x389.svg",
+     "Call Dad"
+    ],
+    [
+     "https://cdn.sanity.io/images/neepyjvo/production/6600c1209f05c9b9ae05fc37a1e933c38c787fc6-562x182.svg",
+     "HL Bowman"
+    ]
+   ]
+  }
+ },
+ "whyRows": {
+  "title": "Why businesses choose Avoca over Netic",
+  "lede": "",
+  "items": [
+   {
+    "title": "Built for multi-brand groups.\nWithout the seven-figure bill.",
+    "text": "Priced to your call volume, not Netic’s “high six- and seven-figure” deals.",
+    "tags": [
+     [
+      null,
+      "Seven-figure contract"
+     ],
+     [
+      null,
+      "Priced to your call volume"
+     ],
+     [
+      null,
+      "Your call volume"
+     ]
+    ]
+   },
+   {
+    "title": "Easy to use.\nYou’re in the driver’s seat.",
+    "text": "Your changes go live when you save. One Netic customer waited “days or weeks.”",
+    "tags": [
+     [
+      null,
+      "Fees | Weekend service fee | Off → On"
+     ],
+     [
+      null,
+      "Holidays | Christmas Eve | Open → Closed"
+     ],
+     [
+      null,
+      "Transfers | After-hours transfer | Dispatch line → On-call tech"
+     ]
+    ]
+   },
+   {
+    "title": "Faster to launch.\nLive in weeks, not months.",
+    "text": "Most teams are live in about 2 weeks. One Netic rollout took about three months.",
+    "tags": [
+     [
+      null,
+      "Your rules and job types | Avoca"
+     ],
+     [
+      null,
+      "Test calls | Avoca + you"
+     ],
+     [
+      null,
+      "Go live | Avoca"
+     ]
+    ]
+   }
+  ]
+ },
+ "related": [
+  [
+   "Avoca vs Broccoli",
+   "compare-avoca-vs-broccoli.html"
+  ],
+  [
+   "Avoca vs Hatch",
+   "compare-avoca-vs-hatch.html"
+  ],
+  [
+   "Avoca vs Podium",
+   "https://www.avoca.ai/compare/avoca-vs-podium"
+  ],
+  [
+   "Avoca vs SameDay",
+   "compare-avoca-vs-sameday.html"
+  ]
+ ],
+ "faqs": [
+  {
+   "q": "When is Netic the better choice?",
+   "a": "If you want an on-site team and a long rollout.\nNetic puts a team on site for its rollouts, which can take months. If you want to be live in weeks, with each brand on its own rules and one view across all of them, that’s Avoca."
+  },
+  {
+   "q": "How is Avoca priced compared to Netic?",
+   "a": "Avoca is sold as a subscription.\nEach plan fits the products you use and your call volume. Netic prices by quote and calls its own enterprise deals “high six- and seven-figure.” [Book a demo](https://www.avoca.ai/demo) to see what Avoca would cost you."
+  },
+  {
+   "q": "How long does it take to switch from Netic to Avoca?",
+   "a": "Most teams are live within a month of kickoff, often in about 2 weeks.\nCheck your Netic contract term first. Avoca then builds a fresh agent around your fees and job types and tests it with you on 10 to 15 calls."
+  },
+  {
+   "q": "Do Avoca and Netic both work with ServiceTitan?",
+   "a": "Yes, both are [ServiceTitan Certified Applications](https://www.avoca.ai/integrations/servicetitan).\nBeyond ServiceTitan, Avoca also books jobs into Housecall Pro and Jobber, and Netic’s integrations page lists neither."
+  },
+  {
+   "q": "How many customers does Avoca have, and who are they?",
+   "a": "Avoca is used by over 1,000 service businesses.\nThey include 50+ multi-brand groups, among them PE-backed platforms like Apex Service Partners, Sila Services (40+ brands) and TurnPoint."
+  },
+  {
+   "q": "How can I test Avoca or Netic before I commit?",
+   "a": "Hear it, then measure it.\n[Book a demo](https://www.avoca.ai/demo) and we’ll call an agent set up for your business together, live. Then run Avoca on some of your calls next to Netic and compare the bookings side by side in your own ServiceTitan."
+  },
+  {
+   "q": "Can I hear Avoca’s AI before I book a demo?",
+   "a": "Yes, you can [talk to Avoca’s AI CSR](https://www.avoca.ai/try-avoca) right now.\nPick a voice, add your info, and Avoca’s AI calls you. You’ll hear exactly what your customers hear."
+  }
+ ],
+ "questions": {
+  "title": "Questions to ask any AI partner",
+  "items": [
+   {
+    "q": "Will the AI follow my rules?",
+    "kind": "checklist",
+    "checklist": {
+     "title": "Avoca sticks to your rules",
+     "items": [
+      "Your service zones",
+      "Your service fees",
+      "Your job types",
+      "Your technicians’ open slots"
+     ]
+    },
+    "them": "",
+    "us": ""
+   },
+   {
+    "q": "Is the AI worth what I’m paying?",
+    "kind": "versus",
+    "versus": [
+     [
+      "Avoca",
+      "+60",
+      "",
+      "More booked jobs every month after adding Avoca, from the same number of calls"
+     ]
+    ],
+    "them": "",
+    "us": "",
+    "link": [
+     "Wondering how much more revenue your business can earn with Avoca?",
+     "#calc"
+    ]
+   },
+   {
+    "q": "Will the numbers match ServiceTitan?",
+    "kind": "versus",
+    "versus": [
+     [
+      "Avoca",
+      "99.8%",
+      "",
+      "of jobs Avoca books match ServiceTitan"
+     ]
+    ],
+    "them": "",
+    "us": ""
+   },
+   {
+    "q": "How fast can I go live and make changes?",
+    "kind": "quotes",
+    "quotes": [
+     [
+      "Netic had to spend three weeks in our office. It took three months of us really hammering it.",
+      "HVAC company that rolled out Netic"
+     ],
+     [
+      "I thought it would require a lot of hand-holding. I was surprised at how self-serve Avoca is.",
+      "Plumbing company on Avoca"
+     ]
+    ],
+    "them": "",
+    "us": ""
+   },
+   {
+    "q": "Will it work across all my brands and locations?",
+    "kind": "checklist",
+    "checklist": {
+     "title": "Built for multi-location companies",
+     "items": [
+      "One dashboard across every brand and location",
+      "Each brand gets its own agent and rules",
+      "SSO and role-based access",
+      "SOC 2 Type II"
+     ]
+    },
+    "them": "",
+    "us": ""
+   }
+  ]
+ },
+ "calc": {
+  "title": "How much more could you book with Avoca?",
+  "lede": "Businesses that switched from Netic typically booked 10 more jobs out of every 100 bookable calls.",
+  "calls": 1200,
+  "ticket": 2000,
+  "bookable": 0.4,
+  "lift": 0.1,
+  "callsLabel": "Monthly call volume",
+  "ticketLabel": "Average ticket price",
+  "outLabel": "Extra revenue a year with Avoca",
+  "fine": "Illustrative estimate, not a guarantee. Assumes 40% of calls are bookable and the typical 10-point gain businesses saw after switching from Netic."
+ },
+ "sideBySide": {
+  "title": "How do Avoca and Netic compare side by side?",
+  "lede": "",
+  "asof": "As of December 3, 2026. Netic column is from netic.ai, the ServiceTitan Marketplace and operator reports, as noted.",
+  "columns": [
+   "What to compare",
+   "Avoca",
+   "Netic"
+  ],
+  "groups": [
+   {
+    "label": "Where Avoca leads",
+    "rows": [
+     [
+      "Full platform",
+      "**Marketing and booking on one platform, today:** Attract and Direct Mail bring in customers, AI answers and books them, and Coach scores your CSRs",
+      "AI for calls, texts, chat, leads and outbound, plus CSR call scoring and analytics; marketing product “launching soon”"
+     ],
+     [
+      "Fit and price",
+      "**Priced to your call volume,** without the seven-figure contract",
+      "Six- and seven-figure contracts"
+     ],
+     [
+      "CRM",
+      "**Books into ServiceTitan, Housecall Pro, Jobber and more**",
+      "Books into ServiceTitan; no Housecall Pro or Jobber listed"
+     ],
+     [
+      "Setup",
+      "**We build it for you,** then test it with you on 10 to 15 calls",
+      "Deployment strategist and engineers on site for enterprise customers; one operator hosted them for three weeks"
+     ],
+     [
+      "Changes after go-live",
+      "**You make changes yourself,** any time",
+      "One operator says changes took “days or weeks”"
+     ],
+     [
+      "Reporting",
+      "**99.8% of AI-booked jobs match ServiceTitan**",
+      "One operator says they check every call by hand"
+     ]
+    ]
+   },
+   {
+    "label": "Where it’s closer",
+    "rows": [
+     [
+      "Enterprise scale",
+      "**10M+ AI calls at 1,000+ service businesses. SOC 2 Type II, SSO, hosted in the US**",
+      "SOC 2 Type II. Customers include national brands like ARS"
+     ],
+     [
+      "Outbound",
+      "**Campaigns to past customers, old estimates and maintenance members**",
+      "Campaigns, called Cultivate"
+     ],
+     [
+      "Support",
+      "**Implementation manager, customer success manager and engineers**",
+      "Advertises engineers on call 24/7"
+     ]
+    ]
+   }
+  ]
+ },
+ "operatorQuotes": {
+  "title": "What operators say about Avoca",
+  "slides": [
+   {
+    "name": "H.L. Bowman",
+    "quote": "We did a bunch of tests on Avoca’s AI and sent it to everybody we knew. They came back that Avoca was the best product.",
+    "by": "Bryan Enders, President, H.L. Bowman"
+   },
+   {
+    "name": "Metro Plumbing, Heating & Air",
+    "quote": "Netic’s inbound bot is like Avoca’s inbound bot three models ago.",
+    "by": "Metro Plumbing, Heating & Air, Avoca customer, Aug 2026"
+   },
+   {
+    "name": "Top Flight Electric",
+    "quote": "It’s an AI, but it doesn’t sound like an AI. It sounds like a real person.",
+    "by": "Jonathan Unzueta Rojas, Service Manager, Top Flight Electric"
+   }
+  ]
+ }
+}

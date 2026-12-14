@@ -1470,6 +1470,18 @@
       "destination": "/compare-avoca-vs-broccoli"
     },
     {
+      "source": "/compare/avoca-vs-hatch",
+      "destination": "/compare-avoca-vs-hatch"
+    },
+    {
+      "source": "/compare/avoca-vs-netic",
+      "destination": "/compare-avoca-vs-netic"
+    },
+    {
+      "source": "/compare/avoca-vs-sameday",
+      "destination": "/compare-avoca-vs-sameday"
+    },
+    {
       "source": "/field/raffle",
       "destination": "/field-raffle"
     },

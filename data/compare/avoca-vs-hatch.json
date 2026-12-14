@@ -1,0 +1,347 @@
+{
+ "slug": "avoca-vs-hatch",
+ "competitorName": "Hatch",
+ "seo": {
+  "seoTitle": "Avoca vs Hatch (2026): What Operators Told Us",
+  "metaDescription": "Compare Avoca and Hatch on who books the job, speed to lead, ServiceTitan match rate and go-live, and pick the right fit for your business."
+ },
+ "hero": {
+  "eyebrow": "Compare",
+  "headline": "Hatch takes a message, Avoca books the job.",
+  "subheading": "With Hatch, your team picks up whatever its AI can’t finish. Avoca’s AI answers every call, reaches every new lead within seconds, and books the job straight into your CRM.",
+  "primary": [
+   "Book a Demo",
+   "demo.html"
+  ],
+  "stat": {
+   "num": "60+",
+   "label": "home service businesses have chosen Avoca over Hatch since 2025.",
+   "from": "Jan 2025",
+   "to": "Today"
+  },
+  "switched": {
+   "title": "Just some of the industry leaders that chose Avoca over Hatch",
+   "logos": [
+    [
+     "https://cdn.sanity.io/images/neepyjvo/production/0a30d08c229be7d38106e27d99ce3f96fae62a6f-780x201.webp",
+     "Sila Services"
+    ],
+    [
+     "https://cdn.sanity.io/images/neepyjvo/production/61953f5ea6c3e538131875c6b52cb6359b20ee9a-960x960.jpg",
+     "Brody Pennell"
+    ],
+    [
+     "https://cdn.sanity.io/images/neepyjvo/production/fa02665f105a880d9408f53ca39c379e77e8f809-1607x575.png",
+     "Windows Nation"
+    ],
+    [
+     "https://cdn.sanity.io/images/neepyjvo/production/7b252b04d1de6410d46b37cf5a6ca54d95abae18-128x128.png",
+     "Milestone Electric"
+    ],
+    [
+     "https://cdn.sanity.io/images/neepyjvo/production/69b0b5aeefc17a996fea2eac5cefda1cb1e311ac-800x237.png",
+     "Authority Brands"
+    ],
+    [
+     "https://cdn.sanity.io/images/neepyjvo/production/f4e9c3654f1dcc0d895ab4b16ee7a8e570683a23-301x112.svg",
+     "Genz-Ryan"
+    ],
+    [
+     "https://cdn.sanity.io/images/neepyjvo/production/07aad6956e4b718594880c38c04c53ec13146bc5-2501x389.svg",
+     "Call Dad"
+    ],
+    [
+     "https://cdn.sanity.io/images/neepyjvo/production/6600c1209f05c9b9ae05fc37a1e933c38c787fc6-562x182.svg",
+     "HL Bowman"
+    ]
+   ]
+  }
+ },
+ "whyRows": {
+  "title": "Why businesses choose Avoca over Hatch",
+  "lede": "Booked jobs, one AI for every call, and a real go-live date.",
+  "items": [
+   {
+    "title": "The AI books the job.\nYour team doesn’t have to.",
+    "text": "Every lead gets a call and text in seconds. With Hatch, CSRs still “confirm bookings.”",
+    "tags": [
+     [
+      "mail",
+      "New lead | Arrives"
+     ],
+     [
+      "phone",
+      "AI call | 11 sec"
+     ],
+     [
+      "check",
+      "Booked | In ServiceTitan"
+     ]
+    ]
+   },
+   {
+    "title": "One AI for every call\nand every lead.",
+    "text": "Avoca’s AI handled 7.2M+ calls last year and works every lead in the same place.",
+    "tags": [
+     [
+      "phone",
+      "Inbound call | No heat upstairs"
+     ],
+     [
+      "mail",
+      "Web form lead | Water heater quote"
+     ],
+     [
+      "tag",
+      "Google LSA lead | Drain backing up"
+     ]
+    ]
+   },
+   {
+    "title": "Live in 15 days,\nnot “someday.”",
+    "text": "Tested with you on 10 to 15 calls. Hatch offers “no fixed timeline.”",
+    "tags": [
+     [
+      null,
+      "Kickoff"
+     ],
+     [
+      null,
+      "Build starts"
+     ],
+     [
+      null,
+      "Test calls | 10 to 15 with you"
+     ],
+     [
+      "check",
+      "Live | Median day 15"
+     ]
+    ]
+   }
+  ]
+ },
+ "related": [
+  [
+   "Avoca vs Broccoli",
+   "compare-avoca-vs-broccoli.html"
+  ],
+  [
+   "Avoca vs Netic",
+   "compare-avoca-vs-netic.html"
+  ],
+  [
+   "Avoca vs Podium",
+   "https://www.avoca.ai/compare/avoca-vs-podium"
+  ],
+  [
+   "Avoca vs SameDay",
+   "compare-avoca-vs-sameday.html"
+  ]
+ ],
+ "faqs": [
+  {
+   "q": "When is Hatch the better choice?",
+   "a": "Hatch fits remodelers on LeadPerfection or improveit 360.\nIf you want the AI itself to answer your phones, work every lead and book the job, that’s Avoca."
+  },
+  {
+   "q": "How is Avoca priced compared to Hatch?",
+   "a": "One monthly plan, built around the products you use and your call volume.\nHatch charges a platform fee plus usage, per location. [Book a demo](https://www.avoca.ai/demo) and we’ll price Avoca for your business."
+  },
+  {
+   "q": "How long does it take to switch from Hatch to Avoca?",
+   "a": "Most teams go live 2 to 3 weeks after kickoff.\nMany teams start Avoca while Hatch is still running and switch Hatch off when their term ends, so calls and leads are covered the whole time. Hatch plans are annual, so check your notice period."
+  },
+  {
+   "q": "Do Avoca and Hatch both work with ServiceTitan?",
+   "a": "Yes, both are [certified ServiceTitan partners](https://www.avoca.ai/integrations/servicetitan). The difference is who books the job.\nAvoca’s AI books the job in ServiceTitan itself. 99.8% of the jobs it books show up in ServiceTitan. Teams that switched from Hatch tell us their CSRs often had to finish the booking. Avoca also books into Housecall Pro."
+  },
+  {
+   "q": "Does Avoca text, or only answer calls?",
+   "a": "Both, with one AI.\nThe same AI that answers your phones calls and texts new leads from web forms, Google LSA, Yelp, Angi and Thumbtack within seconds. It also runs campaigns to past customers, open estimates and members."
+  },
+  {
+   "q": "How many customers does Avoca have, and who are they?",
+   "a": "Over 1,000 service brands and locations run on Avoca.\nAvoca’s AI handled 7.2M+ calls in the past year for businesses like Brody Pennell, Milestone, H.L. Bowman and one group with 40+ brands, some of the biggest multi-brand groups in the trades."
+  },
+  {
+   "q": "How can I test Avoca or Hatch before I commit?",
+   "a": "Hear it on your business, then measure it in your CRM.\n[Book a demo](https://www.avoca.ai/demo) and we’ll call an AI agent set up for your business together, live. Then give each vendor a day of your real leads and compare jobs booked in your CRM, not replies or “revenue influenced.”"
+  },
+  {
+   "q": "Can I hear Avoca’s AI before I book a demo?",
+   "a": "Yes, you can [talk to Avoca’s AI CSR](https://www.avoca.ai/try-avoca) right now.\nPick a voice, add your info, and Avoca’s AI calls you. You’ll hear exactly what your customers hear."
+  }
+ ],
+ "questions": {
+  "title": "Questions to ask any AI partner",
+  "items": [
+   {
+    "q": "Will it book the job, or hand it back to my team?",
+    "kind": "quotes",
+    "quotes": [
+     [
+      "Our CSRs just monitored Hatch all day. So they had to catch it, call it, confirm it, and book it.",
+      "Roofing company that used Hatch"
+     ],
+     [
+      "I saw all the jobs booked on the board with the information needed.",
+      "President of a home services company"
+     ]
+    ],
+    "them": "",
+    "us": ""
+   },
+   {
+    "q": "Is the AI worth what I’m paying?",
+    "kind": "versus",
+    "versus": [
+     [
+      "Avoca",
+      "+60",
+      "",
+      "More booked jobs every month after adding Avoca"
+     ]
+    ],
+    "them": "",
+    "us": "",
+    "link": [
+     "Wondering how much more revenue your business can earn with Avoca?",
+     "#calc"
+    ]
+   },
+   {
+    "q": "Will my AI tool match my CRM?",
+    "kind": "versus",
+    "versus": [
+     [
+      "Avoca",
+      "99.8%",
+      "",
+      "of jobs Avoca’s AI books show up in ServiceTitan"
+     ]
+    ],
+    "them": "",
+    "us": ""
+   },
+   {
+    "q": "Can my team make changes fast?",
+    "kind": "versus",
+    "versus": [
+     [
+      "Avoca",
+      "3 in 5",
+      "",
+      "Avoca customers made their own changes last month"
+     ]
+    ],
+    "them": "",
+    "us": ""
+   }
+  ]
+ },
+ "calc": {
+  "title": "How much more could you book with Avoca?",
+  "lede": "Businesses that switched from Hatch typically booked 10 more jobs out of every 100 bookable calls.",
+  "calls": 1200,
+  "ticket": 2000,
+  "bookable": 0.4,
+  "lift": 0.1,
+  "callsLabel": "Monthly call volume",
+  "ticketLabel": "Average ticket price",
+  "outLabel": "Extra revenue a year with Avoca",
+  "fine": "Illustrative estimate, not a guarantee. Assumes 40% of calls are bookable and the typical 10-point gain businesses saw after switching from Hatch."
+ },
+ "sideBySide": {
+  "title": "How do Avoca and Hatch compare side by side?",
+  "lede": "Both are certified ServiceTitan partners that book into it and run texting campaigns. Only Avoca’s AI finishes the booking itself, and 99.8% of those jobs show up in ServiceTitan.",
+  "asof": "As of December 7, 2026. Hatch column is from usehatchapp.com and operator reports, as noted.",
+  "columns": [
+   "What to compare",
+   "Avoca",
+   "Hatch"
+  ],
+  "groups": [
+   {
+    "label": "Where Avoca leads",
+    "rows": [
+     [
+      "Who books the job",
+      "**The AI books it in the call or text,** straight into your CRM",
+      "“Someone on your team will need to convert the booking to a job.”"
+     ],
+     [
+      "Booked jobs",
+      "**60+ additional booked jobs a month** from the same number of calls",
+      "One operator says they pay for leads they can’t even talk to"
+     ],
+     [
+      "Speed to lead",
+      "**Calls and texts each new lead** in a median of 11 seconds",
+      "Switchers tell us new leads could wait 15 minutes to reach Hatch"
+     ],
+     [
+      "Reporting",
+      "**Results live in your ServiceTitan**",
+      "Results live in Hatch"
+     ],
+     [
+      "Making changes",
+      "**Make the changes yourself,** live when you need them",
+      "One operator says changes go through support"
+     ],
+     [
+      "Go-live",
+      "**Most customers go live 2 to 3 weeks after kickoff**",
+      "“There’s no fixed timeline.”"
+     ],
+     [
+      "CRM",
+      "**ServiceTitan (certified, with Adaptive Capacity), Housecall Pro** and more",
+      "ServiceTitan, Jobber and more. No Housecall Pro"
+     ]
+    ]
+   },
+   {
+    "label": "Where it’s closer",
+    "rows": [
+     [
+      "Texting and campaigns",
+      "**Runs texting and campaigns**",
+      "Campaign builder and shared inbox"
+     ],
+     [
+      "Lead sources",
+      "**Connects Google LSA, Yelp, Angi and Thumbtack**",
+      "Lists 24 sources; owned by Yelp"
+     ],
+     [
+      "Coaching",
+      "**Avoca Coach scores your CSRs’ calls** against your own scorecard",
+      "Scores CSR calls and offers “review tools” for managers"
+     ]
+    ]
+   }
+  ]
+ },
+ "operatorQuotes": {
+  "title": "What operators say about Avoca",
+  "slides": [
+   {
+    "name": "H.L. Bowman",
+    "quote": "We did a bunch of tests on Avoca’s AI and sent it to everybody we knew. They came back that Avoca was the best product.",
+    "by": "Bryan Enders, President, H.L. Bowman"
+   },
+   {
+    "name": "Owner of a chimney services company",
+    "quote": "I think you guys are a better company than Hatch. Your product makes more sense in general.",
+    "by": "Owner of a chimney services company, Moving from Hatch to Avoca"
+   },
+   {
+    "name": "Top Flight Electric",
+    "quote": "It’s an AI, but it doesn’t sound like an AI. It sounds like a real person.",
+    "by": "Jonathan Unzueta Rojas, Service Manager, Top Flight Electric"
+   }
+  ]
+ }
+}

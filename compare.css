@@ -949,3 +949,7 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 img:is([src*="brody-white"], [src*="shipley-white"]) { filter: none !important; } /* layered white Brody logo: no flat-white filter */
 /* (Dec 11) FAQ side inset matches the segment pages' (~140px from the screen edge at 1440) */
 @media (min-width: 1024px) { .cp-faq-dark .cms-wrap { padding-left: clamp(24px, 2.2vw, 40px); padding-right: clamp(24px, 2.2vw, 40px); } }
+/* (Dec 14) checklist proof (Sanity "checklist"): ticked rules, same rule lines as the team list */
+.cp-qa-check { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid color-mix(in srgb, var(--navy) 18%, var(--cream-2)); }
+.cp-qa-check li { display: flex; gap: 10px; padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--navy) 18%, var(--cream-2)); font: 500 1rem/1.35 var(--font-sans); color: var(--navy); }
+.cp-qa-check svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--blue); }

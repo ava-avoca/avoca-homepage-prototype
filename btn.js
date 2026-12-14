@@ -50,7 +50,10 @@
   const placeBlk = (b) => {
     if (b.hasAttribute("data-blk-lock")) return; // the page fixed where the square grows (talk page Call me: inside, Dec 11)
     const r = b.getBoundingClientRect();
-    const full = b.parentElement && r.width >= b.parentElement.clientWidth - 2;
+    // full-width = stretched past its own label; a parent that merely shrink-wraps one button doesn't count (PE hero, Dec 14)
+    const lab = b.querySelector(":scope > .btn-label"), cs = getComputedStyle(b);
+    const fit = lab ? lab.getBoundingClientRect().width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) : r.width;
+    const full = b.parentElement && r.width >= b.parentElement.clientWidth - 2 && r.width > fit + 8;
     if (full) { b.dataset.blk = "full"; return; } // any full-width button gets the demo-form behaviour: the square grows inside (Dec 13)
     if (!b.closest(FORM)) { delete b.dataset.blk; return; }
     const need = r.right + r.height;

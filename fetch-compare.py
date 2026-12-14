@@ -19,13 +19,13 @@ Q = """{
     headline, intro, switched, "switchedCustomers": switchedCustomers[]->{"name": title, "logo": logoImage.asset->url},
     whyIntro, whyRows[]{title, text, tags[]{text, icon}},
     questions[]{question, proof, quotes[]{text, source}, beforeAfter{about, footnote, rows[]{label, before, after}},
-      headToHead, them, us, linkToCalculator},
+      headToHead, checklist, them, us, linkToCalculator},
     typicalLift, tableIntro, tableRows[]{topic, where, them, avoca}, checked,
     "operatorQuotes": operatorQuotes[]->{quote, authorName, authorTitle, company},
     faqs[]{question, answer}
   }
 }"""
-KIND = {"quotes": "quotes", "beforeAfter": "bars", "headToHead": "versus", "supportTeam": "team"}
+KIND = {"quotes": "quotes", "beforeAfter": "bars", "headToHead": "versus", "supportTeam": "team", "checklist": "checklist"}
 GROUPS = {"leads": "Where Avoca leads", "closer": "Where it’s closer"}
 
 def num(x):  # 74.0 -> 74, 3.5 -> 3.5
@@ -75,8 +75,9 @@ def page(p, S, pages, old):
             it["bars"] = [[r["label"], num(r["before"]), num(r["after"]), f"+{num(r['after'] - r['before'])} points"] for r in b["rows"]]
             it["note"] = b.get("footnote")
         if k == "versus":
-            h = q["headToHead"]; it["versus"] = [[who, h[s]["number"], h[s]["unit"], h[s]["text"]] for who, s in (("Avoca", "avoca"), (comp, "them"))]
-        it["them"], it["us"] = q["them"], q["us"]
+            h = q["headToHead"]; it["versus"] = [[who, h[s].get("number") or "", h[s].get("unit") or "", h[s].get("text") or ""] for who, s in (("Avoca", "avoca"), (comp, "them")) if h.get(s)]  # (Dec 14) a side still being written in Sanity is left out, not a crash
+        if k == "checklist": c = q.get("checklist") or {}; it["checklist"] = {"title": c.get("title") or "", "items": c.get("items") or []}
+        it["them"], it["us"] = q.get("them") or "", q.get("us") or ""
         if q.get("linkToCalculator"): it["link"] = [S["calculatorLink"], "#calc"]
         qs.append(it)
     if qs: out["questions"] = {"title": S["questionsTitle"], "items": qs}

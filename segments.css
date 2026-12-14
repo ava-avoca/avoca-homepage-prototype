@@ -1558,3 +1558,6 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
 .dm:has(#peForm) .pe-form > button[type="submit"] { margin-top: 28px; }
 .dm:has(#peForm) .pe-fine { margin-top: 12px; }
 .dm:has(#peForm) .pe-note textarea { font-size: 18px; padding: 18px 26px; min-height: 112px; }
+/* (Dec 14) PE modal in the industry pages' simple card: the form lines up with the title (40px sides, 24px on phones) */
+dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 40px 36px; }
+@media (max-width: 860px) { dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 24px 28px; } }

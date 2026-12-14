@@ -74,7 +74,7 @@ top = f'''<body class="cms">
 tail = f'''
 {cta}
 {footer}
-  <script src="btn.js?v=21"></script>
+  <script src="btn.js?v=22"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="data/customers.js?v={{V}}"></script>
@@ -94,7 +94,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "459"  # bumped Dec 14 (blog live images, trade links)
+V = "460"  # bumped Dec 14 (blog live images, trade links)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -284,7 +284,7 @@ talk = thead.replace("{TITLE}", "Talk to Avoca's AI CSR | Avoca") + "\n" + f"""<
     <section class="vox-form" id="voxForm" aria-label="Your details" hidden></section>
     <section class="vox-call" id="voxCall" aria-label="The call" hidden></section>
   </main>
-  <script src="btn.js?v=21"></script>
+  <script src="btn.js?v=22"></script>
   <script src="data/talk.js?v={{V}}"></script>
   <script src="talk.js?v={{V}}"></script>
   <script src="cta-form.js?v={{V}}"></script>
@@ -316,7 +316,7 @@ for _slug, _greet, _desc, _title in [
 phead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V}" />\n</head>')
 ptail = f"""
 {footer}
-  <script src="btn.js?v=21"></script>
+  <script src="btn.js?v=22"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -466,7 +466,7 @@ print("built podcast.html")
 ehead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V}" />\n  <link rel="stylesheet" href="events.css?v={V}" />\n</head>')
 etail = f"""
 {footer}
-  <script src="btn.js?v=21"></script>
+  <script src="btn.js?v=22"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="data/events.js?v={{V}}"></script>
@@ -559,7 +559,7 @@ demo = dhead.replace("{TITLE}", "Book a Demo | Avoca") + "\n" + f"""<body class=
     <a class="dm-foot-logo" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon.svg" width="22" height="22" alt=""><img src="assets/logo-wordmark.svg" width="60" height="12" alt=""></a>
 {ticker}
   </footer>
-  <script src="btn.js?v=21"></script>
+  <script src="btn.js?v=22"></script>
   <script src="data/customers.js?v={{V}}"></script>
   <script src="demo.js?v={{V}}"></script>
   <script src="cta-form.js?v={{V}}"></script>
@@ -655,7 +655,7 @@ def _cpqs(c):
         if k == "bars":
             out = f'<p class="cp-qa-sub">{e(it["sub"])}</p>'
             for lab, a, b, dl in it["bars"]:
-                out += f'<div class="cp-qa-bars"><div class="cp-qa-bh"><b>{e(lab)}</b><span class="cp-qa-delta"><strong>{e(dl.split(" ", 1)[0])}</strong> {e(dl.split(" ", 1)[1] if " " in dl else "")}</span></div><div class="cp-qa-bar is-them"><span>On Broccoli</span><div class="cp-qa-hb" role="img" aria-label="{a}%"><i style="width:{a}%"></i></div><em>{a}%</em></div><div class="cp-qa-bar is-us"><span>On Avoca</span><div class="cp-qa-hb" role="img" aria-label="{b}%"><i style="width:{b}%"></i></div><em>{b}%</em></div></div>'
+                out += f'<div class="cp-qa-bars"><div class="cp-qa-bh"><b>{e(lab)}</b><span class="cp-qa-delta"><strong>{e(dl.split(" ", 1)[0])}</strong> {e(dl.split(" ", 1)[1] if " " in dl else "")}</span></div><div class="cp-qa-bar is-them"><span>On {e(c.get("competitorName") or "them")}</span><div class="cp-qa-hb" role="img" aria-label="{a}%"><i style="width:{a}%"></i></div><em>{a}%</em></div><div class="cp-qa-bar is-us"><span>On Avoca</span><div class="cp-qa-hb" role="img" aria-label="{b}%"><i style="width:{b}%"></i></div><em>{b}%</em></div></div>'
             return out + f'<p class="cp-qa-note">{e(it["note"])}</p>'
         if k == "versus":
             # Avoca's match sits inside two near-identical rings, zoomed in so far they run off the box: its jobs and
@@ -663,12 +663,17 @@ def _cpqs(c):
             rings = ('<svg class="cp-vs-rings" viewBox="0 0 400 400" aria-hidden="true">'
                      '<circle class="st" cx="198" cy="203" r="194"/><circle class="av" cx="200" cy="200" r="194"/></svg>')
             return '<div class="cp-qa-vs is-rings">' + rings + "".join(f'<div class="cp-qa-vs-c{" is-us" if i == 0 else ""}"><span class="cp-qa-who">{e(w)}</span><div class="cp-vs-num"><b>{e(n)}</b><span class="cp-qa-unit">{e(u)}</span></div><p>{e(t)}</p></div>' for i, (w, n, u, t) in enumerate(it["versus"])) + '</div>'
+        if k == "checklist":  # (Dec 14) Sanity's checklist proof: a title and the rules Avoca keeps, each ticked
+            cl = it.get("checklist") or {}
+            return (f'<p class="cp-qa-sub">{e(cl["title"])}</p>' if cl.get("title") else "") + '<ul class="cp-qa-check">' + "".join(f'<li>{V}<span>{e(x)}</span></li>' for x in cl.get("items", [])) + '</ul>'
         if k == "team":
             return quotes(it) + '<dl>' + "".join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in it["rows"]) + '</dl>'
         return ""
     def box(it):
         link = f'<a class="cp-qa-link" href="{it["link"][1]}">{e(it["link"][0])}{ARW}</a>' if it.get("link") else ""
-        return f'<article class="cp-qa cp-qa-{it["kind"]}"><h3>{e(it["q"])}</h3><div class="cp-qa-proof">{body(it)}</div><div class="cp-qa-verdict"><p class="is-them">{X}{e(it["them"])}</p><p class="is-us">{V}{e(it["us"])}</p>{link}</div></article>'
+        vs = (f'<p class="is-them">{X}{e(it["them"])}</p>' if it.get("them") else "") + (f'<p class="is-us">{V}{e(it["us"])}</p>' if it.get("us") else "")
+        verdict = f'<div class="cp-qa-verdict">{vs}{link}</div>' if vs or link else ""  # checklist boxes carry no verdict
+        return f'<article class="cp-qa cp-qa-{it["kind"]}"><h3>{e(it["q"])}</h3><div class="cp-qa-proof">{body(it)}</div>{verdict}</article>'
     return f'''<section class="cp-qsec bp" data-frame="on" aria-labelledby="cpQsH">{FRAME}<div class="cms-wrap">
       <h2 class="cp-h2" id="cpQsH">{e(q["title"])}</h2>
       <div class="cp-qas">{"".join(box(it) for it in q["items"])}</div>
@@ -842,7 +847,7 @@ chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.go
 ctail = f"""
 {cta}
 {footer}
-  <script src="btn.js?v=21"></script>
+  <script src="btn.js?v=22"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="cta-form.js?v=7"></script>
   <script src="sky.js?v=1"></script>
@@ -1346,7 +1351,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
     </section>
   </main>
 {{footer}}
-  <script src="btn.js?v=21"></script>
+  <script src="btn.js?v=22"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -2086,7 +2091,7 @@ for P in _sg:
 """ if P.get("trust") else ""}  </main>
 {close}
 {footer}
-  <script src="btn.js?v=21"></script>
+  <script src="btn.js?v=22"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -2103,8 +2108,13 @@ for P in _sg:
 </html>
 """
     if H.get("layout") == "careers":  # PE: both CTAs open the book-a-demo modal (Figma 2606:2986; segments.css .dm, segments.js)
-        pg = pg.replace("</body>", _sgmodal(P) + "\n</body>", 1)
         _F = P.get("modal", {}).get("form")
+        _m = _sgmodal(P)
+        if _F:  # (Dec 14) Esteban: the PE modal takes the industry pages' simple card: no photo carousel on the left, no mail Lottie
+            _m = _m.replace('<dialog class="dm"', '<dialog class="dm dm-simple"', 1)
+            _m, _n = re.subn(r'\n\s*<div class="dm-art".*?\n      </div>\n', "\n", _m, count=1, flags=re.S); assert _n == 1
+            _m = re.sub(r'<svg class="cta-mail" data-lt="mail".*?</svg>', "", _m, flags=re.S)
+        pg = pg.replace("</body>", _m + "\n</body>", 1)
         if _F:  # this page sends leads to the PE team instead of booking demos: nav CTA + closing CTA title follow
             # (Dec 11) the nav CTA stays "Book a Demo" to the demo page on every page (Esteban); only the hero + closing CTAs go to the PE team
             pg = pg.replace('id="ctaTitle">Get a 30 min walkthrough<', f'id="ctaTitle">{_e(_F["cta_title"])}<', 1)
@@ -2413,7 +2423,7 @@ outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" 
   </main>
 {_ob_close}
 {footer}
-  <script src="btn.js?v=21"></script>
+  <script src="btn.js?v=22"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -3004,7 +3014,7 @@ def _pr_page(P):
 ''' if stories else ""}{faq}  </main>
 {close}
 {_pr_links(footer)}
-  <script src="btn.js?v=21"></script>
+  <script src="btn.js?v=22"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -3244,7 +3254,7 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
     <div class="pt-modal-bar"><h2 id="ptModalTitle">Partner application</h2><button type="button" class="pt-modal-x" aria-label="Close" data-close><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
     <iframe title="Partner application form" loading="lazy"></iframe>
   </dialog>
-  <script src="btn.js?v=21"></script>
+  <script src="btn.js?v=22"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -3331,7 +3341,7 @@ refer = rfhead.replace("{TITLE}", f'{_e(_rf["seo_title"])} | Avoca') + "\n" + to
     </section>
   </main>
 {footer}
-  <script src="btn.js?v=21"></script>
+  <script src="btn.js?v=22"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
@@ -3529,7 +3539,7 @@ presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class=
     </section>
   </main>
 {footer}
-  <script src="btn.js?v=21"></script>
+  <script src="btn.js?v=22"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="press-kit.js?v={{V}}"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
