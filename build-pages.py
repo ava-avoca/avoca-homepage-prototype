@@ -94,7 +94,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "458"  # bumped Dec 14 (blog live images, trade links)
+V = "459"  # bumped Dec 14 (blog live images, trade links)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">

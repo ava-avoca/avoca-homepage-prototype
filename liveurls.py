@@ -67,8 +67,9 @@ def relink_files(paths):
             t = t.replace('<base href="/">', f'<base href="/">\n  <meta name="avoca-page" content="{stem}">\n  <script src="/liveurls.js?v=1"></script>', 1)
         # pages built from index.html's chrome inherit its head: always re-stamp this page's own stem
         t = re.sub(r'<meta name="avoca-page" content="[^"]*">', f'<meta name="avoca-page" content="{stem}">', t)
-        if 'id="osano-preload"' not in t:  # (Dec 14) consent + tracking, exactly as the live site's root layout (see consent.js)
-            t = t.replace("<head>", "<head>\n" + CONSENT_HEAD, 1)
+        # (Dec 14) consent + tracking, exactly as the live site's root layout (see consent.js): always the current block, first in <head>
+        t = re.sub(r'\s*<script id="osano-preload">.*?<script src="/consent\.js\?v=\d+" defer></script>(\s*<style id="osano-widget-off">.*?</style>)?', "", t, flags=re.S)
+        t = t.replace("<head>", "<head>\n" + CONSENT_HEAD, 1)
         if "ns.html?id=GTM" not in t:
             t = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + GTM_NOSCRIPT, t, count=1)
         if t != s: open(f, "w").write(t); n += 1
@@ -114,5 +115,6 @@ CONSENT_HEAD = f"""  <script id="osano-preload">
       }})(window,document,'script','dataLayer','{GTM_ID}');
   </script>
   <script id="osano-cmp" src="{_OSANO}" defer></script>
-  <script src="/consent.js?v=1" defer></script>"""
+  <script src="/consent.js?v=3" defer></script>
+  <style id="osano-widget-off">.osano-cm-widget{{display:none!important}}</style>"""
 GTM_NOSCRIPT = f'\n  <noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'

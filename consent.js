@@ -205,5 +205,27 @@
     const poll = setInterval(() => { if (attach()) clearInterval(poll); }, 50);
   };
   window.avocaOpenCookiePreferences = () => window.Osano?.cm?.showDrawer();
+  // (Dec 14) "Your Privacy Choices" (the privacy policy's opt-out link) replaces Osano's floating cookie icon: any
+  // [data-privacy-choices] link opens Osano's preferences drawer; without Osano it falls through to the policy's "Your Choices".
+  // on window, capture: runs before btn.js's page-exit wipe (document capture) on full-screen pages
+  window.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("[data-privacy-choices]"); if (!a || !window.Osano?.cm) return;
+    e.preventDefault(); e.stopImmediatePropagation(); window.Osano.cm.showDrawer();
+  }, true);
+  // pages without the site footer (demo, partner, talk, podcast, 404...) get the same link, in a quiet line at the end of the page
+  const addLink = () => {
+    if (document.querySelector("[data-privacy-choices]")) return;
+    const p = document.createElement("p"); p.className = "pc-line";
+    p.innerHTML = '<a href="/legal/privacy-policy">Privacy Policy</a><a href="/legal/privacy-policy#your-choices" data-privacy-choices>Your Privacy Choices</a>';
+    const st = document.createElement("style");
+    st.textContent = ".pc-line{display:flex;gap:16px;justify-content:center;margin:0;padding:20px 24px 24px;font:500 12px/1.2 'Instrument Sans',system-ui,sans-serif}"
+      + ".pc-line a{color:inherit;opacity:.6;text-decoration:none}.pc-line a:hover,.pc-line a:focus-visible{opacity:1;text-decoration:underline}"
+      + ".pc-line.pc-pin{position:fixed;left:0;bottom:0;z-index:30;justify-content:flex-start;padding:12px 16px;pointer-events:none}.pc-line.pc-pin a{pointer-events:auto}";
+    document.head.appendChild(st); document.body.appendChild(p);
+    // full-screen pages (no page scroll): pin it to the bottom-left corner as small text so it stays reachable
+    const cs = getComputedStyle(document.body), root = getComputedStyle(document.documentElement);
+    if (/hidden|clip/.test(cs.overflowY + root.overflowY) || document.documentElement.scrollHeight <= innerHeight + 2) p.classList.add("pc-pin");
+  };
+  document.readyState === "complete" ? addLink() : addEventListener("load", addLink);
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", start) : start();
 })();
