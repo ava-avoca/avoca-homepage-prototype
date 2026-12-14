@@ -245,7 +245,11 @@
   // trades list: customers home and blog home
   {
     const TRADES = [["HVAC", "Heating, cooling and air quality"], ["Pest Control", "Recurring service and one-off treatments"], ["Energy & Fuel Delivery", "Heating oil, propane and service plans"], ["Garage Door", "Repairs, installs and new builds"], ["Automotive", "Repairs, maintenance and inspections"], ["Restoration", "Water, fire and mold damage"], ["Home Improvement", "Roofing, windows and remodels"], ["Plumbing", "Drains, leaks and water heaters"]];
-    const trEl = document.getElementById("chTrades"); if (trEl) trEl.innerHTML = TRADES.map(([t, d]) => `<a href="#" class="ch-trade"><b>${t}</b>${d ? `<span>${d}</span>` : ""}<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>`).join("");
+    // (Dec 14) each trade opens its industry page (live paths); trades without one go to Home services
+    const TRADE_HREF = { "HVAC": "/industries/hvac", "Pest Control": "/industries/pest-control", "Energy & Fuel Delivery": "/industries/energy", "Garage Door": "/industries/garage-door",
+      "Automotive": "/industries/automotive", "Restoration": "/industries/restoration-services", "Home Improvement": "/industries/home-services", "Plumbing": "/industries/plumbing",
+      "Electrical": "/industries/electrical", "Roofing": "/industries/roofing", "Movers": "/industries/movers", "Junk Removal": "/industries/junk-removal" };
+    const trEl = document.getElementById("chTrades"); if (trEl) trEl.innerHTML = TRADES.map(([t, d]) => `<a href="${TRADE_HREF[t] || "/industries/home-services"}" class="ch-trade"><b>${t}</b>${d ? `<span>${d}</span>` : ""}<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>`).join("");
   }
 
   // ---------------- CMS story ----------------

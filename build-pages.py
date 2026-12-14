@@ -94,7 +94,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "457"  # bumped Dec 14 (live URLs, partner pages, raffle, events, avo messaging)
+V = "458"  # bumped Dec 14 (blog live images, trade links)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -544,7 +544,7 @@ demo = dhead.replace("{TITLE}", "Book a Demo | Avoca") + "\n" + f"""<body class=
         </div>
         <div class="dm-trust">
           <p>Trusted by 1,000+ service businesses</p>
-          <div class="dm-logos">{"".join(f'<img src="assets/{f}" alt="{a}" loading="lazy">' for f, a in DM_LOGOS)}</div>
+          <div class="dm-logos">{"".join(f'<img src="assets/{f}" alt="{a}" loading="lazy">' for f, a in DM_LOGOS[:4])}</div>
         </div>
       </div>
     </section>
