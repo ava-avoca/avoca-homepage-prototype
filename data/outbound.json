@@ -14,7 +14,7 @@
     },
     "cta2": {
       "label": "Genz-Ryan Case Study",
-      "href": "customer.html?slug=genz-ryan-outbound"
+      "href": "/customers/genz-ryan-outbound"
     }
   },
   "film": {
@@ -99,7 +99,7 @@
         "name": "Genz-Ryan",
         "title": "115 jobs booked in a month",
         "stat": "400–450 texts → 70 jobs",
-        "href": "customer.html?slug=genz-ryan-outbound",
+        "href": "/customers/genz-ryan-outbound",
         "img": "assets/placeholders/unsplash-1547609434-b732edfee020.jpg",
         "youtube": ""
       },
@@ -111,7 +111,7 @@
         "quote": "It was just walking into the office on Monday morning and seeing all the jobs booked on the board with all the information needed.",
         "by": "Garrett Incze",
         "role": "President, GBI Pools",
-        "href": "customer.html?slug=gbi-pools-outbound",
+        "href": "/customers/gbi-pools-outbound",
         "img": "assets/placeholders/unsplash-1779031242515-205111711b23.jpg",
         "youtube_later": "3aTIBCTsG-o"
       }

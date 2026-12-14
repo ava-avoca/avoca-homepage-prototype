@@ -32,7 +32,7 @@
     ["Simple Scheduler", /Simple Scheduler|web schedul/i], ["Web Chat", /Web Chat|\bchat\b/i], ["Human in the Loop", /Human[- ]in[- ]the[- ]Loop/i], ["Direct Mail", /Direct Mail/i], ["Attract", /Avoca Attract/i]];
   const P_ICONS = {"Responder": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M201.89,54.66A103.43,103.43,0,0,0,128.79,24H128A104,104,0,0,0,24,128v56a24,24,0,0,0,24,24H64a24,24,0,0,0,24-24V144a24,24,0,0,0-24-24H40.36A88.12,88.12,0,0,1,190.54,65.93,87.39,87.39,0,0,1,215.65,120H192a24,24,0,0,0-24,24v40a24,24,0,0,0,24,24h24a24,24,0,0,1-24,24H136a8,8,0,0,0,0,16h56a40,40,0,0,0,40-40V128A103.41,103.41,0,0,0,201.89,54.66ZM64,136a8,8,0,0,1,8,8v40a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V136Zm128,56a8,8,0,0,1-8-8V144a8,8,0,0,1,8-8h24v56Z\"/></svg>", "Speed to Lead": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z\"/></svg>", "Simple Scheduler": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z\"/></svg>", "Outbound": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z\"/></svg>", "Coach": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M251.76,88.94l-120-64a8,8,0,0,0-7.52,0l-120,64a8,8,0,0,0,0,14.12L32,117.87v48.42a15.91,15.91,0,0,0,4.06,10.65C49.16,191.53,78.51,216,128,216a130,130,0,0,0,48-8.76V240a8,8,0,0,0,16,0V199.51a115.63,115.63,0,0,0,27.94-22.57A15.91,15.91,0,0,0,224,166.29V117.87l27.76-14.81a8,8,0,0,0,0-14.12ZM128,200c-43.27,0-68.72-21.14-80-33.71V126.4l76.24,40.66a8,8,0,0,0,7.52,0L176,143.47v46.34C163.4,195.69,147.52,200,128,200Zm80-33.75a97.83,97.83,0,0,1-16,14.25V134.93l16-8.53ZM188,118.94l-.22-.13-56-29.87a8,8,0,0,0-7.52,14.12L171,128l-43,22.93L25,96,128,41.07,231,96Z\"/></svg>", "Attract": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M207,50.25A87.46,87.46,0,0,0,144.6,24h-.33A87.48,87.48,0,0,0,82,49.81L20.61,112a16,16,0,0,0,.06,22.56l28.66,28.66a15.92,15.92,0,0,0,11.32,4.69h.09a16,16,0,0,0,11.36-4.82L133,100.69a16.08,16.08,0,0,1,22.41-.21,15.6,15.6,0,0,1,4.73,11.19,16.89,16.89,0,0,1-4.85,12L93,183.88a16,16,0,0,0-.17,22.79l28.66,28.66a16.06,16.06,0,0,0,22.52.12L205.81,175C240.26,140.5,240.79,84.56,207,50.25ZM60.65,151.89,32,123.24,55.8,99.12l28.52,28.52ZM132.79,224l-28.68-28.65,24.38-23.57L157,200.32Zm61.76-60.44-26.11,25.54L140,160.68l26.44-25.57.1-.09a33,33,0,0,0,9.57-23.5A31.44,31.44,0,0,0,166.47,89a32.2,32.2,0,0,0-44.9.5L95.49,116.18,67,87.74,93.35,61.09A71.51,71.51,0,0,1,144.27,40h.27a71.55,71.55,0,0,1,51.05,21.48C223.25,89.55,222.75,135.38,194.55,163.58Z\"/></svg>", "Web Chat": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M168,112a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,112Zm-8,24H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm72-8A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z\"/></svg>", "Human in the Loop": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M201.89,54.66A103.43,103.43,0,0,0,128.79,24H128A104,104,0,0,0,24,128v56a24,24,0,0,0,24,24H64a24,24,0,0,0,24-24V144a24,24,0,0,0-24-24H40.36A88.12,88.12,0,0,1,190.54,65.93,87.39,87.39,0,0,1,215.65,120H192a24,24,0,0,0-24,24v40a24,24,0,0,0,24,24h24a24,24,0,0,1-24,24H136a8,8,0,0,0,0,16h56a40,40,0,0,0,40-40V128A103.41,103.41,0,0,0,201.89,54.66ZM64,136a8,8,0,0,1,8,8v40a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V136Zm128,56a8,8,0,0,1-8-8V144a8,8,0,0,1,8-8h24v56Z\"/></svg>", "Direct Mail": "<svg viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M104,152a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16H96A8,8,0,0,1,104,152Zm136-36v60a16,16,0,0,1-16,16H136v32a8,8,0,0,1-16,0V192H32a16,16,0,0,1-16-16V116A60.07,60.07,0,0,1,76,56h76V24a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H168V56h12A60.07,60.07,0,0,1,240,116ZM120,176V116a44,44,0,0,0-88,0v60Zm104-60a44.05,44.05,0,0,0-44-44H168v72a8,8,0,0,1-16,0V72H116.75A59.84,59.84,0,0,1,136,116v60h88Z\"/></svg>"};
   const productsOf = (c) => [...new Set([...c.products.map(pname), ...MENTIONS.filter(([, r]) => r.test(c.body || "")).map(([n]) => n)])];
-  const url = (c) => `customer.html?slug=${encodeURIComponent(c.slug)}`;
+  const url = (c) => `/customers/${encodeURIComponent(c.slug)}`;
   // a headline number pulled from the story ("16.4x", "$100M+", "90%"…) for cards and stat callouts
   const STAT_RE = /(\$?\d[\d,.]*\s?(?:x|%|M\+?|K\+?|\+)|\$\d[\d,.]*)/i;
   // bullets under a "## Before…" heading are the problem, not results: skip them (HL Bowman's "$350 cost per conversion")
@@ -81,6 +81,47 @@
     const logo = CARD_LOGO[c.name] || (c.logo ? img(c.logo, 400) : "");
     return `<a class="bl-card ch-card2" href="${url(c)}"><span class="bl-card-img${c.thumb ? "" : " cr-skel"}">${c.thumb ? `<img loading="lazy" src="${img(c.thumb, 720)}" alt="">` : ""}${logo ? `<span class="ch-card2-lg"><img loading="lazy" src="${logo}" alt=""></span>` : ""}<span class="ch-card2-go" aria-hidden="true">Read more<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span>
     <span class="bl-card-txt"><b title="${esc(c.title || c.name)}">${esc(CARD_T[c.slug] || c.headline || c.title || c.name)}</b><span class="bl-meta ch-card2-tags"><span class="ch-card2-tag">${ind ? indIco(ind) : ""}<span>${esc(ind || "Home services")}</span></span>${co ? `<span class="ch-card2-tag">${I_BLD}<span>${esc(co[0])}</span></span><span class="ch-card2-tag">${I_PIN}<span>${esc(co[2])}</span></span>` : ""}</span></span></a>`; };
+  // Early adopters film: the PE story card, swiping through customer quotes (Dec 11); wherever #chQuotes is (customers + demo pages)
+    {
+      const qBox = document.getElementById("chQuotes");
+      const Q_SLUGS = ["brody-pennell-customer-service-legacy", "gbi-pools-outbound", "lodi-garage-door-record-months", "shipley-energy-complexity", "hl-bowman"];
+      const QS = Q_SLUGS.map((s) => ALL.find((c) => c.slug === s)).filter((c) => c && c.quote && c.quoteAuthorName);
+      const QMARK = '<span class="ch-qmark" aria-hidden="true"><svg viewBox="0 0 448 512"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64L0 216zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-136z"/></svg></span>';
+      const ARR = '<svg data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+      // the moment that matters in each quote, highlighted (Dec 11)
+      const HI = { "brody-pennell-customer-service-legacy": ["now it's one, flexible system"], "gbi-pools-outbound": ["all the jobs booked on the board"],
+        "lodi-garage-door-record-months": ["closing rates are up to 70%"], "shipley-energy-complexity": ["run 39 instances simultaneously"],
+        "hl-bowman": ["The best decision I've ever made"] };
+      // condensed for the card (Dec 11): the speaker's own words, trimmed with an ellipsis, so the card never runs past ~4 lines
+      const SHORT = { "brody-pennell-customer-service-legacy": "We had four platforms that didn't talk to each other, and now it's one, flexible system.",
+        "gbi-pools-outbound": "It was just walking into the office on Monday morning and seeing all the jobs booked on the board.",
+        "lodi-garage-door-record-months": "We had our best service month in December… Our closing rates are up to 70%.",
+        "shipley-energy-complexity": "This past winter… we were able to run 39 instances simultaneously.",
+        "hl-bowman": "The best decision I've ever made for the business." };
+      const hiQ = (c) => (HI[c.slug] || []).reduce((t, h) => t.replace(esc(h), `<mark>${esc(h)}</mark>`), esc(SHORT[c.slug] || c.quote));
+      const who = (c) => esc(c.quoteAuthorName) + (c.quoteAuthorTitle ? ", " + esc(c.quoteAuthorTitle) : "") + ((c.quoteAuthorTitle || "").includes(c.name) ? "" : ", " + esc(c.name));
+      if (qBox && QS.length) {
+        qBox.innerHTML = `<div class="ch-q-stack">${QS.map((c, i) => `<figure class="ch-q${i ? "" : " is-on"}" role="tabpanel" id="chQ${i}" aria-hidden="${!!i}">
+            <blockquote>${QMARK}${hiQ(c)}</blockquote><figcaption>${who(c)}</figcaption>
+            <a class="ch-q-link" href="${url(c)}" tabindex="${i ? -1 : 0}">Read the story ${ARR}</a></figure>`).join("")}</div>`
+          + (QS.length > 1 ? `<div class="ch-q-tabs" role="tablist" aria-label="Choose a quote">${QS.map((c, i) => `<button type="button" role="tab" aria-selected="${!i}" aria-controls="chQ${i}" aria-label="${esc(c.name)}"></button>`).join("")}</div>` : "");
+        const figs = [...qBox.querySelectorAll(".ch-q")], tabs = [...qBox.querySelectorAll(".ch-q-tabs button")];
+        let qi = 0, qt = 0;
+        const go = (k) => { qi = (k + figs.length) % figs.length;
+          figs.forEach((f, j) => { f.classList.toggle("is-on", j === qi); f.setAttribute("aria-hidden", String(j !== qi)); f.querySelector("a").tabIndex = j === qi ? 0 : -1; });
+          tabs.forEach((t, j) => t.setAttribute("aria-selected", String(j === qi))); arm(); };
+        const arm = () => { clearTimeout(qt); if (figs.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches && !qBox.matches(":hover")) qt = setTimeout(() => go(qi + 1), 8000); };
+        tabs.forEach((t, j) => t.addEventListener("click", () => go(j)));
+        qBox.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(qi + 1); if (e.key === "ArrowLeft") go(qi - 1); });
+        qBox.addEventListener("mouseenter", () => clearTimeout(qt)); qBox.addEventListener("mouseleave", arm);
+        let sx = null;
+        qBox.addEventListener("pointerdown", (e) => { sx = e.clientX; });
+        qBox.addEventListener("pointerup", (e) => { if (sx === null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 40) go(qi + (d < 0 ? 1 : -1)); });
+        arm();
+      }
+    }
+
+
   const home = document.getElementById("cmsHome");
   if (home) {
     const feat = ALL.find((c) => c.featured && c.youtubeId) || ALL.find((c) => c.youtubeId) || ALL[0];
@@ -154,46 +195,7 @@
 
     // Early adopters video: early.js
 
-    // Early adopters film: the PE story card, swiping through customer quotes (Dec 11). Crossfades every 8s; tabs, arrow keys and swipe move it.
-    {
-      const qBox = document.getElementById("chQuotes");
-      const Q_SLUGS = ["brody-pennell-customer-service-legacy", "gbi-pools-outbound", "lodi-garage-door-record-months", "shipley-energy-complexity", "hl-bowman"];
-      const QS = Q_SLUGS.map((s) => ALL.find((c) => c.slug === s)).filter((c) => c && c.quote && c.quoteAuthorName);
-      const QMARK = '<span class="ch-qmark" aria-hidden="true"><svg viewBox="0 0 448 512"><path fill="currentColor" d="M0 216C0 149.7 53.7 96 120 96l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64L0 216zm256 0c0-66.3 53.7-120 120-120l8 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-8 0c-30.9 0-56 25.1-56 56l0 8 64 0c35.3 0 64 28.7 64 64l0 64c0 35.3-28.7 64-64 64l-64 0c-35.3 0-64-28.7-64-64l0-136z"/></svg></span>';
-      const ARR = '<svg data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-      // the moment that matters in each quote, highlighted (Dec 11)
-      const HI = { "brody-pennell-customer-service-legacy": ["now it's one, flexible system"], "gbi-pools-outbound": ["all the jobs booked on the board"],
-        "lodi-garage-door-record-months": ["closing rates are up to 70%"], "shipley-energy-complexity": ["run 39 instances simultaneously"],
-        "hl-bowman": ["The best decision I've ever made"] };
-      // condensed for the card (Dec 11): the speaker's own words, trimmed with an ellipsis, so the card never runs past ~4 lines
-      const SHORT = { "brody-pennell-customer-service-legacy": "We had four platforms that didn't talk to each other, and now it's one, flexible system.",
-        "gbi-pools-outbound": "It was just walking into the office on Monday morning and seeing all the jobs booked on the board.",
-        "lodi-garage-door-record-months": "We had our best service month in December… Our closing rates are up to 70%.",
-        "shipley-energy-complexity": "This past winter… we were able to run 39 instances simultaneously.",
-        "hl-bowman": "The best decision I've ever made for the business." };
-      const hiQ = (c) => (HI[c.slug] || []).reduce((t, h) => t.replace(esc(h), `<mark>${esc(h)}</mark>`), esc(SHORT[c.slug] || c.quote));
-      const who = (c) => esc(c.quoteAuthorName) + (c.quoteAuthorTitle ? ", " + esc(c.quoteAuthorTitle) : "") + ((c.quoteAuthorTitle || "").includes(c.name) ? "" : ", " + esc(c.name));
-      if (qBox && QS.length) {
-        qBox.innerHTML = `<div class="ch-q-stack">${QS.map((c, i) => `<figure class="ch-q${i ? "" : " is-on"}" role="tabpanel" id="chQ${i}" aria-hidden="${!!i}">
-            <blockquote>${QMARK}${hiQ(c)}</blockquote><figcaption>${who(c)}</figcaption>
-            <a class="ch-q-link" href="${url(c)}" tabindex="${i ? -1 : 0}">Read the story ${ARR}</a></figure>`).join("")}</div>`
-          + (QS.length > 1 ? `<div class="ch-q-tabs" role="tablist" aria-label="Choose a quote">${QS.map((c, i) => `<button type="button" role="tab" aria-selected="${!i}" aria-controls="chQ${i}" aria-label="${esc(c.name)}"></button>`).join("")}</div>` : "");
-        const figs = [...qBox.querySelectorAll(".ch-q")], tabs = [...qBox.querySelectorAll(".ch-q-tabs button")];
-        let qi = 0, qt = 0;
-        const go = (k) => { qi = (k + figs.length) % figs.length;
-          figs.forEach((f, j) => { f.classList.toggle("is-on", j === qi); f.setAttribute("aria-hidden", String(j !== qi)); f.querySelector("a").tabIndex = j === qi ? 0 : -1; });
-          tabs.forEach((t, j) => t.setAttribute("aria-selected", String(j === qi))); arm(); };
-        const arm = () => { clearTimeout(qt); if (figs.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches && !qBox.matches(":hover")) qt = setTimeout(() => go(qi + 1), 8000); };
-        tabs.forEach((t, j) => t.addEventListener("click", () => go(j)));
-        qBox.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(qi + 1); if (e.key === "ArrowLeft") go(qi - 1); });
-        qBox.addEventListener("mouseenter", () => clearTimeout(qt)); qBox.addEventListener("mouseleave", arm);
-        let sx = null;
-        qBox.addEventListener("pointerdown", (e) => { sx = e.clientX; });
-        qBox.addEventListener("pointerup", (e) => { if (sx === null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) > 40) go(qi + (d < 0 ? 1 : -1)); });
-        arm();
-      }
-    }
-
+    // Early adopters quote card: runs on its own below (also on the demo page)
 
     // ---- more customers, blog style (Dec 11): industry chips (from each company's trades), search, product filter, sort, grid / list ----
     // Brody Pennell keeps two cards, Platform Consolidation and Direct Mail; its Customer Service story tells the same
@@ -249,7 +251,7 @@
   // ---------------- CMS story ----------------
   const story = document.getElementById("cmsStory");
   if (story) {
-    const slug = new URLSearchParams(location.search).get("slug");
+    const slug = (new URLSearchParams(location.search).get("slug") || (location.pathname.match(/^\/customers\/([^/]+)\/?$/) || [])[1]);
     const c = ALL.find((x) => x.slug === slug) || ALL[0];
     document.title = `${c.name} | Avoca customer story`;
     document.getElementById("csTitle").textContent = c.headline;
@@ -424,7 +426,7 @@
       e.preventDefault();
       const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f1.querySelector("input").value.trim());
       sf.querySelector(".cs-err").hidden = ok; if (!ok) return;
-      f1.querySelector("button").hidden = true; f2.hidden = false; sf.classList.add("open");
+      f1.hidden = true; f2.hidden = false; sf.classList.add("open"); // step 2 replaces the email (Dec 14)
     });
     // step 2 hands the lead to Chili Piper's scheduler (cta-form.js), like every other demo form on the site
     f2.addEventListener("submit", (e) => { e.preventDefault(); window.avocaBook?.(f2, f1.querySelector("input").value); f1.hidden = f2.hidden = true; sf.querySelector(".cs-done").hidden = false; });

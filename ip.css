@@ -1,0 +1,22 @@
+/* Industry x product pages (industry-<trade>-<product>.html): the eyebrow becomes a breadcrumb, trade / product,
+   with a product picker (the compare page's crumb pattern). Flat, square, no shadow blur. */
+.ip-crumb { display: flex; align-items: center; gap: 12px; margin: 0 0 clamp(14px, 1.2vw, 20px); font: 600 .875rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--blue-ink); }
+.ip-crumb-ind { color: inherit; text-decoration: none; }
+.ip-crumb-ind:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ip-crumb > i { font-style: normal; color: color-mix(in srgb, var(--navy) 35%, var(--cream)); }
+.ip-pick { position: relative; }
+.ip-pick-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 6px 8px; margin: -6px -8px; }
+.ip-pick-btn svg { width: 12px; height: 12px; transition: rotate .25s var(--ease-out, ease); }
+.ip-pick-btn[aria-expanded="true"] svg { rotate: 180deg; }
+.ip-pick-btn:hover, .ip-pick-btn[aria-expanded="true"] { background: var(--cream-2); }
+.ip-pick-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.ip-menu { position: absolute; z-index: 30; left: -8px; top: calc(100% + 12px); margin: 0; padding: 8px; list-style: none; min-width: 240px;
+  background: #fff; border: 1px solid var(--navy); box-shadow: 6px 6px 0 var(--navy); text-transform: none; letter-spacing: 0; }
+.ip-menu[hidden] { display: none; }
+.ip-menu a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; font: 500 16px/1.2 var(--sans); color: var(--navy); text-decoration: none; white-space: nowrap; }
+.ip-menu a svg { width: 18px; height: 18px; flex: none; }
+.ip-menu a:hover, .ip-menu a:focus-visible { background: var(--cream-2); outline: none; }
+.ip-menu a[aria-current] { font-weight: 600; box-shadow: inset 3px 0 0 var(--blue); }
+.ip-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+/* the use-case demos inside the product page's flow */
+.ip-body .iuc { margin-top: clamp(48px, 6vw, 96px); }

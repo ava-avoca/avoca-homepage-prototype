@@ -1,6 +1,6 @@
 /* ================= Changelog (What's new). Loads after customers.css + blog.css (chrome, rails, search field).
    Hero: display title left, lede + See latest right. Latest: video left (hard navy shadow), copy right. List: date / copy / thumbnail rows. ================= */
-.changelog { --cl-accent: var(--earth-rust); color: var(--navy); }
+.changelog { --cl-accent: var(--orange-deep); color: var(--navy); }
 .cl-eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 28px; font-size: 13px; line-height: 1; color: var(--navy); }
 .cl-eyebrow::before { content: ""; width: 7px; height: 7px; background: var(--cl-accent); flex: none; }
 

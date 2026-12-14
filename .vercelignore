@@ -5,6 +5,9 @@ assets/integrations/src
 features/rings-lib.orig.js
 features/rings.html
 serve.py
+ui-audit.mjs
+data/ui-decisions.json
+assets/ui-audit
 # keep these (exceptions must come after the patterns they override)
 !assets/og.jpg
 !assets/sky-poster.jpg
@@ -25,3 +28,19 @@ data/partners
 
 # internal notes, not for the public site
 DESIGN-PASS.md
+COMPONENT-AUDIT.md
+LOTTIE-AUDIT.md
+
+# raw fragments of retired sections (vault.html is built from them)
+archive
+
+# overnight review reports (internal)
+OVERNIGHT-REVIEW*.md
+
+# build sources + review drafts (internal)
+ip-src
+iuc-src
+sanity
+build-redirects.py
+check-redirects.py
+redirects-live.tsv

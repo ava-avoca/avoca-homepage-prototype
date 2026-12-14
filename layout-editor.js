@@ -4,10 +4,10 @@
  * variant and screen size (desktop ≥1181 / tablet 761–1180 / phone ≤760). Esc cancels. Works on photos that sit
  * under other layers too (the click looks through to the image). */
 (() => {
-  // polish tools only in edit mode: add ?edit to any URL (remembered in this browser), ?edit=0 to leave
+  // polish tools only in edit mode: add ?edit to the URL (not remembered)
   const _q = new URLSearchParams(location.search);
-  try { if (_q.has("edit")) _q.get("edit") === "0" ? localStorage.removeItem("avoca-edit") : localStorage.setItem("avoca-edit", "1"); } catch (e) {}
-  let _edit = _q.has("edit") && _q.get("edit") !== "0"; try { _edit = _edit || localStorage.getItem("avoca-edit") === "1"; } catch (e) {}
+  try { localStorage.removeItem("avoca-edit"); } catch (e) {} // (Dec 14) no longer remembered: tools show only while ?edit is in the URL
+  const _edit = _q.has("edit") && _q.get("edit") !== "0";
   if (!_edit) return;
   const LOCAL = /^(127\.0\.0\.1|localhost|0\.0\.0\.0)$/.test(location.hostname);
   const BUCKETS = [

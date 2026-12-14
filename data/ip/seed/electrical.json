@@ -1,0 +1,787 @@
+{
+  "industry": "electrical",
+  "business": "Brightway Electric",
+  "pages": {
+    "inbound": {
+      "meta": "An AI CSR for electrical contractors. Avoca answers every call, day or night, and books the job in your CRM.",
+      "hero": {
+        "title": [
+          "The AI CSR built",
+          "for electricians."
+        ],
+        "sub": "Answer every call and book it in your CRM, day or night."
+      },
+      "film_label": "Product animation: a 2 AM power outage call answered and booked",
+      "why": [
+        {
+          "title": "Knows a real emergency",
+          "text": "Sparks or a burning smell go straight to your on-call electrician."
+        },
+        {
+          "title": "Sounds like your shop",
+          "text": "Your name, your greeting, your tone."
+        },
+        {
+          "title": "Books into your CRM",
+          "text": "Reads live capacity, so it never overbooks."
+        }
+      ],
+      "features": {
+        "title": "Built for the hard calls",
+        "sub": "Anyone can spin up an AI CSR nowadays.\nBut will yours book the job?",
+        "vs": {
+          "ask": "Dana asks",
+          "them": "Average AI CSR",
+          "rows": [
+            [
+              "Half my outlets just went dead.",
+              "Can I get your name and address?",
+              false,
+              "Hi Dana, let's get your power back."
+            ],
+            [
+              "Is that covered by my plan?",
+              "I can't see your plan.",
+              false,
+              "Yes, your Safety Plan covers the visit."
+            ],
+            [
+              "Can someone come tomorrow?",
+              "I'll take a message.",
+              false,
+              "You're booked Sunday, 8 to 10 AM."
+            ]
+          ],
+          "end": {
+            "label": "How the call ends",
+            "them": "Waiting on a callback",
+            "us": "Booked and covered"
+          }
+        }
+      },
+      "faq": [
+        {
+          "q": "What happens when someone calls about sparks or a burning smell?",
+          "a": "You decide what counts as an emergency. Avoca follows your safety script with the caller and alerts your on-call electrician right away. Routine calls like a dead outlet get booked in the next open window."
+        },
+        {
+          "q": "Can it book panel upgrades and EV charger quotes differently from service calls?",
+          "a": "Yes. You set the job types, durations and who runs them, so a panel quote goes to your estimator and a tripping breaker goes to a service electrician. It only books slots your CRM shows as open."
+        },
+        {
+          "q": "Does it work with ServiceTitan or Housecall Pro?",
+          "a": "Yes. Avoca books into the major field service platforms, including ServiceTitan, Housecall Pro and Jobber. Each job lands with the caller, the issue and the address, so nobody retypes it."
+        }
+      ],
+      "close": "Never miss another service call",
+      "anim": {
+        "Gold member": "Plan member",
+        "Trane furnace": "200A panel",
+        "Furnace repair": "Power outage",
+        "No heat": "No power",
+        "Water heater": "EV charger",
+        "Tune-up": "Inspection",
+        "Hi Maria, is this about your furnace?": "Hi Maria, is this about your power?",
+        "Yes, the heat just quit.": "Yes, half the house went dark.",
+        "AC blowing warm air": "Kitchen outlets dead",
+        "Comfort Club member": "Safety Plan member",
+        "AC grinding again after Monday's repair": "Breaker tripping again after Monday's fix",
+        "Carrier 24ACC6 AC, 2022": "Square D 200A panel, 2022",
+        "Comfort Club, active": "Safety Plan, active",
+        "Summit Ridge": "Brightway",
+        "Hi, is this Summit?": "Hi, is this Brightway?",
+        "Summit Heating and Air, this is Alex.": "Brightway Electric, this is Alex.",
+        "Hi Alex! My AC stopped cooling.": "Hi Alex! My breaker keeps tripping.",
+        "I can get a tech out today.": "I can get an electrician out today.",
+        "AC repair": "Breaker repair"
+      }
+    },
+    "outbound": {
+      "meta": "Texts, AI calls, emails and postcards that book unsold panel upgrades, EV charger installs and safety inspections.",
+      "hero": {
+        "title": [
+          "Unsold estimates,",
+          "back on the board."
+        ],
+        "sub": "Panel upgrades, EV chargers and inspections, booked by AI."
+      },
+      "film_label": "Product animation: homeowners with an open panel upgrade quote called, texted and booked",
+      "why": [
+        {
+          "title": "Every channel, one sequence",
+          "text": "Text, AI call, email and mail, in the order you set."
+        },
+        {
+          "title": "Audiences from ServiceTitan",
+          "text": "Unsold panel quotes or plan renewals, pulled from your CRM."
+        },
+        {
+          "title": "Remembers your last job",
+          "text": "Personal to their last visit, like the panel you quoted."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Which list should I run first?",
+          "a": "A good first list is unsold estimates: panel upgrades, EV chargers, generators and rewires. Plan members due for their yearly safety inspection are another."
+        },
+        {
+          "q": "Can it follow up on big quotes without being pushy?",
+          "a": "You set the cadence, the channels and when to stop. Avoca answers questions like permit timing or how long the power is off, and stops the moment someone books or opts out."
+        },
+        {
+          "q": "Does it book into my CRM?",
+          "a": "Yes. Audiences come from your CRM and bookings go back to it. Notes like an EV on order go on the job so your electrician plans for it."
+        }
+      ],
+      "close": "Close the quotes you already gave",
+      "anim": {
+        "Book members due for a tune-up.": "Follow up on unsold panel quotes.",
+        "Furnace Tune-Up": "Panel Upgrades",
+        "1,240 members": "1,240 open quotes",
+        "Hi Dana, your tune-up is due. Thursday 8–10 AM?": "Hi Dana, still want that panel upgrade? Thu 8–10 AM?",
+        "Unsold estimates": "Unsold panel quotes",
+        "Memberships": "Safety Plans",
+        "AC repair": "Panel quote",
+        "Carrier AC": "100A panel",
+        "8 yrs": "40 yrs",
+        "him back for a tune-up?": "him back to do the upgrade?",
+        "Tune-up booked": "Upgrade booked",
+        "fixed your": "quoted your"
+      }
+    },
+    "speed-to-lead": {
+      "meta": "AI texts and calls every new electrical lead in seconds, from Angi to your website, and books the job in your CRM.",
+      "hero": {
+        "title": [
+          "Reach every lead",
+          "before the next electrician."
+        ],
+        "sub": "AI texts and calls every new lead in seconds and books the job."
+      },
+      "film_label": "Product animation: an EV charger lead texted in seconds and booked",
+      "why": [
+        {
+          "title": "A lead comes in",
+          "text": "From Angi, Thumbtack, Google or your site."
+        },
+        {
+          "title": "AI reaches out in seconds",
+          "text": "Answers panel and permit questions, then books."
+        },
+        {
+          "title": "Booked in your CRM",
+          "text": "Tracked from lead to job."
+        }
+      ],
+      "features": {
+        "title": "Reach every lead in a minute",
+        "sub": "Avoca texts and calls leads from every source until the job is booked.",
+        "items": [
+          {
+            "title": "Text marketplace leads",
+            "text": "Angi and Thumbtack leads get a text with open dates in about a minute."
+          },
+          {
+            "title": "Call web leads instantly",
+            "text": "A charger request from your site gets a text, then an AI call straight away."
+          },
+          {
+            "title": "Follow up until they reply",
+            "text": "No answer? Avoca follows up on your cadence and stops once they reply or book."
+          },
+          {
+            "title": "Connect any lead source",
+            "text": "Post leads by API or webhook. Avoca books them and writes the job to your CRM."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Can it answer pricing questions on an EV charger or panel lead?",
+          "a": "It shares what you tell it to, like a free estimate or a flat service call fee. When the price depends on the panel and the wire run, it explains that the electrician quotes on site and books the visit."
+        },
+        {
+          "q": "Which lead sources does it work with?",
+          "a": "Angi, Thumbtack, Google LSA, Yelp, Facebook, your website forms and anything you can post by webhook. Every lead keeps its source, so you can see where jobs come from."
+        },
+        {
+          "q": "What if the lead doesn't answer?",
+          "a": "Avoca follows up by text and call on the cadence you set. It stops as soon as they reply, book or opt out."
+        }
+      ],
+      "close": "Be the first electrician they hear from",
+      "anim": {
+        "Water heater replacement": "EV charger install",
+        "Water heater": "EV charger",
+        "AC repair": "Lights flickering",
+        "Furnace tune-up": "Generator quote",
+        "New AC quote": "Panel upgrade",
+        "Duct cleaning": "Surge protection",
+        "Hi Tom, Comfort Air here. Leaking, or just old?": "Hi Tom, Brightway here. For a Level 2 charger?",
+        "Just old. Need a price.": "Yes, in the garage. Price?",
+        "AC not cooling · 80027": "Lights flickering · 80027",
+        "Hi Ryan, it's Alex from Summit Ridge, calling about your AC.": "Hi Ryan, it's Alex from Brightway, calling about your lights.",
+        "Clogged drain · 80301": "Dead outlets · 80301",
+        "Summit Ridge": "Brightway",
+        "Heating &amp; Air": "Electric",
+        "Need a water heater quote.": "Need an EV charger quote.",
+        "Hi Tom! Leaking, or just old?": "Hi Tom! Level 2 charger?",
+        "Water heater estimate": "EV charger estimate"
+      }
+    },
+    "web-chat": {
+      "meta": "AI chat on your electrical website that answers questions, shares your service call fee and books the job in your CRM.",
+      "hero": {
+        "title": [
+          "A chatbot that",
+          "books the electrician."
+        ],
+        "sub": "It answers real questions, shares your pricing and books the visit in the chat."
+      },
+      "film_label": "Product animation: a same-day repair question turns into a booked visit",
+      "why": [
+        {
+          "title": "Answers in seconds",
+          "text": "From your own services, pricing and policies."
+        },
+        {
+          "title": "Qualifies the visitor",
+          "text": "Gets the issue, address and contact details before booking."
+        },
+        {
+          "title": "Books in your CRM",
+          "text": "The job lands in your CRM while they're still chatting."
+        }
+      ],
+      "features": {
+        "title": "Where other chatbots stop",
+        "sub": "Most website chatbots can't answer a real question.\nOurs explains the job, then books it right in the chat.",
+        "vs": {
+          "ask": "Visitor asks",
+          "them": "Typical chatbot",
+          "rows": [
+            [
+              "Half my outlets stopped working.",
+              "Please choose: Sales, Service or Billing.",
+              false,
+              "Often a tripped GFCI. We can check it today."
+            ],
+            [
+              "What will that cost?",
+              "Please call our office for pricing.",
+              false,
+              "$89 for the visit, waived with the repair."
+            ],
+            [
+              "Can someone come tomorrow?",
+              "Leave your email and we'll reach out.",
+              false,
+              "Here's what's open tomorrow.",
+              {
+                "slots": [
+                  "Thu 8–10 AM",
+                  "Thu 12–2 PM",
+                  "Thu 2–4 PM"
+                ],
+                "pick": 0
+              }
+            ]
+          ],
+          "end": {
+            "label": "How the chat ends",
+            "them": "Visitor leaves",
+            "us": "Booked in your CRM"
+          }
+        }
+      },
+      "faq": [
+        {
+          "q": "Can the chat answer questions about panel upgrades and EV chargers?",
+          "a": "Yes. It answers from your own services, pricing and policies. When a job needs an on-site quote, it says so and books the estimate."
+        },
+        {
+          "q": "What if a visitor reports sparks or a burning smell?",
+          "a": "You decide what counts as urgent. Avoca gives the visitor your safety instructions and alerts your team with the full chat."
+        },
+        {
+          "q": "Does it book straight into my schedule?",
+          "a": "Yes. It offers real openings from your CRM and books the job while the visitor is still in the chat."
+        }
+      ],
+      "close": "Book jobs from every chat",
+      "anim": {
+        "comfortairaustin.com": "brightwayphoenix.com",
+        "Comfort Air": "Brightway",
+        "Same-day repairs and tune-ups.": "Same-day repairs and panel upgrades.",
+        "Heating &amp; cooling you can count on": "Electrical work you can count on",
+        "AC repair": "Repairs",
+        "Heating": "Panels",
+        "Tune-ups": "EV chargers",
+        "Air quality": "Lighting",
+        "Same-day AC repair?": "Same-day outlet repair?",
+        "Yes! Diagnostic is $89, waived with the repair.": "Yes! Service call is $89, waived with the repair.",
+        "Do you cover Lakewood? What's a tune-up cost?": "Do you cover Lakewood? What's a charger install?",
+        "Yes, we cover Lakewood. An AC tune-up is $89. Want me to find a time?": "Yes, we cover Lakewood. Charger quotes are free. Want me to find a time?",
+        "My furnace is blowing cold air.": "My lights keep flickering.",
+        "Need a new water heater.": "Need a panel upgrade.",
+        "Happy to help. Gas or electric?": "Happy to help. How old is the panel?",
+        "Hi Jordan, still need that water heater? Friday 10 to 12 is open.": "Hi Jordan, still need that panel upgrade? Friday 10 to 12 is open.",
+        "Water is coming through my ceiling!": "I smell burning from an outlet!",
+        "Urgent: active leak": "Urgent: burning smell",
+        "summitridgeair.com": "brightwayelectric.com",
+        "Summit Ridge": "Brightway",
+        "Heating, cooling and plumbing.": "Repairs, panels and EV chargers.",
+        "Heating &amp; Air": "Electric",
+        "Austin, TX": "Phoenix, AZ",
+        "What Austin says": "What Phoenix says",
+        "Do you service tankless heaters?": "Do you install EV chargers?",
+        "Yes, we install and repair them.": "Yes, Level 2 chargers and panels.",
+        "Tankless repair": "EV charger install"
+      }
+    },
+    "simple-scheduler": {
+      "meta": "Online booking for your electrical website. Live in minutes, booked straight into your CRM.",
+      "hero": {
+        "title": [
+          "Your website",
+          "books the service call."
+        ],
+        "sub": "Online booking built around how homeowners want to book an electrician."
+      },
+      "film_label": "Product animation: a visitor books an electrical repair in under a minute",
+      "why": [
+        {
+          "title": "Simple to book",
+          "text": "Homeowners book in a few taps, no account needed."
+        },
+        {
+          "title": "Synced with ServiceTitan",
+          "text": "It only offers times your ServiceTitan board can take."
+        },
+        {
+          "title": "Live in minutes",
+          "text": "Add your logo and services, then put it on your site."
+        }
+      ],
+      "features": {
+        "title": "Online booking that fills your calendar",
+        "sub": "Homeowners book from your site or Google, straight into open slots in your CRM.",
+        "items": [
+          {
+            "title": "Built to turn visitors into booked jobs",
+            "text": "Pick a repair, a panel check or a charger install, then a time."
+          },
+          {
+            "title": "Half-finished bookings still get booked",
+            "text": "If someone leaves mid-booking, a text a few minutes later helps them finish."
+          },
+          {
+            "title": "Looks like part of your website",
+            "text": "Set your color and logo and watch the live preview update as you go."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Can customers book an EV charger install or panel upgrade online?",
+          "a": "Yes. You choose which services show up and how long each takes. Bigger jobs can book as a free estimate, so your electrician sees the panel before quoting."
+        },
+        {
+          "q": "Will it double-book my electricians?",
+          "a": "No. It only offers windows your CRM shows as open, and the job lands there the moment it's booked."
+        },
+        {
+          "q": "Can I keep emergencies off the online scheduler?",
+          "a": "Yes. You pick the services and windows it offers. Urgent issues like sparks or a burning smell can point people to call instead."
+        }
+      ],
+      "close": "Let homeowners book themselves",
+      "extra": {
+        "gband": {
+          "query": "electrician near me",
+          "ads": [
+            {
+              "name": "Brightway Electric",
+              "rating": "4.9",
+              "reviews": "318",
+              "meta": "12 years in business · Serves Phoenix",
+              "hours": "Open 24 hours · (602) 555-0142",
+              "book": true
+            },
+            {
+              "name": "Copper Creek Electric",
+              "rating": "4.7",
+              "reviews": "96",
+              "meta": "8 years in business · Serves Phoenix",
+              "hours": "Open · Closes 6 PM · (480) 555-0187",
+              "book": false
+            }
+          ],
+          "booked": [
+            "You're booked",
+            "Fri, Dec 11 · 10 AM–12 PM",
+            "Added to ServiceTitan"
+          ]
+        }
+      },
+      "anim": {
+        "comfortairaustin.com": "brightwayphoenix.com",
+        "Comfort Air": "Brightway",
+        "Same-day repairs and tune-ups.": "Same-day repairs and panel upgrades.",
+        "Heating &amp; cooling you can count on": "Electrical work you can count on",
+        "AC repair": "Repairs",
+        "Heating repair · Thu, Dec 10, 2–4 PM": "Panel repair · Thu, Dec 10, 2–4 PM",
+        "Heating": "Panels",
+        "Cooling": "Lighting",
+        "Plumbing": "EV charger",
+        "Tune-ups": "Inspections",
+        "Tune-up": "Inspection",
+        "Air quality": "Lighting",
+        "Hi Sam, still need your water heater visit? Tomorrow 9–11 AM?": "Hi Sam, still need your outlet repair? Tomorrow 9–11 AM?",
+        "summitridgeair.com": "brightwayelectric.com",
+        "Hi Dana, it's Summit Ridge. Want to finish booking your furnace repair? Thursday 2–4 PM is open.": "Hi Dana, it's Brightway. Want to finish booking your panel repair? Thursday 2–4 PM is open.",
+        "summit-ridge.png": "brightway.png",
+        "Summit Ridge": "Brightway",
+        "Heating &amp; Air": "Electric",
+        "Austin, TX": "Phoenix, AZ",
+        "What Austin says": "What Phoenix says",
+        "Electrical": "Generators",
+        "summitridge.com/book": "brightway.com/book"
+      }
+    },
+    "human-in-the-loop": {
+      "meta": "Human in the Loop puts Avoca's in-house CSRs behind your AI CSR. When an electrical call needs a person, they pick up with the full story and book it.",
+      "hero": {
+        "title": [
+          "The AI CSR with",
+          "real people behind it."
+        ],
+        "sub": "Avoca's own in-house CSRs, trained for the AI handoff on your calls."
+      },
+      "film_label": "Product animation: the AI hands a warranty call about a new panel to Jackie, an Avoca CSR, with the call summary, and she books it",
+      "why": [
+        {
+          "title": "Our own in-house CSRs",
+          "text": "A team at Avoca that takes over when a call needs a person."
+        },
+        {
+          "title": "Trained for the Avoca handoff",
+          "text": "They read the AI's summary, from the panel to the last visit."
+        },
+        {
+          "title": "Books it in your CRM",
+          "text": "Our CSR finishes the call and books the job, like the AI would."
+        }
+      ],
+      "faq": [
+        {
+          "q": "When does a call go to a person instead of the AI?",
+          "a": "When the caller asks for one, or when a call matches rules you set, like a warranty question or a callback on recent work. Everything else stays with the AI."
+        },
+        {
+          "q": "Do your CSRs know electrical work?",
+          "a": "They're trained on home services and on your own call rules, job types and pricing. They read the AI's summary first, so the caller never repeats the issue."
+        },
+        {
+          "q": "Does the person book into my CRM too?",
+          "a": "Yes. They book the job in the same open windows the AI uses, with notes for your electrician."
+        }
+      ],
+      "close": "Put real people behind your AI",
+      "extra": {
+        "route": {
+          "label": "Calls come in one at a time. Routine calls like dead outlets go to Avoca's AI, and a caller who asks for a person or has a warranty question goes to Avoca's CSRs. Each booking fills an overall booking rate bar: the AI's bookings take it most of the way, and the CSRs' bookings take it higher than AI alone.",
+          "calls": [
+            [
+              "Dead outlets",
+              "ai"
+            ],
+            [
+              "Breaker keeps tripping",
+              "ai"
+            ],
+            [
+              "Asks for a person",
+              "csr",
+              "user"
+            ],
+            [
+              "EV charger quote",
+              "ai"
+            ],
+            [
+              "Warranty question",
+              "csr",
+              "shield-check"
+            ],
+            [
+              "Reschedule",
+              "ai",
+              "calendar-check"
+            ]
+          ]
+        }
+      },
+      "anim": {
+        "Hi Maria, is this about your furnace?": "Hi Maria, is this about your new panel?"
+      }
+    },
+    "coach": {
+      "meta": "Score every electrical call, flag every missed booking and coach every CSR, on your own rubric.",
+      "hero": {
+        "title": [
+          "Every call,",
+          "a coaching moment."
+        ],
+        "sub": "Score every call, flag every missed booking, coach every CSR."
+      },
+      "film_label": "Product animation: a tripping breaker call scored and coached",
+      "why": [
+        {
+          "title": "Records every call",
+          "text": "AI and CSR, every location."
+        },
+        {
+          "title": "Scores it on your rubric",
+          "text": "Safety questions, panel age, plan offer."
+        },
+        {
+          "title": "Turns misses into coaching",
+          "text": "The exact moment, flagged."
+        }
+      ],
+      "features": {
+        "title": "Coach every call, lift your booking rate",
+        "sub": "Every call scored, so you know who to coach and why.",
+        "items": [
+          {
+            "title": "Score every call on your scorecard",
+            "text": "Each call graded on your rubric, like asking about sparks or burning smells."
+          },
+          {
+            "title": "See your real booking rate",
+            "text": "Coach catches calls logged wrong, like a panel quote marked Excused, and fixes them."
+          },
+          {
+            "title": "Catch the moment a job slipped",
+            "text": "Every unbooked call gets a reason, the moment it slipped and a follow-up task."
+          },
+          {
+            "title": "Know who needs coaching this week",
+            "text": "Booking rate and score for every CSR. Anyone under 60% on both gets flagged."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "Can I score calls on safety questions?",
+          "a": "Yes. You build the rubric, so asking about sparks, burning smells or a hot panel can sit next to the greeting and the booking."
+        },
+        {
+          "q": "Does it score the AI CSR too?",
+          "a": "Yes. Coach scores AI and CSR calls on the same rubric, so you can compare them side by side."
+        },
+        {
+          "q": "How does it know a call was bookable?",
+          "a": "Coach reads the whole call and checks it against the call type in your CRM. A real panel quote marked Excused gets flagged, and you can reclassify it."
+        }
+      ],
+      "close": "Coach every call",
+      "anim": {
+        "My AC isn’t cooling.": "My breaker keeps tripping.",
+        "Diagnostic is $89.": "Service call is $89.",
+        "It’s 15 years old.": "The panel’s from 1975.",
+        "Old system? Offer a replacement and the Comfort Club.": "Old panel? Offer an upgrade and the Safety Plan.",
+        "AC quit last night. It's 85 upstairs.": "Lost power to half the house last night.",
+        "That's miserable. Let's get someone out today.": "That's stressful. Let's get someone out today.",
+        "How much for a new water heater?": "How much for a new panel?",
+        "CSR · Austin": "CSR · Phoenix",
+        "CSR · Dallas": "CSR · Mesa",
+        "CSR · Tampa": "CSR · Tempe",
+        "How much is a tune-up?": "How much for a panel upgrade?",
+        "Quote the tune-up price here.": "Offer the free estimate here."
+      }
+    },
+    "direct-mail": {
+      "meta": "Branded postcards for electricians, mailed around every job and tracked to revenue. Launch a campaign in a day.",
+      "hero": {
+        "title": [
+          "Direct mail,",
+          "supercharged."
+        ],
+        "sub": "Launch branded postcards around every job in a day."
+      },
+      "film_label": "Product animation: a safety check postcard mailed to the homes around a finished panel upgrade",
+      "why": [
+        {
+          "title": "Pick the homes",
+          "text": "Around a panel job, by zip code or from your CRM."
+        },
+        {
+          "title": "AI designs the card",
+          "text": "Your logo, photos and offer, ready to print."
+        },
+        {
+          "title": "Tracked to revenue",
+          "text": "Every call and booking tied to the card."
+        }
+      ],
+      "features": {
+        "title": "Direct mail that fills your schedule",
+        "sub": "Designed, approved and mailed in a day, all in one place.",
+        "items": [
+          {
+            "title": "AI-Designed in Your Brand",
+            "text": "Turn your last card into a generator season card in a minute. Just ask."
+          },
+          {
+            "title": "Mail the Right Homes",
+            "text": "Radius Blast and property filters. Pick a radius around a panel upgrade and mail every home in it."
+          },
+          {
+            "title": "Follow Up With a Text to Close the Deal",
+            "text": "When the card lands, a text follows up and books the job."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "What can I put on the card?",
+          "a": "Your logo, photos and offer, like a safety inspection price or a free EV charger estimate. AI drafts the design and you approve it before it prints."
+        },
+        {
+          "q": "How do I know which jobs came from the mailer?",
+          "a": "Each card gets a tracked number and QR code, and Avoca matches bookings to mailed addresses. Calls and jobs show up against the campaign."
+        },
+        {
+          "q": "Can I mail just the neighbors of a job I finished?",
+          "a": "Yes. Radius Blast mails every home within the radius you pick around a finished job, with filters like single-family homes."
+        }
+      ],
+      "close": "Fill the street after every job",
+      "extra": {
+        "track": {
+          "campaign": "Generator season mailer"
+        }
+      },
+      "anim": {
+        "AC install complete": "Panel upgrade complete",
+        "Comfort Air": "Brightway",
+        "A/C tune-up": "Safety check",
+        "tune-up today.": "safety check today.",
+        "Licensed local techs": "Licensed electricians",
+        "Lower summer bills": "Spot hazards early",
+        "comfortairaustin.com": "brightwayphoenix.com",
+        "Brody Pennell": "Brightway Electric",
+        "Furnace": "Generator",
+        "Make it a fall furnace tune-up": "Make it a fall generator tune-up",
+        "Schedule before the first cold night.": "Be ready before winter storms.",
+        "A/C install · today": "Panel upgrade · today",
+        "Austin TX 78704": "Phoenix AZ 85016",
+        "*****AUTO**5-DIGIT 78704": "*****AUTO**5-DIGIT 85016",
+        "$89 tune-up": "$89 safety check",
+        "Free furnace check": "Free surge check"
+      }
+    },
+    "google-lsa": {
+      "meta": "Avoca answers every Call, Message and Book tap on your electrician LSA ad and books the job into your CRM.",
+      "hero": {
+        "title": [
+          "Convert every",
+          "Google LSA lead."
+        ],
+        "sub": "Avoca answers every tap on your electrician ad, day or night, and books the job."
+      },
+      "film_label": "Product animation: an LSA message about a tripping breaker called back and booked",
+      "why": [
+        {
+          "title": "Tap Call: AI CSR answers"
+        },
+        {
+          "title": "Tap Message: Speed to Lead answers"
+        },
+        {
+          "title": "Tap Book: Simple Scheduler"
+        }
+      ],
+      "features": {
+        "title": "Turn Google leads into booked jobs",
+        "sub": "Every LSA lead answered in Google's messaging and booked into your CRM.",
+        "items": [
+          {
+            "title": "Answer every message in seconds",
+            "text": "Avoca replies inside Google's LSA messaging, day or night, and books the job in the thread."
+          },
+          {
+            "title": "Land every job in your CRM",
+            "text": "Each job comes in with the name, address, issue and LSA campaign, so dispatch has everything."
+          },
+          {
+            "title": "Flag bad leads for a credit",
+            "text": "Rate spam, out-of-area or wrong-trade leads to Google from Avoca and request the credit."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "q": "What happens when someone taps Call on my LSA ad at night?",
+          "a": "Avoca's AI CSR answers, tells an emergency from a routine repair and books the job. Emergencies go to your on-call electrician by your rules."
+        },
+        {
+          "q": "Can it reply to LSA messages?",
+          "a": "Yes. Avoca replies inside Google's LSA messaging and books the job in the thread. The job goes into your CRM tagged with the LSA campaign."
+        },
+        {
+          "q": "Can I get credits for bad leads?",
+          "a": "You can rate leads like spam, out-of-area or appliance repair requests to Google from Avoca. Google decides on the credit."
+        }
+      ],
+      "close": "Get more from every ad dollar",
+      "extra": {
+        "gband": {
+          "query": "electrician near me",
+          "ads": [
+            {
+              "name": "Brightway Electric",
+              "rating": "4.9",
+              "reviews": "318",
+              "meta": "12 years in business · Serves Phoenix",
+              "hours": "Open 24 hours · (602) 555-0142",
+              "book": true
+            },
+            {
+              "name": "Copper Creek Electric",
+              "rating": "4.7",
+              "reviews": "96",
+              "meta": "8 years in business · Serves Phoenix",
+              "hours": "Open · Closes 6 PM · (480) 555-0187",
+              "book": false
+            }
+          ],
+          "booked": [
+            "You're booked",
+            "Fri, Dec 11 · 10 AM–12 PM",
+            "Added to ServiceTitan"
+          ]
+        }
+      },
+      "anim": {
+        "Comfort Air": "Brightway",
+        "Heating · Austin, TX": "Electrician · Phoenix, AZ",
+        "My furnace is banging. Today?": "My breaker keeps tripping. Today?",
+        "Furnace repair": "Breaker repair",
+        "Heat pump check": "EV charger install",
+        "Hi Dan, it's Comfort Air. Still banging?": "Hi Dan, it's Brightway. Still tripping?",
+        "Yes, every time it starts.": "Yes, every time the dryer runs.",
+        "My water heater is leaking. Can someone come tomorrow?": "Half my outlets stopped working. Can someone come tomorrow?",
+        "Hi Dana, a plumber can come tomorrow, 8 to 10 AM. Does that work?": "Hi Dana, an electrician can come tomorrow, 8 to 10 AM. Does that work?",
+        "Water heater repair": "Outlet repair",
+        "Need a furnace repair in Elko.": "Need an electrician in Elko.",
+        "Summit Ridge": "Brightway",
+        "Heating &amp; Air": "Electric",
+        "Hi Dan! A tech can come 4–6 PM.": "Hi Dan! An electrician can come 4–6 PM."
+      }
+    }
+  }
+}

@@ -24,6 +24,12 @@
       tags: [["industry", "Garage Doors"]], stat: ["70%", "Closing rate"],
       quote: "We had our best service month in December. We followed that with our best replacement month in probably the company’s history in January.",
       author: "Sam Sciotto", role: "President, Lodi Garage Door", products: ["Responder", "Speed to Lead", "Simple Scheduler"], extra: ["1,000", P("Label needed in Sanity")] },
+    // (Dec 14) pest control: Viking (Sanity customer viking-pest-control). No video yet, so its case-study photo is the still;
+    // no stat in Sanity, so the number block hides rather than show an invented one. Quote is verbatim (one sentence of it).
+    { slug: "viking-pest-control", name: "Viking Pest Control", logo: null, poster: "https://cdn.sanity.io/images/neepyjvo/production/e233b483aacbac990266f721338a67409ae27b78-1280x720.jpg?w=1600&fm=webp",
+      tags: [["industry", "Pest Control"]], stat: null,
+      quote: "The bot handles customer interactions effectively, ensuring that no calls slip through the cracks, even when our team is off the clock.",
+      author: "Viking Pest Control", role: "Overflow and after-hours calls, booked in PestPac", products: ["Responder"] },
   ];
   const PRODUCT_ICON = { Responder: "Responder", "Responder Hybrid": "Responder Hybrid", Coach: "Coach", "Outbound Campaign": "Outbound Campaign",
     "Speed to Lead": "Speed to Lead", "Simple Scheduler": "Simple Scheduler", WebChat: "WebChat", "Human-in-the-loop": "Human-in-the-loop" };
@@ -31,6 +37,18 @@
 
   const root = document.getElementById("stories");
   if (!root) return;
+  // (Dec 14) industry pages (data-ind) show only that trade's customers; with none, the section goes
+  // (Dec 14, later) Esteban: every default story applies to home services; pest control shows Viking only
+  const HS = "home-services";
+  const IND = { "genz-ryan": ["hvac", HS], "brody-pennell": ["hvac", HS], "sila-services": ["hvac", "plumbing", HS], "hl-bowman": ["hvac", HS],
+    "lodi-garage-door": ["garage-door", HS], "viking-pest-control": ["pest-control"] };
+  if (root.dataset.ind) {
+    const keep = STORIES.filter((s) => (IND[s.slug] || []).includes(root.dataset.ind));
+    if (!keep.length) { root.remove(); return; }
+    STORIES.splice(0, STORIES.length, ...keep);
+  } else STORIES.splice(STORIES.findIndex((s) => s.slug === "viking-pest-control"), 1);
+  // one story: no tiles column to pick from
+  root.classList.toggle("st-solo", STORIES.length === 1);
   const A = "assets/customers/";
   const txt = (v) => (v && v.placeholder ? `<span class="ph">${v.text}</span>` : v);
 
@@ -60,10 +78,10 @@
   function loadVideo(s) {
     const tok = ++loadTok;
     const pid = s.loopMux || s.mux;
-    root.classList.toggle("no-video", !pid && !s.yt); root.classList.toggle("is-yt", !pid && !!s.yt);
+    root.classList.toggle("no-video", !pid && !s.yt); root.classList.toggle("has-still", !pid && !s.yt && !!s.poster); root.classList.toggle("is-yt", !pid && !!s.yt);
     if (!pid) {
       retire(front);
-      poster.style.backgroundImage = s.img ? `url(${A}${s.img}-poster.webp)` : "none";
+      poster.style.backgroundImage = s.poster ? `url(${s.poster})` : s.img ? `url(${A}${s.img}-poster.webp)` : "none";
       ytBox.innerHTML = s.yt ? `<iframe src="https://www.youtube-nocookie.com/embed/${s.yt}?autoplay=1&mute=1&loop=1&playlist=${s.yt}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=0&disablekb=1&fs=0" title="${s.name} customer story" allow="autoplay; encrypted-media" frameborder="0"></iframe>` : "";
       return;
     }
@@ -100,15 +118,16 @@
     if (window.__stSync) window.__stSync(i, user);
     root.classList.toggle("has-full", !!(s.mux || s.yt));
     // "Read more" → that customer's CMS story (customers.html when there isn't one yet)
-    const CMS = { "brody-pennell": "brody-pennell-platform-consolidation", "sila-services": "sila-services", "genz-ryan": "genz-ryan-outbound", "lodi-garage-door": "lodi-garage-door-record-months" };
+    const CMS = { "brody-pennell": "brody-pennell-platform-consolidation", "sila-services": "sila-services", "genz-ryan": "genz-ryan-outbound", "lodi-garage-door": "lodi-garage-door-record-months", "viking-pest-control": "viking-pest-control" };
     const more = root.querySelector(".st-more");
-    if (more) more.href = CMS[s.slug] ? `customer.html?slug=${CMS[s.slug]}` : "customers.html";
+    if (more) more.href = CMS[s.slug] ? `/customers/${CMS[s.slug]}` : "customers.html";
     root.classList.add("swap");
     setTimeout(() => {
       loadVideo(s);
       tagsEl.innerHTML = s.tags.map(([ic, label]) => `<span class="st-tag">${TAG_ICON[ic] || ""}${txt(label)}</span>`).join("");
-      root.querySelector(".st-num").innerHTML = s.stat[0];
-      root.querySelector(".st-lbl").innerHTML = s.stat[1];
+      root.querySelector(".st-stat").hidden = !s.stat;
+      root.querySelector(".st-num").innerHTML = s.stat ? s.stat[0] : "";
+      root.querySelector(".st-lbl").innerHTML = s.stat ? s.stat[1] : "";
       root.querySelector(".st-quote q").innerHTML = txt(s.quote);
       root.querySelector(".st-name").innerHTML = txt(s.author);
       root.querySelector(".st-role").innerHTML = txt(s.role);

@@ -167,28 +167,91 @@
       `<span class="sg-mo">${curve(live(t.name))}<span class="sg-track"><i style="transition-timing-function:var(${t.name})"></i></span></span><span class="sg-cap">${meta(t, esc(live(t.name).replace("cubic-bezier", "")))}</span>`)).join("")}</div>`;
   }
   function compCanvas() {
-    const VARIANTS = [["shift", "Shift (default)", "Nothing moves; the fill shifts a step: light buttons dip, dark buttons brighten."], ["arrow", "Arrow", "The same shift, plus an up-right arrow after the label."], ["stripes", "Stripes", "Three bars grow in from the left edge; the label steps aside."], ["square", "Square", "Nothing at rest; an arrow tile grows out of the left edge."],
-      ["square-fill", "Square, then fill", "The tile pops at the left, then keeps going: its colour carries on across the whole button."],
-      ["pixel", "Pixel wipe", "The fill sweeps across with a staircase-of-squares edge, led by a light-blue step."]];
-    const btn = (v, tone, label, size) => `<a class="btn" href="#" data-variant="${v}" data-tone="${tone}"${size ? ` data-size="${size}"` : ""} onclick="return false"><span class="btn-label">${label}</span></a>`;
-    const buttons = `<div class="sg-sec">Buttons · hover or tab to play · <code>.btn[data-variant][data-tone][data-size]</code></div><div class="sg-comps">
-      ${VARIANTS.map(([v, name, how]) => `<div class="sg-c"><span class="sg-k">${name}</span><span class="sg-bt">${["cream", "navy", "blue"].map((t) => btn(v, t, "Book a Demo")).join("")}</span><span class="sg-how">${how}</span></div>`).join("")}
-      <div class="sg-c"><span class="sg-k">Sizes · sm / md / lg</span><span class="sg-bt">${["sm", "md", "lg"].map((z) => btn("stripes", "navy", z === "sm" ? "Small" : z === "md" ? "Medium" : "Large", z)).join("")}</span><span class="sg-how">One component, three heights; the motif scales with it.</span></div>
-      <div class="sg-c wide"><span class="sg-k">On dark ground</span><span class="sg-dark sg-bt" data-ground="dark">${VARIANTS.map(([v]) => btn(v, "cream", "Book a Demo")).join("")}</span></div></div>
-      <div class="sg-sec sg-sec2"></div>`;
-    return buttons + `<div class="sg-sec">Components · built from the variables</div><div class="sg-comps">
-      <div class="sg-c"><span class="sg-k">Primary button</span><span class="sg-btn">Book a Demo</span></div>
-      <div class="sg-c"><span class="sg-k">Navy button</span><span class="sg-btn navy">Book a Demo</span></div>
-      <div class="sg-c"><span class="sg-k">Outline on navy</span><span class="sg-dark"><span class="sg-btn ghost">Log in</span></span></div>
-      <div class="sg-c wide"><span class="sg-k">Email CTA · hard shadow</span><span class="sg-email"><span>Work Email</span><b>Get Started ↗</b></span></div>
-      <div class="sg-c"><span class="sg-k">Stat</span><span class="sg-stat"><b>115</b><span>Unsold estimates sold in month one</span></span></div>
-      <div class="sg-c"><span class="sg-k">Chips</span><span class="sg-chips"><span class="on">All</span><span>AI CSR</span><span>Coach</span></span></div>
-      <div class="sg-c"><span class="sg-k">Brand stripes</span><span class="sg-fx-stripe"></span></div>
-      <div class="sg-c wide"><span class="sg-k">Quote card</span><blockquote class="sg-quote">“We doubled our booked calls <mark>without adding a CSR</mark>.”<cite>Owner, Coolpoint HVAC</cite></blockquote></div></div>`;
+    // (Dec 13) the two CTA button components, then the drift audit (data/ui-audit.json, written by `node ui-audit.mjs`)
+    const AR = '<span class="btn-blk" aria-hidden="true"><svg class="btn-blk-ar" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>';
+    const cta = (tone, label, size, inside) => `<a class="btn" href="#" data-variant="block"${inside ? ' data-blk="in" data-blk-lock' : ""} data-tone="${tone}"${size ? ` data-size="${size}"` : ""} onclick="return false"><span class="btn-label">${label}</span>${AR}</a>`;
+    const code = (s) => `<code class="sg-code">${esc(s)}</code>`;
+    const TYPES = [
+      ["Block · out", false, "The main CTA. At rest a plain fill; on hover a square of the button's height grows out of the right edge with the arrow. Needs room on its right.", '<a class="btn" data-variant="block" data-tone="navy">Book a Demo</a>'],
+      ["Block · in", true, "Same component, for buttons with no room on their right (full-width, viewport edge, inside a card): the square grows inside, over the right end, and the label steps left.", '<a class="btn" data-variant="block" data-blk="in" data-blk-lock data-tone="cream">Talk to Tucker</a>'],
+    ];
+    const types = `<div class="sg-sec">Buttons · the two CTA types · hover to play</div><div class="sg-comps two">${TYPES.map(([name, inside, how, mk]) =>
+      `<div class="sg-c"><span class="sg-k">${name}</span><span class="sg-bt">${["navy", "blue", "cream"].map((t) => cta(t, "Book a Demo", "", inside)).join("")}</span>
+       <span class="sg-bt sg-dark" data-ground="dark">${cta("cream", "Talk to Tucker", "lg", inside)}</span><span class="sg-how">${how}</span>${code(mk)}</div>`).join("")}
+      <div class="sg-c"><span class="sg-k">Sizes · sm 36 / md 44 / lg 56</span><span class="sg-bt">${["sm", "", "lg"].map((z) => cta("navy", z === "sm" ? "Small" : z ? "Large" : "Medium", z, false)).join("")}</span><span class="sg-how">Three heights only. Anything else on the site is drift (see below).</span></div>
+      <div class="sg-c"><span class="sg-k">Plain · site controls</span><span class="sg-bt"><a class="btn" href="#" data-variant="shift" data-plain data-tone="navy" onclick="return false"><span class="btn-label">Load more</span></a><a class="btn" href="#" data-variant="shift" data-plain data-tone="cream" onclick="return false"><span class="btn-label">Play episode</span></a></span><span class="sg-how">Not a move to another page: a plain hue change, no arrow. btn.js sets this automatically.</span></div></div>
+      <div class="sg-sec">Drift · every button-like element on every page <span class="sg-audit-at"></span></div><div class="sg-drift" id="sgDrift"><p class="sg-how">Loading…</p></div>`;
+    queueMicrotask(loadDrift);
+    return types;
   }
+  let drift = null;
+  // (Dec 13) drift as a grid of real buttons: each shape gets Keep or Merge (into sm / md / lg); the bar at the bottom sends the
+  // choices to the local server (POST /__decide → data/ui-decisions.json), which Claude watches. Off the local server it copies them instead.
+  const DKEY = "avoca-ui-decisions";
+  let picks = {}; try { picks = JSON.parse(localStorage.getItem(DKEY) || "{}"); } catch (e) {}
+  const SIZES = { sm: 36, md: 44, lg: 56 };
+  const nearest = (h) => Object.keys(SIZES).reduce((a, b) => (Math.abs(SIZES[b] - h) < Math.abs(SIZES[a] - h) ? b : a));
+  function loadDrift() {
+    const el = document.getElementById("sgDrift"); if (!el) return;
+    const why = (s) => [!s.isBtn && "not the .btn component", !s.size && `${s.h}px tall (sizes are 36 / 44 / 56)`, s.rad !== "0px" && `rounded ${s.rad}`, s.tt === "uppercase" && "all caps", s.fw !== "500" && `weight ${s.fw}`].filter(Boolean);
+    const paint = (d) => {
+      const at = root.querySelector(".sg-audit-at"); if (at) at.textContent = `· ${d.pages} pages · measured ${d.at} at 1440px`;
+      const off = d.shapes.filter((s) => !s.canon), n = (a) => a.reduce((t, s) => t + s.n, 0);
+      el.innerHTML = `<p class="sg-drift-sum"><b>${d.shapes.length}</b> different button shapes in use; <b>${d.shapes.length - off.length}</b> match the system. <b>${n(off)}</b> of ${n(d.shapes)} buttons drift. Pick <b>Keep</b> or <b>Merge</b> on each, then send.</p>
+        <div class="sg-dgrid">${d.shapes.map((s) => { const p = picks[s.id] || {}, into = p.into || s.size || nearest(s.h);
+          return `<div class="sg-dc ${s.canon ? "ok" : "off"} ${p.action ? "picked" : ""}" data-id="${s.id}">
+            <div class="sg-dc-shot">${s.shot ? `<img src="${s.shot}?${d.at}" alt="" loading="lazy">` : ""}</div>
+            <div class="sg-dc-b"><div class="sg-dc-top"><b>${s.n}</b> uses · ${s.pages.length} page${s.pages.length > 1 ? "s" : ""}<span class="sg-dc-tag">${s.canon ? `✓ system · ${s.size}` : "drift"}</span></div>
+              <div class="sg-dc-spec">${s.h}px · pad ${s.px} · ${s.fs}px / ${s.fw}${s.outlined ? " · outlined" : ""}${s.rad !== "0px" ? " · r" + s.rad : ""}${s.tt === "uppercase" ? " · caps" : ""}</div>
+              <div class="sg-dc-cls">${Object.keys(s.cls).slice(0, 3).map((c) => `<code>${esc(c)}</code>`).join(" ")}</div>
+              ${s.canon ? "" : `<div class="sg-dc-why">${esc(why(s).join(" · "))}</div>`}
+              <div class="sg-dc-pg" title="${esc(s.pages.join(", "))}">${esc(s.txt.slice(0, 2).join(", "))} · ${esc(s.pages.slice(0, 3).map((x) => x.replace(".html", "")).join(", "))}${s.pages.length > 3 ? ` +${s.pages.length - 3}` : ""}</div>
+              ${(() => { const w = s.where || (s.sample ? [{ ...s.sample, txt: s.txt[0] }] : []), href = (x) => `${x.page}?uia=${x.i}&t=${encodeURIComponent(x.txt || "")}`;
+                return w.length ? `<div class="sg-dc-live"><a href="${href(w[0])}" target="_blank" rel="noopener">See it live ↗</a>${w.length > 1 ? `<details><summary>All ${w.length}</summary><ul>${w.map((x) => `<li><a href="${href(x)}" target="_blank" rel="noopener">${esc(x.page.replace(".html", ""))} · ${esc(x.txt || "")}</a></li>`).join("")}</ul></details>` : ""}</div>` : ""; })()}
+              <div class="sg-dc-act" role="group" aria-label="Decision">
+                <button type="button" data-act="keep" class="${p.action === "keep" ? "on" : ""}">Keep</button>
+                <button type="button" data-act="merge" class="${p.action === "merge" ? "on" : ""}">Merge into</button>
+                <span class="sg-dc-into">${Object.keys(SIZES).map((z) => `<button type="button" data-into="${z}" class="${into === z ? "on" : ""}">${z}</button>`).join("")}</span>
+              </div></div></div>`; }).join("")}</div>`;
+      bar();
+    };
+    el.onclick = (e) => {
+      const c = e.target.closest(".sg-dc"); if (!c) return; const id = c.dataset.id, s = drift.shapes.find((x) => x.id === id);
+      const p = picks[id] || {}; p.into = p.into || s.size || nearest(s.h);
+      const a = e.target.closest("[data-act]"), z = e.target.closest("[data-into]");
+      if (a) { p.action = p.action === a.dataset.act ? undefined : a.dataset.act; }
+      if (z) { p.into = z.dataset.into; p.action = "merge"; }
+      if (p.action) picks[id] = p; else delete picks[id];
+      try { localStorage.setItem(DKEY, JSON.stringify(picks)); } catch (err) {}
+      paint(drift);
+    };
+    if (drift) return paint(drift);
+    fetch("data/ui-audit.json?" + Date.now()).then((r) => r.json()).then((d) => { drift = d; paint(d); }).catch(() => { el.innerHTML = '<p class="sg-how">No audit yet: run <code>node ui-audit.mjs</code> with the local server up.</p>'; });
+  }
+  function bar() {
+    let b = document.getElementById("sgDecide");
+    const list = Object.entries(picks).map(([id, p]) => ({ id, ...p, shape: drift.shapes.find((s) => s.id === id) })).filter((x) => x.shape);
+    if (!list.length || col !== "comp") { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement("div"); b.id = "sgDecide"; b.className = "sg-decide"; document.body.appendChild(b); }
+    const k = list.filter((x) => x.action === "keep").length, m = list.length - k;
+    b.innerHTML = `<span><b>${list.length}</b> of ${drift.shapes.length} decided · ${k} keep · ${m} merge</span><span class="sg-decide-msg"></span>
+      <button type="button" data-d="clear">Clear</button><button type="button" data-d="send" class="go">Send to Claude</button>`;
+    b.onclick = async (e) => {
+      const t = e.target.closest("[data-d]"); if (!t) return;
+      if (t.dataset.d === "clear") { picks = {}; try { localStorage.removeItem(DKEY); } catch (err) {} return paint2(); }
+      const payload = { at: new Date().toISOString(), audit: drift.at, decisions: list.map((x) => ({ id: x.id, action: x.action, into: x.action === "merge" ? x.into : null,
+        shape: `${x.shape.h}px pad ${x.shape.px} ${x.shape.fs}/${x.shape.fw}${x.shape.outlined ? " outlined" : ""}${x.shape.rad !== "0px" ? " r" + x.shape.rad : ""}`, from: Object.keys(x.shape.cls), pages: x.shape.pages, uses: x.shape.n })) };
+      const msg = b.querySelector(".sg-decide-msg");
+      try { const r = await fetch("/__decide", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); if (!r.ok) throw 0; msg.textContent = "Sent. Claude has it."; }
+      catch (err) { const txt = "Button drift decisions:\n" + payload.decisions.map((x) => `- ${x.action === "keep" ? "KEEP" : "MERGE into " + x.into}: ${x.shape} (${x.from.join(", ")}) · ${x.uses} uses`).join("\n");
+        try { await navigator.clipboard.writeText(txt); msg.textContent = "Not on the local server: copied, paste it to Claude."; } catch (e2) { msg.textContent = "Couldn't send or copy."; } }
+    };
+  }
+  const paint2 = () => { const el = document.getElementById("sgDrift"); if (el && drift) { drift = { ...drift }; loadDrift(); } };
   const RENDER = { color: colorCanvas, type: typeCanvas, font: fontCanvas, space: spaceCanvas, layout: layoutCanvas, effects: effectsCanvas, motion: motionCanvas, comp: compCanvas };
 
   function renderCanvas() {
+    if (col !== "comp") document.getElementById("sgDecide")?.remove();
     const c = COLLECTIONS.find((x) => x.id === col);
     let items = c.items();
     if (q) items = items.filter((t) => (t.name || t.id).toLowerCase().includes(q) || (t.note || t.use || "").toLowerCase().includes(q));

@@ -15,7 +15,7 @@
   const LOOK = {
     erin:   { shape: "square",  bg: "#0072ce", ink: "#f8f6f2", a: "#f8f6f2", b: "#0b4a9e", tone: "cream" }, // brand blue: the voice you land on
     neal:   { shape: "circle",  bg: "#7fbcf0", ink: "#0d204f", a: "#0d204f", b: "#0b4a9e", tone: "navy" },
-    tucker: { shape: "plus",    bg: "#ae6022", ink: "#f8f6f2", a: "#f8f6f2", b: "#37241b", tone: "cream" },
+    tucker: { shape: "plus",    bg: "#aa3e16" /* --orange-deep */, ink: "#f8f6f2", a: "#f8f6f2", b: "#37241b", tone: "cream" },
     carey:  { shape: "diamond", bg: "#08142f", ink: "#efe8dc", a: "#efe8dc", b: "#0b4a9e", tone: "cream" },
   };
   const SPARE = [LOOK.erin, LOOK.neal, LOOK.tucker, LOOK.carey];
@@ -69,13 +69,29 @@
   const listen = $("voxListen"), lp = listen.querySelector(".vox-lp"), ll = listen.querySelector(".vox-ll");
   function stop() { audio.pause(); S.playing = -1; listen.classList.remove("on"); ll.textContent = "Listen"; lp.style.transform = "scaleX(0)"; }
   audio.addEventListener("ended", stop);
-  function play() {
-    if (!voices[S.idx].src) return;
-    hookAudio(); actx?.resume();
-    const v = voices[S.idx], i = S.idx; audio.src = v.src; audio.currentTime = 0;
-    audio.play().then(() => { if (S.idx !== i) return stop(); S.playing = i; listen.classList.add("on"); ll.textContent = "Pause"; }).catch(stop);
+  async function play(auto) {
+    if (!voices[S.idx].src) return false;
+    hookAudio();
+    // (Dec 12) sound only starts if the audio context is running: before any click (the on-load play, or a wheel/drag
+    // landing on a voice) the browser may keep it suspended, and the clip would then play silently while the orb moves.
+    if (actx && actx.state !== "running") await Promise.race([actx.resume().catch(() => {}), new Promise((r) => setTimeout(r, 150))]);
+    if (actx && actx.state !== "running") return false;
+    const v = voices[S.idx], i = S.idx;
+    if (!audio.src.endsWith(v.src)) audio.src = v.src;
+    audio.currentTime = 0;
+    return audio.play().then(() => { if (S.idx !== i) { stop(); return false; } S.playing = i; listen.classList.add("on"); ll.textContent = "Pause"; return true; }).catch(() => { stop(); return false; });
   }
   listen.addEventListener("click", () => { if (S.playing === S.idx) return stop(); play(); });
+  // (Dec 12) the first voice plays once by itself, 0.25 s after the window load event (fonts, images and the orb all in).
+  // Its clip is fetched at load so the sound and the orb start together.
+  const intro = () => {
+    const v = voices[S.idx]; if (v.src) { audio.preload = "auto"; audio.src = v.src; }
+    // once per visit: a refresh (or coming back to the page in the same tab session) doesn't play it again
+    let seen = false; try { seen = sessionStorage.getItem("avTalkIntro") === "1"; } catch (e) {}
+    if (seen) return;
+    setTimeout(() => { if (S.playing < 0) play(true).then((ok) => { if (ok) try { sessionStorage.setItem("avTalkIntro", "1"); } catch (e) {} }); }, 250);
+  };
+  if (document.readyState === "complete") intro(); else addEventListener("load", intro, { once: true });
   // changing voice plays the new one by itself, a beat after it lands (a quick run through several voices only plays the last)
   let autoT = 0;
   const autoPlay = () => { clearTimeout(autoT); autoT = setTimeout(() => { if (S.step === 1 && S.playing !== S.idx) play(); }, 450); };
@@ -175,7 +191,7 @@
   function copy(i) {
     const v = voices[i];
     root.style.setProperty("--vox-ink", v.look.ink);
-    go.dataset.tone = v.look.tone; go.textContent = v.placeholder ? "Coming soon" : `Talk to ${v.name}`; go.disabled = !!v.placeholder; listen.disabled = !v.src;
+    go.dataset.tone = v.look.tone; (go.querySelector(".btn-label") || go).textContent = v.placeholder ? "Coming soon" : `Talk to ${v.name}`; // (Dec 11) block hover: keep the arrow block, swap only the label go.disabled = !!v.placeholder; listen.disabled = !v.src;
     const traits = (v.blurb || "").split(/\s+and\s+|,\s*/).filter(Boolean).map((x) => x[0].toUpperCase() + x.slice(1));
     const meta = META[v.slug] || {};
     $("voxBlurb").innerHTML = traits.map((x) => `<li>${esc(x)}</li>`).join("")
@@ -286,17 +302,19 @@
   const AUTO = { firstname: "given-name", lastname: "family-name", email: "email", phone: "tel", name: "organization" };
   // The form is built once at load, before cta-form.js runs, so it gets the site's standard fields: floating labels on
   // the inputs and the custom searchable dropdowns (cta-form.js upgrades every .cta-f on the page).
+  const QUICK = root.hasAttribute("data-quick"); // (Dec 14) /internal/thank-you + /internal/success: phone number only
   function buildForm() {
-    const f = (D.fields || []).map((x) => {
+    const fields = QUICK ? [{ fieldId: "phone", fieldType: "tel", name: "Phone number" }] : (D.fields || []);
+    const f = fields.map((x) => {
       const wide = ["firstname", "lastname"].includes(x.fieldId) ? "" : " cta-wide";
       const ctl = x.fieldType === "select"
         ? `<select name="${esc(x.fieldId)}" aria-label="${esc(x.name)}" required><option value="" selected disabled hidden>${esc(x.name)}</option>${(x.options || []).map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join("")}</select>`
         : `<input name="${esc(x.fieldId)}" type="${x.fieldType === "tel" ? "tel" : x.fieldType === "email" ? "email" : "text"}" placeholder="${esc(x.placeholder || x.name)}" aria-label="${esc(x.name)}" autocomplete="${AUTO[x.fieldId] || "off"}" required>`;
       return `<label class="cta-f vox-f${wide}">${ctl}</label>`;
     }).join("");
-    form.innerHTML = `<article class="vox-card"><h2 id="voxFormH"></h2><p>Tell us where to reach you.</p>
+    form.innerHTML = `<article class="vox-card"><h2 id="voxFormH"></h2><p>${QUICK ? "Add your number and pick up." : "Tell us where to reach you."}</p>
       <form novalidate class="cta-form"><div class="cta-fields vox-fields">${f}</div><p class="vox-err" hidden></p>
-      <div class="vox-row"><button type="button" class="vox-back">Back</button><button type="submit" class="btn" data-variant="shift" data-tone="navy" data-size="lg">Call me</button></div></form></article>`;
+      <div class="vox-row"><button type="button" class="vox-back">Back</button><button type="submit" class="btn" data-variant="shift" data-blk="in" data-blk-lock data-tone="navy" data-size="lg">Call me</button></div></form></article>`;
     const fm = form.querySelector("form"), err = form.querySelector(".vox-err");
     form.querySelector(".vox-back").addEventListener("click", () => toStep(1));
     fm.addEventListener("submit", (e) => {
@@ -306,8 +324,8 @@
       const empty = els.filter((x) => !x.value.trim());
       els.forEach((x) => x.closest(".vox-f").classList.toggle("bad", empty.includes(x)));
       let msg = empty.length ? "Please complete all fields." : "";
-      if (!msg && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.info.email || "")) msg = "Add a valid email address.";
-      else if (!msg && FREE.test(S.info.email)) msg = "Please use your work email address.";
+      if (!msg && !QUICK && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.info.email || "")) msg = "Add a valid email address.";
+      else if (!msg && !QUICK && FREE.test(S.info.email)) msg = "Please use your work email address.";
       else if (!msg && (S.info.phone || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "").length !== 10) msg = "Add a US or Canadian phone number.";
       err.textContent = msg; err.hidden = !msg;
       if (!msg) toStep(3);

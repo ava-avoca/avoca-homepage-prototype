@@ -3,8 +3,9 @@
   "name": "Angi",
   "logo": "assets/p-angi.svg",
   "pageTitle": "Avoca × Angi | Book a Demo",
-  "headline": "Capture every lead<br>and win every customer",
+  "headline": "Capture every lead<br>win every customer",
   "subheading": "See in 30 minutes how Avoca's AI can answer every call, fill every board and grow your revenue.",
-  "offer": "TBC: Angi partner offer (e.g. --% off of something)",
-  "button": "Book a Demo"
+  "offer": "25% off 3 months + no onboarding fee",
+  "button": "Book a Demo",
+  "fine": "For new Avoca customers who sign up through this page."
 }

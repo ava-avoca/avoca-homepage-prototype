@@ -1,0 +1,134 @@
+/* ---------- Book-a-demo modal (segment + industry pages; Figma 2606:2986), shared: customer carousel left, the two-step form right ---------- */
+dialog.dm { position: fixed; inset: 0; margin: auto; padding: 0; border: 0; width: min(92vw, 1280px); height: min(88svh, 765px); max-width: none; max-height: none; background: var(--cream); color: var(--navy); overflow: hidden; opacity: 0; translate: 0 12px; transition: opacity .35s var(--ease-out), translate .5s var(--ease-out), display .5s allow-discrete, overlay .5s allow-discrete; }
+dialog.dm[open] { opacity: 1; translate: 0 0; }
+@starting-style { dialog.dm[open] { opacity: 0; translate: 0 12px; } }
+dialog.dm::backdrop { background: rgb(0 0 0 / .6); }
+dialog.dm .dm-in { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+dialog.dm .dm-art { position: relative; overflow: hidden; background: var(--navy); }
+dialog.dm .dm-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .7s ease; }
+dialog.dm .dm-slide.is-on { opacity: 1; }
+dialog.dm .dm-slide > img:first-child { width: 100%; height: 100%; object-fit: cover; display: block; }
+dialog.dm .dm-slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(0 0 0 / .28), transparent 45%, transparent 74%, rgb(0 0 0 / .4)); }
+dialog.dm .dm-logo { position: absolute; z-index: 1; left: 50%; top: 31%; translate: -50% -50%; width: min(70%, 452px); max-height: 22%; object-fit: contain; }
+dialog.dm .dm-logo.is-mono { filter: brightness(0) invert(1); }
+dialog.dm .dm-nav { position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+dialog.dm .dm-arw { width: 34px; height: 34px; display: grid; place-items: center; border: 0; padding: 0; background: var(--cream); color: var(--navy); cursor: pointer; }
+dialog.dm .dm-arw svg, dialog.dm .dm-arw .lt-ico { width: 20px; height: 20px; }
+dialog.dm .dm-dots { display: flex; gap: 7px; }
+dialog.dm .dm-dots i { position: relative; width: 7px; height: 7px; background: rgb(255 255 255 / .45); transition: width .4s var(--ease-out); }
+dialog.dm .dm-dots i.is-on { width: 21px; background: rgb(255 255 255 / .3); }
+dialog.dm .dm-dots b { position: absolute; inset: 0 auto 0 0; width: 0; background: #fff; }
+dialog.dm .dm-dots i.is-on b { animation: dmProg var(--dm-t, 5s) linear forwards; }
+@keyframes dmProg { to { width: 100%; } }
+dialog.dm .dm-side { position: relative; display: flex; flex-direction: column; padding: 10px; min-height: 0; }
+dialog.dm .dm-head { padding: 24px 76px 24px 22px; }
+dialog.dm .dm-head h2 { margin: 0 0 12px; font: 500 24px/1.2 var(--sans); letter-spacing: -.01em; }
+dialog.dm .dm-head p { margin: 0; font: 500 16px/1.5 var(--sans); color: color-mix(in srgb, var(--navy) 80%, transparent); max-width: 34em; }
+dialog.dm .dm-x { position: absolute; top: 10px; right: 10px; width: 50px; height: 50px; display: grid; place-items: center; padding: 0; background: #fff; border: 1px solid rgb(0 0 0 / .1); color: var(--navy); cursor: pointer; }
+dialog.dm .dm-x svg { width: 16px; height: 16px; transition: rotate .4s var(--ease-out); }
+dialog.dm .dm-x:hover svg { rotate: 90deg; }
+dialog.dm .dm-card { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid rgb(0 0 0 / .1); padding: 0 clamp(24px, 6.5%, 42px) 32px; overflow: auto; }
+dialog.dm .dm-form { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 32px 0; }
+dialog.dm .dm-form .cta-steps { width: 100%; }
+dialog.dm .dm-form .cta-form { display: flex; flex-direction: column; gap: 18px; }
+dialog.dm .dm-form .cta-title, dialog.dm .dm-form .cta-seg { display: none; }
+dialog.dm .dm-form .btn { width: 100%; --btn-h: 62px; --btn-fs: 18px; justify-content: center; }
+dialog.dm .dm-form .btn .btn-blk { left: auto; right: 0; }
+dialog.dm .dm-ok { display: flex; gap: 16px; align-items: flex-start; font: 500 12px/1.5 var(--sans); color: rgb(0 0 0 / .65); cursor: pointer; }
+dialog.dm .dm-ok input { appearance: none; flex: none; width: 18px; height: 18px; margin: 2px 0 0; border: 1px solid rgb(0 0 0 / .2); background: #fff; cursor: pointer; display: grid; place-items: center; }
+dialog.dm .dm-ok input:checked { background: var(--navy); border-color: var(--navy); }
+dialog.dm .dm-ok input:checked::after { content: ""; width: 9px; height: 5px; border: solid var(--cream); border-width: 0 0 1.6px 1.6px; rotate: -45deg; translate: 0 -1px; }
+dialog.dm .dm-trust { text-align: center; }
+dialog.dm .dm-trust p { margin: 0 0 22px; font: 500 15px/1.4 var(--sans); color: var(--navy); }
+dialog.dm .dm-logos { display: flex; justify-content: center; align-items: center; gap: clamp(28px, 6%, 56px); }
+dialog.dm .dm-logos img { height: 30px; width: auto; max-width: 120px; object-fit: contain; filter: grayscale(1); opacity: .8; }
+@media (max-width: 860px) {
+  dialog.dm { width: 100vw; height: 100svh; }
+  dialog.dm .dm-in { grid-template-columns: 1fr; grid-template-rows: 30svh 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { dialog.dm, dialog.dm .dm-slide { transition: none; } dialog.dm .dm-dots i.is-on b { animation: none; width: 100%; } }
+dialog.dm .dm-arw svg[data-lt-flip] { scale: -1 1; }
+dialog.dm .dm-head h2 { font: 500 24px/1.2 var(--sans); letter-spacing: -.01em; }
+dialog.dm { --sans: "Instrument Sans", sans-serif; }   /* the dialog sits on <body>, outside the page wrapper that defines --sans */
+dialog.dm .dm-form .btn { box-sizing: border-box; }
+dialog.dm::backdrop { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); } /* (Dec 11) blur the page behind the open modal (Esteban) */
+/* (Dec 14) industry pages: a plain centred card, no customer carousel, one-step form (build-pages.py _dm_simple) */
+dialog.dm.dm-simple { width: min(92vw, 600px); height: auto; max-height: 94svh; }
+dialog.dm.dm-simple .dm-in { display: block; height: auto; }
+dialog.dm.dm-simple .dm-side { max-height: 94svh; }
+dialog.dm.dm-simple .dm-form { padding: 28px 0 24px; }
+dialog.dm.dm-simple .cta-fields { margin-bottom: 2px; }
+@media (max-width: 860px) { dialog.dm.dm-simple { height: auto; } dialog.dm.dm-simple .dm-in { grid-template-rows: none; } }
+/* (Dec 14, later) Esteban: one white card that hugs its content (no parchment frame, no inner card, no empty space) */
+dialog.dm.dm-simple { background: #fff; height: fit-content; }
+dialog.dm.dm-simple .dm-side { display: block; padding: 0; }
+dialog.dm.dm-simple .dm-head { padding: 36px 88px 0 40px; }
+dialog.dm.dm-simple .dm-x { top: 16px; right: 16px; }
+dialog.dm.dm-simple .dm-card { flex: none; background: none; border: 0; padding: 0 40px 36px; overflow: visible; }
+dialog.dm.dm-simple .dm-form { flex: none; display: block; padding: 28px 0 32px; }
+@media (max-width: 860px) { dialog.dm.dm-simple .dm-head { padding: 28px 76px 0 24px; } dialog.dm.dm-simple .dm-card { padding: 0 24px 28px; } }
+/* (Dec 14, later still) Esteban: parchment card, white inputs */
+dialog.dm.dm-simple { background: var(--cream); }
+dialog.dm.dm-simple :is(.cta-email, .cta-f, .cta-f input, .cta-f select, .cta-email input) { background-color: #fff; }
+dialog.dm.dm-simple .dm-x { background: #fff; }
+dialog.dm.dm-simple .dm-form { padding-top: 12px; }
+dialog.dm.dm-simple .dm-card { padding-bottom: 8px; }
+/* (Dec 14) one form: the email row matches the other fields (same inset, height and type size) now that it has no icon */
+dialog.dm.dm-simple .cta-email { height: 60px; padding-left: 18px; padding-right: 18px; }
+dialog.dm.dm-simple .cta-email input { font-size: 15px; }
+/* (Dec 14) Esteban: the close button is an outline, no white fill */
+dialog.dm.dm-simple .dm-x { background: transparent; border: 1px solid color-mix(in srgb, var(--navy) 35%, transparent); }
+dialog.dm.dm-simple .dm-x:hover { border-color: var(--navy); }
+/* (Dec 14) industry pages: the Industry field is pre-filled from the page and hidden (build-pages.py _dm_simple) */
+dialog.dm .cta-f.cta-auto { display: none !important; }
+/* (Dec 14) the open modal keeps no translate: any transform makes it the containing block for the fixed dropdown lists
+   (cta-form.js), which then land offset inside it and scroll the modal sideways */
+dialog.dm[open] { translate: none; }
+
+/* (Dec 14) Esteban: the industry modal fields get the demo page's notched-label UX (demo.css .dm-s2 rules, re-scoped here) */
+dialog.dm.dm-simple .cta-step2 .cta-email { height: 64px; }
+dialog.dm.dm-simple .cta-step2 .cta-f { height: 60px; }
+dialog.dm.dm-simple .cta-step2 .cta-email, dialog.dm.dm-simple .cta-step2 .cta-f { position: relative; }
+dialog.dm.dm-simple .cta-step2 .fl-wrap input { padding-top: 0 !important; font-size: 17px; }
+dialog.dm.dm-simple .cta-step2 .fl-lab { transition: top .18s ease, font-size .18s ease, color .18s ease, padding .18s ease; }
+dialog.dm.dm-simple .cta-step2 .cta-email.fl-wrap .fl-lab { left: 20px; font-size: 17px; }
+dialog.dm.dm-simple .cta-step2 .cta-f.fl-wrap .fl-lab { left: 16px; font-size: 15px; }
+dialog.dm.dm-simple .cta-step2 .fl-wrap input:focus ~ .fl-lab, dialog.dm.dm-simple .cta-step2 .fl-wrap input:not(:placeholder-shown) ~ .fl-lab {
+  top: 0 !important; transform: translateY(-50%) !important; font-size: 13px !important; padding: 0 6px; margin-left: -6px;
+  background: var(--cream); color: color-mix(in srgb, var(--navy) 62%, transparent); }
+dialog.dm.dm-simple .cta-step2 .cta-email:focus-within, dialog.dm.dm-simple .cta-step2 .cta-f:focus-within {
+  box-shadow: none; outline: 1.5px solid color-mix(in srgb, var(--navy) 45%, transparent); outline-offset: -1.5px; }
+dialog.dm.dm-simple .cta-step2 .cta-email, dialog.dm.dm-simple .cta-step2 .cta-f { overflow: visible; }
+dialog.dm.dm-simple .cta-step2 .cta-email:focus-within, dialog.dm.dm-simple .cta-step2 .cta-f:focus-within { outline: 2px solid color-mix(in srgb, var(--blue) 70%, transparent); outline-offset: -2px; }
+dialog.dm.dm-simple .cta-step2 .fl-wrap input:focus ~ .fl-lab { color: var(--blue) !important; }
+dialog.dm.dm-simple .cta-step2 .fl-lab { transition: top .32s cubic-bezier(.22,1,.36,1), transform .32s cubic-bezier(.22,1,.36,1), font-size .32s cubic-bezier(.22,1,.36,1), color .25s ease, padding .32s cubic-bezier(.22,1,.36,1), background-color .2s ease !important; }
+dialog.dm.dm-simple .cta-step2 .cta-email, dialog.dm.dm-simple .cta-step2 .cta-f { outline: 2px solid transparent; outline-offset: -2px; transition: outline-color .3s cubic-bezier(.22,1,.36,1); }
+dialog.dm.dm-simple .cta-step2 .cta-email:has(input:not(:placeholder-shown)):not(:focus-within), dialog.dm.dm-simple .cta-step2 .cta-f:has(input:not(:placeholder-shown)):not(:focus-within) { outline-color: color-mix(in srgb, var(--navy) 35%, transparent); }
+dialog.dm.dm-simple .cta-step2 .fl-wrap:focus-within .fl-lab { top: 0 !important; transform: translateY(-50%) !important; font-size: 13px !important; padding: 0 6px; margin-left: -6px; background: var(--cream); color: var(--blue) !important; }
+dialog.dm.dm-simple .cta-step2 .cta-fields { gap: 16px; }
+dialog.dm.dm-simple .cta-step2 .dd-lab { font-size: 15px; transition: top .32s cubic-bezier(.22,1,.36,1), transform .32s cubic-bezier(.22,1,.36,1), font-size .32s cubic-bezier(.22,1,.36,1), color .25s ease, padding .32s cubic-bezier(.22,1,.36,1); }
+dialog.dm.dm-simple .cta-step2 .dd.has .dd-lab, dialog.dm.dm-simple .cta-step2 .dd.open .dd-lab {
+  top: 0 !important; transform: translateY(-50%) !important; font-size: 13px !important; padding: 0 6px; margin-left: -6px; background: var(--cream);
+  color: color-mix(in srgb, var(--navy) 62%, transparent); }
+dialog.dm.dm-simple .cta-step2 .dd.open .dd-lab, dialog.dm.dm-simple .cta-step2 .dd:focus-within .dd-lab { color: var(--blue) !important; }
+dialog.dm.dm-simple .cta-step2 .dd:focus-within:not(.has) .dd-lab { top: 50% !important; transform: translateY(-50%) !important; font-size: 15px !important; padding: 0; margin-left: 0; background: none; }
+dialog.dm.dm-simple .cta-step2 .dd.open:not(.has) .dd-lab { top: 0 !important; font-size: 13px !important; padding: 0 6px; margin-left: -6px; background: var(--cream); }
+dialog.dm.dm-simple .cta-step2 .dd-val { margin-top: 0; font-size: 17px; }
+dialog.dm.dm-simple .cta-step2 .dd.has:not(:focus-within):not(.open) { outline-color: color-mix(in srgb, var(--navy) 35%, transparent); }
+dialog.dm.dm-simple .cta-step2 .dd.open { outline-color: color-mix(in srgb, var(--blue) 70%, transparent); }
+dialog.dm.dm-simple .cta-step2.cta-form .cta-f.dd > button.dd-btn:focus-visible { box-shadow: none; }
+dialog.dm.dm-simple .cta-step2 .fl-wrap:not(:focus-within) input:not(:placeholder-shown) ~ .fl-lab,
+dialog.dm.dm-simple .cta-step2 .dd.has:not(.open):not(:focus-within) .dd-lab {
+  top: 9px !important; transform: none !important; font-size: 11.5px !important; padding: 0 !important; margin-left: 0 !important; background: none !important;
+  color: color-mix(in srgb, var(--navy) 55%, transparent) !important; }
+dialog.dm.dm-simple .cta-step2 .fl-wrap:not(:focus-within):has(input:not(:placeholder-shown)) input { padding-top: 16px !important; }
+dialog.dm.dm-simple .cta-step2 .dd.has:not(.open):not(:focus-within) .dd-val { margin-top: 16px; }
+dialog.dm.dm-simple .cta-step2 .cta-email:has(input:not(:placeholder-shown)):not(:focus-within),
+dialog.dm.dm-simple .cta-step2 .cta-f:has(input:not(:placeholder-shown)):not(:focus-within),
+dialog.dm.dm-simple .cta-step2 .dd.has:not(:focus-within):not(.open) { outline-color: transparent; }
+dialog.dm.dm-simple .cta-step2 .cta-fields { gap: 8px; }
+dialog.dm.dm-simple .cta-step2 .cta-fields .cta-f { margin-top: 0; transition: margin-top .32s cubic-bezier(.22,1,.36,1), outline-color .3s cubic-bezier(.22,1,.36,1); }
+dialog.dm.dm-simple .cta-step2 .cta-f { background: #fff; box-shadow: inset 0 0 0 1px var(--rule); }
+dialog.dm.dm-simple .cta-step2 .cta-f:focus-within, dialog.dm.dm-simple .cta-step2 .cta-f.dd.open { box-shadow: none; }
+dialog.dm.dm-simple .cta-step2 .fl-wrap:focus-within .fl-lab, dialog.dm.dm-simple .cta-step2 .fl-wrap input:not(:placeholder-shown) ~ .fl-lab, dialog.dm.dm-simple .cta-step2 .dd.open .dd-lab, dialog.dm.dm-simple .cta-step2 .dd.has:focus-within .dd-lab { background: linear-gradient(var(--cream) 50%, #fff 50%) !important; }
+dialog.dm.dm-simple .cta-step2 .cta-fields .cta-f { margin-top: 0 !important; }

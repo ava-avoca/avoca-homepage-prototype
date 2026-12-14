@@ -11,6 +11,12 @@ class H(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
     def do_GET(self):
         route = self.path.split("?")[0]
+        if route != "/" and not os.path.splitext(route)[1] and os.path.isfile(os.path.join(ROOT, route.strip("/") + ".html")):
+            q = self.path.partition("?")[2]; route = route.rstrip("/") + ".html"; self.path = route + ("?" + q if q else "")  # cleanUrls, as on Vercel
+        dst = rewrite(route)  # vercel.json rewrites (/blog/<slug>, /industries/<slug>, ...), so live URLs work locally too
+        if dst:
+            q = self.path.partition("?")[2]
+            self.path = dst + ".html" + ("?" + q if q else ""); route = dst + ".html"
         if route == "/__voices":
             return self.voices()
         if route == "/__reload":
@@ -35,6 +41,8 @@ class H(http.server.SimpleHTTPRequestHandler):
             return self.save_layout()
         if self.path == "/__copy":
             return self.save_copy()
+        if self.path == "/__decide":
+            return self.save_decide()
         if self.path != "/__tokens":
             return self.send_error(404)
         try:
@@ -49,6 +57,15 @@ class H(http.server.SimpleHTTPRequestHandler):
             open(path, "w").write(src)
             body = json.dumps({"saved": done}).encode()
             self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(body)
+        except Exception as e:
+            self.send_error(400, str(e))
+    def save_decide(self):
+        # POST /__decide {at, decisions: [...]} → data/ui-decisions.json (styles page › Components › Drift; Claude watches this file)
+        try:
+            r = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+            if not isinstance(r.get("decisions"), list): return self.send_error(400, "no decisions")
+            json.dump(r, open(os.path.join(ROOT, "data/ui-decisions.json"), "w"), indent=1)
+            self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(b'{"ok":true}')
         except Exception as e:
             self.send_error(400, str(e))
     def save_layout(self):
@@ -170,6 +187,18 @@ SKIP = {".git", "node_modules", ".vercel", "assets", "__pycache__", ".claude"}
 WATCH = (".html", ".css", ".js", ".json", ".svg")
 import time, threading
 _cache = {"t": 0, "v": None}; _lock = threading.Lock()
+def rewrite(route):
+    # local copy of vercel.json's same-site rewrites (":name" = one segment); external destinations are skipped
+    if os.path.splitext(route)[1] or os.path.isfile(os.path.join(ROOT, route.lstrip("/") + ".html")):
+        return None
+    try: rules = json.load(open(os.path.join(ROOT, "vercel.json"))).get("rewrites", [])
+    except Exception: return None
+    for x in rules:
+        d = x["destination"]
+        if d.startswith("http"): continue
+        if re.fullmatch(re.sub(r":[a-zA-Z]+", "[^/]+", x["source"]) + "/?", route): return d
+    return None
+
 def stamps():
     with _lock:
         if time.time() - _cache["t"] < .4: return _cache["v"]
@@ -184,7 +213,17 @@ def stamps():
                 else: other = max(other, m)
         _cache.update(t=time.time(), v={"css": css, "other": other})
         return _cache["v"]
-LIVE = b"""<script>(() => { // local live reload (added by serve.py, not part of the page)
+LIVE = b"""<script>(() => { // ?uia=<n>&t=<label>: scroll to and outline one button (styles page > Components > Drift links; local only)
+  const q = new URLSearchParams(location.search), n = q.get('uia'); if (n === null) return;
+  const find = () => { const all = [...document.querySelectorAll('a, button, input[type=submit]')], t = q.get('t') || '', txt = (e) => (e.innerText || e.value || '').trim().replace(/\\s+/g, ' ');
+    const e = all[+n]; return e && (!t || txt(e) === t) ? e : all.find((x) => txt(x) === t) || e; };
+  addEventListener('load', () => setTimeout(() => { const e = find(); if (!e) return;
+    e.scrollIntoView({ block: 'center', behavior: 'instant' });
+    const r = e.getBoundingClientRect(), b = document.createElement('div');
+    b.style.cssText = `position:absolute;z-index:2147483646;pointer-events:none;left:${r.left + scrollX - 6}px;top:${r.top + scrollY - 6}px;width:${r.width + 12}px;height:${r.height + 12}px;outline:3px solid #ff2bd6;outline-offset:0;animation:uiaP 1s ease-in-out 4 alternate`;
+    const st = document.createElement('style'); st.textContent = '@keyframes uiaP{to{outline-color:rgba(255,43,214,.15)}}'; document.head.appendChild(st); document.body.appendChild(b); }, 900), { once: true });
+})();</script>
+<script>(() => { // local live reload (added by serve.py, not part of the page)
   let base = null, seen = null, since = 0;
   if (sessionStorage.lrY) { const y = +sessionStorage.lrY; delete sessionStorage.lrY; history.scrollRestoration = 'manual';
     const go = () => window.scrollTo({ top: y, behavior: 'instant' }); go(); addEventListener('DOMContentLoaded', go); addEventListener('load', go); }

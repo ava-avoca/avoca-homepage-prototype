@@ -138,3 +138,35 @@ body.pd-body { background: var(--navy-deep); color: var(--cream); }
   .pd-eps { --pd-card: 128px; --pd-card-on: 160px; --pd-gap: 20px; }
   .pd-film-bar { padding: 14px 16px; } .pd-player { margin: 0; align-self: center; aspect-ratio: 16 / 9; }
 }
+/* (Dec 11) close X, as on the Talk to our AI page (btn.js takes you back where you came from) */
+.pd-x { flex: none; width: 44px; height: 44px; display: grid; place-items: center; color: var(--cream); border: 1px solid color-mix(in srgb, var(--cream) 30%, transparent); transition: background-color .2s, color .2s; }
+.pd-x svg { width: 16px; height: 16px; }
+.pd-x:hover, .pd-x:focus-visible { background: var(--cream); color: var(--navy); }
+/* (Dec 14) the close X: its icon goes navy on the cream hover box (it stayed cream, so it vanished) */
+.pd-x:is(:hover, :focus-visible) svg, .pd-x:is(:hover, :focus-visible) path { color: var(--navy); stroke: var(--navy); }
+/* Subscribe button beside the X: same height and outline */
+.pd-bar-r { display: flex; align-items: center; gap: 8px; }
+.pd-subbtn { all: unset; cursor: pointer; box-sizing: border-box; height: 44px; padding: 0 18px; display: inline-flex; align-items: center; font: 500 15px/1 var(--font-sans);
+  color: var(--cream); border: 1px solid color-mix(in srgb, var(--cream) 30%, transparent); transition: background-color .2s, color .2s; }
+.pd-subbtn:is(:hover, :focus-visible) { background: var(--cream); color: var(--navy); }
+/* the modal: small cream card on a black scrim */
+.pd-subdlg { --notch-top: var(--cream); --fld-bg: #fff; width: min(400px, calc(100vw - 40px)); box-sizing: border-box; padding: 36px 32px 32px; border: 0; background: var(--cream); color: var(--navy); }
+.pd-subdlg::backdrop { background: rgb(0 0 0 / .6); }
+.pd-subdlg-x { all: unset; cursor: pointer; position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; display: grid; place-items: center; color: var(--navy); }
+.pd-subdlg-x svg { width: 14px; height: 14px; }
+.pd-subdlg-x:hover { background: color-mix(in srgb, var(--navy) 8%, transparent); }
+.pd-subf { display: grid; gap: 12px; }
+.pd-subf h2 { margin: 0; font: 600 24px/1.2 var(--font-sans); letter-spacing: -.01em; }
+.pd-subd { margin: 0 0 8px; font-size: 15px; font-weight: 500; color: color-mix(in srgb, var(--navy) 70%, transparent); }
+.pd-subem.cta-f { position: relative; display: block; height: 56px; padding: 0 !important; background: #fff; box-shadow: inset 0 0 0 1px var(--rule); }
+.pd-subem input { all: unset; box-sizing: border-box; width: 100%; height: 100%; padding: 0 18px !important; font: 500 16px/1 var(--font-sans); color: var(--navy); }
+.pd-subem .fl-lab { left: 18px; }
+.pd-subem:not(:focus-within) input:not(:placeholder-shown) { padding-top: 16px !important; }
+.pd-suberr { margin: 0; font-size: 13px; color: #d83a2d; }
+.pd-subf .btn { width: 100%; box-sizing: border-box; }
+.pd-subdlg [hidden] { display: none !important; }
+.pd-subok { display: grid; justify-items: center; gap: 16px; padding: 12px 0 4px; text-align: center; }
+.pd-subok p { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.45; }
+.pd-subok-ic { width: 56px; height: 56px; color: var(--blue); line-height: 0; }
+.pd-subok-ic svg { width: 100% !important; height: 100% !important; overflow: visible; scale: 1.3; }
+.pd-subok-ic path { fill: currentColor; } .pd-subok-ic path[stroke-linecap] { stroke: currentColor; }

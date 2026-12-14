@@ -1,0 +1,841 @@
+{
+ "industry": "auto",
+ "business": "Redline Auto Care",
+ "pages": {
+  "inbound": {
+   "meta": "An AI CSR for auto repair shops. Avoca answers every call, quotes your diag fee and books the car in your shop system, day or night.",
+   "hero": {
+    "title": [
+     "An AI CSR that",
+     "knows your shop."
+    ],
+    "sub": "Answer every call and book the car in, day or night."
+   },
+   "film_label": "Product animation: a 2 AM no-start call answered and booked for drop-off",
+   "why": [
+    {
+     "title": "Works like your front counter",
+     "text": "Your diag fee, drop-off rules and loaner policy."
+    },
+    {
+     "title": "Sounds like your shop",
+     "text": "Your name, your greeting, your tone."
+    },
+    {
+     "title": "Books into your shop system",
+     "text": "Reads bay capacity, so it never overbooks."
+    }
+   ],
+   "features": {
+    "title": "Built for the hard calls",
+    "sub": "Anyone can spin up an AI CSR nowadays.\nBut will yours fill the bays?",
+    "vs": {
+     "ask": "Dana asks",
+     "them": "Average AI CSR",
+     "rows": [
+      [
+       "My brakes are grinding.",
+       "Can I get your name and phone?",
+       false,
+       "Hi Dana, let's get your CR-V looked at."
+      ],
+      [
+       "What does it cost to check?",
+       "I can't see your pricing.",
+       false,
+       "Brake check is free. Quote before any work."
+      ],
+      [
+       "Can I drop it off tomorrow?",
+       "I'll take a message.",
+       false,
+       "You're booked for 8 AM drop-off."
+      ]
+     ],
+     "end": {
+      "label": "How the call ends",
+      "them": "Waiting on a callback",
+      "us": "Booked for drop-off"
+     }
+    }
+   },
+   "faq": [
+    {
+     "q": "Can it quote prices over the phone?",
+     "a": "It quotes what you allow, like your diag fee, oil change prices or free brake checks. For repairs, it books the car in and tells the customer your advisor will call with an estimate before any work."
+    },
+    {
+     "q": "Does it know a customer's vehicle and history?",
+     "a": "Yes. Avoca looks up the caller in your shop management system, so it can greet them by name and confirm the vehicle on file. New customers get asked for year, make, model and mileage."
+    },
+    {
+     "q": "What about breakdowns and tows after hours?",
+     "a": "You choose how those are handled. Avoca takes the location and the vehicle, tells the customer what happens next and alerts your team based on your rules."
+    }
+   ],
+   "close": "Never miss another car",
+   "anim": {
+    "Gold member": "Loyalty member",
+    "Trane furnace": "2019 Camry",
+    "Added to ServiceTitan": "Added to Tekmetric",
+    "Furnace repair": "No-start diag",
+    "No heat": "Brake noise",
+    "Water heater": "Check engine",
+    "Tune-up": "Oil change",
+    "Hi Maria, is this about your furnace?": "Hi Maria, is this about your Camry?",
+    "Yes, the heat just quit.": "Yes, it won't start.",
+    "Marcus can be there at 7 AM. No dispatch fee.": "We'll tow it in for 7 AM. Quote before any work.",
+    "On-call tech alerted": "Tow partner alerted",
+    "A 2 AM emergency reaches your tech": "A 2 AM breakdown reaches your team",
+    "Avoca recognises the emergency and alerts your on-call tech with the details, right away.": "Avoca recognises the breakdown and alerts your team with the location and vehicle, right away.",
+    "On-call tech": "Tow alert",
+    "AC blowing warm air": "Brakes grinding",
+    "418 Larkspur Ln": "2016 Ford Fusion",
+    "Booked in ServiceTitan · Tomorrow 8–10": "Booked in Tekmetric · Tomorrow 8 AM",
+    "Callers say what’s wrong in their own words. Avoca takes the address and books a window.": "Callers say what’s wrong in their own words. Avoca takes the vehicle and books a bay.",
+    "Issue + address": "Issue + vehicle",
+    "Comfort Club member": "Loyalty member",
+    "14 Birchwood Dr": "2021 Ford F-150",
+    "Avoca finds the caller in your CRM before hello, membership and address included.": "Avoca finds the caller in your shop system before hello, vehicles and history included.",
+    "AC grinding again after Monday's repair": "Brakes grinding again after Monday's job",
+    "Carrier 24ACC6 AC, 2022": "2020 Honda CR-V, 48k mi",
+    "Comfort Club, active": "Loyalty plan, active",
+    "Jenna · Summit Ridge CSR": "Jenna · Redline advisor",
+    "CSR screen": "Advisor screen",
+    "When a caller wants a person, your CSR sees who, what and the equipment first.": "When a caller wants a person, your advisor sees who, what and the vehicle first.",
+    "CSR has the context": "Advisor has context",
+    "On-call techs": "Shop hours",
+    "Your CSRs": "Your advisors",
+    "Hi, is this Summit?": "Hi, is this Redline?",
+    "Summit Heating and Air, this is Alex.": "Redline Auto Care, this is Alex.",
+    "Hi Alex! My AC stopped cooling.": "Hi Alex! My brakes are grinding.",
+    "I can get a tech out today.": "You can drop it off today.",
+    "AC repair": "Brake check",
+    "Today, 2–4 PM": "Today, 2 PM drop-off"
+   }
+  },
+  "outbound": {
+   "meta": "Texts, AI calls and emails that bring customers back for oil changes, declined work and recalls, booked into your shop system.",
+   "hero": {
+    "title": [
+     "Your customers,",
+     "back in the bays."
+    ],
+    "sub": "Oil changes, declined work and recalls, booked by AI."
+   },
+   "film_label": "Product animation: customers due for an oil change called, texted and booked",
+   "why": [
+    {
+     "title": "Every channel, one sequence",
+     "text": "Text, AI call, email and mail, in the order you set."
+    },
+    {
+     "title": "Audiences from your shop system",
+     "text": "Due dates, declined work and mileage, pulled live."
+    },
+    {
+     "title": "Remembers the last visit",
+     "text": "Mentions what the tech flagged, so more customers book."
+    }
+   ],
+   "faq": [
+    {
+     "q": "Can it follow up on declined work from the inspection?",
+     "a": "Yes. Avoca pulls declined services from your repair orders and reminds the customer what the tech found. It offers a time and books it onto your schedule."
+    },
+    {
+     "q": "Will it send oil change reminders by mileage?",
+     "a": "Yes. Avoca uses the last visit and the interval you set to reach customers when service is due. Each message names their vehicle and the service."
+    },
+    {
+     "q": "Can a dealership service department use it for recalls?",
+     "a": "Yes. Load the open recall list and Avoca texts and calls owners to book the free repair. It can add due maintenance to the same visit."
+    }
+   ],
+   "close": "Fill your next slow week",
+   "anim": {
+    "Book members due for a tune-up.": "Book customers due for an oil change.",
+    "Furnace Tune-Up": "Oil Change Due",
+    "1,240 members": "1,240 customers",
+    "ServiceTitan": "Tekmetric",
+    "Hi Dana, your tune-up is due. Thursday 8–10 AM?": "Hi Dana, your RAV4 is due for an oil change. Thu 8 AM?",
+    "· Thu 8–10 AM": "· Thu 8 AM",
+    "Unsold estimates": "Due for service",
+    "Memberships": "Declined work",
+    "AC repair": "Brake job",
+    "Carrier AC": "2019 RAV4",
+    "8 yrs": "41k mi",
+    "fixed your": "serviced your",
+    "him back for a tune-up?": "him back for an oil change?",
+    "Tune-up booked": "Oil change booked"
+   }
+  },
+  "speed-to-lead": {
+   "meta": "Avoca texts and calls every new auto repair lead in seconds, from Google, Yelp or your website, and books the drop-off.",
+   "hero": {
+    "title": [
+     "Book every car",
+     "before the next shop."
+    ],
+    "sub": "AI reaches every new lead in seconds and books the drop-off."
+   },
+   "film_label": "Product animation: a timing belt lead texted in seconds and booked for drop-off",
+   "why": [
+    {
+     "title": "A lead comes in",
+     "text": "From Google, Yelp, Facebook or your site."
+    },
+    {
+     "title": "AI reaches out in seconds",
+     "text": "Answers questions, then books the bay."
+    },
+    {
+     "title": "Booked in your shop system",
+     "text": "Tracked from lead to repair order."
+    }
+   ],
+   "features": {
+    "title": "Reach every lead in a minute",
+    "sub": "Avoca texts and calls leads from every source until the car is booked.",
+    "items": [
+     {
+      "title": "Text marketplace leads",
+      "text": "Leads from Google and Yelp get a text with open times, and book by reply."
+     },
+     {
+      "title": "Call web leads instantly",
+      "text": "A text with open times, then an AI call straight away. Booked on the call."
+     },
+     {
+      "title": "Follow up until they reply",
+      "text": "No answer? Avoca follows up on your cadence and stops once they reply or book."
+     },
+     {
+      "title": "Connect any lead source",
+      "text": "Post leads by API or webhook. Avoca books them into your shop system."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "What does it say when someone asks for a price?",
+     "a": "It follows your rules. Avoca can quote set prices like oil changes and your diag fee, and for repairs it books an inspection with an estimate before any work."
+    },
+    {
+     "q": "Can customers choose to wait or drop off?",
+     "a": "Yes. Avoca offers wait and drop-off times based on your bay schedule, and can mention the shuttle or loaner options you offer."
+    },
+    {
+     "q": "Does it work for dealership service leads?",
+     "a": "Yes. Service requests from your website get a text and a call in seconds, booked into your service schedule."
+    }
+   ],
+   "close": "Be first to every lead",
+   "anim": {
+    "Water heater replacement": "Timing belt replacement",
+    "Water heater": "Timing belt",
+    "AC repair": "Brakes",
+    "Furnace tune-up": "Oil change",
+    "New AC quote": "Check engine",
+    "Duct cleaning": "A/C recharge",
+    "Estimate booked": "Drop-off booked",
+    "Thu 10 AM–12 PM": "Thu 8 AM drop-off",
+    "Hi Tom, Comfort Air here. Leaking, or just old?": "Hi Tom, Redline Auto here. What are you driving?",
+    "Just old. Need a price.": "2012 Odyssey. Need a price.",
+    "Free estimate. Thu 10–12 or Fri 1–3?": "Free quote. Drop off Thu or Fri at 8 AM?",
+    "Water heater · 80211": "Brakes · 78704",
+    "Hi Dana, it's Alex from Summit Ridge! Got your Angi request. Openings Wed, Thu or Fri. Which works?": "Hi Dana, it's Alex from Redline Auto! Got your request. Drop-offs Wed, Thu or Fri. Which works?",
+    "AC not cooling · 80027": "Check engine light · 78745",
+    "Hi Ryan, it's Alex from Summit Ridge! Got your website request. Openings Wed, Thu or Fri. Which works?": "Hi Ryan, it's Alex from Redline Auto! Got your website request. Openings Wed, Thu or Fri. Which works?",
+    "Hi Ryan, it's Alex from Summit Ridge, calling about your AC.": "Hi Ryan, it's Alex from Redline Auto, calling about your car.",
+    "Can someone come Wednesday?": "Can I drop it off Wednesday?",
+    "Yes. You're booked for Wednesday, 10 to 12.": "Yes. You're booked for Wednesday, 8 AM drop-off.",
+    "Clogged drain · 80301": "A/C not cold · 78758",
+    "Hi Kim, it's Alex from Summit Ridge! Got your request. Which day works for you?": "Hi Kim, it's Alex from Redline Auto! Got your request. Which day works for you?",
+    "Missed call from Summit Ridge": "Missed call from Redline Auto",
+    "Furnace tune-up · 80020": "Oil change · 78660",
+    "Job in ServiceTitan": "Job in Tekmetric",
+    "Need a water heater quote.": "Need a timing belt quote.",
+    "Hi Tom! Leaking, or just old?": "Hi Tom! What are you driving?",
+    "Free estimate Thu 10–12?": "Free quote. Drop off Thu 8 AM?",
+    "Water heater estimate": "Timing belt quote"
+   }
+  },
+  "web-chat": {
+   "meta": "AI chat for auto repair shop websites. It answers price and service questions and books the drop-off in the chat.",
+   "hero": {
+    "title": [
+     "A chatbot that",
+     "books the car in."
+    ],
+    "sub": "It answers real car questions, shares your pricing and books the visit in the chat."
+   },
+   "film_label": "Product animation: a brake question turns into a booked drop-off",
+   "why": [
+    {
+     "title": "Answers in seconds",
+     "text": "From your own services, prices and policies."
+    },
+    {
+     "title": "Qualifies the visitor",
+     "text": "Gets the vehicle, issue and contact before it books."
+    },
+    {
+     "title": "Books in your shop system",
+     "text": "The appointment lands while they're still chatting."
+    }
+   ],
+   "features": {
+    "title": "Where other chatbots stop",
+    "sub": "Most website chatbots can't answer a real question.\nOurs explains the repair, then books it right in the chat.",
+    "vs": {
+     "ask": "Visitor asks",
+     "them": "Typical chatbot",
+     "rows": [
+      [
+       "My brakes are squealing.",
+       "Please choose: Sales, Service or Billing.",
+       false,
+       "Usually worn pads. We'll check them free."
+      ],
+      [
+       "What will that cost?",
+       "Please call our office for pricing.",
+       false,
+       "Front pads from $189. Quote before any work."
+      ],
+      [
+       "Can I drop it off tomorrow?",
+       "Leave your email and we'll reach out.",
+       false,
+       "Here's what's open tomorrow.",
+       {
+        "slots": [
+         "Thu 7:30 AM",
+         "Thu 9 AM",
+         "Thu 11 AM"
+        ],
+        "pick": 0
+       }
+      ]
+     ],
+     "end": {
+      "label": "How the chat ends",
+      "them": "Visitor leaves",
+      "us": "Booked in your shop system"
+     }
+    }
+   },
+   "faq": [
+    {
+     "q": "Can it explain what a repair involves?",
+     "a": "Yes, in plain terms and from your own guidance. It explains what a squeal or a warning light usually means, then books an inspection so a tech can confirm."
+    },
+    {
+     "q": "Will it give exact repair prices?",
+     "a": "Only what you allow. Most shops share set prices and the diag fee, then promise an estimate before any work."
+    },
+    {
+     "q": "Does it ask for the vehicle?",
+     "a": "Yes. Avoca gets the year, make, model and the problem before it books, so your advisor has the details when the car arrives."
+    }
+   ],
+   "close": "Book cars from every chat",
+   "anim": {
+    "comfortairaustin.com": "redlineauto.com",
+    "Comfort Air": "Redline Auto",
+    "Same-day repairs and tune-ups.": "Repairs and maintenance, all makes.",
+    "AC repair": "Brakes",
+    "Heating": "Oil change",
+    "Tune-ups": "Diagnostics",
+    "Air quality": "Tires",
+    "Same-day AC repair?": "Can you do brakes today?",
+    "Yes! Diagnostic is $89, waived with the repair.": "Yes! Brake checks are free. Quote before any work.",
+    "Can you come today?": "Can I drop it off?",
+    "Do you cover Lakewood? What's a tune-up cost?": "Are you open Saturday? What's an oil change?",
+    "Yes, we cover Lakewood. An AC tune-up is $89. Want me to find a time?": "Yes, 8 to 2 on Saturday. Synthetic oil changes are $89. Want a time?",
+    "My furnace is blowing cold air.": "My check engine light came on.",
+    "Need a new water heater.": "Need four new tires.",
+    "Happy to help. Gas or electric?": "Happy to help. What size are they?",
+    "Hi Jordan, still need that water heater? Friday 10 to 12 is open.": "Hi Jordan, still need those tires? Friday at 10 AM is open.",
+    "Booked: Friday, 10 to 12.": "Booked: Friday at 10 AM.",
+    "Water is coming through my ceiling!": "My car is overheating on the road!",
+    "Urgent: active leak": "Urgent: overheating",
+    "summitridgeair.com": "redlineauto.com",
+    "Summit Ridge": "Redline Auto",
+    "Heating, cooling and plumbing.": "Auto repair and maintenance.",
+    "Do you service tankless heaters?": "Do you work on hybrids?",
+    "Yes, we install and repair them.": "Yes, our techs service hybrids.",
+    "Want me to book a visit?": "Want me to book a time?",
+    "Tankless repair": "Hybrid service"
+   }
+  },
+  "simple-scheduler": {
+   "meta": "Online booking for auto repair shops. Customers pick a service, wait or drop off, and book straight into your shop system.",
+   "hero": {
+    "title": [
+     "Your website",
+     "fills the bays."
+    ],
+    "sub": "Customers book an oil change or repair in a few taps."
+   },
+   "film_label": "Product animation: a customer books a brake inspection in under a minute",
+   "why": [
+    {
+     "title": "Simple to book",
+     "text": "Customers book in a few taps without an account."
+    },
+    {
+     "title": "Synced with your schedule",
+     "text": "It only offers times your bays can take."
+    },
+    {
+     "title": "Live in minutes",
+     "text": "Add your logo and services and put it on your site."
+    }
+   ],
+   "features": {
+    "title": "Online booking that fills your bays",
+    "sub": "Customers book from your site or Google, straight into open slots in your shop system.",
+    "items": [
+     {
+      "title": "Built to turn visitors into booked cars",
+      "text": "It asks only for the vehicle, service and time, in the order that books the most."
+     },
+     {
+      "title": "Half-finished bookings still get booked",
+      "text": "If someone leaves mid-booking, a text a few minutes later helps them finish."
+     },
+     {
+      "title": "Looks like part of your website",
+      "text": "Set your color and logo and watch the live preview update as you go."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "Can customers choose to wait or drop off?",
+     "a": "Yes. You set which services allow waiting and how many cars each time slot can take. Customers pick the one that fits their day."
+    },
+    {
+     "q": "Will it book more cars than my techs can handle?",
+     "a": "No. It reads your schedule and only offers times you can take. Full slots don't show."
+    },
+    {
+     "q": "Which shop systems does it work with?",
+     "a": "Avoca works with the major shop management systems, including Tekmetric. Bookings land on your schedule with the vehicle and service attached."
+    }
+   ],
+   "close": "Let customers book themselves",
+   "extra": {
+    "gband": {
+     "text": "Drivers tap Book on your Google listing and pick a time your bays can take.",
+     "query": "auto repair near me",
+     "ads": [
+      {
+       "name": "Redline Auto Care",
+       "rating": "4.9",
+       "reviews": "318",
+       "meta": "12 years in business · Serves Austin",
+       "hours": "Open · Closes 6 PM · (512) 555-0142",
+       "book": true
+      },
+      {
+       "name": "Hill Country Motorworks",
+       "rating": "4.7",
+       "reviews": "96",
+       "meta": "8 years in business · Serves Austin",
+       "hours": "Open · Closes 5 PM · (737) 555-0187",
+       "book": false
+      }
+     ],
+     "booked": [
+      "You're booked",
+      "Fri, Dec 11 · 8 AM drop-off",
+      "Added to Tekmetric"
+     ]
+    }
+   },
+   "anim": {
+    "comfortairaustin.com": "redlineauto.com",
+    "Comfort Air": "Redline Auto",
+    "Same-day repairs and tune-ups.": "Repairs and maintenance, all makes.",
+    "AC repair": "Brakes",
+    "Heating": "Oil change",
+    "Tune-ups": "Diagnostics",
+    "Air quality": "Tires",
+    "Plumbing": "Tires",
+    "Tune-up": "A/C service",
+    "Added to ServiceTitan": "Added to Tekmetric",
+    "Hi Sam, still need your water heater visit? Tomorrow 9–11 AM?": "Hi Sam, still need your brake check? Tomorrow 9–11 AM?",
+    "summitridgeair.com/book": "redlineauto.com/book",
+    "Cooling": "Check engine",
+    "Pick an arrival window": "Pick a drop-off time",
+    "Heating repair · Thu, Dec 10, 2–4 PM": "Oil change · Thu, Dec 10, 2–4 PM",
+    "Hi Dana, it's Summit Ridge. Want to finish booking your furnace repair? Thursday 2–4 PM is open.": "Hi Dana, it's Redline Auto. Want to finish booking your oil change? Thursday 2–4 PM is open.",
+    "summit-ridge.png": "redline-auto.png",
+    "Electrical": "Batteries",
+    "Your ServiceTitan board": "Your Tekmetric schedule",
+    "summitridge.com/book": "redlineauto.com/book",
+    "Summit Ridge": "Redline Auto"
+   }
+  },
+  "human-in-the-loop": {
+   "meta": "Human in the Loop is Avoca's in-house CSR team, trained for the AI handoff. When a driver needs a person, they pick up with the full story and book the car in.",
+   "hero": {
+    "title": [
+     "Real people behind",
+     "your AI CSR."
+    ],
+    "sub": "Avoca's own CSRs take the calls that need a person, like warranty and comeback calls."
+   },
+   "film_label": "Product animation: the AI hands a repair warranty call to Jackie, an Avoca CSR, with the call summary, and she books it",
+   "why": [
+    {
+     "title": "Our own in-house CSRs",
+     "text": "They take over when a driver wants a person."
+    },
+    {
+     "title": "Trained for the handoff",
+     "text": "They read the AI's summary before saying hello."
+    },
+    {
+     "title": "Books it in your shop system",
+     "text": "They finish the call and book the car in."
+    }
+   ],
+   "faq": [
+    {
+     "q": "When does a call go to a person?",
+     "a": "You set the rules. Callers who ask for a person, warranty comebacks and anything you mark as sensitive go to our CSRs. Routine calls stay with the AI."
+    },
+    {
+     "q": "Do your CSRs know auto repair?",
+     "a": "They're trained on your shop's services, prices and rules. They read the AI's summary first, so the customer never repeats the vehicle or the problem."
+    },
+    {
+     "q": "Can some calls still go to my advisors?",
+     "a": "Yes. You can send calls about cars already in the shop straight to your service advisors."
+    }
+   ],
+   "close": "Put real people behind your AI",
+   "extra": {
+    "route": {
+     "text": "Most calls can be handled by AI. Warranty questions and callers who want a person go to our CSRs.",
+     "label": "Calls come in one at a time. Routine calls like an oil change go to Avoca's AI, and a caller who asks for a person or has a warranty question goes to Avoca's CSRs. Each booking fills an overall booking rate bar: the AI's bookings take it most of the way, and the CSRs' bookings take it higher than AI alone.",
+     "calls": [
+      [
+       "Oil change",
+       "ai"
+      ],
+      [
+       "Check engine light",
+       "ai"
+      ],
+      [
+       "Asks for a person",
+       "csr",
+       "user"
+      ],
+      [
+       "Brake inspection",
+       "ai"
+      ],
+      [
+       "Warranty question",
+       "csr",
+       "shield-check"
+      ],
+      [
+       "Reschedule",
+       "ai",
+       "calendar-check"
+      ]
+     ]
+    }
+   },
+   "anim": {
+    "Hi Maria, is this about your furnace?": "Hi Maria, is this about your Camry?",
+    "Hi Maria, it's Jackie. Marcus can be there at 7 AM, no charge.": "Hi Maria, it's Jackie. Bring it in at 7 AM, no charge.",
+    "In ServiceTitan": "In Tekmetric"
+   }
+  },
+  "coach": {
+   "meta": "Score every call your service advisors take, flag every car that didn't book and coach on your own rubric.",
+   "hero": {
+    "title": [
+     "Every shop call,",
+     "a coaching moment."
+    ],
+    "sub": "Score every call, flag every missed booking, coach every advisor."
+   },
+   "film_label": "Product animation: a brake call scored, with a missed maintenance upsell flagged",
+   "why": [
+    {
+     "title": "Records every call",
+     "text": "AI and advisors, every location."
+    },
+    {
+     "title": "Scores it on your rubric",
+     "text": "Like asking for the appointment."
+    },
+    {
+     "title": "Turns misses into coaching",
+     "text": "The exact moment, flagged."
+    }
+   ],
+   "features": {
+    "title": "Coach every call, lift your booking rate",
+    "sub": "Every call scored, so you know who to coach and why.",
+    "items": [
+     {
+      "title": "Score every call on your scorecard",
+      "text": "Each call graded on your rubric, like confirming the vehicle and mileage."
+     },
+     {
+      "title": "See your real booking rate",
+      "text": "Coach catches calls logged wrong, like a real repair lead marked Excused."
+     },
+     {
+      "title": "Catch the moment a car slipped",
+      "text": "Every unbooked call gets a reason, the moment it slipped and a follow-up task."
+     },
+     {
+      "title": "Know who needs coaching this week",
+      "text": "Booking rate and score for every advisor, with anyone below your bar flagged."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "Will Coach catch advisors who quote a price but never ask for the appointment?",
+     "a": "Yes. Add asking for the appointment to your rubric and Coach grades every call on it. Price-only calls that didn't book get flagged at the moment they slipped."
+    },
+    {
+     "q": "Can it score dealership service calls?",
+     "a": "Yes. Build a rubric for your service desk or BDC, like checking for open recalls and offering a shuttle. Coach grades every call against it."
+    },
+    {
+     "q": "Does it work across several shop locations?",
+     "a": "Yes. Coach compares booking rate and scores by location and by advisor, so you can see where to focus."
+    }
+   ],
+   "close": "Coach every call",
+   "anim": {
+    "Membership offer": "Maintenance offer",
+    "My AC isn’t cooling.": "My brakes are grinding.",
+    "So sorry, let’s get you help.": "So sorry, let’s get you in.",
+    "Diagnostic is $89.": "Brake check is free.",
+    "It’s 15 years old.": "It’s at 98,000 miles.",
+    "Mike can be there at 2 PM.": "We can take it at 2 PM.",
+    "Old system? Offer a replacement and the Comfort Club.": "98k miles? Offer the 100k service with the brakes.",
+    "Call #2184 · Priya S. (CSR)": "Call #2184 · Priya S. (Advisor)",
+    "Call #2179 · Marcus T. (CSR)": "Call #2179 · Marcus T. (Advisor)",
+    "Call #2192 · Jordan K. (CSR)": "Call #2192 · Jordan K. (Advisor)",
+    "AC quit last night. It's 85 upstairs.": "My car died on the highway last night.",
+    "That's miserable. Let's get someone out today.": "That's stressful. Let's get it towed in today.",
+    "How much for a new water heater?": "How much for four new tires?",
+    "Updated in ServiceTitan": "Updated in Tekmetric",
+    "This week · 4 CSRs": "This week · 4 advisors",
+    "Booking rate and score for every CSR. Anyone under 60% on both gets flagged.": "Booking rate and score for every advisor. Anyone under 60% on both gets flagged.",
+    "CSR · Dallas": "CSR · Round Rock",
+    "CSR · Tampa": "CSR · Cedar Park",
+    "How much is a tune-up?": "How much is an oil change?",
+    "Quote the tune-up price here.": "Quote the oil change price here."
+   }
+  },
+  "direct-mail": {
+   "meta": "Branded postcards for auto repair shops. Mail the homes near your shop and your customers, follow up by text and track every card.",
+   "hero": {
+    "title": [
+     "Direct mail",
+     "that fills the bays."
+    ],
+    "sub": "Launch branded postcards in a day."
+   },
+   "film_label": "Product animation: postcards mailed to the homes around a customer's address after a brake job",
+   "why": [
+    {
+     "title": "Pick the homes",
+     "text": "Around your shop, by ZIP or from your customer list."
+    },
+    {
+     "title": "AI designs the card",
+     "text": "Your logo, photos and offer, ready to print."
+    },
+    {
+     "title": "Tracked to revenue",
+     "text": "Every call and booking tied to the card."
+    }
+   ],
+   "features": {
+    "title": "Direct mail that fills your bays",
+    "sub": "Designed, approved and mailed in a day, all in one place.",
+    "items": [
+     {
+      "title": "AI-Designed in Your Brand",
+      "text": "Turn your last card into a winter one in a minute. Just ask for the edits."
+     },
+     {
+      "title": "Mail the Right Homes",
+      "text": "Radius Blast mails every home within a radius of your shop or a customer."
+     },
+     {
+      "title": "Follow Up With a Text to Close the Deal",
+      "text": "When the card lands, a text follows up and books the car in."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "Who should my shop mail?",
+     "a": "Most shops start with the homes near the shop and around existing customers. You pick the radius, or send a list from your customer records."
+    },
+    {
+     "q": "Can I mail customers who haven't been in for a while?",
+     "a": "Yes. Pull lapsed customers from your shop system and send them a card with an offer. A text follows when it lands."
+    },
+    {
+     "q": "How do I know if a card worked?",
+     "a": "Each card carries a tracked number and QR code, and Avoca matches addresses against new repair orders. You see the calls and bookings tied to each campaign."
+    }
+   ],
+   "close": "Fill the bays after every job",
+   "extra": {
+    "track": {
+     "campaign": "Oil change mailer"
+    }
+   },
+   "anim": {
+    "AC install complete": "Brake job complete",
+    "Comfort Air": "Redline Auto",
+    "Your neighbor just chose Comfort Air.": "Your neighbor just chose Redline Auto.",
+    "A/C tune-up": "Oil + rotation",
+    "tune-up today.": "oil change today.",
+    "Same-week appointments": "Wait or drop off",
+    "Licensed local techs": "ASE-certified techs",
+    "Lower summer bills": "Quote before any work",
+    "Regular $149. Offer ends Aug 31.": "Regular $129. Offer ends Mar 31.",
+    "Brody Pennell · Tune-up postcard": "Redline Auto · Tune-up postcard",
+    "Brody Pennell": "Redline Auto",
+    "Furnace": "Winter",
+    "Fall": "Winter",
+    "Regular price $250. Limited-time fall offer.": "Regular price $250. Limited-time winter offer.",
+    "Schedule before the first cold night.": "Book before the first freeze.",
+    "Make it a fall furnace tune-up": "Make it a winter car tune-up",
+    "Fall version": "Winter version",
+    "A/C install · today": "Brake job · today",
+    "Hi Maria, it's Brody Pennell. Did our fall tune-up card reach you? We can come Thursday, 8 to 10 AM, for $80.": "Hi Maria, it's Redline Auto. Did our winter tune-up card reach you? We can take your car Thursday at 8 AM for $80.",
+    "You're booked for Thursday, 8 to 10 AM.": "You're booked for Thursday, 8 AM drop-off.",
+    "$89 tune-up": "$89 oil change",
+    "Free furnace check": "Free brake check"
+   }
+  },
+  "google-lsa": {
+   "meta": "Avoca answers every Call, Message and Book tap on your Google Local Services ad and books the car into your shop system.",
+   "hero": {
+    "title": [
+     "Convert every",
+     "Google LSA lead."
+    ],
+    "sub": "Avoca answers every tap on your ad and books the car in, day or night."
+   },
+   "film_label": "Product animation: an LSA message about grinding brakes called back and booked",
+   "why": [
+    {
+     "title": "Tap Call: AI CSR answers"
+    },
+    {
+     "title": "Tap Message: Speed to Lead answers"
+    },
+    {
+     "title": "Tap Book: Simple Scheduler"
+    }
+   ],
+   "features": {
+    "title": "Turn Google leads into booked cars",
+    "sub": "Every LSA lead answered in Google's messaging and booked into your shop system.",
+    "items": [
+     {
+      "title": "Answer every message in seconds",
+      "text": "Avoca replies inside Google's LSA messaging, day or night, and books the car in the thread."
+     },
+     {
+      "title": "Land every job in your shop system",
+      "text": "Each job comes in with the name, vehicle, service and LSA campaign, so your advisors have everything."
+     },
+     {
+      "title": "Flag bad leads for a credit",
+      "text": "Rate spam or out-of-area leads to Google from Avoca and request the credit."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "Can my shop run Local Services ads?",
+     "a": "Google decides which categories and areas offer Local Services ads. If your shop runs them, Avoca answers every call, message and Book tap they bring in."
+    },
+    {
+     "q": "Does Avoca handle all three LSA buttons?",
+     "a": "Yes. Calls go to the AI CSR, messages to Speed to Lead and Book taps to Simple Scheduler. Each one ends with the car booked in your shop system."
+    },
+    {
+     "q": "What about leads for work we don't do?",
+     "a": "Avoca tells the driver politely and doesn't book it. You can rate the lead to Google from Avoca and request a credit."
+    }
+   ],
+   "close": "Get more from every ad dollar",
+   "extra": {
+    "gband": {
+     "query": "brake repair near me",
+     "ads": [
+      {
+       "name": "Redline Auto Care",
+       "rating": "4.9",
+       "reviews": "318",
+       "meta": "12 years in business · Serves Austin",
+       "hours": "Open · Closes 6 PM · (512) 555-0142",
+       "book": true
+      },
+      {
+       "name": "Hill Country Motorworks",
+       "rating": "4.7",
+       "reviews": "96",
+       "meta": "8 years in business · Serves Austin",
+       "hours": "Open · Closes 5 PM · (737) 555-0187",
+       "book": false
+      }
+     ],
+     "booked": [
+      "You're booked",
+      "Fri, Dec 11 · 8 AM drop-off",
+      "Added to Tekmetric"
+     ]
+    }
+   },
+   "anim": {
+    "Comfort Air": "Redline Auto",
+    "Heating · Austin, TX": "Auto repair · Austin, TX",
+    "My furnace is banging. Today?": "Brakes are grinding. Today?",
+    "Hi Dan, it's Comfort Air. Still banging?": "Hi Dan, it's Redline Auto. Front or back?",
+    "Yes, every time it starts.": "Front, every time I stop.",
+    "We can come today, 3–5 PM?": "Drop it off today at 3 PM?",
+    "Today, 3–5 PM": "Today, 3 PM drop-off",
+    "ServiceTitan · New job": "Tekmetric · New job",
+    "Furnace repair": "Brake inspection",
+    "Heat pump check": "Oil change",
+    "My water heater is leaking. Can someone come tomorrow?": "My check engine light is on. Can you look tomorrow?",
+    "Hi Dana, a plumber can come tomorrow, 8 to 10 AM. Does that work?": "Hi Dana, we can take it tomorrow at 8 AM. Does that work?",
+    "You're booked for tomorrow, 8 to 10 AM.": "You're booked for drop-off tomorrow at 8 AM.",
+    "Tomorrow, 8–10 AM": "Tomorrow, 8 AM drop-off",
+    "14 Alder Ct, Reno": "14 Alder Ct, Austin",
+    "Water heater repair": "Check engine diag",
+    "Need a furnace repair in Elko.": "Need brakes done in Waco.",
+    "Sorry, Elko is outside our service area.": "Sorry, Waco is outside our service area.",
+    "Hi Dan! A tech can come 4–6 PM.": "Hi Dan! Can you drop it at 4 PM?",
+    "You're booked for 4–6 PM.": "You're booked for 4 PM.",
+    "Your ServiceTitan board": "Your Tekmetric schedule"
+   }
+  }
+ }
+}

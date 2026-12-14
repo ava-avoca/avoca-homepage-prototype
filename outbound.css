@@ -1295,3 +1295,27 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 .pr-nums .pt-odo .od { position: relative; }
 .pr-nums .pt-odo .od-w { display: inline-block; visibility: hidden; }
 .pr-nums .pt-odo .od-s { position: absolute; left: -.3em; right: -.3em; top: 0; text-align: center; }
+
+/* (Dec 12) Responder: the voice cards line up with the hero's text column, inside the blueprint frame lines */
+.ob-bp .pv-in { padding-left: calc((100% - min(1350px, var(--fw) - 138px)) / 2); padding-right: calc((100% - min(1350px, var(--fw) - 138px)) / 2); }
+@media (max-width: 1023px) { .ob-bp .pv-in { padding-left: var(--edge-l); padding-right: var(--edge-r); } }
+/* (Dec 12) the customer logo bar rides the bottom of the screen on load (product + logos on the first screen at any size),
+ * then lets go once the page scrolls it into its own slot under the film. Sticky on the section: its containing block is the page. */
+.ob-page > .ob-logos { position: sticky; bottom: 0; z-index: 5; padding-bottom: 0; margin-bottom: 104px; background: #efe8dc; } /* the page ground; the gap below moves from padding to margin so only the logo row sticks */
+@media (max-width: 1023px) { .ob-page > .ob-logos { margin-bottom: 64px; } }
+/* (Dec 12) the logo bar while it rides the bottom of the screen: the same solid cream bar with a white top hairline, just
+ * shorter (76px) with smaller logos. Landing in its slot (.is-landed, outbound.js) grows it back to full height; only the
+ * bar's top edge and the logo scale move, so the switch is one smooth slide with no layers crossing. */
+.ob-page > .ob-logos { --stk: 1; background: none; isolation: isolate; }
+.ob-page > .ob-logos.is-landed { --stk: 0; }
+.ob-page > .ob-logos::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--stk) * 44px); z-index: -1; pointer-events: none;
+  background: #efe8dc; border-top: 1px solid rgb(255 255 255 / calc(var(--stk) * .9)); }
+.ob-page > .ob-logos::before { transition: none; }
+.ob-page > .ob-logos.is-ready::before { transition: top .35s cubic-bezier(.2, .7, .2, 1), border-color .35s; }
+/* (Dec 13) riding: the whole carousel scales down about its centre (logos + gaps together, each in place), so the
+ * row's layout width never changes and the infinite loop can't gap or drift. The carousel is 150% wide so it still
+ * spans the screen when scaled; the edge fade moves to the unscaled wrapper so it stays at the screen edges. */
+.ob-page > .ob-logos .cr-backers-in { overflow: clip; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ob-page > .ob-logos .ob-marq { mask-image: none; margin-inline: -25%; transform-origin: 50% 50%;
+  transform: translateY(calc(var(--stk) * 22px)) scale(calc(.82 - .14 * var(--stk))); } /* landed .82, riding .68 */
+.ob-page > .ob-logos.is-ready .ob-marq { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }

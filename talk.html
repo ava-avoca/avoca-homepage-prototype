@@ -1,11 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <base href="/">
+  <meta name="avoca-page" content="talk">
+  <script src="/liveurls.js?v=1"></script>
+  <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;e.preventDefault();var h=a.getAttribute("href");if(h.length<2)return;var t=document.getElementById(decodeURIComponent(h.slice(1)));if(t){t.scrollIntoView({behavior:"smooth"});history.replaceState(null,"",h)}});</script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <!-- (Dec 11) Talk to our AI page transition: the blue cover paints before anything else (tt-in: lifts off talk.html; tt-out: drops off the page you return to) -->
-  <style>html.tt-in::after,html.tt-out::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#0072ce;pointer-events:none}html.tt-in::after{animation:ttUp .5s cubic-bezier(.65,0,.35,1) .05s both}html.tt-out::after{animation:ttDown .5s cubic-bezier(.65,0,.35,1) .05s both}@keyframes ttUp{to{transform:translateY(-100%)}}@keyframes ttDown{to{transform:translateY(100%)}}@media (prefers-reduced-motion:reduce){html.tt-in::after,html.tt-out::after{display:none}}</style>
-  <script>try{var s=sessionStorage,c=s.getItem("ttIn")?"tt-in":s.getItem("ttOut")?"tt-out":"";if(c){s.removeItem("ttIn");s.removeItem("ttOut");document.documentElement.classList.add(c)}}catch(e){}</script>
+  <style>html.tt-in::after,html.tt-out::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#0072ce;pointer-events:none}html.tt-in::after{animation:ttUp .5s cubic-bezier(.65,0,.35,1) .05s both}html.tt-out::after{animation:ttDown .5s cubic-bezier(.65,0,.35,1) .05s both}html.tt-navy::after{background:#0d204f}@keyframes ttUp{to{transform:translateY(-100%)}}@keyframes ttDown{to{transform:translateY(100%)}}@media (prefers-reduced-motion:reduce){html.tt-in::after,html.tt-out::after{display:none}}</style>
+  <script>try{var s=sessionStorage,c=s.getItem("ttIn")?"tt-in":s.getItem("ttOut")?"tt-out":"";if(c){var n=(s.getItem("ttIn")||s.getItem("ttOut"))==="navy";s.removeItem("ttIn");s.removeItem("ttOut");document.documentElement.classList.add(c);if(n)document.documentElement.classList.add("tt-navy")}}catch(e){}</script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Talk to Avoca's AI CSR | Avoca</title>
@@ -28,7 +32,7 @@
   <link rel="icon" href="assets/logo-icon.svg" />
   <script src="tokens-live.js?v=1"></script>
     <link rel="stylesheet" href="buttons.css?v=10" />
-  <link rel="stylesheet" href="styles.css?v=1796947405" />
+  <link rel="stylesheet" href="styles.css?v=1797025869" />
   <link rel="stylesheet" href="stack.css?v=1" />
   <link rel="stylesheet" href="product/product.css?v=79" />
   <link rel="stylesheet" href="nav.css?v=1796947401" />
@@ -37,16 +41,16 @@
   <link rel="stylesheet" href="ind-grid.css?v=3" />
   <link rel="stylesheet" href="layout.css" />
   <link rel="stylesheet" href="mast-b.css?v=7" />
-  <link rel="stylesheet" href="customers.css?v=451" />
-  <link rel="stylesheet" href="talk.css?v=451" />
+  <link rel="stylesheet" href="customers.css?v=457" />
+  <link rel="stylesheet" href="talk.css?v=457" />
 </head>
 <body class="vox-body">
   <main class="vox" id="vox" data-step="1">
     <canvas class="vox-cv" id="voxCv" aria-hidden="true"></canvas>
     <header class="vox-bar">
-      <a class="vox-logo" href="index.html" aria-label="Avoca home"></a>
+      <a class="vox-logo" href="/" aria-label="Avoca home"></a>
       <ol class="vox-steps" id="voxSteps" aria-label="Demo progress"><li data-step="1"><span>01</span>Pick a voice</li><li data-step="2"><span>02</span>Your details</li><li data-step="3"><span>03</span>Take the call</li></ol>
-      <a class="vox-close" href="index.html" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <a class="vox-close" href="/" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
     </header>
 
     <section class="vox-pick" id="voxPick" aria-roledescription="carousel" aria-label="Voices">
@@ -55,11 +59,11 @@
         <ul class="vox-blurb" id="voxBlurb" aria-live="polite"></ul>
       </div>
       <div class="vox-lwrap">
-        <button type="button" class="vox-listen" id="voxListen"><i class="vox-li"><svg viewBox="0 0 256 256" aria-hidden="true" data-lt="play"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><b class="vox-pause" aria-hidden="true"></b></i><span class="vox-ll">Listen</span><b class="vox-lp" aria-hidden="true"></b></button>
+        <button type="button" class="vox-listen" id="voxListen"><i class="vox-li"><svg viewBox="0 0 256 256" aria-hidden="true" data-lt="play-pause" data-lt-toggle="morph-pause" data-lt-watch="class:on" data-lt-scope=".vox-listen" data-lt-hover="hover-pinch"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><b class="vox-pause" aria-hidden="true"></b></i><span class="vox-ll">Listen</span><b class="vox-lp" aria-hidden="true"></b></button>
         <span class="vox-key" aria-hidden="true">press space</span>
       </div>
       <div class="vox-acts">
-        <button type="button" class="btn vox-go" id="voxGo" data-variant="shift" data-tone="cream" data-size="lg"></button>
+        <button type="button" class="btn vox-go" id="voxGo" data-variant="block" data-blk="in" data-blk-lock data-tone="cream" data-size="lg"><span class="btn-label"></span><span class="btn-blk" aria-hidden="true"><svg class="btn-blk-ar" data-lt="arrow-right" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></button>
       </div>
       <div class="vox-pager"><p>Swipe to hear another voice</p><ol id="voxDots"></ol></div>
     </section>
@@ -67,11 +71,11 @@
     <section class="vox-form" id="voxForm" aria-label="Your details" hidden></section>
     <section class="vox-call" id="voxCall" aria-label="The call" hidden></section>
   </main>
-  <script src="btn.js?v=16"></script>
-  <script src="data/talk.js?v=451"></script>
-  <script src="talk.js?v=451"></script>
-  <script src="cta-form.js?v=451"></script>
+  <script src="btn.js?v=21"></script>
+  <script src="data/talk.js?v=457"></script>
+  <script src="talk.js?v=457"></script>
+  <script src="cta-form.js?v=457"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
-  <script src="lottie-icons.js?v=451"></script>
+  <script src="lottie-icons.js?v=457"></script>
 </body>
 </html>

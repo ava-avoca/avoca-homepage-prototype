@@ -1,5 +1,5 @@
 /* ================= Buttons. One component, three attributes:
-     <a class="btn" data-variant="shift|arrow|stripes|square|square-fill|pixel" data-tone="cream|navy|blue" data-size="sm|md|lg"><span class="btn-label">Book a Demo</span></a>
+     <a class="btn" data-variant="block|shift" data-tone="cream|navy|blue" data-size="sm|md|lg"><span class="btn-label">Book a Demo</span></a>
    With an icon, before or after the label (any 24-grid / 256-grid icon; it inherits the text colour):
      <a class="btn" ...><svg class="btn-ico" viewBox="0 0 256 256" aria-hidden="true">...</svg><span class="btn-label">Play episode</span></a>
    Everything is driven by the custom properties below (colours come from tokens.css), so a new variant/tone/size is a few lines, never a fork.
@@ -12,10 +12,6 @@
   /* motif colours: the ombre ladder, light -> brand -> deep */
   --b1: var(--ombre-1); --b2: var(--blue); --b3: var(--ombre-3);
   --btn-sq-bg: var(--b2);             /* square tile (navy on the blue tone so it never vanishes) */
-  --btn-bar: 8px;                     /* stripes: width of each bar */
-  --btn-sq: calc(var(--btn-h) - 8px); /* square: size of the grown tile */
-  --btn-shift: 14px;                  /* how far the label makes room for the motif */
-  --btn-step: calc(var(--btn-h) / 4); /* pixel: one stair step (the edge is 4 rows of perfect squares) */
   /* icons scale with the type: a 1em box (a grid icon's glyph, ~70% of its box, then matches the cap height), .5em from the label,
      and the icon's side gets 3/4 of the side padding so icon + label read centred (grid icons carry their own whitespace) */
   --btn-ico: var(--btn-fs); --btn-gap: calc(var(--btn-fs) * .5); --btn-px-ico: calc(var(--btn-px) * .75);
@@ -43,123 +39,28 @@
 .lt-ico svg { display: block; width: 100% !important; height: 100% !important; overflow: visible;
   transform: scale(var(--lt-scale)) !important; transform-origin: var(--lt-origin); } /* !important: lottie writes an inline transform */
 .lt-ico path { fill: currentColor; }
+.lt-ico path[stroke-linecap] { stroke: currentColor; } /* (Dec 14) stroked layers (Lordicon outlines, e.g. building windows) follow the icon colour too, not the file's navy */
 .lt-ico[data-lt="play"] { --lt-origin: 25% 50%; } /* a triangle grows from its flat side, so the button padding stays balanced */
 .lt-ico[data-lt-flip] { scale: -1 1; }
 
 /* ---------- sizes ---------- */
-.btn[data-size="sm"] { --btn-h: 36px; --btn-px: 20px; --btn-fs: 14px; --btn-bar: 6px; --btn-shift: 10px; }
-.btn[data-size="lg"] { --btn-h: 56px; --btn-px: 36px; --btn-fs: 17px; --btn-bar: 10px; --btn-shift: 18px; }
+.btn[data-size="sm"] { --btn-h: 36px; --btn-px: 20px; --btn-fs: 14px; }
+.btn[data-size="lg"] { --btn-h: 56px; --btn-px: 36px; --btn-fs: 17px; }
 
 /* ---------- tones ---------- */
 .btn[data-tone="navy"] { --btn-bg: var(--navy); --btn-fg: var(--cream); --btn-hover-bg: var(--blue); --btn-hover-fg: var(--cream); }
 .btn[data-tone="blue"] { --btn-bg: var(--blue); --btn-fg: var(--cream); --btn-hover-bg: var(--navy); --btn-hover-fg: var(--cream); --btn-sq-bg: var(--navy); }
 [data-ground="dark"] .btn[data-tone="cream"] { --btn-hover-bg: var(--blue); --btn-hover-fg: var(--cream); --btn-sq-bg: var(--b2); }
 
-/* ================= ARROW (default CTA) — an up-right arrow (Phosphor arrow-up-right) appears after the label, the label makes room,
-   and the fill shifts a step: light buttons dip darker, dark buttons brighten. The button never changes size. ================= */
-/* ================= SHIFT (default CTA for now) — nothing moves; the fill just shifts a step: light buttons dip, dark buttons brighten.
-   ARROW adds an up-right arrow on top of the same shift. The other variants stay for testing on the styles page. ================= */
-.btn:is([data-variant="shift"], [data-variant="arrow"]) { transition: background-color .35s var(--ease-out), color .3s ease, filter .35s var(--ease-out); }
-.btn[data-variant="arrow"] .btn-label::after {
-  content: ""; position: absolute; right: -1.05em; top: 50%; width: .85em; height: .85em; margin-top: -.43em; background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z'/%3E%3C/svg%3E") center / contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z'/%3E%3C/svg%3E") center / contain no-repeat;
-  opacity: 0; transform: translate(-4px, 4px); transition: opacity .25s ease, transform .4s var(--ease-out);
-}
-
-/* ================= STRIPES — three bars grow in from the left edge, one after another; label steps aside ================= */
-.btn[data-variant="stripes"]::before {
-  left: 0; top: 0; bottom: 0; width: 0; z-index: 1;
-  background: linear-gradient(90deg, var(--b1) 0 var(--btn-bar), var(--b2) var(--btn-bar) calc(var(--btn-bar) * 2), var(--b3) calc(var(--btn-bar) * 2) calc(var(--btn-bar) * 3));
-  transition: width .55s var(--ease-out);
-}
-
-/* ================= SQUARE — nothing at rest; an arrow tile grows out of the left edge ================= */
-.btn[data-variant="square"]::before {
-  left: 4px; top: 50%; z-index: 1; width: 0; height: 0; margin-top: 0; background: var(--btn-sq-bg);
-  transition: width .5s var(--ease-out), height .5s var(--ease-out), margin-top .5s var(--ease-out);
-}
-.btn[data-variant="square"]::after {
-  left: 4px; top: 50%; z-index: 2; width: var(--btn-sq); height: var(--btn-sq); margin-top: calc(var(--btn-sq) / -2);
-  background: var(--cream); opacity: 0; transform: translateX(-10px);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / 22px no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / 22px no-repeat;
-  transition: opacity .3s ease .08s, transform .5s var(--ease-out) .08s;
-}
-.btn[data-variant="square"] { --btn-shift: calc(var(--btn-sq) / 2); }
-
-/* ================= SQUARE -> FILL — one shape, one motion: a square pops out of a point, and without stopping its colour carries on out to every edge.
-   Two registered numbers drive a single clip-path: --t (point -> square) and --f (square -> whole button). --f starts while --t is still easing out,
-   so the square never "lands"; it just keeps going. The square sits at the left edge. ================= */
-@property --p { syntax: "<number>"; inherits: false; initial-value: 0; } /* pixel wipe progress, 0 -> 1 */
-
-@property --t { syntax: "<number>"; inherits: false; initial-value: 0; }
-@property --f { syntax: "<number>"; inherits: false; initial-value: 0; }
-.btn[data-variant^="square-"] {
-  --dt: 50%; --db: 50%; --dr: calc(100% - 4px - var(--btn-sq) / 2); --dl: calc(4px + var(--btn-sq) / 2);   /* the point the square pops from */
-  --rt: 4px; --rb: 4px; --rr: calc(100% - 4px - var(--btn-sq)); --rl: 4px;                                    /* the square itself */
-  overflow: hidden;
-}
-.btn[data-variant^="square-"]::after {
-  inset: 0; z-index: 1; background: var(--btn-sq-bg);
-  clip-path: inset(
-    calc((var(--dt) + (var(--rt) - var(--dt)) * var(--t)) * (1 - var(--f)))
-    calc((var(--dr) + (var(--rr) - var(--dr)) * var(--t)) * (1 - var(--f)))
-    calc((var(--db) + (var(--rb) - var(--db)) * var(--t)) * (1 - var(--f)))
-    calc((var(--dl) + (var(--rl) - var(--dl)) * var(--t)) * (1 - var(--f))));
-  transition: --f .42s cubic-bezier(.65, 0, .35, 1), --t .3s cubic-bezier(.33, 1, .68, 1) .2s;   /* leaving: fill folds back into the square, then the square goes */
-}
-.btn[data-variant^="square-"] .btn-label { transition: transform .5s var(--ease-out), color .3s ease; }
-.btn[data-variant="square-fill"] .btn-label::before {
-  content: ""; position: absolute; top: 50%; width: 22px; height: 22px; margin-top: -11px; background: var(--btn-hover-fg); opacity: 0;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / 22px no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / 22px no-repeat;
-  transition: opacity .2s ease;
-}
-.btn[data-variant="square-fill"] .btn-label::before { left: calc(-7px - var(--btn-px)); transform: translateX(-10px); }
-.btn[data-variant="square-fill"] { --btn-shift: calc(var(--btn-sq) / 2); }
-
-/* ================= PIXEL — the same sweep, but the leading edge is a staircase of squares (4 rows, each step = a quarter of the height).
-   One animated number (--p) drives two clip-paths: a light-blue lead one step ahead of the fill. Smooth easing, hard pixel edge. ================= */
-.btn[data-variant="pixel"] { overflow: hidden; }
-.btn[data-variant="pixel"]::before, .btn[data-variant="pixel"]::after {
-  inset: 0; z-index: 1;
-  --e: calc(var(--p) * (100% + var(--btn-step) * 4 + 2px));  /* leading edge of the lead layer; the fill trails it by one step */
-  transition: --p .7s var(--ease-io);
-}
-.btn[data-variant="pixel"]::before {
-  background: var(--b1);
-  clip-path: polygon(0 0, var(--e) 0, var(--e) 25%, calc(var(--e) - var(--btn-step)) 25%, calc(var(--e) - var(--btn-step)) 50%, calc(var(--e) - var(--btn-step) * 2) 50%,
-    calc(var(--e) - var(--btn-step) * 2) 75%, calc(var(--e) - var(--btn-step) * 3) 75%, calc(var(--e) - var(--btn-step) * 3) 100%, 0 100%);
-}
-.btn[data-variant="pixel"]::after {
-  background: var(--btn-hover-bg);
-  clip-path: polygon(0 0, calc(var(--e) - var(--btn-step)) 0, calc(var(--e) - var(--btn-step)) 25%, calc(var(--e) - var(--btn-step) * 2) 25%, calc(var(--e) - var(--btn-step) * 2) 50%, calc(var(--e) - var(--btn-step) * 3) 50%,
-    calc(var(--e) - var(--btn-step) * 3) 75%, calc(var(--e) - var(--btn-step) * 4) 75%, calc(var(--e) - var(--btn-step) * 4) 100%, 0 100%);
-}
+/* ================= SHIFT — nothing moves; the fill just shifts a step: light buttons dip, dark buttons brighten.
+   (Dec 13) the old test variants (arrow, stripes, square, square-fill, pixel) are gone: 0 uses. CTAs are BLOCK (below). ================= */
+.btn[data-variant="shift"] { transition: background-color .35s var(--ease-out), color .3s ease, filter .35s var(--ease-out); }
 
 /* ================= hover / keyboard focus (touch devices keep the flat state) ================= */
 @media (hover: hover) {
-  .btn[data-variant="arrow"]:is(:hover, :focus-visible) .btn-label { transform: translateX(-.55em); }
-  .btn[data-variant="arrow"]:is(:hover, :focus-visible) .btn-label::after { opacity: 1; transform: none; }
-  .btn:is([data-variant="shift"], [data-variant="arrow"]):is(:hover, :focus-visible) { filter: brightness(.94); }   /* light: dips */
-  .btn:is([data-variant="shift"], [data-variant="arrow"]):is([data-tone="navy"], [data-tone="blue"]):is(:hover, :focus-visible) { filter: brightness(1.3); } /* dark: brightens */
-  .btn[data-variant="stripes"]:is(:hover, :focus-visible)::before { width: calc(var(--btn-bar) * 3); }
-  .btn[data-variant="stripes"]:is(:hover, :focus-visible) .btn-label { transform: translateX(var(--btn-shift)); }
+  .btn[data-variant="shift"]:is(:hover, :focus-visible) { filter: brightness(.94); }   /* light: dips */
+  .btn[data-variant="shift"]:is([data-tone="navy"], [data-tone="blue"]):is(:hover, :focus-visible) { filter: brightness(1.3); } /* dark: brightens */
 
-  .btn[data-variant="square"]:is(:hover, :focus-visible)::before { width: var(--btn-sq); height: var(--btn-sq); margin-top: calc(var(--btn-sq) / -2); }
-  .btn[data-variant="square"]:is(:hover, :focus-visible)::after { opacity: 1; transform: none; }
-  .btn[data-variant="square"]:is(:hover, :focus-visible) .btn-label { transform: translateX(var(--btn-shift)); }
-
-
-  /* smoother: the fill starts while the square is still growing and eases out (no stop between the two) */
-  .btn[data-variant^="square-"]:is(:hover, :focus-visible)::after { --t: 1; --f: 1; transition: --t .3s cubic-bezier(.22, 1, .36, 1), --f .62s cubic-bezier(.6, 0, .2, 1) .08s; }
-  .btn[data-variant^="square-"]:is(:hover, :focus-visible) .btn-label { color: var(--btn-hover-fg); transition: transform .5s var(--ease-out), color .18s ease .44s; } /* turns cream once the fill has passed it */
-  .btn[data-variant="square-fill"]:is(:hover, :focus-visible) .btn-label { transform: translateX(var(--btn-shift)); }
-  .btn[data-variant="square-fill"]:is(:hover, :focus-visible) .btn-label::before { opacity: 1; transform: none; transition: opacity .25s ease .12s, transform .5s var(--ease-out) .12s; }
-
-  .btn[data-variant="pixel"]:is(:hover, :focus-visible)::before, .btn[data-variant="pixel"]:is(:hover, :focus-visible)::after { --p: 1; }
-  .btn[data-variant="pixel"]:is(:hover, :focus-visible) .btn-label { color: var(--btn-hover-fg); transition-delay: .22s; }
 }
 .btn:active { transition-duration: .12s; }
 
@@ -204,3 +105,10 @@
 .btn[data-sq="light"] .btn-blk::before { background: color-mix(in srgb, var(--navy) 15%, transparent); }
 .btn[data-sq="dark"] { --btn-sq-bg: var(--navy); }
 .btn[data-sq="dark"] .btn-blk { background: var(--navy); color: var(--cream); }
+
+/* (Dec 13) nav: the menu "+" widens into a square while its panel is open (plain CSS, driven by aria-expanded) */
+.nav-ind { position: relative; width: 10px; height: 10px; flex: none; display: inline-block; }
+.nav-ind i { position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; background: currentColor; transform: translate(-50%, -50%); transition: width .32s cubic-bezier(.2,.8,.2,1), height .32s cubic-bezier(.2,.8,.2,1); }
+.nav-ind i + i { width: 1.5px; height: 10px; }
+[aria-expanded="true"] > .nav-ind i { width: 7px; height: 7px; }
+@media (prefers-reduced-motion: reduce) { .nav-ind i { transition: none; } }

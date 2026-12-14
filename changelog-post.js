@@ -11,9 +11,9 @@
   const date = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   const url = (p) => `changelog-post.html?slug=${encodeURIComponent(p.slug)}`;
   const ico = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
-  const PLAY = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>';
+  const PLAY = '<svg data-lt="play" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>';
 
-  const slug = new URLSearchParams(location.search).get("slug");
+  const slug = (new URLSearchParams(location.search).get("slug") || (location.pathname.match(/^\/changelog\/([^/]+)\/?$/) || [])[1]);
   const p = ALL.find((x) => x.slug === slug) || ALL[0];
   const B = BODY[p.slug] || { html: "", toc: [] };
   document.title = `${p.title} | Avoca`;

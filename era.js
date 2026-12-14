@@ -10,11 +10,16 @@
 
   const v = document.getElementById("eraVideo");
   if (!v) return;
-  v.src = "assets/home-hero.mp4?v=4"; v.play().catch(() => {}); // "opening video.mp4", 1080p H.264 (was Mux HLS: startMux() below, unused)
+  // (Dec 13) each page plays its own hero cut from ~/Desktop/Hero Videos, streamed from Mux (HLS, adaptive up to 1080p)
+  const pid = v.dataset.mux || "WFhFEADn97alnK3kTUPp3pQraP9vpYb3S1qixU6e7K00"; // index.html sets the home cut; build-pages.py swaps in each industry's (data/industries.json hero_mux)
+  // (Dec 14) reveal: blur-fade in on the first played frame (styles.css .is-in); 4 s fallback so a stalled stream still shows its poster
+  const reveal = () => v.classList.add("is-in");
+  v.addEventListener("playing", reveal, { once: true }); setTimeout(reveal, 4000);
+  startMux();
   function startMux() {
-  const src = "https://stream.mux.com/nkEWg8sPvAhX7eK5iMjEYecLSuq02i1hiXOfTCnuabIY.m3u8"; // "Home Hero.mp4" on Mux
+  const src = `https://stream.mux.com/${pid}.m3u8`;
   const attach = () => {
-    if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); h.attachMedia(v); h.loadSource(src); }
+    if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true, startLevel: -1, maxBufferLength: 20 }); h.attachMedia(v); h.loadSource(src); }
     else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src;
     v.play().catch(() => {});
   };
@@ -27,7 +32,7 @@
   (() => {
     const tag = document.getElementById("eraTag"); if (!tag) return;
     const btn = tag.querySelector(".era-tag-btn"), txt = tag.querySelector(".era-tag-txt"), menu = tag.querySelector(".era-tag-menu");
-    const items = ["every industry", "HVAC pros", "junk haulers", "plumbers", "movers", "home pros", "garage door pros", "electricians", "auto shops", "restorers", "fuel dealers", "pest pros", "roofers"];
+    let items = ["every industry", "HVAC pros", "junk haulers", "plumbers", "movers", "home pros", "garage door pros", "electricians", "auto shops", "restorers", "fuel dealers", "pest pros", "roofers"];
     const ICON = { // Phosphor (same set as the industries ticker), 256 viewBox
       "every industry": "<path d=\"M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z\"/>",
       "HVAC pros": "<path d=\"M233,135a60,60,0,0,0-89.62-35.45l16.39-65.44a8,8,0,0,0-3.45-8.68A60,60,0,1,0,95.69,128.91L30.82,147.44a8,8,0,0,0-5.8,7.32,60,60,0,0,0,44.42,60.66,60.52,60.52,0,0,0,15.62,2.07,60.07,60.07,0,0,0,59.88-62l48.48,46.92a8,8,0,0,0,9.25,1.35A60,60,0,0,0,233,135Zm-121-7a16,16,0,1,1,16,16A16,16,0,0,1,112,128ZM80,76a44,44,0,0,1,62.75-39.82L127.77,96A32,32,0,0,0,99.85,112.8,43.85,43.85,0,0,1,80,76Zm27,119.57a44,44,0,0,1-65.86-34.43l59.31-16.94A32,32,0,0,0,128,160l.91,0A43.82,43.82,0,0,1,107,195.57Zm106.17-23a43.92,43.92,0,0,1-13,14.14l-44.32-42.89a31.91,31.91,0,0,0-.59-32.57,44,44,0,0,1,57.91,61.32Z\"/>",
@@ -44,9 +49,29 @@
       "roofers": "<path d=\"M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z\"/>",
     };
     // each trade links to its industry page; "every industry" (the header row) goes home
-    const HREF = ["index.html", "industry-hvac.html", "industry-junk-removal.html", "industry-plumbing.html", "industry-movers.html", "industry-home-services.html", "industry-garage-door.html", "industry-electrical.html", "industry-auto.html", "industry-restoration.html", "industry-energy.html", "industry-pest-control.html", "industry-roofing.html"];
-    const here = location.pathname.split("/").pop() || "index.html";
-    menu.innerHTML = items.map((t, i) => `<a href="${HREF[i]}" role="option" data-i="${i}" aria-selected="${i === (HREF.indexOf(here) > 0 ? HREF.indexOf(here) : 0)}"${HREF[i] === here ? ' aria-current="page"' : ""}${i === 0 ? ' class="era-tag-hd"' : ""}><svg viewBox="0 0 256 256" aria-hidden="true" fill="currentColor">${ICON[t]}</svg><span>${t[0].toUpperCase() + t.slice(1).replace(/^hvac/, "HVAC")}</span></a>`).join("");
+    let HREF = ["index.html", "industry-hvac.html", "industry-junk-removal.html", "industry-plumbing.html", "industry-movers.html", "industry-home-services.html", "industry-garage-door.html", "industry-electrical.html", "industry-auto.html", "industry-restoration.html", "industry-energy.html", "industry-pest-control.html", "industry-roofing.html"];
+    const here = (document.querySelector('meta[name="avoca-page"]')?.content || location.pathname.split("/").pop() || "index").replace(/\.html$/, "") + ".html"; // (Dec 14) file stem: pages live at /industries/<slug> now
+    // (Dec 13) industry pages: "The AI front office for every moment", and the menu lists our products instead of trades
+    const PRODUCTS = /^industry-/.test(here); // industry-<trade>[.html] (clean URLs in production)
+    if (PRODUCTS) {
+      items = ["every moment", "AI CSR", "Outbound", "Speed to Lead", "Web Chat", "Simple Scheduler", "Human in the Loop", "Coach", "Direct Mail", "Google LSA", "Attract"];
+      const ip = (p) => here.replace(/\.html$/, "") + "-" + p + ".html"; // (Dec 14) this trade's own product page (industry-<trade>-<product>.html)
+      HREF = [here, ip("inbound"), ip("outbound"), ip("speed-to-lead"), ip("web-chat"), ip("simple-scheduler"), ip("human-in-the-loop"), ip("coach"), ip("direct-mail"), ip("google-lsa"), "attract.html"];
+      Object.assign(ICON, { // Phosphor regular, 256 viewBox
+      "every moment": "<path d=\"M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z\"/>",
+      "AI CSR": "<path d=\"M201.89,54.66A103.43,103.43,0,0,0,128.79,24H128A104,104,0,0,0,24,128v56a24,24,0,0,0,24,24H64a24,24,0,0,0,24-24V144a24,24,0,0,0-24-24H40.36A88.12,88.12,0,0,1,190.54,65.93,87.39,87.39,0,0,1,215.65,120H192a24,24,0,0,0-24,24v40a24,24,0,0,0,24,24h24a24,24,0,0,1-24,24H136a8,8,0,0,0,0,16h56a40,40,0,0,0,40-40V128A103.41,103.41,0,0,0,201.89,54.66ZM64,136a8,8,0,0,1,8,8v40a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V136Zm128,56a8,8,0,0,1-8-8V144a8,8,0,0,1,8-8h24v56Z\"/>",
+      "Outbound": "<path d=\"M146.34,109.66a8,8,0,0,1,0-11.32L180.69,64H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8V96a8,8,0,0,1-16,0V75.31l-34.34,34.35a8,8,0,0,1-11.32,0Zm77.54,73.42A56.26,56.26,0,0,1,168,232C88.6,232,24,167.4,24,88A56.26,56.26,0,0,1,72.92,32.12a16,16,0,0,1,16.62,9.51l21.12,47.16,0,.12A16,16,0,0,1,109.39,104c-.18.27-.37.52-.57.77L88,129.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,15.93,15.93,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,223.88,183.08Zm-15.88-2s-.07,0-.11,0h0l-47-21.06-24.35,20.72a8.44,8.44,0,0,1-.74.56,16,16,0,0,1-15.75,1.14c-18.73-9.05-37.4-27.58-46.46-46.11a16,16,0,0,1,1-15.7,6.13,6.13,0,0,1,.57-.77L96,95.15l-21-47a.61.61,0,0,1,0-.12A40.2,40.2,0,0,0,40,88,128.14,128.14,0,0,0,168,216,40.21,40.21,0,0,0,208,181.07Z\"/>",
+      "Speed to Lead": "<path d=\"M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z\"/>",
+      "Web Chat": "<path d=\"M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z\"/>",
+      "Simple Scheduler": "<path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z\"/>",
+      "Human in the Loop": "<path d=\"M254.3,107.91,228.78,56.85a16,16,0,0,0-21.47-7.15L182.44,62.13,130.05,48.27a8.14,8.14,0,0,0-4.1,0L73.56,62.13,48.69,49.7a16,16,0,0,0-21.47,7.15L1.7,107.9a16,16,0,0,0,7.15,21.47l27,13.51,55.49,39.63a8.06,8.06,0,0,0,2.71,1.25l64,16a8,8,0,0,0,7.6-2.1l55.07-55.08,26.42-13.21a16,16,0,0,0,7.15-21.46Zm-54.89,33.37L165,113.72a8,8,0,0,0-10.68.61C136.51,132.27,116.66,130,104,122L147.24,80h31.81l27.21,54.41ZM41.53,64,62,74.22,36.43,125.27,16,115.06Zm116,119.13L99.42,168.61l-49.2-35.14,28-56L128,64.28l9.8,2.59-45,43.68-.08.09a16,16,0,0,0,2.72,24.81c20.56,13.13,45.37,11,64.91-5L188,152.66Zm62-57.87-25.52-51L214.47,64,240,115.06Zm-87.75,92.67a8,8,0,0,1-7.75,6.06,8.13,8.13,0,0,1-1.95-.24L80.41,213.33a7.89,7.89,0,0,1-2.71-1.25L51.35,193.26a8,8,0,0,1,9.3-13l25.11,17.94L126,208.24A8,8,0,0,1,131.82,217.94Z\"/>",
+      "Coach": "<path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H53.39a8,8,0,0,0,7.23-4.57,48,48,0,0,1,86.76,0,8,8,0,0,0,7.23,4.57H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM80,144a24,24,0,1,1,24,24A24,24,0,0,1,80,144Zm136,56H159.43a64.39,64.39,0,0,0-28.83-26.16,40,40,0,1,0-53.2,0A64.39,64.39,0,0,0,48.57,200H40V56H216ZM56,96V80a8,8,0,0,1,8-8H192a8,8,0,0,1,8,8v96a8,8,0,0,1-8,8H176a8,8,0,0,1,0-16h8V88H72v8a8,8,0,0,1-16,0Z\"/>",
+      "Direct Mail": "<path d=\"M104,152a8,8,0,0,1-8,8H56a8,8,0,0,1,0-16H96A8,8,0,0,1,104,152Zm136-36v60a16,16,0,0,1-16,16H136v32a8,8,0,0,1-16,0V192H32a16,16,0,0,1-16-16V116A60.07,60.07,0,0,1,76,56h76V24a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H168V56h12A60.07,60.07,0,0,1,240,116ZM120,176V116a44,44,0,0,0-88,0v60Zm104-60a44.05,44.05,0,0,0-44-44H168v72a8,8,0,0,1-16,0V72H116.75A59.86,59.86,0,0,1,136,116v60h88Z\"/>",
+      "Google LSA": "<path d=\"M224,128a96,96,0,1,1-21.95-61.09,8,8,0,1,1-12.33,10.18A80,80,0,1,0,207.6,136H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128Z\"/>",
+      "Attract": "<path d=\"M200,40H160a16,16,0,0,0-16,16v88a16,16,0,0,1-32,0V56A16,16,0,0,0,96,40H56A16,16,0,0,0,40,56v88a88,88,0,0,0,88,88h.67c48.15-.36,87.33-40.29,87.33-89V56A16,16,0,0,0,200,40Zm0,16V88H160V56ZM96,56V88H56V56Zm32.55,160A72,72,0,0,1,56,144V104H96v40a32,32,0,0,0,64,0V104h40v39C200,183,168,215.71,128.55,216Z\"/>"
+      });
+    }
+    menu.innerHTML = items.map((t, i) => `<a href="${HREF[i]}" role="option" data-i="${i}" aria-selected="${i === (!PRODUCTS && HREF.indexOf(here) > 0 ? HREF.indexOf(here) : 0)}"${HREF[i] === here ? ' aria-current="page"' : ""}${i === 0 ? ' class="era-tag-hd"' : ""}><svg viewBox="0 0 256 256" aria-hidden="true" fill="currentColor">${ICON[t]}</svg><span>${t[0].toUpperCase() + t.slice(1).replace(/^hvac/, "HVAC")}</span></a>`).join("");
     let cur = 0, picked = false, closeT = 0;
     const set = (i, instant) => {
       cur = i; menu.querySelectorAll("[role=option]").forEach((b, k) => b.setAttribute("aria-selected", k === i));
@@ -69,7 +94,7 @@
     const intro = () => {
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const side = tag.closest(".era-side"), p = tag.closest("p"), cta = side && side.querySelector(".era-cta");
-      const landing = items[0], rows = ["HVAC pros", "plumbers", "electricians", "roofers", landing];
+      const landing = items[0], rows = PRODUCTS ? ["AI CSR", "Outbound", "Speed to Lead", "Coach", landing] : ["HVAC pros", "plumbers", "electricians", "roofers", landing];
       const win = document.createElement("span"), reel = document.createElement("span");
       win.className = "era-reel-win"; reel.className = "era-reel";
       reel.innerHTML = rows.map(t => `<span>${t}</span>`).join("");

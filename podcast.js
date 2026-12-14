@@ -169,14 +169,34 @@
   loaded = true;
   if (!RM) {
     const vis = [...list.children].filter((li) => { const x = li.offsetLeft - list.offsetLeft - list.scrollLeft; return x + li.offsetWidth > 0 && x < list.clientWidth; });
-    vis.forEach((li, k) => { li.style.animationDelay = (0.55 + k * 0.08).toFixed(2) + "s"; li.classList.add("pd-rise"); li.addEventListener("animationend", () => li.classList.remove("pd-rise"), { once: true }); });
+    vis.forEach((li, k) => { li.style.animationDelay = (0.55 + (document.documentElement.classList.contains("tt-in") ? 0.6 : 0) + k * 0.08).toFixed(2) + "s"; li.classList.add("pd-rise"); li.addEventListener("animationend", () => li.classList.remove("pd-rise"), { once: true }); });
   }
 
   // ---------- entrance waterfall (from the current /media page): items rise and sharpen, all landing at 1.8s ----------
-  const END = 1.8, G = { top: [0, 0, -8], content: [0.18, 0.05, 16] }, n = {};
+  const IN = document.documentElement.classList.contains("tt-in") ? 0.6 : 0; // (Dec 11) arriving through the navy wipe: the page builds in once it has lifted
+  const END = 1.8 + IN, G = { top: [0, 0, -8], content: [0.18, 0.05, 16] }, n = {};
   page.querySelectorAll(".pd-in").forEach((el) => {
-    const g = el.dataset.g, [s0, stp, y] = G[g], k = (n[g] = (n[g] ?? -1) + 1), s = g === "top" ? 0 : s0 + k * stp;
+    const g = el.dataset.g, [s0, stp, y] = G[g], k = (n[g] = (n[g] ?? -1) + 1), s = IN + (g === "top" ? 0 : s0 + k * stp);
     el.style.setProperty("--pd-y", y + "px"); el.style.animationDelay = s + "s"; el.style.animationDuration = (g === "top" ? 0.55 : Math.max(0.35, END - s)) + "s";
   });
   page.classList.add("pd-ready");
+})();
+
+/* (Dec 14) Subscribe: a small modal next to the close X; email only, nothing is sent (prototype), badge-check on success */
+(() => {
+  const dlg = document.getElementById("pdSubDlg"), open = document.getElementById("pdSubOpen"); if (!dlg || !open) return;
+  const f = dlg.querySelector("#pdSubF"), ok = dlg.querySelector(".pd-subok"), err = dlg.querySelector(".pd-suberr"), inp = f.querySelector("input");
+  open.addEventListener("click", () => { f.hidden = false; ok.hidden = true; err.hidden = true; dlg.showModal(); setTimeout(() => inp.focus(), 50); });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
+  f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const good = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim()); err.hidden = good; if (!good) return;
+    f.hidden = true; ok.hidden = false;
+    const ic = ok.querySelector(".pd-subok-ic"); ic.innerHTML = "";
+    if (window.lottie) fetch("/assets/lottie/badge-check.json").then((r) => r.json()).then((d) => {
+      const a = lottie.loadAnimation({ container: ic, renderer: "svg", loop: false, autoplay: false, animationData: d });
+      const m = (d.markers || []).find((k) => k.cm === "in-reveal") || { tm: 0, dr: 60 };
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) a.goToAndStop(m.tm + m.dr - 1, true); else a.playSegments([m.tm, m.tm + m.dr], true);
+    }).catch(() => {});
+  });
 })();

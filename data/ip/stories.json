@@ -1,0 +1,217 @@
+{
+  "_note": "Customer stories for the industry x product pages. A story shows only on its own industries' pages (industries), product matches first (products), up to two per page; an industry with none drops the section. Keys that also exist in data/products.json stories reuse that copy. Stats and quotes are from the published case studies (data/customers.json). Industries to confirm with Ava (Dec 14): Sila (multi-trade), Milestone (electrical, A/C and plumbing).",
+  "stories": {
+    "brody-pennell-platform-consolidation": {
+      "industries": [
+        "hvac"
+      ],
+      "products": [
+        "inbound",
+        "web-chat",
+        "human-in-the-loop",
+        "simple-scheduler",
+        "google-lsa"
+      ]
+    },
+    "brody-pennell-stl": {
+      "industries": [
+        "hvac"
+      ],
+      "products": [
+        "speed-to-lead"
+      ]
+    },
+    "brody-pennell-direct-mail": {
+      "industries": [
+        "hvac"
+      ],
+      "products": [
+        "direct-mail"
+      ]
+    },
+    "brody-pennell-coach-reclass": {
+      "industries": [
+        "hvac"
+      ],
+      "products": [
+        "coach"
+      ]
+    },
+    "genz-ryan-outbound": {
+      "industries": [
+        "hvac"
+      ],
+      "products": [
+        "outbound"
+      ],
+      "name": "Genz-Ryan",
+      "stat": "115",
+      "stat_label": "jobs booked in the first month of Outbound",
+      "quote": "I can set it and forget it, and it will just help me fill the board when I need the capacity and pause when I don’t need the capacity.",
+      "by": "Autumn Brekke",
+      "role": "Genz-Ryan"
+    },
+    "aire-serv-granbury": {
+      "industries": [
+        "hvac"
+      ],
+      "products": [
+        "inbound",
+        "human-in-the-loop"
+      ],
+      "name": "Aire Serv Granbury",
+      "stat": "90%+",
+      "stat_label": "booking rate through peak summer, with one CSR and Avoca running the front office",
+      "quote": "One of the smoothest seasons we've ever had in terms of booking and scheduling service calls.",
+      "by": "Aire Serv Granbury",
+      "role": ""
+    },
+    "sila-simple-scheduler": {
+      "industries": [
+        "hvac",
+        "plumbing",
+        "home-services"
+      ],
+      "products": [
+        "simple-scheduler",
+        "web-chat"
+      ]
+    },
+    "sila-services": {
+      "industries": [
+        "hvac",
+        "plumbing",
+        "home-services"
+      ],
+      "products": [
+        "inbound",
+        "human-in-the-loop"
+      ]
+    },
+    "milestone-lsa": {
+      "industries": [
+        "electrical",
+        "hvac",
+        "plumbing"
+      ],
+      "products": [
+        "google-lsa",
+        "speed-to-lead"
+      ]
+    },
+    "milestone-electric-scaling": {
+      "industries": [
+        "electrical"
+      ],
+      "products": [
+        "inbound",
+        "outbound",
+        "simple-scheduler",
+        "web-chat",
+        "human-in-the-loop",
+        "coach"
+      ],
+      "name": "Milestone Electric, A/C & Plumbing",
+      "stat": "1,000+",
+      "stat_label": "jobs booked a month by AI in Dallas–Fort Worth",
+      "quote": "The partner that you choose matters when it comes to implementing something as critical as AI in your business.",
+      "by": "Alan Tuttle",
+      "role": "Chief Business Officer, Milestone"
+    },
+    "top-flight-electric": {
+      "industries": [
+        "electrical"
+      ],
+      "products": [
+        "inbound",
+        "web-chat",
+        "human-in-the-loop"
+      ],
+      "name": "Top Flight Electric",
+      "stat": "10% → 75%",
+      "stat_label": "after-hours booking rate",
+      "quote": "When a hurricane knocked out our phones and internet, we couldn't reach our clients — Avoca stepped in to answer every call and booked them.",
+      "by": "Braquel Norwood",
+      "role": "Office Manager, Top Flight Electric"
+    },
+    "my-plumber-plus": {
+      "industries": [
+        "plumbing"
+      ],
+      "products": [
+        "inbound",
+        "human-in-the-loop"
+      ],
+      "name": "My Plumber Plus",
+      "headline": "No more hold times",
+      "stat": "+17%",
+      "stat_label": "booking rate on overflow calls"
+    },
+    "viking-pest-control": {
+      "industries": [
+        "pest-control"
+      ],
+      "products": [
+        "inbound",
+        "human-in-the-loop"
+      ],
+      "name": "Viking Pest Control",
+      "stat": "After hours",
+      "stat_label": "calls booked straight into PestPac",
+      "quote": "The bot handles customer interactions effectively, ensuring that no calls slip through the cracks, even when our team is off the clock.",
+      "by": "Viking Pest Control",
+      "role": ""
+    },
+    "lodi-garage-door-record-months": {
+      "industries": [
+        "garage-door"
+      ],
+      "products": [
+        "inbound",
+        "speed-to-lead",
+        "simple-scheduler",
+        "web-chat",
+        "human-in-the-loop"
+      ]
+    },
+    "shipley-energy-complexity": {
+      "industries": [
+        "energy"
+      ],
+      "products": [
+        "inbound",
+        "human-in-the-loop",
+        "web-chat"
+      ]
+    }
+  },
+  "logos": {
+    "_note": "Logo marquee under the hero: only that trade's customers, and only with 4 or more (a marquee of one or two reads as filler), else the band is dropped.",
+    "Brody Pennell": [
+      "hvac"
+    ],
+    "Sila Services": [
+      "hvac",
+      "plumbing",
+      "home-services"
+    ],
+    "Apex Service Partners": [
+      "hvac",
+      "plumbing",
+      "electrical",
+      "home-services"
+    ],
+    "Genz-Ryan": [
+      "hvac",
+      "plumbing",
+      "electrical",
+      "home-services"
+    ],
+    "Lodi Garage Door": [
+      "garage-door"
+    ],
+    "Window Nation": [
+      "home-services"
+    ]
+  }
+}

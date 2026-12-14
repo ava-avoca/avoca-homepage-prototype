@@ -1,0 +1,919 @@
+{
+ "industry": "movers",
+ "business": "Bluebird Moving Co.",
+ "pages": {
+  "inbound": {
+   "meta": "An AI CSR for moving companies. Avoca answers every call, takes the move details and books the estimate in your CRM.",
+   "hero": {
+    "title": [
+     "The AI CSR built",
+     "for moving companies."
+    ],
+    "sub": "It takes the move details and books the estimate, day or night."
+   },
+   "film_label": "Product animation: a late-night moving call answered and a video estimate booked",
+   "why": [
+    {
+     "title": "Asks what your estimators need",
+     "text": "Dates, home size, stairs, elevators and specialty items."
+    },
+    {
+     "title": "Sounds like your brand",
+     "text": "Your name, your greeting, your tone."
+    },
+    {
+     "title": "Books real estimate slots",
+     "text": "Reads your calendar, so it never double-books an estimator."
+    }
+   ],
+   "features": {
+    "title": "Built for the hard calls",
+    "sub": "Anyone can spin up an AI CSR nowadays.\nBut will yours book the estimate?",
+    "vs": {
+     "ask": "Dana asks",
+     "them": "Average AI CSR",
+     "rows": [
+      [
+       "We're moving at the end of June.",
+       "Can I get your name and address?",
+       false,
+       "Congrats, Dana. Let's get you a quote."
+      ],
+      [
+       "We have a piano. Is that okay?",
+       "I can't answer that.",
+       false,
+       "Yes, our crews move pianos."
+      ],
+      [
+       "Can I get a price this week?",
+       "I'll take a message.",
+       false,
+       "Your video estimate is Thursday at 6 PM."
+      ]
+     ],
+     "end": {
+      "label": "How the call ends",
+      "them": "Waiting on a callback",
+      "us": "Estimate booked"
+     }
+    }
+   },
+   "faq": [
+    {
+     "q": "Can the AI book video and in-home estimates?",
+     "a": "Yes. Avoca collects the move date, both addresses, home size and access details, then books the estimate type you choose into an open slot. Your estimator gets the notes before the walkthrough."
+    },
+    {
+     "q": "Will it quote prices over the phone?",
+     "a": "Only if you want it to. It can share your hourly rates and minimums for small local moves, and book an estimate for anything bigger."
+    },
+    {
+     "q": "What about calls on moving day?",
+     "a": "Avoca recognises urgent calls, like a customer asking where the truck is, and routes them to your dispatcher right away. Everything else is booked or logged with notes."
+    }
+   ],
+   "close": "Never miss another moving call",
+   "anim": {
+    "2:14 AM": "10:14 PM",
+    "Gold member": "Past customer",
+    "Trane furnace": "3-bed house",
+    "3 past jobs": "1 past move",
+    "Added to ServiceTitan": "Added to your CRM",
+    "Job booked": "Estimate booked",
+    "Furnace repair": "Video estimate",
+    "Tomorrow, 7–9 AM": "Tomorrow, 6 PM",
+    "Tech": "Estimator",
+    "No heat": "2-bed move",
+    "Water heater": "Piano move",
+    "Tune-up": "Packing",
+    "Hi Maria, is this about your furnace?": "Hi Maria, is this about your move?",
+    "Yes, the heat just quit.": "Yes, we close on the 27th.",
+    "Marcus can be there at 7 AM. No dispatch fee.": "Marcus can walk through it on video at 6 PM.",
+    "Jenna · Summit Ridge CSR": "Jenna · Bluebird CSR",
+    "On-call techs": "Estimators",
+    "Hi, is this Summit?": "Hi, is this Bluebird?",
+    "Summit Heating and Air, this is Alex.": "Bluebird Moving Co., this is Alex.",
+    "Hi Alex! My AC stopped cooling.": "Hi Alex! We’re moving next month.",
+    "I can get a tech out today.": "I can book your estimate today.",
+    "AC repair": "Video estimate"
+   }
+  },
+  "outbound": {
+   "meta": "Texts, AI calls and emails that follow up on unsold moving estimates and book the date before it fills.",
+   "hero": {
+    "title": [
+     "Your open quotes,",
+     "booked on the calendar."
+    ],
+    "sub": "Unsold estimates and quote follow-ups, booked by AI."
+   },
+   "film_label": "Product animation: unsold moving quotes called, texted and booked",
+   "why": [
+    {
+     "title": "Every channel, one sequence",
+     "text": "Text, AI call, email and mail, in the order you set."
+    },
+    {
+     "title": "Follows up on every quote",
+     "text": "Each unsold estimate gets a nudge before the date fills."
+    },
+    {
+     "title": "Remembers the quote",
+     "text": "Their date, crew size and price, so the follow-up fits."
+    }
+   ],
+   "faq": [
+    {
+     "q": "Can it follow up on quotes we already sent?",
+     "a": "Yes. Avoca pulls unsold estimates from your CRM and follows up by text, call and email. It can hold the date and book the move when the customer is ready."
+    },
+    {
+     "q": "Can it add packing or extra movers to a quote?",
+     "a": "It can share add-on prices you set, like kitchen packing or a fourth mover, and note the change for your team. Final quote changes follow your own rules."
+    },
+    {
+     "q": "Will it keep texting someone who booked another mover?",
+     "a": "No. A reply like that ends the sequence and is logged in your CRM. Opt-outs are honored on every channel."
+    }
+   ],
+   "close": "Book the dates before they fill",
+   "anim": {
+    "Book members due for a tune-up.": "Book unsold estimates from last month.",
+    "Furnace Tune-Up": "Estimate Follow-Up",
+    "1,240 members": "312 open quotes",
+    "ServiceTitan": "your CRM",
+    "· Thu 8–10 AM": "· Sat, Nov 21",
+    "Hi Dana, your tune-up is due. Thursday 8–10 AM?": "Hi Dana, Nov 21 is still open for your move. Hold it?",
+    "Works for me.": "Yes, hold it.",
+    "Job booked": "Move booked",
+    "Memberships": "Storage customers",
+    "AC repair": "Local move",
+    "Tech": "Crew lead",
+    "Carrier AC": "2-bed condo",
+    "8 yrs": "3 movers",
+    "fixed your": "moved your",
+    "him back for a tune-up?": "him back for your next move?",
+    "Tune-up booked": "Estimate booked"
+   }
+  },
+  "speed-to-lead": {
+   "meta": "Avoca texts and calls every moving lead in seconds, takes the move details and books the estimate in your CRM.",
+   "hero": {
+    "title": [
+     "Book every moving lead",
+     "within 30 seconds."
+    ],
+    "sub": "AI reaches every quote request in seconds and books the estimate."
+   },
+   "film_label": "Product animation: a moving quote request texted in seconds and an estimate booked",
+   "why": [
+    {
+     "title": "A lead comes in",
+     "text": "From Google, Yelp, Thumbtack or your site."
+    },
+    {
+     "title": "AI reaches out in seconds",
+     "text": "Gets the date, size and stairs, then books."
+    },
+    {
+     "title": "Booked in your CRM",
+     "text": "Tracked from quote request to move day."
+    }
+   ],
+   "features": {
+    "title": "Reach every lead in a minute",
+    "sub": "Avoca texts and calls moving leads from every source until the estimate is booked.",
+    "items": [
+     {
+      "title": "Text marketplace leads",
+      "text": "Marketplace leads get a text with estimate times in about a minute, and book by reply."
+     },
+     {
+      "title": "Call web leads instantly",
+      "text": "A text, then an AI call straight away. The estimate is booked on the call."
+     },
+     {
+      "title": "Follow up until they reply",
+      "text": "No answer? Avoca follows up on your cadence and stops once they reply or book."
+     },
+     {
+      "title": "Connect any lead source",
+      "text": "Post leads by API or webhook. Avoca books them and writes the job to your CRM."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "What does the AI ask a new moving lead?",
+     "a": "Move date, origin and destination, home size, stairs or elevators and specialty items like pianos. It's what your estimator needs, so the quote starts accurate."
+    },
+    {
+     "q": "Can it book the move itself, or only an estimate?",
+     "a": "Either. Many movers book a video or in-home estimate first, while small local moves can go straight onto the calendar. You set the rules."
+    },
+    {
+     "q": "Which lead sources can it work?",
+     "a": "Website forms, Google, Yelp, Thumbtack and anything that can post by API or webhook. Every lead gets the same fast reply and follow-up."
+    }
+   ],
+   "close": "Be first to every moving lead",
+   "anim": {
+    "Water heater replacement": "2-bedroom move estimate",
+    "Water heater": "2-bed move",
+    "Furnace tune-up": "Piano move",
+    "New AC quote": "Office move",
+    "Duct cleaning": "Packing quote",
+    "Hi Tom, Comfort Air here. Leaking, or just old?": "Hi Tom, Bluebird Moving here. Any stairs or elevator?",
+    "Just old. Need a price.": "3rd floor, no elevator. Price?",
+    "Free estimate. Thu 10–12 or Fri 1–3?": "Free video estimate. Thu 10–12 or Fri 1–3?",
+    "Water heater · 80211": "2-bed move · 60614",
+    "Hi Dana, it's Alex from Summit Ridge! Got your Angi request. Openings Wed, Thu or Fri. Which works?": "Hi Dana, it's Alex from Bluebird Moving! Got your Angi request. Video estimates Wed, Thu or Fri. Which works?",
+    "AC not cooling · 80027": "3-bed house move · 60657",
+    "Hi Ryan, it's Alex from Summit Ridge! Got your website request. Openings Wed, Thu or Fri. Which works?": "Hi Ryan, it's Alex from Bluebird Moving! Got your website request. Video estimates Wed, Thu or Fri. Which works?",
+    "Hi Ryan, it's Alex from Summit Ridge, calling about your AC.": "Hi Ryan, it's Alex from Bluebird Moving, calling about your move.",
+    "Can someone come Wednesday?": "Can someone see it Wednesday?",
+    "Clogged drain · 80301": "Piano move · 60618",
+    "Hi Kim, it's Alex from Summit Ridge! Got your request. Which day works for you?": "Hi Kim, it's Alex from Bluebird Moving! Got your request. Which day works for you?",
+    "Missed call from Summit Ridge": "Missed call from Bluebird Moving",
+    "Furnace tune-up · 80020": "Long-distance move · 60622",
+    "Job in ServiceTitan": "Job in your CRM",
+    "Need a water heater quote.": "Need a quote for a 2-bed move.",
+    "Hi Tom! Leaking, or just old?": "Hi Tom! Any stairs or elevator?",
+    "Free estimate Thu 10–12?": "Free video estimate Thu 10–12?",
+    "Water heater estimate": "2-bed move estimate",
+    "AC repair": "Piano move"
+   }
+  },
+  "web-chat": {
+   "meta": "AI chat on your moving company website that answers rates and dates and books the estimate.",
+   "hero": {
+    "title": [
+     "A chatbot that",
+     "books the estimate."
+    ],
+    "sub": "It answers rate and date questions and books the walkthrough in the chat."
+   },
+   "film_label": "Product animation: a moving quote question turns into a booked video estimate",
+   "why": [
+    {
+     "title": "Answers in seconds",
+     "text": "From your own rates, services and service area."
+    },
+    {
+     "title": "Qualifies the visitor",
+     "text": "Gets the date, home size and contact details before it books."
+    },
+    {
+     "title": "Books in your CRM",
+     "text": "The estimate lands in your CRM while they're still chatting."
+    }
+   ],
+   "features": {
+    "title": "Where other chatbots stop",
+    "sub": "Most website chatbots can't answer a real question.\nOurs answers rates and dates, then books the estimate in the chat.",
+    "vs": {
+     "ask": "Visitor asks",
+     "them": "Typical chatbot",
+     "rows": [
+      [
+       "We're moving a 2-bedroom in May.",
+       "Please choose: Sales, Service or Billing.",
+       false,
+       "Great. Any stairs or an elevator?"
+      ],
+      [
+       "Roughly what does that cost?",
+       "Please call our office for pricing.",
+       false,
+       "3 movers run $165 an hour. Free estimate."
+      ],
+      [
+       "Can someone look at it tomorrow?",
+       "Leave your email and we'll reach out.",
+       false,
+       "Here are tomorrow's video estimates.",
+       {
+        "slots": [
+         "Thu 10 AM",
+         "Thu 1 PM",
+         "Thu 6 PM"
+        ],
+        "pick": 0
+       }
+      ]
+     ],
+     "end": {
+      "label": "How the chat ends",
+      "them": "Visitor leaves",
+      "us": "Estimate booked"
+     }
+    }
+   },
+   "faq": [
+    {
+     "q": "Can it answer questions about our rates?",
+     "a": "Yes. Web Chat answers from your own rates, minimums and services, like packing and storage. If a quote needs an estimator, it books the walkthrough."
+    },
+    {
+     "q": "Will it ask about stairs, elevators and big items?",
+     "a": "Yes. It collects the details your estimators ask for, so every estimate starts with the full picture."
+    },
+    {
+     "q": "What if a visitor leaves before booking?",
+     "a": "Avoca gets their details first, so it can text them a few minutes later with an open estimate time."
+    }
+   ],
+   "close": "Book estimates from every chat",
+   "anim": {
+    "comfortairaustin.com": "bluebirdmoving.com",
+    "Comfort Air": "Bluebird Moving",
+    "Plans": "Pricing",
+    "Austin, TX": "Chicago, IL",
+    "What Austin says": "What Chicago says",
+    "Same-day repairs and tune-ups.": "Local and long-distance moves.",
+    "Heating &amp; cooling you can count on": "Moves handled with care, start to finish",
+    "AC repair": "Local moves",
+    "Heating": "Packing",
+    "Tune-ups": "Pianos",
+    "Air quality": "Storage",
+    "Same-day AC repair?": "Quote for a 2-bed move?",
+    "Yes! Diagnostic is $89, waived with the repair.": "Yes! A free video estimate takes 15 minutes.",
+    "Can you come today?": "Can we do it today?",
+    "Sarah Kim, 512-555-0176": "Sarah Kim, 312-555-0176",
+    "Job booked": "Estimate booked",
+    "Do you cover Lakewood? What's a tune-up cost?": "Do you cover Evanston? What's your hourly rate?",
+    "Yes, we cover Lakewood. An AC tune-up is $89. Want me to find a time?": "Yes, we cover Evanston. 2 movers and a truck are $139 an hour. Want a free estimate?",
+    "My furnace is blowing cold air.": "We need to move a 3-bedroom.",
+    "Sorry about that. Here are the next openings:": "Happy to help. Here are the next estimate times:",
+    "Need a new water heater.": "Need help moving an office.",
+    "Happy to help. Gas or electric?": "Happy to help. How many desks?",
+    "Hi Jordan, still need that water heater? Friday 10 to 12 is open.": "Hi Jordan, still planning that office move? Friday 10 to 12 is open.",
+    "Water is coming through my ceiling!": "Our movers cancelled. We move Saturday!",
+    "Urgent: active leak": "Urgent: move this Saturday",
+    "summitridgeair.com": "bluebirdmoving.com",
+    "Summit Ridge": "Bluebird Moving",
+    "Heating, cooling and plumbing.": "Local and long-distance moving.",
+    "Book service": "Get a quote",
+    "Do you service tankless heaters?": "Do you move pianos?",
+    "Yes, we install and repair them.": "Yes, our crews move pianos.",
+    "Want me to book a visit?": "Want me to book an estimate?",
+    "Tankless repair": "Piano move"
+   }
+  },
+  "simple-scheduler": {
+   "meta": "Online booking for moving companies. Customers pick a video or in-home estimate time, booked into your CRM.",
+   "hero": {
+    "title": [
+     "Your website",
+     "books the estimate."
+    ],
+    "sub": "Customers pick an estimate time online, no phone tag."
+   },
+   "film_label": "Product animation: a visitor books a moving estimate in under a minute",
+   "why": [
+    {
+     "title": "Simple to book",
+     "text": "Customers pick a move type and time without an account."
+    },
+    {
+     "title": "Synced with your calendar",
+     "text": "It only offers times your estimators can actually take."
+    },
+    {
+     "title": "Live in minutes",
+     "text": "Add your logo and services and put it on your website."
+    }
+   ],
+   "features": {
+    "title": "Online booking that fills your calendar",
+    "sub": "Customers book from your site or Google, straight into open estimate slots.",
+    "items": [
+     {
+      "title": "Built to turn visitors into booked estimates",
+      "text": "It asks only what your estimator needs, in the order that gets the most people to book."
+     },
+     {
+      "title": "Half-finished bookings still get booked",
+      "text": "If someone leaves mid-booking, a text a few minutes later helps them finish."
+     },
+     {
+      "title": "Looks like part of your website",
+      "text": "Set your color and logo and watch the live preview update as you go."
+     }
+    ]
+   },
+   "extra": {
+    "gband": {
+     "badge": "Reserve with Google Partner",
+     "title": "Book straight from Google",
+     "text": "Customers tap Book on your Local Services ad and pick an estimate time your team can take.",
+     "link": {
+      "label": "How it works with Google LSA",
+      "href": "google-lsa.html"
+     },
+     "query": "movers near me",
+     "ads": [
+      {
+       "name": "Bluebird Moving Co.",
+       "rating": "4.9",
+       "reviews": "318",
+       "meta": "12 years in business · Serves Chicago",
+       "hours": "Open 24 hours · (312) 555-0142",
+       "book": true
+      },
+      {
+       "name": "Lakeshore Moving & Storage",
+       "rating": "4.7",
+       "reviews": "96",
+       "meta": "8 years in business · Serves Chicago",
+       "hours": "Open · Closes 6 PM · (773) 555-0187",
+       "book": false
+      }
+     ],
+     "booked": [
+      "You're booked",
+      "Fri, Dec 11 · 10 AM–12 PM",
+      "Added to your CRM"
+     ],
+     "pick": {
+      "title": "Pick a time",
+      "day": "Fri, Dec 11",
+      "slots": [
+       "8–10 AM",
+       "10 AM–12 PM",
+       "1–3 PM"
+      ],
+      "full": [
+       0
+      ],
+      "choose": 1
+     }
+    }
+   },
+   "faq": [
+    {
+     "q": "Can customers book a move online, or just an estimate?",
+     "a": "Both. Most movers offer estimate times online, and you can let small local moves book a date directly. You choose what's offered."
+    },
+    {
+     "q": "Will it double-book an estimator?",
+     "a": "No. Simple Scheduler only offers times your team can take and adds each booking to your CRM."
+    },
+    {
+     "q": "How long does setup take?",
+     "a": "Most of it is adding your logo, services and estimate times. Then you put the booking button on your website and Google profile."
+    }
+   ],
+   "close": "Let customers book their own estimate",
+   "anim": {
+    "comfortairaustin.com": "bluebirdmoving.com",
+    "Comfort Air": "Bluebird Moving",
+    "Plans": "Pricing",
+    "Austin, TX": "Chicago, IL",
+    "What Austin says": "What Chicago says",
+    "Same-day repairs and tune-ups.": "Local and long-distance moves.",
+    "Heating &amp; cooling you can count on": "Moves handled with care, start to finish",
+    "AC repair": "Small move",
+    "Heating": "Local move",
+    "Plumbing": "Packing",
+    "Tune-up": "Piano",
+    "Tune-ups": "Pianos",
+    "Air quality": "Storage",
+    "Added to ServiceTitan": "Added to your CRM",
+    "Hi Sam, still need your water heater visit? Tomorrow 9–11 AM?": "Hi Sam, still need your moving estimate? Tomorrow 9–11 AM?",
+    "summitridgeair.com/book": "bluebirdmoving.com/book",
+    "Cooling": "Long distance",
+    "Heating repair · Thu, Dec 10, 2–4 PM": "Move estimate · Thu, Dec 10, 2–4 PM",
+    "Hi Dana, it's Summit Ridge. Want to finish booking your furnace repair? Thursday 2–4 PM is open.": "Hi Dana, it's Bluebird Moving. Want to finish booking your move estimate? Thursday 2–4 PM is open.",
+    "Booked · Added to ServiceTitan": "Booked · Added to your CRM",
+    "summit-ridge.png": "bluebird.png",
+    "Electrical": "Office move",
+    "Your ServiceTitan board": "Your estimate calendar",
+    "summitridge.com/book": "bluebirdmoving.com/book"
+   }
+  },
+  "human-in-the-loop": {
+   "meta": "Human in the Loop is Avoca's in-house CSR team. When a moving call needs a person, they pick up with the full story and book the estimate.",
+   "hero": {
+    "title": [
+     "The AI CSR with",
+     "real people behind it."
+    ],
+    "sub": "Avoca's own in-house CSRs step in when a moving call needs a person."
+   },
+   "film_label": "Product animation: the AI hands a long-distance move call to Jackie, an Avoca CSR, with the call summary, and she books the estimate",
+   "why": [
+    {
+     "title": "Our own in-house CSRs",
+     "text": "A team at Avoca that takes over when a call needs a person."
+    },
+    {
+     "title": "Trained for the Avoca handoff",
+     "text": "They read the AI's summary, dates and inventory, before saying hello."
+    },
+    {
+     "title": "Books it in your CRM",
+     "text": "Our CSR finishes the call and books the estimate, just like the AI."
+    }
+   ],
+   "extra": {
+    "route": {
+     "title": "Each call goes where it books best",
+     "text": "Most moving calls can be handled by AI. If someone asks for a person, the call goes to our CSRs.",
+     "label": "Calls come in one at a time. Routine calls like a local move quote go to Avoca's AI, and a caller who asks for a person or has a damage claim goes to Avoca's CSRs. Each booking fills an overall booking rate bar: the AI's bookings take it most of the way, and the CSRs' bookings take it higher than AI alone.",
+     "calls": [
+      [
+       "Local move quote",
+       "ai",
+       "truck"
+      ],
+      [
+       "Video estimate",
+       "ai",
+       "video-camera"
+      ],
+      [
+       "Asks for a person",
+       "csr",
+       "user"
+      ],
+      [
+       "Packing add-on",
+       "ai",
+       "package"
+      ],
+      [
+       "Damage claim",
+       "csr",
+       "shield-check"
+      ],
+      [
+       "Reschedule",
+       "ai",
+       "calendar-check"
+      ]
+     ],
+     "meter": {
+      "title": "Overall booking rate",
+      "ai": "AI alone",
+      "csr": "+ our CSRs",
+      "ai_w": 72,
+      "csr_w": 20
+     },
+     "lanes": [
+      {
+       "key": "ai",
+       "name": "Avoca AI",
+       "share": "80⁠–⁠85% of calls",
+       "img": "assets/human-in-the-loop/hero/avoca-mark-white.svg"
+      },
+      {
+       "key": "csr",
+       "name": "Avoca CSRs",
+       "share": "15⁠–⁠20% of calls",
+       "img": "assets/human-in-the-loop/hero/p-jackie-face.jpg"
+      }
+     ]
+    }
+   },
+   "faq": [
+    {
+     "q": "When does a call go to a person instead of the AI?",
+     "a": "You decide. Common handoffs are callers who ask for a person, damage claims and long-distance moves that need a longer conversation. Everything else stays with the AI."
+    },
+    {
+     "q": "Do your CSRs know moving?",
+     "a": "They're trained on home services and on your own rules, like what each estimate needs and which moves need an in-home visit. They read the AI's summary before they pick up."
+    },
+    {
+     "q": "Will the customer have to repeat their inventory?",
+     "a": "No. The CSR sees the dates, addresses and items the AI already collected and picks up from there."
+    }
+   ],
+   "close": "Put real people behind your AI",
+   "anim": {
+    "Hi Maria, is this about your furnace?": "Hi Maria, is this about your move?",
+    "Yes, it's under warranty. Can I talk to a person?": "Yes, it's out of state. Can I talk to a person?",
+    "Hi Maria, it's Jackie. Marcus can be there at 7 AM, no charge.": "Hi Maria, it's Jackie. Marcus can do your estimate at 7 AM, free.",
+    "Job booked": "Estimate booked",
+    "Warranty question": "Interstate move",
+    "In ServiceTitan": "In your CRM",
+    "Warranty repair": "In-home estimate"
+   }
+  },
+  "coach": {
+   "meta": "Score every moving call, flag every missed estimate and coach every CSR on your own rubric.",
+   "hero": {
+    "title": [
+     "Every moving call,",
+     "a coaching moment."
+    ],
+    "sub": "Score every call, flag every missed estimate, coach every CSR."
+   },
+   "film_label": "Product animation: a moving quote call scored and coached",
+   "why": [
+    {
+     "title": "Records every call",
+     "text": "AI and CSR, every branch."
+    },
+    {
+     "title": "Scores it on your rubric",
+     "text": "Date, size, access, specialty items and booking."
+    },
+    {
+     "title": "Turns misses into coaching",
+     "text": "The moment an estimate slipped, flagged."
+    }
+   ],
+   "features": {
+    "title": "Coach every call, lift your booking rate",
+    "sub": "Every call scored, so you know who to coach and why.",
+    "items": [
+     {
+      "title": "Score every call on your scorecard",
+      "text": "Each call graded on your rubric, like asking about stairs and specialty items."
+     },
+     {
+      "title": "See your real booking rate",
+      "text": "Coach catches calls logged wrong, like a real quote request marked Excused, and fixes them."
+     },
+     {
+      "title": "Catch the moment an estimate slipped",
+      "text": "Every unbooked call gets a reason, the moment it slipped and a follow-up task."
+     },
+     {
+      "title": "Know who needs coaching this week",
+      "text": "Booking rate and score for every CSR. Anyone under 60% on both gets flagged."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "Can Coach flag calls where the CSR promised to email a quote?",
+     "a": "Yes. Make booking the estimate a rubric item, and Coach flags calls that ended with a promise to send a quote instead. Each gets a reason and a follow-up task."
+    },
+    {
+     "q": "Does it score our CSRs and the AI?",
+     "a": "Both, on the same rubric, across every branch."
+    },
+    {
+     "q": "How do we set the rubric?",
+     "a": "Start from a template and edit it to match how you sell moves, like asking about access, packing and specialty items. Changes apply to new calls right away."
+    }
+   ],
+   "close": "Coach every moving call",
+   "anim": {
+    "My AC isn’t cooling.": "We’re moving June 27th.",
+    "So sorry, let’s get you help.": "Congrats! Let’s get you set.",
+    "Diagnostic is $89.": "Estimates are free.",
+    "It’s 15 years old.": "We’re dreading the packing.",
+    "Mike can be there at 2 PM.": "Video estimate at 2 PM?",
+    "Old system? Offer a replacement and the Comfort Club.": "Dreading packing? Offer kitchen packing before you book.",
+    "Membership offer": "Packing offer",
+    "3 ‘not interested’ calls were bookable": "3 ‘just a quote’ calls were bookable",
+    "AC quit last night. It's 85 upstairs.": "Our movers cancelled. We move Saturday.",
+    "That's miserable. Let's get someone out today.": "That's stressful. Let's get you a crew.",
+    "How much for a new water heater?": "How much for a 2-bedroom move?",
+    "Updated in ServiceTitan": "Updated in your CRM",
+    "Diagnosis": "Move details",
+    "How much is a tune-up?": "How much for a 1-bed move?",
+    "Quote the tune-up price here.": "Quote your hourly rate here."
+   }
+  },
+  "direct-mail": {
+   "meta": "Postcards for moving companies, mailed to the right homes and tracked to booked moves.",
+   "hero": {
+    "title": [
+     "Postcards that",
+     "book moves."
+    ],
+    "sub": "Launch branded postcards in a day."
+   },
+   "film_label": "Product animation: postcards mailed around a finished move and tracked to booked moves",
+   "why": [
+    {
+     "title": "Pick the homes",
+     "text": "Around a move, by zip code or from your CRM."
+    },
+    {
+     "title": "AI designs the card",
+     "text": "Your logo, truck photos and offer, ready to print."
+    },
+    {
+     "title": "Tracked to revenue",
+     "text": "Every call and booking tied to the card."
+    }
+   ],
+   "features": {
+    "title": "Direct mail that fills your calendar",
+    "sub": "Designed, approved and mailed in a day, all in one place.",
+    "items": [
+     {
+      "title": "AI-Designed in Your Brand",
+      "text": "Turn last season's card into a spring moving offer in a minute. Just ask."
+     },
+     {
+      "title": "Mail the Right Homes",
+      "text": "Advanced targeting like Radius Blast and property filters. Pick a radius and mail every home in it."
+     },
+     {
+      "title": "Follow Up With a Text to Close the Deal",
+      "text": "When the card lands, a text follows up and books the estimate."
+     }
+    ]
+   },
+   "extra": {
+    "track": {
+     "title": "Track every piece to revenue",
+     "text": "Tracked numbers, QR codes and address matching tie every call and booking back to the card.",
+     "campaign": "Spring moving mailer",
+     "range": "Last 30 days",
+     "jobs": 41,
+     "layers": [
+      [
+       "From the card",
+       41800
+      ],
+      [
+       "Matched by address",
+       22500
+      ]
+     ],
+     "marks": [
+      [
+       "Mailed",
+       0
+      ],
+      [
+       "Delivered",
+       6
+      ],
+      [
+       "Today",
+       30
+      ]
+     ],
+     "live": [
+      640,
+      189,
+      420,
+      1250,
+      189,
+      860
+     ]
+    }
+   },
+   "faq": [
+    {
+     "q": "Who should a moving company mail?",
+     "a": "Past customers and neighbors of a recent move are common starts. You pick the homes by radius, zip code, property filters or your CRM."
+    },
+    {
+     "q": "What offer works on a moving card?",
+     "a": "Keep it simple: a first-hour price, a packing discount or a free estimate. Avoca designs the card around your offer, and you approve it before it prints."
+    },
+    {
+     "q": "How do we know if a card paid off?",
+     "a": "Each card gets a tracked number and QR code, and Avoca matches bookings back to mailed addresses. You see calls and booked moves by campaign."
+    }
+   ],
+   "close": "Put your truck in every mailbox",
+   "anim": {
+    "AC install complete": "Move complete",
+    "Comfort Air": "Bluebird Moving",
+    "Your neighbor just chose Comfort Air.": "Your neighbors trust Bluebird Moving.",
+    "A/C tune-up": "First hour",
+    "tune-up today.": "first hour today.",
+    "Same-week appointments": "Weekend dates open",
+    "Licensed local techs": "Licensed, insured crews",
+    "Lower summer bills": "Free video estimates",
+    "*****AUTO**5-DIGIT 78704": "*****AUTO**5-DIGIT 60614",
+    "Austin TX 78704": "Chicago IL 60614",
+    "Brody Pennell · Tune-up postcard": "Bluebird Moving · Packing postcard",
+    "Brody Pennell": "Bluebird Moving",
+    "Furnace": "Packing",
+    "Tune-Up": "Kit",
+    "Fall": "Spring",
+    "Fall version": "Spring version",
+    "Regular price $250. Limited-time fall offer.": "Regular price $129. Limited-time spring offer.",
+    "Schedule before the first cold night.": "Boxes, tape and wrap for a 2-bed home.",
+    "Make it a fall furnace tune-up": "Make it a spring packing kit offer",
+    "A/C install · today": "Local move · today",
+    "Hi Maria, it's Brody Pennell. Did our fall tune-up card reach you? We can come Thursday, 8 to 10 AM, for $80.": "Hi Maria, it's Bluebird Moving. Did our packing kit card reach you? We can drop one off Thursday, 8 to 10 AM, for $80.",
+    "$89 tune-up": "$89 first hour",
+    "10% off repairs": "10% off packing",
+    "Free furnace check": "Free video estimate"
+   }
+  },
+  "google-lsa": {
+   "meta": "Avoca answers every Call, Message and Book tap on your moving company's LSA and books the estimate into your CRM.",
+   "hero": {
+    "title": [
+     "Convert every",
+     "Google LSA lead."
+    ],
+    "sub": "Avoca answers every tap on your ad, day or night, and books the estimate."
+   },
+   "film_label": "Product animation: an LSA message about a Saturday move called back and an estimate booked",
+   "why": [
+    {
+     "title": "Tap Call: the AI CSR answers"
+    },
+    {
+     "title": "Tap Message: Speed to Lead replies"
+    },
+    {
+     "title": "Tap Book: Simple Scheduler"
+    }
+   ],
+   "features": {
+    "title": "Turn Google leads into booked estimates",
+    "sub": "Every LSA lead answered in Google's messaging and booked into your CRM.",
+    "items": [
+     {
+      "title": "Answer every message in seconds",
+      "text": "Avoca replies inside Google's LSA messaging, day or night, and books the estimate in the thread."
+     },
+     {
+      "title": "Land every job in your CRM",
+      "text": "Each lead comes in with the move date, addresses and LSA campaign, so your estimators have everything."
+     },
+     {
+      "title": "Flag bad leads for a credit",
+      "text": "Rate spam or out-of-area leads to Google from Avoca and request the credit."
+     }
+    ]
+   },
+   "extra": {
+    "gband": {
+     "badge": "Reserve with Google Partner",
+     "title": "Book straight from Google",
+     "text": "Google approved Avoca as a Booking Partner, so customers can book from your ad without calling.",
+     "link": {
+      "label": "See Simple Scheduler",
+      "href": "simple-scheduler.html"
+     },
+     "query": "movers near me",
+     "ads": [
+      {
+       "name": "Bluebird Moving Co.",
+       "rating": "4.9",
+       "reviews": "318",
+       "meta": "12 years in business · Serves Chicago",
+       "hours": "Open 24 hours · (312) 555-0142",
+       "book": true
+      },
+      {
+       "name": "Lakeshore Moving & Storage",
+       "rating": "4.7",
+       "reviews": "96",
+       "meta": "8 years in business · Serves Chicago",
+       "hours": "Open · Closes 6 PM · (773) 555-0187",
+       "book": false
+      }
+     ],
+     "booked": [
+      "You're booked",
+      "Fri, Dec 11 · 10 AM–12 PM",
+      "Added to your CRM"
+     ]
+    }
+   },
+   "faq": [
+    {
+     "q": "Does Avoca reply inside Google's LSA messages?",
+     "a": "Yes. Messages are answered in the LSA thread, day or night, and the estimate is booked there. Calls from the ad go to the AI CSR."
+    },
+    {
+     "q": "What about moves we don't take?",
+     "a": "If a lead is outside your service area or a move you don't do, Avoca tells the customer politely and lets you rate the lead to Google to request a credit."
+    },
+    {
+     "q": "Will LSA leads show up in our CRM?",
+     "a": "Yes. Each booking is created with the customer's details, the move date and the LSA campaign, so you can see what your ads booked."
+    }
+   ],
+   "close": "Get more from every ad dollar",
+   "anim": {
+    "Comfort Air": "Bluebird Moving",
+    "Heating · Austin, TX": "Movers · Chicago, IL",
+    "My furnace is banging. Today?": "Need movers Saturday. Open?",
+    "ServiceTitan · New job": "Your CRM · New job",
+    "Furnace repair": "Video estimate",
+    "Heat pump check": "Piano move",
+    "Hi Dan, it's Comfort Air. Still banging?": "Hi Dan, it's Bluebird Moving. How many bedrooms?",
+    "Yes, every time it starts.": "Two, on the 3rd floor.",
+    "We can come today, 3–5 PM?": "Video estimate today, 3–5 PM?",
+    "My water heater is leaking. Can someone come tomorrow?": "We’re moving a 2-bedroom next month. Can I get a quote?",
+    "Hi Dana, a plumber can come tomorrow, 8 to 10 AM. Does that work?": "Hi Dana, an estimator can walk through it on video tomorrow, 8 to 10 AM. Does that work?",
+    "14 Alder Ct, Reno": "14 Alder Ct, Evanston",
+    "Water heater repair": "Video estimate",
+    "Need a furnace repair in Elko.": "Need a move out of Rockford.",
+    "Sorry, Elko is outside our service area.": "Sorry, Rockford is outside our service area.",
+    "Hi Dan! A tech can come 4–6 PM.": "Hi Dan! Video estimate 4–6 PM?",
+    "Your ServiceTitan board": "Your estimate calendar"
+   }
+  }
+ }
+}

@@ -1,7 +1,7 @@
-// Buttons: lets authors write <a class="btn" data-variant="stripes">Label</a>; wraps bare text in .btn-label so the label can move on hover.
+// Buttons: lets authors write <a class="btn" data-variant="block">Label</a>; wraps bare text in .btn-label so the label can move on hover.
 // The main CTA (data-variant="shift") gets the BLOCK hover (Esteban, Dec 10): a square in the button's second colour grows out of
 // its right edge holding the Lottie arrow (buttons.css). Where there's no room on the right (viewport edge, a clipping card, a
-// full-width button) the square grows inside the button instead: data-blk="in" (label steps left) or "full" (label stays).
+// full-width button, anywhere on the site) the square grows inside the button instead: data-blk="in" (label steps left) or "full" (label stays).
 // Nav bar buttons are left alone. Next to another button, the square joins flush with a hairline divider and the neighbour slides over.
 (() => {
   const ARROW = '<svg class="btn-blk-ar" data-lt="arrow-right" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
@@ -13,6 +13,8 @@
       if (!h || h === "#" || /^javascript:/i.test(h)) return false;
       if (h[0] === "#") return /^#(demo|talk|book|contact)/i.test(h);
       return true; }
+    if (b.hasAttribute("data-cta")) return true; // explicit opt-in (blog subscribe, Dec 14)
+    if (b.hasAttribute("data-form")) return true; // opens an apply / contact form (partners tiers, Dec 13)
     return b.type === "submit" && DEMO.test(b.textContent);
   };
   const wrap = (root) => {
@@ -23,7 +25,7 @@
       b.appendChild(s);
     });
     root.querySelectorAll('.btn[data-variant="shift"], .btn[data-variant="block"]:not(:has(> .btn-blk))').forEach((b) => {
-      if (b.closest("nav, header, .nav, .m-menu") || b.classList.contains("nav-demo")) return; // nav bar buttons keep the plain shift hover (Esteban, Dec 10)
+      if (b.closest("nav, header, .nav, .m-menu") && !b.classList.contains("nav-demo")) return; // nav bar buttons keep the plain shift hover (Esteban, Dec 10); the nav's Book a Demo takes the block hover (Dec 14)
       if (!isCta(b)) { b.dataset.variant = "shift"; b.dataset.plain = ""; return; } // site controls (load more, play, subscribe…): plain hue change (Dec 11)
       b.dataset.variant = "block";
       if (!b.querySelector(":scope > .btn-blk")) { b.insertAdjacentHTML("beforeend", `<span class="btn-blk" aria-hidden="true">${ARROW}</span>`); fresh.push(b); }
@@ -46,15 +48,18 @@
   };
   const place = (b) => { placeBlk(b); tone(b); };
   const placeBlk = (b) => {
+    if (b.hasAttribute("data-blk-lock")) return; // the page fixed where the square grows (talk page Call me: inside, Dec 11)
+    const r = b.getBoundingClientRect();
+    const full = b.parentElement && r.width >= b.parentElement.clientWidth - 2;
+    if (full) { b.dataset.blk = "full"; return; } // any full-width button gets the demo-form behaviour: the square grows inside (Dec 13)
     if (!b.closest(FORM)) { delete b.dataset.blk; return; }
-    const r = b.getBoundingClientRect(), need = r.right + r.height;
+    const need = r.right + r.height;
     let room = need <= document.documentElement.clientWidth - 4;
     for (let p = b.parentElement, k = 0; room && p && k < 6; p = p.parentElement, k++) {
       const cs = getComputedStyle(p);
       if (cs.overflowX !== "visible" && p.getBoundingClientRect().right < need) room = false;
     }
-    const full = b.parentElement && r.width >= b.parentElement.clientWidth - 2;
-    if (full) b.dataset.blk = "full"; else if (!room) b.dataset.blk = "in"; else delete b.dataset.blk;
+    if (!room) b.dataset.blk = "in"; else delete b.dataset.blk;
   };
   const hover = (e) => { const b = e.target.closest?.('.btn[data-variant="block"]'); if (b) place(b); };
   document.addEventListener("pointerover", hover, true);
@@ -68,7 +73,7 @@
   const mount = () => { if (window.LtIcons) { fresh.length = 0; window.LtIcons.mount(); } };
   if (!document.querySelector('script[src*="lottie-icons.js"]')) {
     const add = (src, cb) => { const s = document.createElement("script"); s.src = src; s.onload = cb; document.head.appendChild(s); };
-    const go = () => add("lottie-icons.js?v=6", mount);
+    const go = () => add("lottie-icons.js?v=7", mount);
     window.lottie ? go() : add("https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js", go);
   } else addEventListener("load", mount);
   new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1) { wrap(n.parentNode || document); mount(); } }))).observe(document.body, { childList: true, subtree: true });
@@ -82,13 +87,15 @@
 (() => {
   if (window.__ttGo) return; window.__ttGo = 1;
   const RM = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const onTalk = /\/talk(\.html)?$/.test(location.pathname);
+  const IMM = /\/(talk|podcast|try-avoca|media)(\.html)?$/; // (Dec 14) + live paths // (Dec 11) the podcast page is a full-screen experience too
+  const onTalk = IMM.test(location.pathname);
   const url = (a) => { try { return new URL(a.href, location.href); } catch { return null; } };
-  const isTalkUrl = (u) => u && u.origin === location.origin && /\/talk(\.html)?$/.test(u.pathname);
-  const cover = (from) => { // from: "bottom" grows up, "top" grows down
+  const isTalkUrl = (u) => u && u.origin === location.origin && IMM.test(u.pathname);
+  const isPod = (u) => u && /\/podcast(\.html)?$/.test(u.pathname); // (Dec 11) the podcast wipe is navy, Talk to our AI stays blue
+  const cover = (from, bg = "#0072ce") => { // from: "bottom" grows up, "top" grows down
     const f = document.createElement("div");
     f.className = "tt-cover"; f.setAttribute("aria-hidden", "true");
-    f.style.cssText = `position:fixed;inset:0;z-index:2147483647;background:#0072ce;transform:scaleY(0);transform-origin:50% ${from === "top" ? "0" : "100%"};pointer-events:all`;
+    f.style.cssText = `position:fixed;inset:0;z-index:2147483647;background:${bg};transform:scaleY(0);transform-origin:50% ${from === "top" ? "0" : "100%"};pointer-events:all`;
     document.body.appendChild(f);
     return f.animate([{ transform: "scaleY(0)" }, { transform: "scaleY(1)" }], { duration: 420, easing: "cubic-bezier(.65,0,.35,1)", fill: "forwards" }).finished.then(() => f);
   };
@@ -103,12 +110,12 @@
     if (RM()) return;
     if (!onTalk && isTalkUrl(u)) { // in
       e.preventDefault();
-      try { sessionStorage.setItem("ttIn", "1"); sessionStorage.setItem("ttFrom", location.href); } catch {}
-      cover("bottom").then(() => { location.href = u.href; });
+      try { sessionStorage.setItem("ttIn", isPod(u) ? "navy" : "1"); sessionStorage.setItem("ttFrom", location.href); } catch {}
+      cover("bottom", isPod(u) ? "#0d204f" : undefined).then(() => { location.href = u.href; });
     } else if (onTalk && !isTalkUrl(u)) { // out
       e.preventDefault();
-      let from = null; try { from = sessionStorage.getItem("ttFrom"); sessionStorage.setItem("ttOut", "1"); } catch {}
-      const home = a.matches(".vox-close, .vox-logo"); // closing goes back to where you were
+      let from = null; try { from = sessionStorage.getItem("ttFrom"); sessionStorage.setItem("ttOut", isPod(location) ? "navy" : "1"); } catch {}
+      const home = a.matches(".vox-close, .vox-logo, .pd-x"); // closing goes back to where you were
       // (Dec 11) one wipe only: leave straight away; the page you land on starts under the blue and wipes it off downward
       if (home && from && document.referrer === from && history.length > 1) history.back();
       else location.href = home && from ? from : u.href;

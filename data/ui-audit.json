@@ -1,0 +1,1776 @@
+{
+ "at": "2026-12-13",
+ "pages": 52,
+ "shapes": [
+  {
+   "id": "s1mjpgj6",
+   "h": 38,
+   "px": 20,
+   "fs": 14,
+   "fw": "500",
+   "ff": "Instrument Sans",
+   "rad": "0px",
+   "tt": "none",
+   "outlined": false,
+   "n": 57,
+   "pages": [
+    "analytics.html",
+    "attract.html",
+    "blog-post.html",
+    "blog.html",
+    "careers.html",
+    "changelog-post.html",
+    "changelog.html",
+    "coach.html",
+    "compare-avoca-vs-broccoli.html",
+    "customer.html",
+    "customers.html",
+    "direct-mail.html",
+    "enterprise.html",
+    "error.html",
+    "human-in-the-loop.html",
+    "inbound.html",
+    "index.html",
+    "industry-auto.html",
+    "industry-electrical.html",
+    "industry-energy.html",
+    "industry-garage-door.html",
+    "industry-home-services.html",
+    "industry-hvac.html",
+    "industry-junk-removal.html",
+    "industry-movers.html",
+    "industry-pest-control.html",
+    "industry-plumbing.html",
+    "industry-restoration.html",
+    "industry-roofing.html",
+    "integrations.html",
+    "mid-sized.html",
+    "outbound.html",
+    "partners.html",
+    "password.html",
+    "private-equity.html",
+    "raffle-success.html",
+    "refer.html",
+    "simple-scheduler.html",
+    "speed-to-lead.html",
+    "success.html",
+    "thank-you.html",
+    "unqualified.html",
+    "vault.html",
+    "web-chat.html"
+   ],
+   "cls": {
+    ".btn[shift/cream/sm]": 44,
+    ".btn[block/blue/sm]": 13
+   },
+   "txt": [
+    "Book a Demo"
+   ],
+   "sample": {
+    "page": "analytics.html",
+    "i": 8
+   },
+   "where": [
+    {
+     "page": "analytics.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "attract.html",
+     "i": 7,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "blog-post.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "blog.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "careers.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "changelog-post.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "changelog.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "coach.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "compare-avoca-vs-broccoli.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "customer.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "customers.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "direct-mail.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "enterprise.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "error.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "human-in-the-loop.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "inbound.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "index.html",
+     "i": 15,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "index.html",
+     "i": 23,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-auto.html",
+     "i": 15,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-auto.html",
+     "i": 23,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-electrical.html",
+     "i": 15,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-electrical.html",
+     "i": 23,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-energy.html",
+     "i": 15,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-energy.html",
+     "i": 23,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-garage-door.html",
+     "i": 15,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-garage-door.html",
+     "i": 23,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-home-services.html",
+     "i": 15,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-home-services.html",
+     "i": 23,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-hvac.html",
+     "i": 15,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-hvac.html",
+     "i": 23,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-junk-removal.html",
+     "i": 15,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-junk-removal.html",
+     "i": 23,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-movers.html",
+     "i": 15,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-movers.html",
+     "i": 23,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-pest-control.html",
+     "i": 15,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-pest-control.html",
+     "i": 23,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-plumbing.html",
+     "i": 15,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-plumbing.html",
+     "i": 23,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-restoration.html",
+     "i": 15,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-restoration.html",
+     "i": 23,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-roofing.html",
+     "i": 15,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "industry-roofing.html",
+     "i": 23,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "integrations.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "mid-sized.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "outbound.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "partners.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "password.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "private-equity.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "raffle-success.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "refer.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "simple-scheduler.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "speed-to-lead.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "success.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "thank-you.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "unqualified.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "vault.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "web-chat.html",
+     "i": 8,
+     "txt": "Book a Demo"
+    }
+   ],
+   "size": null,
+   "canon": false,
+   "isBtn": true,
+   "shot": "assets/ui-audit/s1mjpgj6.png"
+  },
+  {
+   "id": "scycwd7",
+   "h": 38,
+   "px": 17,
+   "fs": 14,
+   "fw": "500",
+   "ff": "Instrument Sans",
+   "rad": "0px",
+   "tt": "none",
+   "outlined": true,
+   "n": 44,
+   "pages": [
+    "analytics.html",
+    "attract.html",
+    "blog-post.html",
+    "blog.html",
+    "careers.html",
+    "changelog-post.html",
+    "changelog.html",
+    "coach.html",
+    "compare-avoca-vs-broccoli.html",
+    "customer.html",
+    "customers.html",
+    "direct-mail.html",
+    "enterprise.html",
+    "error.html",
+    "human-in-the-loop.html",
+    "inbound.html",
+    "index.html",
+    "industry-auto.html",
+    "industry-electrical.html",
+    "industry-energy.html",
+    "industry-garage-door.html",
+    "industry-home-services.html",
+    "industry-hvac.html",
+    "industry-junk-removal.html",
+    "industry-movers.html",
+    "industry-pest-control.html",
+    "industry-plumbing.html",
+    "industry-restoration.html",
+    "industry-roofing.html",
+    "integrations.html",
+    "mid-sized.html",
+    "outbound.html",
+    "partners.html",
+    "password.html",
+    "private-equity.html",
+    "raffle-success.html",
+    "refer.html",
+    "simple-scheduler.html",
+    "speed-to-lead.html",
+    "success.html",
+    "thank-you.html",
+    "unqualified.html",
+    "vault.html",
+    "web-chat.html"
+   ],
+   "cls": {
+    ".btn-ghost.nav-login": 44
+   },
+   "txt": [
+    "Talk to our AI"
+   ],
+   "sample": {
+    "page": "analytics.html",
+    "i": 7
+   },
+   "where": [
+    {
+     "page": "analytics.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "attract.html",
+     "i": 6,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "blog-post.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "blog.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "careers.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "changelog-post.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "changelog.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "coach.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "compare-avoca-vs-broccoli.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "customer.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "customers.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "direct-mail.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "enterprise.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "error.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "human-in-the-loop.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "inbound.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "index.html",
+     "i": 22,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "industry-auto.html",
+     "i": 22,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "industry-electrical.html",
+     "i": 22,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "industry-energy.html",
+     "i": 22,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "industry-garage-door.html",
+     "i": 22,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "industry-home-services.html",
+     "i": 22,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "industry-hvac.html",
+     "i": 22,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "industry-junk-removal.html",
+     "i": 22,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "industry-movers.html",
+     "i": 22,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "industry-pest-control.html",
+     "i": 22,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "industry-plumbing.html",
+     "i": 22,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "industry-restoration.html",
+     "i": 22,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "industry-roofing.html",
+     "i": 22,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "integrations.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "mid-sized.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "outbound.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "partners.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "password.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "private-equity.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "raffle-success.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "refer.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "simple-scheduler.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "speed-to-lead.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "success.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "thank-you.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "unqualified.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "vault.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "web-chat.html",
+     "i": 7,
+     "txt": "Talk to our AI"
+    }
+   ],
+   "size": null,
+   "canon": false,
+   "isBtn": false,
+   "shot": "assets/ui-audit/scycwd7.png"
+  },
+  {
+   "id": "s1nafbfi",
+   "h": 44,
+   "px": 28,
+   "fs": 15,
+   "fw": "500",
+   "ff": "Instrument Sans",
+   "rad": "0px",
+   "tt": "none",
+   "outlined": false,
+   "n": 36,
+   "pages": [
+    "analytics.html",
+    "blog.html",
+    "careers.html",
+    "changelog.html",
+    "coach.html",
+    "customers.html",
+    "direct-mail.html",
+    "enterprise.html",
+    "error.html",
+    "human-in-the-loop.html",
+    "inbound.html",
+    "mid-sized.html",
+    "outbound.html",
+    "partners.html",
+    "password.html",
+    "private-equity.html",
+    "refer.html",
+    "simple-scheduler.html",
+    "speed-to-lead.html",
+    "web-chat.html"
+   ],
+   "cls": {
+    ".btn[block/navy/]": 13,
+    ".btn[block/cream/]": 12,
+    ".btn[shift/navy/]": 8,
+    ".btn[shift/blue/md]": 1,
+    ".btn[block/navy/md]": 1,
+    ".btn[shift/navy/md]": 1
+   },
+   "txt": [
+    "Book a Demo",
+    "Brody Pennell Case Study",
+    "Load more",
+    "View open roles"
+   ],
+   "sample": {
+    "page": "analytics.html",
+    "i": 58
+   },
+   "where": [
+    {
+     "page": "analytics.html",
+     "i": 58,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "analytics.html",
+     "i": 59,
+     "txt": "Brody Pennell Case Study"
+    },
+    {
+     "page": "blog.html",
+     "i": 96,
+     "txt": "Load more"
+    },
+    {
+     "page": "careers.html",
+     "i": 58,
+     "txt": "View open roles"
+    },
+    {
+     "page": "changelog.html",
+     "i": 110,
+     "txt": "Load more"
+    },
+    {
+     "page": "coach.html",
+     "i": 58,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "coach.html",
+     "i": 59,
+     "txt": "GBI Pools Case Study"
+    },
+    {
+     "page": "customers.html",
+     "i": 120,
+     "txt": "Load more"
+    },
+    {
+     "page": "direct-mail.html",
+     "i": 58,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "direct-mail.html",
+     "i": 59,
+     "txt": "Brody Pennell Case Study"
+    },
+    {
+     "page": "enterprise.html",
+     "i": 58,
+     "txt": "Talk to our enterprise team"
+    },
+    {
+     "page": "error.html",
+     "i": 58,
+     "txt": "Try again"
+    },
+    {
+     "page": "error.html",
+     "i": 59,
+     "txt": "Back to home"
+    },
+    {
+     "page": "human-in-the-loop.html",
+     "i": 58,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "human-in-the-loop.html",
+     "i": 59,
+     "txt": "Why We Built It"
+    },
+    {
+     "page": "inbound.html",
+     "i": 58,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "inbound.html",
+     "i": 59,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "mid-sized.html",
+     "i": 58,
+     "txt": "Book a demo"
+    },
+    {
+     "page": "mid-sized.html",
+     "i": 59,
+     "txt": "Talk to our AI"
+    },
+    {
+     "page": "outbound.html",
+     "i": 58,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "outbound.html",
+     "i": 59,
+     "txt": "Genz-Ryan Case Study"
+    },
+    {
+     "page": "partners.html",
+     "i": 58,
+     "txt": "View partnership tiers"
+    },
+    {
+     "page": "partners.html",
+     "i": 59,
+     "txt": "Refer a business"
+    },
+    {
+     "page": "partners.html",
+     "i": 63,
+     "txt": "Sign up"
+    },
+    {
+     "page": "partners.html",
+     "i": 64,
+     "txt": "Apply now"
+    },
+    {
+     "page": "partners.html",
+     "i": 65,
+     "txt": "Get in contact"
+    },
+    {
+     "page": "password.html",
+     "i": 58,
+     "txt": "Continue"
+    },
+    {
+     "page": "private-equity.html",
+     "i": 58,
+     "txt": "Talk to our PE team"
+    },
+    {
+     "page": "refer.html",
+     "i": 58,
+     "txt": "Refer and earn"
+    },
+    {
+     "page": "refer.html",
+     "i": 59,
+     "txt": "Become a partner"
+    },
+    {
+     "page": "simple-scheduler.html",
+     "i": 58,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "simple-scheduler.html",
+     "i": 59,
+     "txt": "Sila Services Case Study"
+    },
+    {
+     "page": "speed-to-lead.html",
+     "i": 58,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "speed-to-lead.html",
+     "i": 59,
+     "txt": "GBI Pools Case Study"
+    },
+    {
+     "page": "web-chat.html",
+     "i": 58,
+     "txt": "Book a Demo"
+    },
+    {
+     "page": "web-chat.html",
+     "i": 59,
+     "txt": "Brody Pennell Case Study"
+    }
+   ],
+   "size": "md",
+   "canon": true,
+   "isBtn": true,
+   "shot": "assets/ui-audit/s1nafbfi.png"
+  },
+  {
+   "id": "s9atcf2",
+   "h": 60,
+   "px": 36,
+   "fs": 18,
+   "fw": "500",
+   "ff": "Instrument Sans",
+   "rad": "0px",
+   "tt": "none",
+   "outlined": false,
+   "n": 35,
+   "pages": [
+    "analytics.html",
+    "blog-post.html",
+    "blog.html",
+    "changelog-post.html",
+    "changelog.html",
+    "coach.html",
+    "compare-avoca-vs-broccoli.html",
+    "customer.html",
+    "customers.html",
+    "demo.html",
+    "direct-mail.html",
+    "enterprise.html",
+    "human-in-the-loop.html",
+    "inbound.html",
+    "index.html",
+    "industry-auto.html",
+    "industry-electrical.html",
+    "industry-energy.html",
+    "industry-garage-door.html",
+    "industry-home-services.html",
+    "industry-hvac.html",
+    "industry-junk-removal.html",
+    "industry-movers.html",
+    "industry-pest-control.html",
+    "industry-plumbing.html",
+    "industry-restoration.html",
+    "industry-roofing.html",
+    "integrations.html",
+    "mid-sized.html",
+    "outbound.html",
+    "private-equity.html",
+    "simple-scheduler.html",
+    "speed-to-lead.html",
+    "vault.html",
+    "web-chat.html"
+   ],
+   "cls": {
+    ".btn[block/navy/lg]": 35
+   },
+   "txt": [
+    "Get Started"
+   ],
+   "sample": {
+    "page": "analytics.html",
+    "i": 66
+   },
+   "where": [
+    {
+     "page": "analytics.html",
+     "i": 66,
+     "txt": "Get Started"
+    },
+    {
+     "page": "blog-post.html",
+     "i": 71,
+     "txt": "Get Started"
+    },
+    {
+     "page": "blog.html",
+     "i": 105,
+     "txt": "Get Started"
+    },
+    {
+     "page": "changelog-post.html",
+     "i": 67,
+     "txt": "Get Started"
+    },
+    {
+     "page": "changelog.html",
+     "i": 111,
+     "txt": "Get Started"
+    },
+    {
+     "page": "coach.html",
+     "i": 65,
+     "txt": "Get Started"
+    },
+    {
+     "page": "compare-avoca-vs-broccoli.html",
+     "i": 79,
+     "txt": "Get Started"
+    },
+    {
+     "page": "customer.html",
+     "i": 80,
+     "txt": "Get Started"
+    },
+    {
+     "page": "customers.html",
+     "i": 129,
+     "txt": "Get Started"
+    },
+    {
+     "page": "demo.html",
+     "i": 55,
+     "txt": "Get Started"
+    },
+    {
+     "page": "direct-mail.html",
+     "i": 66,
+     "txt": "Get Started"
+    },
+    {
+     "page": "enterprise.html",
+     "i": 76,
+     "txt": "Get Started"
+    },
+    {
+     "page": "human-in-the-loop.html",
+     "i": 60,
+     "txt": "Get Started"
+    },
+    {
+     "page": "inbound.html",
+     "i": 65,
+     "txt": "Get Started"
+    },
+    {
+     "page": "index.html",
+     "i": 211,
+     "txt": "Get Started"
+    },
+    {
+     "page": "industry-auto.html",
+     "i": 211,
+     "txt": "Get Started"
+    },
+    {
+     "page": "industry-electrical.html",
+     "i": 211,
+     "txt": "Get Started"
+    },
+    {
+     "page": "industry-energy.html",
+     "i": 211,
+     "txt": "Get Started"
+    },
+    {
+     "page": "industry-garage-door.html",
+     "i": 211,
+     "txt": "Get Started"
+    },
+    {
+     "page": "industry-home-services.html",
+     "i": 211,
+     "txt": "Get Started"
+    },
+    {
+     "page": "industry-hvac.html",
+     "i": 211,
+     "txt": "Get Started"
+    },
+    {
+     "page": "industry-junk-removal.html",
+     "i": 211,
+     "txt": "Get Started"
+    },
+    {
+     "page": "industry-movers.html",
+     "i": 211,
+     "txt": "Get Started"
+    },
+    {
+     "page": "industry-pest-control.html",
+     "i": 211,
+     "txt": "Get Started"
+    },
+    {
+     "page": "industry-plumbing.html",
+     "i": 211,
+     "txt": "Get Started"
+    },
+    {
+     "page": "industry-restoration.html",
+     "i": 211,
+     "txt": "Get Started"
+    },
+    {
+     "page": "industry-roofing.html",
+     "i": 211,
+     "txt": "Get Started"
+    },
+    {
+     "page": "integrations.html",
+     "i": 71,
+     "txt": "Get Started"
+    },
+    {
+     "page": "mid-sized.html",
+     "i": 71,
+     "txt": "Get Started"
+    },
+    {
+     "page": "outbound.html",
+     "i": 67,
+     "txt": "Get Started"
+    },
+    {
+     "page": "private-equity.html",
+     "i": 78,
+     "txt": "Get Started"
+    },
+    {
+     "page": "simple-scheduler.html",
+     "i": 65,
+     "txt": "Get Started"
+    },
+    {
+     "page": "speed-to-lead.html",
+     "i": 66,
+     "txt": "Get Started"
+    },
+    {
+     "page": "vault.html",
+     "i": 118,
+     "txt": "Get Started"
+    },
+    {
+     "page": "web-chat.html",
+     "i": 62,
+     "txt": "Get Started"
+    }
+   ],
+   "size": null,
+   "canon": false,
+   "isBtn": true,
+   "shot": "assets/ui-audit/s9atcf2.png"
+  },
+  {
+   "id": "s1f7mh9d",
+   "h": 40,
+   "px": 14,
+   "fs": 14,
+   "fw": "500",
+   "ff": "Instrument Sans",
+   "rad": "0px",
+   "tt": "none",
+   "outlined": true,
+   "n": 16,
+   "pages": [
+    "blog.html",
+    "changelog.html",
+    "customers.html"
+   ],
+   "cls": {
+    ".bl-topic": 12,
+    ".cl-chip": 4
+   },
+   "txt": [
+    "AI",
+    "Insights",
+    "Strategy",
+    "Product"
+   ],
+   "sample": {
+    "page": "blog.html",
+    "i": 62
+   },
+   "where": [
+    {
+     "page": "blog.html",
+     "i": 62,
+     "txt": "AI"
+    },
+    {
+     "page": "blog.html",
+     "i": 63,
+     "txt": "Insights"
+    },
+    {
+     "page": "blog.html",
+     "i": 64,
+     "txt": "Strategy"
+    },
+    {
+     "page": "blog.html",
+     "i": 65,
+     "txt": "Product"
+    },
+    {
+     "page": "blog.html",
+     "i": 66,
+     "txt": "Company"
+    },
+    {
+     "page": "changelog.html",
+     "i": 61,
+     "txt": "All"
+    },
+    {
+     "page": "changelog.html",
+     "i": 62,
+     "txt": "Feature"
+    },
+    {
+     "page": "changelog.html",
+     "i": 63,
+     "txt": "Improvement"
+    },
+    {
+     "page": "changelog.html",
+     "i": 64,
+     "txt": "Update"
+    },
+    {
+     "page": "customers.html",
+     "i": 90,
+     "txt": "HVAC"
+    },
+    {
+     "page": "customers.html",
+     "i": 91,
+     "txt": "Plumbing"
+    },
+    {
+     "page": "customers.html",
+     "i": 92,
+     "txt": "Electrical"
+    },
+    {
+     "page": "customers.html",
+     "i": 93,
+     "txt": "Pest Control"
+    },
+    {
+     "page": "customers.html",
+     "i": 94,
+     "txt": "Garage Door"
+    },
+    {
+     "page": "customers.html",
+     "i": 95,
+     "txt": "Energy & Fuel"
+    },
+    {
+     "page": "customers.html",
+     "i": 96,
+     "txt": "Pools"
+    }
+   ],
+   "size": null,
+   "canon": false,
+   "isBtn": false,
+   "shot": "assets/ui-audit/s1f7mh9d.png"
+  },
+  {
+   "id": "spm9gn0",
+   "h": 32,
+   "px": 12,
+   "fs": 13,
+   "fw": "500",
+   "ff": "Instrument Sans",
+   "rad": "0px",
+   "tt": "none",
+   "outlined": false,
+   "n": 13,
+   "pages": [
+    "index.html",
+    "industry-auto.html",
+    "industry-electrical.html",
+    "industry-energy.html",
+    "industry-garage-door.html",
+    "industry-home-services.html",
+    "industry-hvac.html",
+    "industry-junk-removal.html",
+    "industry-movers.html",
+    "industry-pest-control.html",
+    "industry-plumbing.html",
+    "industry-restoration.html",
+    "industry-roofing.html"
+   ],
+   "cls": {
+    ".st-more.st-tag": 13
+   },
+   "txt": [
+    "Read Case Study"
+   ],
+   "sample": {
+    "page": "index.html",
+    "i": 102
+   },
+   "where": [
+    {
+     "page": "index.html",
+     "i": 102,
+     "txt": "Read Case Study"
+    },
+    {
+     "page": "industry-auto.html",
+     "i": 102,
+     "txt": "Read Case Study"
+    },
+    {
+     "page": "industry-electrical.html",
+     "i": 102,
+     "txt": "Read Case Study"
+    },
+    {
+     "page": "industry-energy.html",
+     "i": 102,
+     "txt": "Read Case Study"
+    },
+    {
+     "page": "industry-garage-door.html",
+     "i": 102,
+     "txt": "Read Case Study"
+    },
+    {
+     "page": "industry-home-services.html",
+     "i": 102,
+     "txt": "Read Case Study"
+    },
+    {
+     "page": "industry-hvac.html",
+     "i": 102,
+     "txt": "Read Case Study"
+    },
+    {
+     "page": "industry-junk-removal.html",
+     "i": 102,
+     "txt": "Read Case Study"
+    },
+    {
+     "page": "industry-movers.html",
+     "i": 102,
+     "txt": "Read Case Study"
+    },
+    {
+     "page": "industry-pest-control.html",
+     "i": 102,
+     "txt": "Read Case Study"
+    },
+    {
+     "page": "industry-plumbing.html",
+     "i": 102,
+     "txt": "Read Case Study"
+    },
+    {
+     "page": "industry-restoration.html",
+     "i": 102,
+     "txt": "Read Case Study"
+    },
+    {
+     "page": "industry-roofing.html",
+     "i": 102,
+     "txt": "Read Case Study"
+    }
+   ],
+   "size": null,
+   "canon": false,
+   "isBtn": false,
+   "shot": "assets/ui-audit/spm9gn0.png"
+  },
+  {
+   "id": "s1oa2pg",
+   "h": 30,
+   "px": 12,
+   "fs": 12,
+   "fw": "600",
+   "ff": "Instrument Sans",
+   "rad": "0px",
+   "tt": "uppercase",
+   "outlined": false,
+   "n": 8,
+   "pages": [
+    "customers.html",
+    "demo.html",
+    "direct-mail.html",
+    "enterprise.html",
+    "events.html",
+    "mid-sized.html",
+    "private-equity.html",
+    "vault.html"
+   ],
+   "cls": {
+    ".ch-q-link": 2,
+    ".sg-q-link": 6
+   },
+   "txt": [
+    "READ THE STORY",
+    "READ THE CASE STUDY",
+    "SEE THE EVENT",
+    "WATCH EPISODE"
+   ],
+   "sample": {
+    "page": "customers.html",
+    "i": 73
+   },
+   "where": [
+    {
+     "page": "customers.html",
+     "i": 73,
+     "txt": "READ THE STORY"
+    },
+    {
+     "page": "demo.html",
+     "i": 38,
+     "txt": "READ THE STORY"
+    },
+    {
+     "page": "direct-mail.html",
+     "i": 60,
+     "txt": "READ THE CASE STUDY"
+    },
+    {
+     "page": "enterprise.html",
+     "i": 65,
+     "txt": "READ THE STORY"
+    },
+    {
+     "page": "events.html",
+     "i": 51,
+     "txt": "SEE THE EVENT"
+    },
+    {
+     "page": "mid-sized.html",
+     "i": 65,
+     "txt": "READ THE STORY"
+    },
+    {
+     "page": "private-equity.html",
+     "i": 72,
+     "txt": "READ THE STORY"
+    },
+    {
+     "page": "vault.html",
+     "i": 69,
+     "txt": "WATCH EPISODE"
+    }
+   ],
+   "size": null,
+   "canon": false,
+   "isBtn": false,
+   "shot": "assets/ui-audit/s1oa2pg.png"
+  },
+  {
+   "id": "s40d0e9",
+   "h": 40,
+   "px": 16,
+   "fs": 15,
+   "fw": "500",
+   "ff": "Instrument Sans",
+   "rad": "0px",
+   "tt": "none",
+   "outlined": false,
+   "n": 5,
+   "pages": [
+    "customers.html"
+   ],
+   "cls": {
+    ".ch-pan-more": 5
+   },
+   "txt": [
+    "Read More"
+   ],
+   "sample": {
+    "page": "customers.html",
+    "i": 60
+   },
+   "where": [
+    {
+     "page": "customers.html",
+     "i": 60,
+     "txt": "Read More"
+    },
+    {
+     "page": "customers.html",
+     "i": 63,
+     "txt": "Read More"
+    },
+    {
+     "page": "customers.html",
+     "i": 66,
+     "txt": "Read More"
+    },
+    {
+     "page": "customers.html",
+     "i": 69,
+     "txt": "Read More"
+    },
+    {
+     "page": "customers.html",
+     "i": 72,
+     "txt": "Read More"
+    }
+   ],
+   "size": null,
+   "canon": false,
+   "isBtn": false,
+   "shot": "assets/ui-audit/s40d0e9.png"
+  },
+  {
+   "id": "s1g8uhmh",
+   "h": 49,
+   "px": 28,
+   "fs": 15,
+   "fw": "500",
+   "ff": "Instrument Sans",
+   "rad": "0px",
+   "tt": "none",
+   "outlined": false,
+   "n": 3,
+   "pages": [
+    "blog-post.html",
+    "changelog-post.html",
+    "customer.html"
+   ],
+   "cls": {
+    ".btn[shift/navy/]": 2,
+    ".btn[block/navy/]": 1
+   },
+   "txt": [
+    "Subscribe",
+    "Get updates",
+    "Get Started"
+   ],
+   "sample": {
+    "page": "blog-post.html",
+    "i": 65
+   },
+   "where": [
+    {
+     "page": "blog-post.html",
+     "i": 65,
+     "txt": "Subscribe"
+    },
+    {
+     "page": "changelog-post.html",
+     "i": 61,
+     "txt": "Get updates"
+    },
+    {
+     "page": "customer.html",
+     "i": 65,
+     "txt": "Get Started"
+    }
+   ],
+   "size": null,
+   "canon": false,
+   "isBtn": true,
+   "shot": "assets/ui-audit/s1g8uhmh.png"
+  },
+  {
+   "id": "s6qcxiw",
+   "h": 56,
+   "px": 36,
+   "fs": 17,
+   "fw": "500",
+   "ff": "Instrument Sans",
+   "rad": "0px",
+   "tt": "none",
+   "outlined": false,
+   "n": 2,
+   "pages": [
+    "partners.html",
+    "talk.html"
+   ],
+   "cls": {
+    ".btn[shift/navy/lg]": 1,
+    ".btn[block/cream/lg]": 1
+   },
+   "txt": [
+    "Become a partner",
+    "Talk to Erin"
+   ],
+   "sample": {
+    "page": "partners.html",
+    "i": 66
+   },
+   "where": [
+    {
+     "page": "partners.html",
+     "i": 66,
+     "txt": "Become a partner"
+    },
+    {
+     "page": "talk.html",
+     "i": 7,
+     "txt": "Talk to Erin"
+    }
+   ],
+   "size": "lg",
+   "canon": true,
+   "isBtn": true,
+   "shot": "assets/ui-audit/s6qcxiw.png"
+  },
+  {
+   "id": "s14xk6r2",
+   "h": 44,
+   "px": 32,
+   "fs": 17,
+   "fw": "500",
+   "ff": "Instrument Sans",
+   "rad": "8px",
+   "tt": "none",
+   "outlined": true,
+   "n": 1,
+   "pages": [
+    "attract.html"
+   ],
+   "cls": {
+    ".as-hero__cta.as-hero__cta--lg": 1
+   },
+   "txt": [
+    "Get Early Access"
+   ],
+   "sample": {
+    "page": "attract.html",
+    "i": 58
+   },
+   "where": [
+    {
+     "page": "attract.html",
+     "i": 58,
+     "txt": "Get Early Access"
+    }
+   ],
+   "size": "md",
+   "canon": false,
+   "isBtn": false,
+   "shot": "assets/ui-audit/s14xk6r2.png"
+  },
+  {
+   "id": "s16jkugv",
+   "h": 60,
+   "px": 36,
+   "fs": 17,
+   "fw": "500",
+   "ff": "Instrument Sans",
+   "rad": "0px",
+   "tt": "none",
+   "outlined": false,
+   "n": 1,
+   "pages": [
+    "compare-avoca-vs-broccoli.html"
+   ],
+   "cls": {
+    ".btn[block/blue/lg]": 1
+   },
+   "txt": [
+    "Book a Demo"
+   ],
+   "sample": {
+    "page": "compare-avoca-vs-broccoli.html",
+    "i": 62
+   },
+   "where": [
+    {
+     "page": "compare-avoca-vs-broccoli.html",
+     "i": 62,
+     "txt": "Book a Demo"
+    }
+   ],
+   "size": null,
+   "canon": false,
+   "isBtn": true,
+   "shot": "assets/ui-audit/s16jkugv.png"
+  },
+  {
+   "id": "s155d3qx",
+   "h": 52,
+   "px": 21,
+   "fs": 16,
+   "fw": "500",
+   "ff": "Instrument Sans",
+   "rad": "0px",
+   "tt": "none",
+   "outlined": false,
+   "n": 1,
+   "pages": [
+    "podcast.html"
+   ],
+   "cls": {
+    ".btn[shift/cream/]": 1
+   },
+   "txt": [
+    "Play episode"
+   ],
+   "sample": {
+    "page": "podcast.html",
+    "i": 4
+   },
+   "where": [
+    {
+     "page": "podcast.html",
+     "i": 4,
+     "txt": "Play episode"
+    }
+   ],
+   "size": null,
+   "canon": false,
+   "isBtn": true,
+   "shot": "assets/ui-audit/s155d3qx.png"
+  },
+  {
+   "id": "s40d0ea",
+   "h": 40,
+   "px": 16,
+   "fs": 15,
+   "fw": "500",
+   "ff": "Instrument Sans",
+   "rad": "0px",
+   "tt": "none",
+   "outlined": true,
+   "n": 1,
+   "pages": [
+    "private-equity.html"
+   ],
+   "cls": {
+    ".pf-more": 1
+   },
+   "txt": [
+    "Contact us to see more"
+   ],
+   "sample": {
+    "page": "private-equity.html",
+    "i": 60
+   },
+   "where": [
+    {
+     "page": "private-equity.html",
+     "i": 60,
+     "txt": "Contact us to see more"
+    }
+   ],
+   "size": null,
+   "canon": false,
+   "isBtn": false,
+   "shot": "assets/ui-audit/s40d0ea.png"
+  },
+  {
+   "id": "sih5oef",
+   "h": 56,
+   "px": 8,
+   "fs": 16,
+   "fw": "500",
+   "ff": "Instrument Sans",
+   "rad": "0px",
+   "tt": "none",
+   "outlined": true,
+   "n": 1,
+   "pages": [
+    "talk.html"
+   ],
+   "cls": {
+    ".vox-listen": 1
+   },
+   "txt": [
+    "Listen"
+   ],
+   "sample": {
+    "page": "talk.html",
+    "i": 6
+   },
+   "where": [
+    {
+     "page": "talk.html",
+     "i": 6,
+     "txt": "Listen"
+    }
+   ],
+   "size": "lg",
+   "canon": false,
+   "isBtn": false,
+   "shot": "assets/ui-audit/sih5oef.png"
+  }
+ ]
+}

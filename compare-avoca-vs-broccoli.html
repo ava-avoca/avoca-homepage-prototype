@@ -1,11 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <base href="/">
+  <meta name="avoca-page" content="compare-avoca-vs-broccoli">
+  <script src="/liveurls.js?v=1"></script>
+  <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;e.preventDefault();var h=a.getAttribute("href");if(h.length<2)return;var t=document.getElementById(decodeURIComponent(h.slice(1)));if(t){t.scrollIntoView({behavior:"smooth"});history.replaceState(null,"",h)}});</script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <!-- (Dec 11) Talk to our AI page transition: the blue cover paints before anything else (tt-in: lifts off talk.html; tt-out: drops off the page you return to) -->
-  <style>html.tt-in::after,html.tt-out::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#0072ce;pointer-events:none}html.tt-in::after{animation:ttUp .5s cubic-bezier(.65,0,.35,1) .05s both}html.tt-out::after{animation:ttDown .5s cubic-bezier(.65,0,.35,1) .05s both}@keyframes ttUp{to{transform:translateY(-100%)}}@keyframes ttDown{to{transform:translateY(100%)}}@media (prefers-reduced-motion:reduce){html.tt-in::after,html.tt-out::after{display:none}}</style>
-  <script>try{var s=sessionStorage,c=s.getItem("ttIn")?"tt-in":s.getItem("ttOut")?"tt-out":"";if(c){s.removeItem("ttIn");s.removeItem("ttOut");document.documentElement.classList.add(c)}}catch(e){}</script>
+  <style>html.tt-in::after,html.tt-out::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#0072ce;pointer-events:none}html.tt-in::after{animation:ttUp .5s cubic-bezier(.65,0,.35,1) .05s both}html.tt-out::after{animation:ttDown .5s cubic-bezier(.65,0,.35,1) .05s both}html.tt-navy::after{background:#0d204f}@keyframes ttUp{to{transform:translateY(-100%)}}@keyframes ttDown{to{transform:translateY(100%)}}@media (prefers-reduced-motion:reduce){html.tt-in::after,html.tt-out::after{display:none}}</style>
+  <script>try{var s=sessionStorage,c=s.getItem("ttIn")?"tt-in":s.getItem("ttOut")?"tt-out":"";if(c){var n=(s.getItem("ttIn")||s.getItem("ttOut"))==="navy";s.removeItem("ttIn");s.removeItem("ttOut");document.documentElement.classList.add(c);if(n)document.documentElement.classList.add("tt-navy")}}catch(e){}</script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Avoca vs Broccoli: AI Front Office for Growing Service Businesses</title>
@@ -28,7 +32,7 @@
   <link rel="icon" href="assets/logo-icon.svg" />
   <script src="tokens-live.js?v=1"></script>
     <link rel="stylesheet" href="buttons.css?v=10" />
-  <link rel="stylesheet" href="styles.css?v=1796947405" />
+  <link rel="stylesheet" href="styles.css?v=1797025869" />
   <link rel="stylesheet" href="stack.css?v=1" />
   <link rel="stylesheet" href="product/product.css?v=79" />
   <link rel="stylesheet" href="nav.css?v=1796947401" />
@@ -37,19 +41,20 @@
   <link rel="stylesheet" href="ind-grid.css?v=3" />
   <link rel="stylesheet" href="layout.css" />
   <link rel="stylesheet" href="mast-b.css?v=7" />
-  <link rel="stylesheet" href="customers.css?v=451" />
+  <link rel="stylesheet" href="customers.css?v=457" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap" />
-  <link rel="stylesheet" href="stack.css?v=451" />
-  <link rel="stylesheet" href="careers.css?v=451" />
-  <link rel="stylesheet" href="segments.css?v=451" />
-  <link rel="stylesheet" href="compare.css?v=451" />
+  <link rel="stylesheet" href="stack.css?v=457" />
+  <link rel="stylesheet" href="careers.css?v=457" />
+  <link rel="stylesheet" href="segments.css?v=457" />
+  <link rel="stylesheet" href="demo-modal.css?v=457" />
+  <link rel="stylesheet" href="compare.css?v=457" />
   <meta name="avoca-copy" content="data/compare/avoca-vs-broccoli.json" />
 </head>
 <body class="cms">
   <section class="hero hero-slim" aria-label="Avoca">
     <div class="banner banner-blue">
       <span>Avoca raised $125M to get you more from every opportunity</span>
-      <a href="blog-post.html?slug=avoca-raises-125m-series-b-1b-valuation" class="banner-link">learn more</a>
+      <a href="/blog/avoca-raises-125m-series-b-1b-valuation" class="banner-link">learn more</a>
       <svg data-lt="arrow-right" data-lt-rot="-45" class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
     </div>
     <div class="hero-inner">
@@ -57,20 +62,20 @@
         <div class="nav-backdrop" aria-hidden="true"></div>
 
         <div class="nav-bar">
-          <a class="brand" href="index.html" aria-label="Avoca home">
+          <a class="brand" href="/" aria-label="Avoca home">
             <span class="brand-set">
               <img src="assets/logo-icon.svg" width="30" height="30" alt="" />
               <img src="assets/logo-wordmark.svg" width="81" height="16" alt="" />
             </span>
           </a>
-          <button type="button" class="nav-link nav-item nav-trigger" data-menu="serve" aria-expanded="false" aria-controls="np-serve">Who We Serve <span class="ind" aria-hidden="true"></span></button>
-          <button type="button" class="nav-link nav-item nav-trigger" data-menu="solutions" aria-expanded="false" aria-controls="np-solutions">Solutions <span class="ind" aria-hidden="true"></span></button>
-          <button type="button" class="nav-link nav-item nav-trigger" data-menu="explore" aria-expanded="false" aria-controls="np-explore">Explore <span class="ind" aria-hidden="true"></span></button>
-          <a href="customers.html" class="nav-link nav-item nav-customers" href="customers.html">Customers</a>
+          <button type="button" class="nav-link nav-item nav-trigger" data-menu="serve" aria-expanded="false" aria-controls="np-serve">Who We Serve <span class="nav-ind" aria-hidden="true"><i></i><i></i></span></button>
+          <button type="button" class="nav-link nav-item nav-trigger" data-menu="solutions" aria-expanded="false" aria-controls="np-solutions">Solutions <span class="nav-ind" aria-hidden="true"><i></i><i></i></span></button>
+          <button type="button" class="nav-link nav-item nav-trigger" data-menu="explore" aria-expanded="false" aria-controls="np-explore">Explore <span class="nav-ind" aria-hidden="true"><i></i><i></i></span></button>
+          <a href="/customers" class="nav-link nav-item nav-customers" href="/customers">Customers</a>
           <div class="nav-actions">
             <a href="https://app.avoca.ai" class="nav-link nav-signin">Log in</a>
-            <a href="talk.html" class="btn-ghost nav-login">Talk to our AI</a>
-            <a href="demo.html" class="btn-white nav-demo btn" data-variant="shift" data-tone="cream" data-size="sm">Book a Demo</a>
+            <a href="/try-avoca" class="btn-ghost nav-login">Talk to our AI</a>
+            <a href="/demo" class="btn-white nav-demo btn" data-variant="block" data-tone="cream" data-size="sm">Book a Demo</a>
             <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
           </div>
         </div>
@@ -84,29 +89,29 @@
             <div class="np-col np-c1">
               <p class="np-eyebrow">Agents for all trades <i class="np-se"></i></p>
               <div class="np-grid np-big">
-                <a href="industry-hvac.html" class="np-link">HVAC</a>
-                <a href="industry-junk-removal.html" class="np-link">Junk Removal</a>
-                <a href="industry-plumbing.html" class="np-link">Plumbing</a>
-                <a href="industry-movers.html" class="np-link">Movers</a>
-                <a href="industry-home-services.html" class="np-link">Home Services</a>
-                <a href="industry-garage-door.html" class="np-link">Garage Door</a>
-                <a href="industry-electrical.html" class="np-link">Electrical</a>
-                <a href="industry-auto.html" class="np-link">Auto</a>
-                <a href="industry-restoration.html" class="np-link">Restoration</a>
-                <a href="industry-energy.html" class="np-link">Energy &amp; Fuel</a>
-                <a href="industry-pest-control.html" class="np-link">Pest Control</a>
-                <a href="industry-roofing.html" class="np-link">Roofing</a>
+                <a href="/industries/hvac" class="np-link">HVAC</a>
+                <a href="/industries/junk-removal" class="np-link">Junk Removal</a>
+                <a href="/industries/plumbing" class="np-link">Plumbing</a>
+                <a href="/industries/movers" class="np-link">Movers</a>
+                <a href="/industries/home-services" class="np-link">Home Services</a>
+                <a href="/industries/garage-door" class="np-link">Garage Door</a>
+                <a href="/industries/electrical" class="np-link">Electrical</a>
+                <a href="/industries/automotive" class="np-link">Auto</a>
+                <a href="/industries/restoration-services" class="np-link">Restoration</a>
+                <a href="/industries/energy" class="np-link">Energy &amp; Fuel</a>
+                <a href="/industries/pest-control" class="np-link">Pest Control</a>
+                <a href="/industries/roofing" class="np-link">Roofing</a>
               </div>
             </div>
             <div class="np-col np-c2">
               <p class="np-eyebrow">Agents for all sizes <i class="np-se"></i></p>
               <div class="np-list np-small">
-                <a href="mid-sized.html" class="np-link has-ico"><span class="np-ibox"><img class="np-ico" src="assets/nav/house.svg" width="14" height="14" alt="" /></span>SMB</a>
-                <a href="enterprise.html" class="np-link has-ico"><span class="np-ibox"><img class="np-ico" src="assets/nav/buildings.svg" width="14" height="14" alt="" /></span>Enterprise</a>
-                <a href="private-equity.html" class="np-link has-ico"><span class="np-ibox"><img class="np-ico" src="assets/nav/globe.svg" width="14" height="14" alt="" /></span>Private Equity</a>
+                <a href="/mid-sized" class="np-link has-ico"><span class="np-ibox"><svg class="np-ico" data-lt="home" data-lt-hover="hover-pinch" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><image href="assets/nav/house.svg" width="14" height="14"/></svg></span>SMB</a>
+                <a href="/enterprise" class="np-link has-ico"><span class="np-ibox"><svg class="np-ico" data-lt="building" data-lt-hover="hover-pinch" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><image href="assets/nav/buildings.svg" width="14" height="14"/></svg></span>Enterprise</a>
+                <a href="/private-equity" class="np-link has-ico"><span class="np-ibox"><svg class="np-ico" data-lt="globe" data-lt-hover="hover-pinch" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><image href="assets/nav/globe.svg" width="14" height="14"/></svg></span>Private Equity</a>
               </div>
             </div>
-            <a href="customer.html?slug=brody-pennell-platform-consolidation" class="np-col np-spot">
+            <a href="/customers/brody-pennell-platform-consolidation" class="np-col np-spot">
               <span class="np-spot-label">Spotlight <span class="np-sq" aria-hidden="true"><svg class="np-sq-ar" data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></span>
               <span class="np-spot-title">How Brody Pennell runs one playbook</span>
               <span class="np-spot-body">Four disconnected tools became one platform, with a 16.4x return on new customers.</span>
@@ -122,9 +127,9 @@
                 <p class="np-sol-h">Call Center</p>
                 <div class="np-sub">
                   <div class="np-list np-big">
-                    <a href="inbound.html" class="np-link">AI CSR</a>
-                    <a href="human-in-the-loop.html" class="np-link">Human in the Loop</a>
-                    <a href="simple-scheduler.html" class="np-link">Simple Scheduler</a>
+                    <a href="/inbound" class="np-link">AI CSR</a>
+                    <a href="/human-in-the-loop" class="np-link">Human in the Loop</a>
+                    <a href="/simple-scheduler" class="np-link">Simple Scheduler</a>
                   </div>
                 </div>
               </div>
@@ -132,8 +137,8 @@
                 <p class="np-sol-h">Sales</p>
                 <div class="np-sub">
                   <div class="np-list np-big">
-                    <a href="outbound.html" class="np-link">Outbound</a>
-                    <a href="coach.html" class="np-link">Coach</a>
+                    <a href="/outbound" class="np-link">Outbound</a>
+                    <a href="/coach" class="np-link">Coach</a>
                   </div>
                 </div>
               </div>
@@ -141,17 +146,17 @@
                 <p class="np-sol-h">Marketing</p>
                 <div class="np-sub">
                   <div class="np-list np-big">
-                    <a href="direct-mail.html" class="np-link">Direct Mail</a>
-                    <a href="speed-to-lead.html" class="np-link">Speed to Lead</a>
-                    <a href="google-lsa.html" class="np-link">Google LSA</a>
-                    <a href="web-chat.html" class="np-link">Web Chat</a>
-                    <a href="attract.html" class="np-link">Attract</a>
+                    <a href="/direct-mail" class="np-link">Direct Mail</a>
+                    <a href="/speed-to-lead" class="np-link">Speed to Lead</a>
+                    <a href="/google-lsa" class="np-link">Google LSA</a>
+                    <a href="/web-chat" class="np-link">Web Chat</a>
+                    <a href="/attract" class="np-link">Attract</a>
                   </div>
                 </div>
               </div>
             </div>
             <!--cl-spot: filled from data/changelog.json by build-pages.py (latest entry)-->
-            <a href="changelog-post.html?slug=custom-capacity-booking-windows" class="np-col np-spot np-spot-sol">
+            <a href="/changelog/custom-capacity-booking-windows" class="np-col np-spot np-spot-sol">
               <span class="np-spot-label">Changelog <span class="np-sq" aria-hidden="true"><svg class="np-sq-ar" data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></span>
               <span class="np-spot-title">Capacity Management</span>
               <span class="np-spot-body">Now Custom Capacity can see your dispatch board, so Avoca only books the jobs your team can actually take.</span>
@@ -166,14 +171,14 @@
             <div class="np-col np-c1 np-cust">
               <p class="np-eyebrow">Featured <i class="np-se"></i></p>
               <div class="np-cards">
-                <a href="customer.html?slug=brody-pennell-platform-consolidation" class="np-card"><span class="np-card-img"><img src="assets/customers/brody-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Brody Pennell</b><small>HVAC</small></span><img class="np-card-logo" src="assets/customers/brody-dark.svg" alt="" loading="lazy" /></span></a>
-                <a href="customer.html?slug=genz-ryan-outbound" class="np-card"><span class="np-card-img"><img src="assets/customers/genzryan-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Genz-Ryan</b><small>Plumbing</small></span><img class="np-card-logo" src="assets/customers/genzryan-logo.svg" alt="" loading="lazy" /></span></a>
-                <a href="customers.html" class="np-card"><span class="np-card-img"><img src="assets/customers/hlbowman-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>HL Bowman</b><small>HVAC</small></span><img class="np-card-logo" src="assets/customers/hlbowman-logo.svg" alt="" loading="lazy" /></span></a>
-                <a href="customer.html?slug=sila-services" class="np-card"><span class="np-card-img"><img src="assets/customers/sila-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Sila Services</b><small>Home Services</small></span><img class="np-card-logo" src="assets/customers/sila-logo.webp" alt="" loading="lazy" /></span></a>
-                <a href="customer.html?slug=lodi-garage-door-record-months" class="np-card"><span class="np-card-img"><img src="assets/customers/lodi-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Lodi Garage Doors</b><small>Garage Door</small></span><img class="np-card-logo keep" src="assets/customers/lodi-logo.webp" alt="" loading="lazy" /></span></a>
+                <a href="/customers/brody-pennell-platform-consolidation" class="np-card"><span class="np-card-img"><img src="assets/customers/brody-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Brody Pennell</b><small>HVAC</small></span><img class="np-card-logo" src="assets/customers/brody-dark.svg" alt="" loading="lazy" /></span></a>
+                <a href="/customers/genz-ryan-outbound" class="np-card"><span class="np-card-img"><img src="assets/customers/genzryan-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Genz-Ryan</b><small>Plumbing</small></span><img class="np-card-logo" src="assets/customers/genzryan-logo.svg" alt="" loading="lazy" /></span></a>
+                <a href="/customers" class="np-card"><span class="np-card-img"><img src="assets/customers/hlbowman-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>HL Bowman</b><small>HVAC</small></span><img class="np-card-logo" src="assets/customers/hlbowman-logo.svg" alt="" loading="lazy" /></span></a>
+                <a href="/customers/sila-services" class="np-card"><span class="np-card-img"><img src="assets/customers/sila-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Sila Services</b><small>Home Services</small></span><img class="np-card-logo" src="assets/customers/sila-logo.webp" alt="" loading="lazy" /></span></a>
+                <a href="/customers/lodi-garage-door-record-months" class="np-card"><span class="np-card-img"><img src="assets/customers/lodi-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Lodi Garage Doors</b><small>Garage Door</small></span><img class="np-card-logo keep" src="assets/customers/lodi-logo.webp" alt="" loading="lazy" /></span></a>
               </div>
             </div>
-            <div class="np-about np-cust-about"><p>1,000+ service businesses run their front office on Avoca.</p><a href="customers.html" class="np-link np-all">All customers</a></div>
+            <div class="np-about np-cust-about"><p>1,000+ service businesses run their front office on Avoca.</p><a href="/customers" class="np-link np-all">All customers</a></div>
           </div>
 
           <!-- Explore -->
@@ -182,22 +187,22 @@
             <div class="np-sub">
               <p class="np-eyebrow">Discover <i class="np-se"></i></p>
               <div class="np-list np-big">
-                <a href="careers.html" class="np-link">Careers</a>
-                <a href="blog.html" class="np-link">Blog</a>
-                <a href="podcast.html" class="np-link">Podcast</a>
+                <a href="/careers" class="np-link">Careers</a>
+                <a href="/blog" class="np-link">Blog</a>
+                <a href="/media" class="np-link">Podcast</a>
               </div>
             </div>
             <div class="np-sub">
               <p class="np-eyebrow">Connect <i class="np-se"></i></p>
               <div class="np-list np-small">
-                <a href="partners.html" class="np-link">Become a Partner</a>
-                <a href="talk.html" class="np-link">Talk to the AI</a>
-                <a href="refer.html" class="np-link">Referral Program</a>
-                <a href="press-kit.html" class="np-link">Press Kit</a>
+                <a href="/partnership-program" class="np-link">Become a Partner</a>
+                <a href="/try-avoca" class="np-link">Talk to the AI</a>
+                <a href="/refer" class="np-link">Referral Program</a>
+                <a href="/press-kit" class="np-link">Press Kit</a>
               </div>
             </div>
             </div>
-            <a href="blog-post.html?slug=avoca-raises-125m-series-b-1b-valuation" class="np-col np-spot">
+            <a href="/blog/avoca-raises-125m-series-b-1b-valuation" class="np-col np-spot">
               <span class="np-spot-label">Spotlight <span class="np-sq" aria-hidden="true"><svg class="np-sq-ar" data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></span>
               <span class="np-spot-title">Avoca Raised $125M to supercharge growth</span>
               <span class="np-spot-body">Our Series B, as Avoca heads for $1B in booked jobs this year.</span>
@@ -215,11 +220,11 @@
         <button type="button" class="m-item" data-panel="serve"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Who We Serve</span><i class="m-chev" aria-hidden="true">›</i></button>
         <button type="button" class="m-item" data-panel="solutions"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Solutions</span><i class="m-chev" aria-hidden="true">›</i></button>
         <button type="button" class="m-item" data-panel="explore"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Explore</span><i class="m-chev" aria-hidden="true">›</i></button>
-        <a href="customers.html" class="m-item m-plain"><span class="m-label">Customers</span></a>
+        <a href="/customers" class="m-item m-plain"><span class="m-label">Customers</span></a>
       </nav>
       <div class="m-sub" aria-live="polite"></div>
     </div>
-    <div class="m-actions"><a href="https://app.avoca.ai" class="m-signin">Log in</a><a href="talk.html" class="m-login">Talk to our AI</a><a href="demo.html" class="m-demo">Book a Demo</a></div>
+    <div class="m-actions"><a href="https://app.avoca.ai" class="m-signin">Log in</a><a href="/try-avoca" class="m-login">Talk to our AI</a><a href="/demo" class="m-demo">Book a Demo</a></div>
   </div>
 
   <main class="cp" id="comparePage">
@@ -228,9 +233,9 @@
       <div class="cms-wrap cp-hero-in">
         <div class="cp-hero-top">
           <div class="cp-hero-copy">
-            <nav class="cp-crumb" aria-label="Comparisons"><a class="cp-crumb-us" href="index.html" aria-label="Avoca"><img src="assets/logo-icon.svg" width="22" height="22" alt=""><img class="cp-crumb-word" src="assets/logo-wordmark.svg" width="81" height="16" alt=""></a><i aria-hidden="true">/</i>
+            <nav class="cp-crumb" aria-label="Comparisons"><a class="cp-crumb-us" href="/" aria-label="Avoca"><img src="assets/logo-icon.svg" width="22" height="22" alt=""><img class="cp-crumb-word" src="assets/logo-wordmark.svg" width="81" height="16" alt=""></a><i aria-hidden="true">/</i>
               <div class="cp-pick"><button type="button" class="cp-pick-btn" aria-expanded="false" aria-controls="cpMenu"><span class="cp-mark cp-mk-mono" style="--mk:url(assets/cmp/broccoli.svg?v=2)" aria-hidden="true"><img src="assets/cmp/broccoli.svg?v=2" alt="" width="22" height="22"></span>Broccoli<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
-                <ul class="cp-menu" id="cpMenu" hidden><li><a href="compare-avoca-vs-broccoli.html" aria-current="page"><img class="cp-mark" src="assets/cmp/color/broccoli.svg?v=1" alt="" width="22" height="22"><span class="cp-nm">Broccoli</span></a></li><li><span class="cp-soon" aria-disabled="true"><img class="cp-mark" src="assets/cmp/color/hatch.svg?v=1" alt="" width="22" height="22"><span class="cp-nm">Hatch</span><em>Soon</em></span></li><li><span class="cp-soon" aria-disabled="true"><img class="cp-mark" src="assets/cmp/color/lace.svg?v=1" alt="" width="22" height="22"><span class="cp-nm">Lace AI</span><em>Soon</em></span></li><li><span class="cp-soon" aria-disabled="true"><img class="cp-mark" src="assets/cmp/color/netic.svg?v=1" alt="" width="22" height="22"><span class="cp-nm">Netic</span><em>Soon</em></span></li><li><a href="https://www.avoca.ai/compare/avoca-vs-podium"><img class="cp-mark" src="assets/cmp/color/podium.svg?v=1" alt="" width="22" height="22"><span class="cp-nm">Podium</span></a></li><li><span class="cp-soon" aria-disabled="true"><img class="cp-mark" src="assets/cmp/color/sameday.svg?v=1" alt="" width="22" height="22"><span class="cp-nm">Sameday AI</span><em>Soon</em></span></li><li><span class="cp-soon" aria-disabled="true"><img class="cp-mark" src="assets/cmp/color/zyra.svg?v=1" alt="" width="22" height="22"><span class="cp-nm">Zyra / Snapshot</span><em>Soon</em></span></li></ul></div></nav>
+                <ul class="cp-menu" id="cpMenu" hidden><li><a href="/compare/avoca-vs-broccoli" aria-current="page"><img class="cp-mark" src="assets/cmp/color/broccoli.svg?v=1" alt="" width="22" height="22"><span class="cp-nm">Broccoli</span></a></li><li><span class="cp-soon" aria-disabled="true"><img class="cp-mark" src="assets/cmp/color/hatch.svg?v=1" alt="" width="22" height="22"><span class="cp-nm">Hatch</span><em>Soon</em></span></li><li><span class="cp-soon" aria-disabled="true"><img class="cp-mark" src="assets/cmp/color/lace.svg?v=1" alt="" width="22" height="22"><span class="cp-nm">Lace AI</span><em>Soon</em></span></li><li><span class="cp-soon" aria-disabled="true"><img class="cp-mark" src="assets/cmp/color/netic.svg?v=1" alt="" width="22" height="22"><span class="cp-nm">Netic</span><em>Soon</em></span></li><li><a href="https://www.avoca.ai/compare/avoca-vs-podium"><img class="cp-mark" src="assets/cmp/color/podium.svg?v=1" alt="" width="22" height="22"><span class="cp-nm">Podium</span></a></li><li><span class="cp-soon" aria-disabled="true"><img class="cp-mark" src="assets/cmp/color/sameday.svg?v=1" alt="" width="22" height="22"><span class="cp-nm">Sameday AI</span><em>Soon</em></span></li><li><span class="cp-soon" aria-disabled="true"><img class="cp-mark" src="assets/cmp/color/zyra.svg?v=1" alt="" width="22" height="22"><span class="cp-nm">Zyra / Snapshot</span><em>Soon</em></span></li></ul></div></nav>
             <h1><span class="cp-h1-dim">Broccoli books the call.</span> <span class="cp-h1-fill">Avoca books the job right.</span></h1>
             <p class="cp-sub">Broccoli gives you a tool to tune yourself. Avoca builds an agent around your rules, puts the right job on your board, and comes with a team that answers.</p>
             
@@ -331,7 +336,7 @@
       <div class="cms-wrap">
       <div class="cp-faq-in cp-band-faq">
           <div><h2 class="cp-h2">Frequently asked questions</h2>
-            <nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p><a href="compare-avoca-vs-hatch.html">Avoca vs Hatch<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg></a><a href="compare-avoca-vs-netic.html">Avoca vs Netic<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg></a><a href="https://www.avoca.ai/compare/avoca-vs-podium">Avoca vs Podium<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg></a><a href="compare-avoca-vs-sameday.html">Avoca vs SameDay<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg></a></nav></div>
+            <nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p><a href="/compare/avoca-vs-hatch">Avoca vs Hatch<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg></a><a href="/compare/avoca-vs-netic">Avoca vs Netic<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg></a><a href="https://www.avoca.ai/compare/avoca-vs-podium">Avoca vs Podium<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg></a><a href="/compare/avoca-vs-sameday">Avoca vs SameDay<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg></a></nav></div>
           <div class="cp-faq"><details open><summary><span>When is Broccoli the better choice?</span><i aria-hidden="true"></i></summary><p>Broccoli is a better choice if you’re a smaller shop that wants to change everything yourself.
 A large business with more rules and more locations often prefers Avoca, where you have a dedicated team that builds an agent around your specific fees, job types and rules.</p></details><details><summary><span>How is Avoca priced compared to Broccoli?</span><i aria-hidden="true"></i></summary><p>Avoca is sold as a subscription.
 Each plan is built around the products you use and your call volume. Broccoli prices by quote. [Book a demo](https://www.avoca.ai/demo) to see exactly what Avoca would cost your shop.</p></details><details><summary><span>How long does it take to switch from Broccoli to Avoca?</span><i aria-hidden="true"></i></summary><p>Most shops go live 2 to 3 weeks after kickoff.
@@ -375,7 +380,7 @@ Pick a voice, add your info, and Avoca’s AI calls you. You’ll hear exactly w
       document.addEventListener("keydown", (e) => { if (m.hidden) return; if (e.key === "Escape") { set(false); b.focus(); }
         if (/^Arrow(Up|Down|Left|Right)$/.test(e.key)) { e.preventDefault(); const L = links(), i = L.indexOf(document.activeElement), d = /Down|Right/.test(e.key) ? 1 : -1; L[(i + d + L.length) % L.length].focus(); } }); })();
   </script>
-  <script src="data/customers.js?v=451"></script>
+  <script src="data/customers.js?v=457"></script>
   <script>
 </script>
 
@@ -412,7 +417,7 @@ Pick a voice, add your info, and Avoca’s AI calls you. You’ll hear exactly w
     <div class="ft-in">
       <div class="ft-top">
         <div class="ft-brand"><img loading="lazy" decoding="async" src="assets/logo-icon.svg" width="30" height="30" alt=""><img loading="lazy" decoding="async" src="assets/logo-wordmark.svg" width="81" height="16" alt="Avoca"><p>The AI workforce for service businesses</p></div>
-        <div class="ft-col"><h4>Products</h4><a href="inbound.html">Inbound</a><a href="outbound.html">Outbound</a><a href="speed-to-lead.html">Speed to Lead</a><a href="google-lsa.html">Google LSA</a><a href="simple-scheduler.html">Simple Scheduler</a><a href="coach.html">Analytics &amp; Coach</a><a href="web-chat.html">Web Chat</a></div><div class="ft-col"><h4>Resources</h4><a href="blog.html">Blog</a><a href="podcast.html">Podcast</a><a href="https://www.avoca.ai/customers">Customers</a><a href="https://www.avoca.ai/industries-we-serve">Industries</a><a href="refer.html">Referral Program</a></div><div class="ft-col"><h4>Company</h4><a href="careers.html">Careers</a><a href="partners.html">Partnerships</a><a href="careers.html#open-roles">Open Roles</a><a href="press-kit.html">Press Kit</a><a href="demo.html">Book a Demo</a><a href="talk.html">Talk to our AI</a></div><div class="ft-col"><h4>Legal</h4><a href="https://www.avoca.ai/legal/terms-and-conditions">Terms &amp; Conditions</a><a href="https://www.avoca.ai/legal/privacy-policy">Privacy Policy</a><a href="https://www.avoca.ai/legal/avo-messaging">Avo Messaging Terms and Enrollment</a><a href="https://trust.avoca.ai/">Trust &amp; Safety</a></div>
+        <div class="ft-col"><h4>Products</h4><a href="/inbound">Inbound</a><a href="/outbound">Outbound</a><a href="/speed-to-lead">Speed to Lead</a><a href="/google-lsa">Google LSA</a><a href="/simple-scheduler">Simple Scheduler</a><a href="/coach">Analytics &amp; Coach</a><a href="/web-chat">Web Chat</a></div><div class="ft-col"><h4>Resources</h4><a href="/blog">Blog</a><a href="/media">Podcast</a><a href="https://www.avoca.ai/customers">Customers</a><a href="https://www.avoca.ai/industries-we-serve">Industries</a><a href="/refer">Referral Program</a></div><div class="ft-col"><h4>Company</h4><a href="/careers">Careers</a><a href="/partnership-program">Partnerships</a><a href="/careers#open-roles">Open Roles</a><a href="/press-kit">Press Kit</a><a href="/demo">Book a Demo</a><a href="/try-avoca">Talk to our AI</a></div><div class="ft-col"><h4>Legal</h4><a href="https://www.avoca.ai/legal/terms-and-conditions">Terms &amp; Conditions</a><a href="https://www.avoca.ai/legal/privacy-policy">Privacy Policy</a><a href="https://www.avoca.ai/legal/avo-messaging">Avo Messaging Terms and Enrollment</a><a href="https://trust.avoca.ai/">Trust &amp; Safety</a></div>
       </div>
       <div class="bm" aria-hidden="true">
     <svg class="bm-svg" viewBox="-0.6 -0.6 82.4 17.24" preserveAspectRatio="xMidYMid meet">
@@ -433,26 +438,27 @@ Pick a voice, add your info, and Avoca’s AI calls you. You’ll hear exactly w
       </div>
     </div>
   </footer>
-  <script src="btn.js?v=16"></script>
+  <script src="btn.js?v=21"></script>
   <script src="nav.js?v=1794969011"></script>
-  <script src="cta-form.js?v=5"></script>
+  <script src="cta-form.js?v=7"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
   <script src="mobile.js?v=36"></script>
-  <script src="xray.js?v=451"></script>
-  <script src="devgrid.js?v=5"></script>
+  <script src="xray.js?v=457"></script>
+  <script src="devgrid.js?v=6"></script>
   <script src="tokens-model.js?v=2"></script>
-  <script src="tokens-panel.js?v=5"></script>
-  <script src="layout-editor.js?v=4"></script>
+  <script src="tokens-panel.js?v=6"></script>
+  <script src="layout-editor.js?v=5"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
-  <script src="early.js?v=451"></script>
-  <script src="stack.js?v=451"></script>
-  <script src="cp-moments.js?v=451"></script>
+  <script src="early.js?v=457"></script>
+  <script src="stack.js?v=457"></script>
+  <script src="cp-moments.js?v=457"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
-  <script src="lottie-icons.js?v=451"></script>
-  <script src="segments.js?v=451"></script>
-  <script src="compare-calc.js?v=451"></script>
-  <script src="edit.js?v=451"></script>
+  <script src="lottie-icons.js?v=457"></script>
+  <script src="segments.js?v=457"></script>
+  <script src="demo-modal.js?v=457"></script>
+  <script src="compare-calc.js?v=457"></script>
+  <script src="edit.js?v=457"></script>
 </body>
 </html>

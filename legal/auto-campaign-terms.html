@@ -1,11 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <base href="/">
+  <meta name="avoca-page" content="index">
+  <script src="/liveurls.js?v=1"></script>
+  <script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;e.preventDefault();var h=a.getAttribute("href");if(h.length<2)return;var t=document.getElementById(decodeURIComponent(h.slice(1)));if(t){t.scrollIntoView({behavior:"smooth"});history.replaceState(null,"",h)}});</script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <!-- (Dec 11) Talk to our AI page transition: the blue cover paints before anything else (tt-in: lifts off talk.html; tt-out: drops off the page you return to) -->
-  <style>html.tt-in::after,html.tt-out::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#0072ce;pointer-events:none}html.tt-in::after{animation:ttUp .5s cubic-bezier(.65,0,.35,1) .05s both}html.tt-out::after{animation:ttDown .5s cubic-bezier(.65,0,.35,1) .05s both}@keyframes ttUp{to{transform:translateY(-100%)}}@keyframes ttDown{to{transform:translateY(100%)}}@media (prefers-reduced-motion:reduce){html.tt-in::after,html.tt-out::after{display:none}}</style>
-  <script>try{var s=sessionStorage,c=s.getItem("ttIn")?"tt-in":s.getItem("ttOut")?"tt-out":"";if(c){s.removeItem("ttIn");s.removeItem("ttOut");document.documentElement.classList.add(c)}}catch(e){}</script>
+  <style>html.tt-in::after,html.tt-out::after{content:"";position:fixed;inset:0;z-index:2147483647;background:#0072ce;pointer-events:none}html.tt-in::after{animation:ttUp .5s cubic-bezier(.65,0,.35,1) .05s both}html.tt-out::after{animation:ttDown .5s cubic-bezier(.65,0,.35,1) .05s both}html.tt-navy::after{background:#0d204f}@keyframes ttUp{to{transform:translateY(-100%)}}@keyframes ttDown{to{transform:translateY(100%)}}@media (prefers-reduced-motion:reduce){html.tt-in::after,html.tt-out::after{display:none}}</style>
+  <script>try{var s=sessionStorage,c=s.getItem("ttIn")?"tt-in":s.getItem("ttOut")?"tt-out":"";if(c){var n=(s.getItem("ttIn")||s.getItem("ttOut"))==="navy";s.removeItem("ttIn");s.removeItem("ttOut");document.documentElement.classList.add(c);if(n)document.documentElement.classList.add("tt-navy")}}catch(e){}</script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Dial In, Drive Out Promotion Terms | Avoca</title>
@@ -18,7 +22,7 @@
   <link rel="icon" href="/assets/logo-icon.svg" />
   <script src="/tokens-live.js?v=1"></script>
     <link rel="stylesheet" href="/buttons.css?v=10" />
-  <link rel="stylesheet" href="/styles.css?v=1796947405" />
+  <link rel="stylesheet" href="/styles.css?v=1797025869" />
   <link rel="stylesheet" href="/stack.css?v=1" />
   <link rel="stylesheet" href="/product/product.css?v=79" />
   <link rel="stylesheet" href="/nav.css?v=1796947401" />
@@ -35,7 +39,7 @@
   <section class="hero hero-slim" aria-label="Avoca">
     <div class="banner banner-blue">
       <span>Avoca raised $125M to get you more from every opportunity</span>
-      <a href="/blog-post.html?slug=avoca-raises-125m-series-b-1b-valuation" class="banner-link">learn more</a>
+      <a href="/blog/avoca-raises-125m-series-b-1b-valuation" class="banner-link">learn more</a>
       <svg data-lt="arrow-right" data-lt-rot="-45" class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
     </div>
     <div class="hero-inner">
@@ -43,20 +47,20 @@
         <div class="nav-backdrop" aria-hidden="true"></div>
 
         <div class="nav-bar">
-          <a class="brand" href="/index.html" aria-label="Avoca home">
+          <a class="brand" href="/" aria-label="Avoca home">
             <span class="brand-set">
               <img src="/assets/logo-icon.svg" width="30" height="30" alt="" />
               <img src="/assets/logo-wordmark.svg" width="81" height="16" alt="" />
             </span>
           </a>
-          <button type="button" class="nav-link nav-item nav-trigger" data-menu="serve" aria-expanded="false" aria-controls="np-serve">Who We Serve <span class="ind" aria-hidden="true"></span></button>
-          <button type="button" class="nav-link nav-item nav-trigger" data-menu="solutions" aria-expanded="false" aria-controls="np-solutions">Solutions <span class="ind" aria-hidden="true"></span></button>
-          <button type="button" class="nav-link nav-item nav-trigger" data-menu="explore" aria-expanded="false" aria-controls="np-explore">Explore <span class="ind" aria-hidden="true"></span></button>
-          <a href="/customers.html" class="nav-link nav-item nav-customers">Customers</a>
+          <button type="button" class="nav-link nav-item nav-trigger" data-menu="serve" aria-expanded="false" aria-controls="np-serve">Who We Serve <span class="nav-ind" aria-hidden="true"><i></i><i></i></span></button>
+          <button type="button" class="nav-link nav-item nav-trigger" data-menu="solutions" aria-expanded="false" aria-controls="np-solutions">Solutions <span class="nav-ind" aria-hidden="true"><i></i><i></i></span></button>
+          <button type="button" class="nav-link nav-item nav-trigger" data-menu="explore" aria-expanded="false" aria-controls="np-explore">Explore <span class="nav-ind" aria-hidden="true"><i></i><i></i></span></button>
+          <a href="/customers" class="nav-link nav-item nav-customers">Customers</a>
           <div class="nav-actions">
             <a href="https://app.avoca.ai" class="nav-link nav-signin">Log in</a>
-            <a href="/talk.html" class="btn-ghost nav-login">Talk to our AI</a>
-            <a href="/demo.html" class="btn-white nav-demo btn" data-variant="shift" data-tone="cream" data-size="sm">Book a Demo</a>
+            <a href="/try-avoca" class="btn-ghost nav-login">Talk to our AI</a>
+            <a href="/demo" class="btn-white nav-demo btn" data-variant="block" data-tone="cream" data-size="sm">Book a Demo</a>
             <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
           </div>
         </div>
@@ -70,29 +74,29 @@
             <div class="np-col np-c1">
               <p class="np-eyebrow">Agents for all trades <i class="np-se"></i></p>
               <div class="np-grid np-big">
-                <a href="/industry-hvac.html" class="np-link">HVAC</a>
-                <a href="/industry-junk-removal.html" class="np-link">Junk Removal</a>
-                <a href="/industry-plumbing.html" class="np-link">Plumbing</a>
-                <a href="/industry-movers.html" class="np-link">Movers</a>
-                <a href="/industry-home-services.html" class="np-link">Home Services</a>
-                <a href="/industry-garage-door.html" class="np-link">Garage Door</a>
-                <a href="/industry-electrical.html" class="np-link">Electrical</a>
-                <a href="/industry-auto.html" class="np-link">Auto</a>
-                <a href="/industry-restoration.html" class="np-link">Restoration</a>
-                <a href="/industry-energy.html" class="np-link">Energy &amp; Fuel</a>
-                <a href="/industry-pest-control.html" class="np-link">Pest Control</a>
-                <a href="/industry-roofing.html" class="np-link">Roofing</a>
+                <a href="/industries/hvac" class="np-link">HVAC</a>
+                <a href="/industries/junk-removal" class="np-link">Junk Removal</a>
+                <a href="/industries/plumbing" class="np-link">Plumbing</a>
+                <a href="/industries/movers" class="np-link">Movers</a>
+                <a href="/industries/home-services" class="np-link">Home Services</a>
+                <a href="/industries/garage-door" class="np-link">Garage Door</a>
+                <a href="/industries/electrical" class="np-link">Electrical</a>
+                <a href="/industries/automotive" class="np-link">Auto</a>
+                <a href="/industries/restoration-services" class="np-link">Restoration</a>
+                <a href="/industries/energy" class="np-link">Energy &amp; Fuel</a>
+                <a href="/industries/pest-control" class="np-link">Pest Control</a>
+                <a href="/industries/roofing" class="np-link">Roofing</a>
               </div>
             </div>
             <div class="np-col np-c2">
               <p class="np-eyebrow">Agents for all sizes <i class="np-se"></i></p>
               <div class="np-list np-small">
-                <a href="/mid-sized.html" class="np-link has-ico"><span class="np-ibox"><img class="np-ico" src="/assets/nav/house.svg" width="14" height="14" alt="" /></span>SMB</a>
-                <a href="/enterprise.html" class="np-link has-ico"><span class="np-ibox"><img class="np-ico" src="/assets/nav/buildings.svg" width="14" height="14" alt="" /></span>Enterprise</a>
-                <a href="/private-equity.html" class="np-link has-ico"><span class="np-ibox"><img class="np-ico" src="/assets/nav/globe.svg" width="14" height="14" alt="" /></span>Private Equity</a>
+                <a href="/mid-sized" class="np-link has-ico"><span class="np-ibox"><svg class="np-ico" data-lt="home" data-lt-hover="hover-pinch" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><image href="/assets/nav/house.svg" width="14" height="14"/></svg></span>SMB</a>
+                <a href="/enterprise" class="np-link has-ico"><span class="np-ibox"><svg class="np-ico" data-lt="building" data-lt-hover="hover-pinch" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><image href="/assets/nav/buildings.svg" width="14" height="14"/></svg></span>Enterprise</a>
+                <a href="/private-equity" class="np-link has-ico"><span class="np-ibox"><svg class="np-ico" data-lt="globe" data-lt-hover="hover-pinch" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><image href="/assets/nav/globe.svg" width="14" height="14"/></svg></span>Private Equity</a>
               </div>
             </div>
-            <a href="/customer.html?slug=brody-pennell-platform-consolidation" class="np-col np-spot">
+            <a href="/customers/brody-pennell-platform-consolidation" class="np-col np-spot">
               <span class="np-spot-label">Spotlight <span class="np-sq" aria-hidden="true"><svg class="np-sq-ar" data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></span>
               <span class="np-spot-title">How Brody Pennell runs one playbook</span>
               <span class="np-spot-body">Four disconnected tools became one platform, with a 16.4x return on new customers.</span>
@@ -108,9 +112,9 @@
                 <p class="np-sol-h">Call Center</p>
                 <div class="np-sub">
                   <div class="np-list np-big">
-                    <a href="/inbound.html" class="np-link">AI CSR</a>
-                    <a href="/human-in-the-loop.html" class="np-link">Human in the Loop</a>
-                    <a href="/simple-scheduler.html" class="np-link">Simple Scheduler</a>
+                    <a href="/inbound" class="np-link">AI CSR</a>
+                    <a href="/human-in-the-loop" class="np-link">Human in the Loop</a>
+                    <a href="/simple-scheduler" class="np-link">Simple Scheduler</a>
                   </div>
                 </div>
               </div>
@@ -118,8 +122,8 @@
                 <p class="np-sol-h">Sales</p>
                 <div class="np-sub">
                   <div class="np-list np-big">
-                    <a href="/outbound.html" class="np-link">Outbound</a>
-                    <a href="/coach.html" class="np-link">Coach</a>
+                    <a href="/outbound" class="np-link">Outbound</a>
+                    <a href="/coach" class="np-link">Coach</a>
                   </div>
                 </div>
               </div>
@@ -127,17 +131,17 @@
                 <p class="np-sol-h">Marketing</p>
                 <div class="np-sub">
                   <div class="np-list np-big">
-                    <a href="/direct-mail.html" class="np-link">Direct Mail</a>
-                    <a href="/speed-to-lead.html" class="np-link">Speed to Lead</a>
-                    <a href="/google-lsa.html" class="np-link">Google LSA</a>
-                    <a href="/web-chat.html" class="np-link">Web Chat</a>
-                    <a href="/attract.html" class="np-link">Attract</a>
+                    <a href="/direct-mail" class="np-link">Direct Mail</a>
+                    <a href="/speed-to-lead" class="np-link">Speed to Lead</a>
+                    <a href="/google-lsa" class="np-link">Google LSA</a>
+                    <a href="/web-chat" class="np-link">Web Chat</a>
+                    <a href="/attract" class="np-link">Attract</a>
                   </div>
                 </div>
               </div>
             </div>
             <!--cl-spot: filled from data/changelog.json by build-pages.py (latest entry)-->
-            <a href="/changelog-post.html?slug=custom-capacity-booking-windows" class="np-col np-spot np-spot-sol">
+            <a href="/changelog/custom-capacity-booking-windows" class="np-col np-spot np-spot-sol">
               <span class="np-spot-label">Changelog <span class="np-sq" aria-hidden="true"><svg class="np-sq-ar" data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></span>
               <span class="np-spot-title">Capacity Management</span>
               <span class="np-spot-body">Now Custom Capacity can see your dispatch board, so Avoca only books the jobs your team can actually take.</span>
@@ -152,14 +156,14 @@
             <div class="np-col np-c1 np-cust">
               <p class="np-eyebrow">Featured <i class="np-se"></i></p>
               <div class="np-cards">
-                <a href="/customer.html?slug=brody-pennell-platform-consolidation" class="np-card"><span class="np-card-img"><img src="/assets/customers/brody-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Brody Pennell</b><small>HVAC</small></span><img class="np-card-logo" src="/assets/customers/brody-dark.svg" alt="" loading="lazy" /></span></a>
-                <a href="/customer.html?slug=genz-ryan-outbound" class="np-card"><span class="np-card-img"><img src="/assets/customers/genzryan-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Genz-Ryan</b><small>Plumbing</small></span><img class="np-card-logo" src="/assets/customers/genzryan-logo.svg" alt="" loading="lazy" /></span></a>
-                <a href="/customers.html" class="np-card"><span class="np-card-img"><img src="/assets/customers/hlbowman-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>HL Bowman</b><small>HVAC</small></span><img class="np-card-logo" src="/assets/customers/hlbowman-logo.svg" alt="" loading="lazy" /></span></a>
-                <a href="/customer.html?slug=sila-services" class="np-card"><span class="np-card-img"><img src="/assets/customers/sila-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Sila Services</b><small>Home Services</small></span><img class="np-card-logo" src="/assets/customers/sila-logo.webp" alt="" loading="lazy" /></span></a>
-                <a href="/customer.html?slug=lodi-garage-door-record-months" class="np-card"><span class="np-card-img"><img src="/assets/customers/lodi-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Lodi Garage Doors</b><small>Garage Door</small></span><img class="np-card-logo keep" src="/assets/customers/lodi-logo.webp" alt="" loading="lazy" /></span></a>
+                <a href="/customers/brody-pennell-platform-consolidation" class="np-card"><span class="np-card-img"><img src="/assets/customers/brody-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Brody Pennell</b><small>HVAC</small></span><img class="np-card-logo" src="/assets/customers/brody-dark.svg" alt="" loading="lazy" /></span></a>
+                <a href="/customers/genz-ryan-outbound" class="np-card"><span class="np-card-img"><img src="/assets/customers/genzryan-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Genz-Ryan</b><small>Plumbing</small></span><img class="np-card-logo" src="/assets/customers/genzryan-logo.svg" alt="" loading="lazy" /></span></a>
+                <a href="/customers" class="np-card"><span class="np-card-img"><img src="/assets/customers/hlbowman-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>HL Bowman</b><small>HVAC</small></span><img class="np-card-logo" src="/assets/customers/hlbowman-logo.svg" alt="" loading="lazy" /></span></a>
+                <a href="/customers/sila-services" class="np-card"><span class="np-card-img"><img src="/assets/customers/sila-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Sila Services</b><small>Home Services</small></span><img class="np-card-logo" src="/assets/customers/sila-logo.webp" alt="" loading="lazy" /></span></a>
+                <a href="/customers/lodi-garage-door-record-months" class="np-card"><span class="np-card-img"><img src="/assets/customers/lodi-portrait.webp" alt="" loading="lazy" /></span><span class="np-card-meta"><span><b>Lodi Garage Doors</b><small>Garage Door</small></span><img class="np-card-logo keep" src="/assets/customers/lodi-logo.webp" alt="" loading="lazy" /></span></a>
               </div>
             </div>
-            <div class="np-about np-cust-about"><p>1,000+ service businesses run their front office on Avoca.</p><a href="/customers.html" class="np-link np-all">All customers</a></div>
+            <div class="np-about np-cust-about"><p>1,000+ service businesses run their front office on Avoca.</p><a href="/customers" class="np-link np-all">All customers</a></div>
           </div>
 
           <!-- Explore -->
@@ -168,22 +172,22 @@
             <div class="np-sub">
               <p class="np-eyebrow">Discover <i class="np-se"></i></p>
               <div class="np-list np-big">
-                <a href="/careers.html" class="np-link">Careers</a>
-                <a href="/blog.html" class="np-link">Blog</a>
-                <a href="/podcast.html" class="np-link">Podcast</a>
+                <a href="/careers" class="np-link">Careers</a>
+                <a href="/blog" class="np-link">Blog</a>
+                <a href="/media" class="np-link">Podcast</a>
               </div>
             </div>
             <div class="np-sub">
               <p class="np-eyebrow">Connect <i class="np-se"></i></p>
               <div class="np-list np-small">
-                <a href="/partners.html" class="np-link">Become a Partner</a>
-                <a href="/talk.html" class="np-link">Talk to the AI</a>
-                <a href="/refer.html" class="np-link">Referral Program</a>
-                <a href="/press-kit.html" class="np-link">Press Kit</a>
+                <a href="/partnership-program" class="np-link">Become a Partner</a>
+                <a href="/try-avoca" class="np-link">Talk to the AI</a>
+                <a href="/refer" class="np-link">Referral Program</a>
+                <a href="/press-kit" class="np-link">Press Kit</a>
               </div>
             </div>
             </div>
-            <a href="/blog-post.html?slug=avoca-raises-125m-series-b-1b-valuation" class="np-col np-spot">
+            <a href="/blog/avoca-raises-125m-series-b-1b-valuation" class="np-col np-spot">
               <span class="np-spot-label">Spotlight <span class="np-sq" aria-hidden="true"><svg class="np-sq-ar" data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></span>
               <span class="np-spot-title">Avoca Raised $125M to supercharge growth</span>
               <span class="np-spot-body">Our Series B, as Avoca heads for $1B in booked jobs this year.</span>
@@ -201,11 +205,11 @@
         <button type="button" class="m-item" data-panel="serve"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Who We Serve</span><i class="m-chev" aria-hidden="true">›</i></button>
         <button type="button" class="m-item" data-panel="solutions"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Solutions</span><i class="m-chev" aria-hidden="true">›</i></button>
         <button type="button" class="m-item" data-panel="explore"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Explore</span><i class="m-chev" aria-hidden="true">›</i></button>
-        <a href="/customers.html" class="m-item m-plain"><span class="m-label">Customers</span></a>
+        <a href="/customers" class="m-item m-plain"><span class="m-label">Customers</span></a>
       </nav>
       <div class="m-sub" aria-live="polite"></div>
     </div>
-    <div class="m-actions"><a href="https://app.avoca.ai" class="m-signin">Log in</a><a href="/talk.html" class="m-login">Talk to our AI</a><a href="/demo.html" class="m-demo">Book a Demo</a></div>
+    <div class="m-actions"><a href="https://app.avoca.ai" class="m-signin">Log in</a><a href="/try-avoca" class="m-login">Talk to our AI</a><a href="/demo" class="m-demo">Book a Demo</a></div>
   </div>
 
   <main class="cms-story legal-doc">
@@ -213,7 +217,7 @@
       <div class="cms-wrap cs-layout">
         <aside class="cs-side">
           <div class="bp-top"><div class="bp-facts">
-            <a class="cs-back" href="/site-index.html"><svg data-lt="arrow-right" data-lt-rot="-135" viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>All pages</a>
+            <a class="cs-back" href="/" onclick="if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) { history.back(); return false; }"><svg data-lt="arrow-right" data-lt-rot="-135" viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Back</a>
             <div class="cs-group"><p class="cs-eb">Type</p><ul><li><span class="ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h6l6 6-6 6-6-6zM5 5h.01" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>Terms</li></ul></div>
           </div></div>
           <div class="cs-stick"><nav class="cs-toc" aria-label="On this page"><a href="#no-purchase">No Purchase Necessary</a><a href="#sponsor">Sponsor</a><a href="#requirements">Requirements</a><a href="#promotion-period">Promotion Period</a><a href="#eligibility">Eligibility</a><a href="#prize">Prize</a><a href="#determining-winner">Determining Winner</a><a href="#conditions">Conditions of Participation</a><a href="#disqualification">Disqualification and Termination</a><a href="#disclaimer">Disclaimer, Release and Limit of Liability</a><a href="#privacy">Privacy and Use of Promotion Information</a><a href="#governing-law">Governing Law and Disputes</a><a href="#winner-list">Winner List</a></nav></div>
@@ -388,7 +392,7 @@ YORK, NY 11201. Vermont residents may omit postage.</li></ol></article>
     <div class="ft-in">
       <div class="ft-top">
         <div class="ft-brand"><img loading="lazy" decoding="async" src="/assets/logo-icon.svg" width="30" height="30" alt=""><img loading="lazy" decoding="async" src="/assets/logo-wordmark.svg" width="81" height="16" alt="Avoca"><p>The AI workforce for service businesses</p></div>
-        <div class="ft-col"><h4>Products</h4><a href="/inbound.html">Inbound</a><a href="/outbound.html">Outbound</a><a href="/speed-to-lead.html">Speed to Lead</a><a href="/google-lsa.html">Google LSA</a><a href="/simple-scheduler.html">Simple Scheduler</a><a href="/coach.html">Analytics &amp; Coach</a><a href="/web-chat.html">Web Chat</a></div><div class="ft-col"><h4>Resources</h4><a href="/blog.html">Blog</a><a href="/podcast.html">Podcast</a><a href="/customers.html">Customers</a><a href="https://www.avoca.ai/industries-we-serve">Industries</a><a href="/refer.html">Referral Program</a></div><div class="ft-col"><h4>Company</h4><a href="/careers.html">Careers</a><a href="https://www.avoca.ai/partnership-program">Partnerships</a><a href="/careers.html#open-roles">Open Roles</a><a href="/press-kit.html">Press Kit</a><a href="/demo.html">Book a Demo</a><a href="/talk.html">Talk to our AI</a></div><div class="ft-col"><h4>Legal</h4><a href="/legal/terms-and-conditions.html">Terms &amp; Conditions</a><a href="/legal/privacy-policy.html">Privacy Policy</a><a href="https://www.avoca.ai/legal/avo-messaging">Avo Messaging Terms and Enrollment</a><a href="https://trust.avoca.ai/">Trust &amp; Safety</a></div>
+        <div class="ft-col"><h4>Products</h4><a href="/inbound">Inbound</a><a href="/outbound">Outbound</a><a href="/speed-to-lead">Speed to Lead</a><a href="/google-lsa">Google LSA</a><a href="/simple-scheduler">Simple Scheduler</a><a href="/coach">Analytics &amp; Coach</a><a href="/web-chat">Web Chat</a></div><div class="ft-col"><h4>Resources</h4><a href="/blog">Blog</a><a href="/media">Podcast</a><a href="/customers">Customers</a><a href="https://www.avoca.ai/industries-we-serve">Industries</a><a href="/refer">Referral Program</a></div><div class="ft-col"><h4>Company</h4><a href="/careers">Careers</a><a href="https://www.avoca.ai/partnership-program">Partnerships</a><a href="/careers#open-roles">Open Roles</a><a href="/press-kit">Press Kit</a><a href="/demo">Book a Demo</a><a href="/try-avoca">Talk to our AI</a></div><div class="ft-col"><h4>Legal</h4><a href="/legal/terms-and-conditions.html">Terms &amp; Conditions</a><a href="/legal/privacy-policy.html">Privacy Policy</a><a href="https://www.avoca.ai/legal/avo-messaging">Avo Messaging Terms and Enrollment</a><a href="https://trust.avoca.ai/">Trust &amp; Safety</a></div>
       </div>
       <div class="bm" aria-hidden="true">
     <svg class="bm-svg" viewBox="-0.6 -0.6 82.4 17.24" preserveAspectRatio="xMidYMid meet">
@@ -409,7 +413,7 @@ YORK, NY 11201. Vermont residents may omit postage.</li></ol></article>
       </div>
     </div>
   </footer>
-  <script src="/btn.js?v=16"></script>
+  <script src="/btn.js?v=20"></script>
   <script src="/nav.js?v=1794969011"></script>
   <script src="/mobile.js?v=36"></script>
   <script src="/stripes.js"></script>

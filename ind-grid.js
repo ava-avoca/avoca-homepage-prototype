@@ -38,7 +38,7 @@
       html: () => `<div class="g5">
         <div class="g5-txt"><small class="ig-count"><b>01</b> / ${N}</small><h3 class="g5-name">HVAC</h3>
           <p class="g5-p">Avoca answers, books and follows up for <span class="g5-lc">HVAC</span> teams, from the first call to the booked job.</p>
-          <a class="g5-a" href="customers.html">See customers ${ARW(1)}</a>${arrows}</div>
+          <a class="g5-a" href="industry-hvac.html">See HVAC ${ARW(1)}</a>${arrows}</div>
         <div class="g5-main"><div class="ig-stage"></div></div>
         <div class="g5-next"><small>Next</small><div class="ig-stage"></div><b class="g5-nn">Plumbing</b></div>
         <div class="g5-prog"><i></i></div></div>`,
@@ -46,7 +46,7 @@
       show(root, k) {
         this.s(k); this.t((k + 1) % N);
         root.querySelector(".ig-count b").textContent = nn(k); root.querySelector(".g5-name").textContent = IND[k][0];
-        root.querySelector(".g5-lc").textContent = IND[k][0]; root.querySelector(".g5-nn").textContent = IND[(k + 1) % N][0];
+        root.querySelector(".g5-lc").textContent = IND[k][0]; { const a = root.querySelector(".g5-a"), has = ["pools", "lawn", "cleaning"].indexOf(IND[k][1]) < 0; a.href = has ? `industry-${IND[k][1]}.html` : "customers.html"; a.firstChild.textContent = has ? `See ${IND[k][0]} ` : "See customers "; } // (Dec 14) the industry page root.querySelector(".g5-nn").textContent = IND[(k + 1) % N][0];
         const p = root.querySelector(".g5-prog i"); p.style.animation = "none"; p.offsetWidth; p.style.animation = "";
       },
     },

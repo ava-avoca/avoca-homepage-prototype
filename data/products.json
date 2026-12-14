@@ -190,7 +190,7 @@
         },
         "cta2": {
           "label": "Why We Built It",
-          "href": "blog-post.html?slug=why-avoca-has-a-human-in-the-loop-program"
+          "href": "/blog/why-avoca-has-a-human-in-the-loop-program"
         }
       },
       "film": {
@@ -296,7 +296,7 @@
         },
         "cta2": {
           "label": "Sila Services Case Study",
-          "href": "customer.html?slug=sila-services"
+          "href": "/customers/sila-services"
         }
       },
       "film": {
@@ -415,7 +415,7 @@
         },
         "cta2": {
           "label": "Brody Pennell Case Study",
-          "href": "customer.html?slug=brody-pennell-platform-consolidation"
+          "href": "/customers/brody-pennell-platform-consolidation"
         }
       },
       "film": {
@@ -509,7 +509,7 @@
         },
         "cta2": {
           "label": "GBI Pools Case Study",
-          "href": "customer.html?slug=gbi-pools-outbound"
+          "href": "/customers/gbi-pools-outbound"
         }
       },
       "film": {
@@ -606,7 +606,7 @@
         },
         "cta2": {
           "label": "GBI Pools Case Study",
-          "href": "customer.html?slug=gbi-pools-outbound"
+          "href": "/customers/gbi-pools-outbound"
         }
       },
       "film": {
@@ -708,7 +708,7 @@
         },
         "cta2": {
           "label": "Brody Pennell Case Study",
-          "href": "customer.html?slug=brody-pennell-direct-mail"
+          "href": "/customers/brody-pennell-direct-mail"
         }
       },
       "film": {
@@ -720,7 +720,7 @@
           "text": "Having the ability to create our own mailers in-house has been a huge advantage for us.",
           "by": "David Salgado, Brody Pennell",
           "link": "Read the case study",
-          "href": "customer.html?slug=brody-pennell-direct-mail"
+          "href": "/customers/brody-pennell-direct-mail"
         }
       },
       "why": {
@@ -828,7 +828,7 @@
         },
         "cta2": {
           "label": "GBI Pools Case Study",
-          "href": "customer.html?slug=gbi-pools-outbound"
+          "href": "/customers/gbi-pools-outbound"
         }
       },
       "film": {
@@ -905,7 +905,7 @@
         },
         "cta2": {
           "label": "Brody Pennell Case Study",
-          "href": "customer.html?slug=brody-pennell-direct-mail"
+          "href": "/customers/brody-pennell-direct-mail"
         }
       },
       "film": {

@@ -20,7 +20,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
   const img = (u, w) => (u ? `${u}${u.includes("?") ? "&" : "?"}w=${w}&auto=format` : "");
   const date = (d) => (d ? new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "");
-  const url = (p) => `blog-post.html?slug=${encodeURIComponent(p.slug)}`;
+  const url = (p) => `/blog/${encodeURIComponent(p.slug)}`;
   const ico = (d) => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
   // the five filter topics (extract-blog.py groups the CMS categories into these)
   const TOPICS = [
@@ -54,7 +54,7 @@
             ${feat.excerpt ? `<span class="bl-lead-ex">${esc(feat.excerpt)}</span>` : ""}
           </span>
         </a>
-        ${LEAD_VIDEO[feat.slug] ? `<button class="bl-vid-btn" type="button" aria-label="Pause video" data-state="playing"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>` : ""}
+        ${LEAD_VIDEO[feat.slug] ? `<button class="bl-vid-btn" type="button" aria-label="Pause video" data-state="playing"><svg class="vid-pp" data-lt="play-pause" data-lt-toggle="morph-pause" data-lt-watch="data-state=playing" viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>` : ""}
         <div class="bl-side">
           ${side.map((p) => `<a class="bl-side-item" href="${url(p)}">
             <span class="bl-side-img"><img loading="lazy" src="${img(p.thumb, 640)}" alt=""></span>
@@ -150,7 +150,7 @@
   // ================= post =================
   const post = document.getElementById("blogPost");
   if (!post) return;
-  const slug = new URLSearchParams(location.search).get("slug");
+  const slug = (new URLSearchParams(location.search).get("slug") || (location.pathname.match(/^\/blog\/([^/]+)\/?$/) || [])[1]);  // /blog/<slug> via rewrite, or ?slug=
   const p = ALL.find((x) => x.slug === slug) || ALL[0];
   document.title = `${p.title} | Avoca`;
   const md = document.querySelector('meta[name="description"]'); if (md && p.excerpt) md.setAttribute("content", p.excerpt);
@@ -191,17 +191,19 @@
   }
 
   // authors: the card from the Figma; "More from" filters the index to that writer
-  const LI = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M13.6 1H2.4A1.4 1.4 0 0 0 1 2.4v11.2A1.4 1.4 0 0 0 2.4 15h11.2a1.4 1.4 0 0 0 1.4-1.4V2.4A1.4 1.4 0 0 0 13.6 1zM5.2 12.9H3.1V6.2h2.1v6.7zM4.1 5.3a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zm8.8 7.6h-2.1V9.6c0-.8 0-1.8-1.1-1.8s-1.3.9-1.3 1.8v3.3H6.3V6.2h2v.9a2.2 2.2 0 0 1 2-1.1c2.1 0 2.5 1.4 2.5 3.2v3.7z"/></svg>';
   const au = document.getElementById("bpAuthors");
   if (p.authors.length) {
     au.innerHTML = `<p class="bp-eb">Written by</p>` + p.authors.map((a) => `<div class="bp-author">
         ${a.headshot ? `<img src="${img(a.headshot, 160)}" alt="">` : `<span class="bp-ph" aria-hidden="true">${esc(a.name[0])}</span>`}
-        <div class="bp-au-txt"><b>${esc(a.name)}</b><span>${esc(a.role)}</span>${a.linkedin ? `<a class="bp-li" href="${esc(a.linkedin)}" target="_blank" rel="noopener" aria-label="${esc(a.name)} on LinkedIn">${LI}</a>` : ""}</div>
-        ${a.slug ? `<a class="btn" data-variant="shift" data-tone="blue" data-size="sm" href="blog.html?author=${encodeURIComponent(a.slug)}">More from ${esc(a.name.split(" ")[0])}</a>` : ""}
+        <div class="bp-au-txt"><b>${esc(a.name)}</b><span>${esc(a.role)}</span></div>
+        ${a.linkedin ? `<a class="btn" data-variant="block" data-blk="in" data-blk-lock data-tone="cream" href="${esc(a.linkedin)}" target="_blank" rel="noopener">Connect with ${esc(a.name.split(" ")[0])}</a>` : ""}
       </div>`).join("");
     // (Dec 11) the author cards sit at the top of the post, above the fold, under the title and dek
     const acts = document.querySelector(".bp-actions");
     if (acts) { au.classList.add("bp-authors-top"); acts.before(au); }
+    // (Dec 14) with no dek, the intro paragraphs are the description: the authors go under them, above the first divider
+    const introRule = art.querySelector(":scope > .bp-intro-rule");
+    if (!document.getElementById("bpDek") && introRule) introRule.before(au);
   } else au.remove();
 
   // side rail: contents ruler + subscribe
@@ -216,8 +218,8 @@
       <form class="cs-form bp-sub" novalidate>
         <label class="cta-f cs-email"><input type="email" placeholder="Work Email" aria-label="Work email" autocomplete="email"></label>
         <p class="cs-err" hidden>Add in your work email.</p>
-        <button type="submit" class="btn" data-variant="shift" data-tone="navy">Subscribe</button>
-        <p class="cs-done" hidden>You're subscribed. New posts land in your inbox.</p>
+        <button type="submit" class="btn" data-variant="block" data-blk="in" data-blk-lock data-cta data-tone="navy">Subscribe</button>
+        <div class="cs-done bp-sub-done" hidden role="status"><span class="bp-sub-ic" aria-hidden="true"></span><p>You're subscribed. New posts land in your inbox.</p></div>
       </form>
     </div>`;
   const sub = post.querySelector(".bp-sub");
@@ -226,6 +228,13 @@
     const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sub.querySelector("input").value.trim());
     sub.querySelector(".cs-err").hidden = ok; if (!ok) return;
     sub.querySelectorAll(".cs-email, button").forEach((x) => (x.hidden = true)); sub.querySelector(".cs-done").hidden = false;
+    // (Dec 14) success: the Lordicon check-circle draws in (in-reveal) above the message
+    const ic = sub.querySelector(".bp-sub-ic");
+    if (window.lottie && ic) fetch("/assets/lottie/badge-check.json").then((r) => r.json()).then((d) => {
+      const a = lottie.loadAnimation({ container: ic, renderer: "svg", loop: false, autoplay: false, animationData: d });
+      const m = (d.markers || []).find((k) => k.cm === "in-reveal") || { tm: 0, dr: 60 };
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) a.goToAndStop(m.tm + m.dr - 1, true); else a.playSegments([m.tm, m.tm + m.dr], true);
+    }).catch(() => {});
   });
 
   // ---- same sticky-rail behaviour as the customer story (customers.js): the rail starts level with the article,

@@ -1,14 +1,14 @@
 [
-  {"slug": "hvac", "nav": "HVAC", "word": "HVAC Pros"},
-  {"slug": "junk-removal", "nav": "Junk Removal", "word": "Junk Haulers"},
-  {"slug": "plumbing", "nav": "Plumbing", "word": "Plumbers"},
-  {"slug": "movers", "nav": "Movers", "word": "Movers"},
-  {"slug": "home-services", "nav": "Home Services", "word": "Home Pros"},
-  {"slug": "garage-door", "nav": "Garage Door", "word": "Garage Door Pros"},
-  {"slug": "electrical", "nav": "Electrical", "word": "Electricians"},
-  {"slug": "auto", "nav": "Auto", "word": "Auto Shops"},
-  {"slug": "restoration", "nav": "Restoration", "word": "Restorers"},
-  {"slug": "energy", "nav": "Energy &amp; Fuel", "word": "Fuel Dealers"},
-  {"slug": "pest-control", "nav": "Pest Control", "word": "Pest Pros"},
-  {"slug": "roofing", "nav": "Roofing", "word": "Roofers"}
+  {"slug": "hvac", "nav": "HVAC", "word": "HVAC Pros", "hero_mux": "1AAVwQcRY3tXPIJahZRIE6F01ly2t957GVUHnQBN4zlM"},
+  {"slug": "junk-removal", "nav": "Junk Removal", "word": "Junk Haulers", "hero_mux": "J02l2GVggu3k01uNGVhN9v00zXhmUyRC37eqDkgdRrraAs"},
+  {"slug": "plumbing", "nav": "Plumbing", "word": "Plumbers", "hero_mux": "01201z300u4xHhsHlgjHsJ01E0101cwjJY024kyY6CdjOW123Y"},
+  {"slug": "movers", "nav": "Movers", "word": "Movers", "hero_mux": "V9OEEJi8SWRlZI6wQ76FEHvdTPUjBqjbKMF2l116sDQ"},
+  {"slug": "home-services", "nav": "Home Services", "word": "Home Pros", "hero_mux": "W7enlbJMfI8x3uYg8SdPxiCy02qtrjCh2nTQxlLm4EAY"},
+  {"slug": "garage-door", "nav": "Garage Door", "word": "Garage Door Pros", "hero_mux": "wnU01KQugzLxJ6nl7O8WKq5y2OZa13mNpRcFfuMhgLtY"},
+  {"slug": "electrical", "nav": "Electrical", "word": "Electricians", "hero_mux": "ooRPs9JsGvoIdj5hzixiIUFLQoVc02WqCu4a7ma9i2Lg"},
+  {"slug": "auto", "nav": "Auto", "word": "Auto Shops", "hero_mux": "iXPhb56pc3gyFd36aVagJZcPxYme02pKysJLwICdTZsI"},
+  {"slug": "restoration", "nav": "Restoration", "word": "Restorers", "hero_mux": "xnF8bP6UQ3sOdr32FG1N5EBUiEDd01VpEtQybvS4lBks"},
+  {"slug": "energy", "nav": "Energy &amp; Fuel", "word": "Fuel Dealers", "hero_mux": "5eGXD7c6lce003CGDA24dtrBfIBkwago5iJXJzdvp7500"},
+  {"slug": "pest-control", "nav": "Pest Control", "word": "Pest Pros", "hero_mux": "Qkr01KXEdrH02zohQ3TQj619DR6tDaa99kad00fqplh7Y00"},
+  {"slug": "roofing", "nav": "Roofing", "word": "Roofers", "hero_mux": "MW00s38iZtQtA2ccPwRQhEX8k6bOqg5LdtvfQCsm02DJk"}
 ]

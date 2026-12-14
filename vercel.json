@@ -1,5 +1,2291 @@
 {
   "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://www.avoca.ai/:path*",
+      "permanent": false,
+      "has": [
+        {
+          "type": "host",
+          "value": "avoca.ai"
+        }
+      ]
+    },
+    {
+      "source": "/simple-scheduler/:segment(construction|electrical|garage-door|handyman|home-cleaners|home-security|hvac|interior-designers|junk-removal|landscapers|lawn-care|movers|painters|pest-control|pet-sitting|plumbing|pool-maintenance|pressure-washers|restoration-services|roofing|window-cleaners)/:rest+",
+      "destination": "https://app.avoca.ai/simple-scheduler/:segment/:rest+",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/:segment((?!(?:construction|electrical|garage-door|handyman|home-cleaners|home-security|hvac|interior-designers|junk-removal|landscapers|lawn-care|movers|painters|pest-control|pet-sitting|plumbing|pool-maintenance|pressure-washers|restoration-services|roofing|window-cleaners)$).+)",
+      "destination": "https://app.avoca.ai/simple-scheduler/:segment",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/:segment((?!(?:construction|electrical|garage-door|handyman|home-cleaners|home-security|hvac|interior-designers|junk-removal|landscapers|lawn-care|movers|painters|pest-control|pet-sitting|plumbing|pool-maintenance|pressure-washers|restoration-services|roofing|window-cleaners)$).+)/:rest*",
+      "destination": "https://app.avoca.ai/simple-scheduler/:segment/:rest*",
+      "permanent": false
+    },
+    {
+      "source": "/api",
+      "destination": "https://app.avoca.ai/api",
+      "permanent": false
+    },
+    {
+      "source": "/api/:path((?!(?:revalidate|customers|demo-call|twilio|try-avoca-lead|hubspot-fallback-lead|hubspot-try-ai-sync|internal|pe-lead|vault-login)(?:/|$)).*)",
+      "destination": "https://app.avoca.ai/api/:path",
+      "permanent": false
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "https://app.avoca.ai/admin/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/audio/:path*",
+      "destination": "https://app.avoca.ai/audio/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/auth/:path*",
+      "destination": "https://app.avoca.ai/auth/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/call/:path*",
+      "destination": "https://app.avoca.ai/call/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/emergency/:path*",
+      "destination": "https://app.avoca.ai/emergency/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/images/:path*",
+      "destination": "https://app.avoca.ai/images/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/invite/:path*",
+      "destination": "https://app.avoca.ai/invite/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/team/:path*",
+      "destination": "https://app.avoca.ai/team/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/enterprise/:path+",
+      "destination": "https://app.avoca.ai/enterprise/:path+",
+      "permanent": false
+    },
+    {
+      "source": "/events/supermeeting-golf",
+      "destination": "https://luma.com/7gqvj60s",
+      "permanent": false
+    },
+    {
+      "source": "/events/leafguard-managers-meeting",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/events/home-service-sales-summit",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/events/nuve-networks-tour",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/events/service-world-expo",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/events/blue-collar-success-group",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/events/roofing-process",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/go/hvac",
+      "destination": "/go/ai-answering-service-hvac",
+      "permanent": false
+    },
+    {
+      "source": "/go/plumbing",
+      "destination": "/go/ai-answering-service-plumbing",
+      "permanent": false
+    },
+    {
+      "source": "/go/home-services",
+      "destination": "/go/ai-answering-service",
+      "permanent": false
+    },
+    {
+      "source": "/thumbtack",
+      "destination": "https://thumbtack.avoca.ai/",
+      "permanent": false
+    },
+    {
+      "source": "/creatives",
+      "destination": "https://www.notion.so/Creative-Bible-366f2b56d4d580c3a11de327aee9bbb1?source=copy_link",
+      "permanent": false
+    },
+    {
+      "source": "/partner-application",
+      "destination": "/partnership-program",
+      "permanent": false
+    },
+    {
+      "source": "/referral-demo",
+      "destination": "/refer-a-friend",
+      "permanent": false
+    },
+    {
+      "source": "/url-generator",
+      "destination": "/internal/url-generator",
+      "permanent": false
+    },
+    {
+      "source": "/untitled",
+      "destination": "/refer",
+      "permanent": false
+    },
+    {
+      "source": "/become-a-partner",
+      "destination": "/refer",
+      "permanent": true
+    },
+    {
+      "source": "/recources/:path*",
+      "destination": "/resources/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/signin",
+      "destination": "https://dashboard.avoca.ai/",
+      "permanent": false
+    },
+    {
+      "source": "/chat-widget.js",
+      "destination": "https://app.avoca.ai/chat-widget.js",
+      "permanent": false
+    },
+    {
+      "source": "/chat-widget-v2.js",
+      "destination": "https://app.avoca.ai/chat-widget-v2.js",
+      "permanent": false
+    },
+    {
+      "source": "/chat",
+      "destination": "https://app.avoca.ai/chat",
+      "permanent": false
+    },
+    {
+      "source": "/redirect",
+      "destination": "/internal/redirect",
+      "permanent": false
+    },
+    {
+      "source": "/avoca-plus",
+      "destination": "/onyx",
+      "permanent": false
+    },
+    {
+      "source": "/terms-of-service",
+      "destination": "/legal/terms-and-conditions",
+      "permanent": false
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/legal/privacy-policy",
+      "permanent": false
+    },
+    {
+      "source": "/integrations/service-titan",
+      "destination": "/integrations/servicetitan",
+      "permanent": true
+    },
+    {
+      "source": "/r/hvac-2026-report",
+      "destination": "https://drive.usercontent.google.com/uc?id=1b_7WRZWPqTyNtSHg2cwAU9JCJjQ7iWs2&export=download",
+      "permanent": false
+    },
+    {
+      "source": "/r/swe-ad",
+      "destination": "/events?utm_source=Service+World+Expo",
+      "permanent": false
+    },
+    {
+      "source": "/demo-testing",
+      "destination": "/demo",
+      "permanent": true
+    },
+    {
+      "source": "/r/video-card",
+      "destination": "/demo",
+      "permanent": false
+    },
+    {
+      "source": "/r/hero-video",
+      "destination": "/demo?utm_source=Demo+Video&utm_medium=video-campaign",
+      "permanent": false
+    },
+    {
+      "source": "/r/daveyoho",
+      "destination": "/demo?utm_source=Dave+Yoho&utm_medium=newsletter",
+      "permanent": false
+    },
+    {
+      "source": "/r/tothepoint",
+      "destination": "/demo?utm_source=To+The+Point",
+      "permanent": false
+    },
+    {
+      "source": "/r/conf-slide",
+      "destination": "/demo?utm_source=WIHVAC&utm_medium=slides",
+      "permanent": false
+    },
+    {
+      "source": "/r/creative-newsletter-ad",
+      "destination": "/demo?utm_source=WIHVAC&utm_medium=newsletter_ad",
+      "permanent": false
+    },
+    {
+      "source": "/r/service-world-expo-ad",
+      "destination": "/demo?utm_source=Service+World+Expo&utm_medium=guide-ad",
+      "permanent": false
+    },
+    {
+      "source": "/r/demo-call",
+      "destination": "/demo?utm_source=Nexstar&utm_medium=booth",
+      "permanent": false
+    },
+    {
+      "source": "/r/dave-yoho",
+      "destination": "/demo?utm_source=Dave+Yoho&utm_medium=magazine_ad",
+      "permanent": false
+    },
+    {
+      "source": "/r/demo",
+      "destination": "/demo",
+      "permanent": false
+    },
+    {
+      "source": "/r/test-page",
+      "destination": "/demo",
+      "permanent": false
+    },
+    {
+      "source": "/r/bharat",
+      "destination": "https://avoca.ai/clover",
+      "permanent": false
+    },
+    {
+      "source": "/r/swe-vw",
+      "destination": "/clover",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/careers",
+      "permanent": true
+    },
+    {
+      "source": "/affiliate",
+      "destination": "/refer",
+      "permanent": false
+    },
+    {
+      "source": "/Yano",
+      "destination": "/partners/Yano",
+      "permanent": false
+    },
+    {
+      "source": "/aiforthetrades",
+      "destination": "/partners/aiforthetrades",
+      "permanent": false
+    },
+    {
+      "source": "/angi",
+      "destination": "/partners/angi",
+      "permanent": false
+    },
+    {
+      "source": "/avoca",
+      "destination": "/partners/avoca",
+      "permanent": false
+    },
+    {
+      "source": "/bcsg",
+      "destination": "/partners/bcsg",
+      "permanent": false
+    },
+    {
+      "source": "/bdr",
+      "destination": "/partners/bdr",
+      "permanent": false
+    },
+    {
+      "source": "/blue-collar",
+      "destination": "/partners/blue-collar",
+      "permanent": false
+    },
+    {
+      "source": "/certainpath",
+      "destination": "/partners/certainpath",
+      "permanent": false
+    },
+    {
+      "source": "/clover",
+      "destination": "/partners/clover",
+      "permanent": false
+    },
+    {
+      "source": "/contractor-staffing",
+      "destination": "/partners/contractor-staffing",
+      "permanent": false
+    },
+    {
+      "source": "/cstg",
+      "destination": "/partners/cstg",
+      "permanent": false
+    },
+    {
+      "source": "/dave-yoho",
+      "destination": "/partners/dave-yoho",
+      "permanent": false
+    },
+    {
+      "source": "/david-boyd",
+      "destination": "/partners/david-boyd",
+      "permanent": false
+    },
+    {
+      "source": "/egia",
+      "destination": "/partners/egia",
+      "permanent": false
+    },
+    {
+      "source": "/elite-call",
+      "destination": "/partners/elite-call",
+      "permanent": false
+    },
+    {
+      "source": "/generac",
+      "destination": "/partners/generac",
+      "permanent": false
+    },
+    {
+      "source": "/grosso",
+      "destination": "/partners/grosso",
+      "permanent": false
+    },
+    {
+      "source": "/home-service-freedom",
+      "destination": "/partners/home-service-freedom",
+      "permanent": false
+    },
+    {
+      "source": "/however-we-got-here",
+      "destination": "/partners/however-we-got-here",
+      "permanent": false
+    },
+    {
+      "source": "/hypepharm",
+      "destination": "/partners/hypepharm",
+      "permanent": false
+    },
+    {
+      "source": "/ihaci",
+      "destination": "/partners/ihaci",
+      "permanent": false
+    },
+    {
+      "source": "/lennox",
+      "destination": "/partners/lennox",
+      "permanent": false
+    },
+    {
+      "source": "/nexstar",
+      "destination": "/partners/nexstar",
+      "permanent": false
+    },
+    {
+      "source": "/nexstar-australia",
+      "destination": "/partners/nexstar-australia",
+      "permanent": false
+    },
+    {
+      "source": "/nextstar",
+      "destination": "/partners/nextstar",
+      "permanent": false
+    },
+    {
+      "source": "/oao",
+      "destination": "/partners/oao",
+      "permanent": false
+    },
+    {
+      "source": "/pcg",
+      "destination": "/partners/pcg",
+      "permanent": false
+    },
+    {
+      "source": "/peterman-brothers",
+      "destination": "/partners/peterman-brothers",
+      "permanent": false
+    },
+    {
+      "source": "/ppa",
+      "destination": "/partners/ppa",
+      "permanent": false
+    },
+    {
+      "source": "/rilla",
+      "destination": "/partners/rilla",
+      "permanent": false
+    },
+    {
+      "source": "/roman",
+      "destination": "/partners/roman",
+      "permanent": false
+    },
+    {
+      "source": "/ryno",
+      "destination": "/partners/ryno",
+      "permanent": false
+    },
+    {
+      "source": "/sbe",
+      "destination": "/partners/sbe",
+      "permanent": false
+    },
+    {
+      "source": "/searchlight",
+      "destination": "/partners/searchlight",
+      "permanent": false
+    },
+    {
+      "source": "/service-business-mastery",
+      "destination": "/partners/service-business-mastery",
+      "permanent": false
+    },
+    {
+      "source": "/service-nation",
+      "destination": "/partners/service-nation",
+      "permanent": false
+    },
+    {
+      "source": "/service-scalers",
+      "destination": "/partners/service-scalers",
+      "permanent": false
+    },
+    {
+      "source": "/service-titan",
+      "destination": "/partners/service-titan",
+      "permanent": false
+    },
+    {
+      "source": "/service-world-expo",
+      "destination": "/partners/service-world-expo",
+      "permanent": false
+    },
+    {
+      "source": "/smartac",
+      "destination": "/partners/smartac",
+      "permanent": false
+    },
+    {
+      "source": "/standard-plumbing",
+      "destination": "/partners/standard-plumbing",
+      "permanent": false
+    },
+    {
+      "source": "/titanpro",
+      "destination": "/partners/titanpro",
+      "permanent": false
+    },
+    {
+      "source": "/tnfr",
+      "destination": "/partners/tnfr",
+      "permanent": false
+    },
+    {
+      "source": "/wihvac",
+      "destination": "/partners/wihvac",
+      "permanent": false
+    },
+    {
+      "source": "/partners/Yano",
+      "destination": "/partnership-program",
+      "permanent": false
+    },
+    {
+      "source": "/partners/avoca",
+      "destination": "/partnership-program",
+      "permanent": false
+    },
+    {
+      "source": "/partners/david-boyd",
+      "destination": "/partnership-program",
+      "permanent": false
+    },
+    {
+      "source": "/partners/however-we-got-here",
+      "destination": "/partnership-program",
+      "permanent": false
+    },
+    {
+      "source": "/partners/nextstar",
+      "destination": "/partnership-program",
+      "permanent": false
+    },
+    {
+      "source": "/partners/standard-plumbing",
+      "destination": "/partnership-program",
+      "permanent": false
+    },
+    {
+      "source": "/blog/why-home-service-providers-need-inbound",
+      "destination": "/blog",
+      "permanent": false
+    },
+    {
+      "source": "/blog/why-ai-is-finally-winning-in-home-services",
+      "destination": "/blog",
+      "permanent": false
+    },
+    {
+      "source": "/blog/why-ai-is-reshaping-the-home-services-call-center",
+      "destination": "/blog",
+      "permanent": false
+    },
+    {
+      "source": "/blog/the-new-standard-for-csrs-how-ai-is-reshaping-call-centers-in-hvac",
+      "destination": "/blog",
+      "permanent": false
+    },
+    {
+      "source": "/blog/avocas-ai-answers-the-phones-100-of-the-time-tyson-chen-avoca-rilla-labs-episode-15",
+      "destination": "/blog",
+      "permanent": false
+    },
+    {
+      "source": "/blog/capture-every-home-service-lead-with-avoca-s-24-7-ai-driven-inbound-response",
+      "destination": "/blog",
+      "permanent": false
+    },
+    {
+      "source": "/industries/construction",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/industries/dealership-service",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/industries/elite-call",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/industries/handyman",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/industries/home-cleaners",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/industries/home-improvement",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/industries/home-security",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/industries/interior-designers",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/industries/landscapers",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/industries/lawn-care",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/industries/painters",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/industries/pet-sitting",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/industries/pool-maintenance",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/industries/pools",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/industries/pressure-washers",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/industries/window-cleaners",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/industries/window-washers",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/industries",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/industries-we-serve",
+      "destination": "/industries/home-services",
+      "permanent": false
+    },
+    {
+      "source": "/speed-to-lead/construction",
+      "destination": "/speed-to-lead",
+      "permanent": false
+    },
+    {
+      "source": "/speed-to-lead/dealership-service",
+      "destination": "/speed-to-lead",
+      "permanent": false
+    },
+    {
+      "source": "/speed-to-lead/elite-call",
+      "destination": "/speed-to-lead",
+      "permanent": false
+    },
+    {
+      "source": "/speed-to-lead/handyman",
+      "destination": "/speed-to-lead",
+      "permanent": false
+    },
+    {
+      "source": "/speed-to-lead/home-cleaners",
+      "destination": "/speed-to-lead",
+      "permanent": false
+    },
+    {
+      "source": "/speed-to-lead/home-improvement",
+      "destination": "/speed-to-lead",
+      "permanent": false
+    },
+    {
+      "source": "/speed-to-lead/home-security",
+      "destination": "/speed-to-lead",
+      "permanent": false
+    },
+    {
+      "source": "/speed-to-lead/interior-designers",
+      "destination": "/speed-to-lead",
+      "permanent": false
+    },
+    {
+      "source": "/speed-to-lead/landscapers",
+      "destination": "/speed-to-lead",
+      "permanent": false
+    },
+    {
+      "source": "/speed-to-lead/lawn-care",
+      "destination": "/speed-to-lead",
+      "permanent": false
+    },
+    {
+      "source": "/speed-to-lead/painters",
+      "destination": "/speed-to-lead",
+      "permanent": false
+    },
+    {
+      "source": "/speed-to-lead/pet-sitting",
+      "destination": "/speed-to-lead",
+      "permanent": false
+    },
+    {
+      "source": "/speed-to-lead/pool-maintenance",
+      "destination": "/speed-to-lead",
+      "permanent": false
+    },
+    {
+      "source": "/speed-to-lead/pools",
+      "destination": "/speed-to-lead",
+      "permanent": false
+    },
+    {
+      "source": "/speed-to-lead/pressure-washers",
+      "destination": "/speed-to-lead",
+      "permanent": false
+    },
+    {
+      "source": "/speed-to-lead/window-cleaners",
+      "destination": "/speed-to-lead",
+      "permanent": false
+    },
+    {
+      "source": "/speed-to-lead/window-washers",
+      "destination": "/speed-to-lead",
+      "permanent": false
+    },
+    {
+      "source": "/inbound/construction",
+      "destination": "/inbound",
+      "permanent": false
+    },
+    {
+      "source": "/inbound/dealership-service",
+      "destination": "/inbound",
+      "permanent": false
+    },
+    {
+      "source": "/inbound/elite-call",
+      "destination": "/inbound",
+      "permanent": false
+    },
+    {
+      "source": "/inbound/handyman",
+      "destination": "/inbound",
+      "permanent": false
+    },
+    {
+      "source": "/inbound/home-cleaners",
+      "destination": "/inbound",
+      "permanent": false
+    },
+    {
+      "source": "/inbound/home-improvement",
+      "destination": "/inbound",
+      "permanent": false
+    },
+    {
+      "source": "/inbound/home-security",
+      "destination": "/inbound",
+      "permanent": false
+    },
+    {
+      "source": "/inbound/interior-designers",
+      "destination": "/inbound",
+      "permanent": false
+    },
+    {
+      "source": "/inbound/landscapers",
+      "destination": "/inbound",
+      "permanent": false
+    },
+    {
+      "source": "/inbound/lawn-care",
+      "destination": "/inbound",
+      "permanent": false
+    },
+    {
+      "source": "/inbound/painters",
+      "destination": "/inbound",
+      "permanent": false
+    },
+    {
+      "source": "/inbound/pet-sitting",
+      "destination": "/inbound",
+      "permanent": false
+    },
+    {
+      "source": "/inbound/pool-maintenance",
+      "destination": "/inbound",
+      "permanent": false
+    },
+    {
+      "source": "/inbound/pools",
+      "destination": "/inbound",
+      "permanent": false
+    },
+    {
+      "source": "/inbound/pressure-washers",
+      "destination": "/inbound",
+      "permanent": false
+    },
+    {
+      "source": "/inbound/window-cleaners",
+      "destination": "/inbound",
+      "permanent": false
+    },
+    {
+      "source": "/inbound/window-washers",
+      "destination": "/inbound",
+      "permanent": false
+    },
+    {
+      "source": "/outbound/construction",
+      "destination": "/outbound",
+      "permanent": false
+    },
+    {
+      "source": "/outbound/dealership-service",
+      "destination": "/outbound",
+      "permanent": false
+    },
+    {
+      "source": "/outbound/elite-call",
+      "destination": "/outbound",
+      "permanent": false
+    },
+    {
+      "source": "/outbound/handyman",
+      "destination": "/outbound",
+      "permanent": false
+    },
+    {
+      "source": "/outbound/home-cleaners",
+      "destination": "/outbound",
+      "permanent": false
+    },
+    {
+      "source": "/outbound/home-improvement",
+      "destination": "/outbound",
+      "permanent": false
+    },
+    {
+      "source": "/outbound/home-security",
+      "destination": "/outbound",
+      "permanent": false
+    },
+    {
+      "source": "/outbound/interior-designers",
+      "destination": "/outbound",
+      "permanent": false
+    },
+    {
+      "source": "/outbound/landscapers",
+      "destination": "/outbound",
+      "permanent": false
+    },
+    {
+      "source": "/outbound/lawn-care",
+      "destination": "/outbound",
+      "permanent": false
+    },
+    {
+      "source": "/outbound/painters",
+      "destination": "/outbound",
+      "permanent": false
+    },
+    {
+      "source": "/outbound/pet-sitting",
+      "destination": "/outbound",
+      "permanent": false
+    },
+    {
+      "source": "/outbound/pool-maintenance",
+      "destination": "/outbound",
+      "permanent": false
+    },
+    {
+      "source": "/outbound/pools",
+      "destination": "/outbound",
+      "permanent": false
+    },
+    {
+      "source": "/outbound/pressure-washers",
+      "destination": "/outbound",
+      "permanent": false
+    },
+    {
+      "source": "/outbound/window-cleaners",
+      "destination": "/outbound",
+      "permanent": false
+    },
+    {
+      "source": "/outbound/window-washers",
+      "destination": "/outbound",
+      "permanent": false
+    },
+    {
+      "source": "/web-chat/construction",
+      "destination": "/web-chat",
+      "permanent": false
+    },
+    {
+      "source": "/web-chat/dealership-service",
+      "destination": "/web-chat",
+      "permanent": false
+    },
+    {
+      "source": "/web-chat/elite-call",
+      "destination": "/web-chat",
+      "permanent": false
+    },
+    {
+      "source": "/web-chat/handyman",
+      "destination": "/web-chat",
+      "permanent": false
+    },
+    {
+      "source": "/web-chat/home-cleaners",
+      "destination": "/web-chat",
+      "permanent": false
+    },
+    {
+      "source": "/web-chat/home-improvement",
+      "destination": "/web-chat",
+      "permanent": false
+    },
+    {
+      "source": "/web-chat/home-security",
+      "destination": "/web-chat",
+      "permanent": false
+    },
+    {
+      "source": "/web-chat/interior-designers",
+      "destination": "/web-chat",
+      "permanent": false
+    },
+    {
+      "source": "/web-chat/landscapers",
+      "destination": "/web-chat",
+      "permanent": false
+    },
+    {
+      "source": "/web-chat/lawn-care",
+      "destination": "/web-chat",
+      "permanent": false
+    },
+    {
+      "source": "/web-chat/painters",
+      "destination": "/web-chat",
+      "permanent": false
+    },
+    {
+      "source": "/web-chat/pet-sitting",
+      "destination": "/web-chat",
+      "permanent": false
+    },
+    {
+      "source": "/web-chat/pool-maintenance",
+      "destination": "/web-chat",
+      "permanent": false
+    },
+    {
+      "source": "/web-chat/pools",
+      "destination": "/web-chat",
+      "permanent": false
+    },
+    {
+      "source": "/web-chat/pressure-washers",
+      "destination": "/web-chat",
+      "permanent": false
+    },
+    {
+      "source": "/web-chat/window-cleaners",
+      "destination": "/web-chat",
+      "permanent": false
+    },
+    {
+      "source": "/web-chat/window-washers",
+      "destination": "/web-chat",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/construction",
+      "destination": "/simple-scheduler",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/dealership-service",
+      "destination": "/simple-scheduler",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/elite-call",
+      "destination": "/simple-scheduler",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/handyman",
+      "destination": "/simple-scheduler",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/home-cleaners",
+      "destination": "/simple-scheduler",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/home-improvement",
+      "destination": "/simple-scheduler",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/home-security",
+      "destination": "/simple-scheduler",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/interior-designers",
+      "destination": "/simple-scheduler",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/landscapers",
+      "destination": "/simple-scheduler",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/lawn-care",
+      "destination": "/simple-scheduler",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/painters",
+      "destination": "/simple-scheduler",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/pet-sitting",
+      "destination": "/simple-scheduler",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/pool-maintenance",
+      "destination": "/simple-scheduler",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/pools",
+      "destination": "/simple-scheduler",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/pressure-washers",
+      "destination": "/simple-scheduler",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/window-cleaners",
+      "destination": "/simple-scheduler",
+      "permanent": false
+    },
+    {
+      "source": "/simple-scheduler/window-washers",
+      "destination": "/simple-scheduler",
+      "permanent": false
+    },
+    {
+      "source": "/google-lsa/construction",
+      "destination": "/google-lsa",
+      "permanent": false
+    },
+    {
+      "source": "/google-lsa/dealership-service",
+      "destination": "/google-lsa",
+      "permanent": false
+    },
+    {
+      "source": "/google-lsa/elite-call",
+      "destination": "/google-lsa",
+      "permanent": false
+    },
+    {
+      "source": "/google-lsa/handyman",
+      "destination": "/google-lsa",
+      "permanent": false
+    },
+    {
+      "source": "/google-lsa/home-cleaners",
+      "destination": "/google-lsa",
+      "permanent": false
+    },
+    {
+      "source": "/google-lsa/home-improvement",
+      "destination": "/google-lsa",
+      "permanent": false
+    },
+    {
+      "source": "/google-lsa/home-security",
+      "destination": "/google-lsa",
+      "permanent": false
+    },
+    {
+      "source": "/google-lsa/interior-designers",
+      "destination": "/google-lsa",
+      "permanent": false
+    },
+    {
+      "source": "/google-lsa/landscapers",
+      "destination": "/google-lsa",
+      "permanent": false
+    },
+    {
+      "source": "/google-lsa/lawn-care",
+      "destination": "/google-lsa",
+      "permanent": false
+    },
+    {
+      "source": "/google-lsa/painters",
+      "destination": "/google-lsa",
+      "permanent": false
+    },
+    {
+      "source": "/google-lsa/pet-sitting",
+      "destination": "/google-lsa",
+      "permanent": false
+    },
+    {
+      "source": "/google-lsa/pool-maintenance",
+      "destination": "/google-lsa",
+      "permanent": false
+    },
+    {
+      "source": "/google-lsa/pools",
+      "destination": "/google-lsa",
+      "permanent": false
+    },
+    {
+      "source": "/google-lsa/pressure-washers",
+      "destination": "/google-lsa",
+      "permanent": false
+    },
+    {
+      "source": "/google-lsa/window-cleaners",
+      "destination": "/google-lsa",
+      "permanent": false
+    },
+    {
+      "source": "/google-lsa/window-washers",
+      "destination": "/google-lsa",
+      "permanent": false
+    },
+    {
+      "source": "/coach/construction",
+      "destination": "/coach",
+      "permanent": false
+    },
+    {
+      "source": "/coach/dealership-service",
+      "destination": "/coach",
+      "permanent": false
+    },
+    {
+      "source": "/coach/elite-call",
+      "destination": "/coach",
+      "permanent": false
+    },
+    {
+      "source": "/coach/handyman",
+      "destination": "/coach",
+      "permanent": false
+    },
+    {
+      "source": "/coach/home-cleaners",
+      "destination": "/coach",
+      "permanent": false
+    },
+    {
+      "source": "/coach/home-improvement",
+      "destination": "/coach",
+      "permanent": false
+    },
+    {
+      "source": "/coach/home-security",
+      "destination": "/coach",
+      "permanent": false
+    },
+    {
+      "source": "/coach/interior-designers",
+      "destination": "/coach",
+      "permanent": false
+    },
+    {
+      "source": "/coach/landscapers",
+      "destination": "/coach",
+      "permanent": false
+    },
+    {
+      "source": "/coach/lawn-care",
+      "destination": "/coach",
+      "permanent": false
+    },
+    {
+      "source": "/coach/painters",
+      "destination": "/coach",
+      "permanent": false
+    },
+    {
+      "source": "/coach/pet-sitting",
+      "destination": "/coach",
+      "permanent": false
+    },
+    {
+      "source": "/coach/pool-maintenance",
+      "destination": "/coach",
+      "permanent": false
+    },
+    {
+      "source": "/coach/pools",
+      "destination": "/coach",
+      "permanent": false
+    },
+    {
+      "source": "/coach/pressure-washers",
+      "destination": "/coach",
+      "permanent": false
+    },
+    {
+      "source": "/coach/window-cleaners",
+      "destination": "/coach",
+      "permanent": false
+    },
+    {
+      "source": "/coach/window-washers",
+      "destination": "/coach",
+      "permanent": false
+    },
+    {
+      "source": "/human-in-the-loop/construction",
+      "destination": "/human-in-the-loop",
+      "permanent": false
+    },
+    {
+      "source": "/human-in-the-loop/dealership-service",
+      "destination": "/human-in-the-loop",
+      "permanent": false
+    },
+    {
+      "source": "/human-in-the-loop/elite-call",
+      "destination": "/human-in-the-loop",
+      "permanent": false
+    },
+    {
+      "source": "/human-in-the-loop/handyman",
+      "destination": "/human-in-the-loop",
+      "permanent": false
+    },
+    {
+      "source": "/human-in-the-loop/home-cleaners",
+      "destination": "/human-in-the-loop",
+      "permanent": false
+    },
+    {
+      "source": "/human-in-the-loop/home-improvement",
+      "destination": "/human-in-the-loop",
+      "permanent": false
+    },
+    {
+      "source": "/human-in-the-loop/home-security",
+      "destination": "/human-in-the-loop",
+      "permanent": false
+    },
+    {
+      "source": "/human-in-the-loop/interior-designers",
+      "destination": "/human-in-the-loop",
+      "permanent": false
+    },
+    {
+      "source": "/human-in-the-loop/landscapers",
+      "destination": "/human-in-the-loop",
+      "permanent": false
+    },
+    {
+      "source": "/human-in-the-loop/lawn-care",
+      "destination": "/human-in-the-loop",
+      "permanent": false
+    },
+    {
+      "source": "/human-in-the-loop/painters",
+      "destination": "/human-in-the-loop",
+      "permanent": false
+    },
+    {
+      "source": "/human-in-the-loop/pet-sitting",
+      "destination": "/human-in-the-loop",
+      "permanent": false
+    },
+    {
+      "source": "/human-in-the-loop/pool-maintenance",
+      "destination": "/human-in-the-loop",
+      "permanent": false
+    },
+    {
+      "source": "/human-in-the-loop/pools",
+      "destination": "/human-in-the-loop",
+      "permanent": false
+    },
+    {
+      "source": "/human-in-the-loop/pressure-washers",
+      "destination": "/human-in-the-loop",
+      "permanent": false
+    },
+    {
+      "source": "/human-in-the-loop/window-cleaners",
+      "destination": "/human-in-the-loop",
+      "permanent": false
+    },
+    {
+      "source": "/human-in-the-loop/window-washers",
+      "destination": "/human-in-the-loop",
+      "permanent": false
+    },
+    {
+      "source": "/direct-mail/construction",
+      "destination": "/direct-mail",
+      "permanent": false
+    },
+    {
+      "source": "/direct-mail/dealership-service",
+      "destination": "/direct-mail",
+      "permanent": false
+    },
+    {
+      "source": "/direct-mail/elite-call",
+      "destination": "/direct-mail",
+      "permanent": false
+    },
+    {
+      "source": "/direct-mail/handyman",
+      "destination": "/direct-mail",
+      "permanent": false
+    },
+    {
+      "source": "/direct-mail/home-cleaners",
+      "destination": "/direct-mail",
+      "permanent": false
+    },
+    {
+      "source": "/direct-mail/home-improvement",
+      "destination": "/direct-mail",
+      "permanent": false
+    },
+    {
+      "source": "/direct-mail/home-security",
+      "destination": "/direct-mail",
+      "permanent": false
+    },
+    {
+      "source": "/direct-mail/interior-designers",
+      "destination": "/direct-mail",
+      "permanent": false
+    },
+    {
+      "source": "/direct-mail/landscapers",
+      "destination": "/direct-mail",
+      "permanent": false
+    },
+    {
+      "source": "/direct-mail/lawn-care",
+      "destination": "/direct-mail",
+      "permanent": false
+    },
+    {
+      "source": "/direct-mail/painters",
+      "destination": "/direct-mail",
+      "permanent": false
+    },
+    {
+      "source": "/direct-mail/pet-sitting",
+      "destination": "/direct-mail",
+      "permanent": false
+    },
+    {
+      "source": "/direct-mail/pool-maintenance",
+      "destination": "/direct-mail",
+      "permanent": false
+    },
+    {
+      "source": "/direct-mail/pools",
+      "destination": "/direct-mail",
+      "permanent": false
+    },
+    {
+      "source": "/direct-mail/pressure-washers",
+      "destination": "/direct-mail",
+      "permanent": false
+    },
+    {
+      "source": "/direct-mail/window-cleaners",
+      "destination": "/direct-mail",
+      "permanent": false
+    },
+    {
+      "source": "/direct-mail/window-washers",
+      "destination": "/direct-mail",
+      "permanent": false
+    },
+    {
+      "source": "/analytics/:slug",
+      "destination": "/analytics",
+      "permanent": false
+    },
+    {
+      "source": "/integrations/servicetitan",
+      "destination": "/integrations",
+      "permanent": false
+    },
+    {
+      "source": "/try",
+      "destination": "/try-avoca",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/compare/avoca-vs-broccoli",
+      "destination": "/compare-avoca-vs-broccoli"
+    },
+    {
+      "source": "/field/raffle",
+      "destination": "/field-raffle"
+    },
+    {
+      "source": "/industries/automotive",
+      "destination": "/industry-auto"
+    },
+    {
+      "source": "/coach/automotive",
+      "destination": "/industry-auto-coach"
+    },
+    {
+      "source": "/direct-mail/automotive",
+      "destination": "/industry-auto-direct-mail"
+    },
+    {
+      "source": "/google-lsa/automotive",
+      "destination": "/industry-auto-google-lsa"
+    },
+    {
+      "source": "/human-in-the-loop/automotive",
+      "destination": "/industry-auto-human-in-the-loop"
+    },
+    {
+      "source": "/inbound/automotive",
+      "destination": "/industry-auto-inbound"
+    },
+    {
+      "source": "/outbound/automotive",
+      "destination": "/industry-auto-outbound"
+    },
+    {
+      "source": "/simple-scheduler/automotive",
+      "destination": "/industry-auto-simple-scheduler"
+    },
+    {
+      "source": "/speed-to-lead/automotive",
+      "destination": "/industry-auto-speed-to-lead"
+    },
+    {
+      "source": "/web-chat/automotive",
+      "destination": "/industry-auto-web-chat"
+    },
+    {
+      "source": "/industries/electrical",
+      "destination": "/industry-electrical"
+    },
+    {
+      "source": "/coach/electrical",
+      "destination": "/industry-electrical-coach"
+    },
+    {
+      "source": "/direct-mail/electrical",
+      "destination": "/industry-electrical-direct-mail"
+    },
+    {
+      "source": "/google-lsa/electrical",
+      "destination": "/industry-electrical-google-lsa"
+    },
+    {
+      "source": "/human-in-the-loop/electrical",
+      "destination": "/industry-electrical-human-in-the-loop"
+    },
+    {
+      "source": "/inbound/electrical",
+      "destination": "/industry-electrical-inbound"
+    },
+    {
+      "source": "/outbound/electrical",
+      "destination": "/industry-electrical-outbound"
+    },
+    {
+      "source": "/simple-scheduler/electrical",
+      "destination": "/industry-electrical-simple-scheduler"
+    },
+    {
+      "source": "/speed-to-lead/electrical",
+      "destination": "/industry-electrical-speed-to-lead"
+    },
+    {
+      "source": "/web-chat/electrical",
+      "destination": "/industry-electrical-web-chat"
+    },
+    {
+      "source": "/industries/energy",
+      "destination": "/industry-energy"
+    },
+    {
+      "source": "/coach/energy",
+      "destination": "/industry-energy-coach"
+    },
+    {
+      "source": "/direct-mail/energy",
+      "destination": "/industry-energy-direct-mail"
+    },
+    {
+      "source": "/google-lsa/energy",
+      "destination": "/industry-energy-google-lsa"
+    },
+    {
+      "source": "/human-in-the-loop/energy",
+      "destination": "/industry-energy-human-in-the-loop"
+    },
+    {
+      "source": "/inbound/energy",
+      "destination": "/industry-energy-inbound"
+    },
+    {
+      "source": "/outbound/energy",
+      "destination": "/industry-energy-outbound"
+    },
+    {
+      "source": "/simple-scheduler/energy",
+      "destination": "/industry-energy-simple-scheduler"
+    },
+    {
+      "source": "/speed-to-lead/energy",
+      "destination": "/industry-energy-speed-to-lead"
+    },
+    {
+      "source": "/web-chat/energy",
+      "destination": "/industry-energy-web-chat"
+    },
+    {
+      "source": "/industries/garage-door",
+      "destination": "/industry-garage-door"
+    },
+    {
+      "source": "/coach/garage-door",
+      "destination": "/industry-garage-door-coach"
+    },
+    {
+      "source": "/direct-mail/garage-door",
+      "destination": "/industry-garage-door-direct-mail"
+    },
+    {
+      "source": "/google-lsa/garage-door",
+      "destination": "/industry-garage-door-google-lsa"
+    },
+    {
+      "source": "/human-in-the-loop/garage-door",
+      "destination": "/industry-garage-door-human-in-the-loop"
+    },
+    {
+      "source": "/inbound/garage-door",
+      "destination": "/industry-garage-door-inbound"
+    },
+    {
+      "source": "/outbound/garage-door",
+      "destination": "/industry-garage-door-outbound"
+    },
+    {
+      "source": "/simple-scheduler/garage-door",
+      "destination": "/industry-garage-door-simple-scheduler"
+    },
+    {
+      "source": "/speed-to-lead/garage-door",
+      "destination": "/industry-garage-door-speed-to-lead"
+    },
+    {
+      "source": "/web-chat/garage-door",
+      "destination": "/industry-garage-door-web-chat"
+    },
+    {
+      "source": "/industries/home-services",
+      "destination": "/industry-home-services"
+    },
+    {
+      "source": "/coach/home-services",
+      "destination": "/industry-home-services-coach"
+    },
+    {
+      "source": "/direct-mail/home-services",
+      "destination": "/industry-home-services-direct-mail"
+    },
+    {
+      "source": "/google-lsa/home-services",
+      "destination": "/industry-home-services-google-lsa"
+    },
+    {
+      "source": "/human-in-the-loop/home-services",
+      "destination": "/industry-home-services-human-in-the-loop"
+    },
+    {
+      "source": "/inbound/home-services",
+      "destination": "/industry-home-services-inbound"
+    },
+    {
+      "source": "/outbound/home-services",
+      "destination": "/industry-home-services-outbound"
+    },
+    {
+      "source": "/simple-scheduler/home-services",
+      "destination": "/industry-home-services-simple-scheduler"
+    },
+    {
+      "source": "/speed-to-lead/home-services",
+      "destination": "/industry-home-services-speed-to-lead"
+    },
+    {
+      "source": "/web-chat/home-services",
+      "destination": "/industry-home-services-web-chat"
+    },
+    {
+      "source": "/industries/hvac",
+      "destination": "/industry-hvac"
+    },
+    {
+      "source": "/coach/hvac",
+      "destination": "/industry-hvac-coach"
+    },
+    {
+      "source": "/direct-mail/hvac",
+      "destination": "/industry-hvac-direct-mail"
+    },
+    {
+      "source": "/google-lsa/hvac",
+      "destination": "/industry-hvac-google-lsa"
+    },
+    {
+      "source": "/human-in-the-loop/hvac",
+      "destination": "/industry-hvac-human-in-the-loop"
+    },
+    {
+      "source": "/inbound/hvac",
+      "destination": "/industry-hvac-inbound"
+    },
+    {
+      "source": "/outbound/hvac",
+      "destination": "/industry-hvac-outbound"
+    },
+    {
+      "source": "/simple-scheduler/hvac",
+      "destination": "/industry-hvac-simple-scheduler"
+    },
+    {
+      "source": "/speed-to-lead/hvac",
+      "destination": "/industry-hvac-speed-to-lead"
+    },
+    {
+      "source": "/web-chat/hvac",
+      "destination": "/industry-hvac-web-chat"
+    },
+    {
+      "source": "/industries/junk-removal",
+      "destination": "/industry-junk-removal"
+    },
+    {
+      "source": "/coach/junk-removal",
+      "destination": "/industry-junk-removal-coach"
+    },
+    {
+      "source": "/direct-mail/junk-removal",
+      "destination": "/industry-junk-removal-direct-mail"
+    },
+    {
+      "source": "/google-lsa/junk-removal",
+      "destination": "/industry-junk-removal-google-lsa"
+    },
+    {
+      "source": "/human-in-the-loop/junk-removal",
+      "destination": "/industry-junk-removal-human-in-the-loop"
+    },
+    {
+      "source": "/inbound/junk-removal",
+      "destination": "/industry-junk-removal-inbound"
+    },
+    {
+      "source": "/outbound/junk-removal",
+      "destination": "/industry-junk-removal-outbound"
+    },
+    {
+      "source": "/simple-scheduler/junk-removal",
+      "destination": "/industry-junk-removal-simple-scheduler"
+    },
+    {
+      "source": "/speed-to-lead/junk-removal",
+      "destination": "/industry-junk-removal-speed-to-lead"
+    },
+    {
+      "source": "/web-chat/junk-removal",
+      "destination": "/industry-junk-removal-web-chat"
+    },
+    {
+      "source": "/industries/movers",
+      "destination": "/industry-movers"
+    },
+    {
+      "source": "/coach/movers",
+      "destination": "/industry-movers-coach"
+    },
+    {
+      "source": "/direct-mail/movers",
+      "destination": "/industry-movers-direct-mail"
+    },
+    {
+      "source": "/google-lsa/movers",
+      "destination": "/industry-movers-google-lsa"
+    },
+    {
+      "source": "/human-in-the-loop/movers",
+      "destination": "/industry-movers-human-in-the-loop"
+    },
+    {
+      "source": "/inbound/movers",
+      "destination": "/industry-movers-inbound"
+    },
+    {
+      "source": "/outbound/movers",
+      "destination": "/industry-movers-outbound"
+    },
+    {
+      "source": "/simple-scheduler/movers",
+      "destination": "/industry-movers-simple-scheduler"
+    },
+    {
+      "source": "/speed-to-lead/movers",
+      "destination": "/industry-movers-speed-to-lead"
+    },
+    {
+      "source": "/web-chat/movers",
+      "destination": "/industry-movers-web-chat"
+    },
+    {
+      "source": "/industries/pest-control",
+      "destination": "/industry-pest-control"
+    },
+    {
+      "source": "/coach/pest-control",
+      "destination": "/industry-pest-control-coach"
+    },
+    {
+      "source": "/direct-mail/pest-control",
+      "destination": "/industry-pest-control-direct-mail"
+    },
+    {
+      "source": "/google-lsa/pest-control",
+      "destination": "/industry-pest-control-google-lsa"
+    },
+    {
+      "source": "/human-in-the-loop/pest-control",
+      "destination": "/industry-pest-control-human-in-the-loop"
+    },
+    {
+      "source": "/inbound/pest-control",
+      "destination": "/industry-pest-control-inbound"
+    },
+    {
+      "source": "/outbound/pest-control",
+      "destination": "/industry-pest-control-outbound"
+    },
+    {
+      "source": "/simple-scheduler/pest-control",
+      "destination": "/industry-pest-control-simple-scheduler"
+    },
+    {
+      "source": "/speed-to-lead/pest-control",
+      "destination": "/industry-pest-control-speed-to-lead"
+    },
+    {
+      "source": "/web-chat/pest-control",
+      "destination": "/industry-pest-control-web-chat"
+    },
+    {
+      "source": "/industries/plumbing",
+      "destination": "/industry-plumbing"
+    },
+    {
+      "source": "/coach/plumbing",
+      "destination": "/industry-plumbing-coach"
+    },
+    {
+      "source": "/direct-mail/plumbing",
+      "destination": "/industry-plumbing-direct-mail"
+    },
+    {
+      "source": "/google-lsa/plumbing",
+      "destination": "/industry-plumbing-google-lsa"
+    },
+    {
+      "source": "/human-in-the-loop/plumbing",
+      "destination": "/industry-plumbing-human-in-the-loop"
+    },
+    {
+      "source": "/inbound/plumbing",
+      "destination": "/industry-plumbing-inbound"
+    },
+    {
+      "source": "/outbound/plumbing",
+      "destination": "/industry-plumbing-outbound"
+    },
+    {
+      "source": "/simple-scheduler/plumbing",
+      "destination": "/industry-plumbing-simple-scheduler"
+    },
+    {
+      "source": "/speed-to-lead/plumbing",
+      "destination": "/industry-plumbing-speed-to-lead"
+    },
+    {
+      "source": "/web-chat/plumbing",
+      "destination": "/industry-plumbing-web-chat"
+    },
+    {
+      "source": "/industries/restoration-services",
+      "destination": "/industry-restoration"
+    },
+    {
+      "source": "/coach/restoration-services",
+      "destination": "/industry-restoration-coach"
+    },
+    {
+      "source": "/direct-mail/restoration-services",
+      "destination": "/industry-restoration-direct-mail"
+    },
+    {
+      "source": "/google-lsa/restoration-services",
+      "destination": "/industry-restoration-google-lsa"
+    },
+    {
+      "source": "/human-in-the-loop/restoration-services",
+      "destination": "/industry-restoration-human-in-the-loop"
+    },
+    {
+      "source": "/inbound/restoration-services",
+      "destination": "/industry-restoration-inbound"
+    },
+    {
+      "source": "/outbound/restoration-services",
+      "destination": "/industry-restoration-outbound"
+    },
+    {
+      "source": "/simple-scheduler/restoration-services",
+      "destination": "/industry-restoration-simple-scheduler"
+    },
+    {
+      "source": "/speed-to-lead/restoration-services",
+      "destination": "/industry-restoration-speed-to-lead"
+    },
+    {
+      "source": "/web-chat/restoration-services",
+      "destination": "/industry-restoration-web-chat"
+    },
+    {
+      "source": "/industries/roofing",
+      "destination": "/industry-roofing"
+    },
+    {
+      "source": "/coach/roofing",
+      "destination": "/industry-roofing-coach"
+    },
+    {
+      "source": "/direct-mail/roofing",
+      "destination": "/industry-roofing-direct-mail"
+    },
+    {
+      "source": "/google-lsa/roofing",
+      "destination": "/industry-roofing-google-lsa"
+    },
+    {
+      "source": "/human-in-the-loop/roofing",
+      "destination": "/industry-roofing-human-in-the-loop"
+    },
+    {
+      "source": "/inbound/roofing",
+      "destination": "/industry-roofing-inbound"
+    },
+    {
+      "source": "/outbound/roofing",
+      "destination": "/industry-roofing-outbound"
+    },
+    {
+      "source": "/simple-scheduler/roofing",
+      "destination": "/industry-roofing-simple-scheduler"
+    },
+    {
+      "source": "/speed-to-lead/roofing",
+      "destination": "/industry-roofing-speed-to-lead"
+    },
+    {
+      "source": "/web-chat/roofing",
+      "destination": "/industry-roofing-web-chat"
+    },
+    {
+      "source": "/internal/success",
+      "destination": "/internal-success"
+    },
+    {
+      "source": "/internal/thank-you",
+      "destination": "/internal-thank-you"
+    },
+    {
+      "source": "/partners/aiforthetrades",
+      "destination": "/partner-aiforthetrades"
+    },
+    {
+      "source": "/partners/angi",
+      "destination": "/partner-angi"
+    },
+    {
+      "source": "/partners/bcsg",
+      "destination": "/partner-bcsg"
+    },
+    {
+      "source": "/partners/bdr",
+      "destination": "/partner-bdr"
+    },
+    {
+      "source": "/partners/blue-collar",
+      "destination": "/partner-blue-collar"
+    },
+    {
+      "source": "/partners/certainpath",
+      "destination": "/partner-certainpath"
+    },
+    {
+      "source": "/partners/clover",
+      "destination": "/partner-clover"
+    },
+    {
+      "source": "/partners/contractor-staffing",
+      "destination": "/partner-contractor-staffing"
+    },
+    {
+      "source": "/partners/cstg",
+      "destination": "/partner-cstg"
+    },
+    {
+      "source": "/partners/dave-yoho",
+      "destination": "/partner-dave-yoho"
+    },
+    {
+      "source": "/partners/egia",
+      "destination": "/partner-egia"
+    },
+    {
+      "source": "/partners/elite-call",
+      "destination": "/partner-elite-call"
+    },
+    {
+      "source": "/partners/generac",
+      "destination": "/partner-generac"
+    },
+    {
+      "source": "/partners/grosso",
+      "destination": "/partner-grosso"
+    },
+    {
+      "source": "/partners/home-service-freedom",
+      "destination": "/partner-home-service-freedom"
+    },
+    {
+      "source": "/partners/hypepharm",
+      "destination": "/partner-hypepharm"
+    },
+    {
+      "source": "/partners/ihaci",
+      "destination": "/partner-ihaci"
+    },
+    {
+      "source": "/partners/lennox",
+      "destination": "/partner-lennox"
+    },
+    {
+      "source": "/partners/nexstar",
+      "destination": "/partner-nexstar"
+    },
+    {
+      "source": "/partners/nexstar-australia",
+      "destination": "/partner-nexstar-australia"
+    },
+    {
+      "source": "/partners/oao",
+      "destination": "/partner-oao"
+    },
+    {
+      "source": "/partners/pcg",
+      "destination": "/partner-pcg"
+    },
+    {
+      "source": "/partners/peterman-brothers",
+      "destination": "/partner-peterman-brothers"
+    },
+    {
+      "source": "/partners/ppa",
+      "destination": "/partner-ppa"
+    },
+    {
+      "source": "/partners/rilla",
+      "destination": "/partner-rilla"
+    },
+    {
+      "source": "/partners/roman",
+      "destination": "/partner-roman"
+    },
+    {
+      "source": "/partners/ryno",
+      "destination": "/partner-ryno"
+    },
+    {
+      "source": "/partners/sbe",
+      "destination": "/partner-sbe"
+    },
+    {
+      "source": "/partners/searchlight",
+      "destination": "/partner-searchlight"
+    },
+    {
+      "source": "/partners/service-business-mastery",
+      "destination": "/partner-service-business-mastery"
+    },
+    {
+      "source": "/partners/service-nation",
+      "destination": "/partner-service-nation"
+    },
+    {
+      "source": "/partners/service-scalers",
+      "destination": "/partner-service-scalers"
+    },
+    {
+      "source": "/partners/service-titan",
+      "destination": "/partner-service-titan"
+    },
+    {
+      "source": "/partners/service-world-expo",
+      "destination": "/partner-service-world-expo"
+    },
+    {
+      "source": "/partners/smartac",
+      "destination": "/partner-smartac"
+    },
+    {
+      "source": "/partners/titanpro",
+      "destination": "/partner-titanpro"
+    },
+    {
+      "source": "/partners/tnfr",
+      "destination": "/partner-tnfr"
+    },
+    {
+      "source": "/partners/wihvac",
+      "destination": "/partner-wihvac"
+    },
+    {
+      "source": "/partnership-program",
+      "destination": "/partners"
+    },
+    {
+      "source": "/media",
+      "destination": "/podcast"
+    },
+    {
+      "source": "/internal/raffle-success",
+      "destination": "/raffle-success"
+    },
+    {
+      "source": "/try-avoca",
+      "destination": "/talk"
+    },
+    {
+      "source": "/internal/unqualified",
+      "destination": "/unqualified"
+    },
+    {
+      "source": "/changelog/:slug",
+      "destination": "/changelog-post"
+    },
+    {
+      "source": "/events/:slug",
+      "destination": "/event"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/blog-post"
+    },
+    {
+      "source": "/customers/:slug",
+      "destination": "/customer"
+    },
+    {
+      "source": "/industries/auto",
+      "destination": "/industry-auto"
+    },
+    {
+      "source": "/industries/energy-and-fuel-delivery",
+      "destination": "/industry-energy"
+    },
+    {
+      "source": "/industries/restoration",
+      "destination": "/industry-restoration"
+    },
+    {
+      "source": "/speed-to-lead/auto",
+      "destination": "/industry-auto-speed-to-lead"
+    },
+    {
+      "source": "/speed-to-lead/energy-and-fuel-delivery",
+      "destination": "/industry-energy-speed-to-lead"
+    },
+    {
+      "source": "/speed-to-lead/restoration",
+      "destination": "/industry-restoration-speed-to-lead"
+    },
+    {
+      "source": "/inbound/auto",
+      "destination": "/industry-auto-inbound"
+    },
+    {
+      "source": "/inbound/energy-and-fuel-delivery",
+      "destination": "/industry-energy-inbound"
+    },
+    {
+      "source": "/inbound/restoration",
+      "destination": "/industry-restoration-inbound"
+    },
+    {
+      "source": "/outbound/auto",
+      "destination": "/industry-auto-outbound"
+    },
+    {
+      "source": "/outbound/energy-and-fuel-delivery",
+      "destination": "/industry-energy-outbound"
+    },
+    {
+      "source": "/outbound/restoration",
+      "destination": "/industry-restoration-outbound"
+    },
+    {
+      "source": "/web-chat/auto",
+      "destination": "/industry-auto-web-chat"
+    },
+    {
+      "source": "/web-chat/energy-and-fuel-delivery",
+      "destination": "/industry-energy-web-chat"
+    },
+    {
+      "source": "/web-chat/restoration",
+      "destination": "/industry-restoration-web-chat"
+    },
+    {
+      "source": "/simple-scheduler/auto",
+      "destination": "/industry-auto-simple-scheduler"
+    },
+    {
+      "source": "/simple-scheduler/energy-and-fuel-delivery",
+      "destination": "/industry-energy-simple-scheduler"
+    },
+    {
+      "source": "/simple-scheduler/restoration",
+      "destination": "/industry-restoration-simple-scheduler"
+    },
+    {
+      "source": "/google-lsa/auto",
+      "destination": "/industry-auto-google-lsa"
+    },
+    {
+      "source": "/google-lsa/energy-and-fuel-delivery",
+      "destination": "/industry-energy-google-lsa"
+    },
+    {
+      "source": "/google-lsa/restoration",
+      "destination": "/industry-restoration-google-lsa"
+    },
+    {
+      "source": "/coach/auto",
+      "destination": "/industry-auto-coach"
+    },
+    {
+      "source": "/coach/energy-and-fuel-delivery",
+      "destination": "/industry-energy-coach"
+    },
+    {
+      "source": "/coach/restoration",
+      "destination": "/industry-restoration-coach"
+    },
+    {
+      "source": "/human-in-the-loop/auto",
+      "destination": "/industry-auto-human-in-the-loop"
+    },
+    {
+      "source": "/human-in-the-loop/energy-and-fuel-delivery",
+      "destination": "/industry-energy-human-in-the-loop"
+    },
+    {
+      "source": "/human-in-the-loop/restoration",
+      "destination": "/industry-restoration-human-in-the-loop"
+    },
+    {
+      "source": "/direct-mail/auto",
+      "destination": "/industry-auto-direct-mail"
+    },
+    {
+      "source": "/direct-mail/energy-and-fuel-delivery",
+      "destination": "/industry-energy-direct-mail"
+    },
+    {
+      "source": "/direct-mail/restoration",
+      "destination": "/industry-restoration-direct-mail"
+    },
+    {
+      "source": "/refer-a-friend",
+      "destination": "/refer"
+    },
+    {
+      "source": "/start/:path*",
+      "destination": "https://go.avoca.ai/start/:path*"
+    },
+    {
+      "source": "/_ploy_static/:path*",
+      "destination": "https://go.avoca.ai/_ploy_static/:path*"
+    },
+    {
+      "source": "/_ploy/:path*",
+      "destination": "https://go.avoca.ai/_ploy/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)\\.(mp4|png|jpg|webp|avif|svg|woff2)",

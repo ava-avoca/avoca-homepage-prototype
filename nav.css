@@ -650,3 +650,7 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
 .m-actions .m-signin { align-self: center; padding: 0 8px; font-weight: 500; color: inherit; text-decoration: none; }
 .nav .nav-actions .nav-signin { width: auto; min-width: 0; justify-content: center; margin-right: 6px; }
 .nav .nav-actions .nav-signin::after, .nav .nav-actions .nav-signin::before { display: none; }
+
+/* Who We Serve icons: Lordicon, coloured by currentColor instead of the img filters */
+.np-ibox .np-ico.lt-ico { filter: none !important; color: var(--navy); transition: color .2s ease; }
+.np-link.has-ico:hover .np-ibox .np-ico.lt-ico, .np-link.has-ico:focus-visible .np-ibox .np-ico.lt-ico { color: #fff; }

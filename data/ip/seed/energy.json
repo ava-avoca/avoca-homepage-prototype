@@ -1,0 +1,810 @@
+{
+ "industry": "energy",
+ "business": "Pinebrook Heating Oil & Propane",
+ "pages": {
+  "inbound": {
+   "meta": "An AI CSR for heating oil and propane dealers. Avoca takes delivery orders, no-heat calls and service calls, day or night.",
+   "hero": {
+    "title": [
+     "The AI CSR built",
+     "for fuel dealers."
+    ],
+    "sub": "Delivery orders, no-heat calls and service, booked day or night."
+   },
+   "film_label": "Product animation: a 2 AM no-heat call from a heating oil customer answered and booked",
+   "why": [
+    {
+     "title": "Knows your delivery rules",
+     "text": "Minimums, after-hours fees and automatic delivery accounts."
+    },
+    {
+     "title": "Sounds like your company",
+     "text": "Your name, your greeting, your tone."
+    },
+    {
+     "title": "Books the fill or the tech",
+     "text": "Orders go on the route, repairs on the schedule."
+    }
+   ],
+   "features": {
+    "title": "Built for the hard calls",
+    "sub": "Anyone can spin up an AI CSR nowadays.\nBut will yours book the job?",
+    "vs": {
+     "ask": "Dana asks",
+     "them": "Average AI CSR",
+     "rows": [
+      [
+       "I'm out of oil and the heat's off.",
+       "Can I get your name and address?",
+       false,
+       "Hi Dana, let's get oil to you today."
+      ],
+      [
+       "Is the restart covered by my plan?",
+       "I can't see your plan.",
+       false,
+       "Yes, your service plan covers the restart."
+      ],
+      [
+       "Can someone come tonight?",
+       "I'll take a message.",
+       false,
+       "A driver and tech are out by 8 PM."
+      ]
+     ],
+     "end": {
+      "label": "How the call ends",
+      "them": "Waiting on a callback",
+      "us": "Delivery and restart booked"
+     }
+    }
+   },
+   "faq": [
+    {
+     "q": "Can the AI CSR take delivery orders, not just service calls?",
+     "a": "Yes. Avoca finds the account, asks for the gauge reading, quotes your posted price and minimum, and books the fill on a route day. No-heat calls and tune-ups go on your tech schedule."
+    },
+    {
+     "q": "What happens when someone runs out of oil or smells gas at night?",
+     "a": "You set the rules. A runout can be booked as an emergency delivery with your after-hours fee, with your on-call driver or tech alerted. A gas odor call gets your safety instructions and goes straight to your on-call person."
+    },
+    {
+     "q": "Does it work with our delivery and billing software?",
+     "a": "Avoca books into the major CRMs and field service platforms, and we connect others during setup. We confirm how it fits your system before you go live."
+    }
+   ],
+   "close": "Never miss a no-heat call",
+   "anim": {
+    "Avoca finds the caller in your CRM before hello, membership and address included.": "Avoca finds the caller in your CRM before hello, plan and address included.",
+    "Marcus can be there at 7 AM. No dispatch fee.": "Marcus can be there at 7 AM. Your plan covers it.",
+    "AC grinding again after Monday's repair": "No heat again after Monday's repair",
+    "Booked in ServiceTitan · Tomorrow 8–10": "Booked in your CRM · Tomorrow 8–10",
+    "Hi Maria, is this about your furnace?": "Hi Maria, is this about your heat?",
+    "Summit Heating and Air, this is Alex.": "Pinebrook Heating Oil, this is Alex.",
+    "Hi Alex! My AC stopped cooling.": "Hi Alex! I think I'm out of oil.",
+    "Mark Ellison · (512) 555-0169": "Mark Ellison · (508) 555-0169",
+    "I can get a tech out today.": "I can get a driver out today.",
+    "Jenna · Summit Ridge CSR": "Jenna · Pinebrook CSR",
+    "Carrier 24ACC6 AC, 2022": "Oil boiler, 2019",
+    "Members greeted by name": "Customers greeted by name",
+    "Added to ServiceTitan": "Added to your CRM",
+    "Comfort Club, active": "Service plan, active",
+    "AC blowing warm air": "Boiler won't fire",
+    "Comfort Club member": "Service plan member",
+    "Hi, is this Summit?": "Hi, is this Pinebrook?",
+    "Furnace repair": "Burner repair",
+    "Trane furnace": "Oil furnace",
+    "Water heater": "Oil delivery",
+    "Member found": "Account found",
+    "Gold member": "Auto delivery",
+    "AC repair": "Oil delivery"
+   }
+  },
+  "outbound": {
+   "meta": "Texts, AI calls and emails that book fills, burner tune-ups and plan renewals, and move will-call customers to automatic delivery.",
+   "hero": {
+    "title": [
+     "Your customers,",
+     "back on the route."
+    ],
+    "sub": "Will-call fills, tune-ups and plan renewals, booked by AI."
+   },
+   "film_label": "Product animation: service plan customers due for a burner tune-up called, texted and booked",
+   "why": [
+    {
+     "title": "Every channel, one sequence",
+     "text": "Text, AI call, email and mail, in the order you set."
+    },
+    {
+     "title": "Audiences from your records",
+     "text": "Will-call, automatic delivery or lapsed plans, pulled from your system."
+    },
+    {
+     "title": "Remembers the last delivery",
+     "text": "Personal to their last fill or visit, so more customers book."
+    }
+   ],
+   "faq": [
+    {
+     "q": "Can it move will-call customers to automatic delivery?",
+     "a": "Yes. Build a campaign for will-call accounts and Avoca offers automatic delivery while it books their next fill. Customers who say yes are flagged for your team to set up."
+    },
+    {
+     "q": "What campaigns do fuel dealers run with Outbound?",
+     "a": "Common ones are fall fills, pre-buy and budget plan sign-ups, service plan renewals and burner or boiler tune-ups. You pick the audience and the message, and Avoca books the replies."
+    },
+    {
+     "q": "Will it text customers who already have a delivery coming?",
+     "a": "Not unless you want it to. Audiences come from your records, so you can leave out open orders, recent fills or accounts on credit hold."
+    }
+   ],
+   "close": "Fill your route before the cold",
+   "anim": {
+    "Hi Dana, your tune-up is due. Thursday 8–10 AM?": "Hi Dana, your burner tune-up is due. Thursday 8–10 AM?",
+    "Book members due for a tune-up.": "Book plan customers due for a tune-up.",
+    "Unsold estimates": "Will-call accounts",
+    "Furnace Tune-Up": "Burner Tune-Up",
+    "1,240 members": "1,240 customers",
+    "ServiceTitan": "your CRM",
+    "Memberships": "Service plans",
+    "Carrier AC": "Weil-McLain",
+    "AC repair": "Boiler repair"
+   }
+  },
+  "speed-to-lead": {
+   "meta": "AI reaches every new heating oil and propane lead in seconds and books the first delivery or service call.",
+   "hero": {
+    "title": [
+     "Every fuel lead,",
+     "booked in seconds."
+    ],
+    "sub": "AI texts and calls new oil and propane leads and books the first fill."
+   },
+   "film_label": "Product animation: an oil tank replacement lead texted in seconds and booked",
+   "why": [
+    {
+     "title": "A lead comes in",
+     "text": "From Google, Facebook or your website."
+    },
+    {
+     "title": "AI reaches out in seconds",
+     "text": "Tank size, gauge reading and address, then books."
+    },
+    {
+     "title": "Booked in your CRM",
+     "text": "Tracked from lead to first delivery."
+    }
+   ],
+   "features": {
+    "title": "Reach every lead in a minute",
+    "sub": "Avoca texts and calls new fuel leads until the delivery is booked.",
+    "items": [
+     {
+      "title": "Text Google leads",
+      "text": "Google leads get a text with delivery days in about a minute, and book by reply."
+     },
+     {
+      "title": "Call web leads instantly",
+      "text": "A text with open days, then an AI call straight away. Booked on the call."
+     },
+     {
+      "title": "Follow up until they reply",
+      "text": "No answer? Avoca follows up on your cadence and stops once they reply or book."
+     },
+     {
+      "title": "Connect any lead source",
+      "text": "Post leads from forms or price sites by API or webhook. Avoca books them."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "Can it handle new customers shopping on price?",
+     "a": "Yes. Avoca quotes your posted price and minimum, answers tank and payment questions, and books the first fill before they call the next dealer."
+    },
+    {
+     "q": "What about propane customers switching from another company?",
+     "a": "Avoca asks who owns the tank, its size and the gauge reading, then books the switch your way, including any leak check you require."
+    },
+    {
+     "q": "Does it reply to leads at night and on weekends?",
+     "a": "Yes. New leads get a reply in seconds at any hour, and the booking goes on your next open route day or service window."
+    }
+   ],
+   "close": "Be first to every new customer",
+   "anim": {
+    "Hi Ryan, it's Alex from Summit Ridge! Got your website request. Openings Wed, Thu or Fri. Which works?": "Hi Ryan, it's Alex from Pinebrook! Got your website request. Openings Wed, Thu or Fri. Which works?",
+    "Hi Dana, it's Alex from Summit Ridge! Got your Angi request. Openings Wed, Thu or Fri. Which works?": "Hi Dana, it's Alex from Pinebrook! Got your Google request. We deliver Wed, Thu or Fri. Which works?",
+    "Hi Kim, it's Alex from Summit Ridge! Got your request. Which day works for you?": "Hi Kim, it's Alex from Pinebrook! Got your request. Which day works for you?",
+    "Angi leads get a text with open dates in about a minute, and book by reply.": "Google leads get a text with delivery days in about a minute, and book by reply.",
+    "Hi Ryan, it's Alex from Summit Ridge, calling about your AC.": "Hi Ryan, it's Alex from Pinebrook, calling about your heat.",
+    "Hi Tom, Comfort Air here. Leaking, or just old?": "Hi Tom, Pinebrook here. Leaking, or just old?",
+    "You're booked: Thursday, 8 to 10 AM.": "You're on Thursday's delivery route.",
+    "Summit Ridge Heating &amp; Air": "Pinebrook Heating Oil &amp; Propane",
+    "Missed call from Summit Ridge": "Missed call from Pinebrook",
+    "Need a water heater quote.": "Need an oil tank quote.",
+    "Water heater replacement": "Oil tank replacement",
+    "Furnace tune-up · 80020": "Burner tune-up · 01605",
+    "AC not cooling · 80027": "No heat · 01603",
+    "Text marketplace leads": "Text Google leads",
+    "Clogged drain · 80301": "Propane switch · 01604",
+    "Water heater estimate": "Oil tank estimate",
+    "Water heater · 80211": "Oil delivery · 01602",
+    "Job in ServiceTitan": "Job in your CRM",
+    "Furnace tune-up": "Burner tune-up",
+    "New lead · Angi": "New lead · Google",
+    "Duct cleaning": "Oil delivery",
+    "Water heater": "Oil tank",
+    "New AC quote": "Propane quote",
+    "AC repair": "Propane fill",
+    "Angi lead": "Google lead"
+   }
+  },
+  "web-chat": {
+   "meta": "AI chat for your fuel company's website that quotes delivery, answers tank questions and books fills and service.",
+   "hero": {
+    "title": [
+     "A chatbot that",
+     "actually books the fill."
+    ],
+    "sub": "It answers price, minimum and tank questions, then books the delivery in the chat."
+   },
+   "film_label": "Product animation: a same-day delivery question turns into a booked fill",
+   "why": [
+    {
+     "title": "Answers in seconds",
+     "text": "Prices, minimums and delivery area, from your own answers."
+    },
+    {
+     "title": "Qualifies the visitor",
+     "text": "Gets fuel type, tank size and address before it books."
+    },
+    {
+     "title": "Books in your CRM",
+     "text": "The order lands in your CRM while they're still chatting."
+    }
+   ],
+   "features": {
+    "title": "Where other chatbots stop",
+    "sub": "Most website chatbots can't answer a real question.\nOurs quotes the fill, then books it right in the chat.",
+    "vs": {
+     "ask": "Visitor asks",
+     "them": "Typical chatbot",
+     "rows": [
+      [
+       "I'm almost out of oil.",
+       "Please choose: Sales, Service or Billing.",
+       false,
+       "Let's get you on the next route."
+      ],
+      [
+       "What's your price today?",
+       "Please call our office for pricing.",
+       false,
+       "$3.89 a gallon, 100 gallon minimum."
+      ],
+      [
+       "Can you come tomorrow?",
+       "Leave your email and we'll reach out.",
+       false,
+       "Here's what's open tomorrow.",
+       {
+        "slots": [
+         "Thu morning",
+         "Thu afternoon",
+         "Fri morning"
+        ],
+        "pick": 0
+       }
+      ]
+     ],
+     "end": {
+      "label": "How the chat ends",
+      "them": "Visitor leaves",
+      "us": "Fill booked in your CRM"
+     }
+    }
+   },
+   "faq": [
+    {
+     "q": "Can the chat quote our daily oil price?",
+     "a": "Yes. Your team updates the price and Avoca quotes it with your minimums and any fees. If you'd rather not post prices, it takes the order and your office confirms."
+    },
+    {
+     "q": "Will it handle propane and service questions too?",
+     "a": "Yes. It answers from your own Q&A on fuel, service plans and repairs, and books service calls on your tech schedule."
+    },
+    {
+     "q": "What if a visitor reports a leak or no heat?",
+     "a": "You set what counts as urgent. Those chats alert your team with the full conversation, so someone can act right away."
+    }
+   ],
+   "close": "Book fills from every chat",
+   "anim": {
+    "Yes, we cover Lakewood. An AC tune-up is $89. Want me to find a time?": "Yes, we deliver there. Oil is $3.89 a gallon, 100 gallon minimum. Want a delivery?",
+    "Hi Jordan, still need that water heater? Friday 10 to 12 is open.": "Hi Jordan, still switching to propane? Friday 10 to 12 is open.",
+    "Yes! Diagnostic is $89, waived with the repair.": "Yes! Same-day delivery adds a $50 rush fee.",
+    "Do you cover Lakewood? What's a tune-up cost?": "Do you deliver to Shrewsbury? What's oil today?",
+    "Heating &amp; cooling you can count on": "Heat you can count on all winter",
+    "Water is coming through my ceiling!": "Oil is leaking from my tank!",
+    "Do you service tankless heaters?": "Do you deliver propane?",
+    "Yes, we install and repair them.": "Yes, plus tank installs and service.",
+    "My furnace is blowing cold air.": "My boiler won't fire up.",
+    "Happy to help. Gas or electric?": "Happy to help. Own or leased tank?",
+    "Same-day repairs and tune-ups.": "Heating oil, propane and service.",
+    "Summit Ridge Heating &amp; Air": "Pinebrook Heating Oil &amp; Propane",
+    "Heating, cooling and plumbing.": "Heating oil, propane and service.",
+    "Need a new water heater.": "Switching to you for propane.",
+    "Sarah Kim, 512-555-0176": "Sarah Kim, 508-555-0176",
+    "comfortairaustin.com": "pinebrookoil.com",
+    "Same-day AC repair?": "Same-day oil delivery?",
+    "summitridgeair.com": "pinebrookoil.com",
+    "Heating &amp; Air": "Heating Oil &amp; Propane",
+    "What Austin says": "What Worcester says",
+    "Tankless repair": "Propane delivery",
+    "Summit Ridge": "Pinebrook",
+    "Comfort Air": "Pinebrook",
+    "Air quality": "Tank installs",
+    "Austin, TX": "Worcester, MA",
+    "Job booked": "Fill booked",
+    "AC repair": "Oil delivery",
+    "Heating": "Propane"
+   }
+  },
+  "simple-scheduler": {
+   "meta": "Online booking for fuel dealers. Customers book burner service and tune-ups from your website, straight into your CRM.",
+   "hero": {
+    "title": [
+     "Your website",
+     "books the tune-up."
+    ],
+    "sub": "Customers book burner service and tune-ups online, without calling the office."
+   },
+   "film_label": "Product animation: a visitor books a burner repair in under a minute",
+   "why": [
+    {
+     "title": "Simple to book",
+     "text": "Customers book in a few taps without making an account."
+    },
+    {
+     "title": "Synced with your schedule",
+     "text": "It only offers the times your techs can actually take."
+    },
+    {
+     "title": "Live in minutes",
+     "text": "Add your logo and services and it's ready for your site."
+    }
+   ],
+   "features": {
+    "title": "Online booking that fills your calendar",
+    "sub": "Customers book from your site or Google, straight into open slots in your CRM.",
+    "items": [
+     {
+      "title": "Built to turn visitors into booked calls",
+      "text": "Pick the service, add a number, choose a window. That's the whole flow."
+     },
+     {
+      "title": "Half-finished bookings still get booked",
+      "text": "If someone leaves mid-booking, a text a few minutes later helps them finish."
+     },
+     {
+      "title": "Looks like part of your website",
+      "text": "Set your color and logo and watch the live preview update as you go."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "Which services should we put online?",
+     "a": "Most fuel dealers start with burner and boiler tune-ups, no-heat repairs and AC tune-ups if they run HVAC. You choose which services show and which windows are open."
+    },
+    {
+     "q": "Will it book a tech who isn't available?",
+     "a": "No. It only shows windows your schedule can take, so nobody has to call the customer back to move them."
+    },
+    {
+     "q": "What happens when the schedule fills up in a cold snap?",
+     "a": "Full windows simply disappear, and customers pick the next open one. Your office isn't stuck juggling overbookings."
+    }
+   ],
+   "close": "Let customers book themselves",
+   "extra": {
+    "gband": {
+     "query": "oil burner service near me",
+     "ads": [
+      {
+       "name": "Pinebrook Heating Oil & Propane",
+       "rating": "4.9",
+       "reviews": "318",
+       "meta": "12 years in business · Serves Worcester",
+       "hours": "Open 24 hours · (508) 555-0142",
+       "book": true
+      },
+      {
+       "name": "Pine Hollow Fuel Co.",
+       "rating": "4.7",
+       "reviews": "96",
+       "meta": "8 years in business · Serves Worcester",
+       "hours": "Open · Closes 6 PM · (508) 555-0187",
+       "book": false
+      }
+     ],
+     "booked": [
+      "You're booked",
+      "Fri, Dec 11 · 10 AM–12 PM",
+      "Added to your CRM"
+     ]
+    }
+   },
+   "anim": {
+    "Hi Dana, it's Summit Ridge. Want to finish booking your furnace repair? Thursday 2–4 PM is open.": "Hi Dana, it's Pinebrook. Want to finish booking your heating repair? Thursday 2–4 PM is open.",
+    "Hi Sam, still need your water heater visit? Tomorrow 9–11 AM?": "Hi Sam, still need your burner tune-up? Tomorrow 9–11 AM?",
+    "Heating &amp; cooling you can count on": "Heat you can count on all winter",
+    "Same-day repairs and tune-ups.": "Heating oil, propane and service.",
+    "Booked · Added to ServiceTitan": "Booked · Added to your CRM",
+    "Summit Ridge Heating &amp; Air": "Pinebrook Heating Oil &amp; Propane",
+    "summitridgeair.com/book": "pinebrookoil.com/book",
+    "Your ServiceTitan board": "Your service schedule",
+    "Added to ServiceTitan": "Added to your CRM",
+    "comfortairaustin.com": "pinebrookoil.com",
+    "summitridge.com/book": "pinebrookoil.com/book",
+    "What Austin says": "What Worcester says",
+    "summit-ridge.png": "pinebrook.png",
+    "Summit Ridge": "Pinebrook",
+    "Comfort Air": "Pinebrook",
+    "Air quality": "Tank installs",
+    "Austin, TX": "Worcester, MA",
+    "Electrical": "Tune-up",
+    "AC repair": "Burner repair",
+    "Plumbing": "Oil delivery",
+    "Heating": "Propane"
+   }
+  },
+  "human-in-the-loop": {
+   "meta": "Human in the Loop puts Avoca's in-house CSRs behind the AI CSR for fuel dealers. When a call needs a person, they pick up with the full story and book it.",
+   "hero": {
+    "title": [
+     "The AI CSR with",
+     "real people behind it."
+    ],
+    "sub": "Avoca's own in-house CSRs, trained for the AI handoff on fuel and service calls."
+   },
+   "film_label": "Product animation: the AI hands a service plan call to Jackie, an Avoca CSR, with the call summary, and she books it",
+   "why": [
+    {
+     "title": "Our own in-house CSRs",
+     "text": "A team at Avoca that steps in when a call needs a person."
+    },
+    {
+     "title": "Trained for the Avoca handoff",
+     "text": "They read the AI's summary, account and tank details first."
+    },
+    {
+     "title": "Books it in your CRM",
+     "text": "Our CSR finishes the call and books the delivery or visit."
+    }
+   ],
+   "faq": [
+    {
+     "q": "What kinds of fuel calls go to a person?",
+     "a": "You decide. Common ones are callers who ask for someone, account disputes and plan questions you'd rather a person answer. Everything else stays with the AI."
+    },
+    {
+     "q": "Do your CSRs know heating oil and propane?",
+     "a": "They're trained on home services and set up with your rules, prices and delivery area. They read the AI's summary before they say hello."
+    },
+    {
+     "q": "Can calls still go to my own office?",
+     "a": "Yes. You can send some calls to your team during business hours and to Avoca's CSRs after hours or when the lines are busy."
+    }
+   ],
+   "close": "Put real people behind your AI",
+   "extra": {
+    "route": {
+     "label": "Calls come in one at a time. Routine calls like an oil delivery go to Avoca's AI, and a caller who asks for a person or has a budget plan question goes to Avoca's CSRs. Each booking fills an overall booking rate bar: the AI's bookings take it most of the way, and the CSRs' bookings take it higher than AI alone.",
+     "calls": [
+      [
+       "Oil delivery",
+       "ai",
+       "drop"
+      ],
+      [
+       "No heat",
+       "ai",
+       "thermometer-cold"
+      ],
+      [
+       "Asks for a person",
+       "csr",
+       "user"
+      ],
+      [
+       "Propane refill",
+       "ai",
+       "drop"
+      ],
+      [
+       "Budget plan question",
+       "csr",
+       "shield-check"
+      ],
+      [
+       "Reschedule",
+       "ai",
+       "calendar-check"
+      ]
+     ]
+    }
+   },
+   "anim": {
+    "Yes, it's under warranty. Can I talk to a person?": "Yes, I'm on a service plan. Can I talk to a person?",
+    "Hi Maria, is this about your furnace?": "Hi Maria, is this about your heat?",
+    "Warranty question": "Service plan question",
+    "In ServiceTitan": "In your CRM",
+    "Warranty repair": "Burner repair"
+   }
+  },
+  "coach": {
+   "meta": "Score every call at your fuel company, catch missed orders and automatic delivery offers, and coach every CSR on your rubric.",
+   "hero": {
+    "title": [
+     "Every call,",
+     "a coaching moment."
+    ],
+    "sub": "Score every order and service call, and coach every CSR."
+   },
+   "film_label": "Product animation: a heating oil call scored and coached",
+   "why": [
+    {
+     "title": "Records every call",
+     "text": "AI and CSR, deliveries and service."
+    },
+    {
+     "title": "Scores it on your rubric",
+     "text": "Tank level, price, minimum, automatic delivery."
+    },
+    {
+     "title": "Turns misses into coaching",
+     "text": "The exact moment, flagged."
+    }
+   ],
+   "features": {
+    "title": "Coach every call, lift your booking rate",
+    "sub": "Every call scored, so you know who to coach and why.",
+    "items": [
+     {
+      "title": "Score every call on your scorecard",
+      "text": "Each call graded on your rubric, from tank level to delivery details."
+     },
+     {
+      "title": "See your real booking rate",
+      "text": "Coach catches calls logged wrong, like a real order marked Excused, and fixes them."
+     },
+     {
+      "title": "Catch the moment an order slipped",
+      "text": "Every unbooked call gets a reason, the moment it slipped and a follow-up task."
+     },
+     {
+      "title": "Know who needs coaching this week",
+      "text": "Booking rate and score for every CSR, with anyone below your bar flagged."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "Can Coach check if CSRs offer automatic delivery?",
+     "a": "Yes. Add it to your rubric and every call is scored on it, with the moment it was or wasn't offered. Will-call customers who keep running low are easy to spot."
+    },
+    {
+     "q": "Does it score our own CSRs or only the AI?",
+     "a": "Both. Coach reviews calls handled by your team and by Avoca's AI against the same scorecard."
+    },
+    {
+     "q": "What do you need from us to get started?",
+     "a": "Access to your call recordings and the rubric you want to use. If you don't have a scorecard yet, we help you build one."
+    }
+   ],
+   "close": "Coach every call",
+   "anim": {
+    "Old system? Offer a replacement and the Comfort Club.": "Ran out twice? Offer automatic delivery.",
+    "AC quit last night. It's 85 upstairs.": "Ran out of oil. It's 50 in the house.",
+    "How much for a new water heater?": "How much for a new oil tank?",
+    "Quote the tune-up price here.": "Quote today's price here.",
+    "Updated in ServiceTitan": "Updated in your CRM",
+    "How much is a tune-up?": "What's your oil price today?",
+    "My AC isn’t cooling.": "We ran out of oil.",
+    "Diagnostic is $89.": "Restart fee is $95.",
+    "It’s 15 years old.": "Second time this winter.",
+    "Membership offer": "Auto-delivery offer",
+    "Missed upsell": "Missed offer",
+    "CSR · Austin": "CSR · Worcester",
+    "CSR · Dallas": "CSR · Hartford",
+    "CSR · Tampa": "CSR · Nashua",
+    "Diagnosis": "Tank level"
+   }
+  },
+  "direct-mail": {
+   "meta": "Branded postcards for heating oil and propane dealers, mailed to the right homes and tracked to orders and service calls.",
+   "hero": {
+    "title": [
+     "Direct mail,",
+     "supercharged."
+    ],
+    "sub": "Launch fill and tune-up postcards in a day."
+   },
+   "film_label": "Direct mail header video",
+   "why": [
+    {
+     "title": "Pick the homes",
+     "text": "Around a new account, by zip code or from your CRM."
+    },
+    {
+     "title": "AI designs the card",
+     "text": "Your logo, trucks and offer, ready to print."
+    },
+    {
+     "title": "Tracked to revenue",
+     "text": "Every call and order tied to the card."
+    }
+   ],
+   "features": {
+    "title": "Direct mail that fills your schedule",
+    "sub": "Designed, approved and mailed in a day, all in one place.",
+    "items": [
+     {
+      "title": "AI-Designed in Your Brand",
+      "text": "Turn last year's card into a fall fill or tune-up offer in a minute."
+     },
+     {
+      "title": "Mail the Right Homes",
+      "text": "Advanced targeting like Radius Blast. Mail every home around a new account."
+     },
+     {
+      "title": "Follow Up With a Text to Close the Deal",
+      "text": "When the card lands, a text follows up and books the delivery."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "Who should a fuel dealer mail?",
+     "a": "Common lists are homes near your current customers, lapsed accounts and will-call customers you'd like on automatic delivery. Pull them from your CRM or draw a radius on the map."
+    },
+    {
+     "q": "When should we mail?",
+     "a": "Many dealers mail ahead of heating season for fills, pre-buy and tune-ups. A card can be designed and sent in a day, so you can mail when the weather turns."
+    },
+    {
+     "q": "How do we know a card worked?",
+     "a": "Each card carries a tracked number and QR code, and new bookings are matched by address. You see the calls and jobs tied back to the campaign."
+    }
+   ],
+   "close": "Fill the route on every street",
+   "extra": {
+    "track": {
+     "campaign": "Fall tune-up mailer"
+    }
+   },
+   "anim": {
+    "Hi Maria, it's Brody Pennell. Did our fall tune-up card reach you? We can come Thursday, 8 to 10 AM, for $80.": "Hi Maria, it's Pinebrook. Did our fall tune-up card reach you? We can come Thursday, 8 to 10 AM, for $80.",
+    "Your neighbor just chose Comfort Air.": "Your neighbor just chose Pinebrook.",
+    "Regular $149. Offer ends Aug 31.": "Regular $189. Offer ends Sep 30.",
+    "Brody Pennell · Tune-up postcard": "Pinebrook · Tune-up postcard",
+    "Make it a fall furnace tune-up": "Make it a fall burner tune-up",
+    "*****AUTO**5-DIGIT 78704": "*****AUTO**5-DIGIT 01605",
+    "comfortairaustin.com": "pinebrookoil.com",
+    "AC install complete": "Boiler install complete",
+    "A/C install · today": "Boiler install · today",
+    "Lower summer bills": "Lower winter bills",
+    "Free furnace check": "Free tank check",
+    "Austin TX 78704": "Worcester MA 01605",
+    "(512) 555-0140": "(508) 555-0140",
+    "Brody Pennell": "Pinebrook",
+    "Comfort Air": "Pinebrook",
+    "A/C tune-up": "Burner tune-up",
+    "$89 tune-up": "$89 burner tune-up",
+    "Furnace": "Burner"
+   }
+  },
+  "google-lsa": {
+   "meta": "Avoca answers every Call, Message and Book tap on your Google Local Services ad and books heating service into your CRM.",
+   "hero": {
+    "title": [
+     "Convert every",
+     "Google LSA lead."
+    ],
+    "sub": "Avoca answers every no-heat and service lead from your ad, day or night."
+   },
+   "film_label": "Product animation: an LSA message about a burner that won't fire called back and booked",
+   "why": [
+    {
+     "title": "Tap Call: AI CSR answers"
+    },
+    {
+     "title": "Tap Message: Speed to Lead answers"
+    },
+    {
+     "title": "Tap Book: Simple Scheduler"
+    }
+   ],
+   "features": {
+    "title": "Turn Google leads into booked jobs",
+    "sub": "Every LSA lead answered in Google's messaging and booked into your CRM.",
+    "items": [
+     {
+      "title": "Answer every message in seconds",
+      "text": "Avoca replies inside Google's LSA messaging, day or night, and books the service call."
+     },
+     {
+      "title": "Land every job in your CRM",
+      "text": "Each job comes in with the name, address, service and LSA campaign, so dispatch has everything."
+     },
+     {
+      "title": "Flag bad leads for a credit",
+      "text": "Rate out-of-area or wrong-service leads to Google and request the credit."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "What if an LSA caller really wants an oil delivery?",
+     "a": "Avoca handles it like any other call. It takes the order or books the service, and the lead source is logged with the job."
+    },
+    {
+     "q": "What about leads outside our service area?",
+     "a": "Avoca checks the address against your service area. Out-of-area leads are turned down politely and can be rated to Google for a credit."
+    },
+    {
+     "q": "Will this change my ad settings?",
+     "a": "No. Avoca answers the calls, messages and bookings your ad already gets. Budget and bidding stay in your Google account."
+    }
+   ],
+   "close": "Get more from every ad dollar",
+   "extra": {
+    "gband": {
+     "query": "oil burner service near me",
+     "ads": [
+      {
+       "name": "Pinebrook Heating Oil & Propane",
+       "rating": "4.9",
+       "reviews": "318",
+       "meta": "12 years in business · Serves Worcester",
+       "hours": "Open 24 hours · (508) 555-0142",
+       "book": true
+      },
+      {
+       "name": "Pine Hollow Fuel Co.",
+       "rating": "4.7",
+       "reviews": "96",
+       "meta": "8 years in business · Serves Worcester",
+       "hours": "Open · Closes 6 PM · (508) 555-0187",
+       "book": false
+      }
+     ],
+     "booked": [
+      "You're booked",
+      "Fri, Dec 11 · 10 AM–12 PM",
+      "Added to your CRM"
+     ]
+    }
+   },
+   "anim": {
+    "Hi Dana, a plumber can come tomorrow, 8 to 10 AM. Does that work?": "Hi Dana, a tech can come tomorrow, 8 to 10 AM. Does that work?",
+    "My water heater is leaking. Can someone come tomorrow?": "My boiler is leaking. Can someone come tomorrow?",
+    "Hi Dan, it's Comfort Air. Still banging?": "Hi Dan, it's Pinebrook. Still no heat?",
+    "Sorry, Elko is outside our service area.": "Sorry, Hartford is outside our service area.",
+    "Need a furnace repair in Elko.": "Need a furnace repair in Hartford.",
+    "Summit Ridge Heating &amp; Air": "Pinebrook Heating Oil &amp; Propane",
+    "My furnace is banging. Today?": "My burner won't fire. Today?",
+    "Yes, every time it starts.": "Yes, it keeps locking out.",
+    "Your ServiceTitan board": "Your service schedule",
+    "ServiceTitan · New job": "CRM · New job",
+    "Heating · Austin, TX": "Heating · Worcester, MA",
+    "Water heater repair": "Boiler repair",
+    "14 Alder Ct, Reno": "14 Alder Ct, Worcester",
+    "Furnace repair": "Burner repair",
+    "Comfort Air": "Pinebrook"
+   }
+  }
+ }
+}

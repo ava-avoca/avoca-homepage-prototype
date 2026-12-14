@@ -15,6 +15,7 @@
   --ombre-3: #0b4a9e;       /* Deep Blue: the step between Avoca Blue and navy */
   --navy-deep: #08142f;     /* Deep Navy: ground for dark sections, so navy cards sit on top */
   --orange: #f35920;        /* Orange: the one warm accent, used sparingly (3 to 5%) */
+  --orange-deep: #aa3e16;   /* Deep Orange: orange under 30% black, for fills and text that need the contrast (replaced Rust, Dec 13) */
 
   /* ---------- Color: grounds ---------- */
   --cream: #efe8dc;         /* Parchment: muted panels, tiles, light text on navy */
@@ -32,7 +33,6 @@
   /* not brand colours; Noodling palette, Figma node 125:852 */
   --earth-espresso: #37241b;   /* Espresso: illustration accent */
   --earth-oxblood: #5f301f;   /* Oxblood: illustration accent */
-  --earth-rust: #ae6022;   /* Rust: illustration accent */
   --earth-ochre: #cb9211;   /* Ochre: illustration accent */
   --earth-taupe: #a2937e;   /* Taupe: illustration accent */
 

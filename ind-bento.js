@@ -44,6 +44,8 @@
   const MOBILE = { 5: [[1, 3, 4, 2], [4, 3, 4, 2], [1, 2, 6, 1], [3, 2, 6, 1], [5, 2, 6, 1]], 3: [[1, 3, 4, 3], [4, 3, 4, 2], [4, 3, 6, 1]], 2: [[1, 3, 4, 3], [4, 3, 4, 3]] };
   SLIDES.forEach((tiles) => { const rest = tiles.filter((t) => !t.m); tiles.forEach((t) => { t.mb = t.m ? [1, 6, 1, 3] : MOBILE[rest.length][rest.indexOf(t)]; }); });
   const TILES = SLIDES.flat();
+  // (Dec 14) tiles open their industry page; industries without one (Pools, Lawn Care, Cleaning) go to customers
+  const IND_HREF = (n) => ({"HVAC": "industry-hvac.html", "Plumbing": "industry-plumbing.html", "Electrical": "industry-electrical.html", "Roofing": "industry-roofing.html", "Pest Control": "industry-pest-control.html", "Garage Door": "industry-garage-door.html", "Energy & Fuel": "industry-energy.html", "Auto Repair": "industry-auto.html", "Movers": "industry-movers.html", "Restoration": "industry-restoration.html", "Home Services": "industry-home-services.html", "Junk Removal": "industry-junk-removal.html"})[n] || "customers.html";
   // false = the original auto-scrolling strip (for now); true = the four-slide grid with arrows. Both are kept.
   const SLIDER = false;
   const MARQUEE = [
@@ -78,7 +80,7 @@
   const place = (t) => { const [c, cs, r, rs] = t.d, [mc, mcs, mr, mrs] = t.mb; return `--c:${c};--cs:${cs};--r:${r};--rs:${rs};--mc:${mc};--mcs:${mcs};--mr:${mr};--mrs:${mrs}`; };
   const tileHtml = (t) => {
     const big = !!t.m; /* the hero carries the product / customer card; every tile gets an industry tag */
-    return `<a class="ib-tile" style="${place(t)}" href="customers.html" aria-label="${esc(t.ind)}" draggable="false">
+    return `<a class="ib-tile" style="${place(t)}" href="${IND_HREF(t.ind)}" aria-label="${esc(t.ind)}" draggable="false">
       <img src="${t.img}" alt="" loading="lazy" decoding="async" draggable="false"${t.pos ? ` style="object-position:${t.pos}"` : ""}>
       ${big ? `<span class="ib-card mo${t.m.logo ? " has-logo" : ""}">${t.m.logo ? `<span class="ib-logo"><img src="${t.m.logo}" alt="${esc(t.m.co || "")}" loading="lazy"></span>` : ""}<span class="ib-mo-main">${moment(t.m)}</span></span>` : ""}<span class="ib-card tag${big ? " top" : ""}"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}<span class="btn-blk" aria-hidden="true"><svg class="btn-blk-ar" data-lt="arrow-right" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span></a>`;
   };
@@ -118,7 +120,7 @@
   // two passes side by side; the strip slides one pass width and loops (the second pass is decorative)
     grid.innerHTML = [0, 1].map((pass) => MARQUEE.map((t) => {
     const [c, cs, r, rs] = t.at, big = cs === 4 && rs === 4, /* product moments only on the big callout squares; the rest get an industry tag */ place = `grid-column:${c + pass * PASS} / span ${cs};grid-row:${r} / span ${rs}`;
-    return `<a class="ib-tile" style="${place}" href="customers.html" ${pass ? 'aria-hidden="true" tabindex="-1"' : `aria-label="${esc(t.ind)}"`}>
+    return `<a class="ib-tile" style="${place}" href="${IND_HREF(t.ind)}" ${pass ? 'aria-hidden="true" tabindex="-1"' : `aria-label="${esc(t.ind)}"`}>
       <img src="${t.img}" alt="" loading="lazy" decoding="async"${t.pos ? ` style="object-position:${t.pos}"` : ""}>
       ${big ? `<span class="ib-card mo${t.m.logo ? " has-logo" : ""}">${t.m.logo ? `<span class="ib-logo"><img src="${t.m.logo}" alt="${esc(t.m.co || "")}" loading="lazy"></span>` : ""}<span class="ib-mo-main">${moment(t.m)}</span></span><span class="ib-card tag top"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}<span class="btn-blk" aria-hidden="true"><svg class="btn-blk-ar" data-lt="arrow-right" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span>`
         : `<span class="ib-card tag"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}<span class="btn-blk" aria-hidden="true"><svg class="btn-blk-ar" data-lt="arrow-right" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span>`}</a>`;

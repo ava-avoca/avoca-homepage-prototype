@@ -1,0 +1,822 @@
+{
+ "industry": "pest-control",
+ "business": "Greenleaf Pest Control",
+ "pages": {
+  "inbound": {
+   "meta": "An AI CSR for pest control. Avoca answers every ant, rodent and termite call day or night and books it in your CRM.",
+   "hero": {
+    "title": [
+     "The AI CSR built",
+     "for pest control."
+    ],
+    "sub": "Answer every pest call and book it into your CRM, day or night."
+   },
+   "film_label": "Product animation: a late-night roof rat call answered and booked",
+   "why": [
+    {
+     "title": "Works the way your team works",
+     "text": "Your service area, plans, prep rules and handoffs."
+    },
+    {
+     "title": "Sounds like your brand",
+     "text": "Your name, your greeting, your tone."
+    },
+    {
+     "title": "Books into your CRM",
+     "text": "Reads your routes, so it never overbooks a tech."
+    }
+   ],
+   "features": {
+    "title": "Built for the hard calls",
+    "sub": "Anyone can spin up an AI CSR nowadays.\nBut will yours book the job?",
+    "vs": {
+     "ask": "Dana asks",
+     "them": "Average AI CSR",
+     "rows": [
+      [
+       "The ants are back in my kitchen.",
+       "Can I get your name and address?",
+       false,
+       "Hi Dana, let's get your ants re-treated."
+      ],
+      [
+       "Is that covered by my plan?",
+       "I can't see your plan.",
+       false,
+       "Yes, your quarterly plan covers it."
+      ],
+      [
+       "Can someone come tomorrow?",
+       "I'll take a message.",
+       false,
+       "You're booked tomorrow, 8 to 10 AM."
+      ]
+     ],
+     "end": {
+      "label": "How the call ends",
+      "them": "Waiting on a callback",
+      "us": "Re-treat booked"
+     }
+    }
+   },
+   "faq": [
+    {
+     "q": "Can it tell a covered re-service from a new job?",
+     "a": "Yes. Avoca finds the caller in your CRM, sees their plan and books a free re-treat or quotes a new service by your rules."
+    },
+    {
+     "q": "Does it work with PestPac and FieldRoutes?",
+     "a": "Yes. Avoca books into the major pest control platforms, including PestPac and FieldRoutes. Jobs land on your schedule with the pest, pets and notes."
+    },
+    {
+     "q": "How does it handle urgent calls like stinging insects?",
+     "a": "You decide what counts as urgent. Avoca books the soonest slot your rules allow, or alerts your on-call tech for things like a wasp nest by the front door."
+    }
+   ],
+   "close": "Never miss another pest call",
+   "anim": {
+    "Avoca recognises the emergency and alerts your on-call tech with the details, right away.": "Avoca spots an urgent call, like bees in a wall, and alerts your on-call tech right away.",
+    "Avoca finds the caller in your CRM before hello, membership and address included.": "Avoca finds the caller in your CRM before hello, plan and address included.",
+    "When a caller wants a person, your CSR sees who, what and the equipment first.": "When a caller wants a person, your CSR sees who, what and the pest first.",
+    "Marcus can be there at 7 AM. No dispatch fee.": "Marcus can be there at 7 AM. Your plan covers it.",
+    "AC grinding again after Monday's repair": "Roaches back after Monday's service",
+    "Booked in ServiceTitan · Tomorrow 8–10": "Booked in FieldRoutes · Tomorrow 8–10",
+    "Hi Maria, is this about your furnace?": "Hi Maria, are the roof rats back?",
+    "Summit Heating and Air, this is Alex.": "Greenleaf Pest Control, this is Alex.",
+    "A 2 AM emergency reaches your tech": "An urgent call reaches your tech",
+    "Hi Alex! My AC stopped cooling.": "Hi Alex! We've got ants everywhere.",
+    "Mark Ellison · (512) 555-0169": "Mark Ellison · (813) 555-0169",
+    "Yes, the heat just quit.": "Yes, I hear them in the attic.",
+    "Jenna · Summit Ridge CSR": "Jenna · Greenleaf CSR",
+    "Carrier 24ACC6 AC, 2022": "German roaches, kitchen",
+    "Added to ServiceTitan": "Added to FieldRoutes",
+    "Comfort Club, active": "Quarterly plan, active",
+    "AC blowing warm air": "Ants in the kitchen",
+    "Comfort Club member": "Quarterly plan member",
+    "Hi, is this Summit?": "Hi, is this Greenleaf?",
+    "Furnace repair": "Rodent service",
+    "Trane furnace": "Bait stations",
+    "Water heater": "Wasp nest",
+    "Gold member": "Rodent plan",
+    "Equipment": "Pest",
+    "AC repair": "Ant treatment",
+    "No heat": "Ants inside",
+    "Tune-up": "Quarterly"
+   }
+  },
+  "outbound": {
+   "meta": "Texts, AI calls and emails that book termite inspections, seasonal add-ons and lapsed quarterly plans.",
+   "hero": {
+    "title": [
+     "Your customers,",
+     "back on the route."
+    ],
+    "sub": "Termite inspections, mosquito add-ons and lapsed plans, booked by AI."
+   },
+   "film_label": "Product animation: quarterly plan members due for a termite inspection called, texted and booked",
+   "why": [
+    {
+     "title": "Every channel, one sequence",
+     "text": "Text, AI call, email and mail, in the order you set."
+    },
+    {
+     "title": "Audiences from your CRM",
+     "text": "Plan members, lapsed accounts or one-time customers, from PestPac or FieldRoutes."
+    },
+    {
+     "title": "Remembers the last service",
+     "text": "Personal to their last treatment, so more customers book."
+    }
+   ],
+   "faq": [
+    {
+     "q": "Which outbound campaigns work for pest control?",
+     "a": "Common ones are termite inspections for plan members, mosquito and rodent add-ons, and winning back cancelled quarterly plans. You choose the audience and Avoca books the replies."
+    },
+    {
+     "q": "Can it turn one-time customers into plan members?",
+     "a": "Yes. Target one-time treatments from your CRM and Avoca offers your recurring plan, then books the initial service when they say yes."
+    },
+    {
+     "q": "Will it message customers who cancelled for a reason?",
+     "a": "Only if you include them. Audiences come from your records, so you can leave out do-not-contact accounts or open balances."
+    }
+   ],
+   "close": "Fill your slow weeks",
+   "anim": {
+    "Hi Dana, your tune-up is due. Thursday 8–10 AM?": "Hi Dana, your free termite check is due. Thu 8–10 AM?",
+    "Book members due for a tune-up.": "Book members due for a termite check.",
+    "him back for a tune-up?": "him back for a check-up?",
+    "Unsold estimates": "Termite estimates",
+    "Furnace Tune-Up": "Termite Inspection",
+    "Tune-up booked": "Check-up booked",
+    "ServiceTitan": "FieldRoutes",
+    "Memberships": "Quarterly plans",
+    "fixed your": "treated your",
+    "Carrier AC": "attic",
+    "AC repair": "Rat exclusion",
+    "8 yrs": "Roof rats"
+   }
+  },
+  "speed-to-lead": {
+   "meta": "AI reaches every new pest control lead in seconds, from every source, and books the first service in your CRM.",
+   "hero": {
+    "title": [
+     "Book every pest lead",
+     "within 30 seconds."
+    ],
+    "sub": "AI texts and calls every new lead in seconds and books the initial service."
+   },
+   "film_label": "Product animation: an Angi termite lead texted in seconds and booked",
+   "why": [
+    {
+     "title": "A lead comes in",
+     "text": "From Angi, Google, Yelp or your site."
+    },
+    {
+     "title": "AI reaches out in seconds",
+     "text": "Asks about the pest and pets, then books."
+    },
+    {
+     "title": "Booked in your CRM",
+     "text": "Tracked from lead to first service."
+    }
+   ],
+   "features": {
+    "title": "Reach every lead in a minute",
+    "sub": "Avoca texts and calls pest leads from every source until the service is booked.",
+    "items": [
+     {
+      "title": "Text marketplace leads",
+      "text": "Angi and Thumbtack leads get a text with open dates in about a minute, and book by reply."
+     },
+     {
+      "title": "Call web leads instantly",
+      "text": "A text with open dates, then an AI call straight away. Booked on the call."
+     },
+     {
+      "title": "Follow up until they reply",
+      "text": "No answer? Avoca follows up on your cadence and stops once they reply or book."
+     },
+     {
+      "title": "Connect any lead source",
+      "text": "Post leads by API or webhook. Avoca books them into PestPac or FieldRoutes."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "Can it quote pest control prices over text?",
+     "a": "Yes, from your own pricing. Avoca can quote an initial service, explain your recurring plan and book it, or send bigger jobs like termites to an inspection."
+    },
+    {
+     "q": "Does it ask the right questions before booking?",
+     "a": "It asks what your office would: the pest, where they're seeing it, pets and kids, and the address. Those notes go to the tech with the job."
+    },
+    {
+     "q": "What happens if the lead doesn't reply?",
+     "a": "Avoca follows up by text and call on your cadence and stops once they reply or book. You set how many touches and how far apart."
+    }
+   ],
+   "close": "Be first to every lead",
+   "anim": {
+    "Hi Ryan, it's Alex from Summit Ridge! Got your website request. Openings Wed, Thu or Fri. Which works?": "Hi Ryan, it's Alex from Greenleaf! Got your website request. Openings Wed, Thu or Fri. Which works?",
+    "Hi Dana, it's Alex from Summit Ridge! Got your Angi request. Openings Wed, Thu or Fri. Which works?": "Hi Dana, it's Alex from Greenleaf! Got your Angi request. Openings Wed, Thu or Fri. Which works?",
+    "Hi Kim, it's Alex from Summit Ridge! Got your request. Which day works for you?": "Hi Kim, it's Alex from Greenleaf! Got your request. Which day works for you?",
+    "Hi Ryan, it's Alex from Summit Ridge, calling about your AC.": "Hi Ryan, it's Alex from Greenleaf, calling about the rats.",
+    "Hi Tom, Comfort Air here. Leaking, or just old?": "Hi Tom, Greenleaf here. Swarmers, or mud tubes?",
+    "Free estimate. Thu 10–12 or Fri 1–3?": "Free inspection. Thu 10–12 or Fri 1–3?",
+    "Summit Ridge Heating &amp; Air": "Greenleaf Pest Control",
+    "Missed call from Summit Ridge": "Missed call from Greenleaf",
+    "Hi Tom! Leaking, or just old?": "Hi Tom! Swarmers, or mud tubes?",
+    "Need a water heater quote.": "Need a termite quote.",
+    "Water heater replacement": "Termite inspection",
+    "Free estimate Thu 10–12?": "Free inspection Thu 10–12?",
+    "Just old. Need a price.": "Swarmers. Need a price.",
+    "Furnace tune-up · 80020": "Mosquito service · 33629",
+    "AC not cooling · 80027": "Roof rats · 33609",
+    "Clogged drain · 80301": "Ants in kitchen · 33611",
+    "Water heater estimate": "Termite inspection",
+    "Water heater · 80211": "Termites · 33606",
+    "Job in ServiceTitan": "Job in FieldRoutes",
+    "Estimate booked": "Inspection booked",
+    "Furnace tune-up": "Mosquito service",
+    "Duct cleaning": "Wasp nest",
+    "Water heater": "Termites",
+    "New AC quote": "Bed bug quote",
+    "AC repair": "Ant treatment"
+   }
+  },
+  "web-chat": {
+   "meta": "AI chat on your pest control website that answers pest questions, shares your pricing and books the service.",
+   "hero": {
+    "title": [
+     "A chatbot that",
+     "actually books the service."
+    ],
+    "sub": "It answers pest and pricing questions and books the visit without leaving the chat."
+   },
+   "film_label": "Product animation: a same-day ant question turns into a booked treatment",
+   "why": [
+    {
+     "title": "Answers in seconds",
+     "text": "From your own services, plans and pricing."
+    },
+    {
+     "title": "Qualifies the visitor",
+     "text": "Gets the pest, pets and address before it books."
+    },
+    {
+     "title": "Books in your CRM",
+     "text": "The service lands in your CRM while they're still chatting."
+    }
+   ],
+   "features": {
+    "title": "Where other chatbots stop",
+    "sub": "Most website chatbots can't answer a real question.\nOurs explains the treatment, then books it right in the chat.",
+    "vs": {
+     "ask": "Visitor asks",
+     "them": "Typical chatbot",
+     "rows": [
+      [
+       "There are ants all over my kitchen.",
+       "Please choose: Sales, Service or Billing.",
+       false,
+       "Likely ghost ants. We treat inside and out."
+      ],
+      [
+       "What will that cost?",
+       "Please call our office for pricing.",
+       false,
+       "$149 to start, then $49 a quarter."
+      ],
+      [
+       "Can someone come tomorrow?",
+       "Leave your email and we'll reach out.",
+       false,
+       "Here's what's open tomorrow.",
+       {
+        "slots": [
+         "Thu 8–10 AM",
+         "Thu 12–2 PM",
+         "Thu 2–4 PM"
+        ],
+        "pick": 0
+       }
+      ]
+     ],
+     "end": {
+      "label": "How the chat ends",
+      "them": "Visitor leaves",
+      "us": "Booked in your CRM"
+     }
+    }
+   },
+   "faq": [
+    {
+     "q": "Can the chat answer pet and kid safety questions?",
+     "a": "Yes, from your own answers. You write what your techs tell customers, and the chat gives the same answer and prep steps every time."
+    },
+    {
+     "q": "Will it push every visitor onto a recurring plan?",
+     "a": "It offers your plan the way you set it up, next to any one-time options. The customer chooses and it books either one."
+    },
+    {
+     "q": "What if someone has a wasp nest by the door?",
+     "a": "You set what counts as urgent. Those chats alert your team with the whole conversation, so someone can follow up right away."
+    }
+   ],
+   "close": "Book treatments from every chat",
+   "anim": {
+    "Yes, we cover Lakewood. An AC tune-up is $89. Want me to find a time?": "Yes, we cover Brandon. Quarterly service is $49 a visit. Want me to find a time?",
+    "Hi Jordan, still need that water heater? Friday 10 to 12 is open.": "Hi Jordan, still need help with the rats? Friday 10 to 12 is open.",
+    "Yes! Diagnostic is $89, waived with the repair.": "Yes! A one-time ant treatment is $149.",
+    "Do you cover Lakewood? What's a tune-up cost?": "Do you cover Brandon? What's quarterly service cost?",
+    "Heating &amp; cooling you can count on": "Pest control you can count on",
+    "Water is coming through my ceiling!": "Bees are coming out of my wall!",
+    "Do you service tankless heaters?": "Do you treat for bed bugs?",
+    "Yes, we install and repair them.": "Yes, with a free inspection first.",
+    "My furnace is blowing cold air.": "I keep seeing roaches at night.",
+    "Happy to help. Gas or electric?": "Happy to help. Any droppings inside?",
+    "Same-day repairs and tune-ups.": "Same-day pest and termite service.",
+    "Summit Ridge Heating &amp; Air": "Greenleaf Pest Control",
+    "Heating, cooling and plumbing.": "Pest, termite and rodent control.",
+    "Need a new water heater.": "We have rats in the attic.",
+    "Sarah Kim, 512-555-0176": "Sarah Kim, 813-555-0176",
+    "comfortairaustin.com": "greenleafpest.com",
+    "Same-day AC repair?": "Same-day ant treatment?",
+    "Urgent: active leak": "Urgent: bees in wall",
+    "summitridgeair.com": "greenleafpest.com",
+    "Heating &amp; Air": "Pest Control",
+    "What Austin says": "What Tampa says",
+    "Tankless repair": "Bed bug inspection",
+    "Summit Ridge": "Greenleaf",
+    "Comfort Air": "Greenleaf",
+    "Air quality": "Mosquitoes",
+    "Austin, TX": "Tampa, FL",
+    "AC repair": "Ants",
+    "Tune-ups": "Rodents",
+    "Heating": "Termites"
+   }
+  },
+  "simple-scheduler": {
+   "meta": "Online booking for pest control. Customers book a treatment from your website in a minute, straight into your CRM.",
+   "hero": {
+    "title": [
+     "Your website",
+     "books the treatment."
+    ],
+    "sub": "Customers book pest service online in a few taps, no phone call needed."
+   },
+   "film_label": "Product animation: a visitor books an ant treatment in under a minute",
+   "why": [
+    {
+     "title": "Simple to book",
+     "text": "Customers book in a few taps without making an account."
+    },
+    {
+     "title": "Synced with FieldRoutes",
+     "text": "It only offers the times your FieldRoutes schedule can take."
+    },
+    {
+     "title": "Live in minutes",
+     "text": "Add your logo and services and it's ready for your site."
+    }
+   ],
+   "features": {
+    "title": "Online booking that fills your calendar",
+    "sub": "Customers book from your site or Google, straight into open slots in your CRM.",
+    "items": [
+     {
+      "title": "Built to turn visitors into booked jobs",
+      "text": "Pick the pest, add a number, choose a window. That's the whole flow."
+     },
+     {
+      "title": "Half-finished bookings still get booked",
+      "text": "If someone leaves mid-booking, a text a few minutes later helps them finish."
+     },
+     {
+      "title": "Looks like part of your website",
+      "text": "Set your color and logo and watch the live preview update as you go."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "Which services should we offer online?",
+     "a": "Most companies start with general pest, ants, rodents and termite inspections. You choose what shows, and can keep jobs like bed bugs for a phone call."
+    },
+    {
+     "q": "Will it book outside our service area?",
+     "a": "No. Customers enter a ZIP code first, and it only books addresses you serve."
+    },
+    {
+     "q": "Does it fit around our routes?",
+     "a": "It only offers windows your schedule can take, so new jobs land where your techs already have room."
+    }
+   ],
+   "close": "Let customers book themselves",
+   "extra": {
+    "gband": {
+     "query": "pest control near me",
+     "ads": [
+      {
+       "name": "Greenleaf Pest Control",
+       "rating": "4.9",
+       "reviews": "318",
+       "meta": "12 years in business · Serves Tampa",
+       "hours": "Open 24 hours · (813) 555-0142",
+       "book": true
+      },
+      {
+       "name": "Cedar Creek Pest Co.",
+       "rating": "4.7",
+       "reviews": "96",
+       "meta": "8 years in business · Serves Tampa",
+       "hours": "Open · Closes 6 PM · (813) 555-0187",
+       "book": false
+      }
+     ],
+     "booked": [
+      "You're booked",
+      "Fri, Dec 11 · 10 AM–12 PM",
+      "Added to FieldRoutes"
+     ]
+    }
+   },
+   "anim": {
+    "Hi Dana, it's Summit Ridge. Want to finish booking your furnace repair? Thursday 2–4 PM is open.": "Hi Dana, it's Greenleaf. Want to finish booking your termite inspection? Thursday 2–4 PM is open.",
+    "Hi Sam, still need your water heater visit? Tomorrow 9–11 AM?": "Hi Sam, still need your ant treatment? Tomorrow 9–11 AM?",
+    "Heating &amp; cooling you can count on": "Pest control you can count on",
+    "Heating repair · Thu, Dec 10, 2–4 PM": "Termite inspection · Thu, Dec 10, 2–4 PM",
+    "Same-day repairs and tune-ups.": "Same-day pest and termite service.",
+    "Booked · Added to ServiceTitan": "Booked · Added to FieldRoutes",
+    "Summit Ridge Heating &amp; Air": "Greenleaf Pest Control",
+    "summitridgeair.com/book": "greenleafpest.com/book",
+    "Your ServiceTitan board": "Your FieldRoutes schedule",
+    "Added to ServiceTitan": "Added to FieldRoutes",
+    "comfortairaustin.com": "greenleafpest.com",
+    "summitridge.com/book": "greenleafpest.com/book",
+    "What Austin says": "What Tampa says",
+    "summit-ridge.png": "greenleaf.png",
+    "Summit Ridge": "Greenleaf",
+    "Comfort Air": "Greenleaf",
+    "Air quality": "Mosquitoes",
+    "Austin, TX": "Tampa, FL",
+    "Electrical": "Mosquitoes",
+    "AC repair": "Ants",
+    "Tune-ups": "Rodents",
+    "Plumbing": "Rodents",
+    "Heating": "Termites",
+    "Tune-up": "Wasps",
+    "Cooling": "Roaches"
+   }
+  },
+  "human-in-the-loop": {
+   "meta": "Human in the Loop puts Avoca's in-house CSRs behind the AI CSR for pest control. When a call needs a person, they pick up with the full story and book it.",
+   "hero": {
+    "title": [
+     "The AI CSR with",
+     "real people behind it."
+    ],
+    "sub": "Avoca's own in-house CSRs, trained for the AI handoff on pest calls."
+   },
+   "film_label": "Product animation: the AI hands a termite warranty call to Jackie, an Avoca CSR, with the call summary, and she books it",
+   "why": [
+    {
+     "title": "Our own in-house CSRs",
+     "text": "A team at Avoca that steps in when a call needs a person."
+    },
+    {
+     "title": "Trained for the Avoca handoff",
+     "text": "They read the AI's summary, plan and pest notes first."
+    },
+    {
+     "title": "Books it in your CRM",
+     "text": "Our CSR finishes the call and books the service."
+    }
+   ],
+   "faq": [
+    {
+     "q": "Which pest calls should go to a person?",
+     "a": "You decide. Many companies send termite warranty claims, cancellations and callers who ask for someone. Routine services stay with the AI."
+    },
+    {
+     "q": "Do your CSRs know pest control?",
+     "a": "They're trained on home services and set up with your plans, pricing and prep rules. They read the AI's summary before they say hello."
+    },
+    {
+     "q": "Can calls still go to my own office?",
+     "a": "Yes. You can send some calls to your team during business hours and to Avoca's CSRs after hours or when the lines are busy."
+    }
+   ],
+   "close": "Put real people behind your AI",
+   "extra": {
+    "route": {
+     "label": "Calls come in one at a time. Routine calls like an ant treatment go to Avoca's AI, and a caller who asks for a person or has a termite warranty claim goes to Avoca's CSRs. Each booking fills an overall booking rate bar: the AI's bookings take it most of the way, and the CSRs' bookings take it higher than AI alone.",
+     "calls": [
+      [
+       "Ant treatment",
+       "ai"
+      ],
+      [
+       "Rats in the attic",
+       "ai"
+      ],
+      [
+       "Asks for a person",
+       "csr",
+       "user"
+      ],
+      [
+       "Mosquito service",
+       "ai",
+       "drop"
+      ],
+      [
+       "Termite warranty",
+       "csr",
+       "shield-check"
+      ],
+      [
+       "Reschedule",
+       "ai",
+       "calendar-check"
+      ]
+     ]
+    }
+   },
+   "anim": {
+    "Yes, it's under warranty. Can I talk to a person?": "Yes, I have a termite warranty. Can I talk to a person?",
+    "Hi Maria, is this about your furnace?": "Hi Maria, is this about the termites?",
+    "Warranty question": "Termite warranty",
+    "In ServiceTitan": "In FieldRoutes",
+    "Warranty repair": "Termite re-treat"
+   }
+  },
+  "coach": {
+   "meta": "Score every pest control call, flag every missed booking and plan offer, and coach every CSR on your own rubric.",
+   "hero": {
+    "title": [
+     "Every call,",
+     "a coaching moment."
+    ],
+    "sub": "Score every pest call, flag every missed plan, coach every CSR."
+   },
+   "film_label": "Product animation: a pest control call scored and coached",
+   "why": [
+    {
+     "title": "Records every call",
+     "text": "AI and CSR, every branch."
+    },
+    {
+     "title": "Scores it on your rubric",
+     "text": "Pest, pets, plan offer, prep."
+    },
+    {
+     "title": "Turns misses into coaching",
+     "text": "The exact moment, flagged."
+    }
+   ],
+   "features": {
+    "title": "Coach every call, lift your booking rate",
+    "sub": "Every call scored, so you know who to coach and why.",
+    "items": [
+     {
+      "title": "Score every call on your scorecard",
+      "text": "Each call graded on your rubric, from the pest and pets to the plan offer."
+     },
+     {
+      "title": "See your real booking rate",
+      "text": "Coach catches calls logged wrong, like a real lead marked Excused, and fixes them."
+     },
+     {
+      "title": "Catch the moment a job slipped",
+      "text": "Every unbooked call gets a reason, the moment it slipped and a follow-up task."
+     },
+     {
+      "title": "Know who needs coaching this week",
+      "text": "Booking rate and score for every CSR, with anyone below your bar flagged."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "Can Coach tell if CSRs offer the recurring plan?",
+     "a": "Yes. Add it to your rubric and every call is scored on it, with the moment it was or wasn't offered."
+    },
+    {
+     "q": "Does it work across branches?",
+     "a": "Yes. Calls from every branch are scored on the same scorecard, so you can compare booking rate by branch or CSR."
+    },
+    {
+     "q": "What do you need from us to get started?",
+     "a": "Access to your call recordings and the rubric you want to use. If you don't have a scorecard yet, we help you build one."
+    }
+   ],
+   "close": "Coach every call",
+   "anim": {
+    "Old system? Offer a replacement and the Comfort Club.": "Ants every spring? Offer the quarterly plan.",
+    "AC quit last night. It's 85 upstairs.": "Rats in the attic. I hear them at night.",
+    "How much for a new water heater?": "How much for a termite treatment?",
+    "Quote the tune-up price here.": "Quote the plan price here.",
+    "Updated in ServiceTitan": "Updated in FieldRoutes",
+    "How much is a tune-up?": "How much is quarterly service?",
+    "My AC isn’t cooling.": "The ants are back.",
+    "Diagnostic is $89.": "Treatment is $165.",
+    "It’s 15 years old.": "Every single spring.",
+    "Membership offer": "Quarterly plan offer",
+    "Missed upsell": "Missed plan offer",
+    "CSR · Austin": "CSR · Clearwater",
+    "CSR · Dallas": "CSR · St. Pete",
+    "Diagnosis": "Pest ID"
+   }
+  },
+  "direct-mail": {
+   "meta": "Branded postcards for pest control companies, mailed to the homes around every job and tracked to booked services.",
+   "hero": {
+    "title": [
+     "Direct mail,",
+     "supercharged."
+    ],
+    "sub": "Launch seasonal pest postcards in a day."
+   },
+   "film_label": "Direct mail header video",
+   "why": [
+    {
+     "title": "Pick the homes",
+     "text": "Around a finished job, by zip code or from your CRM."
+    },
+    {
+     "title": "AI designs the card",
+     "text": "Your logo, photos and offer, ready to print."
+    },
+    {
+     "title": "Tracked to revenue",
+     "text": "Every call and booking tied to the card."
+    }
+   ],
+   "features": {
+    "title": "Direct mail that fills your schedule",
+    "sub": "Designed, approved and mailed in a day, all in one place.",
+    "items": [
+     {
+      "title": "AI-Designed in Your Brand",
+      "text": "Turn your spring ant card into a fall rodent card in a minute."
+     },
+     {
+      "title": "Mail the Right Homes",
+      "text": "Radius Blast and property filters. Mail every home around a termite job."
+     },
+     {
+      "title": "Follow Up With a Text to Close the Deal",
+      "text": "When the card lands, a text follows up and books the service."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "Who should we mail?",
+     "a": "Common lists are homes around a recent termite or rodent job, one-time customers and cancelled plans. Pull them from your CRM or draw a radius on the map."
+    },
+    {
+     "q": "When should we mail?",
+     "a": "Many companies mail ahead of each season: termite swarms in spring, mosquitoes in summer, rodents in fall. A card can be designed and sent in a day."
+    },
+    {
+     "q": "How do we know a card worked?",
+     "a": "Each card carries a tracked number and QR code, and new bookings are matched by address. You see the calls and jobs tied back to the campaign."
+    }
+   ],
+   "close": "Fill the street after every job",
+   "extra": {
+    "track": {
+     "campaign": "Summer ant mailer"
+    }
+   },
+   "anim": {
+    "Hi Maria, it's Brody Pennell. Did our fall tune-up card reach you? We can come Thursday, 8 to 10 AM, for $80.": "Hi Maria, it's Greenleaf. Did our fall rodent card reach you? We can come Thursday, 8 to 10 AM, for $80.",
+    "Your neighbor just chose Comfort Air.": "Your neighbor just chose Greenleaf.",
+    "Schedule before the first cold night.": "Seal up before rats move in.",
+    "Brody Pennell · Tune-up postcard": "Greenleaf · Rodent postcard",
+    "Make it a fall furnace tune-up": "Make it a fall rodent offer",
+    "*****AUTO**5-DIGIT 78704": "*****AUTO**5-DIGIT 33606",
+    "comfortairaustin.com": "greenleafpest.com",
+    "AC install complete": "Termite job complete",
+    "A/C install · today": "Termite job · today",
+    "Lower summer bills": "Free re-treats",
+    "Free furnace check": "Free termite check",
+    "Austin TX 78704": "Tampa FL 33606",
+    "tune-up today.": "treatment today.",
+    "(512) 555-0140": "(813) 555-0140",
+    "Brody Pennell": "Greenleaf",
+    "Comfort Air": "Greenleaf",
+    "A/C tune-up": "Ant treatment",
+    "$89 tune-up": "$89 ant treatment",
+    "Furnace": "Rodent",
+    "Tune-Up": "Control"
+   }
+  },
+  "google-lsa": {
+   "meta": "Avoca answers every Call, Message and Book tap on your Google Local Services ad and books pest control jobs into your CRM.",
+   "hero": {
+    "title": [
+     "Convert every",
+     "Google LSA lead."
+    ],
+    "sub": "Avoca answers every tap on your pest control ad, day or night, and books the job."
+   },
+   "film_label": "Product animation: an LSA message about a wasp nest called back and booked",
+   "why": [
+    {
+     "title": "Tap Call: AI CSR answers"
+    },
+    {
+     "title": "Tap Message: Speed to Lead answers"
+    },
+    {
+     "title": "Tap Book: Simple Scheduler"
+    }
+   ],
+   "features": {
+    "title": "Turn Google leads into booked jobs",
+    "sub": "Every LSA lead answered in Google's messaging and booked into your CRM.",
+    "items": [
+     {
+      "title": "Answer every message in seconds",
+      "text": "Avoca replies inside Google's LSA messaging, day or night, and books the service in the thread."
+     },
+     {
+      "title": "Land every job in your CRM",
+      "text": "Each job comes in with the name, address, pest and LSA campaign, so your office retypes nothing."
+     },
+     {
+      "title": "Flag bad leads for a credit",
+      "text": "Rate spam or out-of-area leads to Google from Avoca and request the credit."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "Can Avoca book LSA leads straight into PestPac or FieldRoutes?",
+     "a": "Yes. Each job lands in your CRM with the name, address, pest and LSA campaign, so nobody has to enter it by hand."
+    },
+    {
+     "q": "What about leads outside our service area?",
+     "a": "Avoca checks the address against your service area. Out-of-area leads are turned down politely and can be rated to Google for a credit."
+    },
+    {
+     "q": "Will this change my ad settings?",
+     "a": "No. Avoca answers the calls, messages and bookings your ad already gets. Budget and bidding stay in your Google account."
+    }
+   ],
+   "close": "Get more from every ad dollar",
+   "extra": {
+    "gband": {
+     "query": "pest control near me",
+     "ads": [
+      {
+       "name": "Greenleaf Pest Control",
+       "rating": "4.9",
+       "reviews": "318",
+       "meta": "12 years in business · Serves Tampa",
+       "hours": "Open 24 hours · (813) 555-0142",
+       "book": true
+      },
+      {
+       "name": "Cedar Creek Pest Co.",
+       "rating": "4.7",
+       "reviews": "96",
+       "meta": "8 years in business · Serves Tampa",
+       "hours": "Open · Closes 6 PM · (813) 555-0187",
+       "book": false
+      }
+     ],
+     "booked": [
+      "You're booked",
+      "Fri, Dec 11 · 10 AM–12 PM",
+      "Added to FieldRoutes"
+     ]
+    }
+   },
+   "anim": {
+    "Hi Dana, a plumber can come tomorrow, 8 to 10 AM. Does that work?": "Hi Dana, a tech can come tomorrow, 8 to 10 AM. Does that work?",
+    "My water heater is leaking. Can someone come tomorrow?": "We have rats in the kitchen. Can someone come tomorrow?",
+    "Hi Dan, it's Comfort Air. Still banging?": "Hi Dan, it's Greenleaf. Still swarming?",
+    "Sorry, Elko is outside our service area.": "Sorry, Ocala is outside our service area.",
+    "Need a furnace repair in Elko.": "Need pest control in Ocala.",
+    "Summit Ridge Heating &amp; Air": "Greenleaf Pest Control",
+    "My furnace is banging. Today?": "Wasps by my front door. Today?",
+    "Yes, every time it starts.": "Yes, the nest keeps growing.",
+    "Your ServiceTitan board": "Your FieldRoutes schedule",
+    "ServiceTitan · New job": "FieldRoutes · New job",
+    "Heating · Austin, TX": "Pest control · Tampa, FL",
+    "Water heater repair": "Rodent control",
+    "14 Alder Ct, Reno": "14 Alder Ct, Tampa",
+    "Heat pump check": "Ant treatment",
+    "Furnace repair": "Wasp removal",
+    "Comfort Air": "Greenleaf"
+   }
+  }
+ }
+}

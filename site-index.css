@@ -5,7 +5,7 @@
 .si-stat b { font-family: var(--font-display); font-weight: 400; font-size: 56px; line-height: .9; }
 .si-stat span { font-size: 14px; color: var(--text-muted); }
 .si-stat[data-status="built"] b { color: var(--blue); }
-.si-stat[data-status="template"] b { color: var(--earth-rust); }
+.si-stat[data-status="template"] b { color: var(--orange-deep); }
 
 /* same frame as the legal documents: contents rail on the left, the list in the middle */
 .si-page .lg-layout { grid-template-columns: 220px minmax(0, 1fr); gap: 56px; }
@@ -46,7 +46,7 @@ a.si-proto { color: var(--blue); text-decoration: underline; text-underline-offs
 /* status chips: square, flat. Built = blue, template only = rust, not built = navy outline */
 .si-chip { justify-self: start; padding: 5px 9px; font-size: 12px; line-height: 1; white-space: nowrap; border: 1px solid currentColor; }
 .si-chip[data-status="built"] { background: var(--blue); border-color: var(--blue); color: var(--cream); }
-.si-chip[data-status="template"] { background: var(--earth-rust); border-color: var(--earth-rust); color: var(--cream); }
+.si-chip[data-status="template"] { background: var(--orange-deep); border-color: var(--orange-deep); color: var(--cream); }
 .si-chip[data-status="todo"] { color: var(--navy); }
 
 /* product x industry matrix: one square per possible page, filled where avoca.ai has one */
@@ -72,3 +72,11 @@ a.si-proto { color: var(--blue); text-decoration: underline; text-underline-offs
   .si-search input { width: 100%; } .si-search { flex: 1 1 100%; }
   .si-mx { overflow-x: auto; grid-template-columns: 130px repeat(var(--cols), 56px); }
 }
+/* (Dec 14) redirect status: live URL resolves to another page of this site */
+.si-stat[data-status="redirect"] b { color: var(--navy); }
+.si-chip[data-status="redirect"] { background: var(--cream-2, #efe7da); border-color: var(--navy); color: var(--navy); }
+.si-cell.rd::after { border: 1.5px solid var(--navy); }
+.si-cell.rd:hover::after { border-color: var(--blue); }
+/* (Dec 14) stats: one full-width row of five */
+.si-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: none; }
+@media (max-width: 760px) { .si-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -19,13 +19,13 @@
             "name": "Sila Services",
             "logo": "assets/l-sila.svg",
             "img": "assets/customers/sila-poster.jpg",
-            "href": "customer.html?slug=sila-services"
+            "href": "/customers/sila-services"
           },
           {
             "name": "Brody Pennell",
             "logo": "assets/customers/brody-light.svg",
             "img": "assets/customers/brody-poster.jpg",
-            "href": "customer.html?slug=brody-pennell-platform-consolidation"
+            "href": "/customers/brody-pennell-platform-consolidation"
           },
           {
             "name": "Milestone",
@@ -134,7 +134,7 @@
               "label": "jobs booked"
             }
           ],
-          "href": "customer.html?slug=sila-services",
+          "href": "/customers/sila-services",
           "link": "Read the story"
         },
         "layout": "careers",
@@ -232,6 +232,7 @@
         }
       },
       "story": {
+        "title_by": "Sila",
         "title": "One playbook across 40+ brands",
         "body": "Sila piloted Avoca at one brand. Within a month, booking rates were above its third-party answering services, so it moved to an accelerated rollout.",
         "slides": [
@@ -242,7 +243,7 @@
             "label": "booked this year",
             "quote": "We had such an outstanding improvement to the business through Avoca's Responder that we just doubled down… We went to an accelerated rollout because within a month of running that trial, we were seeing booking rates that were well above our third parties.",
             "by": "Keith Chisholm, CTO, Sila Services",
-            "href": "customer.html?slug=sila-services"
+            "href": "/customers/sila-services"
           }
         ],
         "video": "y6i7zoryusYRIUq00o3n2lfUXuP012GEC583OOOJw3Mm4",
@@ -498,13 +499,13 @@
             "name": "GBI Pools",
             "logo": "",
             "img": "assets/customers/gbi-van.jpg",
-            "href": "customer.html?slug=gbi-pools-outbound"
+            "href": "/customers/gbi-pools-outbound"
           },
           {
             "name": "Lodi Garage Door",
             "logo": "assets/l-lodi.svg",
             "img": "assets/customers/lodi-poster.jpg",
-            "href": "customer.html?slug=lodi-garage-door-record-months"
+            "href": "/customers/lodi-garage-door-record-months"
           }
         ],
         "logos": [
@@ -591,10 +592,6 @@
           {
             "title": "Leads that wait",
             "text": "Web and Google leads sit until tonight, and the fastest shop wins the job."
-          },
-          {
-            "title": "The cost of hiring",
-            "text": "A CSR costs a salary, takes months to train and still doesn't cover nights or weekends."
           }
         ],
         "solution": {
@@ -621,14 +618,6 @@
               "products": [
                 "Speed to Lead"
               ]
-            },
-            {
-              "title": "Found money",
-              "text": "Jobs you'd have missed are on your board Monday morning, with no new hire.",
-              "products": [
-                "Responder",
-                "Outbound"
-              ]
             }
           ]
         }
@@ -644,7 +633,7 @@
             "label": "calls in 90 days that used to go to voicemail",
             "quote": "Before Avoca AI, it was all me. I took the calls, answered the emails, whatever. I can actually have a weekend now. I can rely on it. It's a big difference.",
             "by": "Sarah Trumpe, Service Manager, Lodi Garage Door",
-            "href": "customer.html?slug=lodi-garage-door-record-months"
+            "href": "/customers/lodi-garage-door-record-months"
           }
         ],
         "band": "owner"
@@ -737,6 +726,7 @@
           }
         ]
       },
+      "products_anim": "board",
       "products": [
         {
           "title": "Answer",
@@ -760,8 +750,24 @@
         }
       ],
       "hide_roll": true,
+      "backed": {
+        "title": "Backed by",
+        "line": "$125M+ raised at a $1B valuation",
+        "logos": [
+          "Amplify Partners",
+          "Kleiner Perkins",
+          "Y Combinator",
+          "General Catalyst",
+          "Meritech",
+          "BoxGroup"
+        ]
+      },
       "faq_title": "Questions owners ask",
       "faq_sub": "",
+      "trust": {
+        "stat": "400K+ calls",
+        "stat_sub": "handled / month"
+      },
       "modal": {
         "title": "Never miss another weekend call",
         "sub": "See in 30 minutes how Avoca answers your calls and books the jobs you'd have missed.",
@@ -828,13 +834,13 @@
             "name": "Shipley Energy",
             "logo": "assets/l-shipley.svg",
             "img": "https://cdn.sanity.io/images/neepyjvo/production/1285d3f8b2de680665ab60c1481541030a6cbba8-2412x1410.png?w=1000&auto=format",
-            "href": "customer.html?slug=shipley-energy-complexity"
+            "href": "/customers/shipley-energy-complexity"
           },
           {
             "name": "Sila Services",
             "logo": "assets/l-sila.svg",
             "img": "assets/customers/sila-poster.jpg",
-            "href": "customer.html?slug=sila-services"
+            "href": "/customers/sila-services"
           },
           {
             "name": "Milestone",
@@ -937,10 +943,6 @@
           {
             "title": "Slow to scale",
             "text": "New teams take months to ramp up."
-          },
-          {
-            "title": "Uneven quality",
-            "text": "It all depends on who's working."
           }
         ],
         "solution": {
@@ -968,13 +970,6 @@
                 "Responder",
                 "Coach"
               ]
-            },
-            {
-              "title": "Every team at its best",
-              "text": "Coach scores them all on one rubric.",
-              "products": [
-                "Coach"
-              ]
             }
           ]
         }
@@ -990,7 +985,7 @@
             "label": "booking rate after moving four platforms onto Avoca",
             "quote": "We can buy three, four, or five more locations and not worry about plugging them into what we already have. This was a fire I didn't need burning. Now my customers are happy, my employees are happy, and I'm happy because of that.",
             "by": "Lawrence Castillo, President, Brody Pennell",
-            "href": "customer.html?slug=brody-pennell-platform-consolidation"
+            "href": "/customers/brody-pennell-platform-consolidation"
           },
           {
             "name": "HL Bowman",
@@ -999,7 +994,7 @@
             "label": "cost per conversion, with one stack across every touchpoint",
             "quote": "The best decision I've ever made for the business.",
             "by": "Bryan Enders, President, HL Bowman",
-            "href": "customer.html?slug=hl-bowman"
+            "href": "/customers/hl-bowman"
           },
           {
             "name": "Milestone",
@@ -1008,7 +1003,7 @@
             "label": "AI booking rate",
             "quote": "The partner that you choose matters when it comes to implementing something as critical as AI in your business. The quality of the product matters. And then also the flexibility of that team to listen to what you're trying to achieve.",
             "by": "Alan Tuttle, Chief Business Officer, Milestone",
-            "href": "customer.html?slug=milestone-electric-scaling"
+            "href": "/customers/milestone-electric-scaling"
           }
         ],
         "band": "enterprise"
@@ -1105,6 +1100,7 @@
           }
         ]
       },
+      "products_anim": "journey",
       "products": [
         {
           "title": "They search",

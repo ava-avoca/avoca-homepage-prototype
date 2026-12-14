@@ -947,3 +947,5 @@ a:hover > .cp-mk-mono::after, a:focus-visible > .cp-mk-mono::after, .cp-pick-btn
 .cp-bx > .bx-tall::before { content: ""; position: absolute; z-index: 2; inset: 0 0 auto; height: 120px; background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,0)); pointer-events: none; }
 .cp-bx > .bx-case .bx-img::after { content: ""; position: absolute; inset: 0 0 auto; height: 120px; background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,0)); }
 img:is([src*="brody-white"], [src*="shipley-white"]) { filter: none !important; } /* layered white Brody logo: no flat-white filter */
+/* (Dec 11) FAQ side inset matches the segment pages' (~140px from the screen edge at 1440) */
+@media (min-width: 1024px) { .cp-faq-dark .cms-wrap { padding-left: clamp(24px, 2.2vw, 40px); padding-right: clamp(24px, 2.2vw, 40px); } }

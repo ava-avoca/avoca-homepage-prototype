@@ -1,3 +1,4 @@
+import glob
 """Builds the legal + utility pages from data/legal/*.json and the shared chrome in index.html
 (head, nav, mobile menu, footer). Re-run after changing those parts of index.html:  python3 build-legal.py
 Outputs: legal/<slug>.html (8 documents + subject-rights) and the utility pages: thank-you, success, unqualified,
@@ -42,7 +43,7 @@ chrome_top = f'''<body class="cms legal-body">
   <section class="hero hero-slim" aria-label="Avoca">
     <div class="banner banner-blue">
       <span>Avoca raised $125M to get you more from every opportunity</span>
-      <a href="blog-post.html?slug=avoca-raises-125m-series-b-1b-valuation" class="banner-link">learn more</a>
+      <a href="/blog/avoca-raises-125m-series-b-1b-valuation" class="banner-link">learn more</a>
       <svg data-lt="arrow-right" data-lt-rot="-45" class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
     </div>
     <div class="hero-inner">
@@ -53,7 +54,7 @@ chrome_top = f'''<body class="cms legal-body">
 '''
 chrome_tail = f'''
 {footer}
-  <script src="btn.js?v=16"></script>
+  <script src="btn.js?v=20"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="mobile.js?v=36"></script>
   <script src="stripes.js"></script>
@@ -74,6 +75,7 @@ docs = {os.path.basename(f)[:-5]: json.load(open(f)) for f in glob.glob("data/le
 NAV_ORDER = [("privacy-policy", "Privacy Policy"), ("call-info-extension-privacy", "Call Info Extension Privacy Policy"), ("terms-and-conditions", "Terms of Use"),
              ("terms-conditions-product", "Product-Specific Terms"), ("terms-conditions-master-customer-agreement", "Master Customer Agreement"),
              ("data-processing-agreement", "Data Processing Agreement"), ("referrals-terms-and-conditions", "Referral Program Terms"), ("auto-campaign-terms", "Dial In, Drive Out Promotion Terms"),
+             ("avo-messaging", "Avo Messaging Terms and Enrollment"),
              ("subject-rights", "Subject Rights")]
 SHORT = dict(NAV_ORDER)  # page H1: the short name, without the "Avoca, " prefix the source titles carry
 ARROW = '<svg data-lt="arrow-right" class="lg-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
@@ -108,7 +110,7 @@ def doc_page(slug, title_html, sub_html, toc, body_html, contact_html, meta_titl
       <div class="cms-wrap cs-layout">
         <aside class="cs-side">
           <div class="bp-top"><div class="bp-facts">
-            <a class="cs-back" href="/site-index.html">{BACK}All pages</a>
+            <a class="cs-back" href="/" onclick="if (document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1) {{ history.back(); return false; }}">{BACK}Back</a>
             {facts(slug, sub_html, body_html)}
           </div></div>
           <div class="cs-stick">{toc_html}</div>
@@ -171,9 +173,27 @@ open("thank-you.html", "w").write(status("Thank You | Avoca", "Thank you!", "We'
 open("success.html", "w").write(status("Success | Avoca", "Success!", "Thanks, we'll be in touch shortly."))
 open("unqualified.html", "w").write(status("Thank You | Avoca", "Thanks for connecting", "We don't serve your region yet, so check back soon.", icon=PIN, tone="muted"))
 open("raffle-success.html", "w").write(status("Raffle Entry Confirmed | Avoca", "You're in!", "If you win, we'll reach out by email or text.", icon=TICKET))
+# (Dec 14) /field/raffle: live's HubSpot form (portal 47270154, form f2539e01) in our fields; field-raffle.js posts to HubSpot's
+# public form-submission API, then goes to /internal/raffle-success
+_f = lambda n, ph, t="text", ac="", req=True: f'<label class="ux-field"><input type="{t}" name="{n}" placeholder="{ph}" aria-label="{ph}"{f" autocomplete={chr(34)}{ac}{chr(34)}" if ac else ""}{" required" if req else ""}></label>'
+rf_form = ('<form class="ux-form rf-form" id="rfForm" novalidate><div class="rf-row">' + _f("firstname", "First name", ac="given-name") + _f("lastname", "Last name", ac="family-name") + '</div>'
+           + _f("email", "Email", "email", "email") + _f("phone", "Phone number", "tel", "tel") + '<label class="ux-field"><input type="number" name="technician_count" placeholder="Technician count" aria-label="Technician count" min="0" inputmode="numeric" required></label>'
+           + '<label class="rf-check"><input type="checkbox" name="i_am_interested_in_being_contacted_by_the_avoca_team"><span class="rf-box" aria-hidden="true"></span><span>I am interested in being contacted by the Avoca team</span></label>'
+           + '<p class="rf-err" role="alert" hidden></p><button class="btn" data-variant="block" data-blk="in" data-blk-lock data-cta data-tone="navy" type="submit">Enter the raffle</button></form>')
+_rf = status("Raffle | Avoca", "Raffle Freedom 2026", "Drop your info below so that we can reach out if you win.", rf_form, icon=TICKET, redirect=False)
+open("field-raffle.html", "w").write(_rf.replace('  <script src="/btn.js', '  <script src="/cta-form.js?v=7"></script>\n  <script src="/field-raffle.js?v=1"></script>\n  <script src="/btn.js', 1))
+# (Dec 14) /events/<slug>: one basic page per event (noindex, as on live), filled from data/events.js by event.js, with a short form
+ev_form = ('<form class="ux-form ev1-form" id="evForm" novalidate>' + _f("name", "Full name", ac="name") + _f("email", "Work email", "email", "email") + _f("company", "Company", ac="organization")
+           + '<p class="rf-err" role="alert" hidden></p><button class="btn" data-variant="block" data-blk="in" data-blk-lock data-cta data-tone="navy" type="submit">Meet us there</button></form>')
+_ev1 = status("Event | Avoca", "Event", "Find Avoca at this event.", '<p class="ev1-meta" id="evMeta"></p>' + ev_form, icon=PIN, redirect=False)
+open("event.html", "w").write(_ev1.replace("<h1>Event</h1>", '<h1 id="evTitle">Event</h1>').replace('<p class="ux-msg">Find Avoca at this event.</p>', '<p class="ux-msg" id="evSum">Find Avoca at this event.</p>')
+                              .replace('  <script src="/btn.js', '  <script src="/data/events.js?v=1"></script>\n  <script src="/cta-form.js?v=7"></script>\n  <script src="/event.js?v=1"></script>\n  <script src="/btn.js', 1))
 # gate + errors
-pw_form = f'<form class="ux-form" action="#" onsubmit="return false"><label class="ux-field"><input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required></label><button class="btn" data-variant="shift" data-tone="navy" data-size="md" type="submit"><span class="btn-label">Continue</span></button></form>'
-open("password.html", "w").write(status("Password Required | Avoca", "Password required", "Enter the password to see this page.", pw_form, icon=LOCK, tone="muted", redirect=False))
+pw_form = f'<form class="ux-form" id="pwForm" action="#"><label class="ux-field"><input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required></label><button class="btn" data-variant="shift" data-tone="navy" data-size="md" type="submit"><span class="btn-label">Continue</span></button></form>' + r'''<p class="ux-msg" id="pwErr" hidden>That password didn&#39;t work.</p><script>(()=>{const f=document.getElementById("pwForm"),e=document.getElementById("pwErr");f.addEventListener("submit",async(ev)=>{ev.preventDefault();e.hidden=true;const r=await fetch("/api/vault-login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:f.password.value})}).catch(()=>null);if(r&&r.ok){const n=new URLSearchParams(location.search).get("next")||"/vault";location.href=/^\/[a-z0-9\/-]*$/i.test(n)?n:"/vault";}else{e.hidden=false;f.password.select();}});})();</script>'''
+_pw = status("Password Required | Avoca", "Password required", "Enter the password to see this page.", pw_form, icon=LOCK, tone="muted", redirect=False)
+# (Dec 14) cta-form.js gives the password field the shared floating label + notched focus
+assert '  <script src="/btn.js' in _pw
+open("password.html", "w").write(_pw.replace('  <script src="/btn.js', '  <script src="/cta-form.js?v=7"></script>\n  <script src="/btn.js', 1))
 err_actions = f'<div class="ux-actions">{btn("Try again", "javascript:location.reload()")}{btn("Back to home", "index.html", "navy")}</div>'
 open("error.html", "w").write(status("Something went wrong | Avoca", "Something went wrong", "We hit an unexpected error, so try again.", err_actions, icon=ALERT, tone="alert", redirect=False))
 # 404: a full-page takeover. A leaky pipe drips into a catch bucket, the wrench slips and knocks it over, and the bucket becomes the 0.
@@ -292,6 +312,8 @@ vr_body = f"""<body class="nf-body vr-body">
     <p class="vr-hint"><span class="vr-k-desk"><kbd>Space</kbd> to drive, <kbd>&darr;</kbd> to fold the ladder</span><span class="vr-k-touch">Tap the van to drive</span></p>
   </main>
   <script src="404-van.js?v={V}"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js" defer></script>
+  <script src="lottie-icons.js?v={V}" defer></script>
 </body>
 </html>
 """
@@ -307,37 +329,39 @@ BLOG = {b["slug"]: b["title"] for b in _js("data/blog.js")}
 CUST = {c["slug"]: c.get("caseStudyTitle") or c.get("title") for c in _js("data/customers.js")}
 CLOG = {e["slug"]: e["title"] for e in json.load(open("data/changelog.json"))["entries"]}
 IND_ALIAS = {"automotive": "auto", "restoration-services": "restoration", "energy-and-fuel-delivery": "energy"}
+MX_PRODUCTS = ["speed-to-lead", "inbound", "outbound", "web-chat", "simple-scheduler", "google-lsa", "coach", "human-in-the-loop", "direct-mail"]
 PRODUCTS = [("inbound", "Inbound"), ("outbound", "Outbound"), ("speed-to-lead", "Speed to Lead"), ("google-lsa", "Google LSA"),
             ("simple-scheduler", "Simple Scheduler"), ("web-chat", "Web Chat"), ("coach", "Coach"), ("analytics", "Analytics")]
 CORE = {"/": ("Home", "index.html"), "/demo": ("Book a demo", "demo.html"), "/blog": ("Blog", "blog.html"), "/customers": ("Customers", "customers.html"),
-        "/changelog": ("Changelog", "changelog.html"), "/careers": ("Careers", None), "/industries-we-serve": ("Industries we serve", None),
-        "/partnership-program": ("Partnership program", None), "/refer": ("Referral program", None), "/refer-a-friend": ("Refer a friend", None)}
-OFF_PROTO = {"/internal/success": "success.html", "/internal/thank-you": "thank-you.html", "/internal/unqualified": "unqualified.html",
+        "/changelog": ("Changelog", "changelog.html"), "/careers": ("Careers", "careers.html"), "/industries-we-serve": ("Industries we serve", "/industries/home-services"),
+        "/partnership-program": ("Partnership program", "/partners"), "/refer": ("Referral program", "refer.html"), "/refer-a-friend": ("Refer a friend", "/refer")}
+OFF_PROTO = {"/internal/success": "internal-success.html", "/internal/thank-you": "internal-thank-you.html", "/internal/unqualified": "unqualified.html",
              "/internal/raffle-success": "raffle-success.html", "/password": "password.html", "(404)": "404.html", "(500)": "error.html",
-             "/try-avoca": "talk.html", "/media": "podcast.html", "/events": "events.html"}
+             "/try-avoca": "talk.html", "/try": "/talk", "/outbound/elite-call": "/outbound", "/media": "podcast.html", "/events": "events.html"}
 OFF_TEMPLATE = {"/partners/[slug]": "partner-angi.html", "/compare/[slug]": "compare-avoca-vs-broccoli.html"}
 def nice(slug): return {"hvac": "HVAC"}.get(slug) or slug.replace("-", " ").capitalize()
 def exists(f): return f and os.path.exists(f.split("?")[0])
+def is_redirect(f): return bool(f) and f.startswith("/")  # (Dec 14) live URL redirects to another page of this site
 
 groups = {k: [] for k in ("Core pages", "Products", "Industries", "Customers", "Blog", "Changelog", "Integrations", "Legal", "Utility", "Campaign")}
 matrix = {}  # industry -> set(products) with a live page
 for u in SI["sitemap"]:
     seg = [x for x in u.split("/") if x]
     if u in CORE:
-        t, f = CORE[u]; groups["Core pages"].append((t, u, f, "built" if exists(f) else "todo", ""))
+        t, f = CORE[u]; groups["Core pages"].append((t, u, f, "redirect" if is_redirect(f) else "built" if exists(f) else "todo", "Redirects" if is_redirect(f) else ""))
     elif len(seg) == 1 and seg[0] in dict(PRODUCTS):
-        groups["Products"].append((dict(PRODUCTS)[seg[0]], u, None, "todo", ""))
+        f = f"{seg[0]}.html"; groups["Products"].append((dict(PRODUCTS)[seg[0]], u, f if exists(f) else None, "built" if exists(f) else "todo", ""))
     elif len(seg) == 2 and seg[0] in dict(PRODUCTS):
         matrix.setdefault(seg[1], set()).add(seg[0])
     elif seg[0] == "industries":
         f = f"industry-{IND_ALIAS.get(seg[1], seg[1])}.html"
-        groups["Industries"].append((nice(seg[1]), u, f if exists(f) else None, "built" if exists(f) else "template", "" if exists(f) else "Home page + its own hero video"))
+        groups["Industries"].append((nice(seg[1]), u, f if exists(f) else "/industries/home-services", "built" if exists(f) else "redirect", "" if exists(f) else "Redirects to Home services"))
     elif seg[0] == "customers":
         ok = seg[1] in CUST
-        groups["Customers"].append((CUST.get(seg[1]) or nice(seg[1]), u, f"customer.html?slug={seg[1]}" if ok else None, "built" if ok else "template", "" if ok else "Story not in data/customers.js"))
+        groups["Customers"].append((CUST.get(seg[1]) or nice(seg[1]), u, f"/customers/{seg[1]}" if ok else "/customers", "built" if ok else "redirect", "" if ok else "Not in data/customers.js: redirects to /customers"))
     elif seg[0] == "blog":
         ok = seg[1] in BLOG
-        groups["Blog"].append((html.unescape(BLOG.get(seg[1]) or nice(seg[1])), u, f"blog-post.html?slug={seg[1]}" if ok else None, "built" if ok else "template", "" if ok else "Post not in data/blog.js"))
+        groups["Blog"].append((html.unescape(BLOG.get(seg[1]) or nice(seg[1])), u, f"/blog/{seg[1]}" if ok else "/blog", "built" if ok else "redirect", "" if ok else "Not in data/blog.js: redirects to /blog"))
     elif seg[0] == "changelog":
         ok = seg[1] in CLOG
         groups["Changelog"].append((CLOG.get(seg[1]) or nice(seg[1]), u, f"changelog-post.html?slug={seg[1]}" if ok else None, "built" if ok else "template", ""))
@@ -347,14 +371,16 @@ for o in SI["offSitemap"]:
     p = o["path"]
     if p.startswith("/legal/"):
         f = f"legal/{p[7:]}.html"; st = "built" if exists(f) else "todo"
-    elif p in OFF_PROTO: f = OFF_PROTO[p]; st = "built" if exists(f) else "todo"
+    elif p in OFF_PROTO: f = OFF_PROTO[p]; st = "redirect" if is_redirect(f) else "built" if exists(f) else "todo"
+    elif p == "/partners/[slug]":  # (Dec 14) one page per Sanity partner with a logo (data/partners/*.json)
+        f = "/partners/angi"; st = "built"; o = {**o, "note": f"{len(glob.glob('data/partners/*.json'))} partner pages; partners without a logo redirect to /partners"}
     elif p in OFF_TEMPLATE: f = OFF_TEMPLATE[p]; st = "template"
     else: f, st = None, "todo"
     groups[o["group"]].append((o["title"], p, f if exists(f) else None, st, o["note"]))
 industries = sorted(matrix)
 mx_count = sum(len(v) for v in matrix.values())
 
-LABEL = {"built": "Built", "template": "Template only", "todo": "Not built"}
+LABEL = {"built": "Built", "redirect": "Redirects", "template": "Template only", "todo": "Not built"}
 EXT = '<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>'
 def live_link(p):
     if p.startswith("(") or "[" in p: return f'<span class="si-path">{html.escape(p)}</span>'
@@ -368,9 +394,12 @@ def group(name, rows, off=False):
     gid = "g-" + re.sub(r"[^a-z]+", "-", name.lower()).strip("-")
     return f'''<section class="si-group" id="{gid}"><header class="si-gh"><h2>{name}</h2><span class="si-count">{len(rows)}</span></header>
       <ul class="si-list"><li class="si-row si-head" aria-hidden="true"><span>Page</span><span>Live URL</span><span>Prototype</span><span>Status</span></li>{"".join(row(*r) for r in rows)}</ul></section>'''
-cells = lambda ind: "".join((f'<a class="si-cell on" href="https://www.avoca.ai/{p}/{ind}" target="_blank" rel="noopener" title="/{p}/{ind}" aria-label="/{p}/{ind}"></a>' if p in matrix[ind] else '<span class="si-cell" aria-hidden="true"></span>') for p, _ in PRODUCTS)
-mx = f'''<section class="si-group si-mx-group" id="g-product-industry" data-status="todo"><header class="si-gh"><h2>Product × industry</h2><span class="si-count">{mx_count}</span><span class="si-chip" data-status="todo">Not built</span></header>
-      <p class="si-lede">One template, {mx_count} pages: each filled square is a live URL.</p>
+def _mx_built(p, ind): return os.path.exists(f"industry-{IND_ALIAS.get(ind, ind)}-{p}.html")
+mx_built = sum(1 for i in matrix for p in matrix[i] if _mx_built(p, i))
+cells = lambda ind: "".join(((f'<a class="si-cell on" href="/{p}/{ind}" title="/{p}/{ind}: built" aria-label="/{p}/{ind}"></a>' if _mx_built(p, ind) else
+                             f'<a class="si-cell rd" href="/{p}/{ind}" title="/{p}/{ind}: redirects to /{p}" aria-label="/{p}/{ind}"></a>') if p in matrix[ind] else '<span class="si-cell" aria-hidden="true"></span>') for p, _ in PRODUCTS)
+mx = f'''<section class="si-group si-mx-group" id="g-product-industry" data-status="built"><header class="si-gh"><h2>Product × industry</h2><span class="si-count">{mx_count}</span></header>
+      <p class="si-lede">{mx_count} live URLs: {mx_built} built (filled), {mx_count - mx_built} redirect to the product page (outlined).</p>
       <div class="si-mx" style="--cols:{len(PRODUCTS)}"><span></span>{"".join(f'<span class="si-mx-h">{l}</span>' for _, l in PRODUCTS)}
       {"".join(f'<span class="si-mx-r">{nice(i)}</span>{cells(i)}' for i in industries)}</div></section>'''
 
@@ -381,10 +410,10 @@ sitemap_rows = [r for k in ("Core pages", "Products", "Industries", "Customers",
 off_rows = [r for k in ("Legal", "Utility", "Campaign") for r in groups[k]]
 allrows = sitemap_rows + off_rows
 tally = {s: sum(1 for r in allrows if r[3] == s) for s in LABEL}
-tally["todo"] += mx_count
+tally["built"] += mx_built; tally["redirect"] += mx_count - mx_built
 total = len(allrows) + mx_count
 stat = lambda n, l, s="": f'<div class="si-stat"{f" data-status={chr(34)}{s}{chr(34)}" if s else ""}><b>{n}</b><span>{l}</span></div>'
-filters = "".join(f'<button type="button" class="si-f{" on" if k == "all" else ""}" data-f="{k}">{l}</button>' for k, l in (("all", "All"), ("built", "Built"), ("template", "Template only"), ("todo", "Not built")))
+filters = "".join(f'<button type="button" class="si-f{" on" if k == "all" else ""}" data-f="{k}">{l}</button>' for k, l in (("all", "All"), ("built", "Built"), ("redirect", "Redirects"), ("template", "Template only"), ("todo", "Not built")))
 import datetime as _dt
 def _toc_li(k, n): return f'<li><a href="#g-{re.sub(r"[^a-z]+", "-", k.lower()).strip("-")}">{html.escape(k)} <span>{n}</span></a></li>'
 si_toc = ('<aside class="lg-toc"><p class="lg-toc-h">On the sitemap</p><nav aria-label="Sitemap sections"><ul>'
@@ -400,7 +429,7 @@ body = f'''
       <div class="cms-wrap">
         <h1>Site index</h1>
         <p class="lg-date">Every page on avoca.ai, and where it stands in this prototype. Sitemap snapshot {snap}.</p>
-        <div class="si-stats">{stat(total, "Pages")}{stat(tally["built"], "Built", "built")}{stat(tally["template"], "Template only", "template")}{stat(tally["todo"], "Not built", "todo")}</div>
+        <div class="si-stats">{stat(total, "Pages")}{stat(tally["built"], "Built", "built")}{stat(tally["redirect"], "Redirects", "redirect")}{stat(tally["template"], "Template only", "template")}{stat(tally["todo"], "Not built", "todo")}</div>
       </div>
     </section>
     <section class="lg-doc si-body bp" data-frame="on">
@@ -425,3 +454,7 @@ body = f'''
 open("site-index.html", "w").write(page("Site index | Avoca", "Every page on avoca.ai and where it stands in the prototype.", body, "site-index.js?v=" + V).replace(
     'href="/legal.css?v=' + V + '" />', 'href="/legal.css?v=' + V + '" />\n  <link rel="stylesheet" href="/site-index.css?v=' + V + '" />'))
 print(f"built site-index.html: {total} pages ({tally['built']} built, {tally['template']} template only, {tally['todo']} not built)")
+
+# (Dec 14) live URLs: internal links -> www.avoca.ai paths, <base href="/"> (see liveurls.py)
+import liveurls as _lu
+print(f"live URLs: relinked {_lu.relink_files(sorted(glob.glob('*.html')) + sorted(glob.glob('legal/*.html')))} pages")

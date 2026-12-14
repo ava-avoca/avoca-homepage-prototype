@@ -1,0 +1,631 @@
+{
+ "inbound": {
+  "seo_title": "AI CSR",
+  "meta": "The most experienced AI CSR in the trades. Avoca picks up day or night and books the job in your CRM.",
+  "hero": {
+   "eyebrow": "AI CSR",
+   "title": [
+    "The most experienced",
+    "AI CSR in the trades."
+   ],
+   "sub": "Answer and book straight into your CRM, day or night."
+  },
+  "film_label": "Product animation: a 2 AM call answered and booked",
+  "why": [
+   {
+    "title": "Works the way your team works",
+    "text": "Your call rules, on-call techs and handoffs."
+   },
+   {
+    "title": "Sounds like your brand",
+    "text": "Your name, your greeting, your tone."
+   },
+   {
+    "title": "Books into your CRM",
+    "text": "Reads live capacity, so it never overbooks."
+   }
+  ],
+  "close": "Never miss another call",
+  "features": {
+   "title": "Built for the hard calls",
+   "sub": "Anyone can spin up an AI CSR nowadays.\nBut will yours book the job?",
+   "vs": {
+    "ask": "Dana asks",
+    "them": "Average AI CSR",
+    "rows": [
+     [
+      "My AC's blowing warm air.",
+      "Can I get your name and address?",
+      false,
+      "Hi Dana, let's get your AC looked at."
+     ],
+     [
+      "Is that covered by my plan?",
+      "I can't see your plan.",
+      false,
+      "Yes, your Comfort Club covers it."
+     ],
+     [
+      "Can someone come tomorrow?",
+      "I'll take a message.",
+      false,
+      "You're booked Sunday, 8 to 10 AM."
+     ]
+    ],
+    "end": {
+     "label": "How the call ends",
+     "them": "Waiting on a callback",
+     "us": "Booked and covered"
+    }
+   }
+  },
+  "faq": [
+   {
+    "q": "Will customers know they are interacting with AI?",
+    "a": "That decision is entirely yours. Many HVAC businesses choose a natural sounding voice and conversational tone that aligns with their brand. Because the AI answers calls within seconds, replies quickly to text messages, schedules service appointments during the conversation, and maintains consistent messaging, most customers simply notice fast and reliable support. The experience feels professional and efficient rather than scripted or mechanical."
+   },
+   {
+    "q": "Can the AI integrate with my scheduling software or CRM platforms?",
+    "a": "Yes. Avoca AI integrates with widely used HVAC CRMs, scheduling systems, and internal workflows. It books appointments in real time, updates customer records automatically, and keeps messaging consistent across calls, texts, and chat. This reduces repetitive administrative tasks for your team while supporting a seamless customer service process."
+   },
+   {
+    "q": "How does your AI handle urgent service requests or emergencies?",
+    "a": "Avoca AI identifies critical keywords, phrases, and customer intent instantly. When a call or message indicates an urgent heating or cooling issue, such as a system breakdown during extreme weather, the AI immediately prioritizes the request and routes it to the correct HVAC technician or service manager. Messages are flagged for faster action, and urgent texts and calls receive instant replies. With round-the-clock availability, no urgent HVAC concern sits in a queue or goes unnoticed, providing customers with peace of mind and quick solutions during high stress situations."
+   }
+  ]
+ },
+ "human-in-the-loop": {
+  "seo_title": "Human in the Loop",
+  "meta": "Human in the Loop is Avoca's in-house team of CSRs, trained specifically for the handoff from our AI CSR. When a call needs a person, they pick up with the full story and book the job in your CRM.",
+  "hero": {
+   "eyebrow": "Human in the Loop",
+   "title": [
+    "The AI CSR with",
+    "real people behind\u00a0it."
+   ],
+   "sub": "Avoca's own in-house CSRs, trained specifically for the AI\u00a0handoff."
+  },
+  "film_label": "Product animation: the AI hands a warranty call to Jackie, an Avoca CSR, with the call summary, and she books it",
+  "why": [
+   {
+    "title": "Our own in-house CSRs",
+    "text": "A team at Avoca that takes over when a call needs a person."
+   },
+   {
+    "title": "Trained for the Avoca handoff",
+    "text": "They know home services and our platform, and read the AI's summary before saying hello."
+   },
+   {
+    "title": "Books it in your CRM",
+    "text": "Our CSR finishes the call and books the job, just like the AI would."
+   }
+  ],
+  "close": "Put real people behind your\u00a0AI",
+  "_extra_route": {
+   "title": "Each call goes where it books best",
+   "text": "Many calls can be managed with AI. If someone asks to talk to a human, the call gets passed to our CSRs.",
+   "label": "Calls come in one at a time. Routine calls like an AC tune-up go to Avoca's AI, and a caller who asks for a person or has a warranty question goes to Avoca's CSRs. Each booking fills an overall booking rate bar: the AI's bookings take it most of the way, and the CSRs' bookings take it higher than AI alone.",
+   "calls": [
+    [
+     "AC tune-up",
+     "ai",
+     "snowflake"
+    ],
+    [
+     "No heat",
+     "ai",
+     "thermometer-cold"
+    ],
+    [
+     "Asks for a person",
+     "csr",
+     "user"
+    ],
+    [
+     "Water heater leak",
+     "ai",
+     "drop"
+    ],
+    [
+     "Warranty question",
+     "csr",
+     "shield-check"
+    ],
+    [
+     "Reschedule",
+     "ai",
+     "calendar-check"
+    ]
+   ],
+   "meter": {
+    "title": "Overall booking rate",
+    "ai": "AI alone",
+    "csr": "+ our CSRs",
+    "ai_w": 72,
+    "csr_w": 20
+   },
+   "lanes": [
+    {
+     "key": "ai",
+     "name": "Avoca AI",
+     "share": "80\u2060\u2013\u206085% of calls",
+     "img": "assets/human-in-the-loop/hero/avoca-mark-white.svg"
+    },
+    {
+     "key": "csr",
+     "name": "Avoca CSRs",
+     "share": "15\u2060\u2013\u206020% of calls",
+     "img": "assets/human-in-the-loop/hero/p-jackie-face.jpg"
+    }
+   ]
+  }
+ },
+ "simple-scheduler": {
+  "seo_title": "Simple Scheduler",
+  "meta": "Online booking for your website. Live in 5 minutes, booked straight into your CRM.",
+  "hero": {
+   "eyebrow": "Simple Scheduler",
+   "title": [
+    "Your website",
+    "books the job."
+   ],
+   "sub": "The highest-converting web scheduler built around how your customers want to book."
+  },
+  "film_label": "Product animation: a visitor books AC repair in under a minute",
+  "why": [
+   {
+    "title": "Simple to book",
+    "text": "Customers book in a few taps without having to make an account."
+   },
+   {
+    "title": "Synced with ServiceTitan",
+    "text": "It only offers the times your ServiceTitan board can actually take."
+   },
+   {
+    "title": "Live in minutes",
+    "text": "Add your logo and services and it's ready to put on your website."
+   }
+  ],
+  "close": "Let customers book themselves",
+  "features": {
+   "title": "Online booking that fills your calendar",
+   "sub": "Customers book from your site or Google, straight into open slots in your CRM.",
+   "items": [
+    {
+     "title": "Built to turn visitors into booked jobs",
+     "text": "The booking flow asks only what it needs, in the order that gets the most people to book."
+    },
+    {
+     "title": "Half-finished bookings still get booked",
+     "text": "If someone leaves mid-booking, a text a few minutes later helps them finish."
+    },
+    {
+     "title": "Looks like part of your website",
+     "text": "Set your color and logo and watch the live preview update as you go."
+    }
+   ]
+  },
+  "_extra_gband": {
+   "badge": "Reserve with Google Partner",
+   "title": "Book straight from Google",
+   "text": "Customers tap Book on your Local Services ad and pick a time your team can take.",
+   "link": {
+    "label": "How it works with Google LSA",
+    "href": "google-lsa.html"
+   },
+   "query": "furnace repair near me",
+   "ads": [
+    {
+     "name": "Summit Ridge Heating & Air",
+     "rating": "4.9",
+     "reviews": "318",
+     "meta": "12 years in business \u00b7 Serves Denver",
+     "hours": "Open 24 hours \u00b7 (720) 555-0142",
+     "book": true
+    },
+    {
+     "name": "Front Range Comfort Co.",
+     "rating": "4.7",
+     "reviews": "96",
+     "meta": "8 years in business \u00b7 Serves Denver",
+     "hours": "Open \u00b7 Closes 6 PM \u00b7 (303) 555-0187",
+     "book": false
+    }
+   ],
+   "booked": [
+    "You're booked",
+    "Fri, Dec 11 \u00b7 10 AM\u201312 PM",
+    "Added to ServiceTitan"
+   ],
+   "pick": {
+    "title": "Pick a time",
+    "day": "Fri, Dec 11",
+    "slots": [
+     "8\u201310 AM",
+     "10 AM\u201312 PM",
+     "1\u20133 PM"
+    ],
+    "full": [
+     0
+    ],
+    "choose": 1
+   }
+  }
+ },
+ "web-chat": {
+  "seo_title": "Web Chat",
+  "meta": "AI chat on your website that answers, qualifies and books jobs into your CRM.",
+  "hero": {
+   "eyebrow": "Web Chat",
+   "title": [
+    "A chatbot that",
+    "actually books the\u00a0job."
+   ],
+   "sub": "It answers real questions, shares your pricing and books the visit without leaving the chat."
+  },
+  "film_label": "Product animation: a pricing question turns into a booked visit",
+  "why": [
+   {
+    "title": "Answers in seconds",
+    "text": "It pulls from your own services, pricing and policies."
+   },
+   {
+    "title": "Qualifies the visitor",
+    "text": "It gets the service, address and contact details before it books."
+   },
+   {
+    "title": "Books in your CRM",
+    "text": "The job lands in your CRM while the visitor is still in the chat."
+   }
+  ],
+  "close": "Book jobs from every chat",
+  "features": {
+   "title": "Where other chatbots stop",
+   "sub": "Most website chatbots can't answer a real question.\nOurs explains the job, then books it right in the chat.",
+   "vs": {
+    "ask": "Visitor asks",
+    "them": "Typical chatbot",
+    "rows": [
+     [
+      "My AC is blowing warm air.",
+      "Please choose: Sales, Service or Billing.",
+      false,
+      "Usually a bad capacitor. A quick repair."
+     ],
+     [
+      "What will that cost?",
+      "Please call our office for pricing.",
+      false,
+      "$89 for the visit, waived with the repair."
+     ],
+     [
+      "Can someone come tomorrow?",
+      "Leave your email and we'll reach out.",
+      false,
+      "Here's what's open tomorrow.",
+      {
+       "slots": [
+        "Thu 8\u201310 AM",
+        "Thu 12\u20132 PM",
+        "Thu 2\u20134 PM"
+       ],
+       "pick": 0
+      }
+     ]
+    ],
+    "end": {
+     "label": "How the chat ends",
+     "them": "Visitor leaves",
+     "us": "Booked in your CRM"
+    }
+   }
+  }
+ },
+ "speed-to-lead": {
+  "seo_title": "Speed to Lead",
+  "meta": "AI reaches every new lead in seconds, from every source, and books the job in your CRM.",
+  "hero": {
+   "eyebrow": "Speed to Lead",
+   "title": [
+    "Book every lead",
+    "within 30 seconds."
+   ],
+   "sub": "AI reaches every new lead in seconds and books the job."
+  },
+  "film_label": "Product animation: an Angi lead texted in seconds and booked",
+  "why": [
+   {
+    "title": "A lead comes in",
+    "text": "From Angi, Google, Yelp or your site."
+   },
+   {
+    "title": "AI reaches out in seconds",
+    "text": "Answers every question, then books."
+   },
+   {
+    "title": "Booked in your CRM",
+    "text": "Tracked from lead to job."
+   }
+  ],
+  "close": "Be first to every lead",
+  "features": {
+   "title": "Reach every lead in a minute",
+   "sub": "Avoca texts and calls leads from every source until the job is booked.",
+   "items": [
+    {
+     "title": "Text marketplace leads",
+     "text": "Angi leads get a text with open dates in about a minute, and book by reply."
+    },
+    {
+     "title": "Call web leads instantly",
+     "text": "A text with open dates, then an AI call straight away. Booked on the call."
+    },
+    {
+     "title": "Follow up until they reply",
+     "text": "No answer? Avoca follows up on your cadence and stops once they reply or book."
+    },
+    {
+     "title": "Connect any lead source",
+     "text": "Post leads by API or webhook. Avoca books them and writes the job to your CRM."
+    }
+   ]
+  },
+  "_extra_proof": {
+   "title": "Our data backs it up",
+   "items": [
+    {
+     "big": "92%",
+     "text": "of leads contacted within 30\u00a0seconds",
+     "head": "Speed"
+    },
+    {
+     "big": "10%",
+     "text": "higher booking rate with calls and texts vs. text alone",
+     "head": "Omni-channel"
+    },
+    {
+     "big": "3x",
+     "text": "higher booking rate with 3\u2060\u2013\u20604\u00a0touches",
+     "head": "Multi-touch"
+    }
+   ]
+  }
+ },
+ "google-lsa": {
+  "seo_title": "Google LSA",
+  "meta": "Avoca answers every Call, Message and Book tap on your Google Local Services ad and books the job into your CRM.",
+  "hero": {
+   "title": [
+    "Convert every",
+    "Google LSA lead."
+   ],
+   "sub": "Avoca answers every tap on your ad, day or night, and books the job."
+  },
+  "film_label": "Product animation: an LSA message called back and booked",
+  "why": [
+   {
+    "title": "Tap Call: Responder answers"
+   },
+   {
+    "title": "Tap Message: Speed to Lead answers"
+   },
+   {
+    "title": "Tap Book: Simple Scheduler"
+   }
+  ],
+  "close": "Get more from every ad dollar",
+  "features": {
+   "title": "Turn Google leads into booked jobs",
+   "sub": "Every LSA lead answered in Google's messaging and booked into your CRM.",
+   "items": [
+    {
+     "title": "Answer every message in seconds",
+     "text": "Avoca replies inside Google's LSA messaging, day or night, and books the job in the thread."
+    },
+    {
+     "title": "Land every job in your CRM",
+     "text": "Each job comes in with the name, address, service and LSA campaign, so dispatch has everything."
+    },
+    {
+     "title": "Flag bad leads for a credit",
+     "text": "Rate spam or out-of-area leads to Google from Avoca and request the credit."
+    }
+   ]
+  },
+  "_extra_gband": {
+   "badge": "Reserve with Google Partner",
+   "title": "Book straight from Google",
+   "text": "Google approved Avoca as a Booking Partner, so customers can book from your ad without calling.",
+   "link": {
+    "label": "See Simple Scheduler",
+    "href": "simple-scheduler.html"
+   },
+   "query": "furnace repair near me",
+   "ads": [
+    {
+     "name": "Summit Ridge Heating & Air",
+     "rating": "4.9",
+     "reviews": "318",
+     "meta": "12 years in business \u00b7 Serves Denver",
+     "hours": "Open 24 hours \u00b7 (720) 555-0142",
+     "book": true
+    },
+    {
+     "name": "Front Range Comfort Co.",
+     "rating": "4.7",
+     "reviews": "96",
+     "meta": "8 years in business \u00b7 Serves Denver",
+     "hours": "Open \u00b7 Closes 6 PM \u00b7 (303) 555-0187",
+     "book": false
+    }
+   ],
+   "booked": [
+    "You're booked",
+    "Fri, Dec 11 \u00b7 10 AM\u201312 PM",
+    "Added to ServiceTitan"
+   ]
+  }
+ },
+ "direct-mail": {
+  "seo_title": "Direct Mail",
+  "meta": "Launch a branded postcard campaign in a day, mailed to the right homes and tracked to revenue.",
+  "hero": {
+   "title": [
+    "Direct mail,",
+    "supercharged."
+   ],
+   "sub": "Launch branded postcards in a day."
+  },
+  "film_label": "Direct mail header video",
+  "why": [
+   {
+    "title": "Pick the homes",
+    "text": "Around a job, by zip code or from your CRM."
+   },
+   {
+    "title": "AI designs the card",
+    "text": "Your logo, photos and offer, ready to print."
+   },
+   {
+    "title": "Tracked to revenue",
+    "text": "Every call and booking tied to the card."
+   }
+  ],
+  "close": "Fill the street after every job",
+  "features": {
+   "title": "Direct mail that fills your schedule",
+   "sub": "Designed, approved and mailed in a day, all in one place.",
+   "items": [
+    {
+     "title": "AI-Designed in Your Brand",
+     "text": "Turn your last card into a seasonal one in a minute. Just ask for the edits."
+    },
+    {
+     "title": "Mail the Right Homes",
+     "text": "Advanced targeting like Radius Blast and property filters. Pick a radius and mail every home in it."
+    },
+    {
+     "title": "Follow Up With a Text to Close the Deal",
+     "text": "When the card lands, a text follows up and books the job."
+    }
+   ]
+  },
+  "_extra_track": {
+   "title": "Track every piece to revenue",
+   "text": "Tracked numbers, QR codes and address matching tie every call and booking back to the card.",
+   "campaign": "July tune-up mailer",
+   "range": "Last 30 days",
+   "jobs": 41,
+   "layers": [
+    [
+     "From the card",
+     41800
+    ],
+    [
+     "Matched by address",
+     22500
+    ]
+   ],
+   "marks": [
+    [
+     "Mailed",
+     0
+    ],
+    [
+     "Delivered",
+     6
+    ],
+    [
+     "Today",
+     30
+    ]
+   ],
+   "live": [
+    640,
+    189,
+    420,
+    1250,
+    189,
+    860
+   ]
+  }
+ },
+ "coach": {
+  "seo_title": "Coach",
+  "meta": "Score every call, flag every missed booking and coach every rep, on your own rubric.",
+  "hero": {
+   "eyebrow": "Coach",
+   "title": [
+    "Every call,",
+    "a coaching moment."
+   ],
+   "sub": "Score every call, flag every missed booking, coach every rep."
+  },
+  "film_label": "Product animation: a call scored and coached",
+  "why": [
+   {
+    "title": "Records every call",
+    "text": "AI and CSR, every location."
+   },
+   {
+    "title": "Scores it on your rubric",
+    "text": "Your standards, on every call."
+   },
+   {
+    "title": "Turns misses into coaching",
+    "text": "The exact moment, flagged."
+   }
+  ],
+  "close": "Coach every call",
+  "features": {
+   "title": "Coach every call, lift your booking rate",
+   "sub": "Every call scored, so you know who to coach and why.",
+   "items": [
+    {
+     "title": "Score every call on your scorecard",
+     "text": "Each call graded against your own rubric, with the moment behind every answer."
+    },
+    {
+     "title": "See your real booking rate",
+     "text": "Coach catches calls logged wrong, like a real lead marked Excused, and fixes them."
+    },
+    {
+     "title": "Catch the moment a job slipped",
+     "text": "Every unbooked call gets a reason, the moment it slipped and a follow-up task."
+    },
+    {
+     "title": "Know who needs coaching this week",
+     "text": "Booking rate and score for every CSR. Anyone under 60% on both gets flagged."
+    }
+   ]
+  }
+ },
+ "outbound": {
+  "seo_title": "Outbound Messaging",
+  "meta": "Texts, AI calls, emails and postcards that book unsold estimates, tune-ups and renewals.",
+  "hero": {
+   "eyebrow": "Outbound Messaging",
+   "title": [
+    "Your customers,",
+    "back on the board."
+   ],
+   "sub": "Unsold estimates, tune-ups and renewals, booked by AI."
+  },
+  "film_label": "Product animation: members due for a tune-up called, texted and booked",
+  "why": [
+   {
+    "title": "Every channel, one sequence",
+    "text": "Text, AI call, email and mail, in the order you set."
+   },
+   {
+    "title": "Audiences from ServiceTitan",
+    "text": "Matches your system of record, so every message fits."
+   },
+   {
+    "title": "Remembers your last job",
+    "text": "Personal to their last visit, so more customers book."
+   }
+  ],
+  "close": "Fill your next slow week"
+ }
+}

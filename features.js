@@ -138,7 +138,15 @@
       return g;
     });
     panel.appendChild(fx); sec.classList.add("has-fx");
-    chips = (k) => sets.forEach((g, j) => g.classList.toggle("on", j === k));
+    // (Dec 14) Esteban: the chip strip stays inside the product moment's box (the scaled .pd-cv), not the wider panel
+    const fit = () => {
+      const c = panel.querySelector("#prod .pd-cv");
+      if (!c || !c.offsetWidth) { fx.style.left = fx.style.right = ""; return; }
+      const p = panel.getBoundingClientRect(), r = c.getBoundingClientRect();
+      fx.style.left = Math.max(0, r.left - p.left) + "px"; fx.style.right = Math.max(0, p.right - r.right) + "px";
+    };
+    new ResizeObserver(fit).observe(panel); addEventListener("load", fit);
+    chips = (k) => { fit(); sets.forEach((g, j) => g.classList.toggle("on", j === k)); };
   }
   /* SAVED COMPONENT: "LTV track" (lifetime-value journey column). Turned off Dec 11 (Esteban: "remove the LTV section but tag it
    * as a component to save"). Everything below is intact; set LTV_TRACK = true to bring it back. */

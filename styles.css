@@ -1325,6 +1325,11 @@ body[data-era="new"] .hero > .sky, body[data-era="new"] .hero > .cardboard, body
 body[data-era="new"] .hero .hero-copy, body[data-era="new"] .hero .pillars, body[data-era="new"] .hero .visual, body[data-era="new"] .hero > .stripes { display: none !important; }
 body[data-era="new"] .era-hero { display: block; position: absolute; inset: 0; z-index: 1; }
 .era-media, .era-media video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.era-media { background: #000; } /* (Dec 14) black behind the hero video: a slow or glitchy load shows black, not the page ground */
+/* (Dec 14) hero video blur-fades in once its first frame plays (era.js adds .is-in), so a slow start reads as an intentional reveal */
+body[data-era="new"] .era-media video { opacity: 0; filter: blur(18px); transform: scale(1.04); transition: opacity .9s ease, filter 1.3s cubic-bezier(.16,1,.3,1), transform 1.8s cubic-bezier(.16,1,.3,1); }
+body[data-era="new"] .era-media video.is-in { opacity: 1; filter: none; transform: none; }
+@media (prefers-reduced-motion: reduce) { body[data-era="new"] .era-media video { filter: none; transform: none; transition: opacity .3s ease; } }
 .era-media video { object-fit: cover; filter: saturate(.75) contrast(1.02); }
 .era-shade { position: absolute; inset: 0; background:
   linear-gradient(to bottom, color-mix(in srgb, var(--navy) 55%, transparent) 0%, transparent 20%, transparent 42%, color-mix(in srgb, var(--navy) 88%, transparent) 100%); }
@@ -1363,9 +1368,7 @@ body[data-era="new"] .ab-toggle { display: none !important; } /* retro masthead/
 .cust-row .feature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, color-mix(in srgb, var(--navy) 35%, transparent) 0%, color-mix(in srgb, var(--navy) 85%, transparent) 100%); }
 .cust-row .feature > :not(.feature-photo):not(.feature-texture) { z-index: 1; }
 .cust-row .feature-logo { filter: none; }
-/* A New Era: closing CTA on a clean navy → blue ombre (no sky, no cardboard grain) */
-body[data-era="new"] .cta > .sky, body[data-era="new"] .cta > .cardboard, body[data-era="new"] .cta > .blue-overlay { display: none !important; }
-body[data-era="new"] .cta { background: linear-gradient(160deg, var(--navy) 0%, var(--ombre-3) 55%, var(--blue) 100%); }
+/* (Dec 13) the closing CTA keeps its sky on home + industry pages too, same as every other page (the Nov 18/19 flat-blue overrides are gone) */
 body[data-era="new"] .grain::before, body[data-era="new"] .grain::after { display: none; }
 .st-info.in .st-products { box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--blue); } @media (max-width: 760px) { .st-info.in .st-products { box-shadow: 4px 4px 0 var(--blue); } } @media (prefers-reduced-motion: reduce) { .st-products { box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--blue); } }
 /* A New Era masthead keeps the house display type (Special Gothic Condensed, uppercase) and sharp buttons */
@@ -1528,10 +1531,7 @@ body[data-era="new"] .v3-logos .v3-logo-track { clip-path: inset(0 calc((100vw -
 body[data-era="new"] .ft-inner > *, body[data-era="new"] .rg-copy, body[data-era="new"] .np-st,
 body[data-era="new"] .cta-title, body[data-era="new"] .cta-title.out { filter: none !important; }
 @keyframes ctaFieldUp { 0% { transform: translateY(18px); opacity: 0; } 100% { transform: none; opacity: 1; } }
-/* closing CTA: one flat brand blue (no ombre, no sky, no grain, no multiply wash); no ombre stripe band above the footer */
-body[data-era="new"] .cta { background: var(--blue); }
-body[data-era="new"] .cta .cta-blue, body[data-era="new"] .cta .cta-grain, body[data-era="new"] .cta > .sky,
-body[data-era="new"] .cta > .cardboard, body[data-era="new"] .cta > .blue-overlay { display: none !important; }
+/* no ombre stripe band above the footer */
 body[data-era="new"] .stripes-ft { display: none; }
 body[data-era="new"] .tl-row { -webkit-mask-image: none; mask-image: none; width: var(--fw); margin-left: auto; margin-right: auto; }
 /* platform list: inactive points stay readable (navy at 60%, not a faint grey) */
@@ -2210,7 +2210,7 @@ body[data-era="new"] .nav.open .nav-backdrop, body[data-era="new"] .nav-scrim.op
 }
 
 /* industry pages: the trade leads the masthead in a muted, solid cream (industry-*.html) */
-.era-h1 .era-ind { color: color-mix(in srgb, var(--cream) 62%, #000); }
+.era-h1 .era-ind { color: inherit; } /* (Dec 13) same cream as the headline, no grey */
 
 /* hero industry tag: "top [service businesses v]" cycles trades; hover/focus opens a square menu to pick one */
 .era-tag { position: relative; display: inline-block; vertical-align: baseline; }
@@ -2661,6 +2661,61 @@ body[data-era="new"] .stories .st-wrap { padding-top: 72px; } /* (Dec 11) tighte
 /* (Dec 11) stats: the figure lands first, then the product animation beside it (was the other way round) */
 html.js .rs-row:not(.go) :is(.rs-ab, .rs-spark) > * { opacity: 0; translate: 0 14px; }
 .rs-row :is(.rs-ab, .rs-spark) > * { transition: opacity .6s ease .7s, translate .9s cubic-bezier(.16, 1, .3, 1) .7s; }
-.rs-row.go .rs-sp-plot svg { transition-delay: 1.5s; }
-.rs-row.go .rs-sp-dot { transition-delay: 3s, 3s; }
-.rs-row.go .rs-sp-cap { transition-delay: 3.1s, 3.1s; }
+/* (Dec 14) Esteban: the sparkline came in too late; it now fades in with the figure and draws right after (was 1.5s / 3s) */
+.rs-row :is(.rs-spark) > * { transition-delay: .25s; }
+.rs-row.go .rs-sp-plot svg { transition-delay: .45s; transition-duration: 1.3s; }
+.rs-row.go .rs-sp-dot { transition-delay: 1.7s, 1.7s; }
+.rs-row.go .rs-sp-cap { transition-delay: 1.8s, 1.8s; }
+/* (Dec 11) FAQ side inset matches the segment pages' (~140px from the screen edge at 1440) */
+@media (min-width: 1024px) { .hfaq { padding-left: clamp(62px, 7vw, 128px); padding-right: clamp(62px, 7vw, 128px); } }
+
+/* dropdown list flipped above its field (cta-form.js, desktop): slides down into place instead of up */
+.dd-list.dd-float.dd-up { transform: translateY(6px); }
+.dd-list.dd-float.dd-up.show { transform: none; }
+
+/* (Dec 14) industry pages, customer stories: one story = no tiles column; a still (no video yet) hides the "video coming"
+   note; a story with no stat keeps the column but shows nothing (stats are never invented) */
+.stories.st-solo .st-media { grid-template-columns: 1fr; }
+.stories.st-solo .st-tiles { display: none; }
+.stories.has-still .st-player::after { content: none; }
+.st-stat[hidden] { display: flex; visibility: hidden; }
+
+/* (Dec 14) Esteban: an email error is a red bar fixed to the bottom of the input (red rule on top, pale red fill, red text),
+   on every form. Negative top margins cancel each form's gap so the bar meets the field. */
+body :is(.cta-err, .dm-err):not([hidden]) { display: block; margin: -12px 0 0; padding: 14px 18px; border-top: 2px solid #e5483b;
+  background: #fbe9e7; color: #d83a2d; font-size: 15px; font-weight: 500; line-height: 1.35; text-align: left; }
+body :is(.cta-step1, .dm-s1) > :is(.cta-err, .dm-err):not([hidden]) { margin-top: -8px; }
+
+/* (Dec 14) Esteban: every form gets the demo page's notched focus. While a field is focused (or a dropdown is open) its
+   label glides up into the top border and the field takes a brand-blue outline; at rest and when filled the label keeps
+   its place inside the field. The label's backing is split: top half = the ground above the field (--notch-top),
+   bottom half = the field (--fld-bg), so the outline reads as broken around it. Sections with other colours set both. */
+:root { --notch-top: var(--cream); --fld-bg: #fff; }
+.fl-wrap, .cta-f.dd { outline: 2px solid transparent; outline-offset: -2px; transition: outline-color .3s cubic-bezier(.22, 1, .36, 1); }
+.fl-wrap:focus-within, .cta-f.dd.open { outline-color: color-mix(in srgb, var(--blue) 70%, transparent); box-shadow: none; overflow: visible; }
+.fl-lab, .dd-lab { transition: top .32s cubic-bezier(.22, 1, .36, 1), transform .32s cubic-bezier(.22, 1, .36, 1), font-size .32s cubic-bezier(.22, 1, .36, 1),
+  color .25s ease, padding .32s cubic-bezier(.22, 1, .36, 1), margin .32s cubic-bezier(.22, 1, .36, 1); }
+body .fl-wrap:focus-within .fl-lab, body .cta-f.dd.open .dd-lab {
+  top: 0 !important; transform: translateY(-50%) !important; font-size: 13px !important; padding: 0 6px; margin-left: -6px; color: var(--blue) !important;
+  background: linear-gradient(var(--notch-top) 50%, var(--fld-bg) 50%); }
+body .fl-wrap:focus-within input { padding-top: 0 !important; }
+body .cta-f.dd.open .dd-val { margin-top: 0; }
+/* fields with no fill of their own: the notch backing is the ground they sit on */
+.rf-step { --notch-top: var(--cream); --fld-bg: var(--cream); }
+.ux-form { --notch-top: #f6f0e5; --fld-bg: #f6f0e5; }
+.ev-sub { --notch-top: #060f23; --fld-bg: #060f23; }
+/* the compare hero puts cream fields on a photo: the notch label sits on a cream tab there */
+.cp-hero { --fld-bg: var(--cream); --notch-top: var(--cream); }
+/* (Dec 14) Esteban: the end-of-page CTA is the exception: its labels just float up inside the field, as before (no notch, no ring) */
+body section.cta .fl-wrap:focus-within, body section.cta .cta-f.dd.open { outline-color: transparent; }
+body section.cta .cta-f:focus-within { box-shadow: inset 0 0 0 1.5px var(--blue); }
+body section.cta .fl-wrap:focus-within .fl-lab { top: 9px !important; transform: none !important; font-size: 11px !important; padding: 0; margin-left: 0;
+  background: none; color: color-mix(in srgb, var(--navy) 50%, transparent) !important; }
+body section.cta .cta-email.fl-wrap:focus-within .fl-lab { top: 11px !important; font-size: 11.5px !important; }
+body section.cta .fl-wrap:focus-within input { padding-top: 16px !important; }
+body section.cta .cta-email.fl-wrap:focus-within input { padding-top: 18px !important; }
+body section.cta .cta-f.dd.open .dd-lab { top: 9px !important; transform: none !important; font-size: 11px !important; padding: 0; margin-left: 0; background: none; color: var(--blue) !important; }
+body section.cta .cta-f.dd.open .dd-val { margin-top: 16px; }
+/* (Dec 14) customer-story sidebar form is underline-style on the page ground: its open dropdown keeps the plain float-up label, no notch backing */
+body .cs-form .cta-f.dd.open { outline-color: transparent; }
+body .cs-form .cta-f.dd.open .dd-lab { transform: none !important; padding: 0; margin-left: 0; background: none; }

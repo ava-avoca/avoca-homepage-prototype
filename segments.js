@@ -122,11 +122,13 @@
     };
     const ckInit = () => fetch("assets/lottie/check.json").then((r) => r.json()).then((d) => {
       cks = [...sgx.querySelectorAll(".sgx-ck")].map((el) => lottie.loadAnimation({ container: el, renderer: "svg", loop: false, autoplay: false, animationData: JSON.parse(JSON.stringify(d)) }));
-      if (sgx.dataset.st === "3") checks(true);
+      if (sgx.hasAttribute("data-last")) checks(true);
     }).catch(() => {});
     const ckWait = (n = 0) => window.lottie ? ckInit() : n < 40 && setTimeout(() => ckWait(n + 1), 250);
     ckWait();
-    const sync = () => { const st = String(Math.max(0, items.findIndex((x) => x.classList.contains("on")))); if (st !== sgx.dataset.st) { sgx.dataset.st = st; checks(st === "3"); } };
+    // (Dec 11) every scene (.sgx bars, .sgb board, .sgj journey) gets data-st and --s; data-last on the final step
+    const last = String(items.length - 1);
+    const sync = () => { const st = String(Math.max(0, items.findIndex((x) => x.classList.contains("on")))); if (st !== sgx.dataset.st || !sgx.style.getPropertyValue("--s")) { sgx.dataset.st = st; sgx.style.setProperty("--s", st); sgx.toggleAttribute("data-last", st === last); checks(st === last); } };
     items.forEach((x) => new MutationObserver(sync).observe(x, { attributes: true, attributeFilter: ["class"] }));
     sync();
     if (reduce) sgx.classList.add("in");
@@ -273,49 +275,22 @@
     if (g) { const G = g.getBoundingClientRect(); pin.style.setProperty("--pj-fl", Math.round(G.left - P.left) + "px"); pin.style.setProperty("--pj-fw", Math.round(G.width) + "px"); }
   };
   rule(); addEventListener("resize", rule); addEventListener("load", rule); document.fonts && document.fonts.ready.then(rule);
+  // (Dec 11, later) no scroll-jacking: the section scrolls like any other. One trigger flips it to the solution once it's
+  // fully on screen and you keep scrolling (its top passes ~20% down the viewport), and back when you scroll up past ~45%.
+  let zone = "";
   const update = () => {
     if (mq.matches) { s.classList.add("pj-flat"); return; }
     s.classList.remove("pj-flat");
-    const top = parseFloat(getComputedStyle(pin).top) || 0, run = s.offsetHeight - pin.offsetHeight;
-    const g = (top - s.getBoundingClientRect().top) / run;
-    if (g > .5) setSol(true); else if (g < .4) setSol(false); // (Dec 11) later switch on a shorter run: the problem state still holds, and the floating problems follow the products straight away
+    const t = s.getBoundingClientRect().top / innerHeight;
+    const z = t < .2 ? "sol" : t > .45 ? "prob" : zone;
+    if (z !== zone) { zone = z; setSol(z === "sol"); }
   };
   addEventListener("scroll", update, { passive: true }); addEventListener("resize", update); mq.addEventListener("change", update); update();
+  // Problem / Solution are clickable: they switch the state straight away (the next trigger crossing takes over again)
+  s.querySelectorAll(".pj-rail [data-go]").forEach((b) => b.addEventListener("click", () => setSol(b.dataset.go === "1")));
 })();
 
-/* Book-a-demo modal (PE): the hero CTA and the closing form open it; carousel auto-advances with a progress dot */
-((run) => document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", run) : run())(() => {
-  const dm = document.getElementById("demoModal");  // the modal is printed after the scripts, so wait for the DOM
-  if (!dm) return;
-  const slides = [...dm.querySelectorAll(".dm-slide")], dots = [...dm.querySelectorAll(".dm-dots i")];
-  let i = 0, t;
-  const go = (n) => {
-    i = (n + slides.length) % slides.length;
-    slides.forEach((s, k) => s.classList.toggle("is-on", k === i));
-    dots.forEach((d, k) => { d.classList.remove("is-on"); if (k === i) { void d.offsetWidth; d.classList.add("is-on"); } });
-    clearTimeout(t); if (dm.open) t = setTimeout(() => go(i + 1), 5000);
-  };
-  dm.querySelectorAll(".dm-arw").forEach((b) => b.addEventListener("click", () => go(i + +b.dataset.d)));
-  const open = (email) => {
-    if (!dm.open) dm.showModal();
-    document.documentElement.style.overflow = "hidden";
-    const inp = dm.querySelector('.cta-step1 input[type="email"], .pe-form input[type="email"]');
-    if (email && inp) { inp.value = email; inp.dispatchEvent(new Event("input")); }
-    go(0); inp?.focus({ preventScroll: true });
-  };
-  const shut = () => dm.close();
-  dm.addEventListener("close", () => { clearTimeout(t); document.documentElement.style.overflow = ""; });
-  dm.querySelector(".dm-x").addEventListener("click", shut);
-  dm.addEventListener("click", (e) => { if (e.target === dm) shut(); });
-  document.querySelectorAll('.sg-hero a[href="#talk"], .nav-demo[href="#talk"], .m-actions a[href="#talk"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(); }));
-  // the closing CTA's email + button: open the modal carrying the email instead of stepping in place
-  window.addEventListener("submit", (e) => {
-    const f = e.target;
-    if (!f.closest("#talk") || !f.classList.contains("cta-step1")) return;
-    e.preventDefault(); e.stopImmediatePropagation();
-    open(f.querySelector('input[type="email"]')?.value || "");
-  }, true);
-});
+/* Book-a-demo modal: demo-modal.js (Dec 11, shared with the industry pages) */
 
 // Enterprise "Built around your customer": one stop round the ring lights at a time (its outcome chip shows), stepping on every
 // 4.2 s while the ring is on screen; hovering a stop holds it there. Phones show the lit stop in the middle (.cc-now).
@@ -373,4 +348,19 @@
   });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: 0.3 }).observe(ring);
   set(0);
+})();
+
+// (Dec 11) PE logo grid: tiles mostly under the bottom fade are decoration only (no hover card, no tab stop)
+(() => {
+  const b = document.querySelector(".pf-bento"), f = b && b.querySelector(".pf-fade");
+  if (!f) return;
+  const mark = () => {
+    const cut = f.getBoundingClientRect().top + f.offsetHeight * .35;
+    b.querySelectorAll(".pf-tile").forEach((t) => {
+      const r = t.getBoundingClientRect(), faded = (r.top + r.bottom) / 2 > cut;
+      t.classList.toggle("is-faded", faded);
+      if (t.hasAttribute("tabindex") || t.dataset.tab) { t.dataset.tab = "1"; t.tabIndex = faded ? -1 : 0; }
+    });
+  };
+  mark(); addEventListener("resize", mark); addEventListener("load", mark);
 })();

@@ -38,6 +38,23 @@ window.avocaBook = (scope, emailVal) => {
  * Mirrors /demo's DemoStepForm: left rule fills when the email field is focused/filled; step 2's fields stagger in;
  * right rule fills as each field gets a value. Every .cta-steps block runs on its own (scoped queries, no ids). */
 document.querySelectorAll(".cta-steps").forEach((root) => {
+  // (Dec 14) one-step version (industry pages' demo modal): email, consent and details in one form, one submit
+  if (root.hasAttribute("data-one")) {
+    const f = root.querySelector(".cta-step2"), em = f?.querySelector('input[type="email"]'), err = root.querySelector(".cta-err"), ok = f?.querySelector(".dm-ok input");
+    if (!f || !em) return;
+    const sync = () => f.querySelectorAll(".cta-f input, .cta-f select").forEach((x) => x.closest(".cta-f")?.classList.toggle("has", !!x.value));
+    f.addEventListener("input", sync); f.addEventListener("change", sync);
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)) { if (err) { err.textContent = "Add in your work email."; err.hidden = false; } em.focus(); return; }
+      if (ok && !ok.checked) { if (err) { err.textContent = "Tick the box to agree to be contacted."; err.hidden = false; } ok.focus(); return; }
+      if (err) err.hidden = true;
+      f.hidden = true; root.querySelector(".cta-done").hidden = false;
+      const url = window.avocaBook(f, em.value), link = root.querySelector(".cta-chili");
+      if (link) link.href = url;
+    });
+    return;
+  }
   const s1 = root.querySelector(".cta-step1"), s2 = root.querySelector(".cta-step2"), email = s1?.querySelector('input[type="email"]');
   if (!s1 || !s2 || !email) return;
   const [segL, segR] = root.querySelectorAll(".cta-seg i"), title = root.querySelector(".cta-title"), err = root.querySelector(".cta-err");
@@ -178,7 +195,17 @@ Object.assign(AVOCA_INDUSTRY_ICONS, {
       box.classList.add("open"); btn.setAttribute("aria-expanded", "true"); openDd = box;
       const r = box.getBoundingClientRect();
       (box.closest("dialog") || document.body).appendChild(list); // inside a modal <dialog> the list must live in its top layer
-      Object.assign(list.style, { left: r.left - 1 + "px", top: r.bottom + 6 + "px", width: r.width + 2 + "px" });
+      Object.assign(list.style, { left: r.left - 1 + "px", top: r.bottom + 6 + "px", width: r.width + 2 + "px", maxHeight: "" });
+      // (Dec 13) desktop: a list that would run past the bottom of the window opens above the field instead
+      // (whichever side has more room, capped to it). Mobile keeps opening down; people scroll there.
+      list.classList.remove("dd-up");
+      if (matchMedia("(min-width: 768px)").matches) {
+        const h = list.offsetHeight, below = innerHeight - r.bottom - 14, above = r.top - 14;
+        if (h > below && above > below) {
+          if (h > above) list.style.maxHeight = above + "px";
+          list.style.top = r.top - 6 - Math.min(h, above) + "px"; list.classList.add("dd-up");
+        } else if (h > below) list.style.maxHeight = Math.max(120, below) + "px";
+      }
       requestAnimationFrame(() => list.classList.add("show"));
       if (q) { q.value = ""; filter(); setTimeout(() => q.focus({ preventScroll: true }), 30); }
       setAct(Math.max(0, opts.indexOf(sel.value)), true);
@@ -204,8 +231,11 @@ Object.assign(AVOCA_INDUSTRY_ICONS, {
 
 /* Floating labels for the text inputs in both forms (closing email, Phone, Company name): the placeholder becomes a
  * label that lifts into a small header on focus / when filled — same behaviour as the hero's Work Email. */
-(() => {
-  document.querySelectorAll(".cta-email input, .cta-f input").forEach((inp) => {
+// (Dec 14) runs once the page has parsed, so forms printed after this script (modals) get labels too; also covers the
+// password and events subscribe fields, so every form shares the notched focus (styles.css)
+const avocaFloatLabels = () => {
+  document.querySelectorAll(".cta-email input, .cta-f input, .ux-field input, .ev-email input, .dm-email input").forEach((inp) => {
+    if (inp.closest(".fl-wrap")) return;
     if (inp.closest(".dd-search")) return; // dropdown search keeps a plain placeholder
     const wrap = inp.parentElement, text = inp.getAttribute("placeholder");
     if (!text || text === " ") return;
@@ -215,4 +245,5 @@ Object.assign(AVOCA_INDUSTRY_ICONS, {
     const lab = document.createElement("span"); lab.className = "fl-lab"; lab.textContent = text;
     inp.after(lab);
   });
-})();
+};
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", avocaFloatLabels); else avocaFloatLabels();

@@ -283,3 +283,31 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
   }), { threshold: .5 });
   nums.forEach((b) => io.observe(b));
 })();
+
+// (Dec 12) logo bar: riding (glass strip, white logos) until it reaches its slot under the film, then it lands (solid cream,
+// colour logos). A switch with a short CSS transition, not a scroll scrub: on tall screens the slot sits just under the fold
+// and a scrub left the bar stuck half way between the two looks.
+(() => {
+  const bar = document.querySelector(".ob-page > .ob-logos"), film = document.querySelector(".ob-film");
+  if (!bar || !film) return;
+  let raf = 0;
+  const upd = () => { raf = 0; bar.classList.toggle("is-landed", film.getBoundingClientRect().bottom - bar.getBoundingClientRect().top <= 2); };
+  const req = () => { if (!raf) raf = requestAnimationFrame(upd); };
+  addEventListener("scroll", req, { passive: true }); addEventListener("resize", req); upd();
+  requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add("is-ready"))); // transitions only after the first state is set
+})();
+
+// (Dec 13) logo carousel: add copies of the row until the loop covers the (150%-wide, scalable) carousel at any
+// screen width. Every row animates translateX(-100%) in step, so the loop is seamless once (rows - 1) × row ≥ carousel.
+(() => {
+  const m = document.querySelector(".ob-page > .ob-logos .ob-marq");
+  if (!m) return;
+  const fill = () => {
+    const rows = m.querySelectorAll(".ob-marq-row"), rw = rows[0] && rows[0].offsetWidth;
+    if (!rw) return;
+    for (let n = rows.length; (n - 1) * rw < m.offsetWidth && n < 12; n++) {
+      const c = rows[rows.length - 1].cloneNode(true); c.setAttribute("aria-hidden", "true"); m.appendChild(c);
+    }
+  };
+  fill(); addEventListener("load", fill, { once: true }); addEventListener("resize", fill);
+})();

@@ -1,0 +1,825 @@
+{
+ "industry": "restoration",
+ "business": "Harborline Restoration",
+ "pages": {
+  "inbound": {
+   "meta": "An AI CSR for restoration companies. Avoca answers water, fire and mold calls 24/7 and dispatches your on-call crew.",
+   "hero": {
+    "title": [
+     "The AI CSR built",
+     "for 2 AM water losses."
+    ],
+    "sub": "Answer every loss call, take the details and dispatch your crew."
+   },
+   "film_label": "Product animation: a 2 AM burst pipe call answered and a crew dispatched",
+   "why": [
+    {
+     "title": "Runs your intake script",
+     "text": "Source, safety, insurance and loss details, every call."
+    },
+    {
+     "title": "Sounds like your company",
+     "text": "Your name, your greeting, your tone."
+    },
+    {
+     "title": "Gets your crew moving",
+     "text": "Pages your on-call crew with the full loss details."
+    }
+   ],
+   "features": {
+    "title": "Built for the hard calls",
+    "sub": "Anyone can spin up an AI CSR nowadays.\nBut will yours get the crew rolling?",
+    "vs": {
+     "ask": "Dana asks",
+     "them": "Average AI CSR",
+     "rows": [
+      [
+       "A pipe burst. Water's everywhere.",
+       "Can I get your name and address?",
+       false,
+       "Let's get the water shut off first, Dana."
+      ],
+      [
+       "Do you work with my insurance?",
+       "I can't answer that.",
+       false,
+       "Yes. We document everything for your claim."
+      ],
+      [
+       "How soon can someone come?",
+       "I'll take a message.",
+       false,
+       "Your crew is on the way, there by 4 AM."
+      ]
+     ],
+     "end": {
+      "label": "How the call ends",
+      "them": "Waiting on a callback",
+      "us": "Crew on the way"
+     }
+    }
+   },
+   "faq": [
+    {
+     "q": "Can it handle a caller who's panicking?",
+     "a": "Yes. Avoca stays calm, walks the caller through shutting off the water when it's safe, and gets the address and loss details. Then it pages your on-call crew."
+    },
+    {
+     "q": "Will it ask the insurance questions we need?",
+     "a": "Yes. You set the intake, like carrier, policyholder, claim number and whether an adjuster has been out. The answers go with the job, so your project manager starts with them."
+    },
+    {
+     "q": "Does it know a water loss from a mold inspection?",
+     "a": "Yes. You decide what's urgent. Active water, fire and sewage calls go straight to your on-call crew, and mold inspections and estimates book into open slots."
+    }
+   ],
+   "close": "Never miss another loss call",
+   "anim": {
+    "Gold member": "Insurance claim",
+    "Trane furnace": "Burst pipe",
+    "Added to ServiceTitan": "Added to your CRM",
+    "Furnace repair": "Water extraction",
+    "Tomorrow, 7–9 AM": "Today, 3–4 AM",
+    "No heat": "Water loss",
+    "Water heater": "Mold inspection",
+    "Tune-up": "Fire loss",
+    "Hi Maria, is this about your furnace?": "Hi Maria, is this about the water?",
+    "Yes, the heat just quit.": "Yes, a pipe just burst.",
+    "Marcus can be there at 7 AM. No dispatch fee.": "Marcus's crew is on the way. There by 3 AM.",
+    "On-call tech alerted": "On-call crew alerted",
+    "AC blowing warm air": "Mold in the bathroom",
+    "Booked in ServiceTitan · Tomorrow 8–10": "Booked in your CRM · Tomorrow 8–10",
+    "Comfort Club member": "Past customer",
+    "AC grinding again after Monday's repair": "Still smells smoke after Monday's cleaning",
+    "Equipment": "Loss",
+    "Carrier 24ACC6 AC, 2022": "Kitchen fire, Dec 2",
+    "Membership": "Insurance",
+    "Comfort Club, active": "Claim open, adjuster set",
+    "Jenna · Summit Ridge CSR": "Jenna · Harborline CSR",
+    "A 2 AM emergency reaches your tech": "A 2 AM water loss reaches your crew",
+    "Avoca recognises the emergency and alerts your on-call tech with the details, right away.": "Avoca recognises the active leak and alerts your on-call crew with the details, right away.",
+    "On-call tech": "On-call crew",
+    "The repair, booked on the first call": "The inspection, booked on the first call",
+    "Members greeted by name": "Past customers greeted by name",
+    "Avoca finds the caller in your CRM before hello, membership and address included.": "Avoca finds the caller in your CRM before hello, past jobs and address included.",
+    "Member found": "Customer found",
+    "When a caller wants a person, your CSR sees who, what and the equipment first.": "When a caller wants a person, your CSR sees who, what and the loss first.",
+    "On-call techs": "On-call crews",
+    "Hi, is this Summit?": "Hi, is this Harborline?",
+    "Summit Heating and Air, this is Alex.": "Harborline Restoration, this is Alex.",
+    "Hi Alex! My AC stopped cooling.": "Hi Alex! My basement is flooding.",
+    "I can get a tech out today.": "I can get a crew out today.",
+    "AC repair": "Water loss"
+   }
+  },
+  "outbound": {
+   "meta": "Texts, AI calls, emails and postcards that follow up on unsold mold, rebuild and cleanup estimates.",
+   "hero": {
+    "title": [
+     "Your open estimates,",
+     "back on the board."
+    ],
+    "sub": "Unsold mold, rebuild and cleanup jobs, booked by AI."
+   },
+   "film_label": "Product animation: homeowners with unsold mold estimates called, texted and booked",
+   "why": [
+    {
+     "title": "Every channel, one sequence",
+     "text": "Text, AI call, email and mail, in the order you set."
+    },
+    {
+     "title": "Audiences from your CRM",
+     "text": "Unsold estimates and past jobs, pulled from your system."
+    },
+    {
+     "title": "Remembers the last estimate",
+     "text": "Mentions their loss and quote, so more homeowners book."
+    }
+   ],
+   "faq": [
+    {
+     "q": "Can it follow up on mold estimates that went quiet?",
+     "a": "Yes. Pick the unsold estimates, set the steps, and Avoca texts and calls each homeowner. It answers common questions and books the start date with your team."
+    },
+    {
+     "q": "Can it turn mitigation jobs into rebuilds?",
+     "a": "Yes. Build an audience of finished mitigation jobs and Avoca reaches out about repairs and reconstruction. Anyone ready books a visit with your estimator."
+    },
+    {
+     "q": "Will it text homeowners who already signed?",
+     "a": "No. Avoca checks your CRM before each step, so anyone who booked or signed drops out. Anyone who replies STOP is removed."
+    }
+   ],
+   "close": "Keep your crews busy between losses",
+   "anim": {
+    "Book members due for a tune-up.": "Book unsold mold estimates.",
+    "Furnace Tune-Up": "Mold Estimates",
+    "1,240 members": "312 estimates",
+    "ServiceTitan": "Your CRM",
+    "Hi Dana, your tune-up is due. Thursday 8–10 AM?": "Hi Dana, ready to start the mold job? Thu 8–10 AM?",
+    "Memberships": "Rebuilds",
+    "AC repair": "Water loss",
+    "fixed your": "dried your",
+    "Carrier AC": "basement",
+    "8 yrs": "3 days",
+    "him back for a tune-up?": "him back for a mold check?",
+    "Tune-up booked": "Mold check booked"
+   }
+  },
+  "speed-to-lead": {
+   "meta": "AI texts and calls every new water, fire and mold lead in seconds and gets a crew or inspection booked.",
+   "hero": {
+    "title": [
+     "Reach every loss",
+     "within 30 seconds."
+    ],
+    "sub": "AI reaches every new lead in seconds and gets your crew moving."
+   },
+   "film_label": "Product animation: a mold lead texted in seconds and an inspection booked",
+   "why": [
+    {
+     "title": "A lead comes in",
+     "text": "From Google, Yelp, Angi or your site."
+    },
+    {
+     "title": "AI reaches out in seconds",
+     "text": "Asks if water is still coming in."
+    },
+    {
+     "title": "Booked in your CRM",
+     "text": "Tracked from lead to job."
+    }
+   ],
+   "features": {
+    "title": "Reach every lead in a minute",
+    "sub": "Avoca texts and calls water, fire and mold leads until a crew or inspection is booked.",
+    "items": [
+     {
+      "title": "Text marketplace leads",
+      "text": "Angi leads get a text with open times in about a minute, and book by reply."
+     },
+     {
+      "title": "Call web leads instantly",
+      "text": "A text, then an AI call straight away. Active losses go to your on-call crew."
+     },
+     {
+      "title": "Follow up until they reply",
+      "text": "No answer? Avoca follows up on your cadence and stops once they reply or book."
+     },
+     {
+      "title": "Connect any lead source",
+      "text": "Post leads by API or webhook, from your site, ads or referral partners."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "What happens with a 2 AM lead and water still coming in?",
+     "a": "Avoca texts in seconds, tells them to shut off the water if it's safe, and pages your on-call crew with the address and details."
+    },
+    {
+     "q": "Can it collect insurance details?",
+     "a": "Yes. You set the questions, like carrier and claim number. The answers land on the job for your project manager."
+    },
+    {
+     "q": "Which lead sources can it work?",
+     "a": "Angi, Google LSA, Facebook, Yelp, Thumbtack, your website form and anything that can post by API or webhook. Each lead is tagged with its source in your CRM."
+    }
+   ],
+   "close": "Be first to every loss",
+   "anim": {
+    "Estimate booked": "Inspection booked",
+    "Water heater replacement": "Mold inspection",
+    "Water heater": "Mold inspection",
+    "Furnace tune-up": "Water damage",
+    "New AC quote": "Smoke cleanup",
+    "Duct cleaning": "Sewage backup",
+    "Hi Tom, Comfort Air here. Leaking, or just old?": "Hi Tom, Harborline here. Small spot or big area?",
+    "Just old. Need a price.": "Small spot. Need a price.",
+    "Free estimate. Thu 10–12 or Fri 1–3?": "Free inspection. Thu 10–12 or Fri 1–3?",
+    "Water heater · 80211": "Mold inspection · 80211",
+    "Hi Dana, it's Alex from Summit Ridge! Got your Angi request. Openings Wed, Thu or Fri. Which works?": "Hi Dana, it's Alex from Harborline! Got your Angi request. Openings Wed, Thu or Fri. Which works?",
+    "AC not cooling · 80027": "Ceiling leak · 80027",
+    "Hi Ryan, it's Alex from Summit Ridge! Got your website request. Openings Wed, Thu or Fri. Which works?": "Hi Ryan, it's Alex from Harborline! Got your website request. Openings Wed, Thu or Fri. Which works?",
+    "Hi Ryan, it's Alex from Summit Ridge, calling about your AC.": "Hi Ryan, it's Alex from Harborline, calling about your ceiling.",
+    "Clogged drain · 80301": "Smoke odor · 80301",
+    "Hi Kim, it's Alex from Summit Ridge! Got your request. Which day works for you?": "Hi Kim, it's Alex from Harborline! Got your request. Which day works for you?",
+    "Missed call from Summit Ridge": "Missed call from Harborline",
+    "Furnace tune-up · 80020": "Water damage · 80020",
+    "Job in ServiceTitan": "Job in your CRM",
+    "Need a water heater quote.": "Need a mold removal quote.",
+    "Hi Tom! Leaking, or just old?": "Hi Tom! Small spot or big area?",
+    "Free estimate Thu 10–12?": "Free inspection Thu 10–12?",
+    "Water heater estimate": "Mold removal estimate",
+    "AC repair": "Flooded basement"
+   }
+  },
+  "web-chat": {
+   "meta": "AI chat on your restoration website that answers water, fire and mold questions and books the inspection.",
+   "hero": {
+    "title": [
+     "A chatbot that",
+     "gets the crew rolling."
+    ],
+    "sub": "It answers loss questions, explains your insurance process and books the visit in the chat."
+   },
+   "film_label": "Product animation: a water damage question turns into a booked visit",
+   "why": [
+    {
+     "title": "Answers in seconds",
+     "text": "From your own services, policies and insurance process."
+    },
+    {
+     "title": "Qualifies the loss",
+     "text": "Water, fire or mold, address and contact, before it books."
+    },
+    {
+     "title": "Books in your CRM",
+     "text": "The job lands in your CRM mid-chat."
+    }
+   ],
+   "features": {
+    "title": "Where other chatbots stop",
+    "sub": "Most website chatbots can't answer a real question.\nOurs explains the job, then books it right in the chat.",
+    "vs": {
+     "ask": "Visitor asks",
+     "them": "Typical chatbot",
+     "rows": [
+      [
+       "There's mold behind my bathroom wall.",
+       "Please choose: Sales, Service or Billing.",
+       false,
+       "Usually a slow leak. We'll find the source."
+      ],
+      [
+       "Will insurance cover it?",
+       "Please call our office.",
+       false,
+       "Depends on the cause. We'll document it all."
+      ],
+      [
+       "Can someone come tomorrow?",
+       "Leave your email and we'll reach out.",
+       false,
+       "Here's what's open tomorrow.",
+       {
+        "slots": [
+         "Thu 8–10 AM",
+         "Thu 12–2 PM",
+         "Thu 2–4 PM"
+        ],
+        "pick": 0
+       }
+      ]
+     ],
+     "end": {
+      "label": "How the chat ends",
+      "them": "Visitor leaves",
+      "us": "Booked in your CRM"
+     }
+    }
+   },
+   "faq": [
+    {
+     "q": "What if someone has water pouring in right now?",
+     "a": "You set what counts as urgent. Avoca alerts your team with the whole chat, so your on-call crew can call back right away."
+    },
+    {
+     "q": "Can it answer insurance questions?",
+     "a": "It answers from your own Q&A, so it explains how you work with carriers and adjusters the way you would. It won't promise coverage."
+    },
+    {
+     "q": "Does it handle fire and mold, not just water?",
+     "a": "Yes. You add each service and its questions, and the chat books the right visit for each."
+    }
+   ],
+   "close": "Book jobs from every chat",
+   "anim": {
+    "comfortairaustin.com": "harborlinerestore.com",
+    "Comfort Air": "Harborline",
+    "Plans": "Claims",
+    "Same-day repairs and tune-ups.": "24/7 water, fire and mold help.",
+    "AC repair": "Water damage",
+    "Heating": "Fire damage",
+    "Tune-ups": "Mold",
+    "Same-day AC repair?": "Same-day water cleanup?",
+    "Yes! Diagnostic is $89, waived with the repair.": "Yes! We're on call 24/7 for water losses.",
+    "Do you cover Lakewood? What's a tune-up cost?": "Do you cover Lakewood? What's a mold test cost?",
+    "Yes, we cover Lakewood. An AC tune-up is $89. Want me to find a time?": "Yes, we cover Lakewood. A mold inspection is $199. Want me to find a time?",
+    "My furnace is blowing cold air.": "Smoke smell from a kitchen fire.",
+    "Need a new water heater.": "Need a basement rebuild.",
+    "Happy to help. Gas or electric?": "Happy to help. Water or fire damage?",
+    "Hi Jordan, still need that water heater? Friday 10 to 12 is open.": "Hi Jordan, still need that rebuild estimate? Friday 10 to 12 is open.",
+    "summitridgeair.com": "harborlinerestore.com",
+    "Summit Ridge": "Harborline",
+    "Heating, cooling and plumbing.": "Water, fire and mold, 24/7.",
+    "Book service": "Book a visit",
+    "Austin, TX": "Seattle, WA",
+    "What Austin says": "What Seattle says",
+    "Sarah Kim, 512-555-0176": "Sarah Kim, 206-555-0176",
+    "Do you service tankless heaters?": "Do you handle smoke damage?",
+    "Yes, we install and repair them.": "Yes, cleanup and odor removal.",
+    "Tankless repair": "Smoke cleanup"
+   }
+  },
+  "simple-scheduler": {
+   "meta": "Online booking for restoration websites. Homeowners book mold inspections and estimates straight into your CRM.",
+   "hero": {
+    "title": [
+     "Your website",
+     "books the inspection."
+    ],
+    "sub": "Homeowners book mold checks and estimates in a few taps."
+   },
+   "film_label": "Product animation: a homeowner books a mold inspection in under a minute",
+   "why": [
+    {
+     "title": "Simple to book",
+     "text": "Homeowners book in a few taps, no account needed."
+    },
+    {
+     "title": "Synced with your CRM",
+     "text": "It only offers times your team can actually take."
+    },
+    {
+     "title": "Live in minutes",
+     "text": "Add your logo and services and put it on your site."
+    }
+   ],
+   "features": {
+    "title": "Online booking that fills your calendar",
+    "sub": "Homeowners book from your site or Google, straight into open slots in your CRM.",
+    "items": [
+     {
+      "title": "Built to turn visitors into booked jobs",
+      "text": "The flow asks only what it needs: the damage, the address and a time."
+     },
+     {
+      "title": "Half-finished bookings still get booked",
+      "text": "If someone leaves mid-booking, a text a few minutes later helps them finish."
+     },
+     {
+      "title": "Looks like part of your website",
+      "text": "Set your color and logo and watch the live preview update as you go."
+     }
+    ]
+   },
+   "extra": {
+    "gband": {
+     "text": "Homeowners tap Book on your Local Services ad and pick a time your team can take.",
+     "query": "water damage restoration near me",
+     "ads": [
+      {
+       "name": "Harborline Restoration",
+       "rating": "4.9",
+       "reviews": "318",
+       "meta": "12 years in business · Serves Seattle",
+       "hours": "Open 24 hours · (206) 555-0142",
+       "book": true
+      },
+      {
+       "name": "Puget Dry-Out Co.",
+       "rating": "4.7",
+       "reviews": "96",
+       "meta": "8 years in business · Serves Seattle",
+       "hours": "Open · Closes 6 PM · (425) 555-0187",
+       "book": false
+      }
+     ],
+     "booked": [
+      "You're booked",
+      "Fri, Dec 11 · 10 AM–12 PM",
+      "Added to your CRM"
+     ]
+    }
+   },
+   "faq": [
+    {
+     "q": "Should active water losses book online?",
+     "a": "You choose which services show. Active losses can point to your 24/7 line, while mold inspections, estimates and rebuild visits book online."
+    },
+    {
+     "q": "Will it book outside our service area?",
+     "a": "No. Homeowners enter their ZIP code first, and the scheduler only offers times if you cover it."
+    },
+    {
+     "q": "Can it double-book our estimators?",
+     "a": "No. It reads open slots in your CRM and only offers times your team can take."
+    }
+   ],
+   "close": "Let homeowners book themselves",
+   "anim": {
+    "comfortairaustin.com": "harborlinerestore.com",
+    "Comfort Air": "Harborline",
+    "Plans": "Claims",
+    "Same-day repairs and tune-ups.": "24/7 water, fire and mold help.",
+    "AC repair": "Water damage",
+    "Heating": "Fire",
+    "Tune-ups": "Mold",
+    "Plumbing": "Sewage",
+    "Tune-up": "Mold",
+    "Cooling": "Water",
+    "Added to ServiceTitan": "Added to your CRM",
+    "Hi Sam, still need your water heater visit? Tomorrow 9–11 AM?": "Hi Sam, still need your mold inspection? Tomorrow 9–11 AM?",
+    "summitridgeair.com/book": "harborlinerestore.com/book",
+    "Heating repair · Thu, Dec 10, 2–4 PM": "Mold inspection · Thu, Dec 10, 2–4 PM",
+    "Hi Dana, it's Summit Ridge. Want to finish booking your furnace repair? Thursday 2–4 PM is open.": "Hi Dana, it's Harborline. Want to finish booking your mold inspection? Thursday 2–4 PM is open.",
+    "Booked · Added to ServiceTitan": "Booked · Added to your CRM",
+    "summit-ridge.png": "harborline.png",
+    "Austin, TX": "Seattle, WA",
+    "What Austin says": "What Seattle says",
+    "Electrical": "Rebuild",
+    "Your ServiceTitan board": "Your crew board",
+    "summitridge.com/book": "harborlinerestore.com/book",
+    "Summit Ridge": "Harborline"
+   }
+  },
+  "human-in-the-loop": {
+   "meta": "Avoca's in-house CSRs take over from the AI CSR when a restoration call needs a person, then book the job in your CRM.",
+   "hero": {
+    "title": [
+     "Real people behind",
+     "your restoration AI."
+    ],
+    "sub": "Avoca's in-house CSRs step in when a loss call needs a person."
+   },
+   "film_label": "Product animation: the AI hands an insurance call to Jackie, an Avoca CSR, with the call summary, and she books it",
+   "why": [
+    {
+     "title": "Our own in-house CSRs",
+     "text": "A team at Avoca that takes over when a call needs a person."
+    },
+    {
+     "title": "Trained for the handoff",
+     "text": "They read the AI's summary, so homeowners never repeat themselves."
+    },
+    {
+     "title": "Books it in your CRM",
+     "text": "Our CSR books the job, just like the AI would."
+    }
+   ],
+   "extra": {
+    "route": {
+     "label": "Calls come in one at a time. Routine calls like a mold inspection go to Avoca's AI, and a caller who asks for a person or has an insurance question goes to Avoca's CSRs. Each booking fills an overall booking rate bar: the AI's bookings take it most of the way, and the CSRs' bookings take it higher than AI alone.",
+     "calls": [
+      [
+       "Mold inspection",
+       "ai",
+       "calendar-check"
+      ],
+      [
+       "Water in basement",
+       "ai",
+       "drop"
+      ],
+      [
+       "Asks for a person",
+       "csr",
+       "user"
+      ],
+      [
+       "Burst pipe",
+       "ai",
+       "drop"
+      ],
+      [
+       "Insurance question",
+       "csr",
+       "shield-check"
+      ],
+      [
+       "Reschedule",
+       "ai",
+       "calendar-check"
+      ]
+     ]
+    }
+   },
+   "faq": [
+    {
+     "q": "Who are the people taking our calls?",
+     "a": "Avoca's own in-house CSRs, trained on home services and on the AI handoff. They read the AI's call summary before saying hello and book into your CRM like your own office would."
+    },
+    {
+     "q": "When does a restoration call go to a person?",
+     "a": "When the caller asks for one, or when the call hits something you've marked for a person, like a billing dispute or a question about an open claim. You set the rules."
+    },
+    {
+     "q": "Can my own office still take calls?",
+     "a": "Yes. You decide which calls go to your team and which go to Avoca's CSRs, by time of day or call type."
+    }
+   ],
+   "close": "Put real people behind your AI",
+   "anim": {
+    "Hi Maria, is this about your furnace?": "Hi Maria, is this about the water damage?",
+    "Yes, it's under warranty. Can I talk to a person?": "Yes, but I have claim questions. Can I talk to a person?",
+    "Hi Maria, it's Jackie. Marcus can be there at 7 AM, no charge.": "Hi Maria, it's Jackie. Marcus can be there at 7 AM to start.",
+    "Warranty question": "Insurance question",
+    "In ServiceTitan": "In your CRM",
+    "Warranty repair": "Water cleanup"
+   }
+  },
+  "coach": {
+   "meta": "Score every restoration call, flag every missed job and coach every CSR, on your own intake rubric.",
+   "hero": {
+    "title": [
+     "Every loss call,",
+     "a coaching moment."
+    ],
+    "sub": "Score every call, flag every missed job, coach every rep."
+   },
+   "film_label": "Product animation: a water loss call scored and coached",
+   "why": [
+    {
+     "title": "Records every call",
+     "text": "AI and CSR, every location."
+    },
+    {
+     "title": "Scores your intake script",
+     "text": "Source, safety, insurance and arrival time."
+    },
+    {
+     "title": "Turns misses into coaching",
+     "text": "The exact moment, flagged."
+    }
+   ],
+   "features": {
+    "title": "Coach every call, lift your booking rate",
+    "sub": "Every call scored, so you know who to coach and why.",
+    "items": [
+     {
+      "title": "Score every call on your scorecard",
+      "text": "Each call graded on your rubric, like water shut off and insurance asked."
+     },
+     {
+      "title": "See your real booking rate",
+      "text": "Coach catches calls logged wrong, like a real water loss marked Excused, and fixes them."
+     },
+     {
+      "title": "Catch the moment a job slipped",
+      "text": "Every unbooked call gets a reason, the moment it slipped and a follow-up task."
+     },
+     {
+      "title": "Know who needs coaching this week",
+      "text": "Booking rate and score for every CSR. Anyone under 60% on both gets flagged."
+     }
+    ]
+   },
+   "faq": [
+    {
+     "q": "Can it flag calls where nobody asked about insurance?",
+     "a": "Yes. Add insurance to your rubric and Coach marks every call that skipped it, with the moment in the call. You can coach to it the same week."
+    },
+    {
+     "q": "Does it score after-hours calls too?",
+     "a": "Yes. Coach scores every recorded call, day or night, from your CSRs and Avoca's AI on the same rubric."
+    },
+    {
+     "q": "How does it decide why a job didn't book?",
+     "a": "Coach reads the whole call and gives each unbooked one a reason, like price, no coverage or went with another company. It also creates a follow-up task."
+    }
+   ],
+   "close": "Coach every loss call",
+   "anim": {
+    "Membership offer": "Insurance asked",
+    "My AC isn’t cooling.": "My basement flooded.",
+    "Diagnostic is $89.": "Is the water off?",
+    "Clear pricing": "Safety check",
+    "It’s 15 years old.": "It’s been two days.",
+    "Missed upsell": "Missed mold check",
+    "Old system? Offer a replacement and the Comfort Club.": "Two days wet? Offer a mold check, ask about insurance.",
+    "AC quit last night. It's 85 upstairs.": "Pipe burst last night. The basement's wet.",
+    "How much for a new water heater?": "How much for mold removal?",
+    "Updated in ServiceTitan": "Updated in your CRM",
+    "Diagnosis": "Loss details",
+    "How much is a tune-up?": "How much is mold testing?",
+    "Quote the tune-up price here.": "Quote the mold test price here."
+   }
+  },
+  "direct-mail": {
+   "meta": "Postcards for restoration companies, designed in your brand, mailed to the right homes and tracked to booked jobs.",
+   "hero": {
+    "title": [
+     "Direct mail,",
+     "ready before the storm."
+    ],
+    "sub": "Launch branded postcards in a day."
+   },
+   "film_label": "Product animation: postcards mailed around a finished job and tracked to booked jobs",
+   "why": [
+    {
+     "title": "Pick the homes",
+     "text": "Around a job, by ZIP code or from your CRM."
+    },
+    {
+     "title": "AI designs the card",
+     "text": "Your logo, crew photos and offer, ready to print."
+    },
+    {
+     "title": "Tracked to revenue",
+     "text": "Every call and booking tied to the card."
+    }
+   ],
+   "features": {
+    "title": "Direct mail that fills your schedule",
+    "sub": "Designed, approved and mailed in a day, all in one place.",
+    "items": [
+     {
+      "title": "AI-Designed in Your Brand",
+      "text": "Turn your last card into a storm season one in a minute. Just ask for the edits."
+     },
+     {
+      "title": "Mail the Right Homes",
+      "text": "Advanced targeting like Radius Blast. Mail every home around a job or in a flood-prone ZIP."
+     },
+     {
+      "title": "Follow Up With a Text to Close the Deal",
+      "text": "When the card lands, a text follows up and books the inspection."
+     }
+    ]
+   },
+   "extra": {
+    "track": {
+     "campaign": "Spring flood mailer"
+    }
+   },
+   "faq": [
+    {
+     "q": "Who should a restoration company mail?",
+     "a": "Past customers, homes around a finished job and ZIP codes hit by a storm are good places to start. Avoca builds the list from your CRM or a radius and mails it in a day."
+    },
+    {
+     "q": "Can the card push a mold inspection offer?",
+     "a": "Yes. AI designs the card in your brand with the offer you choose, like a moisture check or mold inspection, and you approve it before print."
+    },
+    {
+     "q": "How do we know which jobs came from the mail?",
+     "a": "Each card has a tracked number and QR code, and Avoca matches new customers to mailed addresses. Calls and bookings show up on the campaign."
+    }
+   ],
+   "close": "Be the first name they call",
+   "anim": {
+    "AC install complete": "Water job complete",
+    "Comfort Air": "Harborline",
+    "Your neighbor just chose Comfort Air.": "Your neighbor just chose Harborline.",
+    "A/C tune-up": "Mold check",
+    "tune-up today.": "mold check today.",
+    "Same-week appointments": "24/7 emergency crews",
+    "Licensed local techs": "IICRC-certified techs",
+    "Lower summer bills": "We work with insurance",
+    "Brody Pennell · Tune-up postcard": "Harborline · Mold check postcard",
+    "Brody Pennell": "Harborline Restoration",
+    "Furnace": "Mold",
+    "Tune-Up": "Check",
+    "Schedule before the first cold night.": "Schedule before the fall rains.",
+    "Make it a fall furnace tune-up": "Make it a fall mold check",
+    "A/C install · today": "Water job · today",
+    "Hi Maria, it's Brody Pennell. Did our fall tune-up card reach you? We can come Thursday, 8 to 10 AM, for $80.": "Hi Maria, it's Harborline Restoration. Did our fall mold check card reach you? We can come Thursday, 8 to 10 AM, for $80.",
+    "Austin TX 78704": "Seattle WA 98115",
+    "*****AUTO**5-DIGIT 78704": "*****AUTO**5-DIGIT 98115",
+    "$89 tune-up": "$89 mold check",
+    "Free furnace check": "Free moisture check"
+   }
+  },
+  "google-lsa": {
+   "meta": "Avoca answers every Call, Message and Book tap on your restoration Local Services ad and books the job in your CRM.",
+   "hero": {
+    "title": [
+     "Convert every",
+     "restoration LSA lead."
+    ],
+    "sub": "Avoca answers every tap on your ad, day or night, and gets a crew moving."
+   },
+   "film_label": "Product animation: an LSA message about a water loss called back and booked",
+   "why": [
+    {
+     "title": "Tap Call: AI CSR answers"
+    },
+    {
+     "title": "Tap Message: Speed to Lead answers"
+    },
+    {
+     "title": "Tap Book: Simple Scheduler"
+    }
+   ],
+   "features": {
+    "title": "Turn Google leads into booked jobs",
+    "sub": "Every LSA lead answered in Google's messaging and booked into your CRM.",
+    "items": [
+     {
+      "title": "Answer every message in seconds",
+      "text": "Avoca replies inside Google's LSA messaging, day or night, and books the job in the thread."
+     },
+     {
+      "title": "Land every job in your CRM",
+      "text": "Each job comes in with the name, address, type of loss and LSA campaign, so your crew has everything."
+     },
+     {
+      "title": "Flag bad leads for a credit",
+      "text": "Rate spam or out-of-area leads to Google from Avoca and request the credit."
+     }
+    ]
+   },
+   "extra": {
+    "gband": {
+     "text": "Google approved Avoca as a Booking Partner, so homeowners can book from your ad without calling.",
+     "query": "water damage restoration near me",
+     "ads": [
+      {
+       "name": "Harborline Restoration",
+       "rating": "4.9",
+       "reviews": "318",
+       "meta": "12 years in business · Serves Seattle",
+       "hours": "Open 24 hours · (206) 555-0142",
+       "book": true
+      },
+      {
+       "name": "Puget Dry-Out Co.",
+       "rating": "4.7",
+       "reviews": "96",
+       "meta": "8 years in business · Serves Seattle",
+       "hours": "Open · Closes 6 PM · (425) 555-0187",
+       "book": false
+      }
+     ],
+     "booked": [
+      "You're booked",
+      "Fri, Dec 11 · 10 AM–12 PM",
+      "Added to your CRM"
+     ]
+    }
+   },
+   "faq": [
+    {
+     "q": "Does it answer LSA messages at 2 AM?",
+     "a": "Yes. Avoca replies inside Google's messaging day or night. Active losses go to your on-call crew, and the rest book in the thread."
+    },
+    {
+     "q": "Can it flag leads we can't take?",
+     "a": "Yes. Spam, wrong-service and out-of-area leads can be rated from Avoca and sent to Google with a credit request. Google decides on the credit."
+    },
+    {
+     "q": "Will LSA jobs show up in our CRM?",
+     "a": "Yes. Each booking lands with the customer, address, job type and LSA campaign, so you can see what the ads bring in."
+    }
+   ],
+   "close": "Get more from every ad dollar",
+   "anim": {
+    "Comfort Air": "Harborline",
+    "Heating · Austin, TX": "Restoration · Seattle, WA",
+    "My furnace is banging. Today?": "Water's in my basement. Today?",
+    "ServiceTitan · New job": "Your CRM · New job",
+    "Furnace repair": "Water extraction",
+    "Heat pump check": "Mold inspection",
+    "Hi Dan, it's Comfort Air. Still banging?": "Hi Dan, it's Harborline. Still coming in?",
+    "Yes, every time it starts.": "Yes, it's still seeping in.",
+    "My water heater is leaking. Can someone come tomorrow?": "I found mold in my basement. Can someone come tomorrow?",
+    "Hi Dana, a plumber can come tomorrow, 8 to 10 AM. Does that work?": "Hi Dana, an inspector can come tomorrow, 8 to 10 AM. Does that work?",
+    "Water heater repair": "Mold inspection",
+    "Need a furnace repair in Elko.": "Need water cleanup in Elko.",
+    "Hi Dan! A tech can come 4–6 PM.": "Hi Dan! A crew can come 4–6 PM.",
+    "Your ServiceTitan board": "Your crew board"
+   }
+  }
+ }
+}

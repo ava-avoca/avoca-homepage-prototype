@@ -336,3 +336,44 @@ main .bl-head h1 { font-size: clamp(36px, 3.2vw, 52px); }
 .bp-authors-top .bp-eb { grid-column: 1 / -1; margin: 0 0 2px; }
 .bp-authors-top .bp-author { margin: 0; padding: 16px 18px; gap: 14px; grid-template-columns: 48px 1fr auto; }
 .bp-authors-top .bp-author img, .bp-authors-top .bp-ph { width: 48px; height: 48px; }
+/* (Dec 14) author block: no card fill, border or padding; a bigger flush headshot; no "More from" button */
+html .blog-post .bp-authors-top .bp-author { padding: 0; background: none; border: 0; box-shadow: none; gap: 18px; grid-template-columns: 72px auto auto; justify-content: start; }
+html .blog-post .bp-authors-top .bp-author .btn { margin-left: 14px; }
+.bp-authors-top .bp-author img, .bp-authors-top .bp-ph { width: 72px; height: 72px; }
+.cs-body > .bp-authors-top { margin: 40px 0 8px; }
+html .blog-post .cs-body > .bp-authors-top .bp-eb { margin: 0 0 14px; }
+/* (Dec 14) author "Connect with" button: the article's link colour was painting its label blue on blue */
+html .blog-post .bp-author a.btn, html .blog-post .bp-author a.btn:hover { color: var(--navy); text-decoration: none; }
+/* (Dec 14) sidebar subscribe field: boxed notched label like every other form; the input fills the box so typing never runs under the label */
+.bp-sub { --notch-top: var(--cream); --fld-bg: #f6f0e5; }
+.bp-sub .cs-email.fl-wrap { height: 56px; }
+.bp-sub .cs-email input { height: 100% !important; box-sizing: border-box; padding: 0 18px !important; }
+.bp-sub .cs-email .fl-lab { left: 18px; }
+.bp-sub .cs-email:not(:focus-within) input:not(:placeholder-shown) { padding-top: 16px !important; }
+/* subscribe success: a filled panel, check-circle Lottie on top, centred text */
+.bp-sub .bp-sub-done { display: grid; justify-items: center; gap: 12px; padding: 28px 20px; background: #e5ddcf; text-align: center; }
+.bp-sub .bp-sub-done p { margin: 0; font-size: 15px; line-height: 1.45; font-weight: 500; color: var(--navy); }
+.bp-sub-ic { width: 44px; height: 44px; color: var(--blue); line-height: 0; }
+.bp-sub-ic svg { width: 100% !important; height: 100% !important; overflow: visible; scale: 1.3; }
+.bp-sub-ic path { fill: currentColor; } .bp-sub-ic path[stroke-linecap] { stroke: currentColor; }
+/* (Dec 14) "Written by" as an outlined box with its label notched into the top edge (like the form labels) */
+html .blog-post .bp-authors.bp-authors-top { position: relative; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 48px 0 8px; padding: 40px 32px 28px;
+  border: 1.5px solid var(--earth-taupe); display: grid; grid-template-columns: 1fr; gap: 24px; }
+html .blog-post .bp-authors-top .bp-eb { position: absolute; top: 0; left: 20px; transform: translateY(-50%); margin: 0 !important; padding: 0 12px; background: var(--cream);
+  font-size: 16px; font-weight: 500; color: var(--navy); line-height: 1.2; }
+html .blog-post .bp-authors-top .bp-author .btn { margin-left: 28px; }
+/* (Dec 14) tighter box: bigger photo, 16px inset, "Written by" starts on the photo's left edge */
+html .blog-post .bp-authors.bp-authors-top { padding: 32px 28px 16px 16px; }
+html .blog-post .bp-authors-top .bp-eb { left: 8px; padding: 0 8px; }
+html .blog-post .bp-authors-top .bp-author { grid-template-columns: 104px auto auto; gap: 22px; }
+html .blog-post .bp-authors-top .bp-author img, html .blog-post .bp-authors-top .bp-ph { width: 104px; height: 104px; }
+/* (Dec 14, later) author row: no box, no "Written by" label, smaller photo; full width with a bottom rule; button at the far right */
+html .blog-post .bp-authors.bp-authors-top { width: auto; padding: 0 0 28px; border: 0; border-bottom: 1px solid var(--rule); }
+html .blog-post .bp-authors-top .bp-eb { display: none; }
+html .blog-post .bp-authors-top .bp-author { grid-template-columns: 64px 1fr auto; gap: 18px; }
+html .blog-post .bp-authors-top .bp-author img, html .blog-post .bp-authors-top .bp-ph { width: 64px; height: 64px; }
+html .blog-post .bp-authors-top .bp-author .btn { margin-left: 0; color: var(--navy); }
+/* (Dec 14) subscribe success: badge-check reveal, roomier panel with a border */
+.bp-sub .bp-sub-done { padding: 40px 28px 36px; gap: 16px; border: 1.5px solid var(--earth-taupe); }
+.bp-sub-ic { width: 52px; height: 52px; }
+.bp-sub .cs-email.fl-wrap { padding: 0 !important; } /* (Dec 14) the wrapper padding pushed typed text 16px right of the label */

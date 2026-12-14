@@ -40,6 +40,10 @@ _pl_svg = re.search(r'<svg.*?</svg>', _pl, re.S).group(0).replace('<svg ', '<svg
 EARLY_CTL_CH = re.sub(r'\s*<button type="button" data-v="play".*?</button>', '', EARLY_CTL, flags=re.S)
 EARLY_CTL_CH = EARLY_CTL_CH.replace('data-v="pause"', 'data-v="pause" data-toggle', 1).replace('</svg></button>', '</svg>' + _pl_svg + '</button>', 1).replace('<svg viewBox', '<svg class="i-pause" viewBox', 1)
 EARLY_CTL_CH = EARLY_CTL_CH.replace('M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z', 'M200,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H160V48h40ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Zm0,176H56V48H96Z').replace('M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z', 'M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,40V216a15.86,15.86,0,0,0,8.12,13.95,16,16,0,0,0,16.2-.3L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z')  # Phosphor regular, matching the speaker icon
+# (Dec 13) Lordicon: the customers film's pause/play toggle is one play↔pause Lottie (on while playing: early.js sets aria-pressed="false"
+# on the pause button while the film plays); the sound toggle is the volume Lottie, muted while aria-pressed="false". Demo's play button plays on hover.
+EARLY_CTL_CH = re.sub(r'(<button type="button" data-v="pause" data-toggle[^>]*>).*?(</button>)', r'\1<svg class="vid-pp" data-lt="play-pause" data-lt-toggle="morph-pause" data-lt-watch="aria-pressed=false" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/></svg>\2', EARLY_CTL_CH, count=1, flags=re.S)
+EARLY_CTL = EARLY_CTL.replace('<button type="button" data-v="play" aria-label="Play video" aria-pressed="false"><svg viewBox', '<button type="button" data-v="play" aria-label="Play video" aria-pressed="false"><svg data-lt="play" viewBox', 1)
 nav = block(r'<nav class="nav" id="siteNav"', r"^      </nav>")
 nav = nav.replace('<a class="brand" href="#"', '<a class="brand" href="index.html"').replace('class="nav-link nav-item nav-customers">', 'class="nav-link nav-item nav-customers" href="customers.html">').replace('href="#" class="nav-link nav-item nav-customers"', 'class="nav-link nav-item nav-customers" href="customers.html"')
 mmenu = block(r'<div class="m-menu" id="mMenu"', r"^  </div>")
@@ -58,7 +62,7 @@ top = f'''<body class="cms">
   <section class="hero hero-slim" aria-label="Avoca">
     <div class="banner banner-blue">
       <span>Avoca raised $125M to get you more from every opportunity</span>
-      <a href="blog-post.html?slug=avoca-raises-125m-series-b-1b-valuation" class="banner-link">learn more</a>
+      <a href="/blog/avoca-raises-125m-series-b-1b-valuation" class="banner-link">learn more</a>
       <svg data-lt="arrow-right" data-lt-rot="-45" class="arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
     </div>
     <div class="hero-inner">
@@ -70,7 +74,7 @@ top = f'''<body class="cms">
 tail = f'''
 {cta}
 {footer}
-  <script src="btn.js?v=16"></script>
+  <script src="btn.js?v=21"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="data/customers.js?v={{V}}"></script>
@@ -78,19 +82,19 @@ tail = f'''
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="early.js?v={{V}}"></script>
   <script src="listen.js?v={{V}}"></script>
-  <script src="cta-form.js?v=5"></script>
+  <script src="cta-form.js?v=7"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
   <script src="mobile.js?v=36"></script>
-  <script src="devgrid.js?v=5"></script>
+  <script src="devgrid.js?v=6"></script>
   <script src="tokens-model.js?v=2"></script>
-  <script src="tokens-panel.js?v=5"></script>
-  <script src="layout-editor.js?v=4"></script>
+  <script src="tokens-panel.js?v=6"></script>
+  <script src="layout-editor.js?v=5"></script>
 </body>
 </html>
 '''
-V = "451"  # bumped Dec 11 (Carey merge pulled into v3 + team-1 work)
+V = "457"  # bumped Dec 14 (live URLs, partner pages, raffle, events, avo messaging)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -268,11 +272,11 @@ talk = thead.replace("{TITLE}", "Talk to Avoca's AI CSR | Avoca") + "\n" + f"""<
         <ul class="vox-blurb" id="voxBlurb" aria-live="polite"></ul>
       </div>
       <div class="vox-lwrap">
-        <button type="button" class="vox-listen" id="voxListen"><i class="vox-li"><svg viewBox="0 0 256 256" aria-hidden="true" data-lt="play"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><b class="vox-pause" aria-hidden="true"></b></i><span class="vox-ll">Listen</span><b class="vox-lp" aria-hidden="true"></b></button>
+        <button type="button" class="vox-listen" id="voxListen"><i class="vox-li"><svg viewBox="0 0 256 256" aria-hidden="true" data-lt="play-pause" data-lt-toggle="morph-pause" data-lt-watch="class:on" data-lt-scope=".vox-listen" data-lt-hover="hover-pinch"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><b class="vox-pause" aria-hidden="true"></b></i><span class="vox-ll">Listen</span><b class="vox-lp" aria-hidden="true"></b></button>
         <span class="vox-key" aria-hidden="true">press space</span>
       </div>
       <div class="vox-acts">
-        <button type="button" class="btn vox-go" id="voxGo" data-variant="shift" data-tone="cream" data-size="lg"></button>
+        <button type="button" class="btn vox-go" id="voxGo" data-variant="block" data-blk="in" data-blk-lock data-tone="cream" data-size="lg"><span class="btn-label"></span><span class="btn-blk" aria-hidden="true"><svg class="btn-blk-ar" data-lt="arrow-right" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></button>
       </div>
       <div class="vox-pager"><p>Swipe to hear another voice</p><ol id="voxDots"></ol></div>
     </section>
@@ -280,7 +284,7 @@ talk = thead.replace("{TITLE}", "Talk to Avoca's AI CSR | Avoca") + "\n" + f"""<
     <section class="vox-form" id="voxForm" aria-label="Your details" hidden></section>
     <section class="vox-call" id="voxCall" aria-label="The call" hidden></section>
   </main>
-  <script src="btn.js?v=16"></script>
+  <script src="btn.js?v=21"></script>
   <script src="data/talk.js?v={{V}}"></script>
   <script src="talk.js?v={{V}}"></script>
   <script src="cta-form.js?v={{V}}"></script>
@@ -291,13 +295,28 @@ talk = thead.replace("{TITLE}", "Talk to Avoca's AI CSR | Avoca") + "\n" + f"""<
 """
 open("talk.html", "w").write(talk.replace("{V}", V))
 print("built talk.html")
+# (Dec 14) /internal/thank-you and /internal/success (live: avoca-next (site)/internal/*, TryAvocaQuick): the Talk to AI flow in
+# "quick" mode, where a greeting heads the voice picker and step 2 asks for a phone number only. noindex, as on live.
+# Files sit at the root (internal-*.html) so every relative asset path still works; vercel.json rewrites the live URLs to them.
+for _slug, _greet, _desc, _title in [
+    ("thank-you", "Thank You!", "Looking forward to connect! Want to try our AI voice out now?", "Thank You | Avoca"),
+    ("success", "Success!", "Looking forward to the call! Want to try our AI voice out now?", "Success | Avoca")]:
+    _q = talk.replace("<title>Talk to Avoca's AI CSR | Avoca</title>", f"<title>{_title}</title>", 1)
+    _q = _q.replace("</head>", '  <meta name="robots" content="noindex" />\n</head>', 1)
+    _q = _q.replace('<main class="vox" id="vox" data-step="1">', '<main class="vox vox-quick" id="vox" data-step="1" data-quick>', 1)
+    _q = _q.replace('<h1 class="vox-name"><span id="voxName"></span></h1>', '<p class="vox-name"><span id="voxName"></span></p>', 1)
+    _q = _q.replace('    <section class="vox-pick" id="voxPick"', f'    <header class="vox-greet"><h1>{_greet} <em>Try the AI Now</em></h1><p>{_desc}</p></header>\n    <section class="vox-pick" id="voxPick"', 1)
+    _q = _q.replace("<span>02</span>Your details", "<span>02</span>Your number", 1)
+    assert "vox-greet" in _q and "data-quick" in _q
+    open(f"internal-{_slug}.html", "w").write(_q.replace("{V}", V))
+    print(f"built internal-{_slug}.html")
 
 # ---------------- Podcast (Trade Secrets): full-page like avoca.ai/media (own top bar, no site nav), then a film that grows to
 # full screen as you scroll (as on /attract), then the episode details + picker, then the site footer. Data: data/podcast.js.
 phead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V}" />\n</head>')
 ptail = f"""
 {footer}
-  <script src="btn.js?v=16"></script>
+  <script src="btn.js?v=21"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -388,8 +407,8 @@ _ev_more = _more("Where we meet operators",
      + _t_info("Avoca Events", [("Get invites to the next one", "#evSub")])
      + _t_photo(_ehref(_EV[3]), _eimg(_EV[3], 900), _eday(_EV[3]), _EV[3]["name"], "bx-narrow")) if len(_EV) >= 4 else "",
     "Events")
-_more_css = '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <link rel="stylesheet" href="podcast-more.css?v={V}" />\n'
-_more_js = '  <script src="segments.js?v={V}"></script>\n'
+_more_css = '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <link rel="stylesheet" href="podcast-more.css?v={V}" />\n'
+_more_js = '  <script src="segments.js?v={V}"></script>\n  <script src="demo-modal.js?v={V}"></script>\n'
 
 # Laid out like linear.app/quality: one screen. The episode's clip loops top right and fades into the ground, the episode
 # copy sits bottom left, a strip of episode cards runs along the bottom (the current one larger), Play opens the full episode
@@ -402,8 +421,19 @@ podcast = phead.replace("{TITLE}", "Trade Secrets: From the Ground Up | Avoca Po
         <a class="pd-brand" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon.svg" width="30" height="30" alt=""><span>Trade Secrets:<br>From the Ground Up</span></a>
         <div class="pd-seasons" role="tablist" aria-label="Season" id="pdSeasons"></div>
       </div>
-      <a class="pd-explore" href="index.html">Explore Avoca{ARR_R}</a>
+      <div class="pd-bar-r"><button type="button" class="pd-subbtn" id="pdSubOpen" aria-haspopup="dialog">Subscribe</button><a class="pd-x" href="index.html" aria-label="Close">{TX_CLOSE}</a></div>
     </header>
+    <dialog class="pd-subdlg" id="pdSubDlg" aria-labelledby="pdSubT">
+      <button type="button" class="pd-subdlg-x" aria-label="Close" data-close>{TX_CLOSE}</button>
+      <form class="pd-subf" id="pdSubF" novalidate>
+        <h2 id="pdSubT">Get new episodes</h2>
+        <p class="pd-subd">One email when a new episode drops.</p>
+        <label class="cta-f pd-subem"><input type="email" placeholder="Work Email" aria-label="Work email" autocomplete="email"></label>
+        <p class="pd-suberr" hidden>Add in your work email.</p>
+        <button type="submit" class="btn" data-variant="block" data-blk="in" data-blk-lock data-cta data-tone="navy">Subscribe</button>
+      </form>
+      <div class="pd-subok" hidden role="status"><span class="pd-subok-ic" aria-hidden="true"></span><p>You're subscribed. New episodes land in your inbox.</p></div>
+    </dialog>
     <section class="pd-copy" id="pdCopy" aria-live="polite">
       <p class="pd-epn pd-in" data-g="content" id="pdEpn"></p>
       <h1 class="pd-in" data-g="content" id="pdTitle"></h1>
@@ -426,6 +456,7 @@ podcast = phead.replace("{TITLE}", "Trade Secrets: From the Ground Up | Avoca Po
 """ + ptail
 # (Dec 11) nothing under the fold on the podcast page: the story band, episodes band and footer are gone (Esteban)
 podcast = podcast.replace(footer, "", 1)
+podcast = podcast.replace('  <script src="podcast.js?v={V}"></script>', '  <script src="cta-form.js?v=7"></script>\n  <script src="podcast.js?v={V}"></script>', 1)  # (Dec 14) floating label on the subscribe modal
 podcast = podcast.replace("</head>", _more_css + "</head>", 1).replace('  <script src="podcast.js?v={V}"></script>', '  <script src="podcast.js?v={V}"></script>\n' + _more_js.rstrip("\n"), 1)
 open("podcast.html", "w").write(podcast.replace("{V}", V).replace("{{V}}", V))
 print("built podcast.html")
@@ -435,7 +466,7 @@ print("built podcast.html")
 ehead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V}" />\n  <link rel="stylesheet" href="events.css?v={V}" />\n</head>')
 etail = f"""
 {footer}
-  <script src="btn.js?v=16"></script>
+  <script src="btn.js?v=21"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="data/events.js?v={{V}}"></script>
@@ -480,6 +511,8 @@ events = ehead.replace("{TITLE}", "Events | Avoca") + "\n" + f"""<body class="cm
   </main>
 """ + etail
 events = events.replace("</head>", _more_css + "</head>", 1).replace("  </main>\n", "  </main>\n" + _ev_more, 1).replace('  <script src="events.js?v={V}"></script>', '  <script src="events.js?v={V}"></script>\n' + _more_js.rstrip("\n"), 1)
+# (Dec 14) cta-form.js: floating labels + notched focus on the subscribe field, and the demo modal's form
+events = events.replace('  <script src="segments.js', '  <script src="cta-form.js?v=7"></script>\n  <script src="segments.js', 1)
 open("events.html", "w").write(events.replace("{V}", V).replace("{{V}}", V))
 print("built events.html")
 
@@ -494,7 +527,7 @@ demo = dhead.replace("{TITLE}", "Book a Demo | Avoca") + "\n" + f"""<body class=
     <section class="dm-left">
       <div class="dm-copy">
         <a class="dm-logo" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon.svg" width="30" height="30" alt=""><img src="assets/logo-wordmark.svg" width="81" height="16" alt=""></a>
-        <h1>Capture every lead<br>and win every customer</h1>
+        <h1>Capture every lead<br>win every customer</h1>
         <p class="dm-sub">See in 30 minutes how Avoca's AI can answer every call, fill every board and grow your revenue.</p>
         <div class="dm-rule"><i></i><span id="dmTitle">Get a personalized demo</span><i></i></div>
         <div class="dm-form" id="dmForm" data-step="1">
@@ -526,7 +559,7 @@ demo = dhead.replace("{TITLE}", "Book a Demo | Avoca") + "\n" + f"""<body class=
     <a class="dm-foot-logo" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon.svg" width="22" height="22" alt=""><img src="assets/logo-wordmark.svg" width="60" height="12" alt=""></a>
 {ticker}
   </footer>
-  <script src="btn.js?v=16"></script>
+  <script src="btn.js?v=21"></script>
   <script src="data/customers.js?v={{V}}"></script>
   <script src="demo.js?v={{V}}"></script>
   <script src="cta-form.js?v={{V}}"></script>
@@ -699,7 +732,7 @@ CP_MORE = [(next(x for x in _cs if x["slug"] == sl), line, num, label) for sl, l
     ("genz-ryan-outbound", "Genz-Ryan books jobs it wouldn't have otherwise.", "115", "jobs booked in month one"),
     ("brody-pennell-direct-mail", "Brody Pennell launches mailers in a day, not weeks.", "16.4x", "return on new customers in July")]]
 def _bento_stat(c, line, num, label, logo=False, small=False):
-    return (f'<a class="cp-bs{" cp-bs-sm" if small else ""}" href="customer.html?slug={c["slug"]}"><span class="cp-bs-img"><img src="{c["hero"]}?w=900&auto=format" alt="" loading="lazy"></span>'
+    return (f'<a class="cp-bs{" cp-bs-sm" if small else ""}" href="/customers/{c["slug"]}"><span class="cp-bs-img"><img src="{c["hero"]}?w=900&auto=format" alt="" loading="lazy"></span>'
             f'<span class="cp-bs-body">{f"<img class=\"cp-bs-logo\" src=\"{c['logo']}\" alt=\"{_h.escape(c['title'].split('|')[0].strip())}\" loading=\"lazy\">" if logo else ""}<span class="cp-bs-line">{_h.escape(line)}</span><span class="cp-bs-stat"><b>{_h.escape(num)}</b><small>{_h.escape(label)}</small></span></span></a>')
 # the closing CTA's two-step demo form, reused in the compare hero (ids dropped so both copies run on their own)
 import re as _re
@@ -729,19 +762,19 @@ def _bx_logo(c):
     src = next((v for k, v in _BX_LOGO.items() if c["slug"].startswith(k)), c["logo"])
     return f'<img class="bx-logo" src="{src}" alt="{_h.escape(c["title"].split("|")[0].strip())}" loading="lazy">'
 def _bx_case(c, head, facts, body, src=None):
-    return (f'<a class="bx bx-case" href="customer.html?slug={c["slug"]}">{_bx_logo(c)}<span class="bx-img"><img src="{src or _cimg(c, 900)}" alt="" loading="lazy"></span>'
+    return (f'<a class="bx bx-case" href="/customers/{c["slug"]}">{_bx_logo(c)}<span class="bx-img"><img src="{src or _cimg(c, 900)}" alt="" loading="lazy"></span>'
             f'<span class="bx-panel"><b class="bx-head">{_h.escape(head)}</b><span class="bx-meta">{" · ".join(map(_h.escape, facts))}</span>'
             f'<span class="bx-body">{_h.escape(body)}</span></span></a>')
 def _bx_photo(c, src, num, label, cls=""):
-    return (f'<a class="bx bx-photo {cls}" href="customer.html?slug={c["slug"]}">{_bx_logo(c)}<img src="{src}" alt="" loading="lazy">'
+    return (f'<a class="bx bx-photo {cls}" href="/customers/{c["slug"]}">{_bx_logo(c)}<img src="{src}" alt="" loading="lazy">'
             f'<span class="bx-stat"><b>{_h.escape(num)}</b><span>{_h.escape(label)}</span></span></a>')
 def _bx_tall(c, num, facts, body, src=None):
-    return (f'<a class="bx bx-tall" href="customer.html?slug={c["slug"]}">{_bx_logo(c)}<img src="{src or _cimg(c)}" alt="" loading="lazy">'
+    return (f'<a class="bx bx-tall" href="/customers/{c["slug"]}">{_bx_logo(c)}<img src="{src or _cimg(c)}" alt="" loading="lazy">'
             f'<span class="bx-float"><b class="bx-num">{_h.escape(num)}</b><span class="bx-meta">{" · ".join(map(_h.escape, facts))}</span>'
             f'<span class="bx-body">{_h.escape(body)}</span></span></a>')
 def _bx_quote(c):
     q = c["quote"].split("…")[0].rstrip(".")
-    return (f'<a class="bx bx-quote" href="customer.html?slug={c["slug"]}"><img class="bx-qlogo" src="{c["logo"]}" alt="Sila Services" loading="lazy">'
+    return (f'<a class="bx bx-quote" href="/customers/{c["slug"]}"><img class="bx-qlogo" src="{c["logo"]}" alt="Sila Services" loading="lazy">'
             f'<blockquote>“{_h.escape(q)}.”</blockquote><span class="bx-who">{_h.escape(c["quoteAuthorName"])}, {_h.escape(c["quoteAuthorTitle"])}, Sila Services</span></a>')
 CP_BX = "".join([
     _bx_case(CP_BRODY, "Four platforms became one", ["HVAC", "Los Angeles, CA"],
@@ -758,7 +791,7 @@ _ch = open("customers.html").read()
 open("customers.html", "w").write(_ch.replace("<!--CUST_BX-->", CP_BX))
 # PE: the customer-stories band is all Sila (figures from the Sila case study, Jan. to Oct. '26; stills from the Sila film)
 def _bx_said(c, text, who):
-    return (f'<a class="bx bx-quote" href="customer.html?slug={c["slug"]}"><img class="bx-qlogo" src="{c["logo"]}" alt="Sila Services" loading="lazy">'
+    return (f'<a class="bx bx-quote" href="/customers/{c["slug"]}"><img class="bx-qlogo" src="{c["logo"]}" alt="Sila Services" loading="lazy">'
             f'<blockquote>“{_h.escape(text)}”</blockquote><span class="bx-who">{_h.escape(who)}</span></a>')
 SG_BX_SILA = "".join([
     _bx_case(CP_SILA, "One playbook across 40+ brands", ["Northeast, Mid-Atlantic, Midwest"],
@@ -805,13 +838,13 @@ SG_BX_OWN = "".join([
 SG_BANDS = {"sila": SG_BX_SILA, "enterprise": SG_BX_ENT, "owner": SG_BX_OWN}
 CP_LOGOS = [("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
             ("l-lodi.svg", "Lodi"), ("l-omnia.svg", "Omnia"), ("l-sila.svg", "Sila"), ("l-straightaway.svg", "Straightaway")]
-chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap" />\n  <link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')
+chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap" />\n  <link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')
 ctail = f"""
 {cta}
 {footer}
-  <script src="btn.js?v=16"></script>
+  <script src="btn.js?v=21"></script>
   <script src="nav.js?v=1794969011"></script>
-  <script src="cta-form.js?v=5"></script>
+  <script src="cta-form.js?v=7"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
@@ -945,39 +978,12 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
     ch = re.sub(r'<meta name="description" content="[^"]*" />', lambda m: f'<meta name="description" content="{_h.escape(c["seo"]["metaDescription"], quote=True)}" />', chead.replace("{TITLE}", _h.escape(c["seo"]["seoTitle"])))
     # per-comparison share image if one exists (assets/og-<slug>.jpg, 1200×630); otherwise the site default
     if __import__("os").path.exists(f"assets/og-{c['slug']}.jpg"): ch = ch.replace("assets/og.jpg?v=2", f"assets/og-{c['slug']}.jpg?v=1")
-    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="stack.js?v={V}"></script>\n  <script src="cp-moments.js?v={V}"></script>\n  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>\n  <script src="lottie-icons.js?v={V}"></script>\n  <script src="segments.js?v={V}"></script>\n  <script src="compare-calc.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
+    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=6"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=6"></script>\n  <script src="layout-editor.js?v=5"></script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="stack.js?v={V}"></script>\n  <script src="cp-moments.js?v={V}"></script>\n  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>\n  <script src="lottie-icons.js?v={V}"></script>\n  <script src="segments.js?v={V}"></script>\n  <script src="demo-modal.js?v={V}"></script>\n  <script src="compare-calc.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
     open(f"compare-{c['slug']}.html", "w").write(page.replace("{V}", V))
     print(f"built compare-{c['slug']}.html")
 
 
-# ---------------- Partner pages (Figma 2474:3256): the Book a Demo page co-branded "Avoca × Partner", with the partner's offer on the rule ----------------
-# One per data/partners/<slug>.json -> partner-<slug>.html. Right column = the demo page's customer carousel. ?edit edits the copy file.
-for pf in sorted(glob.glob("data/partners/*.json")):
-    P = _j.load(open(pf)); pg = demo
-    pg = pg.replace("<title>Book a Demo | Avoca</title>", f"<title>{_h.escape(P['pageTitle'])}</title>")
-    pg = pg.replace("</head>", f'  <meta name="avoca-copy" content="{pf}" />\n</head>', 1)
-    i = pg.index('<a class="dm-logo"'); j = pg.index("</a>", i) + 4
-    pg = pg[:i] + f'<div class="dm-cobrand">{pg[i:j]}<span class="dm-x" aria-hidden="true">×</span><img class="dm-partner" src="{P["logo"]}" alt="{_h.escape(P["name"])}"></div>' + pg[j:]
-    pg = pg.replace("<h1>Capture every lead<br>and win every customer</h1>", f"<h1>{P['headline']}</h1>")
-    pg = pg.replace('<p class="dm-sub">See in 30 minutes how Avoca\'s AI can answer every call, fill every board and grow your revenue.</p>', f'<p class="dm-sub">{_h.escape(P["subheading"])}</p>')
-    pg = pg.replace('<span id="dmTitle">Get a personalized demo</span>', f'<span id="dmTitle">{_t(P["offer"])}</span>')
-    pg = pg.replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=5"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=5"></script>\n  <script src="layout-editor.js?v=4"></script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
-    open(f"partner-{P['slug']}.html", "w").write(pg.replace("{V}", V).replace("{{V}}", V))
-    print(f"built partner-{P['slug']}.html")
-
-
-# ---------------- Industry pages: a copy of the home page with the trade leading the masthead ("Run a World-Class Plumbing Business") ----------------
-# One per entry in data/industries.json -> industry-<slug>.html. The trade word sits in a muted cream (.era-ind, styles.css).
-for I in _j.load(open("data/industries.json")):
-    pg = open("index.html").read(); trade = _h.unescape(I["nav"])
-    pg = pg.replace('<h1 class="era-h1">Run a World-Class <br>Service Business</h1>', f'<h1 class="era-h1">Run a World-Class <br><span class="era-ind">{I["nav"]}</span> Business</h1>', 1)
-    pg = pg.replace("<title>Avoca — Growth Lives in Every Call</title>", f"<title>Avoca for {_h.escape(trade)} | AI Front Office</title>", 1)
-    pg = pg.replace("Avoca | AI For Service Businesses", f"Avoca for {_h.escape(trade)} | AI Front Office")
-    pg = pg.replace('<meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/" />', f'<meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/industry-{I["slug"]}" />', 1)
-    assert 'class="era-ind"' in pg
-    open(f"industry-{I['slug']}.html", "w").write(pg)
-    print(f"built industry-{I['slug']}.html")
-
+# Partner pages: built further down, right after demo.html (they start from the finished demo page)
 
 # ---------------- Changelog (What's new): same chrome as the Newsroom; entries from Sanity via fetch-changelog.py -> data/changelog.json (?edit edits them) ----------------
 # The newest entry is the feature (its Mux video plays right on the page, muted and looping, when it has one), then a filterable dated list (10 at a time, Load more).
@@ -997,7 +1003,7 @@ def _climg(e, w, eager=False):
     if not e.get("image"): return '<div class="cl-thumb" aria-hidden="true"></div>'
     u = e["image"]; u += ("&" if "?" in u else "?") + (f"width={w}" if "image.mux.com" in u else f"w={w}&auto=format")
     return f'<div class="cl-thumb"><img src="{_h.escape(u)}" alt="" loading="{"eager" if eager else "lazy"}" decoding="async"></div>'
-PLAY = '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>'
+PLAY = '<svg data-lt="play" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg>'
 ARR = '<svg data-lt="arrow-right" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
 def _clrowthumb(e):  # list rows: an update with a Mux video gets a play button; a tap plays it right there in the list with sound (Carey, Dec 10)
     t = _climg(e, 1200)
@@ -1306,7 +1312,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
         <div class="cr-q-stack">{"".join(f'<figure class="cr-q{" is-on" if i == 0 else ""}" id="crQ{i}" role="tabpanel"{"" if i == 0 else " aria-hidden=\"true\""}><blockquote>{_e(q["text"])}</blockquote><figcaption><b>{_e(q["name"])}</b> {_e(q["role"])}</figcaption></figure>' for i, q in enumerate(_tm["quotes"]))}</div>
         <div class="cr-q-tabs" role="tablist" aria-label="Choose a quote">{"".join(f'<button type="button" role="tab" aria-controls="crQ{i}" aria-selected="{str(i == 0).lower()}" aria-label="Quote {i + 1}: {_e(q["name"])}"></button>' for i, q in enumerate(_tm["quotes"]))}</div>
       </div>
-      <button class="cr-vid-btn" type="button" aria-label="Pause video" data-state="playing"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
+      <button class="cr-vid-btn" type="button" aria-label="Pause video" data-state="playing"><svg class="vid-pp" data-lt="play-pause" data-lt-toggle="morph-pause" data-lt-watch="data-state=playing" viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
     </section>
     <section class="cr-values" aria-labelledby="crValuesTitle">
       <ul class="cr-vrows" role="list">{_vrows}</ul>
@@ -1340,7 +1346,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
     </section>
   </main>
 {{footer}}
-  <script src="btn.js?v=16"></script>
+  <script src="btn.js?v=21"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -1394,7 +1400,7 @@ _CI = {  # line icons, 24px grid
     "lead": '<path d="M9.5 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2.5 20c.8-3.4 3.6-5.5 7-5.5s6.2 2.1 7 5.5M19 8v6M16 11h6"/>',
 }
 _ico = lambda k: f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">{_CI[k]}</svg>'
-_PLAYI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="dm-pl" d="M7 4.5v15l12-7.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+_PLAYI = '<svg class="vid-pp" data-lt="play-pause" data-lt-toggle="morph-pause" data-lt-watch="class:playing" data-lt-scope=".dm-acc" data-lt-hover="hover-pinch" viewBox="0 0 24 24" aria-hidden="true"><path class="dm-pl" d="M7 4.5v15l12-7.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
 _FFI = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 6v12l8.5-6zM12 6v12l8.5-6z"/></svg>'
 def _dmcall(k, c):
     n = len(c["lines"])
@@ -1403,7 +1409,7 @@ def _dmcall(k, c):
     script = _e(_j.dumps(c["lines"]))
     src = f' data-src="{c["src"]}"' if c["src"] else ""
     return (f'<li class="dm-acc{" is-open" if k == 0 else ""}" data-lines="{script}"{src}>'
-            f'<button type="button" class="dm-acc-tag" aria-expanded="{"true" if k == 0 else "false"}" aria-controls="dmAcc{k}"><b class="dm-acc-chip">{_ico(c["icon"])}<span>{_e(c["tag"])}</span></b><span class="dm-acc-peek" aria-hidden="true"><span class="dm-peek-t">{_e(c["title"])}</span><span class="dm-peek-cta"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Listen</span></span></button>'
+            f'<button type="button" class="dm-acc-tag" aria-expanded="{"true" if k == 0 else "false"}" aria-controls="dmAcc{k}"><b class="dm-acc-chip">{_ico(c["icon"])}<span>{_e(c["tag"])}</span></b><span class="dm-acc-peek" aria-hidden="true"><span class="dm-acc-ic">{_ico(c["icon"])}</span><span class="dm-peek-t">{_e(c["title"])}</span><span class="dm-peek-cta"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Listen</span></span></button>'
             f'<div class="dm-acc-body" id="dmAcc{k}"><div class="dm-acc-stage"><h3>{_e(c["title"])}</h3><p>{_e(c["text"])}</p><span class="dm-wave" aria-hidden="true">{"<i></i>" * 7}</span></div>'
             f'<div class="dm-acc-player"><button type="button" class="dm-acc-play" aria-label="Play the call">{_PLAYI}</button><p class="dm-acc-line" aria-live="polite">{_e(c["lines"][0][1])}</p><button type="button" class="dm-acc-ff" aria-label="Next line">{_FFI}</button></div>'
             f'<div class="dm-acc-track"><i class="dm-acc-fill"></i>{track}</div>'
@@ -1428,22 +1434,24 @@ _dmafter = f"""    <section class="cr-join sg-roll dm-after" aria-labelledby="dm
 _dmclose = cta  # the same closing CTA (sky, two-step form) as every other page
 # trust and security: the homepage's "Constant Control & Security" section as is (cards, SOC badges, tools marquee; orbit.js runs the first card)
 _DM_CTRL = block(r'<section class="ctrl" id="control"', r'^  </section>')
+# (Dec 11) Esteban: under the fold, "Meet the AI front office", then the customers page's Early Adopters film (quote card,
+# customers.js) and its customer case-study bento (cp-bento); the "after you book" timeline moves to the vault
+_VAULT_LATER = []  # sections pages retire this build (demo timeline, segment flows/steps; added to the vault)
+_cu = open("customers.html").read()
+_DM_CUST = _cu[_cu.index('    <section class="ch-early" id="chEarly"'):_cu.index('    <!-- more customers, blog style')]
+_VAULT_LATER.append(("Book a Demo", "demo.html", "Dec 11, 2026", _DA["title"] + " (go-live timeline)", _dmafter))
 _dmmore = f"""    <div class="cr-page sg-page dm-more">
-    <section class="cr-team sg-story dm-story-sec" aria-labelledby="dmQuote">
-      <div class="sg-st-bgs" aria-hidden="true"><div class="sg-st-bg is-on"><video class="dm-film" muted loop playsinline preload="none" data-hls="{_DQ["film"]}.m3u8" poster="{_DQ["film"].replace("stream.mux.com", "image.mux.com")}/thumbnail.webp?width=1920&time=4"></video></div></div>
-      <div class="sg-st-title dm-st-head"><h2 id="dmQuote">{_e(_DQ["title"])}</h2><p>{_e(_DQ["body"])}</p></div>
-    </section>
     <section class="sg-sec dm-calls" aria-labelledby="dmCalls">
       <div class="cr-wrap">
         <div class="dm-head dm-head-c"><h2 class="sg-h2" id="dmCalls">{_e(_DC["title"])}</h2><p>{_e(_DC["body"])}</p></div>
         <ul class="dm-acc-row">{_dmcalls}</ul>
       </div>
     </section>
-{_dmafter}    </div>
+{_DM_CUST}    </div>
 {_DM_CTRL}
   </main>
 {_dmclose}"""
-_dm = demo.replace('<link rel="stylesheet" href="demo.css', '<link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo.css', 1)
+_dm = demo.replace('<link rel="stylesheet" href="demo.css', '<link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}" />\n  <link rel="stylesheet" href="demo.css', 1)
 _dm = _dm.replace('<body class="cms dm-body">', '<body class="cms dm-body dm-long">', 1)
 _dm = _dm.replace('  <main class="dm" id="demoPage">', '  <main id="demoPage">\n  <div class="dm">', 1)
 # the industries ticker stays where it was: along the foot of the first screen, straight under the form
@@ -1452,8 +1460,31 @@ _foot = _dm[_fi:_fj].replace('<footer class="dm-foot">', '<div class="dm-foot">'
 _dm = _dm[:_fi] + _dm[_fj:]
 _dm = _dm.replace('  </main>\n', '  </div>\n' + _foot + '\n' + _dmmore + '\n', 1)
 assert '  <script src="demo.js?v={V}"></script>' in _dm  # the f-string above already turned {{V}} into {V}
-_dm = _dm.replace('  <script src="demo.js?v={V}"></script>', '  <script src="demo.js?v={V}"></script>\n  <script src="features/orbit.js"></script>\n  <script>window.avocaOrbit = AvocaOrbit.mount(document.getElementById("orbitMount"));</script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="sky.js?v=1"></script>\n  <script src="stripes.js"></script>\n  <script src="careers.js?v={V}"></script>', 1)
+_dm = _dm.replace('  <script src="demo.js?v={V}"></script>', '  <script src="demo.js?v={V}"></script>\n  <script src="features/orbit.js"></script>\n  <script>window.avocaOrbit = AvocaOrbit.mount(document.getElementById("orbitMount"));</script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="sky.js?v=1"></script>\n  <script src="stripes.js"></script>\n  <script src="careers.js?v={V}"></script>\n  <script src="customers.js?v={V}"></script>\n  <script src="early.js?v={V}"></script>', 1)
 open("demo.html", "w").write(_dm.replace("{V}", V).replace("{{V}}", V))
+
+# ---------------- Partner pages (Figma 2474:3256): the Book a Demo page co-branded "Avoca × Partner", with the partner's offer on the rule ----------------
+# One per data/partners/<slug>.json -> partner-<slug>.html. Right column = the demo page's customer carousel. ?edit edits the copy file.
+for pf in sorted(glob.glob("data/partners/*.json")):
+    P = _j.load(open(pf)); pg = _dm  # (Dec 14) Esteban: the full demo page, under-the-fold sections included
+    pg = pg.replace("<title>Book a Demo | Avoca</title>", f"<title>{_h.escape(P['pageTitle'])}</title>")
+    pg = pg.replace("</head>", f'  <meta name="avoca-copy" content="{pf}" />\n</head>', 1)
+    i = pg.index('<a class="dm-logo"'); j = pg.index("</a>", i) + 4
+    pg = pg[:i] + f'<div class="dm-cobrand">{pg[i:j]}<span class="dm-x" aria-hidden="true">×</span><img class="dm-partner" src="{P["logo"]}" alt="{_h.escape(P["name"])}"></div>' + pg[j:]
+    pg = pg.replace("<h1>Capture every lead<br>win every customer</h1>", f"<h1>{P['headline']}</h1>")
+    pg = pg.replace('<p class="dm-sub">See in 30 minutes how Avoca\'s AI can answer every call, fill every board and grow your revenue.</p>', f'<p class="dm-sub">{_h.escape(P["subheading"])}</p>')
+    pg = pg.replace('<span id="dmTitle">Get a personalized demo</span>', f'<span id="dmTitle">{_t(P["offer"])}</span>')
+    # (Dec 14) offer fine print under the form (Angi: Dani + Ava, Slack Dec 14)
+    if P.get("fine"):
+        k = pg.index("</form>", pg.index('id="dmStep2"')) + len("</form>")
+        pg = pg[:k] + f'\n          <p class="dm-fine">{_h.escape(P["fine"])}</p>' + pg[k:]
+    pg = pg.replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=6"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=6"></script>\n  <script src="layout-editor.js?v=5"></script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
+    open(f"partner-{P['slug']}.html", "w").write(pg.replace("{V}", V).replace("{{V}}", V))
+    print(f"built partner-{P['slug']}.html")
+
+
+
+
 print("built demo.html")
 # product scenes for .sg-feat3 (fictional brands, no figures): data-s="k" steps in at beat k, data-x="k" steps out, data-f="k" flags
 _SG_ANIM_ON = False
@@ -1505,6 +1536,18 @@ def _sgfeat(P):
         H = [62, 88, 40, 76, 55, 82]; C = ["#d6e8fb", "#a9d0f5", "#7fbcf0", "#5b9bea", "#2f86e0", "#0072ce"]
         bars = "".join(f'<li class="{"is-hot" if k in (2, 4) else ""}{" is-first" if k == 2 else ""}" style="--h:{h};--i:{k};--c:{C[k]}"><span class="sgx-gap"></span><span class="sgx-bar"></span><b class="sgx-pin"><span class="sgx-ck"></span></b></li>' for k, h in enumerate(H))
         skel = f'<div class="sgx" data-st="0" role="img" aria-label="Every brand measured against one benchmark, the biggest gaps fixed first, then every brand brought up to it"><div class="sgx-chart"><i class="sgx-line"></i><ul class="sgx-bars">{bars}</ul><i class="sgx-base"></i></div></div>'
+    # (Dec 11) "board" (SMB): one week's board, 7 days x 4 slots, through every step:
+    # 0 Answer: calls ring in at the awkward times -> 1 Book: they land as jobs -> 2 Follow up: leads ring and book in seconds -> 3 Fill the board: the rest fills, all brand blue
+    elif P.get("products_anim") == "board":
+        A = {(5, 0), (6, 1), (2, 3), (5, 2), (0, 3)}; B = {(1, 0), (3, 1), (4, 2), (6, 3), (0, 1)}
+        cells = "".join(f'<i class="{"is-a" if (c, r) in A else "is-b" if (c, r) in B else "is-c"}" style="--i:{c + r};--r:{r}"></i>' for r in range(4) for c in range(7))
+        days = "".join(f"<b>{d}</b>" for d in "MTWTFSS")
+        skel = f'<div class="sgx sgb" data-st="0" role="img" aria-label="A week of jobs: calls answered, booked, leads followed up, and the board filled"><div class="sgb-in"><div class="sgb-days" aria-hidden="true">{days}</div><div class="sgb-grid">{cells}</div></div></div>'
+    # (Dec 11) "journey" (Enterprise): one customer moving through every touchpoint on one line; at the end the line loops back to the start
+    elif P.get("products_anim") == "journey":
+        n = len(PR)
+        nodes = "".join(f'<li style="--k:{k}"><i></i></li>' for k in range(n))
+        skel = f'<div class="sgx sgj" data-st="0" style="--n:{n - 1}" role="img" aria-label="One customer, every touchpoint on one platform, and back again"><div class="sgj-in"><i class="sgj-loop"></i><i class="sgj-line"></i><i class="sgj-fill"></i><ol class="sgj-nodes">{nodes}</ol><span class="sgj-me"></span></div></div>'
     # for now: a blank square in the panel (set _SG_ANIM_ON to bring the product scenes back)
     elif not _SG_ANIM_ON: skel = '<div class="sg-blank" role="img" aria-label="Product animation coming soon"><span class="sg-blank-sq"><i></i><i></i><i></i><i></i></span><span class="sg-blank-t">Coming soon</span></div>'
     # a page's own product list keeps its own titles: no homepage stage labels, product tags or Alejandro's journey (data-journey)
@@ -1689,8 +1732,8 @@ def _sgmodal(P):
         _box = "".join(f'<label class="dm-ok pe-int"><input type="checkbox" name="interest" value="{_e(t)}"><span>{_e(t)}</span></label>' for t in F["interests"])
         form = f'''<form class="pe-form" id="peForm" novalidate>
           <label class="cta-email"><input type="email" name="email" placeholder="Work Email" aria-label="Work email" autocomplete="email" required maxlength="200"><svg class="cta-mail" data-lt="mail" viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 2l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
-          <div class="pe-ints">{_box}</div>
           <label class="pe-note"><textarea name="note" rows="3" maxlength="2000" placeholder="{_e(F["note"])}" aria-label="{_e(F["note"])}"></textarea></label>
+          <fieldset class="pe-ints"><legend>What would you like to talk about?</legend>{_box}</fieldset>
           <input class="pe-hp" type="text" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
           <p class="cta-err" hidden>Add in your work email.</p>
           <button type="submit" class="btn" data-variant="block" data-blk="full" data-tone="navy" data-size="lg"><span class="btn-label">{_e(F["button"])}</span>{BLK}</button>
@@ -1715,6 +1758,121 @@ def _sgmodal(P):
     </div>
   </dialog>'''
 BLK = '<span class="btn-blk" aria-hidden="true"><svg class="btn-blk-ar" data-lt="arrow-right" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>'
+
+# ---------------- Industry pages: a copy of the home page with the trade leading the masthead ("Run a World-Class Plumbing Business") ----------------
+# One per entry in data/industries.json -> industry-<slug>.html. The trade word is the same cream as the rest of the headline (Dec 13).
+_IND_MODAL = next(x for x in _sg if x["slug"] == "mid-sized")
+# (Dec 14) Esteban: on an industry page (and its industry x product pages) every product link goes to that industry's version
+_IND_PRODUCTS = ["inbound", "outbound", "coach", "direct-mail", "google-lsa", "human-in-the-loop", "simple-scheduler", "speed-to-lead", "web-chat"]
+def _ind_prod_links(html, slug):
+    for p in _IND_PRODUCTS:
+        html = re.sub(rf'href="{p}\.html(?=["#?])', f'href="industry-{slug}-{p}.html', html)
+    return html
+def _dm_simple(h, slug=None):
+    """(Dec 14) Esteban: on industry pages the demo modal is a plain centred card (no customer carousel) with a one-step form:
+    the email + consent join the detail fields in one form (cta-form.js handles .cta-steps[data-one])."""
+    h = h.replace('<dialog class="dm"', '<dialog class="dm dm-simple"', 1)
+    h, n = re.subn(r'\n\s*<div class="dm-art".*?\n      </div>\n', "\n", h, count=1, flags=re.S); assert n == 1
+    m = re.search(r'<form class="cta-form cta-step1" novalidate>(.*?)</form>', h, re.S); assert m
+    email = re.search(r'<label class="cta-email">.*?</label>', m.group(1), re.S).group(0)
+    ok = re.search(r'<label class="dm-ok">.*?</label>', m.group(1), re.S).group(0)
+    err = re.search(r'<p class="cta-err" hidden>.*?</p>', m.group(1), re.S).group(0)
+    h = h[:m.start()] + h[m.end():]
+    h = h.replace('<form class="cta-form cta-step2" hidden novalidate>', f'<form class="cta-form cta-step2" novalidate>\n          {email}', 1)
+    h = re.sub(r'(<form class="cta-form cta-step2" novalidate>.*?</div>)(\s*<button)', lambda x: f'{x.group(1)}\n          {ok}\n          {err}{x.group(2)}', h, count=1, flags=re.S)
+    # (Dec 14) Esteban: no Lottie mail icon in the email field, and no "Trusted by" line + logos under the form
+    h = re.sub(r'<svg class="cta-mail" data-lt="mail".*?</svg>', "", h, flags=re.S)
+    h, n = re.subn(r'\n\s*<div class="dm-trust">.*?</div></div>', "", h, count=1, flags=re.S); assert n == 1
+    # (Dec 14) Esteban: on an industry page the Industry field is filled from the page and hidden (still sent with the form)
+    opt = _IND_OPT.get(slug or "", "Other")
+    if slug:
+        h, n = re.subn(r'<label class="cta-f cta-wide"><select required><option value="" selected disabled hidden>Industry</option>',
+                       '<label class="cta-f cta-wide cta-auto" aria-hidden="true"><select required tabindex="-1"><option value="" disabled hidden>Industry</option>', h, count=1); assert n == 1
+        h, n = re.subn(rf'(<label class="cta-f cta-wide cta-auto".*?)<option>{re.escape(opt)}</option>',
+                       lambda x: x.group(1) + f'<option selected>{opt}</option>', h, count=1, flags=re.S); assert n == 1, opt
+    return h.replace('<div class="cta-steps" data-step="1">', '<div class="cta-steps" data-step="2" data-one>', 1)
+# industry page slug -> the form's Industry option (the hidden, pre-filled field above)
+_IND_OPT = {"hvac": "HVAC", "plumbing": "Plumbing", "electrical": "Electrical", "roofing": "Roofing", "pest-control": "Pest Control",
+            "restoration": "Restoration", "garage-door": "Garage Doors & Access", "energy": "Energy (Oil & Gas)", "auto": "Auto",
+            "home-services": "Home Services (General)"}
+_IND_BAR = [("assets/l-sila.svg", "Sila Services"), ("assets/customers/brody-dark.svg", "Brody Pennell"), ("assets/l-apex.svg", "Apex Service Partners"),
+            ("assets/l-genzryan.svg", "Genz-Ryan"), ("assets/l-lodi.svg", "Lodi Garage Doors"), ("assets/l-shipley.svg", "Shipley Energy"),
+            ("assets/l-omnia.svg", "Omnia Exterior Solutions"), ("assets/l-windownation.svg", "Window Nation"), ("assets/l-straightaway.svg", "Straightaway Tire & Auto")]
+_IND_BAR_T = {("Lodi Garage Door" if k == "Lodi Garage Door" else k): v for k, v in _j.load(open("data/ip/stories.json"))["logos"].items() if not k.startswith("_")}
+_IND_BAR_T.update({"Lodi Garage Doors": _IND_BAR_T.get("Lodi Garage Door", []), "Shipley Energy": ["energy"], "Omnia Exterior Solutions": ["roofing", "home-services"], "Straightaway Tire & Auto": ["auto"]})
+# Industry-Specific Use Cases: the demos come from Sanity ("industryDemo" documents) via fetch-iuc.py -> data/iuc/<slug>.json,
+# in section order; a hidden demo isn't in the file, so the section closes up around it. The players are one bundle
+# (iuc/dist/players.js, built by iuc-src from Ava's components); each page carries its own demos as JSON.
+import os as _os, subprocess as _sp, sys as _sys
+if not _os.environ.get("NO_SANITY"):
+    try: print(_sp.run([_sys.executable, "fetch-iuc.py"], check=True, timeout=60, capture_output=True, text=True).stdout.strip())
+    except Exception as _e: print("iuc: Sanity fetch skipped, using data/iuc as saved:", _e)
+_IUC_KINDS = {"call": ("Call", "AI CSR"), "speedToLead": ("Speed to Lead", "Speed to Lead"), "outbound": ("Outbound", "Outbound"), "coach": ("Coach AI", "Coach")}
+def _iuc_section(I, first=None):
+    f = f"data/iuc/{I['slug']}.json"
+    demos = _j.load(open(f)) if _os.path.exists(f) else []
+    if not demos: return ""
+    if first: demos = sorted(demos, key=lambda d: d["kind"] != first)  # (Dec 14) an industry x product page opens on its own product's demo
+    ps = []
+    for n, d in enumerate(demos):
+        label, icon = _IUC_KINDS[d["kind"]]; tag = d.get("tag") or label
+        ps.append(f'<article class="iuc-p{" is-open" if not n else ""}" data-kind="{d["kind"]}" data-i="{n}">'
+                  f'<button class="iuc-cover" type="button" aria-expanded="{"true" if not n else "false"}" aria-label="Play the {_h.escape(label)} demo">'
+                  f'<span class="iuc-chip" title="{_h.escape(tag)}">{CP_PICON[icon]}<span>{_h.escape(tag)}</span></span>'
+                  f'<span class="iuc-prod"><span class="iuc-ic">{CP_PICON[icon]}</span>{_h.escape(label)}</span></button>'
+                  f'<div class="iuc-stage"></div></article>')
+    data = _j.dumps(demos, separators=(",", ":")).replace("</", "<\\/")
+    sub = I.get("ucSub") or f"Calls, texts and coaching, built for {_h.unescape(I['word']).lower() if I['word'] != 'HVAC Pros' else 'HVAC pros'}."
+    return (f'<section class="iuc bp" data-frame="on" id="use-cases" aria-label="Industry use cases" data-v="{V}">\n'
+            f'    <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>\n'
+            f'    <div class="iuc-wrap"><header class="iuc-head"><h2>Industry-Specific Use Cases</h2><p>{_h.escape(sub)}</p></header>\n'
+            f'    <div class="iuc-row">{"".join(ps)}</div></div>\n'
+            f'    <script type="application/json" class="iuc-data">{data}</script>\n  </section>\n')
+for I in _j.load(open("data/industries.json")):
+    pg = open("index.html").read(); trade = _h.unescape(I["nav"])
+    pg = pg.replace('<h1 class="era-h1">Run a World-Class <br>Service Business</h1>', f'<h1 class="era-h1">Run a World-Class <br><span class="era-ind">{I["nav"]}</span> Business</h1>', 1)
+    pg = pg.replace("<title>Avoca — Growth Lives in Every Call</title>", f"<title>Avoca for {_h.escape(trade)} | AI Front Office</title>", 1)
+    pg = pg.replace("Avoca | AI For Service Businesses", f"Avoca for {_h.escape(trade)} | AI Front Office")
+    pg = pg.replace('<meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/" />', f'<meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/industry-{I["slug"]}" />', 1)
+    assert 'class="era-ind"' in pg
+    pg = pg.replace('aria-live="polite">every industry</span>', 'aria-live="polite">every moment</span>', 1).replace('aria-label="Choose an industry"', 'aria-label="Choose a product"', 1)  # (Dec 13) era.js lists products here
+    pg = pg.replace("WFhFEADn97alnK3kTUPp3pQraP9vpYb3S1qixU6e7K00", I["hero_mux"])  # (Dec 13) the trade's own hero cut on Mux (data/industries.json hero_mux): data-mux + poster
+    # Industry-Specific Use Cases (Figma Website 3509:4544) right after the product suite: Ava's demos, bundled by iuc-src
+    # (Dec 14) Esteban: first section right below the hero fold, no corner dots on its top edge
+    # (Dec 14, later) the logo carousel sits right under the hero, the use cases right after it
+    pg = pg.replace("  <!-- ============ FEATURES", _iuc_section(I).replace('class="iuc bp"', 'class="iuc iuc-top bp"', 1) + "\n  <!-- ============ FEATURES", 1)
+    pg = pg.replace("</head>", f'  <link rel="stylesheet" href="iuc.css?v={V}" />\n</head>', 1)
+    pg = pg.replace("</body>", f'  <script src="iuc.js?v={V}"></script>\n</body>', 1)
+    assert 'class="iuc ' in pg
+    # (Dec 14) the logo bar under the hero: HVAC and home services show their own customers (trades per logo:
+    # data/ip/stories.json "logos"); every other industry keeps the default homepage carousel so the fold isn't empty
+    if I["slug"] in ("hvac", "home-services"):
+        _bar = [(s, a) for s, a in _IND_BAR if I["slug"] in _IND_BAR_T.get(a, [])]
+        _bar = _bar * -(-10 // len(_bar))  # repeat so one run is wider than the viewport (a short run left a gap in the loop)
+        _run = lambda hide: f'<div class="v3-logo-run"{' aria-hidden="true"' if hide else ''}>' + "".join(f'<img src="{s}" alt="{"" if hide else _h.escape(a)}" />' for s, a in _bar) + "</div>"
+        pg = re.sub(r'<div class="v3-logo-track">.*?</div></div>', lambda m: f'<div class="v3-logo-track">{_run(False)}{_run(True)}</div>', pg, count=1, flags=re.S)
+    # (Dec 14) Esteban: industry pages drop the "Built for every team in every trade" industries modules (carousel, bento, grid)
+    for _id in ("industries", "industriesB", "industriesG"):
+        pg, _n = re.subn(r'\n  <!-- ============[^\n]*-->\n  <section class="[^"]*" id="' + _id + r'".*?\n  </section>\n', "\n", pg, count=1, flags=re.S)
+        assert _n == 1, _id
+    # (Dec 14) customer stories: stories.js keeps only this trade's customers (data-ind), and drops the section if it has none
+    pg = pg.replace('<section class="stories bp" data-frame="on" id="stories"', f'<section class="stories bp" data-frame="on" id="stories" data-ind="{I["slug"]}"', 1)
+    # (Dec 11) industry pages convert on their own URL: every Book a Demo link opens the demo modal (demo-modal.css/js; the
+    # mid-sized page's demo-booking modal), demo.html stays the no-JS fallback. Everywhere else the nav goes to demo.html.
+    pg = pg.replace("<body", "<body data-page-modal", 1)
+    # (Dec 14) Esteban: the hero's Book a Demo (href="#demo", the on-page form) opens the modal too: demo-modal.js catches demo.html links
+    pg = pg.replace('class="era-cta btn" data-variant="shift" data-tone="blue" data-size="sm" href="#demo"', 'class="era-cta btn" data-variant="shift" data-tone="blue" data-size="sm" href="demo.html"')
+    pg = pg.replace("</head>", '  <link rel="stylesheet" href="demo-modal.css?v={V}" />\n</head>', 1)
+    # the modal is printed before cta-form.js so its custom dropdowns and one-step submit get wired (they bind on load)
+    assert '  <script src="cta-form.js' in pg
+    pg = pg.replace('  <script src="cta-form.js', _dm_simple(_sgmodal(_IND_MODAL), I['slug']) + '\n  <script src="cta-form.js', 1)
+    pg = pg.replace("</body>", '  <script src="demo-modal.js?v={V}"></script>\n</body>', 1).replace("{V}", V)
+    open(f"industry-{I['slug']}.html", "w").write(_ind_prod_links(pg, I["slug"]))
+    print(f"built industry-{I['slug']}.html")
+
+# (Dec 11) solution product tags link to their product pages (Avo for Technicians has no page yet, so it stays a plain tag)
+_PJ_HREF = {"Responder": "inbound.html", "Coach": "coach.html", "Speed to Lead": "speed-to-lead.html", "Outbound": "outbound.html", "Direct Mail": "direct-mail.html",
+            "Attract": "attract.html", "Simple Scheduler & Webchat": "simple-scheduler.html", "Web Chat": "web-chat.html", "Google LSA": "google-lsa.html", "Human in the Loop": "human-in-the-loop.html"}
 for P in _sg:
     H = P["hero"]
     t = _e(H["title"]); hi = _e(H.get("title_hi", ""))
@@ -1749,11 +1907,11 @@ for P in _sg:
         SOL = P["pillars"].get("solution")
         if SOL:
             # scroll-jacked: the section pins and scrubs from the problem to the solution (segments.js sets --p 0..1): header, drawings and copy swap to the products
-            boxes = "".join(f'<li class="sg-pb" style="--k:{i}"{" data-flip" if it.get("flip") else ""}><div class="sg-pb-art" aria-hidden="true">{_SG_PB_ART[i % 4]}</div><div class="sg-pb-body"><div class="pj-t pj-prob"><h3>{_e(it["title"].rstrip("."))}</h3><p class="sg-pb-text">{_e(it["text"])}</p></div><div class="pj-t pj-sol"><h3>{_e(SOL["items"][i]["title"])}</h3><p class="sg-pb-text">{_e(SOL["items"][i]["text"])}</p></div></div><div class="pj-foot"><ul class="pj-prods" role="list">{"".join(f'<li class="pj-prod"><span class="pj-prod-ic">{CP_PICON.get({"Responder": "AI CSR", "Avo for Technicians": "Avo", "Simple Scheduler & Webchat": "Simple Scheduler"}.get(pn, pn), "")}</span>{_e(pn)}</li>' for pn in SOL["items"][i].get("products", []))}</ul></div></li>' for i, it in enumerate(pil))
+            boxes = "".join(f'<li class="sg-pb" style="--k:{i}"{" data-flip" if it.get("flip") else ""}><div class="sg-pb-art" aria-hidden="true">{_SG_PB_ART[i % 4]}</div><div class="sg-pb-body"><div class="pj-t pj-prob"><h3>{_e(it["title"].rstrip("."))}</h3><p class="sg-pb-text">{_e(it["text"])}</p></div><div class="pj-t pj-sol"><h3>{_e(SOL["items"][i]["title"])}</h3><p class="sg-pb-text">{_e(SOL["items"][i]["text"])}</p></div></div><div class="pj-foot"><ul class="pj-prods" role="list">{"".join((f'<li class="pj-prod"><a href="{_PJ_HREF[pn]}">' if pn in _PJ_HREF else '<li class="pj-prod">') + f'<span class="pj-prod-ic">{CP_PICON.get({"Responder": "AI CSR", "Avo for Technicians": "Avo", "Simple Scheduler & Webchat": "Simple Scheduler"}.get(pn, pn), "")}</span>{_e(pn)}' + ('</a></li>' if pn in _PJ_HREF else '</li>') for pn in SOL["items"][i].get("products", []))}</ul></div></li>' for i, it in enumerate(pil))
             pil_html = f'''    <section class="sg-pillars sg-pbento sg-pj bp" data-frame="on" aria-labelledby="sgPil">
       <div class="sg-pj-pin">
         <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i></div>
-        <div class="sg-pb-head"><div class="pj-row"><div class="pj-stack"><div class="pj-t pj-prob pj-hd"><h2 id="sgPil">{_e(P["pillars"]["title"]).replace(chr(10), "<br>")}</h2><p>{_e(PS)}</p></div><div class="pj-t pj-sol pj-hd"><h2>{_e(SOL["title"]).replace(chr(10), "<br>")}</h2><p>{_e(SOL["sub"])}</p></div></div><div class="pj-rail" aria-hidden="true"><span class="pj-rl-a">Problem</span><span class="pj-rl-b">Solution</span><i></i></div></div></div>
+        <div class="sg-pb-head"><div class="pj-row"><div class="pj-stack"><div class="pj-t pj-prob pj-hd"><h2 id="sgPil">{_e(P["pillars"]["title"]).replace(chr(10), "<br>")}</h2><p>{_e(PS)}</p></div><div class="pj-t pj-sol pj-hd"><h2>{_e(SOL["title"]).replace(chr(10), "<br>")}</h2><p>{_e(SOL["sub"])}</p></div></div><div class="pj-rail" role="group" aria-label="Show"><button type="button" class="pj-rl-a" data-go="0">Problem</button><button type="button" class="pj-rl-b" data-go="1">Solution</button><i></i></div></div></div>
         <ul class="sg-pb-grid" role="list">{boxes}</ul>
       </div>
     </section>
@@ -1797,7 +1955,7 @@ for P in _sg:
     faq = "".join(f'<details class="sg-faq-i"{" open" if _i == 0 else ""}><summary><span>{_e(f["q"])}</span><i class="sg-ind" aria-hidden="true"></i></summary><p>{_e(f["a"])}</p></details>' for _i, f in enumerate(P["faq"]))
     C = P["close"]
     close = cta.replace('<section class="cta"', '<section class="cta" id="talk"', 1).replace("<h2>Never Miss a Moment</h2>", f'<h2>{_e(C["title"])}</h2>' + (f'\n      <p class="sg-close-body">{_e(C["body"])}</p>' if C.get("body") else "") + (f'\n      <p class="sg-close-alt"><a href="{C["link"]["href"]}">{_e(C["link"]["label"])} {_ARR}</a></p>' if C.get("link") else ""))
-    sghead = head.replace("</head>", f'  <link rel="stylesheet" href="careers.css?v={{V}}" />\n  <link rel="stylesheet" href="segments.css?v={{V}}" />\n  <link rel="stylesheet" href="feat-sg.css?v={{V}}" />\n{'  <link rel="stylesheet" href="compare.css?v={V}" />'+chr(10) if P["story"].get("band") else ""}  <script type="application/ld+json">{_sgfaq_ld(P)}</script>\n</head>')
+    sghead = head.replace("</head>", f'  <link rel="stylesheet" href="careers.css?v={{V}}" />\n  <link rel="stylesheet" href="segments.css?v={{V}}" />\n  <link rel="stylesheet" href="demo-modal.css?v={{V}}" />\n  <link rel="stylesheet" href="feat-sg.css?v={{V}}" />\n{'  <link rel="stylesheet" href="compare.css?v={V}" />'+chr(10) if P["story"].get("band") else ""}  <script type="application/ld+json">{_sgfaq_ld(P)}</script>\n</head>')
     sghead = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(P["meta"])}"', sghead)
     sghead = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(P["seo_title"])} | Avoca"', sghead)
     sghead = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(P["meta"])}"', sghead)
@@ -1857,7 +2015,8 @@ for P in _sg:
                               f'<div class="pf-mark">{_pt(c)}</div><p class="pf-pe"><span>Backed by </span>{_e(c["pe"])}</p>'
                               f'<div class="pf-hov" aria-hidden="true"><span class="pf-hov-e"><u>{_e(c["name"])}</u> backed by:</span>{_pfirm(c["pe"])}</div></li>')
             bk_sec = f"""    <section class="pf-bento" aria-label="{_e(_pf["label"])}">
-      <ul class="pf-grid" role="list">{"".join(_pft(c) for c in _pf["companies"] if c.get("row1"))}<li class="pf-lead"><p class="sg-cred pf-cred" data-reveal><span class="sg-sr">{_e(_pf["label"])}</span>{"".join(f'<span class="sg-cred-l" aria-hidden="true">{_e(l)}</span>' for l in _pf["label_lines"])}</p><a href="customer.html?slug=sila-services" class="pf-case">Read our Sila case study <svg data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a></li>{"".join(_pft(c) for c in _pf["companies"] if not c.get("row1"))}</ul>
+      <ul class="pf-grid" role="list">{"".join(_pft(c) for c in _pf["companies"] if c.get("row1"))}<li class="pf-lead"><p class="sg-cred pf-cred" data-reveal><span class="sg-sr">{_e(_pf["label"])}</span>{"".join(f'<span class="sg-cred-l" aria-hidden="true">{_e(l)}</span>' for l in _pf["label_lines"])}</p><a href="/customers/sila-services" class="pf-case">Read our Sila case study <svg data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a></li>{"".join(_pft(c) for c in _pf["companies"] if not c.get("row1"))}</ul>
+      <div class="pf-fade" aria-hidden="true"></div><a class="pf-more" href="#talk">Contact us to see more</a>
     </section>
 """
     pg = sghead.replace("{TITLE}", f'{_e(P["seo_title"])} | Avoca') + "\n" + top.replace('<body class="cms">', f'<body class="cms cr-body sg-body" data-seg="{P["slug"]}">') + f"""
@@ -1880,8 +2039,8 @@ for P in _sg:
 """ if nums else ""}    <section class="cr-team sg-story{" has-band" if S.get("band") else ""}" aria-labelledby="sgStory">
       <div class="sg-st-bgs" aria-hidden="true">{bgs}</div>
 {f"""      <video class="cr-team-vid sg-st-vid" id="crTeamVid" data-mux="{S["video"]}" muted loop playsinline preload="none" poster="{S["slides"][0]["img"] or ""}" aria-hidden="true"></video>
-      <button class="cr-vid-btn sg-vid-btn" type="button" aria-label="Pause video" data-state="playing"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
-""" if S.get("video") else ""}{'      <div class="sg-st-fade" aria-hidden="true"></div>' + chr(10) if S.get("band") else ""}      <h2 class="sg-st-title" id="sgStory">{_e(S["title"])}</h2>
+      <button class="cr-vid-btn sg-vid-btn" type="button" aria-label="Pause video" data-state="playing"><svg class="vid-pp" data-lt="play-pause" data-lt-toggle="morph-pause" data-lt-watch="data-state=playing" viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
+""" if S.get("video") else ""}{'      <div class="sg-st-fade" aria-hidden="true"></div>' + chr(10) if S.get("band") else ""}      <h2 class="sg-st-title" id="sgStory">{f'<span class="sg-st-by">{_e(S["title_by"])}:</span> ' if S.get("title_by") else ""}{_e(S["title"])}</h2>
       <div class="cr-team-quote sg-quote" id="sgQuotes" role="region" aria-roledescription="carousel" aria-label="Customer stories">
         <div class="cr-q-stack">{quotes}</div>
         {tabs}
@@ -1927,14 +2086,15 @@ for P in _sg:
 """ if P.get("trust") else ""}  </main>
 {close}
 {footer}
-  <script src="btn.js?v=16"></script>
+  <script src="btn.js?v=21"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
 {'  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>' + chr(10) if P["story"].get("video") else ""}  <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
-{('  <script src="stack.js?v=6"></script>\n  <script src="features.js?v=36"></script>\n' + _SG_FEAT_JS) if P.get("flow") else ""}
-  <script src="cta-form.js?v=5"></script>
+  <script src="demo-modal.js?v={{V}}"></script>
+{('  <script src="stack.js?v=6"></script>\n  <script src="features.js?v=37"></script>\n' + _SG_FEAT_JS) if P.get("flow") else ""}
+  <script src="cta-form.js?v=7"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
@@ -1946,9 +2106,35 @@ for P in _sg:
         pg = pg.replace("</body>", _sgmodal(P) + "\n</body>", 1)
         _F = P.get("modal", {}).get("form")
         if _F:  # this page sends leads to the PE team instead of booking demos: nav CTA + closing CTA title follow
-            pg = pg.replace('<a href="demo.html" class="btn-white nav-demo btn" data-variant="shift" data-tone="cream" data-size="sm">Book a Demo', f'<a href="#talk" class="btn-white nav-demo btn" data-variant="shift" data-tone="cream" data-size="sm">{_e(_F["nav"])}', 1)
+            # (Dec 11) the nav CTA stays "Book a Demo" to the demo page on every page (Esteban); only the hero + closing CTAs go to the PE team
             pg = pg.replace('id="ctaTitle">Get a 30 min walkthrough<', f'id="ctaTitle">{_e(_F["cta_title"])}<', 1)
             pg = pg.replace("</body>", '  <script src="free-email-domains.js?v={V}" defer></script><script src="pe-form.js?v={V}"></script>\n</body>', 1)
+    # (Dec 11) case studies move up: the story + customer-stories band sit right after the problem/solution section, before the flow
+    _a = pg.find('    <section class="cr-team sg-story'); _f = pg.find('    <section class="sg-flow"')
+    if _a > _f > 0:
+        _b = pg.find('    <section class="cp-band sg-band"', _a)
+        _b = pg.index("    </section>\n", _b) + len("    </section>\n") if _b > 0 and pg[pg.index("</section>", _a) + 11:].lstrip().startswith('<section class="cp-band') else pg.index("    </section>\n", _a) + len("    </section>\n")
+        pg = pg[:_f] + pg[_a:_b] + pg[_f:_a] + pg[_b:]
+    # (Dec 11) the floating-tags section ("How Avoca helps ... win") goes to the vault, and "One view" moves up under the
+    # case studies, straight into the product steps (navy into navy, no parchment strip)
+    _f = pg.find('    <section class="sg-flow"')
+    if _f > 0:
+        _fe = pg.index("    </section>\n", _f) + len("    </section>\n")
+        _VAULT_LATER.append((P["nav"], f'{P["slug"]}.html', "Dec 11, 2026", P["flow"]["title"] + " (floating problem tags)", pg[_f:_fe]))
+        pg = pg[:_f] + pg[_fe:]
+        _v = pg.find('    <section class="sg-view"'); _ft = pg.find('<section class="feat bp sg-feat3"')
+        if _v > _ft > 0:
+            _ft = pg.rfind("\n", 0, _ft) + 1
+            _ve = pg.index("    </section>\n", _v) + len("    </section>\n")
+            pg = pg[:_ft] + pg[_v:_ve] + pg[_ft:_v] + pg[_ve:]
+    # (Dec 11) the product steps (PE bars, SMB board, Enterprise journey) go to the vault, PE first, then every segment page
+    if True:
+        _ft = pg.find('<section class="feat bp sg-feat3"')
+        if _ft > 0:
+            _ft = pg.rfind("\n", 0, _ft) + 1; _fte = pg.index("</section>", _ft) + len("</section>\n")
+            _VAULT_LATER.append((P["nav"], f'{P["slug"]}.html', "Dec 11, 2026", "Product steps: " + ", ".join(x["title"] for x in P.get("products", [])), pg[_ft:_fte]))
+            pg = pg[:_ft] + pg[_fte:]
+    pg = pg.replace("</body>", '  <script src="page-notes.js?v={V}"></script>\n</body>', 1)  # ?notes: internal review notes (notes/<slug>.html, gated)
     open(f'{P["slug"]}.html', "w").write(pg.replace("{V}", V))
     print(f'built {P["slug"]}.html')
 
@@ -2129,7 +2315,7 @@ _ob_plays = (f"""    <section class="ob-plays" aria-labelledby="obPlays">
       </article>
     </section>
 """ if _obP else "")
-_OB_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg>'
+_OB_PLAY = '<svg class="vid-pp" data-lt="play-pause" data-lt-toggle="morph-pause" data-lt-watch="data-state=playing" viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg>'
 def _ob_media(s):  # the story's own YouTube film, muted and looping behind; the button plays it with sound. No film: its photo.
     if s.get("youtube"):
         y = s["youtube"]
@@ -2158,7 +2344,7 @@ def _ob_story(s, i):
 """
 _obsp = _obR["split"]
 _ob_close = cta.replace('<section class="cta"', '<section class="cta" id="talk"', 1).replace("<h2>Never Miss a Moment</h2>", f'<h2>{_e(_ob["close"]["title"])}</h2>')
-_obhead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="outbound.css?v={V}" />\n</head>')
+_obhead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}" />\n  <link rel="stylesheet" href="outbound.css?v={V}" />\n</head>')
 _obhead = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(_ob["meta"])}"', _obhead)
 _obhead = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(_ob["seo_title"])} | Avoca"', _obhead)
 _obhead = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(_ob["meta"])}"', _obhead)
@@ -2227,13 +2413,13 @@ outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" 
   </main>
 {_ob_close}
 {footer}
-  <script src="btn.js?v=16"></script>
+  <script src="btn.js?v=21"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="outbound.js?v={{V}}"></script>
-  <script src="cta-form.js?v=5"></script>
+  <script src="cta-form.js?v=7"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
@@ -2261,7 +2447,7 @@ def _pr_story(key):
     slug = x.get("case", key)
     c = _CS_BY.get(slug)  # None for a case study that's only on avoca.ai: the story then carries its own logo, img and href
     return {"logo": x.get("logo") or c["logo"], "name": x["name"], "title": x.get("headline") or c.get("caseStudyTitle") or c["title"], "stat": x["stat"], "stat_label": x.get("stat_label", ""),
-            "quote": x.get("quote", ""), "by": x.get("by", ""), "role": x.get("role", ""), "href": x.get("href") or f"customer.html?slug={slug}", "img": x.get("img") or _cimg(c), "logo_h": x.get("logo_h")}
+            "quote": x.get("quote", ""), "by": x.get("by", ""), "role": x.get("role", ""), "href": x.get("href") or f"/customers/{slug}", "img": x.get("img") or _cimg(c), "logo_h": x.get("logo_h")}
 _DEMO_IC = None
 def _demo_ic(n):
     global _DEMO_IC
@@ -2295,7 +2481,7 @@ def _pr_demo(F, slug):
 {items}        </ol>
         </div>
         <div class="obp-stage" id="{slug}Stage">
-          <iframe src="assets/demo/{F['demo']}/index.html?stage&amp;v={V}" title="{_e(F["title"])}: product demo" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+          <iframe src="assets/demo/{F['demo']}/{F.get('demo_page', 'index.html')}?stage&amp;v={V}" title="{_e(F["title"])}: product demo" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
           {snd}
         </div>
       </article>
@@ -2366,7 +2552,7 @@ def _pr_gband(G):
           <p class="pr-gb-badge">{_G_LOGO}<span>{_e(G["badge"])}</span></p>
           <h2 id="prGoogle">{_e(G["title"])}</h2>
           <p class="pr-gb-text">{_e(G["text"])}</p>
-          <a class="pr-gb-link" href="{_e(G["link"]["href"])}">{_e(G["link"]["label"])}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4L12.5 8l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+          <a class="pr-gb-link" href="{_e(G["link"]["href"])}">{_e(G["link"]["label"])}<svg data-lt="arrow-right" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4L12.5 8l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
         <div class="pr-gb-art" role="img" aria-label="A Google Local Services ad with a Book online button. Tapping it and picking a time books the job and adds it to ServiceTitan.">
           <div class="gb-serp" aria-hidden="true">
@@ -2453,7 +2639,7 @@ def _pr_route(R):
     ok = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     ph = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></svg>'
     # each call's icon is a Phosphor (bold) icon matching what the call is about (assets/icons/ph); phone if none is set
-    _phi = lambda n: open(f"assets/icons/ph/{n}.svg").read().replace("<svg ", '<svg aria-hidden="true" ', 1)
+    _phi = lambda n: open(f"assets/icons/ph/{n}.svg").read().replace("<svg ", '<svg aria-hidden="true" ', 1) if _os.path.exists(f"assets/icons/ph/{n}.svg") else ph  # an unknown icon falls back to the phone
     calls = "".join(f'<span class="rt-call" data-i="{i}" data-lane="{c[1]}">{_phi(c[2]) if len(c) > 2 else ph}{_e(c[0])}</span>' for i, c in enumerate(R["calls"]))
     def lane(L):
         rows = "".join(f'<li class="rt-row" data-i="{i}"><span>{_e(c[0])}</span><em>{ok}Booked</em></li>' for i, c in enumerate(R["calls"]) if c[1] == L["key"])
@@ -2763,11 +2949,12 @@ def _film_quote(Q):
             f'<a class="sg-q-link" href="{Q["href"]}">{_e(Q["link"])} <svg class="cr-arr" data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></a></figure>')
 def _pr_page(P):
     H, W_, F = P["hero"], P["why"], P["film"]
-    art = _HX_ART.get(P["slug"], [])
+    art = P.get("art") or _HX_ART.get(P["slug"], [])
+    logos = P.get("logos_html", _ob_logos)  # an industry page passes only its trade's logos ("" drops the band)  # "art": an industry page's own text-swapped copies
     why = "".join(f'<li class="sg-pb{" hw-card hwx" if n < len(art) else ""}"><div class="sg-pb-art oa-art{" hw-art" if n < len(art) else ""}" aria-hidden="true">{art[n] if n < len(art) else ""}</div><div class="sg-pb-body"><h3>{_e(w["title"])}</h3>{f'<p class="sg-pb-text">{_e(w["text"])}</p>' if w.get("text") else ""}</div></li>' for n, w in enumerate(W_["items"]))
     nav2 = H.get("cta2") if (H.get("cta2") or {}).get("in_nav") else None  # cta2 takes the nav's Log in slot instead of sitting in the hero
     ctas = _sgbtn(H["cta"]["label"], H["cta"]["href"]) + (_sgbtn(H["cta2"]["label"], H["cta2"]["href"], "cream") if H.get("cta2") and (not nav2 or H["cta2"].get("in_hero")) else "")  # in_hero: also beside the main CTA (inbound, Dec 11)
-    hd = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="outbound.css?v={V}" />\n</head>')
+    hd = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}" />\n  <link rel="stylesheet" href="outbound.css?v={V}" />\n</head>')
     hd = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(P["meta"])}"', hd)
     hd = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(P["seo_title"])} | Avoca"', hd)
     hd = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(P["meta"])}"', hd)
@@ -2799,13 +2986,13 @@ def _pr_page(P):
       </div>
     </section>
 {film}    </div>
-    <section class="cr-backers sg-logos ob-logos" aria-labelledby="prLogos">
+{f'''    <section class="cr-backers sg-logos ob-logos" aria-labelledby="prLogos">
       <div class="cr-backers-in">
         <h2 id="prLogos" class="sg-sr">Who runs on Avoca</h2>
-        <div class="ob-marq"><ul class="ob-marq-row">{_ob_logos}</ul><ul class="ob-marq-row" aria-hidden="true">{_ob_logos.replace(' alt="', ' alt="" data-alt="')}</ul></div>
+        <div class="ob-marq"><ul class="ob-marq-row">{logos}</ul><ul class="ob-marq-row" aria-hidden="true">{logos.replace(' alt="', ' alt="" data-alt="')}</ul></div>
       </div>
     </section>
-    <section class="ob-why" aria-labelledby="prWhy">
+''' if logos else ''}    <section class="ob-why" aria-labelledby="prWhy">
       <div class="sg-pb-head"><h2 id="prWhy">{_e(W_["title"])}</h2>{f'<p>{_e(W_["sub"])}</p>' if W_.get("sub") else ""}</div>
       <ul class="sg-pb-grid ob-why-grid" role="list">{why}</ul>
     </section>
@@ -2817,13 +3004,13 @@ def _pr_page(P):
 ''' if stories else ""}{faq}  </main>
 {close}
 {_pr_links(footer)}
-  <script src="btn.js?v=16"></script>
+  <script src="btn.js?v=21"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="outbound.js?v={{V}}"></script>
-{pvjs}  <script src="cta-form.js?v=5"></script>
+{pvjs}  <script src="cta-form.js?v=7"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
@@ -2836,6 +3023,130 @@ for _P in _PR["pages"]:
     print(f'built {_P["slug"]}.html')
 # outbound links to its sibling product pages too
 open("outbound.html", "w").write(_pr_links(outbound).replace("{V}", V))
+
+# ---------------- Industry x product pages (Dec 14): industry-<trade>-<product>.html for every product in the industry
+# pages' "every moment" menu. The product page template (_pr_page) with the trade's own copy deep-merged on top:
+# data/ip/<trade>.json, from Sanity ("industryProductPage" documents) via fetch-ip.py, falling back to data/ip/seed
+# (ip-src/SPEC.md has the shape). The hero animation and the demo module play the trade's version: a copy of each
+# (anim-<trade>.html / index-<trade>.html, same folder) with the page's "anim" text swaps. Customer stories come only
+# from that trade (data/ip/stories.json); none, no section. The industry page's use-case demos sit under the features.
+import copy as _cpy
+if not _os.environ.get("NO_SANITY"):
+    try: print(_sp.run([_sys.executable, "fetch-ip.py"], check=True, timeout=60, capture_output=True, text=True).stdout.strip())
+    except Exception as _e: print("ip: Sanity fetch skipped, using data/ip as saved:", _e)
+_IP_PRODUCTS = [("inbound", "AI CSR"), ("outbound", "Outbound"), ("speed-to-lead", "Speed to Lead"), ("web-chat", "Web Chat"),
+                ("simple-scheduler", "Simple Scheduler"), ("human-in-the-loop", "Human in the Loop"), ("coach", "Coach"),
+                ("direct-mail", "Direct Mail"), ("google-lsa", "Google LSA")]
+_IP_IUC = {"inbound": "call", "human-in-the-loop": "call", "speed-to-lead": "speedToLead", "outbound": "outbound", "coach": "coach"}
+_IP_PHOTO = {"junk-removal": "junk-removal.jpg"}  # direct-mail postcard / LSA photos: assets/industries-lg/<trade>.webp unless listed
+_IPS = _json.load(open("data/ip/stories.json"))["stories"]
+_IPL = {k: v for k, v in _json.load(open("data/ip/stories.json"))["logos"].items() if not k.startswith("_")}
+for _k, _x in _IPS.items():
+    if _k not in _PR["stories"]: _PR["stories"][_k] = {k: v for k, v in _x.items() if k not in ("industries", "products")}
+_PR_BASE = {p["slug"]: p for p in _PR["pages"]}
+_PR_BASE["outbound"] = {"slug": "outbound", "seo_title": _ob["seo_title"], "meta": _ob["meta"], "hero": _cpy.deepcopy(_ob["hero"]),
+                        "film": {"label": "Product animation", "anim": _ob["film"]["anim"]}, "why": _cpy.deepcopy(_ob["why"]),
+                        "stories": [], "close": _cpy.deepcopy(_ob["close"])}
+_PR_BASE["outbound"]["hero"]["cta2"] = None
+_HX_ART.setdefault("outbound", _HIW_ART)
+def _ip_swap(text, mp):
+    for k in sorted(mp, key=len, reverse=True):
+        v = mp[k].replace("'", "’").replace('"', "”")  # typographic quotes: safe inside JS strings and HTML alike
+        if "&amp;" in k: v = re.sub(r"&(?!amp;)", "&amp;", v)
+        text = text.replace(k, v)
+    return text
+def _ip_variant(path, mp, trade, photo=None):
+    t = open(path).read(); n = _ip_swap(t, mp)
+    if photo:
+        for img in ("card-photo.jpg", "biz.jpg"): n = n.replace(img, photo)
+    if trade != "hvac" and _os.path.exists(f"assets/demo/direct-mail/front-{trade}.jpg"):  # the mail demo's postcard is a real HVAC customer's (Brody Pennell):
+        n = n.replace("brody-july-front.jpg", f"front-{trade}.jpg").replace("brody-logo.jpg", f"logo-{trade}.jpg")  # the trade's own card (Ava's pass-3 stills)
+    if n == t: return None
+    out = path.replace(".html", f"-{trade}.html"); open(out, "w").write(n); return out
+def _ip_stories(trade, slug):
+    pool = [k for k, x in _IPS.items() if trade in x["industries"]]
+    pool.sort(key=lambda k: slug not in _IPS[k]["products"])
+    seen, out = set(), []
+    for k in pool:  # one story per customer
+        who = _PR["stories"][k]["name"].split()[0]
+        if who in seen: continue
+        seen.add(who); out.append(k)
+    return out[:2]
+def _ip_crumb(I, slug, label):
+    trade = I["nav"]
+    items = "".join(f'<li><a href="industry-{I["slug"]}-{s}.html"{" aria-current=page" if s == slug else ""}>{CP_PICON.get(l if l != "Human in the Loop" else "AI CSR", "")}<span>{_e(l)}</span></a></li>' for s, l in _IP_PRODUCTS)
+    return (f'<nav class="ip-crumb" aria-label="{trade} products"><a class="ip-crumb-ind" href="industry-{I["slug"]}.html">{trade}</a><i aria-hidden="true">/</i>'
+            f'<div class="ip-pick"><button type="button" class="ip-pick-btn" aria-expanded="false" aria-controls="ipMenu">{_e(label)}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>'
+            f'<ul class="ip-menu" id="ipMenu" hidden>{items}</ul></div></nav>')
+def _ip_defaults(I, biz):
+    # swaps every non-HVAC page gets from the trade's demo business ("business" in its file), under the page's own: the base
+    # animations' company names, site and headline, which the editors' string lists don't always carry
+    if I["slug"] == "hvac" or not biz: return {}
+    e = biz.replace("&", "&amp;"); short = biz.split()[0]; dom = re.sub(r"[^a-z]", "", biz.lower()) + ".com"
+    trade = _h.unescape(I["nav"])
+    return {"Summit Ridge Heating &amp; Air": e, "Summit Ridge Heating & Air": biz, "Summit Heating and Air": biz, "Summit Ridge": short,
+            "Comfort Air": short, "comfortairaustin.com": dom, "summitridge.com": dom,
+            "Heating &amp; cooling you can count on": f"{trade.replace('&', '&amp;')} you can count on"}
+def _ip_page(I, slug, label, o, biz=None):
+    trade_slug, trade = I["slug"], _h.unescape(I["nav"])
+    B = _cpy.deepcopy(_PR_BASE[slug]); B.pop("voices", None)  # the hero plays the trade's animation, not the voice tiles
+    B["seo_title"] = f"{label} for {trade}"; B["meta"] = o["meta"]
+    B["hero"]["title"] = o["hero"]["title"]; B["hero"]["sub"] = o["hero"]["sub"]; B["hero"]["eyebrow"] = label
+    if (B["hero"].get("cta2") or {}).get("href", "").startswith("customer.html"): B["hero"]["cta2"] = None
+    B["why"]["items"] = [{**w, **x} for w, x in zip(B["why"]["items"], o["why"])]
+    F, OF = B.get("features"), o.get("features") or {}
+    if F:
+        for k in ("title", "sub"):
+            if OF.get(k): F[k] = OF[k]
+        if F.get("vs") and OF.get("vs"):
+            for k in ("ask", "them", "rows", "end"):
+                if OF["vs"].get(k): F["vs"][k] = OF["vs"][k] if k != "end" else {**F["vs"]["end"], **OF["vs"]["end"]}
+        for it, ot in zip(F.get("items", []), OF.get("items", [])):
+            it["title"], it["text"] = ot.get("title", it["title"]), ot.get("text", it["text"])
+            if it.get("steps") and ot.get("steps"): it["steps"] = [[s[0], t] for s, t in zip(it["steps"], ot["steps"])]
+            if trade_slug != "hvac": it.pop("audio", None)  # the demo voiceover is the HVAC script
+    for k, v in (o.get("extra") or {}).items():
+        if isinstance(B.get(k), dict) and isinstance(v, dict): B[k] = {**B[k], **v}
+    B["faq"] = o["faq"]; B["faq_title"] = f"{label} for {trade}: common questions"; B.pop("faq_sub", None)
+    B["close"] = {**B["close"], "title": o["close"]}
+    mp = {**_ip_defaults(I, biz), **(o.get("anim") or {})}
+    if slug == "direct-mail" and trade_slug != "hvac":  # the header film is an HVAC customer's (Brody Pennell): other trades get the mail animation
+        B["film"] = {"label": B["film"]["label"], "anim": "assets/direct-mail/hero/anim.html"}
+    photo = None
+    if slug in ("direct-mail", "google-lsa") and trade_slug != "hvac":
+        p = _IP_PHOTO.get(trade_slug, f"{trade_slug}.webp")
+        if _os.path.exists(f"assets/industries-lg/{p}"): photo = f"../../industries-lg/{p}"
+    if B["film"].get("anim"):
+        v = _ip_variant(B["film"]["anim"], mp, trade_slug, photo) if (mp or photo) else None
+        if v: B["film"]["anim"] = v
+    B["film"]["label"] = o.get("film_label") or B["film"]["label"]
+    if F and F.get("demo") and mp:
+        v = _ip_variant(f"assets/demo/{F['demo']}/index.html", mp, trade_slug)
+        if v: F["demo_page"] = _os.path.basename(v)
+    B["stories"] = _ip_stories(trade_slug, slug)
+    keep = [l for l in _ob["logos"] if trade_slug in _IPL.get(l["name"], [])]
+    B["logos_html"] = "".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy"></li>' for l in keep) if len(keep) >= 4 else ""
+    if _HX_ART.get(slug) and mp: B["art"] = [_ip_swap(a, mp) for a in _HX_ART[slug]]
+    html = _pr_page(B)
+    # breadcrumb picker in place of the eyebrow; the industry's use-case demos under the features
+    html = html.replace(f'<p class="sg-eyebrow ob-eyebrow">{_e(label)}</p>', _ip_crumb(I, slug, label), 1)
+    iuc = _iuc_section(I, _IP_IUC.get(slug))
+    for mark in ('    <section class="ob-stories"', '    <section class="sg-sec sg-faq"', "  </main>"):
+        if mark in html: html = html.replace(mark, iuc + mark, 1); break
+    html = html.replace(f'<body class="cms cr-body sg-body ob-body pr-body pr-{slug}">', f'<body class="cms cr-body sg-body ob-body pr-body pr-{slug} ip-body" data-ind="{trade_slug}">', 1)
+    html = html.replace("</head>", '  <link rel="stylesheet" href="iuc.css?v={V}" />\n  <link rel="stylesheet" href="ip.css?v={V}" />\n'
+                        f'  <link rel="canonical" href="https://avoca-homepage-prototype.vercel.app/industry-{trade_slug}-{slug}" />\n</head>', 1)
+    html = html.replace("</body>", '  <script src="iuc.js?v={V}"></script>\n  <script src="ip.js?v={V}"></script>\n</body>', 1)
+    return html
+_ip_n = 0
+for I in _j.load(open("data/industries.json")):
+    f = f"data/ip/{I['slug']}.json" if _os.path.exists(f"data/ip/{I['slug']}.json") else f"data/ip/seed/{I['slug']}.json"
+    if not _os.path.exists(f): print(f"ip: no copy for {I['slug']} yet"); continue
+    D = _json.load(open(f))
+    for _slug, _label in _IP_PRODUCTS:
+        if _slug not in D.get("pages", {}): continue
+        open(f"industry-{I['slug']}-{_slug}.html", "w").write(_ind_prod_links(_ip_page(I, _slug, _label, D["pages"][_slug], D.get("business")).replace("{V}", V), I["slug"])); _ip_n += 1
+print(f"built {_ip_n} industry x product pages")
 
 # ---------------- Become a Partner: the about page's visual system (careers.css + segments.css) on a partner-program
 # structure: hero -> partner logos -> what partners get + numbers -> how it works -> tier comparison (three columns,
@@ -2866,7 +3177,7 @@ _pttypes = "".join(f'<li><div class="pt-type-img"><img src="{it["img"]}" alt="" 
 _ptsteps = "".join(f'<li class="pt-step">' + (f'<img class="pt-step-img" src="{it["img"]}" alt="" loading="lazy" decoding="async">' if it.get("img") else '<span class="pt-step-img cr-skel"></span>') + f'<span class="pt-step-n">{i + 1}</span><div class="pt-step-box"><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></div></li>' for i, it in enumerate(_pt["steps"]["items"]))
 _PLUS = '<svg class="pt-pm" viewBox="0 0 16 16" aria-hidden="true"><path class="pt-pm-v" d="M8 2v12"/><path d="M2 8h12"/></svg>'
 _ptfaq = "".join(f'<li><details{" open" if i == 0 else ""}><summary><span>{_e(f["q"])}</span>{_PLUS}</summary><p>{_e(f["a"])}</p></details></li>' for i, f in enumerate(_pt["faq"]["items"]))
-pthead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="partners.css?v={V}" />\n</head>')
+pthead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}" />\n  <link rel="stylesheet" href="partners.css?v={V}" />\n</head>')
 pthead = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(_pt["meta"])}"', pthead)
 pthead = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(_pt["seo_title"])} | Avoca"', pthead)
 pthead = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(_pt["meta"])}"', pthead)
@@ -2933,12 +3244,13 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
     <div class="pt-modal-bar"><h2 id="ptModalTitle">Partner application</h2><button type="button" class="pt-modal-x" aria-label="Close" data-close><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
     <iframe title="Partner application form" loading="lazy"></iframe>
   </dialog>
-  <script src="btn.js?v=16"></script>
+  <script src="btn.js?v=21"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
+  <script src="demo-modal.js?v={{V}}"></script>
   <script src="partners.js?v={{V}}"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
@@ -2982,7 +3294,7 @@ _rfform = f"""<div class="rf-card" data-step="1">
         </div>"""
 _rfrewards = "".join(f'<li class="rf-rw" data-tone="{("b2", "b3")[i % 2]}"><div class="rf-rw-head"><div><h3>{_e(it["name"])}</h3><p>{_e(it["per"])}</p></div><b>{_e(it["amount"])}</b></div><p class="rf-rw-text">{_e(it["text"])}</p></li>' for i, it in enumerate(_RR["items"]))
 _rflogos = "".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy"></li>' for l in _pt["logos"]["items"])
-rfhead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="partners.css?v={V}" />\n  <link rel="stylesheet" href="refer.css?v={V}" />\n</head>')
+rfhead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}" />\n  <link rel="stylesheet" href="partners.css?v={V}" />\n  <link rel="stylesheet" href="refer.css?v={V}" />\n</head>')
 rfhead = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(_rf["meta"])}"', rfhead)
 rfhead = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(_rf["seo_title"])} | Avoca"', rfhead)
 rfhead = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(_rf["meta"])}"', rfhead)
@@ -3019,16 +3331,18 @@ refer = rfhead.replace("{TITLE}", f'{_e(_rf["seo_title"])} | Avoca') + "\n" + to
     </section>
   </main>
 {footer}
-  <script src="btn.js?v=16"></script>
+  <script src="btn.js?v=21"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
+  <script src="demo-modal.js?v={{V}}"></script>
   <script src="refer.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
   <script src="mobile.js?v=36"></script>
 </body>
 </html>
 """
+refer = refer.replace('  <script src="segments.js', '  <script src="cta-form.js?v=7"></script>\n  <script src="segments.js', 1)
 open("refer.html", "w").write(refer.replace("{V}", V))
 print("built refer.html")
 
@@ -3215,7 +3529,7 @@ presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class=
     </section>
   </main>
 {footer}
-  <script src="btn.js?v=16"></script>
+  <script src="btn.js?v=21"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="press-kit.js?v={{V}}"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
@@ -3242,3 +3556,41 @@ for _mk, _body in (("shared nav styles", _at_css), ("shared nav", _at_nav)):
     _at = re.sub(rf"(  <!-- {_mk}: [^\n]*-->\n).*?(  <!-- /{_mk} -->)", lambda m: m.group(1) + _body + "\n" + m.group(2), _at, count=1, flags=re.S)
 open("attract.html", "w").write(_at)
 print("built attract.html (shared nav)")
+
+
+# ---------------- Vault (vault.html): sections taken off live pages, kept whole so they can be pulled back later.
+# Each entry is tagged with the page it lived on and the day it came off. Gated by middleware.js (VAULT_PASSWORD) + noindex.
+# To retire a section: cut its markup into archive/<page>-<name>.html and add a row to _VAULT. ----------------
+_VAULT = [
+    ("Home", "index.html", "Dec 11, 2026", "Turn every first call into a customer for life", open("archive/home-growth.html").read()),
+    ("Podcast", "podcast.html", "Dec 11, 2026", "Stories from the ground up (story band + episodes)", _pod_more),
+] + _VAULT_LATER
+_vrows = "".join(f'''  <section class="vt-entry" id="vault-{i}">
+    <header class="vt-tag"><span class="vt-from">From: <a href="{pg}">{name}</a> <code>{pg}</code></span><span class="vt-title">{_ph.escape(t)}</span><span class="vt-date">Removed {d}</span></header>
+{html}
+  </section>
+''' for i, (name, pg, d, t, html) in enumerate(_VAULT))
+_vidx = "".join(f'<li><a href="#vault-{i}"><b>{name}</b> {_ph.escape(t)} <span>{d}</span></a></li>' for i, (name, pg, d, t, html) in enumerate(_VAULT))
+vault = head.replace("{TITLE}", "Vault | Avoca").replace("<head>", '<head>\n  <meta name="robots" content="noindex, nofollow">', 1).replace("</head>",
+    '  <link rel="stylesheet" href="growth.css?v={V}" />\n' + _more_css + '''  <style>
+    .vt-top{padding:calc(var(--nav-h,96px) + 48px) 40px 32px;max-width:1440px;margin:0 auto}
+    .vt-top h1{font:600 clamp(40px,4vw,64px)/1 "Instrument Sans",sans-serif;color:var(--navy);letter-spacing:-.02em}
+    .vt-top p{margin-top:12px;color:#5b6478;font-weight:500}
+    .vt-top ol{list-style:none;margin-top:24px;display:grid;gap:6px}
+    .vt-top li a{display:flex;gap:12px;padding:12px 16px;background:var(--cream-2);color:var(--navy);text-decoration:none;font-weight:500}
+    .vt-top li span{margin-left:auto;color:#5b6478}
+    .vt-entry{border-top:1px solid rgba(15,30,70,.15);margin-top:48px}
+    .vt-tag{position:relative;z-index:20;display:flex;gap:16px;align-items:center;padding:10px 40px;background:var(--navy);color:#fff;font:500 14px/1.3 "Instrument Sans",sans-serif}
+    .vt-tag a{color:#fff}.vt-tag code{opacity:.6;font-size:12px}.vt-title{opacity:.85}.vt-date{margin-left:auto;opacity:.7}
+  </style>
+</head>''') + "\n" + top + f'''
+  <main class="vt">
+  <div class="vt-top"><h1>Vault</h1><p>Sections taken off live pages, kept whole for later.</p><ol>{_vidx}</ol></div>
+{_vrows}  </main>
+''' + btail.replace("</body>", _more_js + "</body>")
+open("vault.html", "w").write(vault.replace("{V}", V).replace("{{V}}", V))
+print("built vault.html")
+
+# ---------------- Live URLs (Dec 14): internal links -> www.avoca.ai paths, <base href="/"> on every page (see liveurls.py)
+import liveurls as _lu
+print(f"live URLs: relinked {_lu.relink_files(sorted(glob.glob('*.html')))} pages")

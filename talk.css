@@ -234,3 +234,13 @@ html.tt-in .vox-bar { animation-delay: .3s; } html.tt-in .vox-copy { animation-d
 html.tt-in .vox-acts { animation-delay: .58s; } html.tt-in .vox-pager { animation-delay: .68s; }
 @keyframes ttRise { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { :is(.vox-cv, .vox-bar, .vox-copy, .vox-lwrap, .vox-acts, .vox-pager) { animation: none !important; } }
+/* (Dec 13) Listen: the Lottie itself morphs play → pause while speaking, so the CSS pause bars only show if the Lottie didn't load */
+.vox-listen.on .vox-li > .lt-ico { display: block; }
+.vox-listen.on .vox-li:has(> .lt-ico) .vox-pause { display: none; }
+/* (Dec 14) quick mode (/internal/thank-you, /internal/success): the greeting heads the picker, top left under the bar */
+.vox-greet { position: absolute; z-index: 3; top: 112px; left: 32px; max-width: min(620px, 60vw); color: var(--vox-ink); pointer-events: none; }
+.vox-greet h1 { margin: 0; font: 600 clamp(30px, 3vw, 44px)/1.1 var(--font-sans); letter-spacing: -.015em; }
+.vox-greet h1 em { font-style: normal; opacity: .6; }
+.vox-greet p { margin: 12px 0 0; font-size: 17px; font-weight: 500; line-height: 1.45; opacity: .8; }
+.vox-quick[data-step="2"] .vox-greet, .vox-quick[data-step="3"] .vox-greet { display: none; }
+@media (max-width: 760px) { .vox-greet { top: 84px; left: 20px; right: 20px; max-width: none; } }
