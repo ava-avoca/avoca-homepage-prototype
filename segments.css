@@ -1636,3 +1636,9 @@ dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 40px 36px; }
   .pf-grid > li.pf-tile .pf-hov-e { position: static; font-size: 12px; line-height: 1.3; }
   .pf-grid > li.pf-tile .pf-firm { flex: none; align-self: center; width: 64%; height: 28px; margin: auto 0; }
 }
+/* (Dec 15) phones: .pf-on (set by segments.js as the tile passes the middle of the screen) = the hover state */
+@media (max-width: 760px) {
+  .pf-grid .pf-tile.pf-on { border-color: var(--navy); }
+  .pf-grid .pf-tile.pf-on .pf-hov { opacity: 1; }
+  .pf-grid .pf-tile.pf-on :is(.pf-firm, .pf-firm-name) { transform: scale(var(--s, 1)); }
+}

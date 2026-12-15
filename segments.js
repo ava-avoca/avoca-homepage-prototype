@@ -401,10 +401,14 @@
   [...ul.children].forEach((li) => { const c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.classList.add("marq-dup"); ul.appendChild(c); });
   ul.classList.add("is-marq");
 })();
-// PE portfolio on phones (Dec 15): each tile plays its hover state (backer reveal) once it is at least 50% in view, and
-// goes back when it drops below. Uses tap-hover.js's .tap-on copies of the :hover rules, so it is the same animation as a tap.
+// PE portfolio on phones (Dec 15): each tile plays its backer reveal once its top edge scrolls past the middle of the
+// screen (50% of the viewport height), and goes back when it drops below it again. Works on any phone-width window,
+// touch or not: the state is its own class (.pf-on, styled in segments.css), not tap-hover.js's .tap-on.
 (() => {
-  if (!matchMedia("(hover: none) and (max-width: 760px)").matches || !("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("tap-on", e.intersectionRatio >= .5)), { threshold: [0, .5] });
-  document.querySelectorAll(".pf-grid .pf-tile").forEach((t) => io.observe(t));
+  if (!("IntersectionObserver" in window)) return;
+  const mq = matchMedia("(max-width: 760px)"), tiles = [...document.querySelectorAll(".pf-grid .pf-tile")];
+  // the observed area is the top half of the screen: a tile is "in" once any part of it is above the middle line
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("pf-on", e.isIntersecting)), { rootMargin: "0px 0px -50% 0px", threshold: 0 });
+  const run = () => { io.disconnect(); tiles.forEach((t) => t.classList.remove("pf-on")); if (mq.matches) tiles.forEach((t) => io.observe(t)); };
+  run(); mq.addEventListener("change", run);
 })();
