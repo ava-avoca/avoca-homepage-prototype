@@ -93,7 +93,22 @@ body { font-family: InterV, -apple-system, sans-serif; color: var(--ink); -webki
 #rev .sub { margin-top:10px; font-size:17px; font-weight:500; color: var(--mute); }
 #rev .rows { margin-top:18px; border-top:1px solid var(--line); padding-top:14px; display:flex; flex-direction:column; gap:10px; font-size:15px; font-weight:500; }
 #rev .rows div { display:flex; justify-content:space-between; } #rev .rows b { font-weight:600; font-variant-numeric: tabular-nums; }
+/* phones (m=1): a portrait map card; the brand kit sits over the postcard inside it; labels a step up */
+.m .pill { height:42px; padding:0 16px 0 14px; font-size:18px; } .m .pill .pi { font-size:20px; }
+.m #kit { width:290px; } .m #kit .bar { height:32px; font-size:14px; } .m #kit .k { font-size:13px; } .m #kit .logo { font-size:19px; } .m #kit .ph { height:64px; }
+.m #front .off .ot { font-size:13px; } .m #front .off .op { margin-top:5px; } .m #front .off .op span { font-size:11px; } .m #front .off small { font-size:9.5px; }
+.m #front .bt { width:108px; } .m #front .bt .bk { font-size:10.5px; } .m #front .bt .tel { font-size:11.5px; }
+.m #back .msg .logo { font-size:14px; } .m #back .msg ul { font-size:13px; } .m #back .msg li i { font-size:14px; }
+.m #back .msg .cb span { font-size:9px; } .m #back .msg .cb b { font-size:14px; } .m #back .msg small { font-size:8px; }
+.m #back .to { font-size:12px; } .m #back .to small { font-size:8.5px; } .m #back .ind { font-size:7.5px; }
+.m #strip { height:54px; padding:0 14px; } .m #strip .s { gap:6px; font-size:16px; } .m #strip .ln { width:20px; margin:0 8px; }
+.m #rev { width:404px; } .m #rev .sub { font-size:19px; } .m #rev .rows { font-size:18px; }
 .odo { display:inline-flex; } .od { display:inline-block; height:1.1em; overflow:hidden; vertical-align:top; } .od-s { display:block; } .od-s > span { display:block; height:1.1em; line-height:1.1em; } .od-c { display:inline-block; height:1.1em; line-height:1.1em; }
+/* phones: on-screen text 12-14px (S ~.83 on a 390 screen), the revenue figure ~23px; the printed postcard's fine print stays small */
+.m .pill { height:36px; font-size:16.5px; } .m .pill .pi { font-size:18px; }
+.m #kit .bar { font-size:14.5px; } .m #kit .k { font-size:14.5px; } .m #kit .logo { font-size:16.5px; }
+.m #front h3 { font-size:16.8px; } .m #front .off .op b { font-size:29px; } .m #back .msg h4 { font-size:16.8px; } .m #front .pl { font-size:15px; }
+.m #rev .v { font-size:28px; } .m #rev .sub { font-size:16.5px; } .m #rev .rows { font-size:16.5px; } .m #strip .s { font-size:16px; }
 </style></head>
 <body>
 <div id="stage">
@@ -130,7 +145,12 @@ body { font-family: InterV, -apple-system, sans-serif; color: var(--ink); -webki
 </div>
 <script>
 const Q = new URLSearchParams(location.search);
-const W = +(Q.get('w') || 1312), H = +(Q.get('h') || 1080), T = 24, S = +(Q.get('s') || 1.3), HV = +(Q.get('vh') || H);
+// (Dec 15) m=1: phone layout. A narrower, portrait map card (CW) scaled to the frame width; the height is the iframe's own (live),
+// and it posts the height it needs to the page ({animH}) so the frame grows to fit
+const M = Q.get('m') === '1', CW = 440;
+let W = +(Q.get('w') || 1312), H = M ? innerHeight : +(Q.get('h') || 1080), S = +(Q.get('s') || 1.3), HV = M ? H : +(Q.get('vh') || H);
+const T = 24;
+if (M) document.documentElement.classList.add('m');
 const $ = id => document.getElementById(id);
 const NOBG = Q.get('bg') === '0';
 if (NOBG) document.documentElement.style.background = document.body.style.background = 'transparent';
@@ -147,8 +167,8 @@ let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 21474836
 function drawBg() { if (NOBG) { g.clearRect(0, 0, W, H); return; } g.fillStyle = '#7fbcf0'; g.fillRect(0, 0, W, H); }
 
 // ---------- the neighbourhood: a street grid with houses along every block (design px, map-card space) ----------
-const MW = 1000, MH = 600;                     // map card inner size
-const VX = [120, 330, 540, 750], HY = [150, 300, 450], SW = 16;   // street centre lines
+const MW = M ? CW - 22 : 1000, MH = M ? 620 : 600;                     // map card inner size
+const VX = M ? [110, 300] : [120, 330, 540, 750], HY = M ? [150, 310, 470] : [150, 300, 450], SW = 16;   // street centre lines
 const streets = $('streets');
 VX.forEach(x => streets.insertAdjacentHTML('beforeend', `<div class="st" style="left:${x - SW / 2}px;top:0;width:${SW}px;height:${MH}px"></div>`));
 HY.forEach(y => streets.insertAdjacentHTML('beforeend', `<div class="st" style="left:0;top:${y - SW / 2}px;width:${MW}px;height:${SW}px"></div>`));
@@ -159,10 +179,10 @@ for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < ys.length - 1; j++) 
   const n = Math.max(1, Math.floor((x1 - x0 + 10) / 36));
   for (const yy of [y0 + 15, y1 - 15]) for (let k = 0; k < n; k++) { const x = x0 + 11 + k * ((x1 - x0 - 22) / Math.max(1, n - 1)); if (n === 1 && k) continue; houses.push({ x, y: yy }); }
 }
-const SEED = { x: 435, y: 300 + SW / 2 + 12 + 15 };          // the finished install: a house on the middle street
+const SEED = { x: M ? 205 : 435, y: (M ? 310 : 300) + SW / 2 + 12 + 15 };          // the finished install: a house on the middle street
 const hEl = $('houses');
 houses.forEach(h => { h.d = Math.hypot(h.x - SEED.x, h.y - SEED.y); h.el = document.createElement('div'); h.el.className = 'hs'; h.el.style.left = (h.x - 12) + 'px'; h.el.style.top = (h.y - 15) + 'px'; hEl.appendChild(h.el); });
-const R = 300;                                               // blast radius (map px)
+const R = M ? 250 : 300;                                               // blast radius (map px)
 const tgt = houses.filter(h => h.d < R && h.d > 14).sort((a, b) => a.d - b.d);
 tgt.forEach((h, i) => { h.k = i; h.r = rnd(); });
 // booked neighbours: 9 called the card (solid), 5 matched by address (ring)
@@ -186,14 +206,25 @@ const mapPt = (x, y) => [GX + 11 + x, GY + 11 + y];      // map px -> world px
 const place = (el, x, y, o = 1, sc = 1, extra = '') => { el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.opacity = o; el.style.transform = `translate(-50%,-50%) scale(${sc}) ${extra}`; el.style.display = o > .002 ? '' : 'none'; };
 const world = $('world');
 const glass = $('glass'); glass.style.left = GX + 'px'; glass.style.top = GY + 'px'; glass.style.width = GW + 'px'; glass.style.height = GH + 'px';
-const PC = [0, -40];                                       // postcard centre
+const PC = M ? [0, 110] : [0, -40];                                       // postcard centre
+// phones: the brand kit sits in the card's upper half (desktop: off the card's left edge); its parts fly down onto the postcard
+const KIT = [0, -178]; let KF = null;
+function mfit() {
+  const k = $('kit'), kw = k.offsetWidth, kh = k.offsetHeight, L = KIT[0] - kw / 2, T0 = KIT[1] - kh / 2;
+  const at = (el, dx, dy) => { let x = 0, y = 0; for (let e = el; e && e !== k; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return [L + x + dx, T0 + y + dy]; };
+  const ph = $('kPh');
+  KF = { logo: at(document.querySelector('#kLogo .lm'), 14, 14), sw: at(document.querySelector('#kSw span'), 15, 15), ph: at(ph, ph.offsetWidth / 2, ph.offsetHeight / 2) };
+  S = Math.min(1.2, (W - 24) / GW); parent.postMessage({ animH: Math.ceil(GH * S + 96) }, '*');
+}
+let lastT = 0;
+if (M) addEventListener('resize', () => { H = HV = innerHeight; stage.style.height = H + 'px'; document.body.style.height = H + 'px'; bgc.height = H; window.render(lastT); });
 
 // ---------- timeline (s): seed (0) · blast 1.0-3.0 · brand kit 3.0-5.4 · card builds 3.8-6.0 · flip 6.4-7.3 · mail out 7.6-10.6 · bookings 10.8-14.2 · revenue 14.6-19 · reset 19.2-21.6 ----------
 const BL = [1.0, 3.0], OUT = [19.2, 21.6];
 window.render = function (t) {
-  t = ((t % T) + T) % T;
+  t = ((t % T) + T) % T; lastT = t;
   drawBg();
-  const fit = Math.min(W * .92 / (GW * S), HV * .92 / ((GH + 60) * S), 1);
+  const fit = M ? 1 : Math.min(W * .92 / (GW * S), HV * .92 / ((GH + 60) * S), 1);
   world.style.transform = `translate(${W / 2}px, ${Math.min(H, HV) / 2}px) scale(${S * fit})`;
   const reset = io(seg(t, OUT[0], OUT[1]));                 // everything but the seed house winds back
   // seed house + chip (on at the start and again at the end, so the loop is seamless)
@@ -206,20 +237,22 @@ window.render = function (t) {
   ring.style.left = (SEED.x - rr) + 'px'; ring.style.top = (SEED.y - rr) + 'px'; ring.style.width = ring.style.height = 2 * rr + 'px';
   ring.style.opacity = rr > 2 ? (1 - .55 * io(seg(t, 3.2, 4))) : 0;
   const nOn = tgt.filter(h => h.d < R * wave).length;
-  place($('blast'), sx, sy - 40, io(seg(t, 2.7, 3.2)) * (1 - io(seg(t, 3.6, 4.0))), 1);
+  place($('blast'), sx, sy - 40, io(seg(t, 2.7, 3.2)) * (1 - (M ? io(seg(t, 3.3, 3.65)) : io(seg(t, 3.6, 4.0)))), 1);  // phones: out before the postcard lands over it
   $('homes').textContent = Math.round(214 * clamp(nOn / tgt.length));
   // brand kit flies in from the left, its logo / colour / photo fly onto the card as it builds
   const kitIn = spring(seg(t, 3.0, 3.6)), kitOut = io(seg(t, 5.2, 5.7));
-  place($('kit'), lerp(-760, -400, kitIn) - 120 * kitOut, -40, kitIn * (1 - kitOut));
+  if (M) place($('kit'), KIT[0] + lerp(-90, 0, kitIn) - 90 * kitOut, KIT[1], kitIn * (1 - kitOut));
+  else place($('kit'), lerp(-760, -400, kitIn) - 120 * kitOut, -40, kitIn * (1 - kitOut));
   const pcIn = spring(seg(t, 3.7, 4.3));
   const flyTo = (id, a, b, p, s0 = 1, s1 = 1) => { const q = spring(p); place($(id), lerp(a[0], b[0], q), lerp(a[1], b[1], q) - 50 * Math.sin(Math.PI * q), p > 0 && p < 1 ? 1 : 0, lerp(s0, s1, q)); };
-  flyTo('fLogo', [-490, -90], [PC[0] - 210 + 33, PC[1] - 135 + 33], seg(t, 4.0, 4.7));
-  flyTo('fSw', [-485, -38], [PC[0] - 210 + 40, PC[1] + 135 - 40], seg(t, 4.15, 4.85), 1, 1.6);
-  flyTo('fPh', [-430, 20], [PC[0] + 60, PC[1]], seg(t, 4.3, 5.0), 1, 3.4);
+  flyTo('fLogo', M ? KF.logo : [-490, -90], [PC[0] - 210 + 33, PC[1] - 135 + 33], seg(t, 4.0, 4.7));
+  flyTo('fSw', M ? KF.sw : [-485, -38], [PC[0] - 210 + 40, PC[1] + 135 - 40], seg(t, 4.15, 4.85), 1, 1.6);
+  flyTo('fPh', M ? KF.ph : [-430, 20], [PC[0] + 60, PC[1]], seg(t, 4.3, 5.0), 1, 3.4);
   // postcard: frame, then the parts land together (staggered starts), flips to the address side, then mails out
   const flip = io(seg(t, 6.4, 7.3)), shrink = io(seg(t, 7.5, 8.0));
   place($('pc'), PC[0], PC[1] + 16 * (1 - pcIn), pcIn * (1 - shrink), (.94 + .06 * pcIn) * (1 - .7 * shrink));
   $('pcin').style.transform = `rotateY(${180 * flip}deg)`;
+  if (M) { $('front').style.visibility = flip > .5 ? 'hidden' : ''; $('back').style.visibility = flip > .5 ? '' : 'hidden'; }  // the face turned away (backface-hidden) is also out of layout checks
   const land = (id, a, end) => { const p = spring(seg(t, a, end)); const el = $(id); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 10}px)`; };
   $('fPhoto').style.opacity = io(seg(t, 4.9, 5.2)); land('pLogo', 4.6, 5.3); land('pH', 4.75, 5.5); land('pOff', 4.9, 5.6); land('pBt', 5.05, 5.7);
   // mail out: a mini card per target arcs from the card to its house; the strip runs Printing -> In transit -> Delivered
@@ -258,7 +291,7 @@ window.render = function (t) {
   $('map').style.filter = rv > .01 ? `saturate(${1 - .4 * rv})` : 'none';
   $('map').style.opacity = 1 - .35 * rv;
 };
-document.fonts.ready.then(() => { window.render(+(Q.get('t') || 0)); window.__ready = true; });
+document.fonts.ready.then(() => { if (M) mfit(); window.render(+(Q.get('t') || 0)); window.__ready = true; });
 if (!navigator.webdriver && !Q.has('t')) document.fonts.ready.then(() => { const t0 = performance.now(); const tick = now => { window.render((now - t0) / 1000); requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
 </script>
 </body></html>

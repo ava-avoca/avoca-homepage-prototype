@@ -1372,3 +1372,45 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
   /* (Dec 15) Esteban: one plain rule between the hero buttons and the film (full width, no rail notches on phones) */
   .ob-bp .ob-film::before { display: block; -webkit-mask-image: none; mask-image: none; }
 }
+/* (Dec 15) Esteban: product pages on phones: even ~88px rhythm: more room between customer stories, less before the FAQ */
+@media (max-width: 760px) {
+  .ob-page .ob-stack > .ob-st + .ob-st { margin-top: 56px; }
+  .ob-page .ob-stories:has(+ .sg-faq) { padding-bottom: 0; }
+  .ob-page .ob-stories + .sg-faq { padding-top: 56px; }
+}
+/* (Dec 15) Esteban: phones: product hero sits closer to the nav (32px nav → H1, was 80px) */
+@media (max-width: 760px) { .ob-hero { padding-top: 32px !important; } }
+/* (Dec 15) Esteban: phones: the features list sits further from its title, and every feature is the same distance apart
+   (the active one no longer opens a wider gap around itself) */
+@media (max-width: 760px) {
+  .obp-one .obp-left { gap: 48px; }
+  .obp-one .obp-list { gap: 16px; }
+  .obp-one .obp-it.on + .obp-it, .obp-one .obp-it:has(+ .obp-it.on) { margin: 0; }
+}
+/* (Dec 15) Esteban: phones: the how-it-works drawings scale down to the screen (400 → ~356 wide), so their labels step up to land
+   ~12.5px on screen (12-14px is the product-animation range) */
+@media (max-width: 760px) {
+  .hw-art :is(.hw-l, .hw-rl, .hw-ct, .hw-jt, .hw-mt, .hx-chipt, .hx-chipt2, .hx-btl, .hx-btr, .hx-val, .hx-slt) { font-size: 14px; }
+  .hw-art .hw-cap { font-size: 13.5px; letter-spacing: .04em; }
+}
+@media (max-width: 760px) { .hw-art .hx-bsync { transform: translateX(-8px); } } /* the larger "Synced" clears the board header's right edge */
+/* (Dec 15) Esteban: phones: the customer logo bar no longer rides the bottom of the screen. iOS Safari resizes the viewport as its
+   URL bar collapses and the bottom-stuck bar chased it a frame late (judder + a 1px gap under it); it now sits in its slot, landed */
+@media (max-width: 760px) {
+  .ob-page > .ob-logos { position: relative; bottom: auto; --stk: 0; }
+  .ob-page > .ob-logos::before { border-top-color: transparent; }
+}
+/* (Dec 15) Esteban: phones: a rule between the features box and the Google booking block, centred in the gap */
+@media (max-width: 760px) {
+  .ob-plays:has(+ .pr-gb) { padding-bottom: 48px; border-bottom: 1px solid var(--rule); }
+  .ob-plays + .pr-gb { padding-top: 48px; }
+}
+/* (Dec 15) Esteban: phones: the Direct Mail film block grows; the video keeps its 420px, fades to black at its foot, and the quote
+   sits under it on the black (no longer laid over the video) */
+@media (max-width: 760px) {
+  .ob-film-vid { background: #000; padding-bottom: 32px; }
+  .ob-film-vid .ob-film-frame { position: relative; }
+  .ob-film-vid .ob-film-frame::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 180px; pointer-events: none;
+    background: linear-gradient(to bottom, rgb(0 0 0 / 0), #000); }
+  .ob-film .ob-film-quote { position: relative; inset: auto; width: auto; margin: -56px calc(var(--pad) + 6px) 0 var(--pad); }
+}

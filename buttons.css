@@ -116,3 +116,12 @@
 .btn[data-variant="block"][data-arrow-only] .btn-blk { background: var(--btn-bg); color: var(--btn-fg); }
 .btn[data-variant="block"][data-arrow-only] .btn-blk::before { display: none; }
 .ob-body .sg-ctas .btn[data-variant="block"][data-arrow-only]:is(:hover, :focus-visible) :is(.btn-blk, .btn-blk span) { color: var(--btn-fg); }
+/* (Dec 15) Esteban: phone widths (<= 760px) have no button hover states at all, mouse or touch: no BLOCK square/arrow
+   sliding out, no label shift, no shift-variant brightness, no plain fill swap */
+@media (max-width: 760px) {
+  .btn[data-variant="block"] .btn-blk { width: 0 !important; }
+  .btn[data-variant="block"] .btn-label { transform: none !important; }
+  .btn[data-variant="block"]:not([data-blk]):has(+ .btn) { margin-right: 0 !important; }
+  .btn[data-variant="shift"] { filter: none !important; }
+  .btn[data-plain]:is(:hover, :focus-visible, .tap-on) { background: var(--btn-bg); color: var(--btn-fg); }
+}

@@ -117,7 +117,10 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
     // data-ext: the animation runs this much taller than the frame (clipped by it), so content meant to touch the
     // bottom edge still does while the parallax holds it high on load
     const ext = +(f.dataset.ext || 0), hh = Math.round(h * (1 + ext)); f.style.height = hh + "px";
-    const q = `${f.dataset.src}?bg=0&w=${w}&h=${hh}&s=${s}&vh=${h}`; // vh: the visible frame height (h runs taller by data-ext) // source card widths (the ?cw= full-width option was too wide)
+    let q = `${f.dataset.src}?bg=0&w=${w}&h=${hh}&s=${s}&vh=${h}`; // vh: the visible frame height (h runs taller by data-ext) // source card widths (the ?cw= full-width option was too wide)
+    // (Dec 15) phones: the animation's own phone layout (m=1): a narrower card it scales to the screen width itself, so the type
+    // is legible; it reads its height live and posts the height it needs ({animH}), which sizes the frame (no reload on height)
+    if (PHONE.matches) { f.style.height = "100%"; q = `${f.dataset.src}?bg=0&m=1&w=${w}`; }
     if (q !== last) { last = q; f.src = q; }
   };
   // phones: the dashboards and site scenes run wider than the 840-px card (up to 1,200). The frame is same-origin, so
@@ -139,6 +142,8 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
     cw.render.__fit = true;
   };
   f.addEventListener("load", fitPhone);
+  addEventListener("message", (e) => { const d = e.data || {};
+    if (e.source === f.contentWindow && d.animH && PHONE.matches) { box.style.aspectRatio = "auto"; box.style.height = Math.round(d.animH) + "px"; } });
   // (Dec 15) phones: the film sits below the hero, so its 24 s loop starts only once the frame is 35% on screen
   let seen = !PHONE.matches || !("IntersectionObserver" in window);
   if (!seen) { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); seen = true; set(); } }, { threshold: .35 }); io.observe(box); }
@@ -152,8 +157,9 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
 (() => {
   const f = document.querySelector(".ob-film-anim");
   if (!f || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const box = f.parentElement;
+  const box = f.parentElement, PH = matchMedia("(max-width: 760px)");
   const target = () => {
+    if (PH.matches) return 0; // (Dec 15) phones: no parallax; the card is top-aligned in a frame sized to it, a lift would crop its top
     const r = box.getBoundingClientRect(), vh = innerHeight;
     const d = r.top + r.height / 2 - vh / 2;              // frame centre below screen centre
     const p = Math.min(1, Math.max(0, 1 - d / (vh * .35))); // 0 at page load, 1 once the frame is centred

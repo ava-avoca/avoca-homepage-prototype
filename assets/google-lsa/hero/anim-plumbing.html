@@ -238,6 +238,37 @@ body { font-weight:500; }
 .av img { width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.88) contrast(1.04); }
 .dot i, .sc .sa i { display:none; }
 .sc .sa::after { transform: rotate(var(--rot, 0deg)); border-radius: var(--br, 50%); }
+/* phones (m=1): a 440-px card; rows that ran side by side wrap or stack, small labels a step up */
+.m .corow { flex-wrap:wrap; row-gap:14px; } .m .guar { margin-left:0; }
+.m #ftext { font-size:17px; } .m #fsend { width:92px; font-size:17px; }
+.m #L1 { padding:24px 22px 26px; }
+.m .lhead { flex-direction:column; gap:12px; } .m .chip { font-size:17px; }
+.m .sp { gap:6px; } .m .cn { margin:0 5px; } .m .sl { font-size:16px; }
+.m .prow { height:auto; min-height:58px; padding:12px 18px; } .m .prow .k { width:104px; } .m .prow .v { white-space:normal; line-height:24px; }
+.m #L2 { padding:24px 22px; }
+.m #L2 .tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .m #L2 .tile:nth-child(4) { grid-column:1 / -1; } .m #L2 .tile:nth-child(2) { display:none; } /* two tiles on top, one below (Answered is hidden) */
+.m #L2 .tile { padding:14px 14px 12px; display:flex; flex-direction:column; justify-content:space-between; } .m #L2 .tl { font-size:17px; white-space:nowrap; } .m #L2 .tv { font-size:40px; white-space:nowrap; }
+.m #L2 .rgrid { flex-direction:column; gap:24px; margin-top:24px; } .m #L2 .feed { width:auto; padding:16px 18px 4px; }
+.m #L2 .chd { font-size:18px; } .m #L2 .chd .lg { font-size:17px; gap:16px; }
+/* the weeks run left to right: week | leads bar + value / booked bar + value */
+.m #L2 .bars { height:auto; display:flex; flex-direction:column; align-items:stretch; gap:12px; padding:0; border-bottom:0; margin-top:16px; }
+.m #L2 .grp { width:auto; height:auto; display:grid; grid-template-columns:76px 1fr; column-gap:10px; row-gap:4px; align-items:center; }
+.m #L2 .grp u { grid-row:span 2; text-decoration:none; font-size:15px; color:var(--mute); white-space:nowrap; }
+.m #L2 .bar { width:auto; height:auto; flex-direction:row; align-items:center; justify-content:flex-start; gap:8px; }
+.m #L2 .bar i { width:0; height:15px; border-radius:3px 7px 7px 3px; flex:none; } .m #L2 .bar b { margin:0; font-size:15px; line-height:18px; } .m #L2 .days { display:none; }
+.m .b { font-size:14.5px; line-height:21px; padding:10px 14px; } .m .msg .mark { width:26px; height:26px; } .m .msg .mark img { width:14px; height:14px; }
+.m #L2 .fr { padding:12px 0; }
+/* phones, type pass: everything lands 12-14 px on screen (S ~ .83: 14.5-16.8 px here); stat numerals ~24 px */
+.m .coname { font-size:16.5px; line-height:21px; } .m .logo { width:52px; height:52px; } .m .rate { font-size:15px; } .m .guar { font-size:15px; }
+.m #L0 { padding:24px 20px; } .m #fld { padding:0 6px 0 14px; } .m #steps { justify-content:space-between; gap:6px; } .m .cn { display:none; } .m .sp { gap:5px; } .m .sc { width:20px; height:20px; } .m .sc .sa::after { left:4px; top:4px; }
+.m .meta { font-size:16px; } .m .cbtn { font-size:16px; height:50px; } .m #fld { height:56px; } .m #ftext { font-size:14.8px; } .m #fsend { font-size:15px; height:42px; width:66px; }
+.m .lt { font-size:16.5px; line-height:22px; } .m .chip { font-size:15.5px; height:34px; } .m .sl { font-size:14.5px; }
+.m .ptitle { font-size:16.5px; } .m .prow { font-size:16px; min-height:50px; } .m .prow .k { font-size:15.5px; } .m .step { font-size:15.5px; } .m .bk1 { font-size:16px; }
+.m .cname { font-size:16.5px; } .m .timer { font-size:16px; } .m .b { font-size:15px; line-height:21px; }
+.m #L2 .tl { font-size:16px; } .m #L2 .tv { font-size:28px; } .m #L2 .chd { font-size:16.5px; } .m #L2 .chd .lg { font-size:15.5px; }
+.m #L2 .fhd { font-size:16.5px; } .m #L2 .fn { font-size:16px; line-height:21px; } .m #L2 .fs { font-size:15.5px; }
+.m #ftext { min-width:0; overflow:hidden; } /* phones: one line, slides left as it types (typer.js line) */
+.m #fld { padding-right:7px; } .m #fsend { width:78px; } /* phones: even 7px inset round the button; room for the check + Sent */
 </style>
 <body>
 <div id="stage">
@@ -329,13 +360,20 @@ body { font-weight:500; }
 <script src="../../shared/typer.js"></script>
 <script>
 const Q = new URLSearchParams(location.search);
-const W = +(Q.get('w') || 1312), H = +(Q.get('h') || 1080), T = 24, S = +(Q.get('s') || 1.3);
+// (Dec 15) m=1: phone layout. A narrower card (CW) the animation scales to the frame width itself, larger type; the height is
+// the iframe's own (live), and it posts the height it needs to the page ({animH}) so the frame grows to fit
+const MW = Math.round(Math.min(440, ((+Q.get('w') || 390) - 24) / .832)); // phones: card width that keeps the scale at ~.83 (type 12-14 px on screen) on any phone width
+const M = Q.get('m') === '1', CW = M ? MW : 840, AW = M ? CW : 760; // AW: the ad card's width
+let W = +(Q.get('w') || 1312), H = M ? innerHeight : +(Q.get('h') || 1080), S = +(Q.get('s') || 1.3);
+const T = 24;
+if (M) document.documentElement.classList.add('m');
 const $ = id => document.getElementById(id);
 const NOBG = Q.get('bg') === '0'; // on the site: transparent, the page's own sky shows through
 if (NOBG) { document.documentElement.style.background = document.body.style.background = 'transparent'; }
 const stage = $('stage'); stage.style.width = W + 'px'; stage.style.height = H + 'px';
 document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
 const bgc = $('bgc'); bgc.width = W; bgc.height = H; const g = bgc.getContext('2d');
+if (M) addEventListener('resize', () => { H = innerHeight; stage.style.height = H + 'px'; document.body.style.height = H + 'px'; bgc.height = H; if (window.__ready) window.render(window.__t || 0); });
 
 // ---------- easing ----------
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -393,6 +431,8 @@ const wb = []; /* waveform removed */
 const LEADS = [13, 16, 15, 14], JOBS = [7, 10, 9, 8], BMAX = 16, BPX = 128;
 const bars = $('bars'); const bb = LEADS.map((v, i) => { const d = document.createElement('div'); d.className = 'grp';
   d.innerHTML = `<div class="bar l"><b>${v}</b><i></i></div><div class="bar j"><b>${JOBS[i]}</b><i></i></div>`; bars.appendChild(d); return d; });
+const DAYS = ['Nov 1–7', 'Nov 8–14', 'Nov 15–21', 'Nov 22–30'];
+if (M) bb.forEach((d, i) => { const u = document.createElement('u'); u.textContent = DAYS[i]; d.prepend(u); d.querySelectorAll('.bar').forEach(br => br.appendChild(br.querySelector('b'))); }); // phones: rows, week | bars | values
 // progress row
 const STEPS = ['Lead', 'Respond', 'Book', 'Track'];
 const stepsEl = $('steps'); const SE = [], CN = [];
@@ -408,23 +448,25 @@ const rows1 = [...document.querySelectorAll('#B1 .r')], rowsJ = [...document.que
 // ---------- container size keys ----------
 let H0 = 0, H1 = 0, ZS = [];
 const yb = (el, root) => { let y = el.offsetHeight, e = el; while (e && e !== root) { y += e.offsetTop; e = e.offsetParent; } return y; };
-const DW = 1200; // ROI is a dashboard moment: the card widens to show more of it
-const LS = { L0: [738, null], L1: [818, null], L2: [DW - 22, null] };
+const DW = M ? CW : 1200; // ROI is a dashboard moment: the card widens to show more of it (phones: the call card's width)
+const LS = { L0: [AW - 22, null], L1: [CW - 22, null], L2: [DW - 22, null] };
 function buildSZ() {
-  const L0 = $('L0'); L0.style.display = 'block'; L0.style.width = '738px'; L0.style.height = 'auto'; L0.style.opacity = 0;
+  const L0 = $('L0'); L0.style.display = 'block'; L0.style.width = (AW - 22) + 'px'; L0.style.height = 'auto'; L0.style.opacity = 0;
   H0 = yb($('cta'), L0) + 26 + 22; H1 = yb($('fld'), L0) + 26 + 22;
-  const L1 = $('L1'); L1.style.display = 'block'; L1.style.width = '818px'; L1.style.height = 'auto'; L1.style.opacity = 0;
+  const L1 = $('L1'); L1.style.display = 'block'; L1.style.width = (CW - 22) + 'px'; L1.style.height = 'auto'; L1.style.opacity = 0;
   const pad = 30 + 22;
   const hLead = yb($('B1'), L1) + pad, hb = yb($('caller'), L1) + pad, h1 = yb($('m1'), L1) + pad, h2 = yb($('m2'), L1) + pad, h3 = yb($('m3'), L1) + pad, h4 = yb($('m4'), L1) + pad, hJ = yb($('B3'), L1) + pad;
   const L2 = $('L2'); L2.style.display = 'block'; L2.style.width = (DW - 22) + 'px'; L2.style.height = 'auto'; L2.style.opacity = 0;
-  const r2 = yb($("rgrid"), L2) + 44; LS.L2[1] = r2; const hR = r2 + 22;
+  const r2 = yb($("rgrid"), L2) + (M ? 24 : 44); LS.L2[1] = r2; const hR = r2 + 22;
   window.__h = [H0, H1, hLead, hb, h1, h2, h3, h4, hJ, hR];
   // [t0, t1, w, h]: spring from the previous size to (w, h) over t0..t1, then hold
-  ZS = [[1.2, 1.8, 760, H1], [3.5, 4.3, 840, hLead], [6.0, 6.75, 840, h1],   // lead -> call in one move (no dip to the caller row alone)
-    [9.3, 9.95, 840, h2], [10.65, 11.3, 840, h3], [12.3, 12.9, 840, h4],
-    [13.35, 14.1, 840, hJ], [16.9, 17.6, DW, hR], [22.4, 23.2, 760, H0]];
+  ZS = [[1.2, 1.8, AW, H1], [3.5, 4.3, CW, hLead], [6.0, 6.75, CW, h1],   // lead -> call in one move (no dip to the caller row alone)
+    [9.3, 9.95, CW, h2], [10.65, 11.3, CW, h3], [12.3, 12.9, CW, h4],
+    [13.35, 14.1, CW, hJ], [16.9, 17.6, DW, hR], [22.4, 23.2, AW, H0]];
+  if (M) { const mw = Math.max(AW, ...ZS.map(e => e[2])), mh = Math.max(H0, ...ZS.map(e => e[3]));
+    S = Math.min(1.2, (W - 24) / mw); parent.postMessage({ animH: Math.ceil(mh * S + 88) }, '*'); }
 }
-function size(t) { let cw = 760, ch = H0; for (const [a, b, w, h] of ZS) { if (t < a) break; if (t < b) { const p = spring(seg(t, a, b)); return [lerp(cw, w, p), lerp(ch, h, p)]; } cw = w; ch = h; } return [cw, ch]; }
+function size(t) { let cw = AW, ch = H0; for (const [a, b, w, h] of ZS) { if (t < a) break; if (t < b) { const p = spring(seg(t, a, b)); return [lerp(cw, w, p), lerp(ch, h, p)]; } cw = w; ch = h; } return [cw, ch]; }
 // visibility: [inStart, inEnd, outStart, outEnd] (one or two windows)
 const VIS = { L0: [[-1, -1, 3.5, 3.75], [22.6, 23.05, 99, 99]], L1: [[3.6, 3.95, 16.9, 17.15]], L2: [[17.05, 17.4, 22.4, 22.65]] };
 function vis(t, k) { let best = { o: 0, y: 0, b: 0 }; for (const [a, b, c, d] of VIS[k]) { if (t < a || t > d) continue; const pi = a < 0 ? 1 : o3(seg(t, a, b)), po = io(seg(t, c, d)); const o = pi * (1 - po); if (o > best.o) best = { o, y: (1 - pi) * 12 - po * 8, b: (1 - pi) * 7 + po * 5 }; } return best; }
@@ -461,12 +503,12 @@ let TYP = null;
 function morph(el, t, vars) { const ph = (t % 1), br = 50 * (0.5 + 0.5 * Math.cos(ph * 2 * Math.PI)); // circle <-> square, no rotation
   if (vars) { el.style.setProperty('--rot', '0deg'); el.style.setProperty('--br', br + '%'); } else { el.style.transform = 'none'; el.style.borderRadius = br + '%'; } }
 window.render = function (t) {
-  t = ((t % T) + T) % T;
+  t = ((t % T) + T) % T; window.__t = t;
   drawBg(t);
   const gi = Math.floor(t * 12) % 4; const gr = $('grain'); gr.style.backgroundImage = `url(${grains[gi]})`;
   // container
   const [gw, gh] = size(t); const G = $('glass');
-  G.style.width = gw + 'px'; G.style.height = gh + 'px'; G.style.left = (W - gw) / 2 + 'px'; G.style.top = (H - gh) / 2 + 'px'; G.style.transform = `scale(${S})`;
+  G.style.width = gw + 'px'; G.style.height = gh + 'px'; G.style.left = (W - gw) / 2 + 'px'; G.style.top = (M ? 48 - gh * (1 - S) / 2 : (H - gh) / 2) + 'px'; /* phones: top-aligned, the card grows down (the frame fits its tallest state) */ G.style.transform = `scale(${S})`;
   const cw = gw - 22, ch = gh - 22;
   for (const k of ['L0', 'L1', 'L2']) {
     const el = $(k), v = vis(t, k); const [lw, lh0] = LS[k]; const lh = lh0 == null ? ch : lh0;
@@ -483,10 +525,10 @@ window.render = function (t) {
   $('btnCall').style.opacity = 1 - .45 * sel;
   appear($('fld'), t0, 1.3, .4, 10);
   const sent = io(seg(t0, 2.55, 2.95));
-  $('fs1').style.opacity = 1 - sent; $('fs2').style.opacity = sent; $('fsend').style.background = mix('#0072ce', '#0072ce', sent);
+  $('fs1').style.opacity = M ? 1 - clamp(sent * 2) : 1 - sent; $('fs2').style.opacity = M ? clamp(sent * 2 - 1) : sent; // phones: Send out, then Sent in (no crossed labels) $('fsend').style.background = mix('#0072ce', '#0072ce', sent);
   press($('fsend'), t0, 2.5);
   // typing: shared Typer (GSAP SplitText), smooth per-character fade + gliding caret
-  TYP = TYP || Typer($('ftext'), 'My kitchen drain backed up. Today?', { start: 1.5, end: 2.4 });
+  TYP = TYP || Typer($('ftext'), 'My kitchen drain backed up. Today?', { start: 1.5, end: 2.4, line: M });
   TYP.at(on0 ? t0 : -99, { caret: on0 && t0 > 1.4 && t0 < 2.55, clock: t });
 
   // --- L1: lead header, progress, body
@@ -528,8 +570,8 @@ window.render = function (t) {
   REELS.forEach((cols, k) => { const p = reelEase(seg(t, 17.35 + k * .1, RE)); cols.forEach(([el, a, b]) => { el.style.transform = `translateY(${-(a + (b - a) * p) * 1.2}em)`; }); });
   fall(feedRows, t, 17.5, .12, RE, 8);
   bb.forEach((d, i) => { const p = o5(seg(t, 17.6 + i * .12, RE)); const L = d.querySelector('.l i'), J = d.querySelector('.j i');
-    L.style.height = (LEADS[i] / BMAX * BPX * p) + 'px'; J.style.height = (JOBS[i] / BMAX * BPX * o5(seg(t, 17.66 + i * .12, RE))) + 'px';
-    d.querySelectorAll('b').forEach((b, k) => { const lp = o3(seg(t, 18.1 + (i * 2 + k) * .06, RE)); b.style.opacity = lp; b.style.transform = `translateY(${(1 - lp) * 5}px)`; }); });
+    const D = M ? 'width' : 'height', BL = M ? CW - 200 : BPX; L.style[D] = (LEADS[i] / BMAX * BL * p) + 'px'; J.style[D] = (JOBS[i] / BMAX * BL * o5(seg(t, 17.66 + i * .12, RE))) + 'px';
+    d.querySelectorAll('b').forEach((b, k) => { const lp = o3(seg(t, 18.1 + (i * 2 + k) * .06, RE)); b.style.opacity = lp; b.style.transform = M ? `translateX(${(1 - lp) * -5}px)` : `translateY(${(1 - lp) * 5}px)`; }); });
   $('lg').style.opacity = o3(seg(t, 17.6, RE));
 
   // --- cursor (homeowner, first beat only)

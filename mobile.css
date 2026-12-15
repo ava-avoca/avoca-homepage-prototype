@@ -712,4 +712,7 @@
   body .cr-team > .cr-team-quote { position: relative !important; inset: auto !important; z-index: 2; margin: calc(100vw - 56px) 16px 0 !important; width: auto !important; max-width: none !important; }
   body .cr-team > .cr-vid-btn { position: absolute !important; top: calc(100vw - 56px - 60px) !important; bottom: auto !important; z-index: 3; }
   body .cr-team > .sg-st-title { z-index: 3; }
+/* (Dec 15) Esteban: phones: no eyebrow labels above headings (saves room); the nav menu's column labels (.np-eyebrow) stay */
+@media (max-width: 760px) {
+  .sg-eyebrow, .st-eyebrow, .pk-eyebrow, .cl-eyebrow, .rf-eyebrow, .ob-roi-eyebrow { display: none !important; }
 }
