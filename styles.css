@@ -2776,3 +2776,6 @@ html.js .rs-row:not(.go) > span, html.js .rs-row:not(.go) b { opacity: 1; transf
 
 /* (Dec 15) the hero video now fades in only once it is HD (era.js), over a sharp poster: a plain crossfade, no blur-in */
 body[data-era="new"] .era-media video { filter: none !important; transform: none !important; transition: opacity .8s ease !important; }
+
+/* (Dec 15) Esteban: the nav Book a Demo arrow was too large for its 36px square: 14px, same as the hero button */
+.nav .nav-demo.btn .btn-blk :is(.btn-blk-ar, .lt-ico) { width: 14px; height: 14px; margin: -7px 0 0 -7px; }

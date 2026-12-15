@@ -257,3 +257,11 @@ html.tt-in .vox-acts { animation-delay: .58s; } html.tt-in .vox-pager { animatio
 }
 /* (Dec 15) phones: the form card starts below the small orb, so the orb stays visible on top */
 @media (max-width: 760px) { .vox-form { padding-top: 112px; align-items: start; } }
+
+/* (Dec 15) Esteban: "Placing call" while the call is requested: the label carries a moving light band (loading shimmer) */
+.vox-card .btn.is-placing { pointer-events: none; }
+.vox-card .btn.is-placing .btn-label, .vox-card .btn.is-placing:not(:has(.btn-label)) {
+  background: linear-gradient(90deg, var(--cream) 0%, var(--cream) 35%, color-mix(in srgb, var(--cream) 35%, transparent) 50%, var(--cream) 65%, var(--cream) 100%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: voxPlacing 1.3s linear infinite; }
+@keyframes voxPlacing { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) { .vox-card .btn.is-placing .btn-label { animation: none; color: var(--cream); background: none; } }

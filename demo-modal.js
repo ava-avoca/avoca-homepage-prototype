@@ -19,7 +19,9 @@
     if (email && inp) { inp.value = email; inp.dispatchEvent(new Event("input")); }
     go(0);
     // (Dec 15) Esteban: phones don't auto-focus (the keyboard opened over the field); showModal's own focus is dropped too
-    if (matchMedia("(max-width: 760px)").matches) document.activeElement?.blur(); else inp?.focus({ preventScroll: true });
+    // (Dec 15, later) Esteban: the industry pages' one-step form does focus its email field on phones too
+    const one = inp && inp.closest(".cta-steps[data-one]");
+    if (matchMedia("(max-width: 760px)").matches && !one) document.activeElement?.blur(); else inp?.focus({ preventScroll: true });
   };
   const shut = () => dm.close();
   // (Dec 15) Esteban: phones have no X; a grab bar on top of the sheet, and dragging the sheet down closes it
