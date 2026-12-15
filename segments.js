@@ -253,7 +253,7 @@
 (() => {
   const s = document.querySelector(".sg-pj"), pin = s && s.querySelector(".sg-pj-pin");
   if (!s) return;
-  const mq = matchMedia("(max-width: 1023px), (prefers-reduced-motion: reduce)");
+  const mq = matchMedia("(max-width: 1023px), (prefers-reduced-motion: reduce)"), still = matchMedia("(prefers-reduced-motion: reduce)");
   // the drawings are CSS animations held at their mid frame; the trigger plays each forward to its resolved frame, or backward to the mid frame
   const setSol = (on) => {
     if (s.classList.contains("is-sol") === on) return;
@@ -280,8 +280,16 @@
   let zone = "";
   const update = () => {
     // (Dec 15) phones show only the solution side, so its animation plays in the solution state
-    if (mq.matches) { s.classList.add("pj-flat"); if (zone !== "sol") { zone = "sol"; setSol(true); }
-      if (!s._io) { s._io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-play"); s._io.unobserve(e.target); } }), { threshold: .35 });
+    // (Dec 15, later) each card waits at its problem pose and plays its own drawing to the solution when it scrolls into view
+    // (35% visible), instead of all of them playing at page load while still off screen
+    if (mq.matches) { s.classList.add("pj-flat"); if (zone !== "sol") { zone = "sol"; s.classList.add("is-sol"); }
+      if (!s._io && !still.matches) {
+        const go = (c) => { const flip = c.matches("[data-flip]") ? -1 : 1;
+          c.getAnimations({ subtree: true }).forEach((a) => { if (a.animationName) { a.playbackRate = flip; a.play(); } }); };
+        // flipped cards read backwards (their problem is the end frame): seat them there first, as desktop does, so they play back to mid
+        const seatFlip = () => s.querySelectorAll(".sg-pb[data-flip]:not(.pj-went)").forEach((c) => c.getAnimations({ subtree: true }).forEach((a) => { if (a.animationName) { a.pause(); a.currentTime = a.effect.getComputedTiming().endTime; } }));
+        seatFlip(); addEventListener("load", seatFlip);
+        s._io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("pj-went"); go(e.target); s._io.unobserve(e.target); } }), { threshold: .35 });
         s.querySelectorAll(".sg-pb").forEach((c) => s._io.observe(c)); }
       return; }
     s.classList.remove("pj-flat");

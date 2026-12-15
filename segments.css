@@ -1669,3 +1669,8 @@ dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 40px 36px; }
 @media (max-width: 760px) {
   .sg-trust-in { background: #e9e6e1; border: 0 !important; padding: 40px 32px !important; }
 }
+/* (Dec 15) Esteban: phones: the PE drawings rest at the problem pose (the desktop mid frame; segments.js seats flipped cards at
+   their end frame, as desktop does) until segments.js plays each one as it scrolls into view. Reduced motion keeps the resolved frame. */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .sg-pj.pj-flat .sg-pb :is(.pa-draw, .pa-xg, .pa-ring, .pa-dim, .pa-node, .pa-sq, .pa-wf, .pa-mark, .pa-copy, .pa-adopt, .pa-bar, .pa-stage) { animation-delay: calc(var(--d, 0s) - 1.8s); animation-play-state: paused; }
+}

@@ -2,7 +2,7 @@
  * TrackingScripts.tsx, lib/consent/osano.ts, lib/consent/googleConsentMode.ts, lib/tracking/metaClickId.ts). Same Osano CMP,
  * same Consent Mode defaults, same IDs, same consent categories gating the same scripts:
  *   always:      Osano stub + osano.js, Google Consent Mode defaults (all denied but security), GTM container
- *   ESSENTIAL:   Chili Piper concierge (Osano classifies it Essential), deployed on the 2026-territories router
+ *   ESSENTIAL:   Chili Piper concierge (Osano classifies it Essential), deployed on the phased-demo master inbound router (Dec 15, RevOps)
  *   ANALYTICS:   GA4, HubSpot, Contentsquare, ZoomInfo
  *   MARKETING:   Google Ads config + PageView conversion, Meta Pixel, LinkedIn Insight, Apollo, Unify, Claydar, UTM first-touch
  * The head part (stub, defaults, GTM) is inlined first in <head> by liveurls.py; this file is the ConsentProvider part.
@@ -146,7 +146,7 @@
         })();`);
   }
 
-  // ---- ConsentProvider.tsx: Chili Piper is Essential in Osano, deployed on the 2026-territories router
+  // ---- ConsentProvider.tsx: Chili Piper is Essential in Osano, deployed on the phased-demo master inbound router (Dec 15, RevOps)
   const PATHS_WITHOUT_CHILIPIPER = new Set(["/refer-a-friend", "/try-avoca-hubspot"]);
   const CHILIPIPER_FORM_IDS = ["8df94ffc-8d98-47bb-aa0e-43451114a0b9"];  // + PARTNER_FORM_OVERRIDES on live (HubSpot embeds; this site has none)
   const CHILIPIPER_FALLBACK_FORM_IDS = ["fallback-form"];
@@ -154,8 +154,8 @@
     if (PATHS_WITHOUT_CHILIPIPER.has(location.pathname)) return;
     const CP = window.ChiliPiper;
     if (CP && typeof CP.deploy === "function") {
-      CP.deploy("avoca", "2026-territories", { formType: "Hubspot", formIds: CHILIPIPER_FORM_IDS });
-      CP.deploy("avoca", "2026-territories", { formType: "HTML", formIds: CHILIPIPER_FALLBACK_FORM_IDS });
+      CP.deploy("avoca", "phased-demo---2026-territories---master-inbound-router", { formType: "Hubspot", formIds: CHILIPIPER_FORM_IDS });
+      CP.deploy("avoca", "phased-demo---2026-territories---master-inbound-router", { formType: "HTML", formIds: CHILIPIPER_FALLBACK_FORM_IDS });
       return;
     }
     setTimeout(deployChiliPiper, 50);
