@@ -83,6 +83,7 @@ Object.assign(M_ICONS, {"Press Kit": "<svg viewBox=\"0 0 256 256\" fill=\"curren
  * Hidden near the top of the page, while the menu is open, and once the closing CTA / footer is on screen. */
 (() => {
   if (/^\/(demo|try-avoca|thank|success|unqualified|raffle|field-raffle|password|error)/.test(location.pathname)) return;
+  if (!document.body.hasAttribute("data-sticky-cta")) return; // (Dec 15) off everywhere; a page opts in with <body data-sticky-cta>
   const mq = matchMedia("(max-width: 760px)");
   const bar = document.createElement("div"), a = document.createElement("a");
   bar.className = "m-sticky"; a.className = "m-sticky-cta"; a.href = "/demo"; a.textContent = "Book a Demo";

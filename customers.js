@@ -18,14 +18,14 @@
   const I_PIN = PH("M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z");
   const I_PROD = PH("M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a48,48,0,0,1-96,0,8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0Z");
   const COMPANY = {
-    "Brody Pennell": ["200+ employees", "HVAC", "Los Angeles, CA"],
+    "Brody Pennell": ["Multi-brand", "HVAC", "Los Angeles, CA"],
     "Sila Services": ["40+ brands", "HVAC, Plumbing & Electrical", "Northeast, Mid-Atlantic & Midwest"],
-    "GBI Pools": ["15 trucks", "Pools", "Ottawa, ON"],
-    "Genz-Ryan": ["Single location", "HVAC, Plumbing & Electrical", "Burnsville, MN"],
+    "GBI Pools": ["", "Pools", "Ottawa, ON"],
+    "Genz-Ryan": ["", "HVAC, Plumbing & Electrical", "Burnsville, MN"],
     "Shipley Energy": ["Multi-division", "Energy & Fuel", "York, PA"],
-    "Lodi Garage Door": ["3 markets", "Garage Door", "Phoenix, AZ"],
+    "Lodi Garage Door": ["Multi-market", "Garage Door", "Phoenix, AZ"],
     "Viking Pest Control": ["Multi-state", "Pest Control", "NJ, PA, DE & MD"],
-    "Milestone": ["Founded 2004", "HVAC, Plumbing & Electrical", "Dallas–Fort Worth, TX"],
+    "Milestone": ["Multi-brand", "HVAC, Plumbing & Electrical", "Dallas–Fort Worth, TX"],
     "HL Bowman": ["Full-service", "HVAC & Plumbing", "Pennsylvania"],
     "Granite Comfort": ["9 brands", "HVAC & Plumbing", "TX, PA, IL, GA, NC & NY"],
   };
@@ -58,7 +58,7 @@
   const card = (c) => `<a class="ch-card" href="${url(c)}">
       <span class="ch-card-img"><img loading="lazy" src="${img(c.thumb, 720)}" alt=""></span>
       <span class="ch-card-tags">${c.products.slice(0, 3).map((p) => `<i>${esc(pname(p))}</i>`).join("")}${c.industry ? `<i>${esc(c.industry)}</i>` : ""}</span>
-      <span class="ch-card-meta">${(() => { const f = COMPANY[c.name]; return f ? [[I_TRADE, f[1]], [I_BLD, f[0]], [I_PIN, f[2]]].map(([i, t]) => `<i>${i}${esc(t)}</i>`).join("") : c.industry ? `<i>${I_TRADE}${esc(c.industry)}</i>` : ""; })()}</span>
+      <span class="ch-card-meta">${(() => { const f = COMPANY[c.name]; return f ? [[I_TRADE, f[1]], [I_BLD, f[0]], [I_PIN, f[2]]].filter(([, t]) => t).map(([i, t]) => `<i>${i}${esc(t)}</i>`).join("") : c.industry ? `<i>${I_TRADE}${esc(c.industry)}</i>` : ""; })()}</span>
       <b class="ch-card-name">${cardName(c)}</b>
       <span class="ch-card-sum">${esc(preview(c.roiSummary || c.excerpt || ""))}</span>
     </a>`;
@@ -67,6 +67,9 @@
   // shared by the customers grid and the story page's More Stories (Dec 11)
   const IND_ICON = {"HVAC":"<path d=\"M233,135a60,60,0,0,0-89.62-35.45l16.39-65.44a8,8,0,0,0-3.45-8.68A60,60,0,1,0,95.69,128.91L30.82,147.44a8,8,0,0,0-5.8,7.32,60,60,0,0,0,44.42,60.66,60.52,60.52,0,0,0,15.62,2.07,60.07,60.07,0,0,0,59.88-62l48.48,46.92a8,8,0,0,0,9.25,1.35A60,60,0,0,0,233,135Zm-121-7a16,16,0,1,1,16,16A16,16,0,0,1,112,128ZM80,76a44,44,0,0,1,62.75-39.82L127.77,96A32,32,0,0,0,99.85,112.8,43.85,43.85,0,0,1,80,76Zm27,119.57a44,44,0,0,1-65.86-34.43l59.31-16.94A32,32,0,0,0,128,160l.91,0A43.82,43.82,0,0,1,107,195.57Zm106.17-23a43.92,43.92,0,0,1-13,14.14l-44.32-42.89a31.91,31.91,0,0,0-.59-32.57,44,44,0,0,1,57.91,61.32Z\"/>","Plumbing":"<path d=\"M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z\"/>","Electrical":"<path d=\"M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z\"/>","Pest Control":"<path d=\"M144,92a12,12,0,1,1,12,12A12,12,0,0,1,144,92ZM100,80a12,12,0,1,0,12,12A12,12,0,0,0,100,80Zm116,64A87.76,87.76,0,0,1,213,167l22.24,9.72A8,8,0,0,1,232,192a7.89,7.89,0,0,1-3.2-.67L207.38,182a88,88,0,0,1-158.76,0L27.2,191.33A7.89,7.89,0,0,1,24,192a8,8,0,0,1-3.2-15.33L43,167A87.76,87.76,0,0,1,40,144v-8H16a8,8,0,0,1,0-16H40v-8a87.76,87.76,0,0,1,3-23L20.8,79.33a8,8,0,1,1,6.4-14.66L48.62,74a88,88,0,0,1,158.76,0l21.42-9.36a8,8,0,0,1,6.4,14.66L213,89.05a87.76,87.76,0,0,1,3,23v8h24a8,8,0,0,1,0,16H216ZM56,120H200v-8a72,72,0,0,0-144,0Zm64,95.54V136H56v8A72.08,72.08,0,0,0,120,215.54ZM200,144v-8H136v79.54A72.08,72.08,0,0,0,200,144Z\"/>","Garage Door":"<path d=\"M240,192h-8V98.67a16,16,0,0,0-7.12-13.31l-88-58.67a16,16,0,0,0-17.75,0l-88,58.67A16,16,0,0,0,24,98.67V192H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM40,98.67,128,40l88,58.66V192H192V136a8,8,0,0,0-8-8H72a8,8,0,0,0-8,8v56H40ZM176,144v16H136V144Zm-56,16H80V144h40ZM80,176h40v16H80Zm56,0h40v16H136Z\"/>","Energy & Fuel":"<path d=\"M183.89,153.34a57.6,57.6,0,0,1-46.56,46.55A8.75,8.75,0,0,1,136,200a8,8,0,0,1-1.32-15.89c16.57-2.79,30.63-16.85,33.44-33.45a8,8,0,0,1,15.78,2.68ZM216,144a88,88,0,0,1-176,0c0-27.92,11-56.47,32.66-84.85a8,8,0,0,1,11.93-.89l24.12,23.41,22-60.41a8,8,0,0,1,12.63-3.41C165.21,36,216,84.55,216,144Zm-16,0c0-46.09-35.79-85.92-58.21-106.33L119.52,98.74a8,8,0,0,1-13.09,3L80.06,76.16C64.09,99.21,56,122,56,144a72,72,0,0,0,144,0Z\"/>","Pools":"<path d=\"M88,149.39a8,8,0,0,0,8-8V128h64v15.29a8,8,0,0,0,16,0V32a8,8,0,0,0-16,0V48H96V32a8,8,0,0,0-16,0V141.39A8,8,0,0,0,88,149.39ZM96,112V96h64v16Zm64-48V80H96V64ZM24,168a8,8,0,0,1,8-8c14.42,0,22.19,5.18,28.44,9.34C66,173.06,70.42,176,80,176s14-2.94,19.56-6.66c6.24-4.16,14-9.34,28.43-9.34s22.2,5.18,28.44,9.34c5.58,3.72,10,6.66,19.57,6.66s14-2.94,19.56-6.66c6.25-4.16,14-9.34,28.44-9.34a8,8,0,0,1,0,16c-9.58,0-14,2.94-19.56,6.66-6.25,4.16-14,9.34-28.44,9.34s-22.2-5.18-28.44-9.34C142,178.94,137.57,176,128,176s-14,2.94-19.56,6.66c-6.24,4.16-14,9.34-28.43,9.34s-22.19-5.18-28.44-9.34C46,178.94,41.58,176,32,176A8,8,0,0,1,24,168Zm208,40a8,8,0,0,1-8,8c-9.58,0-14,2.94-19.56,6.66-6.25,4.16-14,9.34-28.44,9.34s-22.2-5.18-28.44-9.34C142,218.94,137.57,216,128,216s-14,2.94-19.56,6.66c-6.24,4.16-14,9.34-28.43,9.34s-22.19-5.18-28.44-9.34C46,218.94,41.58,216,32,216a8,8,0,0,1,0-16c14.42,0,22.19,5.18,28.44,9.34C66,213.06,70.42,216,80,216s14-2.94,19.56-6.66c6.24-4.16,14-9.34,28.43-9.34s22.2,5.18,28.44,9.34c5.58,3.72,10,6.66,19.57,6.66s14-2.94,19.56-6.66c6.25-4.16,14-9.34,28.44-9.34A8,8,0,0,1,232,208Z\"/>"};
   const indIco = (n) => `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${IND_ICON[n] || ""}</svg>`;
+  // (Dec 15) product icons for the Filter menu (Phosphor regular, same family as the industry icons)
+  const PROD_ICON = {"Responder": "<path d=\"M144,104V64a8,8,0,0,1,16,0V84.69l34.34-34.35a8,8,0,0,1,11.32,11.32L171.32,96H192a8,8,0,0,1,0,16H152A8,8,0,0,1,144,104Zm79.88,79.08A56.26,56.26,0,0,1,168,232C88.6,232,24,167.4,24,88A56.24,56.24,0,0,1,72.92,32.13a16,16,0,0,1,16.62,9.51l21.12,47.15,0,.12A16,16,0,0,1,109.39,104c-.18.27-.37.52-.57.77L88,129.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,16,16,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,223.88,183.08Zm-15.88-2s-.07,0-.11,0h0l-47-21.05-24.35,20.71a6.84,6.84,0,0,1-.74.56,16,16,0,0,1-15.75,1.14c-18.73-9.05-37.4-27.58-46.46-46.11a16,16,0,0,1,1-15.7,6.13,6.13,0,0,1,.57-.77L96,95.15l-21-47a.61.61,0,0,1,0-.12A40.2,40.2,0,0,0,40,88,128.14,128.14,0,0,0,168,216,40.21,40.21,0,0,0,208,181.07Z\"/>", "Outbound": "<path d=\"M146.34,109.66a8,8,0,0,1,0-11.32L180.69,64H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8V96a8,8,0,0,1-16,0V75.31l-34.34,34.35a8,8,0,0,1-11.32,0Zm77.54,73.42A56.26,56.26,0,0,1,168,232C88.6,232,24,167.4,24,88A56.26,56.26,0,0,1,72.92,32.12a16,16,0,0,1,16.62,9.51l21.12,47.16,0,.12A16,16,0,0,1,109.39,104c-.18.27-.37.52-.57.77L88,129.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,15.93,15.93,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,223.88,183.08Zm-15.88-2s-.07,0-.11,0h0l-47-21.06-24.35,20.72a8.44,8.44,0,0,1-.74.56,16,16,0,0,1-15.75,1.14c-18.73-9.05-37.4-27.58-46.46-46.11a16,16,0,0,1,1-15.7,6.13,6.13,0,0,1,.57-.77L96,95.15l-21-47a.61.61,0,0,1,0-.12A40.2,40.2,0,0,0,40,88,128.14,128.14,0,0,0,168,216,40.21,40.21,0,0,0,208,181.07Z\"/>", "Speed to Lead": "<path d=\"M128,40a96,96,0,1,0,96,96A96.11,96.11,0,0,0,128,40Zm0,176a80,80,0,1,1,80-80A80.09,80.09,0,0,1,128,216ZM173.66,90.34a8,8,0,0,1,0,11.32l-40,40a8,8,0,0,1-11.32-11.32l40-40A8,8,0,0,1,173.66,90.34ZM96,16a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H104A8,8,0,0,1,96,16Z\"/>", "Coach": "<path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H53.39a8,8,0,0,0,7.23-4.57,48,48,0,0,1,86.76,0,8,8,0,0,0,7.23,4.57H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM80,144a24,24,0,1,1,24,24A24,24,0,0,1,80,144Zm136,56H159.43a64.39,64.39,0,0,0-28.83-26.16,40,40,0,1,0-53.2,0A64.39,64.39,0,0,0,48.57,200H40V56H216ZM56,96V80a8,8,0,0,1,8-8H192a8,8,0,0,1,8,8v96a8,8,0,0,1-8,8H176a8,8,0,0,1,0-16h8V88H72v8a8,8,0,0,1-16,0Z\"/>", "Simple Scheduler": "<path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-38.34-85.66a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35A8,8,0,0,1,169.66,122.34Z\"/>", "Web Chat": "<path d=\"M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z\"/>", "Human in the Loop": "<path d=\"M201.89,54.66A103.43,103.43,0,0,0,128.79,24H128A104,104,0,0,0,24,128v56a24,24,0,0,0,24,24H64a24,24,0,0,0,24-24V144a24,24,0,0,0-24-24H40.36A88.12,88.12,0,0,1,190.54,65.93,87.39,87.39,0,0,1,215.65,120H192a24,24,0,0,0-24,24v40a24,24,0,0,0,24,24h24a24,24,0,0,1-24,24H136a8,8,0,0,0,0,16h56a40,40,0,0,0,40-40V128A103.41,103.41,0,0,0,201.89,54.66ZM64,136a8,8,0,0,1,8,8v40a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V136Zm128,56a8,8,0,0,1-8-8V144a8,8,0,0,1,8-8h24v56Z\"/>"};
+  const prodIco = (n) => `<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${PROD_ICON[n] || ""}</svg>`;
   const industriesOf = (c) => { const t = (COMPANY[c.name] || [])[1] || c.industry || "";
     return t.replace(/Energy & Fuel( Delivery)?/, "Energy+Fuel").split(/,\s*|\s*&\s*/).map((x) => x.trim().replace("Energy+Fuel", "Energy & Fuel")).filter(Boolean); };
   // one-line card titles (Dec 11); the long story titles stay on the story pages
@@ -74,18 +77,18 @@
     "viking-pest-control": "Viking Pest: Deep CRM Integration", "brody-pennell-direct-mail": "Brody Pennell: Direct Mail at Speed",
     "sila-services": "Sila: One Playbook, 40+ Brands", "gbi-pools-outbound": "GBI Pools: $100K in One Weekend",
     "genz-ryan-outbound": "Genz-Ryan: 115 Jobs in Month One", "granite-comfort": "Granite Comfort: From 9 to 1 Contact Centers", "shipley-energy-complexity": "Shipley Energy: Fuel Market, Handled",
-    "lodi-garage-door-record-months": "Lodi: New-Build Warranty, Done Right", "brody-pennell-platform-consolidation": "Brody Pennell: Four Platforms to One",
+    "lodi-garage-door-record-months": "Lodi: New-Build Warranty, Done Right", "rescue-air": "Rescue Air & Plumbing: Every Call Answered", "top-flight-electric": "Top Flight Electric: 10x Booking Rate", "call-dad": "Call Dad: Scaled Instantly with AI", "my-plumber-plus": "My Plumber Plus: Hold Times, Eliminated", "brody-pennell-platform-consolidation": "Brody Pennell: Four Platforms to One",
     "brody-pennell-customer-service-legacy": "Brody Pennell: Customer Service Legacy" };
   // white logo shown over the navy hover; local transparent files where Sanity's logo has a solid ground
-  const CARD_LOGO = { "Brody Pennell": "assets/customers/brody-white.svg", "GBI Pools": "assets/customers/gbi-logo.png?v=4", "Shipley Energy": "assets/customers/shipley-white.png?v=1" };
+  const CARD_LOGO = { "Brody Pennell": "assets/customers/brody-white.svg", "GBI Pools": "assets/customers/gbi-logo.png?v=4", "Shipley Energy": "assets/customers/shipley-white.png?v=1", "Lodi Garage Door": "assets/customers/lodi-lg.webp" }; // Lodi: Sanity has the round badge, which whitens to a blank disc
   // (Dec 15) Esteban: the card title is just the customer; what followed the ":" sits under it as the description
   const cardHead = (c) => { const t = CARD_T[c.slug] || c.headline || c.title || c.name, k = t.indexOf(":");
     if (k > 0) return [t.slice(0, k).trim(), t.slice(k + 1).trim()];
     return t === c.name ? [c.name, ""] : [c.name, t]; };
   const blCard = (c) => { const ind = industriesOf(c)[0], co = COMPANY[c.name];
     const logo = CARD_LOGO[c.name] || (c.logo ? img(c.logo, 400) : "");
-    return `<a class="bl-card ch-card2" href="${url(c)}"><span class="bl-card-img${c.thumb ? "" : " cr-skel"}">${c.thumb ? `<img loading="lazy" src="${img(c.thumb, 720)}" alt="">` : ""}${logo ? `<span class="ch-card2-lg"><img loading="lazy" src="${logo}" alt=""></span>` : ""}<span class="ch-card2-go" aria-hidden="true">Read more<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span>
-    <span class="bl-card-txt"><b title="${esc(c.title || c.name)}">${esc(cardHead(c)[0])}</b>${cardHead(c)[1] ? `<span class="ch-card2-desc">${esc(cardHead(c)[1])}</span>` : ""}<span class="bl-meta ch-card2-tags"><span class="ch-card2-tag">${ind ? indIco(ind) : ""}<span>${esc(ind || "Home services")}</span></span>${co ? `<span class="ch-card2-tag">${I_BLD}<span>${esc(co[0])}</span></span><span class="ch-card2-tag">${I_PIN}<span>${esc(co[2])}</span></span>` : ""}</span></span></a>`; };
+    return `<a class="bl-card ch-card2" href="${url(c)}"><span class="bl-card-img${c.thumb ? "" : " cr-skel"}">${c.thumb ? `<img loading="lazy" src="${img(c.thumb, 720)}" alt="">` : ""}${logo ? `<span class="ch-card2-lg"><img loading="lazy" src="${logo}" alt=""></span>` : ""}<span class="ch-card2-go" aria-hidden="true">Read more<span class="ch-card2-go-b"><svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span></span>
+    <span class="bl-card-txt"><b title="${esc(c.title || c.name)}">${esc(cardHead(c).filter(Boolean).join(": "))}</b><span class="bl-meta ch-card2-tags"><span class="ch-card2-tag">${ind ? indIco(ind) : ""}<span>${esc(ind || "Home services")}</span></span>${co ? `${co[0] ? `<span class="ch-card2-tag">${I_BLD}<span>${esc(co[0])}</span></span>` : ""}<span class="ch-card2-tag">${I_PIN}<span>${esc(co[2])}</span></span>` : ""}</span></span></a>`; };
   // Early adopters film: the PE story card, swiping through customer quotes (Dec 11); wherever #chQuotes is (customers + demo pages)
     {
       const qBox = document.getElementById("chQuotes");
@@ -153,7 +156,7 @@
     const PAN_IMG = { "Sila Services": "assets/segments/sila-stock.jpg?v=2", "Brody Pennell": "assets/customers/brody-main.jpg?v=1",
       "Shipley Energy": "assets/customers/shipley-main.jpg?v=1", "GBI Pools": "assets/customers/gbi-main.jpg?v=1", "Milestone": "assets/customers/milestone.jpg" };
     const PAN_LOGO = { "Brody Pennell": "assets/customers/brody-white.svg" };
-    const PAN_LOGO_W = { "Shipley Energy": "assets/customers/shipley-white.png?v=1" }; // wide logos pre-whitened with their layers kept
+    const PAN_LOGO_W = { "Shipley Energy": "assets/customers/shipley-white.png?v=1", "Lodi Garage Door": "assets/customers/lodi-lg.webp" }; // Lodi: Sanity has the round badge, which whitens to a blank disc // wide logos pre-whitened with their layers kept
     acc.innerHTML = panels.map((c, i) => { const s = ACC_STATS[c.name] ? { big: ACC_STATS[c.name][0], text: ACC_STATS[c.name][0] + " " + ACC_STATS[c.name][1] } : null;
       return `<div class="ch-pan${i ? "" : " open"}" role="listitem" data-i="${i}">
         <img class="ch-pan-img" src="${PAN_IMG[c.name] || img(c.hero || c.thumb, 1400)}" alt="" ${i ? 'loading="lazy"' : ""}>
@@ -186,6 +189,8 @@
       }, 500);
     }
     vidFor(acc.querySelector(".ch-pan.open"), true); acc.querySelector(".ch-pan.open")?.classList.add("settled");
+    // (Dec 15) only the open panel's video plays, and only while the row is on screen: it pauses when scrolled away, resumes on return
+    new IntersectionObserver(([e]) => { const v = acc.querySelector(".ch-pan.open .ch-pan-vid"); if (!v) return; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.2 }).observe(acc);
     // hovering anywhere on a panel plays the Read More block + its Lottie arrow (the arrow's own host is the Read More link)
     acc.querySelectorAll(".ch-pan").forEach((p) => {
       const m = p.querySelector(".ch-pan-more"); if (!m) return;
@@ -207,7 +212,7 @@
     // ---- more customers, blog style (Dec 11): industry chips (from each company's trades), search, product filter, sort, grid / list ----
     // Brody Pennell keeps two cards, Platform Consolidation and Direct Mail; its Customer Service story tells the same
     // four-vendors-into-one story, so it stays reachable by link but is off the grid (Carey, Dec 10)
-    const GRID_HIDE = [];  // (Dec 15) Esteban: the Brody Customer Service story is back on the grid
+    const GRID_HIDE = ["wilson-companies", "aire-serv", "aire-serv-granbury"];  // (Dec 15) Esteban: Wilson Companies and both Aire Serv stories off the grid  // (Dec 15) Esteban: the Brody Customer Service story is back on the grid
     const POOL = ALL.filter((c) => !GRID_HIDE.includes(c.slug));
     const INDS = Object.keys(IND_ICON).filter((n) => POOL.some((c) => industriesOf(c).includes(n)));
     const PRODS = [...new Set(POOL.flatMap((c) => c.products.map(pname)))].sort();
@@ -217,7 +222,8 @@
     const SORTS = [["new", "Newest"], ["old", "Oldest"], ["az", "A–Z"]];
     // default order leads with Brody Pennell's platform story (Dec 11); the other sorts are untouched
     const PIN = "brody-pennell-platform-consolidation";
-    const sorter = { new: (a, b) => (b.slug === PIN) - (a.slug === PIN) || String(b._createdAt).localeCompare(String(a._createdAt)), old: (a, b) => String(a._createdAt).localeCompare(String(b._createdAt)), az: (a, b) => a.name.localeCompare(b.name) };
+    const PINS = [PIN, "granite-comfort"], pr = (c) => { const i = PINS.indexOf(c.slug); return i < 0 ? 99 : i; }; // (Dec 15) Granite Comfort second, so it shows without Load more
+    const sorter = { new: (a, b) => pr(a) - pr(b) || String(b._createdAt).localeCompare(String(a._createdAt)), old: (a, b) => String(a._createdAt).localeCompare(String(b._createdAt)), az: (a, b) => a.name.localeCompare(b.name) };
     const listC = () => { const q = st.q.trim().toLowerCase();
       return POOL.slice().sort(sorter[st.sort]).filter((c) => (!st.ind || industriesOf(c).includes(st.ind)) && (!st.prod || c.products.map(pname).includes(st.prod))
         && (!q || `${c.name} ${c.headline || ""} ${c.title || ""} ${c.excerpt || ""} ${industriesOf(c).join(" ")}`.toLowerCase().includes(q))); };
@@ -227,7 +233,8 @@
     const iMenu = document.getElementById("blIndMenu");
     const renderInds = () => { tEl.innerHTML = INDS.map((n) => `<button type="button" class="bl-topic" aria-pressed="${st.ind === n}" data-t="${esc(n)}">${indIco(n)}${esc(n)}</button>`).join("");
       if (!iMenu) return;
-      iMenu.innerHTML = `<p class="bl-menu-h">Industry</p>` + [["", "All industries"], ...INDS.map((n) => [n, n])].map(([k, l]) => `<button type="button" role="menuitemradio" aria-checked="${st.ind === k}" data-ind="${esc(k)}">${esc(l)}</button>`).join("");
+      // (Dec 15) "All industries" is the eyebrow (still tappable: clears the filter); each trade carries its icon
+      iMenu.innerHTML = `<button type="button" class="bl-menu-h" role="menuitemradio" aria-checked="${!st.ind}" data-ind="">All industries</button>` + INDS.map((n) => `<button type="button" role="menuitemradio" aria-checked="${st.ind === n}" data-ind="${esc(n)}"><span class="bl-mi">${indIco(n)}${esc(n)}</span></button>`).join("");
       document.getElementById("blIndLbl").textContent = st.ind || "Industries"; document.getElementById("blIndBtn").classList.toggle("on", !!st.ind); };
     iMenu?.addEventListener("click", (e) => { const b = e.target.closest("[data-ind]"); if (!b) return; st.ind = b.dataset.ind; st.shown = PAGE; renderInds(); drawC();
       iMenu.hidden = true; document.getElementById("blIndBtn").setAttribute("aria-expanded", "false"); });
@@ -241,7 +248,7 @@
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
     const fMenu = document.getElementById("blFilterMenu"), sMenu = document.getElementById("blSortMenu"), fBtn = document.getElementById("blFilterBtn");
     const renderMenus = () => {
-      fMenu.innerHTML = `<p class="bl-menu-h">Avoca product</p>` + [["", "Any product"], ...PRODS.map((p) => [p, p])].map(([k, l]) => `<button type="button" role="menuitemradio" aria-checked="${st.prod === k}" data-prod="${esc(k)}">${esc(l)}</button>`).join("");
+      fMenu.innerHTML = `<button type="button" class="bl-menu-h" role="menuitemradio" aria-checked="${!st.prod}" data-prod="">All products</button>` + PRODS.map((p) => `<button type="button" role="menuitemradio" aria-checked="${st.prod === p}" data-prod="${esc(p)}"><span class="bl-mi">${prodIco(p)}${esc(p)}</span></button>`).join("");
       sMenu.innerHTML = SORTS.map(([k, l]) => `<button type="button" role="menuitemradio" aria-checked="${st.sort === k}" data-sort="${k}">${l}</button>`).join("");
       document.getElementById("blSortLbl").textContent = st.sort === "new" ? "Sort" : SORTS.find(([k]) => k === st.sort)[1];
       fBtn.classList.toggle("on", !!st.prod); };
@@ -340,6 +347,12 @@
     });
     const sio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); sio.unobserve(e.target); } }), { rootMargin: "0px 0px -15% 0px", threshold: 0 }); // counts once the stat is 15svh up the screen
     document.querySelectorAll("#csStats .cs-delta").forEach((el) => sio.observe(el));
+    // (Dec 15) phones: the stats sit side by side when every number fits its half; otherwise they stack (no divider)
+    const statFit = () => { const box = document.getElementById("csStats"); if (!box) return; box.classList.remove("cs-stack");
+      if (!matchMedia("(max-width: 900px)").matches) return;
+      const tight = [...box.querySelectorAll(".cs-sv")].some((sv) => { const b = sv.querySelector("b"); return b && b.scrollWidth > sv.clientWidth + 1; });
+      box.classList.toggle("cs-stack", tight); };
+    statFit(); addEventListener("resize", statFit); document.fonts?.ready.then(statFit);
 
 
     // body: the Sanity field is lightweight markdown (## headings, - bullets, **bold**, quote bullets, [image n] placeholders)
@@ -426,11 +439,12 @@
       "granite-comfort": ["9 → 1", "Contact centers", "Each new brand plugs into 1 platform, 1 CSR team and 1 data view."],
     };
     const bd = bandQ ? null : BAND[c.slug] || (st ? [st.big, gist(st).label, ""] : null);
-    const statBanner = st || bd ? `<div class="cs-band${bandQ ? " has-q" : ""}${bd && !bd[2] ? " is-solo" : ""}"><div class="cs-band-n"><b>${esc(bd ? bd[0] : st.big)}</b>${(bd ? bd[1] : bandCtx) ? `<span>${esc(bd ? bd[1] : bandCtx)}</span>` : ""}</div>${bandQ
+    const statBanner = st || bd ? `<div class="cs-band${bandQ ? " has-q" : ""}${bd && !bd[2] ? " is-solo" : ""}"><div class="cs-band-n"><b>${esc(bd ? bd[0] : st.big)}</b>${(bd ? bd[1] : bandCtx) && !(bd && bd[2] && !bandQ) ? `<span>${esc(bd ? bd[1] : bandCtx)}</span>` : ""}</div>${bandQ
       ? `<figure class="cs-band-q">${QM}<blockquote>${esc(bandQ[1])}</blockquote><figcaption>${caption(bandQ[2].trim(), (bandQ[3] || "").trim())}</figcaption></figure>`
-      : bd[2] ? `<i></i><span>${esc(bd[2])}</span>` : ""}<div class="cs-band-stripes"><i></i><i></i><i></i><i></i></div></div>` : "";
+      : bd[2] ? `<i></i><span>${esc(bd[1] ? `${bd[1]}, ${bd[2].charAt(0).toLowerCase()}${bd[2].slice(1)}` : bd[2])}</span>` : ""}<div class="cs-band-stripes"><i></i><i></i><i></i><i></i></div></div>` : "";
     const h2s = out.map((h, k) => (h.startsWith("<h2") ? k : -1)).filter((k) => k >= 0);
-    [[h2s[4] ?? out.length, statBanner], [h2s[3] ?? out.length, callCard], [h2s[2] ?? Math.min(out.length, 4), quoteCard]].forEach(([at, html]) => { if (html) out.splice(at, 0, html); });
+    // (Dec 15) Esteban: the call-player card is off every story
+    [[h2s[4] ?? out.length, statBanner], [h2s[2] ?? Math.min(out.length, 4), quoteCard]].forEach(([at, html]) => { if (html) out.splice(at, 0, html); });
     document.getElementById("csBody").innerHTML = out.join("");
     // call card: play walks the transcript and fills the track; skip jumps a line
     const call = story.querySelector(".cs-call");
@@ -444,11 +458,17 @@
       show(0);
     }
 
+    const SIDE_LOGO = { "Genz-Ryan": "assets/customers/genzryan-lg.png" }; // Sanity's Genz-Ryan logo is white, invisible on the cream tile
     const co = COMPANY[c.name] || [null, c.industry, null];
     const row = (ic, t) => (t ? `<li><span class="ic">${ic}</span>${esc(t)}</li>` : "");
+    // (Dec 15) phones: company + product facts as one horizontal row of tags under the stats (the sidebar copy is hidden there)
+    { const tags = [[I_BLD, co[0]], [I_TRADE, co[1] || c.industry], [I_PIN, co[2]], ...productsOf(c).map((p) => [P_ICONS[p] || I_PROD, p])].filter(([, t]) => t);
+      const sb = document.getElementById("csStats");
+      const nCo = tags.length - productsOf(c).length; // company facts first, then products, with a divider between the two groups
+      if (sb && tags.length) sb.insertAdjacentHTML("afterend", `<ul class="cs-mtags" aria-label="Company and Avoca products">${tags.map(([ic, t], i) => `${i === nCo && i ? '<li class="cs-mtags-div" aria-hidden="true"></li>' : ""}<li><span class="ic">${ic}</span>${esc(t)}</li>`).join("")}</ul>`); }
     document.getElementById("csSide").innerHTML = `
       <a class="cs-back" href="customers.html"><svg data-lt="arrow-right" data-lt-rot="-135" viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>All Customers</a>
-      <div class="cs-brand" itemscope itemtype="https://schema.org/Organization">${c.logo ? `<img src="${img(c.logo, 160)}" alt="${esc(c.name)} logo" itemprop="logo">` : ""}<span class="cs-brand-txt"><span class="cs-brand-name" itemprop="name">${esc(c.name)}</span><span class="cs-brand-sub">Case study</span></span></div>
+      <div class="cs-brand" itemscope itemtype="https://schema.org/Organization">${c.logo ? `<img src="${SIDE_LOGO[c.name] || img(c.logo, 400)}" alt="${esc(c.name)} logo" itemprop="logo">` : ""}<span class="cs-brand-txt"><span class="cs-brand-name" itemprop="name">${esc(c.name)}</span><span class="cs-brand-sub">Case study</span></span></div>
       <div class="cs-group"><p class="cs-eb">Company</p><ul>${row(I_BLD, co[0])}${row(I_TRADE, co[1] || c.industry)}${row(I_PIN, co[2])}</ul></div>
       ${productsOf(c).length ? `<div class="cs-group"><p class="cs-eb">Avoca products</p><ul>${productsOf(c).map((p) => row(P_ICONS[p] || I_PROD, p)).join("")}</ul></div>` : ""}
       <div class="cs-stick">

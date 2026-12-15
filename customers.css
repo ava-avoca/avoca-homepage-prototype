@@ -1026,3 +1026,210 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
   body #chEarly .ch-early-snd { order: 1; } body #chEarly .ch-early-ctl { order: 2; }
   body #chEarly .ch-quote { order: 3; position: relative; inset: auto !important; flex: 0 0 100%; width: auto !important; margin: 0 8px 0 0; box-sizing: border-box; }
 }
+
+/* (Dec 15) phones, customers hero: H1 fills the column on exactly two lines ("Trusted by leading" / "trades businesses"; line 1 is
+   ~6.9em wide, so size = column / 7), left-aligned with its description. Story cards: smaller logo, Read More becomes just the
+   up-right arrow in the top-right corner, so the stat sits at the bottom of the card. */
+@media (max-width: 760px) {
+  .ch-head { text-align: left; }
+  .ch-head h1 { font-size: min(80px, calc((100vw - 40px) / 7.7)); white-space: normal; } /* ~10% under full column width (Dec 15) */
+  .ch-head p { margin: 0; }
+  #cmsHome .ch-pan-logo { height: 32px; max-width: 160px; }
+  #cmsHome .ch-pan-logo.sq { height: 52px; }
+  #cmsHome .m-swipe .ch-pan-body { padding: 24px; }
+  /* the arrow sits on a brand-blue box, fading in on the active card only (.open), level with the logo */
+  #cmsHome .ch-pan-more { top: 20px; right: 24px; bottom: auto; width: 40px; height: 40px; padding: 0; font-size: 0; background: var(--blue); color: #fff; translate: none !important; }
+  #cmsHome .ch-pan-more .btn-blk { left: 0; right: 0; width: 100% !important; background: transparent; color: #fff; }
+  #cmsHome .ch-pan-more .btn-blk :is(.btn-blk-ar, .lt-ico) { width: 18px; height: 18px; margin: -9px 0 0 -9px; rotate: -45deg; }
+}
+
+/* (Dec 15) phones, Early Adopters film: heading breaks after "Our Customers,", sits closer to the top, on a heavier top-down scrim */
+@media (max-width: 760px) {
+  body #chEarly .ch-early-copy { top: 32px; }
+  body #chEarly .ch-early-l1 { display: block; }
+  body #chEarly .ch-early-scrim { background: linear-gradient(180deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.65) 28%, rgba(0,0,0,.2) 50%, rgba(0,0,0,0) 62%); }
+}
+/* (Dec 15) phones: tighter gap from the quote card down to the dark customer list (was 64 + 120px) */
+@media (max-width: 760px) {
+  body #chEarly { padding-bottom: 32px; }
+  body #chEarly + .ch-list-dark { padding-top: 56px; }
+}
+/* (Dec 15) toolbar menus: the "All …" reset is the eyebrow header; rows lead with their icon */
+.ch-more .bl-menu button.bl-menu-h { min-height: 0; padding: 6px 10px; border-bottom: 0; font-size: 12px; color: color-mix(in srgb, var(--navy) 55%, transparent); }
+.ch-more .bl-menu button.bl-menu-h[aria-checked="true"] { color: var(--navy); }
+.ch-more .bl-mi { display: inline-flex; align-items: center; gap: 12px; }
+.ch-more .bl-mi svg { width: 18px; height: 18px; flex: none; }
+@media (max-width: 760px) {
+  .ch-more .bl-menu.m-sheet button.bl-menu-h { min-height: 0; margin: 4px 0 6px; padding: 6px 8px !important; font-size: 13px !important; border-bottom: 0; }
+  .ch-more .ch-more-h { margin-bottom: 20px; }
+}
+/* (Dec 15) desktop: the story accordion breaks out of the 12 columns; one gutter (--ch-g) sets its side margins and the space under it,
+   so the horizontal padding matches the bottom. The header stays on the columns. Read More moves to the top right, level with the logo. */
+@media (min-width: 761px) {
+  .ch-hero { --ch-g: clamp(32px, 4.4vw, 72px); padding-bottom: var(--ch-g); }
+  .ch-hero #chFeature { margin-inline: calc((100vw - 2 * var(--ch-g) - 100%) / -2); }
+  .ch-pan-more { top: calc(var(--pan-pad) + 4px); right: var(--pan-pad); bottom: auto; }
+  /* (Dec 15) more inset inside the panels: text sat 28px from the edges */
+  .ch-pan { --pan-pad: clamp(24px, 2vw, 36px); }
+  /* (Dec 15) the row fits under the header on a laptop screen, so the stat shows without scrolling */
+  .ch-acc { --acc-h: clamp(320px, calc(100svh - 420px), 520px); height: var(--acc-h); }
+  /* (Dec 15) the open story is a 2:1 video (width = 2 x the row height); the closed ones share what's left (at least ~64px each) */
+  .ch-pan { transition: flex-grow .6s var(--ease-out), flex-basis .6s var(--ease-out); }
+  .ch-pan.open { flex: 0 0 min(calc(2 * var(--acc-h)), calc(100% - 4 * 68px)); }
+  .ch-pan-body { padding: var(--pan-pad); }
+}
+/* (Dec 15) "More Customer Stories": the divider under the toolbar runs the full page width */
+.ch-more .bl-bar::after { left: calc(50% - 50vw); right: calc(50% - 50vw); }
+/* (Dec 15) team review: story sidebar card is the logo only (the name stays for screen readers + schema), shown at wordmark size */
+.cs-brand .cs-brand-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cs-brand { justify-content: flex-start; padding: 20px; }
+.cs-brand img { width: auto; height: 44px; max-width: 100%; }
+/* (Dec 15) desktop: the Early Adopters heading runs on one line; the description keeps its measure */
+@media (min-width: 1024px) {
+  #chEarly .ch-early-copy { max-width: none; }
+  #chEarly .ch-early-copy h2 { white-space: nowrap; }
+  #chEarly .ch-early-copy p { max-width: 440px; }
+}
+/* (Dec 15) story video lines up with the copy's left and right edges */
+.cms-story .cs-main > .cs-media { max-width: 760px; margin-left: auto; margin-right: auto; } /* same measure as .cs-title / .cs-body */
+@media (min-width: 901px) { .cms-story .cs-main > .cs-media { max-width: 880px; } }
+/* (Dec 15) story sections: less air above each heading (was 80px desktop / 56px phone); blank paragraphs from Sanity collapse */
+.cms-story .cs-body h2 { margin-top: 56px; }
+@media (max-width: 900px) { .cms-story .cs-body h2 { margin-top: 40px; } }
+.cms-story .cs-body p:empty, .cms-story .cs-body p:has(> br:only-child) { display: none; }
+.cms-story .cs-body > :last-child { margin-bottom: 0; }
+/* (Dec 15) card title is one "Company: description" line; wraps to two lines at most instead of cutting off */
+.ch-card2 .bl-card-txt b { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+/* (Dec 15) less room between the film and "More Customer Stories" (was 96-140px) */
+.ch-more { padding-top: clamp(56px, 5vw, 80px); }
+@media (max-width: 760px) { body .ch-more { padding-top: 48px; } }
+/* (Dec 15) card "Read more": white tag, navy text, the arrow on its own blue block at the right end */
+.ch-card2-go { padding-right: 0; gap: 12px; background: #fff; color: var(--navy); }
+.ch-card2-go-b { display: grid; place-items: center; width: 32px; height: 32px; flex: none; background: var(--blue); color: #fff; }
+/* (Dec 15) less room under the story (was 120 + 120px on desktop) */
+.cms-story .cs-top { padding-bottom: 0; }
+.cms-story .cs-main { padding-bottom: 72px; }
+@media (max-width: 900px) { .cms-story .cs-top { padding-bottom: 48px; } .cms-story .cs-main { padding-bottom: 56px; } }
+/* (Dec 15) story sidebar form: smaller terms line (the shared .dm-terms font shorthand uses an undefined var(--sans), so it fell back to 16px) */
+.cs-f2 .dm-terms { margin: 12px 0; font: 500 12px/1.45 var(--font-sans); }
+/* (Dec 15) story pages: bullet lists sit in a light grey box, sidebar logo centred, video gets a light rule border */
+.cms-story .cs-body ul { padding: 24px 28px; background: color-mix(in srgb, var(--navy) 4%, transparent); border: 1px solid var(--rule); }
+@media (max-width: 760px) { .cms-story .cs-body ul { padding: 20px; } }
+.cs-brand { justify-content: center; }
+.cms-story .cs-main > .cs-media { border: 1px solid var(--rule); }
+/* (Dec 15) mobile story card: centre the arrow in its blue box (the icon renders larger than the 18px the -9px margins assumed) */
+@media (max-width: 760px) {
+  #cmsHome .ch-pan-more .btn-blk :is(.btn-blk-ar, .lt-ico) { top: 50%; left: 50%; margin: 0; translate: -50% -50%; }
+}
+/* (Dec 15) mobile film: no heading over the footage and no scrim (heading kept for screen readers) */
+@media (max-width: 760px) {
+  body #chEarly .ch-early-copy { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  body #chEarly .ch-early-scrim { display: none; }
+}
+/* (Dec 15) customers: empty filter result is a boxed state with an icon on top */
+.ch-empty:not([hidden]) { display: grid; justify-items: start; gap: 16px; margin: 40px 0; padding: 32px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--navy) 4%, transparent); }
+.ch-empty-ic { display: grid; place-items: center; width: 40px; height: 40px; background: var(--navy); color: var(--cream); }
+.ch-empty-ic svg { width: 20px; height: 20px; }
+.ch-empty p { margin: 0; font: 500 16px/1.5 var(--font-sans); color: color-mix(in srgb, var(--navy) 70%, transparent); }
+@media (max-width: 760px) { .ch-empty:not([hidden]) { padding: 24px; margin: 32px 0; } }
+/* (Dec 15) mobile story card: smaller arrow in the blue box */
+@media (max-width: 760px) { #cmsHome .ch-pan-more .btn-blk :is(.btn-blk-ar, .lt-ico) { width: 13px; height: 13px; } }
+/* (Dec 15) customers grid toolbar: same space above and below the divider */
+.ch-more .bl-bar { padding-bottom: 32px; margin-bottom: 32px; }
+@media (max-width: 760px) { .ch-more .bl-bar { padding-bottom: 24px; margin-bottom: 24px; } }
+/* (Dec 15) phones: story stats side by side when the numbers fit (customers.js adds .cs-stack when they don't; stacked = no divider) */
+@media (max-width: 900px) {
+  .cms-story .cs-stats { grid-template-columns: 1fr 1fr; }
+  .cms-story .cs-stats .cs-stat { padding: 40px 0 40px 20px; }
+  .cms-story .cs-stats .cs-stat:first-child { padding: 40px 20px 40px 0; }
+  .cms-story .cs-stats .cs-delta .cs-sv b { font-size: 56px; }
+  .cms-story .cs-stats .cs-delta .cs-from { font-size: 16px; }
+  .cms-story .cs-stats.cs-stack { grid-template-columns: 1fr; }
+  .cms-story .cs-stats.cs-stack .cs-stat, .cms-story .cs-stats.cs-stack .cs-stat:first-child { padding: 40px 0 0; border-left: 0; }
+  .cms-story .cs-stats.cs-stack .cs-stat:last-child { padding-bottom: 40px; }
+}
+/* (Dec 15) phones, stat band with a quote: big stat left-aligned; the quote's rule sits on the band's left border */
+@media (max-width: 760px) {
+  .cms-story .cs-band.has-q { padding: 40px 24px; gap: 32px; }
+  .cms-story .cs-band.has-q .cs-band-n { align-self: flex-start; min-width: 0; }
+  .cms-story .cs-band.has-q .cs-band-q { margin-left: -26px; padding-left: 26px; }
+}
+/* (Dec 15) phones: story facts as a horizontal tag scroller under the stats; no back link, logo box or fact lists in the lower sidebar */
+.cs-mtags { display: none; }
+@media (max-width: 900px) {
+  .cms-story .cs-mtags { display: flex; gap: 8px; margin: 0 calc(-1 * var(--cs-pad, 22px)) 8px; padding: 0 var(--cs-pad, 22px) 4px; list-style: none; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .cms-story .cs-mtags::-webkit-scrollbar { display: none; }
+  .cms-story .cs-mtags li { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 1px solid var(--rule); background: var(--cream-2); font: 500 14px/1 var(--font-sans); color: var(--navy); white-space: nowrap; }
+  .cms-story .cs-mtags .ic { display: inline-flex; width: 16px; height: 16px; }
+  .cms-story .cs-mtags .ic svg { width: 16px; height: 16px; }
+  .cms-story .cs-side :is(.cs-back, .cs-brand, .cs-group) { display: none; }
+}
+/* (Dec 15) phones: tag row starts on the content edge and bleeds off the right; side-by-side stats centre in their columns */
+@media (max-width: 900px) {
+  .cms-story .cs-mtags { margin: 0 calc(-1 * var(--cs-pad, 22px)) 8px 0; padding: 0 var(--cs-pad, 22px) 4px 0; }
+  .cms-story .cs-stats:not(.cs-stack) .cs-stat, .cms-story .cs-stats:not(.cs-stack) .cs-stat:first-child { padding: 40px 12px; align-items: center; text-align: center; }
+  .cms-story .cs-stats:not(.cs-stack) .cs-sv { display: flex; justify-content: center; }
+}
+/* (Dec 15) phones: story stats are grey bento boxes, text left-aligned (replaces the centred/divider layout) */
+@media (max-width: 900px) {
+  .cms-story .cs-stats { gap: 8px; margin-bottom: 16px; }
+  .cms-story .cs-stats .cs-stat, .cms-story .cs-stats .cs-stat:first-child,
+  .cms-story .cs-stats:not(.cs-stack) .cs-stat, .cms-story .cs-stats:not(.cs-stack) .cs-stat:first-child,
+  .cms-story .cs-stats.cs-stack .cs-stat, .cms-story .cs-stats.cs-stack .cs-stat:first-child, .cms-story .cs-stats.cs-stack .cs-stat:last-child {
+    padding: 24px 20px; border: 0; background: color-mix(in srgb, var(--navy) 5%, transparent); align-items: flex-start; text-align: left; }
+  .cms-story .cs-stats:not(.cs-stack) .cs-sv { justify-content: flex-start; }
+}
+/* (Dec 15) phones: the tag row is a full-bleed navy strip */
+@media (max-width: 900px) {
+  html body .cms-story .cs-main > .cs-mtags { max-width: none; margin: 0 calc(-1 * var(--cs-pad, 22px)) 8px; padding: 16px var(--cs-pad, 22px); background: var(--navy); }
+  .cms-story .cs-mtags li { background: transparent; border-color: color-mix(in srgb, var(--cream) 24%, transparent); color: var(--cream); }
+}
+/* (Dec 15) phones: the sidebar is empty now (facts moved under the stats), so it goes */
+@media (max-width: 900px) { .cms-story .cs-side { display: none; } }
+/* (Dec 15) phones: video + stats run edge to edge; stats sit flush with a divider line instead of a gap */
+@media (max-width: 900px) {
+  html body .cms-story .cs-main > :is(.cs-media, .cs-stats) { max-width: none; margin-left: calc(-1 * var(--cs-pad, 22px)); margin-right: calc(-1 * var(--cs-pad, 22px)); }
+  html body .cms-story .cs-main > .cs-media { border-left: 0; border-right: 0; }
+  html body .cms-story .cs-main > .cs-stats { gap: 0; margin-bottom: 0; }
+  html body .cms-story .cs-stats .cs-stat { padding: 24px var(--cs-pad, 22px); }
+  html body .cms-story .cs-stats:not(.cs-stack) .cs-stat + .cs-stat { border-left: 1px solid var(--rule); }
+  html body .cms-story .cs-stats.cs-stack .cs-stat + .cs-stat { border-top: 1px solid var(--rule); }
+  html body .cms-story .cs-main > .cs-mtags { margin-top: 0; }
+}
+/* (Dec 15) phones: tag strip on the stats' grey instead of navy, sitting right on the next divider */
+@media (max-width: 900px) {
+  html body .cms-story .cs-main > .cs-mtags { margin-bottom: 0; background: color-mix(in srgb, var(--navy) 5%, transparent); border-top: 1px solid var(--rule); }
+  html body .cms-story .cs-mtags li { background: var(--cream); border-color: var(--rule); color: var(--navy); }
+  html body .cms-story .cs-mtags + .cs-rule { margin-top: 0; }
+}
+/* (Dec 15) phones: more room above the stat numbers, numbers a touch smaller */
+@media (max-width: 900px) {
+  html body .cms-story .cs-stats .cs-stat { padding-top: 36px; }
+  html body .cms-story .cs-stats .cs-delta .cs-sv b { font-size: 48px; }
+}
+/* (Dec 15) phones: tag strip without its grey ground */
+@media (max-width: 900px) { html body .cms-story .cs-main > .cs-mtags { background: none; } }
+/* (Dec 15) phones, stat band with a quote: a full-width divider between the stat and the quote */
+@media (max-width: 760px) {
+  .cms-story .cs-band.has-q .cs-band-n { align-self: stretch; margin: 0 -24px; padding: 0 24px 32px; border-bottom: 1px solid var(--rule); }
+}
+/* (Dec 15) phones: tighter gap around the divider above More Stories */
+@media (max-width: 760px) {
+  html body .cms-story .cs-main { padding-bottom: 32px; }
+  html body .cs-more.bp { padding-top: 56px; }
+}
+/* (Dec 15) phones: stats without the grey fill, more vertical padding */
+@media (max-width: 900px) {
+  html body .cms-story #csStats .cs-stat { background: none; padding-top: 48px; padding-bottom: 48px; }
+}
+/* (Dec 15) phones: vertical divider between the company tags and the product tags */
+@media (max-width: 900px) {
+  html body .cms-story .cs-mtags li.cs-mtags-div { flex: none; align-self: stretch; width: 1px; height: auto; margin: 0 8px; padding: 0; border: 0; background: var(--rule); }
+}
+/* (Dec 15) phones, stat band without a quote: same stack as the quote band (stat left, full-width divider, text below) */
+@media (max-width: 760px) {
+  html body .cms-story .cs-band:not(.has-q) { flex-direction: column; align-items: stretch; gap: 0; padding: 40px 24px; }
+  html body .cms-story .cs-band:not(.has-q) .cs-band-n { align-self: flex-start; min-width: 0; }
+  html body .cms-story .cs-band:not(.has-q) > i { align-self: auto; width: auto; height: 1px; margin: 32px -24px; background: var(--rule); }
+  html body .cms-story .cs-band:not(.has-q) > span { font-size: 17px; line-height: 1.6; max-width: none; }
+}

@@ -225,8 +225,8 @@ main .bl-head h1 { font-size: clamp(36px, 3.2vw, 52px); }
 .blog-home .bl-search.open, .blog-home .bl-search:focus-within { width: 220px; cursor: text; }
 .blog-home .bl-search input { width: 100%; }
 .bl-pop { position: relative; }
-.bl-tool { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; font-size: 14px; color: var(--navy); border: 1px solid transparent; transition: border-color .2s; }
-.bl-tool:hover, .bl-tool[aria-expanded="true"] { border-color: var(--rule); }
+.bl-tool { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; font-size: 14px; color: var(--navy); border: 1px solid var(--rule); transition: border-color .2s; } /* always outlined (Dec 15) */
+.bl-tool:hover, .bl-tool[aria-expanded="true"] { border-color: color-mix(in srgb, var(--navy) 40%, transparent); }
 .bl-tool.on { border-color: var(--navy); }
 .bl-tool svg { width: 15px; height: 15px; }
 .bl-tool:focus-visible, .bl-view:focus-visible, .bl-menu button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
