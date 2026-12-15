@@ -1068,5 +1068,22 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
 @media (min-width: 761px) {
   .ch-hero { --ch-g: clamp(32px, 4.4vw, 72px); padding-bottom: var(--ch-g); }
   .ch-hero #chFeature { margin-inline: calc((100vw - 2 * var(--ch-g) - 100%) / -2); }
-  .ch-pan-more { top: 32px; right: 28px; bottom: auto; }
+  .ch-pan-more { top: calc(var(--pan-pad) + 4px); right: var(--pan-pad); bottom: auto; }
+  /* (Dec 15) more inset inside the panels: text sat 28px from the edges */
+  .ch-pan { --pan-pad: clamp(24px, 2vw, 36px); }
+  /* (Dec 15) the row fits under the header on a laptop screen, so the stat shows without scrolling */
+  .ch-acc { height: clamp(360px, calc(100svh - 360px), 640px); }
+  .ch-pan-body { padding: var(--pan-pad); }
+}
+/* (Dec 15) "More Customer Stories": the divider under the toolbar runs the full page width */
+.ch-more .bl-bar::after { left: calc(50% - 50vw); right: calc(50% - 50vw); }
+/* (Dec 15) team review: story sidebar card is the logo only (the name stays for screen readers + schema), shown at wordmark size */
+.cs-brand .cs-brand-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cs-brand { justify-content: center; padding: 20px; }
+.cs-brand img { width: auto; height: 56px; max-width: 100%; }
+/* (Dec 15) desktop: the Early Adopters heading runs on one line; the description keeps its measure */
+@media (min-width: 1024px) {
+  #chEarly .ch-early-copy { max-width: none; }
+  #chEarly .ch-early-copy h2 { white-space: nowrap; }
+  #chEarly .ch-early-copy p { max-width: 440px; }
 }

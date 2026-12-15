@@ -102,7 +102,7 @@ home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
       <div class="cms-wrap">
-        <header class="ch-head"><h1>Trusted by leading trades businesses</h1><p>Real results from the teams that run on Avoca.</p></header>
+        <header class="ch-head"><h1>Trusted by leading trades businesses</h1></header>
         <div class="ch-feature" id="chFeature"></div>
       </div>
     </section>
