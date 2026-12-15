@@ -89,7 +89,7 @@ tail = f'''
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=45"></script>
+  <script src="mobile.js?v=46"></script>
   <script src="devgrid.js?v=6"></script>
   <script src="tokens-model.js?v=2"></script>
   <script src="tokens-panel.js?v=6"></script>
@@ -110,7 +110,7 @@ home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
     <section class="ch-early" id="chEarly" aria-label="Our customers, in their own words">
       <video muted loop playsinline preload="none" data-src="assets/customers/early-adopters.mp4?v=2" poster="assets/customers/early-adopters-poster.jpg?v=2" aria-hidden="true"></video>
       <div class="ch-early-scrim" aria-hidden="true"></div>
-      <div class="ch-early-copy"><h2>Our Customers, In Their Own Words</h2><p>The trades teams that put AI through its paces first, and are now pulling ahead.</p></div>
+      <div class="ch-early-copy"><h2><span class="ch-early-l1">Our Customers,</span> In Their Own Words</h2><p>The trades teams that put AI through its paces first, and are now pulling ahead.</p></div>
       <div class="ch-quote" id="chQuotes" role="region" aria-roledescription="carousel" aria-label="Customer quotes" tabindex="-1"></div>
 ''' + EARLY_SND + EARLY_CTL_CH + '''    </section>
     <section class="ch-list ch-list-dark">
@@ -172,7 +172,7 @@ guide = head.replace("{TITLE}", "Styles | Avoca").replace("</head>", '  <link re
 ''' + '''
   <script src="tokens-model.js?v={V}"></script>
   <script src="styles-page.js?v={V}"></script>
-  <script src="mobile.js?v=45"></script>
+  <script src="mobile.js?v=46"></script>
 </body>
 </html>
 '''
@@ -878,7 +878,7 @@ ctail = f"""
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=45"></script>
+  <script src="mobile.js?v=46"></script>
 </body>
 </html>
 """
@@ -1395,7 +1395,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=45"></script>
+  <script src="mobile.js?v=46"></script>
 </body>
 </html>
 """.replace("{footer}", footer)
@@ -2177,7 +2177,7 @@ for P in _sg:
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=45"></script>
+  <script src="mobile.js?v=46"></script>
 </body>
 </html>
 """
@@ -2507,7 +2507,7 @@ outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" 
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=45"></script>
+  <script src="mobile.js?v=46"></script>
 </body>
 </html>
 """
@@ -3098,7 +3098,7 @@ def _pr_page(P):
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=45"></script>
+  <script src="mobile.js?v=46"></script>
 </body>
 </html>
 """
@@ -3345,7 +3345,7 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=45"></script>
+  <script src="mobile.js?v=46"></script>
 </body>
 </html>
 """
@@ -3428,7 +3428,7 @@ refer = rfhead.replace("{TITLE}", f'{_e(_rf["seo_title"])} | Avoca') + "\n" + to
   <script src="demo-modal.js?v={{V}}"></script>
   <script src="refer.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=45"></script>
+  <script src="mobile.js?v=46"></script>
 </body>
 </html>
 """
@@ -3625,7 +3625,7 @@ presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class=
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=45"></script>
+  <script src="mobile.js?v=46"></script>
 </body>
 </html>
 """

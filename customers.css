@@ -1037,7 +1037,29 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
   #cmsHome .ch-pan-logo { height: 32px; max-width: 160px; }
   #cmsHome .ch-pan-logo.sq { height: 52px; }
   #cmsHome .m-swipe .ch-pan-body { padding: 24px; }
-  #cmsHome .ch-pan-more { top: 18px; right: 19px; bottom: auto; width: 44px; height: 44px; padding: 0; font-size: 0; background: transparent; color: #fff; translate: none !important; }
+  /* the arrow sits on a brand-blue box, fading in on the active card only (.open), level with the logo */
+  #cmsHome .ch-pan-more { top: 20px; right: 24px; bottom: auto; width: 40px; height: 40px; padding: 0; font-size: 0; background: var(--blue); color: #fff; translate: none !important; }
   #cmsHome .ch-pan-more .btn-blk { left: 0; right: 0; width: 100% !important; background: transparent; color: #fff; }
-  #cmsHome .ch-pan-more .btn-blk :is(.btn-blk-ar, .lt-ico) { width: 22px; height: 22px; margin: -11px 0 0 -11px; rotate: -45deg; }
+  #cmsHome .ch-pan-more .btn-blk :is(.btn-blk-ar, .lt-ico) { width: 18px; height: 18px; margin: -9px 0 0 -9px; rotate: -45deg; }
+}
+
+/* (Dec 15) phones, Early Adopters film: heading breaks after "Our Customers,", sits closer to the top, on a heavier top-down scrim */
+@media (max-width: 760px) {
+  body #chEarly .ch-early-copy { top: 32px; }
+  body #chEarly .ch-early-l1 { display: block; }
+  body #chEarly .ch-early-scrim { background: linear-gradient(180deg, rgba(0,0,0,.85) 0%, rgba(0,0,0,.65) 28%, rgba(0,0,0,.2) 50%, rgba(0,0,0,0) 62%); }
+}
+/* (Dec 15) phones: tighter gap from the quote card down to the dark customer list (was 64 + 120px) */
+@media (max-width: 760px) {
+  body #chEarly { padding-bottom: 32px; }
+  body #chEarly + .ch-list-dark { padding-top: 56px; }
+}
+/* (Dec 15) toolbar menus: the "All …" reset is the eyebrow header; rows lead with their icon */
+.ch-more .bl-menu button.bl-menu-h { min-height: 0; padding: 6px 10px; border-bottom: 0; font-size: 12px; color: color-mix(in srgb, var(--navy) 55%, transparent); }
+.ch-more .bl-menu button.bl-menu-h[aria-checked="true"] { color: var(--navy); }
+.ch-more .bl-mi { display: inline-flex; align-items: center; gap: 12px; }
+.ch-more .bl-mi svg { width: 18px; height: 18px; flex: none; }
+@media (max-width: 760px) {
+  .ch-more .bl-menu.m-sheet button.bl-menu-h { min-height: 0; margin: 4px 0 6px; padding: 6px 8px !important; font-size: 13px !important; border-bottom: 0; }
+  .ch-more .ch-more-h { margin-bottom: 20px; }
 }
