@@ -149,7 +149,7 @@
     // accordion headline number per company, taken from each story's own ROI summary; companies without one show their summary line
     const ACC_STATS = { "Brody Pennell": ["90%", "booking rate, up from ~70%"],
       "Sila Services": ["$100M+", "revenue booked through Avoca this year"], "GBI Pools": ["<5 min", "response time, down from 24 hrs"],
-      "Shipley Energy": ["39 calls", "handled at once on the coldest days"], "Milestone": ["1,000+", "jobs booked a month by AI"],
+      "Shipley Energy": ["39 calls", "handled at once on the coldest days"], "Milestone": ["$10M+", "revenue that flowed through Avoca quarterly"],
       "Granite Comfort": ["9 → 1", "contact centers, with a 20% revenue lift at its pilot brand"] };
     // Sanity's Brody logo is an opaque navy square, which the white logo filter turns into a blank box; use the transparent file
     // hero stills picked over the Sanity hero (Dec 11): Sila = the warehouse hand-truck frame from the Sila film
@@ -225,7 +225,7 @@
     // ---- more customers, blog style (Dec 11): industry chips (from each company's trades), search, product filter, sort, grid / list ----
     // Brody Pennell keeps two cards, Platform Consolidation and Direct Mail; its Customer Service story tells the same
     // four-vendors-into-one story, so it stays reachable by link but is off the grid (Carey, Dec 10)
-    const GRID_HIDE = ["wilson-companies", "aire-serv", "aire-serv-granbury"];  // (Dec 15) Esteban: Wilson Companies and both Aire Serv stories off the grid  // (Dec 15) Esteban: the Brody Customer Service story is back on the grid
+    const GRID_HIDE = ["aire-serv-granbury"];  // (Dec 15, later) Esteban: Wilson Companies and Aire Serv back on the grid, pinned so they show without Load more;  // (Dec 15) Esteban: Wilson Companies and both Aire Serv stories off the grid  // (Dec 15) Esteban: the Brody Customer Service story is back on the grid
     const POOL = ALL.filter((c) => !GRID_HIDE.includes(c.slug));
     const INDS = Object.keys(IND_ICON).filter((n) => POOL.some((c) => industriesOf(c).includes(n)));
     const PRODS = [...new Set(POOL.flatMap((c) => c.products.map(pname)))].sort();
@@ -235,7 +235,7 @@
     const SORTS = [["new", "Newest"], ["old", "Oldest"], ["az", "A–Z"]];
     // default order leads with Brody Pennell's platform story (Dec 11); the other sorts are untouched
     const PIN = "brody-pennell-platform-consolidation";
-    const PINS = [PIN, "granite-comfort", "granite-comfort-people"], pr = (c) => { const i = PINS.indexOf(c.slug); return i < 0 ? 99 : i; }; // (Dec 15) both Granite Comfort stories next, so they show without Load more
+    const PINS = [PIN, "granite-comfort", "granite-comfort-people", "aire-serv", "wilson-companies"], pr = (c) => { const i = PINS.indexOf(c.slug); return i < 0 ? 99 : i; }; // (Dec 15) both Granite Comfort stories next, so they show without Load more
     const sorter = { new: (a, b) => pr(a) - pr(b) || String(b._createdAt).localeCompare(String(a._createdAt)), old: (a, b) => String(a._createdAt).localeCompare(String(b._createdAt)), az: (a, b) => a.name.localeCompare(b.name) };
     const listC = () => { const q = st.q.trim().toLowerCase();
       return POOL.slice().sort(sorter[st.sort]).filter((c) => (!st.ind || industriesOf(c).includes(st.ind)) && (!st.prod || c.products.map(pname).includes(st.prod))
