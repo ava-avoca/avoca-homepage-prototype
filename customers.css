@@ -1026,3 +1026,18 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
   body #chEarly .ch-early-snd { order: 1; } body #chEarly .ch-early-ctl { order: 2; }
   body #chEarly .ch-quote { order: 3; position: relative; inset: auto !important; flex: 0 0 100%; width: auto !important; margin: 0 8px 0 0; box-sizing: border-box; }
 }
+
+/* (Dec 15) phones, customers hero: H1 fills the column on exactly two lines ("Trusted by leading" / "trades businesses"; line 1 is
+   ~6.9em wide, so size = column / 7), left-aligned with its description. Story cards: smaller logo, Read More becomes just the
+   up-right arrow in the top-right corner, so the stat sits at the bottom of the card. */
+@media (max-width: 760px) {
+  .ch-head { text-align: left; }
+  .ch-head h1 { font-size: min(88px, calc((100vw - 40px) / 7)); white-space: normal; }
+  .ch-head p { margin: 0; }
+  #cmsHome .ch-pan-logo { height: 32px; max-width: 160px; }
+  #cmsHome .ch-pan-logo.sq { height: 52px; }
+  #cmsHome .m-swipe .ch-pan-body { padding: 24px; }
+  #cmsHome .ch-pan-more { top: 18px; right: 19px; bottom: auto; width: 44px; height: 44px; padding: 0; font-size: 0; background: transparent; color: #fff; translate: none !important; }
+  #cmsHome .ch-pan-more .btn-blk { left: 0; right: 0; width: 100% !important; background: transparent; color: #fff; }
+  #cmsHome .ch-pan-more .btn-blk :is(.btn-blk-ar, .lt-ico) { width: 22px; height: 22px; margin: -11px 0 0 -11px; rotate: -45deg; }
+}
