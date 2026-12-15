@@ -2773,3 +2773,6 @@ html.js .rs-row:not(.go) > span, html.js .rs-row:not(.go) b { opacity: 1; transf
 
 /* (Dec 15) hero logo bar carries every customer logo (20): a longer loop keeps the same scroll speed as the old 8-logo run */
 .v3-logo-track:has(> .v3-logo-run img:nth-child(13)) { animation-duration: 112s; }
+
+/* (Dec 15) the hero video now fades in only once it is HD (era.js), over a sharp poster: a plain crossfade, no blur-in */
+body[data-era="new"] .era-media video { filter: none !important; transform: none !important; transition: opacity .8s ease !important; }

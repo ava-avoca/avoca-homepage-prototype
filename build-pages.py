@@ -85,7 +85,7 @@ tail = f'''
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="early.js?v={{V}}"></script>
   <script src="listen.js?v={{V}}"></script>
-  <script src="cta-form.js?v=16"></script>
+  <script src="cta-form.js?v=17"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
@@ -412,7 +412,7 @@ _ev_more = _more("Where we meet operators",
      + _t_info("Avoca Events", [("Get invites to the next one", "#evSub")])
      + _t_photo(_ehref(_EV[3]), _eimg(_EV[3], 900), _eday(_EV[3]), _EV[3]["name"], "bx-narrow")) if len(_EV) >= 4 else "",
     "Events")
-_more_css = '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}.1" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <link rel="stylesheet" href="podcast-more.css?v={V}" />\n'
+_more_css = '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}.2" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <link rel="stylesheet" href="podcast-more.css?v={V}" />\n'
 _more_js = '  <script src="segments.js?v={V}"></script>\n  <script src="demo-modal.js?v={V}.5"></script>\n'
 
 # Laid out like linear.app/quality: one screen. The episode's clip loops top right and fades into the ground, the episode
@@ -464,7 +464,7 @@ podcast = phead.replace("{TITLE}", "Trade Secrets: From the Ground Up | Avoca Po
 """ + ptail
 # (Dec 11) nothing under the fold on the podcast page: the story band, episodes band and footer are gone (Esteban)
 podcast = podcast.replace(footer, "", 1)
-podcast = podcast.replace('  <script src="podcast.js?v={V}"></script>', '  <script src="cta-form.js?v=16"></script>\n  <script src="podcast.js?v={V}"></script>', 1)  # (Dec 14) floating label on the subscribe modal
+podcast = podcast.replace('  <script src="podcast.js?v={V}"></script>', '  <script src="cta-form.js?v=17"></script>\n  <script src="podcast.js?v={V}"></script>', 1)  # (Dec 14) floating label on the subscribe modal
 podcast = podcast.replace("</head>", _more_css + "</head>", 1).replace('  <script src="podcast.js?v={V}"></script>', '  <script src="podcast.js?v={V}"></script>\n' + _more_js.rstrip("\n"), 1)
 open("podcast.html", "w").write(podcast.replace("{V}", V).replace("{{V}}", V))
 print("built podcast.html")
@@ -521,7 +521,7 @@ events = ehead.replace("{TITLE}", "Events | Avoca") + "\n" + f"""<body class="cm
 """ + etail
 events = events.replace("</head>", _more_css + "</head>", 1).replace("  </main>\n", "  </main>\n" + _ev_more, 1).replace('  <script src="events.js?v={V}"></script>', '  <script src="events.js?v={V}"></script>\n' + _more_js.rstrip("\n"), 1)
 # (Dec 14) cta-form.js: floating labels + notched focus on the subscribe field, and the demo modal's form
-events = events.replace('  <script src="segments.js', '  <script src="cta-form.js?v=16"></script>\n  <script src="segments.js', 1)
+events = events.replace('  <script src="segments.js', '  <script src="cta-form.js?v=17"></script>\n  <script src="segments.js', 1)
 open("events.html", "w").write(events.replace("{V}", V).replace("{{V}}", V))
 print("built events.html")
 
@@ -873,13 +873,13 @@ SG_BX_OWN = "".join([
 SG_BANDS = {"sila": SG_BX_SILA, "enterprise": SG_BX_ENT, "owner": SG_BX_OWN}
 CP_LOGOS = [("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
             ("l-lodi.svg", "Lodi"), ("l-omnia.svg", "Omnia"), ("l-sila.svg", "Sila"), ("l-straightaway.svg", "Straightaway")]
-chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap" />\n  <link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}.1" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')
+chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic:wdth,wght@75,600&display=swap" />\n  <link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}.2" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <meta name="avoca-copy" content="{COPY}" />\n</head>')
 ctail = f"""
 {cta}
 {footer}
   <script src="btn.js?v=25"></script>
   <script src="nav.js?v=1794969015"></script>
-  <script src="cta-form.js?v=16"></script>
+  <script src="cta-form.js?v=17"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
@@ -1529,7 +1529,7 @@ _dmmore = f"""    <div class="cr-page sg-page dm-more">
   </main>
 {_dmclose}
 {footer}"""  # (Dec 15) Esteban: the demo page gets the site footer
-_dm = demo.replace('<link rel="stylesheet" href="demo.css', '<link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}.1" />\n  <link rel="stylesheet" href="demo.css', 1)
+_dm = demo.replace('<link rel="stylesheet" href="demo.css', '<link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}.2" />\n  <link rel="stylesheet" href="demo.css', 1)
 _dm = _dm.replace('<body class="cms dm-body">', '<body class="cms dm-body dm-long">', 1)
 _dm = _dm.replace('  <main class="dm" id="demoPage">', '  <main id="demoPage">\n  <div class="dm">', 1)
 # the industries ticker stays where it was: along the foot of the first screen, straight under the form
@@ -1948,7 +1948,7 @@ for I in _j.load(open("data/industries.json")):
     pg = pg.replace("<body", "<body data-page-modal", 1)
     # (Dec 14) Esteban: the hero's Book a Demo (href="#demo", the on-page form) opens the modal too: demo-modal.js catches demo.html links
     pg = pg.replace('class="era-cta btn" data-variant="shift" data-tone="blue" data-size="sm" href="#demo"', 'class="era-cta btn" data-variant="shift" data-tone="blue" data-size="sm" href="demo.html"')
-    pg = pg.replace("</head>", '  <link rel="stylesheet" href="demo-modal.css?v={V}.1" />\n</head>', 1)
+    pg = pg.replace("</head>", '  <link rel="stylesheet" href="demo-modal.css?v={V}.2" />\n</head>', 1)
     # the modal is printed before cta-form.js so its custom dropdowns and one-step submit get wired (they bind on load)
     assert '  <script src="cta-form.js' in pg
     pg = pg.replace('  <script src="cta-form.js', _dm_simple(_sgmodal(_IND_MODAL), I['slug']) + '\n  <script src="cta-form.js', 1)
@@ -2180,7 +2180,7 @@ for P in _sg:
   <script src="segments.js?v={{V}}"></script>
   <script src="demo-modal.js?v={{V}}"></script>
 {('  <script>window.AvocaSys = window.AvocaSys || { step: 0, set(i) { this.step = i; } };</script>\n  <script src="features.js?v=37"></script>\n' + _SG_FEAT_JS) if P.get("flow") else ""}
-  <script src="cta-form.js?v=16"></script>
+  <script src="cta-form.js?v=17"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
@@ -2435,7 +2435,7 @@ def _ob_story(s, i):
 """
 _obsp = _obR["split"]
 _ob_close = cta.replace('<section class="cta"', '<section class="cta" id="talk"', 1).replace("<h2>Never Miss a Moment</h2>", f'<h2>{_e(_ob["close"]["title"])}</h2>')
-_obhead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}.1" />\n  <link rel="stylesheet" href="outbound.css?v={V}" />\n</head>')
+_obhead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}.2" />\n  <link rel="stylesheet" href="outbound.css?v={V}" />\n</head>')
 _obhead = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(_ob["meta"])}"', _obhead)
 _obhead = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(_ob["seo_title"])} | Avoca"', _obhead)
 _obhead = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(_ob["meta"])}"', _obhead)
@@ -2510,7 +2510,7 @@ outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" 
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="outbound.js?v={{V}}"></script>
-  <script src="cta-form.js?v=16"></script>
+  <script src="cta-form.js?v=17"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
@@ -3045,7 +3045,7 @@ def _pr_page(P):
     why = "".join(f'<li class="sg-pb{" hw-card hwx" if n < len(art) else ""}"><div class="sg-pb-art oa-art{" hw-art" if n < len(art) else ""}" aria-hidden="true">{art[n] if n < len(art) else ""}</div><div class="sg-pb-body"><h3>{_e(w["title"])}</h3>{f'<p class="sg-pb-text">{_e(w["text"])}</p>' if w.get("text") else ""}</div></li>' for n, w in enumerate(W_["items"]))
     nav2 = H.get("cta2") if (H.get("cta2") or {}).get("in_nav") else None  # cta2 takes the nav's Log in slot instead of sitting in the hero
     ctas = _sgbtn(H["cta"]["label"], H["cta"]["href"]) + (_sgbtn(H["cta2"]["label"], H["cta2"]["href"], "cream") if H.get("cta2") and (not nav2 or H["cta2"].get("in_hero")) else "")  # in_hero: also beside the main CTA (inbound, Dec 11)
-    hd = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}.1" />\n  <link rel="stylesheet" href="outbound.css?v={V}" />\n</head>')
+    hd = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}.2" />\n  <link rel="stylesheet" href="outbound.css?v={V}" />\n</head>')
     hd = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(P["meta"])}"', hd)
     hd = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(P["seo_title"])} | Avoca"', hd)
     hd = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(P["meta"])}"', hd)
@@ -3101,7 +3101,7 @@ def _pr_page(P):
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="outbound.js?v={{V}}"></script>
-{pvjs}  <script src="cta-form.js?v=16"></script>
+{pvjs}  <script src="cta-form.js?v=17"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
@@ -3230,7 +3230,7 @@ def _ip_page(I, slug, label, o, biz=None):
     html = html.replace("</body>", '  <script src="iuc.js?v={V}"></script>\n  <script src="ip.js?v={V}"></script>\n</body>', 1)
     # (Dec 14) Esteban: every Book a Demo on an industry x product page opens the industry page's demo modal, Industry pre-filled
     html = html.replace("<body ", "<body data-page-modal ", 1)
-    if "demo-modal.css" not in html: html = html.replace("</head>", '  <link rel="stylesheet" href="demo-modal.css?v={V}.1" />\n</head>', 1)
+    if "demo-modal.css" not in html: html = html.replace("</head>", '  <link rel="stylesheet" href="demo-modal.css?v={V}.2" />\n</head>', 1)
     assert '  <script src="cta-form.js' in html
     html = html.replace('  <script src="cta-form.js', _dm_simple(_sgmodal(_IND_MODAL), trade_slug) + '\n  <script src="cta-form.js', 1)
     html = html.replace("</body>", '  <script src="demo-modal.js?v={V}.5"></script>\n</body>', 1)
@@ -3274,7 +3274,7 @@ _pttypes = "".join(f'<li><div class="pt-type-img"><img src="{it["img"]}" alt="" 
 _ptsteps = "".join(f'<li class="pt-step">' + (f'<img class="pt-step-img" src="{it["img"]}" alt="" loading="lazy" decoding="async">' if it.get("img") else '<span class="pt-step-img cr-skel"></span>') + f'<span class="pt-step-n">{i + 1}</span><div class="pt-step-box"><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></div></li>' for i, it in enumerate(_pt["steps"]["items"]))
 _PLUS = '<svg class="pt-pm" viewBox="0 0 16 16" aria-hidden="true"><path class="pt-pm-v" d="M8 2v12"/><path d="M2 8h12"/></svg>'
 _ptfaq = "".join(f'<li><details{" open" if i == 0 else ""}><summary><span>{_e(f["q"])}</span>{_PLUS}</summary><p>{_e(f["a"])}</p></details></li>' for i, f in enumerate(_pt["faq"]["items"]))
-pthead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}.1" />\n  <link rel="stylesheet" href="partners.css?v={V}" />\n</head>')
+pthead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}.2" />\n  <link rel="stylesheet" href="partners.css?v={V}" />\n</head>')
 pthead = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(_pt["meta"])}"', pthead)
 pthead = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(_pt["seo_title"])} | Avoca"', pthead)
 pthead = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(_pt["meta"])}"', pthead)
@@ -3391,7 +3391,7 @@ _rfform = f"""<div class="rf-card" data-step="1">
         </div>"""
 _rfrewards = "".join(f'<li class="rf-rw" data-tone="{("b2", "b3")[i % 2]}"><div class="rf-rw-head"><div><h3>{_e(it["name"])}</h3><p>{_e(it["per"])}</p></div><b>{_e(it["amount"])}</b></div><p class="rf-rw-text">{_e(it["text"])}</p></li>' for i, it in enumerate(_RR["items"]))
 _rflogos = "".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy"></li>' for l in _pt["logos"]["items"])
-rfhead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}.1" />\n  <link rel="stylesheet" href="partners.css?v={V}" />\n  <link rel="stylesheet" href="refer.css?v={V}" />\n</head>')
+rfhead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}.2" />\n  <link rel="stylesheet" href="partners.css?v={V}" />\n  <link rel="stylesheet" href="refer.css?v={V}" />\n</head>')
 rfhead = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(_rf["meta"])}"', rfhead)
 rfhead = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(_rf["seo_title"])} | Avoca"', rfhead)
 rfhead = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(_rf["meta"])}"', rfhead)
@@ -3439,7 +3439,7 @@ refer = rfhead.replace("{TITLE}", f'{_e(_rf["seo_title"])} | Avoca') + "\n" + to
 </body>
 </html>
 """
-refer = refer.replace('  <script src="segments.js', '  <script src="cta-form.js?v=16"></script>\n  <script src="segments.js', 1)
+refer = refer.replace('  <script src="segments.js', '  <script src="cta-form.js?v=17"></script>\n  <script src="segments.js', 1)
 open("refer.html", "w").write(refer.replace("{V}", V))
 print("built refer.html")
 
@@ -3708,7 +3708,7 @@ for _f in sorted(glob.glob("*.html")):
     if 'class="cta-m"' not in _p or 'id="demoModal"' in _p or '<script src="cta-form.js' not in _p:
         continue
     if 'href="demo-modal.css' not in _p:
-        _p = _p.replace("</head>", f'  <link rel="stylesheet" href="demo-modal.css?v={V}.1" />\n</head>', 1)
+        _p = _p.replace("</head>", f'  <link rel="stylesheet" href="demo-modal.css?v={V}.2" />\n</head>', 1)
     _p = _p.replace('  <script src="cta-form.js', "<!-- dm-all -->" + _dm_all.replace("{V}", V).replace("{{V}}", V) + "<!-- /dm-all -->" + '\n  <script src="cta-form.js', 1)
     if 'src="demo-modal.js' not in _p:
         _p = _p.replace("</body>", f'  <script src="demo-modal.js?v={V}.5"></script>\n</body>', 1)

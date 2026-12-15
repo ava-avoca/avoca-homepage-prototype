@@ -15,14 +15,37 @@
   const mob = !!v.dataset.muxM && matchMedia("(max-width: 760px)").matches;
   // (Dec 15) the first frame is a <picture class="era-poster"> under the video (index.html), shown from the first paint
   const pid = (mob && v.dataset.muxM) || v.dataset.mux || "WFhFEADn97alnK3kTUPp3pQraP9vpYb3S1qixU6e7K00"; // index.html sets the home cut; build-pages.py swaps in each industry's (data/industries.json hero_mux)
-  // (Dec 14) reveal: blur-fade in on the first played frame (styles.css .is-in); 4 s fallback so a stalled stream still shows its poster
-  const reveal = () => v.classList.add("is-in");
-  v.addEventListener("playing", reveal, { once: true }); setTimeout(reveal, 4000);
-  startMux();
+  // (Dec 15) reveal on quality, not on a timer: the sharp poster stays up while the stream opens on its light rendition,
+  // and the video fades in (styles.css .is-in) once the frames on screen are HD: short side >= 720px, or the stream's
+  // best rendition if that's lower. A connection that never gets there still shows motion after 6 s of real playback.
+  let hls = null, shown = false, t0 = -1;
+  const target = () => { const ls = hls && hls.levels && hls.levels.length ? hls.levels.map((l) => Math.min(l.width || 0, l.height || 0)).filter(Boolean) : [];
+    return ls.length ? Math.min(720, Math.max(...ls)) : 720; };
+  const check = () => {
+    if (shown || v.paused || !v.videoWidth) return;
+    if (t0 < 0) t0 = v.currentTime;
+    if (Math.min(v.videoWidth, v.videoHeight) >= target() || v.currentTime - t0 >= 6) { shown = true; v.classList.add("is-in"); ["resize", "timeupdate", "playing"].forEach((e) => v.removeEventListener(e, check)); }
+  };
+  ["resize", "timeupdate", "playing"].forEach((e) => v.addEventListener(e, check));
+  // (Dec 15) best practice for a muted looping hero: one progressive MP4 (Mux static rendition) plays sharp from the
+  // first frame, with no player library and no quality ramp. Cuts with MP4s enabled in Mux are listed here; anything
+  // else, Save-Data, or an MP4 that fails falls back to the adaptive HLS stream.
+  const MP4 = new Set(["WFhFEADn97alnK3kTUPp3pQraP9vpYb3S1qixU6e7K00", "02bg5JT02zXcM19B00wkrKM00kG01LeR024600RYg7vEABTf02M"]);
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  if (MP4.has(pid) && !saveData) {
+    const big = !mob && innerWidth * (devicePixelRatio || 1) > 1400;
+    const fail = () => { if (shown) return; v.removeAttribute("src"); v.load(); startMux(); };
+    v.addEventListener("error", fail, { once: true });
+    v.preload = "auto"; v.src = `https://stream.mux.com/${pid}/${big ? "1080p" : "720p"}.mp4`;
+    v.play().catch(() => {});
+  } else startMux();
   function startMux() {
   const src = `https://stream.mux.com/${pid}.m3u8`;
   const attach = () => {
-    if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true, startLevel: 0, /* (Dec 15) open on the lightest rendition, then step up */ maxBufferLength: 10, maxMaxBufferLength: 20 }); h.attachMedia(v); h.loadSource(src); }
+    if (window.Hls && Hls.isSupported()) { const h = hls = new Hls({ capLevelToPlayerSize: true, abrEwmaDefaultEstimate: 3e6, /* (Dec 15) assume a normal connection until the first segment is measured */ maxBufferLength: 10, maxMaxBufferLength: 20 });
+      // (Dec 15) open straight on 720p (or the best the player size allows) so the first frame is already HD; ABR then steps up or down from real measurements
+      h.once(Hls.Events.MANIFEST_PARSED, () => { const lv = h.levels; let i = lv.findIndex((l) => Math.min(l.width, l.height) >= 720); if (i < 0) i = lv.length - 1; h.startLevel = i; });
+      h.attachMedia(v); h.loadSource(src); }
     else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src;
     v.play().catch(() => {});
   };

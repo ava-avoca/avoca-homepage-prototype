@@ -35,6 +35,20 @@ class H(http.server.SimpleHTTPRequestHandler):
         self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(src))); self.end_headers(); self.wfile.write(src)
     def do_POST(self):
+        # (Dec 15) Talk to our AI: same hand-off as api/_avoca-forward.js on Vercel (the live site's routes place the call)
+        if self.path in ("/api/demo-call", "/api/try-avoca-lead", "/api/hubspot-try-ai-sync", "/api/hubspot-fallback-lead"):
+            import urllib.request, urllib.error
+            body = self.rfile.read(int(self.headers.get("Content-Length", 0)) or 0) or b"{}"
+            req = urllib.request.Request("https://www.avoca.ai" + self.path, data=body, method="POST", headers={"Content-Type": "application/json", **{k: v for k, v in (("User-Agent", self.headers.get("User-Agent")), ("Referer", self.headers.get("Referer"))) if v}})
+            try:
+                with urllib.request.urlopen(req, timeout=30) as r: code, out = r.status, r.read()
+            except urllib.error.HTTPError as e: code, out = e.code, e.read()
+            except Exception: code, out = 502, b'{"error":"We couldn\'t reach the call service. Try again."}'
+            # (Dec 15) call log: what the page sent and what avoca.ai answered (its demo-call reply includes the upstream place-call answer)
+            import sys, time
+            sys.stderr.write("\n[call-log %s] %s → avoca.ai %s\n  sent: %s\n  got:  %s\n" % (time.strftime("%H:%M:%S"), self.path, code, body.decode("utf-8", "replace"), out.decode("utf-8", "replace")[:4000])); sys.stderr.flush()
+            self.send_response(code); self.send_header("Content-Type", "application/json"); self.send_header("Content-Length", str(len(out))); self.end_headers(); self.wfile.write(out)
+            return
         if self.path == "/__tts":
             return self.tts()
         if self.path == "/__layout":

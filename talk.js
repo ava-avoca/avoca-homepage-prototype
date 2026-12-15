@@ -3,7 +3,7 @@
  *   Erin – squares on deep navy · Alex – circles on bright blue · Tucker – plus marks on rust orange
  * Drag / swipe / arrow keys / wheel move between voices; the ground and the ink blend as you go. Listen plays the voice and
  * drives its object from the audio (analysed live: the clips are served locally from assets/talk/). Then the same details form
- * as /try-avoca, then the call. The call itself is placed by the live site's Speed-to-Lead API, so step 3 links there. */
+ * as /try-avoca, then the call, placed through the live site's own routes (api/demo-call.js → www.avoca.ai/api/demo-call). */
 (() => {
   const D = window.AVOCA_TALK, root = document.getElementById("vox"), cv = document.getElementById("voxCv");
   if (!D || !root || !cv) return;
@@ -303,6 +303,37 @@
   // The form is built once at load, before cta-form.js runs, so it gets the site's standard fields: floating labels on
   // the inputs and the custom searchable dropdowns (cta-form.js upgrades every .cta-f on the page).
   const QUICK = root.hasAttribute("data-quick"); // (Dec 14) /internal/thank-you + /internal/success: phone number only
+  // (Dec 15) the call itself, same as avoca.ai/try-avoca: the lead goes to HubSpot (try-avoca-lead), then demo-call asks
+  // app.avoca.ai to dial. Both run through the live site's routes (api/_avoca-forward.js); step 3 shows only once the
+  // call is placed, otherwise the error stays on the form. Phone-only pages (QUICK) match /try-avoca-quick: the contact
+  // is looked up by number for the greeting, with placeholder email and industry.
+  let sending = false;
+  async function placeCall(fm, err) {
+    if (sending) return; sending = true;
+    const btn = fm.querySelector('button[type="submit"]'); if (btn) btn.setAttribute("aria-busy", "true");
+    const I = S.info, v = voices[S.idx] || {}, C = D.config || {};
+    const leadSource = v.leadSource || C.leadSource || "hvac erin lead source";
+    const post = (route, body) => fetch("/api/" + route, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    let call;
+    if (QUICK) {
+      let firstName = "there";
+      try { const r = await post("hubspot-try-ai-sync", { phone: I.phone, leadSource, page: location.pathname }); const j = await r.json().catch(() => ({})); if (j.firstName) firstName = j.firstName; } catch (_) {}
+      call = { firstName, phone: I.phone, email: `lead+${(I.phone || "").replace(/\D/g, "")}@avoca.ai`, industry: "Other", company: C.company || "Avoca", serviceType: C.serviceType || "HVAC Repair", leadSource, voiceId: v.slug };
+    } else {
+      const q = new URLSearchParams(location.search), hutk = (document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/) || [])[1] || "";
+      post("try-avoca-lead", { form_id: C.formId || "eb950b5c-9c11-4dae-af1b-98b9f32b3472", first_name: I.firstname, last_name: I.lastname, email: I.email, phone: I.phone,
+        company: I.name, industry: I.verticals, crm: I.crm_dropdown, lead_source: leadSource,
+        utm_source: q.get("utm_source") || "", utm_medium: q.get("utm_medium") || "", utm_campaign: q.get("utm_campaign") || "", utm_term: q.get("utm_term") || "", utm_content: q.get("utm_content") || "",
+        hutk, page_uri: location.href, page_name: document.title }).catch(() => {});
+      call = { firstName: I.firstname, lastName: I.lastname, phone: I.phone, email: I.email, industry: I.verticals, company: I.name, serviceType: C.serviceType || "HVAC Repair", leadSource, voiceId: v.slug };
+    }
+    let msg = "";
+    try { const r = await post("demo-call", call); const j = await r.json().catch(() => ({})); console.info("[talk] demo-call", r.status, { sent: call, got: j }); if (!r.ok) msg = j.error || "We couldn't place the call. Try again."; }
+    catch (e) { console.error("[talk] demo-call failed", e); msg = "We couldn't place the call. Try again."; }
+    sending = false; if (btn) btn.removeAttribute("aria-busy");
+    if (msg) { err.textContent = msg; err.hidden = false; return; }
+    toStep(3);
+  }
   function buildForm() {
     const fields = QUICK ? [{ fieldId: "phone", fieldType: "tel", name: "Phone number" }] : (D.fields || []);
     const f = fields.map((x) => {
@@ -328,7 +359,7 @@
       else if (!msg && !QUICK && FREE.test(S.info.email)) msg = "Please use your business email address.";
       else if (!msg && (S.info.phone || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "").length !== 10) msg = "Add a US or Canadian phone number.";
       err.textContent = msg; err.hidden = !msg;
-      if (!msg) toStep(3);
+      if (!msg) placeCall(fm, err);
     });
     fm.addEventListener("change", (e) => e.target.closest(".vox-f")?.classList.remove("bad"));
     fm.addEventListener("input", (e) => e.target.closest(".vox-f")?.classList.remove("bad"));
@@ -379,7 +410,7 @@
     call.innerHTML = `<p class="vox-eb">Calling ${esc(S.info.phone || "you")}</p>
       <h2>${esc(v.name)} is<br>ringing you</h2>
       <p class="vox-callto">Pick up and ask anything.</p>
-      <div class="vox-ask"><p class="vox-note">Prototype: calls are placed from the live page, <a href="https://www.avoca.ai/try-avoca">avoca.ai/try-avoca</a>.</p><button type="button" class="vox-back">Start over</button></div>`;
+      <div class="vox-ask"><button type="button" class="vox-back">Start over</button></div>`;
     call.querySelector(".vox-back").addEventListener("click", () => { S.info = {}; resetForm(); toStep(1); });
     startAsks();
   }
