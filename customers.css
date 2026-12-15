@@ -1032,7 +1032,7 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
    up-right arrow in the top-right corner, so the stat sits at the bottom of the card. */
 @media (max-width: 760px) {
   .ch-head { text-align: left; }
-  .ch-head h1 { font-size: min(88px, calc((100vw - 40px) / 7)); white-space: normal; }
+  .ch-head h1 { font-size: min(80px, calc((100vw - 40px) / 7.7)); white-space: normal; } /* ~10% under full column width (Dec 15) */
   .ch-head p { margin: 0; }
   #cmsHome .ch-pan-logo { height: 32px; max-width: 160px; }
   #cmsHome .ch-pan-logo.sq { height: 52px; }
