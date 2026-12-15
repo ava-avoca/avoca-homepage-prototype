@@ -89,7 +89,7 @@ tail = f'''
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=48"></script>
+  <script src="mobile.js?v=51"></script>
   <script src="devgrid.js?v=6"></script>
   <script src="tokens-model.js?v=2"></script>
   <script src="tokens-panel.js?v=6"></script>
@@ -97,12 +97,12 @@ tail = f'''
 </body>
 </html>
 '''
-V = "467"  # bumped Dec 14 (blog live images, trade links)
+V = "468"  # bumped Dec 14 (blog live images, trade links)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
       <div class="cms-wrap">
-        <header class="ch-head"><h1>Trusted by leading trades businesses</h1><p>Real results from the teams that run on Avoca.</p></header>
+        <header class="ch-head"><h1>Trusted by leading trades businesses</h1></header>
         <div class="ch-feature" id="chFeature"></div>
       </div>
     </section>
@@ -110,7 +110,7 @@ home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
     <section class="ch-early" id="chEarly" aria-label="Our customers, in their own words">
       <video muted loop playsinline preload="none" data-src="assets/customers/early-adopters.mp4?v=2" poster="assets/customers/early-adopters-poster.jpg?v=2" aria-hidden="true"></video>
       <div class="ch-early-scrim" aria-hidden="true"></div>
-      <div class="ch-early-copy"><h2>Our Customers, In Their Own Words</h2><p>The trades teams that put AI through its paces first, and are now pulling ahead.</p></div>
+      <div class="ch-early-copy"><h2><span class="ch-early-l1">Our Customers,</span> In Their Own Words</h2></div>
       <div class="ch-quote" id="chQuotes" role="region" aria-roledescription="carousel" aria-label="Customer quotes" tabindex="-1"></div>
 ''' + EARLY_SND + EARLY_CTL_CH + '''    </section>
     <section class="ch-list ch-list-dark">
@@ -133,7 +133,7 @@ home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
             <div class="bl-views" role="group" aria-label="Layout"><button type="button" class="bl-view" data-view="grid" aria-pressed="true" aria-label="Grid view"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg></button><button type="button" class="bl-view" data-view="list" aria-pressed="false" aria-label="List view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h1.5M5.5 3.5H14M2 8h1.5M5.5 8H14M2 12.5h1.5M5.5 12.5H14" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
           </div>
         </div>
-        <p class="bl-empty" id="blEmpty" hidden>No stories match that yet. Try another industry or search.</p>
+        <div class="bl-empty ch-empty" id="blEmpty" hidden><span class="ch-empty-ic" aria-hidden="true"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></span><p>No stories match that yet. Try another industry or search.</p></div>
         <div class="bl-grid" id="blGrid"></div>
         <div class="bl-more" id="blMoreWrap"><button type="button" class="btn" data-variant="shift" data-tone="navy" id="blMore">Load more</button></div>
       </div>
@@ -172,7 +172,7 @@ guide = head.replace("{TITLE}", "Styles | Avoca").replace("</head>", '  <link re
 ''' + '''
   <script src="tokens-model.js?v={V}"></script>
   <script src="styles-page.js?v={V}"></script>
-  <script src="mobile.js?v=48"></script>
+  <script src="mobile.js?v=51"></script>
 </body>
 </html>
 '''
@@ -805,7 +805,9 @@ CP_BX = "".join([
 ])
 # customers page: the same customer bento sits under the Early adopters film
 _ch = open("customers.html").read()
-open("customers.html", "w").write(_ch.replace("<!--CUST_BX-->", CP_BX))
+# (Dec 15) Esteban: the customer bento tiles are off the customers page (the PE / partner bands keep their own)
+_ch = re.sub(r'    <section class="ch-list ch-list-dark">\n.*?<!--CUST_BX-->.*?</section>\n', '', _ch, count=1, flags=re.S)
+open("customers.html", "w").write(_ch)
 # PE: the customer-stories band is all Sila (figures from the Sila case study, Jan. to Oct. '26; stills from the Sila film)
 def _bx_said(c, text, who):
     return (f'<a class="bx bx-quote" href="/customers/{c["slug"]}"><img class="bx-qlogo" src="{c["logo"]}" alt="Sila Services" loading="lazy">'
@@ -878,7 +880,7 @@ ctail = f"""
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=48"></script>
+  <script src="mobile.js?v=51"></script>
 </body>
 </html>
 """
@@ -1395,7 +1397,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=48"></script>
+  <script src="mobile.js?v=51"></script>
 </body>
 </html>
 """.replace("{footer}", footer)
@@ -1511,7 +1513,7 @@ _DM_PROD = f"""    <section class="ch-list ch-list-dark dm-prod" aria-labelledby
       </div>
     </section>
 """
-_dm_early = _DM_CUST[:_DM_CUST.index('    <section class="ch-list ch-list-dark">')]  # the Early Adopters film stays; the customer bento goes
+_dm_early = _DM_CUST.split('    <section class="ch-list ch-list-dark">')[0]  # the Early Adopters film stays; the customer bento goes
 _dmmore = f"""    <div class="cr-page sg-page dm-more">
     <section class="sg-sec dm-calls" aria-labelledby="dmCalls">
       <div class="cr-wrap">
@@ -2178,7 +2180,7 @@ for P in _sg:
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=48"></script>
+  <script src="mobile.js?v=51"></script>
 </body>
 </html>
 """
@@ -2508,7 +2510,7 @@ outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" 
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=48"></script>
+  <script src="mobile.js?v=51"></script>
 </body>
 </html>
 """
@@ -3099,7 +3101,7 @@ def _pr_page(P):
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=48"></script>
+  <script src="mobile.js?v=51"></script>
 </body>
 </html>
 """
@@ -3346,7 +3348,7 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=48"></script>
+  <script src="mobile.js?v=51"></script>
 </body>
 </html>
 """
@@ -3429,7 +3431,7 @@ refer = rfhead.replace("{TITLE}", f'{_e(_rf["seo_title"])} | Avoca') + "\n" + to
   <script src="demo-modal.js?v={{V}}"></script>
   <script src="refer.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=48"></script>
+  <script src="mobile.js?v=51"></script>
 </body>
 </html>
 """
@@ -3626,7 +3628,7 @@ presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class=
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=48"></script>
+  <script src="mobile.js?v=51"></script>
 </body>
 </html>
 """
