@@ -324,3 +324,9 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-ms-a:is(:hover, :focus-visible) .cr-ms-go { opacity: 1; translate: 0 0; }
 .cr-ms-a:is(:hover, :focus-visible) > span:first-child { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 @media (hover: none) { .cr-ms-go { opacity: 1; translate: 0 0; } }
+/* (Dec 15) Esteban: phones: the team film is shorter and fades to black at the bottom, so the quote card has a ground behind it */
+@media (max-width: 760px) {
+  .cr-team.cr-takeover { min-height: max(72svh, 480px); }
+  .cr-team::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgb(0 0 0 / 0) 30%, rgb(0 0 0 / .55) 58%, #000 88%); }
+}
