@@ -347,3 +347,20 @@ html.cr-intro .cr-title { visibility: hidden; }
 @media (max-width: 760px) {
   .cr-grid100 { justify-content: start; column-gap: 20px; }
 }
+/* (Dec 15) Esteban: a one-line description above the journey header (all sizes); on phones the milestone list stays pinned
+   under the nav while the dots scroll beneath it, so you can watch each one light up */
+.cr-join-k { margin: 0 0 12px !important; font: 500 1rem/1.45 var(--sans) !important; color: color-mix(in srgb, var(--ink) 60%, transparent) !important; }
+@media (max-width: 760px) {
+  .cr-join-in { row-gap: 0; }
+  .cr-join-copy { display: contents; }
+  .cr-join-copy > :not(.cr-ms) { order: -2; }
+  .cr-join-copy h2 { margin-bottom: 8px; }
+  .cr-ms { order: -1; position: sticky; top: var(--cr-stick, 64px); z-index: 2; align-self: start; margin: 0 calc(-1 * var(--pad)) 32px; padding: 20px var(--pad);
+    background: var(--cream); border-bottom: 1px solid var(--rule); }
+}
+@media (max-width: 760px) {
+  .cr-ms { gap: 8px; padding: 16px var(--pad); transition: top .3s ease; }
+  .cr-ms li, .cr-ms-a { font-size: .9375rem; gap: 10px; }
+  .cr-ms li::before { width: 9px; height: 9px; }
+  .cr-ms .cr-ms-go { display: none; } /* the list is a pinned legend here; the links stay tappable on the label */
+}

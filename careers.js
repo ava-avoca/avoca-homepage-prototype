@@ -261,3 +261,10 @@
   heads.forEach((h) => h.addEventListener("click", () => openBf(h.getAttribute("aria-expanded") === "true" ? null : h)));
   if (heads[0]) openBf(heads[0]); // start with the first group (Health & insurance) open
 })();
+
+/* (Dec 15) phones: the pinned milestone list sits right under the nav when it shows, at the top edge when it hides */
+(() => {
+  const ms = document.querySelector(".cr-ms"), nav = document.querySelector(".nav"); if (!ms || !nav) return;
+  let q = 0; const set = () => { q = 0; ms.style.setProperty("--cr-stick", Math.max(0, Math.round(nav.getBoundingClientRect().bottom)) + "px"); };
+  addEventListener("scroll", () => { q ||= requestAnimationFrame(set); }, { passive: true }); set();
+})();

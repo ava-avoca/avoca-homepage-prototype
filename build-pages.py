@@ -1370,7 +1370,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
       <div class="cr-join-in">
         <div class="cr-grid100" id="crGrid100" aria-hidden="true" data-n="{_e(_jn["stat"])}" data-ms="{",".join(str(m["at"]) for m in _jn["milestones"])}" data-hc="{_e(_json.dumps(_jn.get("headcount", [])))}"></div>
         <div class="cr-join-copy">
-          <h2 id="crJoinTitle">{"<br>".join(_e(t) for t in _jn["title"].split(chr(10)))}</h2>
+{f'          <p class="cr-join-k">{_e(_jn["kicker"])}</p>{chr(10)}' if _jn.get("kicker") else ""}          <h2 id="crJoinTitle">{"<br>".join(_e(t) for t in _jn["title"].split(chr(10)))}</h2>
 {f'          <p>{_e(_jn["body"])}</p>{chr(10)}' if _jn.get("body") else ""}          <ol class="cr-ms">{"".join(f'<li data-at="{m["at"]}"' + (' class="now"' if m.get("now") else '') + '>' + (f'<a class="cr-ms-a" href="{_e(m["href"])}"' + (' target="_blank" rel="noopener"' if m["href"].startswith("http") else '') + '>' if m.get("href") else '') + f'<span>{_e(m["label"])}</span>' + ('' if m.get("now") else f'<time>{_e(m["date"])}</time>' if m.get("date") else '<i class="cr-skel cr-ms-skel" aria-label="Date to come"></i>') + (f'<span class="cr-ms-go">{_e(m.get("link", "Read"))}<svg data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>' if m.get("href") else '') + '</li>' for m in _jn["milestones"])}</ol>
         </div>
       </div>
