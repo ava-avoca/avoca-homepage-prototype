@@ -1691,3 +1691,9 @@ dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 40px 36px; }
   .sg-trust-badges { display: contents; }
   .sg-trust-badges img { box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 1; padding: 22px; border: 1.5px solid color-mix(in srgb, var(--navy) 14%, var(--cream-2, #f6f0e5)); }
 }
+/* (Dec 15) Esteban: phones: security bento tiles touch (no gaps; shared edges keep one line), more room round the badges */
+@media (max-width: 760px) {
+  .sg-trust-in { gap: 0; }
+  .sg-trust-badges img { padding: 40px; border-top: 0; }
+  .sg-trust-badges img + img { border-left: 0; }
+}
