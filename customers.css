@@ -1179,3 +1179,10 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
     padding: 24px 20px; border: 0; background: color-mix(in srgb, var(--navy) 5%, transparent); align-items: flex-start; text-align: left; }
   .cms-story .cs-stats:not(.cs-stack) .cs-sv { justify-content: flex-start; }
 }
+/* (Dec 15) phones: the tag row is a full-bleed navy strip */
+@media (max-width: 900px) {
+  html body .cms-story .cs-main > .cs-mtags { max-width: none; margin: 0 calc(-1 * var(--cs-pad, 22px)) 8px; padding: 16px var(--cs-pad, 22px); background: var(--navy); }
+  .cms-story .cs-mtags li { background: transparent; border-color: color-mix(in srgb, var(--cream) 24%, transparent); color: var(--cream); }
+}
+/* (Dec 15) phones: the sidebar is empty now (facts moved under the stats), so it goes */
+@media (max-width: 900px) { .cms-story .cs-side { display: none; } }
