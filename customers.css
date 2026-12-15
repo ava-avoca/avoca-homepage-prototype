@@ -1117,3 +1117,12 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
 @media (max-width: 760px) { .cms-story .cs-body ul { padding: 20px; } }
 .cs-brand { justify-content: center; }
 .cms-story .cs-main > .cs-media { border: 1px solid var(--rule); }
+/* (Dec 15) mobile story card: centre the arrow in its blue box (the icon renders larger than the 18px the -9px margins assumed) */
+@media (max-width: 760px) {
+  #cmsHome .ch-pan-more .btn-blk :is(.btn-blk-ar, .lt-ico) { top: 50%; left: 50%; margin: 0; translate: -50% -50%; }
+}
+/* (Dec 15) mobile film: no heading over the footage and no scrim (heading kept for screen readers) */
+@media (max-width: 760px) {
+  body #chEarly .ch-early-copy { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  body #chEarly .ch-early-scrim { display: none; }
+}
