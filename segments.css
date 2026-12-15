@@ -1665,3 +1665,7 @@ dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 40px 36px; }
   .sg-trust-badges { padding: 0 !important; gap: 20px; }
   .sg-trust-badges img { width: 128px; }
 }
+/* (Dec 15) Esteban: phones: security box gets a grey fill (replaces the outline) and more inner room */
+@media (max-width: 760px) {
+  .sg-trust-in { background: #e9e6e1; border: 0 !important; padding: 40px 32px !important; }
+}
