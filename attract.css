@@ -1098,3 +1098,9 @@ html, body { margin: 0; background: color-mix(in srgb, #0f3a6e 22%, #000); }
 .as-navwrap.hero.hero-slim { position: absolute; top: 0; left: 0; right: 0; height: 0; padding: 0; overflow: visible; background: transparent; z-index: 70; }
 .as-body .nav.float::before { transition: background-color .3s ease, border-color .3s ease; }
 .as-body.at-top .nav.float:not(.open)::before { background: transparent; border-bottom-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* (Dec 15) Esteban: phones: the nav sits inside the page rails (the rails are 16px in from each edge at this width, the same as
+   the nav's own inset), so the logo and Book a Demo clear them by 16px */
+@media (max-width: 760px) {
+  .as-body .nav .nav-bar { padding-inline: 16px; }
+}
