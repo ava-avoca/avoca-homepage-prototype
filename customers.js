@@ -347,6 +347,12 @@
     });
     const sio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); sio.unobserve(e.target); } }), { rootMargin: "0px 0px -15% 0px", threshold: 0 }); // counts once the stat is 15svh up the screen
     document.querySelectorAll("#csStats .cs-delta").forEach((el) => sio.observe(el));
+    // (Dec 15) phones: the stats sit side by side when every number fits its half; otherwise they stack (no divider)
+    const statFit = () => { const box = document.getElementById("csStats"); if (!box) return; box.classList.remove("cs-stack");
+      if (!matchMedia("(max-width: 900px)").matches) return;
+      const tight = [...box.querySelectorAll(".cs-sv")].some((sv) => { const b = sv.querySelector("b"); return b && b.scrollWidth > sv.clientWidth + 1; });
+      box.classList.toggle("cs-stack", tight); };
+    statFit(); addEventListener("resize", statFit); document.fonts?.ready.then(statFit);
 
 
     // body: the Sanity field is lightweight markdown (## headings, - bullets, **bold**, quote bullets, [image n] placeholders)

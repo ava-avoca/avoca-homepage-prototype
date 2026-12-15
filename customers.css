@@ -1137,3 +1137,20 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
 /* (Dec 15) customers grid toolbar: same space above and below the divider */
 .ch-more .bl-bar { padding-bottom: 32px; margin-bottom: 32px; }
 @media (max-width: 760px) { .ch-more .bl-bar { padding-bottom: 24px; margin-bottom: 24px; } }
+/* (Dec 15) phones: story stats side by side when the numbers fit (customers.js adds .cs-stack when they don't; stacked = no divider) */
+@media (max-width: 900px) {
+  .cms-story .cs-stats { grid-template-columns: 1fr 1fr; }
+  .cms-story .cs-stats .cs-stat { padding: 40px 0 40px 20px; }
+  .cms-story .cs-stats .cs-stat:first-child { padding: 40px 20px 40px 0; }
+  .cms-story .cs-stats .cs-delta .cs-sv b { font-size: 56px; }
+  .cms-story .cs-stats .cs-delta .cs-from { font-size: 16px; }
+  .cms-story .cs-stats.cs-stack { grid-template-columns: 1fr; }
+  .cms-story .cs-stats.cs-stack .cs-stat, .cms-story .cs-stats.cs-stack .cs-stat:first-child { padding: 40px 0 0; border-left: 0; }
+  .cms-story .cs-stats.cs-stack .cs-stat:last-child { padding-bottom: 40px; }
+}
+/* (Dec 15) phones, stat band with a quote: big stat left-aligned; the quote's rule sits on the band's left border */
+@media (max-width: 760px) {
+  .cms-story .cs-band.has-q { padding: 40px 24px; gap: 32px; }
+  .cms-story .cs-band.has-q .cs-band-n { align-self: flex-start; min-width: 0; }
+  .cms-story .cs-band.has-q .cs-band-q { margin-left: -26px; padding-left: 26px; }
+}
