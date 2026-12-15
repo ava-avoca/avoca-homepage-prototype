@@ -382,7 +382,7 @@ def _t_info(head, links):
         return f'<a href="{e(h)}"{ext}>{e(t)} {_MARR}</a>'
     return f'<div class="bx bx-quote pm-info"><b class="pm-info-h">{e(head)}</b><span class="pm-links">{"".join(a(t, h) for t, h in links)}</span></div>'
 
-_PD = _jsdata("data/podcast.js"); _pe = sorted(_PD["episodes"], key=lambda x: x["episodeNumber"])
+_PD = _jsdata("data/podcast.js"); _pe = sorted(_PD["episodes"], key=lambda x: (x.get("season") or 1, x["episodeNumber"]))  # season 1 first; S2 episodes carry season
 _pimg = lambda x, w=1600: f'https://image.mux.com/{x["muxPlaybackId"]}/thumbnail.webp?width={w}&time=8'
 _phref = lambda x: f'podcast.html?episode={x["slug"]}'
 _pwho = lambda x: ", ".join(v for v in (x.get("guestName"), x.get("company")) if v)
