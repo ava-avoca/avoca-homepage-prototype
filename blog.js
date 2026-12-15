@@ -97,7 +97,14 @@
     const renderTopics = () => {
       tEl.innerHTML = (authorName ? `<button type="button" class="bl-topic bl-by" aria-pressed="true" data-author>By ${esc(authorName)}<span aria-hidden="true">×</span></button>` : "")
         + topics.map(([n, i]) => `<button type="button" class="bl-topic" aria-pressed="${st.topic === n}" data-t="${n}">${i}${n}</button>`).join("");
+      // (Dec 15) phones: the chips become a Topics button (same UX as Industries on Customers): "All topics" eyebrow, icon per topic
+      const tm = document.getElementById("blTopMenu"); if (!tm) return;
+      tm.innerHTML = `<button type="button" class="bl-menu-h" role="menuitemradio" aria-checked="${!st.topic}" data-top="">All topics</button>`
+        + topics.map(([n, i]) => `<button type="button" role="menuitemradio" aria-checked="${st.topic === n}" data-top="${n}"><span class="bl-mi">${i}${n}</span></button>`).join("");
+      document.getElementById("blTopLbl").textContent = st.topic || "Topics"; document.getElementById("blTopBtn").classList.toggle("on", !!st.topic);
     };
+    document.getElementById("blTopMenu")?.addEventListener("click", (e) => { const b = e.target.closest("[data-top]"); if (!b) return; st.topic = b.dataset.top; st.shown = PAGE; renderTopics(); draw();
+      e.currentTarget.hidden = true; document.getElementById("blTopBtn").setAttribute("aria-expanded", "false"); });
     // sort + view (grid / list) live with the filters; the view is remembered in this browser
     st.sort = "new"; try { st.view = localStorage.getItem("avoca-blog-view") || "grid"; } catch (e) { st.view = "grid"; }
     const SORTS = [["new", "Newest"], ["old", "Oldest"], ["az", "A–Z"]];
@@ -200,7 +207,7 @@
     au.innerHTML = `<p class="bp-eb">Written by</p>` + p.authors.map((a) => `<div class="bp-author">
         ${a.headshot ? `<img src="${img(a.headshot, 160)}" alt="">` : `<span class="bp-ph" aria-hidden="true">${esc(a.name[0])}</span>`}
         <div class="bp-au-txt"><b>${esc(a.name)}</b><span>${esc(a.role)}</span></div>
-        ${a.linkedin ? `<a class="btn" data-variant="block" data-blk="in" data-blk-lock data-tone="cream" href="${esc(a.linkedin)}" target="_blank" rel="noopener">Connect with ${esc(a.name.split(" ")[0])}</a>` : ""}
+        ${a.linkedin ? `<a class="btn bp-connect" data-variant="block" data-blk="in" data-blk-lock data-tone="cream" href="${esc(a.linkedin)}" target="_blank" rel="noopener">Connect with ${esc(a.name.split(" ")[0])}</a>` : ""}
       </div>`).join("");
     // (Dec 11) the author cards sit at the top of the post, above the fold, under the title and dek
     const acts = document.querySelector(".bp-actions");

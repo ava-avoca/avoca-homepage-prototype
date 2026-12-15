@@ -388,3 +388,27 @@ html .blog-post .bp-authors-top .bp-author .btn { margin-left: 0; color: var(--n
   .ch-more .bl-tool { padding: 0 10px; }
 }
 .ch-card2 .ch-card2-desc { display: block; margin-top: -4px; font-size: 15px; font-weight: 500; line-height: 1.45; color: color-mix(in srgb, var(--navy) 70%, transparent); text-wrap: pretty; }
+/* (Dec 15) phones: blog hero visual is square */
+@media (max-width: 900px) { html body .bl-lead { aspect-ratio: 1 / 1; } }
+/* (Dec 15) phones: blog toolbar = Topics, Filter, Sort, then grid/list pushed right (same as Customers); no Connect buttons on author cards */
+@media (max-width: 760px) {
+  .blog-home .bl-topics, .blog-home .bl-search { display: none !important; }
+  .blog-home .bl-pop-ind { display: block; }
+  .blog-home .bl-tools { flex: 1 1 100%; gap: 2px; }
+  .blog-home .bl-views { margin-left: auto; }
+  .blog-home .bl-tool { padding: 0 10px; }
+  .blog-home .bl-menu button.bl-menu-h { min-height: 0; padding: 6px 10px; border-bottom: 0; font-size: 12px; color: color-mix(in srgb, var(--navy) 55%, transparent); }
+  .blog-home .bl-menu.m-sheet button.bl-menu-h { margin: 4px 0 6px; padding: 6px 8px !important; font-size: 13px !important; }
+  .blog-home .bl-mi { display: inline-flex; align-items: center; gap: 12px; } .blog-home .bl-mi svg { width: 18px; height: 18px; flex: none; }
+  .blog-home .bl-bar { padding-bottom: 24px; margin-bottom: 24px; }
+  .bp-connect { display: none !important; }
+}
+/* (Dec 15) post header: an empty lede paragraph added ~36px between the title and the dek */
+.bp-head .cs-lede:empty { display: none; }
+.bp-head .cs-title + .bp-dek, .bp-head .cs-title + .cs-lede:empty + .bp-dek { margin-top: 0; }
+/* (Dec 15) post header authors: a divider above with "Written by" centred on it */
+.bp-authors-top::before { content: "Written by"; grid-column: 1 / -1; display: block; margin: 8px 0 20px; text-align: center; font: 500 12px/1 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--navy) 55%, transparent);
+  background: linear-gradient(var(--rule), var(--rule)) left center / calc(50% - 56px) 1px no-repeat, linear-gradient(var(--rule), var(--rule)) right center / calc(50% - 56px) 1px no-repeat; }
+/* (Dec 15) authors block: same, tighter space under the Written by divider and above the bottom rule (20px each) */
+html .blog-post .bp-authors.bp-authors-top { padding-top: 0; padding-bottom: 20px; }
+html .blog-post .bp-authors-top::before { margin: 0 0 -9px; }

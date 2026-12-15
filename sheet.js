@@ -7,6 +7,8 @@
     ["dialog.dm", ".dm-head > *, .cta-step2:not([hidden]) > .cta-email, .cta-step2:not([hidden]) .cta-fields > :not([aria-hidden=true]), .cta-step2:not([hidden]) > .dm-terms, .cta-step2:not([hidden]) > .btn, .dm-s2:not([hidden]) .cta-fields > *, .dm-s2:not([hidden]) > .dm-terms, .dm-s2:not([hidden]) > .btn"],
     // industry menu sheet: the pinned header, then each trade
     [".era-tag-menu", ":scope > *"],
+    // (Dec 15) podcast Subscribe: heading, line, email, button (or the success state)
+    ["dialog.pd-subdlg", ".pd-subf:not([hidden]) > :not([hidden]), .pd-subok:not([hidden]) > *"],
     // (Dec 15) toolbar menus (customers, blog): phones show them as sheets with a backdrop
     [".bl-menu", ":scope > *", 1],
     // (Dec 15, later) Esteban: form dropdowns are NOT sheets; they open as a list under the field

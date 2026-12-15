@@ -1233,3 +1233,25 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
   html body .cms-story .cs-band:not(.has-q) > i { align-self: auto; width: auto; height: 1px; margin: 32px -24px; background: var(--rule); }
   html body .cms-story .cs-band:not(.has-q) > span { font-size: 17px; line-height: 1.6; max-width: none; }
 }
+/* (Dec 15) phones: stat numbers shrink to fit side by side (customers.js sets --cs-fs, 48px down to 28px) */
+@media (max-width: 900px) { html body .cms-story #csStats .cs-delta .cs-sv b { font-size: var(--cs-fs, 48px); } }
+/* (Dec 15) phones, hero swiper: cards with a loop show its first frame blurred (no still underneath once a frame is in);
+   the active card's blur lifts over the slide (~.5s) and it plays */
+@media (max-width: 760px) {
+  html body #cmsHome .m-swipe .ch-pan.has-frame .ch-pan-img { opacity: 0; transition: none; }
+  html body #cmsHome .m-swipe .ch-pan.has-frame .ch-pan-vid { opacity: 1; filter: brightness(.7) blur(12px); transform: scale(1.06);
+    transition: filter .55s cubic-bezier(.4, 0, .2, 1), transform .55s cubic-bezier(.4, 0, .2, 1); transition-delay: 0s; }
+  html body #cmsHome .m-swipe .ch-pan.has-frame.open.vid-live .ch-pan-vid { filter: none; transform: none; }
+  /* tighter gap under the H1 */
+  html body #cmsHome .ch-head { margin-bottom: 32px; }
+  /* film: sound + pause sit top left over the footage */
+  body #chEarly .ch-early-snd, body #chEarly .ch-early-ctl { position: absolute; top: 16px !important; z-index: 4; }
+  body #chEarly .ch-early-snd { left: 16px !important; } body #chEarly .ch-early-ctl { left: 68px !important; }
+}
+/* (Dec 15) phones: More Stories shows only its first three tags */
+@media (max-width: 760px) { #csMoreTags > :nth-child(n+4) { display: none; } }
+/* (Dec 15) story tiles: title + tags flush with the image edges, tags left-aligned (More Stories cards had 18px side padding) */
+html body a.ch-card2 .bl-card-txt { padding-left: 0; padding-right: 0; }
+/* (Dec 15) More Stories: tags sit closer to the heading */
+html body .cs-more .ch-h2 { margin-bottom: 28px; }
+@media (max-width: 760px) { html body .cs-more .ch-h2 { margin-bottom: 24px; } }

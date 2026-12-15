@@ -212,6 +212,7 @@ blog_home = bhead.replace("{TITLE}", "Blog | Avoca") + "\n" + top + f"""
           <div class="bl-topics" id="blTopics" role="group" aria-label="Filter by topic"></div>
           <div class="bl-tools">
             <label class="bl-search" id="blSearchWrap">{SEARCH_ICO}<input type="search" id="blSearch" placeholder="Search" aria-label="Search articles" autocomplete="off"></label>
+            <div class="bl-pop bl-pop-ind"><button type="button" class="bl-tool" id="blTopBtn" aria-expanded="false" aria-controls="blTopMenu"><span id="blTopLbl">Topics</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="bl-menu" id="blTopMenu" role="menu" hidden></div></div>
             <div class="bl-pop"><button type="button" class="bl-tool" id="blFilterBtn" aria-expanded="false" aria-controls="blFilterMenu">Filter<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h7M12 4.5h2M2 11.5h2M7 11.5h7" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="10.5" cy="4.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="5.5" cy="11.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><div class="bl-menu" id="blFilterMenu" role="menu" hidden></div></div>
             <div class="bl-pop"><button type="button" class="bl-tool" id="blSortBtn" aria-expanded="false" aria-controls="blSortMenu"><span id="blSortLbl">Sort</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="bl-menu" id="blSortMenu" role="menu" hidden></div></div>
             <div class="bl-views" role="group" aria-label="Layout"><button type="button" class="bl-view" data-view="grid" aria-pressed="true" aria-label="Grid view"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg></button><button type="button" class="bl-view" data-view="list" aria-pressed="false" aria-label="List view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h1.5M5.5 3.5H14M2 8h1.5M5.5 8H14M2 12.5h1.5M5.5 12.5H14" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
@@ -321,7 +322,7 @@ phead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V
 ptail = f"""
 {footer}
   <script src="btn.js?v=24"></script>
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="data/podcast.js?v={{V}}"></script>
@@ -426,6 +427,8 @@ podcast = phead.replace("{TITLE}", "Trade Secrets: From the Ground Up | Avoca Po
         <div class="pd-seasons" role="tablist" aria-label="Season" id="pdSeasons"></div>
       </div>
       <div class="pd-bar-r"><button type="button" class="pd-subbtn" id="pdSubOpen" aria-haspopup="dialog">Subscribe</button><a class="pd-x" href="index.html" aria-label="Close">{TX_CLOSE}</a></div>
+      <button type="button" class="pd-mbtn" id="pdMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="pdMenu" aria-label="Podcast menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <div class="bl-menu pd-menu" id="pdMenu" role="menu" aria-label="Podcast menu" hidden></div>
     </header>
     <dialog class="pd-subdlg" id="pdSubDlg" aria-labelledby="pdSubT">
       <button type="button" class="pd-subdlg-x" aria-label="Close" data-close>{TX_CLOSE}</button>
@@ -1367,7 +1370,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
       <div class="cr-join-in">
         <div class="cr-grid100" id="crGrid100" aria-hidden="true" data-n="{_e(_jn["stat"])}" data-ms="{",".join(str(m["at"]) for m in _jn["milestones"])}" data-hc="{_e(_json.dumps(_jn.get("headcount", [])))}"></div>
         <div class="cr-join-copy">
-          <h2 id="crJoinTitle">{"<br>".join(_e(t) for t in _jn["title"].split(chr(10)))}</h2>
+{f'          <p class="cr-join-k">{_e(_jn["kicker"])}</p>{chr(10)}' if _jn.get("kicker") else ""}          <h2 id="crJoinTitle">{"<br>".join(_e(t) for t in _jn["title"].split(chr(10)))}</h2>
 {f'          <p>{_e(_jn["body"])}</p>{chr(10)}' if _jn.get("body") else ""}          <ol class="cr-ms">{"".join(f'<li data-at="{m["at"]}"' + (' class="now"' if m.get("now") else '') + '>' + (f'<a class="cr-ms-a" href="{_e(m["href"])}"' + (' target="_blank" rel="noopener"' if m["href"].startswith("http") else '') + '>' if m.get("href") else '') + f'<span>{_e(m["label"])}</span>' + ('' if m.get("now") else f'<time>{_e(m["date"])}</time>' if m.get("date") else '<i class="cr-skel cr-ms-skel" aria-label="Date to come"></i>') + (f'<span class="cr-ms-go">{_e(m.get("link", "Read"))}<svg data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>' if m.get("href") else '') + '</li>' for m in _jn["milestones"])}</ol>
         </div>
       </div>

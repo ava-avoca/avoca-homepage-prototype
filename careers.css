@@ -324,3 +324,53 @@ html.cr-intro .cr-title { visibility: hidden; }
 .cr-ms-a:is(:hover, :focus-visible) .cr-ms-go { opacity: 1; translate: 0 0; }
 .cr-ms-a:is(:hover, :focus-visible) > span:first-child { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 @media (hover: none) { .cr-ms-go { opacity: 1; translate: 0 0; } }
+/* (Dec 15) Esteban: phones: the team film is shorter and fades to black at the bottom, so the quote card has a ground behind it */
+@media (max-width: 760px) {
+  .cr-team.cr-takeover { min-height: max(72svh, 480px); }
+  .cr-team::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgb(0 0 0 / 0) 30%, rgb(0 0 0 / .55) 58%, #000 88%); }
+}
+/* (Dec 15) Esteban: phones: each value opens in its own coloured row (accordion, first open); the side text is hidden */
+.cr-vbody { display: none; }
+@media (max-width: 760px) {
+  .cr-values .cr-vtext { display: none; }
+  .cr-vside { min-height: 0; }
+  .cr-vbody { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2, .7, .2, 1); }
+  .cr-vbody > div { overflow: hidden; }
+  .cr-vbody p { margin: 0; padding: 0 20px 22px; font: 500 1.0625rem/1.45 var(--sans); color: var(--fg); text-wrap: pretty; }
+  .cr-vrow.open .cr-vbody { grid-template-rows: 1fr; }
+  .cr-vrow .cr-arr { transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+  .cr-vrow.open .cr-arr { transform: rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) { .cr-vbody, .cr-vrow .cr-arr { transition: none; } }
+/* (Dec 15) Esteban: phones: the dot grid spans the full width with a small side inset */
+@media (max-width: 760px) {
+  .cr-grid100 { justify-content: space-between; column-gap: 0; padding: 8px 16px 0; } /* (later) full width again, a little inset */
+}
+/* (Dec 15) Esteban: a one-line description above the journey header (all sizes); on phones the milestone list stays pinned
+   under the nav while the dots scroll beneath it, so you can watch each one light up */
+.cr-join-k { margin: 0 0 12px !important; font: 500 1rem/1.45 var(--sans) !important; color: color-mix(in srgb, var(--ink) 60%, transparent) !important; }
+@media (max-width: 760px) {
+  .cr-join-in { row-gap: 0; }
+  .cr-join-copy { display: contents; }
+  .cr-join-copy > :not(.cr-ms) { order: -2; }
+  .cr-join-copy h2 { margin-bottom: 8px; }
+  .cr-ms { order: -1; position: sticky; top: var(--cr-stick, 64px); z-index: 2; align-self: start; margin: 0 calc(-1 * var(--pad)) 32px; padding: 20px var(--pad);
+    background: var(--cream); border-bottom: 1px solid var(--rule); }
+}
+@media (max-width: 760px) {
+  .cr-ms { gap: 8px; padding: 16px var(--pad); transition: top .3s ease; }
+  .cr-ms li, .cr-ms-a { font-size: .9375rem; gap: 10px; }
+  .cr-ms li::before { width: 9px; height: 9px; }
+  .cr-ms .cr-ms-go { display: none; } /* the list is a pinned legend here; the links stay tappable on the label */
+}
+@media (max-width: 760px) { .cr-ms { z-index: 5; } } /* the pinned list stays above the sticky "N Employees" tag as it scrolls under */
+/* (Dec 15, later) Esteban: phones: a taller section; the film fills the top and fades out, the quote sits low in the black band
+   under it, so the two overlap less. The pause button rides on the quote's top edge (--cq-h from careers.js) */
+@media (max-width: 760px) {
+  .cr-team.cr-takeover { min-height: max(84svh, 600px); }
+  .cr-team.cr-takeover .cr-team-vid { height: calc(100% - 190px); }
+  .cr-team::after { background: linear-gradient(180deg, rgb(0 0 0 / 0) 35%, rgb(0 0 0 / .6) 55%, #000 calc(100% - 190px)); }
+  .cr-team.cr-takeover .cr-team-quote { bottom: 32px; }
+  .cr-team.cr-takeover .cr-vid-btn { left: var(--pad); right: auto; bottom: calc(32px + var(--cq-h, 190px) + 12px); }
+}

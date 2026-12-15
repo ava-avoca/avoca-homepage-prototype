@@ -26,15 +26,17 @@
     const openIt = (i) => { if (!R.tab) return; const it = items[i]; if (!it.classList.contains(R.on)) it.querySelector(R.tab)?.click(); };
     const go = (i) => { lock = 1; row.scrollTo({ left: items[i].offsetLeft - items[0].offsetLeft, behavior: "smooth" }); mark(i); openIt(i); setTimeout(() => (lock = 0), 600); };
     btns.forEach((b, i) => b.addEventListener("click", () => go(i)));
+    // (Dec 15) the card nearest the snap point becomes active as soon as it crosses the halfway mark, so its open
+    // transition runs while it slides in (not after the scroll has stopped)
     row.addEventListener("scroll", () => {
       if (lock || !mq.matches) return;
-      clearTimeout(t);
-      t = setTimeout(() => {
+      cancelAnimationFrame(t);
+      t = requestAnimationFrame(() => {
         const x = row.scrollLeft + items[0].offsetLeft;
         let best = 0, bd = 1e9;
         items.forEach((it, j) => { const d = Math.abs(it.offsetLeft - x); if (d < bd) { bd = d; best = j; } });
         if (best !== cur) { mark(best); openIt(best); }
-      }, 90);
+      });
     }, { passive: true });
     const apply = () => {
       const on = mq.matches;

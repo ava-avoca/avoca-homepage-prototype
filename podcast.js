@@ -24,20 +24,43 @@
 
   // ---------- background clip ----------
   const bg = $("pdBg");
-  let hls = null;
+  // (Dec 15) Esteban: lazy video. The still paints first; the clip only loads once the page has finished
+  // loading and the browser is idle; quick episode switching waits for the picker to settle; nothing loads on Save-Data / 2G;
+  // the clip pauses while it's off screen or the tab is hidden.
+  // hls.js is a deferred tag in the page (Osano blocks third-party scripts injected later); by the load event it is in
+  const loadHls = () => Promise.resolve(window.Hls || null);
+  const net = navigator.connection, LITE = !!(net && (net.saveData || /(^|-)2g$/.test(net.effectiveType || "")));
+  const loaded$ = new Promise((ok) => (document.readyState === "complete" ? ok() : addEventListener("load", ok, { once: true })))
+    .then(() => new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 1500 }) : setTimeout(ok, 200))));
+  let hls = null, clipT = 0, clipN = 0, firstClip = true, onScreen = true, inView = true;
+  const want = () => onScreen && inView && !document.hidden;
+  const sync = () => { const v = bg.querySelector("video"); if (!v || !v.dataset.ready) return; want() ? v.play().catch(() => {}) : v.pause(); };
+  new IntersectionObserver(([en]) => { inView = en.isIntersecting; sync(); }).observe(bg);
+  document.addEventListener("visibilitychange", sync);
   function heroClip(e) {
-    hls?.destroy(); hls = null;
-    bg.innerHTML = `<img src="${thumb(e, 1920)}" alt="">${RM ? "" : '<video muted loop playsinline preload="none"></video>'}`;
+    hls?.destroy(); hls = null; clearTimeout(clipT); const n = ++clipN;
+    bg.innerHTML = `<img src="${thumb(e, 1920)}" alt=""${firstClip ? ' fetchpriority="high"' : ""} decoding="async">`;
     // the short muted preview clip the current site plays on thumbnail hover (/media); the full episode stream if there isn't one
     const clip = e.hoverMuxPlaybackId || e.muxPlaybackId;
-    const v = bg.querySelector("video"); if (!v || !clip) return;
-    const src = `https://stream.mux.com/${clip}.m3u8`;
-    v.addEventListener("playing", () => v.classList.add("on"), { once: true });
-    // hls.js first: desktop Chrome now says it "maybe" plays HLS natively, then fails (MEDIA_ERR_SRC_NOT_SUPPORTED); native only where hls.js can't run (iOS Safari)
-    if (window.Hls?.isSupported()) { hls = new Hls({ capLevelToPlayerSize: true }); hls.loadSource(src); hls.attachMedia(v); }
-    else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src;
-    v.play().catch(() => {});
+    if (RM || LITE || !clip) return;
+    const wait = firstClip ? loaded$ : new Promise((ok) => (clipT = setTimeout(ok, 350)));
+    firstClip = false;
+    wait.then(loadHls).catch(() => null).then((H) => {
+      if (n !== clipN) return; // a newer episode was picked meanwhile
+      const v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.setAttribute("playsinline", "");
+      bg.append(v);
+      const src = `https://stream.mux.com/${clip}.m3u8`;
+      v.addEventListener("playing", () => v.classList.add("on"), { once: true });
+      // hls.js first: desktop Chrome now says it "maybe" plays HLS natively, then fails (MEDIA_ERR_SRC_NOT_SUPPORTED); native only where hls.js can't run (iOS Safari)
+      if (H?.isSupported()) { hls = new H({ capLevelToPlayerSize: true, maxBufferLength: 10, maxMaxBufferLength: 20 }); hls.loadSource(src); hls.attachMedia(v); }
+      else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src;
+      else return;
+      v.dataset.ready = "1";
+      if (want()) v.play().catch(() => {});
+    });
   }
+  // the film overlay pauses the clip; it resumes on close
+  const setOnScreen = (on) => { onScreen = on; sync(); };
 
   // description: two lines then …; when it's cut off, clicking it (or Enter / Space) shows the whole thing, again to fold it
   const dek = $("pdDek");
@@ -142,13 +165,13 @@
     player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${e.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${esc(e.title || e.name)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
     film.hidden = false; film.classList.remove("in"); void film.offsetWidth; film.classList.add("in");
     document.documentElement.style.overflow = "hidden";
-    bg.querySelector("video")?.pause();
+    setOnScreen(false);
     $("pdClose").focus();
   }
   function closeFilm() {
     if (film.hidden) return;
     film.hidden = true; player.innerHTML = ""; document.documentElement.style.overflow = "";
-    bg.querySelector("video")?.play().catch(() => {});
+    setOnScreen(true);
     opener?.focus?.();
   }
   $("pdPlay").addEventListener("click", openFilm);
@@ -199,4 +222,31 @@
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) a.goToAndStop(m.tm + m.dr - 1, true); else a.playSegments([m.tm, m.tm + m.dr], true);
     }).catch(() => {});
   });
+})();
+
+/* (Dec 15) Phones: the bar is logo + show name + a menu button; the menu opens as a bottom sheet (sheet.js) with the seasons,
+   Subscribe and the way back home. The season rows drive the (hidden) season tabs, so the strip logic stays in one place. */
+(() => {
+  const btn = document.getElementById("pdMenuBtn"), menu = document.getElementById("pdMenu"), tabs = document.getElementById("pdSeasons");
+  if (!btn || !menu || !tabs) return;
+  const ICON = {
+    sub: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11v8.5h-11zM2.5 4.5L8 9l5.5-4.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
+    home: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.2 3.8L3 8l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
+  };
+  const render = () => {
+    const seasons = [...tabs.querySelectorAll(".pd-season")];
+    menu.innerHTML = `<p class="bl-menu-h">Seasons</p>`
+      + seasons.map((b) => `<button type="button" role="menuitemradio" class="pd-mseason" data-s="${b.dataset.s}" aria-checked="${b.getAttribute("aria-selected")}">${b.textContent}</button>`).join("")
+      + `<button type="button" role="menuitem" class="pd-mact" data-act="sub"><span class="bl-mi">${ICON.sub}Subscribe</span></button>`
+      + `<a role="menuitem" class="pd-mact" href="index.html"><span class="bl-mi">${ICON.home}Back to Avoca</span></a>`;
+  };
+  const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+  btn.addEventListener("click", (e) => { e.stopPropagation(); if (!menu.hidden) return close(); render(); menu.hidden = false; btn.setAttribute("aria-expanded", "true"); menu.querySelector("button")?.focus({ preventScroll: true }); });
+  menu.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const s = e.target.closest(".pd-mseason"); if (s) { tabs.querySelector(`.pd-season[data-s="${s.dataset.s}"]`)?.click(); close(); return; }
+    if (e.target.closest('[data-act="sub"]')) { close(); document.getElementById("pdSubOpen")?.click(); }
+  });
+  document.addEventListener("click", () => { if (!menu.hidden) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { close(); btn.focus(); } });
 })();

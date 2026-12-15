@@ -176,8 +176,20 @@
     // active panel: opens on its still, then the story's loop (Mux) blur-fades in after 1s; closed panels pause and drop back to the still
     const PAN_VID = { "Sila Services": "y6i7zoryusYRIUq00o3n2lfUXuP012GEC583OOOJw3Mm4", "Brody Pennell": "mB02QvuewYlR26fkzu780202R01WQq556fxH016ucXi17gQs" };
     const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // (Dec 15) phones: a card with a loop shows the loop's first frame (blurred) instead of its still; when the swiper brings it
+    // into place the blur lifts and it plays, in step with the slide. Leaving cards blur back and pause.
+    const MOB = matchMedia("(max-width: 760px)");
+    const mkVid = (x, id) => { let v = x.querySelector(".ch-pan-vid"); if (v) return v;
+      v = document.createElement("video"); v.className = "ch-pan-vid"; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "auto"; v.setAttribute("aria-hidden", "true");
+      x.querySelector(".ch-pan-img").after(v); const src = `https://stream.mux.com/${id}.m3u8`;
+      if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true, maxBufferLength: 10, maxMaxBufferLength: 20 }); h.attachMedia(v); h.loadSource(src); } else v.src = src;
+      v.addEventListener("loadeddata", () => x.classList.add("has-frame"), { once: true }); return v; };
     function vidFor(x, on) {
       clearTimeout(x._vt); const id = PAN_VID[panels[+x.dataset.i]?.name]; if (!id || RM) return;
+      if (MOB.matches) { const v = mkVid(x, id);
+        if (on) { v.play().catch(() => {}); x.classList.add("vid-live"); }
+        else { x.classList.remove("vid-live"); x._vt = setTimeout(() => { if (!x.classList.contains("open")) { v.pause(); v.currentTime = 0; } }, 500); }
+        return; }
       let v = x.querySelector(".ch-pan-vid");
       if (!on) { x.classList.remove("vid-on"); if (v) { v.classList.remove("on"); setTimeout(() => { if (!x.classList.contains("open")) v.pause(); }, 2000); } return; }
       x._vt = setTimeout(() => {
@@ -188,6 +200,7 @@
         v.play().catch(() => {}); if (v.readyState >= 3) show(); else v.addEventListener("playing", show, { once: true });
       }, 500);
     }
+    if (MOB.matches && !RM) acc.querySelectorAll(".ch-pan").forEach((x) => { const id = PAN_VID[panels[+x.dataset.i]?.name]; if (id) mkVid(x, id); });
     vidFor(acc.querySelector(".ch-pan.open"), true); acc.querySelector(".ch-pan.open")?.classList.add("settled");
     // (Dec 15) only the open panel's video plays, and only while the row is on screen: it pauses when scrolled away, resumes on return
     new IntersectionObserver(([e]) => { const v = acc.querySelector(".ch-pan.open .ch-pan-vid"); if (!v) return; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.2 }).observe(acc);
@@ -348,10 +361,13 @@
     const sio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); sio.unobserve(e.target); } }), { rootMargin: "0px 0px -15% 0px", threshold: 0 }); // counts once the stat is 15svh up the screen
     document.querySelectorAll("#csStats .cs-delta").forEach((el) => sio.observe(el));
     // (Dec 15) phones: the stats sit side by side when every number fits its half; otherwise they stack (no divider)
-    const statFit = () => { const box = document.getElementById("csStats"); if (!box) return; box.classList.remove("cs-stack");
+    const statFit = () => { const box = document.getElementById("csStats"); if (!box) return; box.classList.remove("cs-stack"); box.style.removeProperty("--cs-fs");
       if (!matchMedia("(max-width: 900px)").matches) return;
-      const tight = [...box.querySelectorAll(".cs-sv")].some((sv) => { const b = sv.querySelector("b"); return b && b.scrollWidth > sv.clientWidth + 1; });
-      box.classList.toggle("cs-stack", tight); };
+      // shrink the numbers (48px down to 28px) until each fits its half; stack only if even 28px overflows
+      const over = () => [...box.querySelectorAll(".cs-sv")].some((sv) => { const b = sv.querySelector("b"); return b && b.scrollWidth > sv.clientWidth + 1; });
+      let fs = 48; box.style.setProperty("--cs-fs", fs + "px");
+      while (over() && fs > 28) { fs -= 2; box.style.setProperty("--cs-fs", fs + "px"); }
+      if (over()) { box.style.removeProperty("--cs-fs"); box.classList.add("cs-stack"); } };
     statFit(); addEventListener("resize", statFit); document.fonts?.ready.then(statFit);
 
 
