@@ -1248,3 +1248,5 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
   body #chEarly .ch-early-snd, body #chEarly .ch-early-ctl { position: absolute; top: 16px !important; z-index: 4; }
   body #chEarly .ch-early-snd { left: 16px !important; } body #chEarly .ch-early-ctl { left: 68px !important; }
 }
+/* (Dec 15) phones: More Stories shows only its first three tags */
+@media (max-width: 760px) { #csMoreTags > :nth-child(n+4) { display: none; } }
