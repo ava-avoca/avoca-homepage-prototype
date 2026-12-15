@@ -80,7 +80,7 @@
     "lodi-garage-door-record-months": "Lodi: New-Build Warranty, Done Right", "brody-pennell-platform-consolidation": "Brody Pennell: Four Platforms to One",
     "brody-pennell-customer-service-legacy": "Brody Pennell: Customer Service Legacy" };
   // white logo shown over the navy hover; local transparent files where Sanity's logo has a solid ground
-  const CARD_LOGO = { "Brody Pennell": "assets/customers/brody-white.svg", "GBI Pools": "assets/customers/gbi-logo.png?v=4", "Shipley Energy": "assets/customers/shipley-white.png?v=1" };
+  const CARD_LOGO = { "Brody Pennell": "assets/customers/brody-white.svg", "GBI Pools": "assets/customers/gbi-logo.png?v=4", "Shipley Energy": "assets/customers/shipley-white.png?v=1", "Lodi Garage Door": "assets/customers/lodi-lg.webp" }; // Lodi: Sanity has the round badge, which whitens to a blank disc
   // (Dec 15) Esteban: the card title is just the customer; what followed the ":" sits under it as the description
   const cardHead = (c) => { const t = CARD_T[c.slug] || c.headline || c.title || c.name, k = t.indexOf(":");
     if (k > 0) return [t.slice(0, k).trim(), t.slice(k + 1).trim()];
@@ -156,7 +156,7 @@
     const PAN_IMG = { "Sila Services": "assets/segments/sila-stock.jpg?v=2", "Brody Pennell": "assets/customers/brody-main.jpg?v=1",
       "Shipley Energy": "assets/customers/shipley-main.jpg?v=1", "GBI Pools": "assets/customers/gbi-main.jpg?v=1", "Milestone": "assets/customers/milestone.jpg" };
     const PAN_LOGO = { "Brody Pennell": "assets/customers/brody-white.svg" };
-    const PAN_LOGO_W = { "Shipley Energy": "assets/customers/shipley-white.png?v=1" }; // wide logos pre-whitened with their layers kept
+    const PAN_LOGO_W = { "Shipley Energy": "assets/customers/shipley-white.png?v=1", "Lodi Garage Door": "assets/customers/lodi-lg.webp" }; // Lodi: Sanity has the round badge, which whitens to a blank disc // wide logos pre-whitened with their layers kept
     acc.innerHTML = panels.map((c, i) => { const s = ACC_STATS[c.name] ? { big: ACC_STATS[c.name][0], text: ACC_STATS[c.name][0] + " " + ACC_STATS[c.name][1] } : null;
       return `<div class="ch-pan${i ? "" : " open"}" role="listitem" data-i="${i}">
         <img class="ch-pan-img" src="${PAN_IMG[c.name] || img(c.hero || c.thumb, 1400)}" alt="" ${i ? 'loading="lazy"' : ""}>
