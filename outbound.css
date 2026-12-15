@@ -1416,10 +1416,10 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 }
 /* (Dec 15) Esteban: phones: the hero animation fades in once it is fully loaded (outbound.js adds .is-in), never mid-load */
 @media (max-width: 767px) {
-  .ob-film-anim { opacity: 0; translate: 0 10px; transition: opacity .6s cubic-bezier(.2, .7, .2, 1), translate .6s cubic-bezier(.2, .7, .2, 1); }
-  .ob-film-anim.is-in { opacity: 1; translate: none; }
+  .ob-film-anim { transition: opacity .6s cubic-bezier(.2, .7, .2, 1), translate .6s cubic-bezier(.2, .7, .2, 1); }
+  .ob-film-anim.fade-wait:not(.is-in) { opacity: 0; translate: 0 10px; } /* hidden only once outbound.js has taken charge of revealing it */
 }
-@media (max-width: 767px) and (prefers-reduced-motion: reduce) { .ob-film-anim { translate: none; transition: opacity .2s linear; } }
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) { .ob-film-anim, .ob-film-anim.fade-wait:not(.is-in) { translate: none; transition: opacity .2s linear; } }
 /* (Dec 15) phones: each hero animation's frame is its known phone height from the first paint (outbound.js ANIM_H; the animation's
    posted height fine-tunes it), so the page below never jumps when the animation loads */
 @media (max-width: 767px) {

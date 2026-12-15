@@ -129,7 +129,9 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
       let c = 0; try { c = +localStorage.getItem(hkey()); } catch (_) {}
       if (!(c > 100)) { const m = (f.dataset.src || "").match(/assets\/([^/]+)\/hero\//); c = m ? ANIM_H[m[1]] || 0 : 0; }
       if (c > 100) { box.style.aspectRatio = "auto"; box.style.height = c + "px"; } }
-    if (q !== last) { last = q; f.classList.remove("is-in"); f.src = q; }
+    if (q !== last) { last = q;
+      if (PHONE.matches) { f.classList.add("fade-wait"); f.classList.remove("is-in"); clearTimeout(f.__fadeT); f.__fadeT = setTimeout(() => f.classList.add("is-in"), 3000); } // never left hidden
+      f.src = q; }
   };
   // phones: the dashboards and site scenes run wider than the 840-px card (up to 1,200). The frame is same-origin, so
   // wrap its render(t) and scale the stage down just enough to keep the card (#glass) inside the screen, with 12 px a side
@@ -157,7 +159,8 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
     if (!PHONE.matches) return;
     const t0 = performance.now();
     const wait = () => { const cw = f.contentWindow;
-      if ((cw && cw.__ready) || performance.now() - t0 > 4000) requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add("is-in")));
+      let ok = performance.now() - t0 > 2500; try { ok = ok || !!(cw && cw.__ready); } catch (_) { ok = true; }
+      if (ok) requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add("is-in")));
       else requestAnimationFrame(wait); };
     wait();
   });

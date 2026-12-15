@@ -466,6 +466,6 @@ window.render = function (t) {
 };
 document.fonts.ready.then(() => { buildSZ(); window.render(11); window.render(+(Q.get('t') || 0)); window.__ready = true; });
 // Plays the 24 s loop when opened in a browser; ?t=<seconds> shows one frame; the renderer (headless) drives render(t) itself.
-if (!navigator.webdriver && !Q.has("t")) document.fonts.ready.then(() => { const t0 = performance.now(); const tick = (now) => { window.render((now - t0) / 1000 + (M ? 22.7 : 0)); requestAnimationFrame(tick); }; // phones: a fresh load starts where the tiles fade in (t=0 lands mid-glide) requestAnimationFrame(tick); });
+if (!navigator.webdriver && !Q.has("t")) document.fonts.ready.then(() => { const t0 = performance.now(); const tick = (now) => { window.render((now - t0) / 1000 + (M ? 22.7 : 0)); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }); // phones: a fresh load starts where the tiles fade in (t=0 lands mid-glide)
 </script>
 </body></html>
