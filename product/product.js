@@ -248,7 +248,7 @@
   const PH_OF = (step) => step === 0 ? "open" : step === 1 ? "leads" : step === 2 ? "call" : step === 3 ? "ob" : step === 6 ? "job" : step === 4 ? "soon" : "os";
   function usePhase(live, step, direct) {
     // (Dec 14) direct (phones, one stage per step): start already in this step's layout, so nothing morphs in from the dots
-    const [ph, setPh] = useState(direct ? PH_OF(step) : "dots");
+    const [ph, setPh] = useState(direct ? (step === 0 ? "hand" : PH_OF(step)) : "dots"); // (Dec 15) phones: step 0 opens on its filled pages, never the wireframe panes
     useEffect(() => {
       const ts = [], at = (ms, p) => ts.push(setTimeout(() => setPh(p), ms));
       if (direct) return () => ts.forEach(clearTimeout); // step 0 hands off once its sites frame has loaded (VSites)
@@ -264,7 +264,7 @@
   function VSites({ live, step, direct }) {
     const frame = useRef(null), [ph, setPh] = usePhase(live, step, direct), [loaded, setLoaded] = useState(false);
     // (Dec 14) phones: the frame swap waits for the sites iframe, so it never shows half-loaded and then restarts
-    useEffect(() => { if (!direct || step !== 0 || !loaded) return; const t = setTimeout(() => setPh("hand"), 350); return () => clearTimeout(t); }, [loaded]);
+    useEffect(() => { if (!direct || step !== 0 || !loaded) return; const t = setTimeout(() => send({ play: true, filled: true }), 150); return () => clearTimeout(t); }, [loaded]);
     const send = (msg) => { const f = frame.current; f && f.contentWindow && f.contentWindow.postMessage(msg, "*"); };
     useEffect(() => { if (ph === "hand") send({ play: true }); else if (ph === "dots" || ph === "open") send({ reset: true }); }, [ph]);
     const pos = P[ph] || (ph === "fold" ? P.hug : P.open);
@@ -284,7 +284,7 @@
       : ph === "co" ? ["ob co" + (i === act ? " on" : ""), `<b>${COACH[i].sc}</b>`] : ph === "os" ? ["os", CUBE[i].svg] : ph === "soon" ? ["sn", ""] : ["", ""];
     const pick = (i) => { if (ring && i <= last) { setAct(i); setHold(true); } };
     const unpick = () => ring && setHold(false);
-    return html`<div class=${"pdA ph-" + ph + (live ? " live" : "") + sc}>
+    return html`<div class=${"pdA ph-" + ph + (live ? " live" : "") + (loaded ? " ld" : "") + sc}>
       <div class="deck">
         ${SITES.map((s, i) => html`<div class="dw" data-i=${i} style=${{ left: pos[i][0] + "px", top: pos[i][1] + "px", zIndex: ph === "call" ? i + 1 : 10 - i }}>
           <div class=${"site " + look(i)[0]} style=${ph === "os" ? { "--i": i, "--cp0": CUBE[i].cp0, "--cp1": CUBE[i].cp1, "--cw": CUBE[i].w + "px", "--ch": CUBE[i].h + "px" } : { "--i": i }} dangerouslySetInnerHTML=${{ __html: look(i)[1] }}
@@ -292,7 +292,7 @@
             role=${ring && i <= last ? "button" : null} aria-label=${ring && i <= last ? (D[i].name + (D[i].lab ? " · " + D[i].lab : "")) : null} aria-pressed=${ring && i <= last ? String(i === act) : null}></div></div>`)}
         <span class="cpbg" aria-hidden="true"></span>
         <span class="soon">Coming soon</span>
-        <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=7" title="Customer landing pages" loading="eager" onLoad=${() => setLoaded(true)}></iframe>
+        <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=8" title="Customer landing pages" loading="eager" onLoad=${() => setLoaded(true)}></iframe>
       </div>
       <svg class="wires" viewBox="0 0 720 752" aria-hidden="true">
         ${[192, 318, 402, 486, 570].map((x, k) => html`<path d=${`M${x} 156 V214`} pathLength="1" style=${{ "--d": 800 + k * 50 + "ms" }} />`)}

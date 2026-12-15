@@ -534,3 +534,22 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 }
 /* phones (Dec 15): the enlarged type made the job title run into the customer chip; the chip keeps the name only */
 .pd-m .pdA .ome-t small { display: none; }
+/* phones (Dec 15): call transcripts read vertically (speaker over line) with more air; lines grow in at the bottom and
+   push the earlier ones up under a top fade, so the moment keeps its size */
+@media (max-width: 760px) {
+  .pd-m .pdA .tv.cv { justify-content: flex-end; gap: 0; overflow: hidden; padding-top: 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 34%); mask-image: linear-gradient(to bottom, transparent 0, #000 34%); }
+  .pd-m .pdA .tv.cv .tl { display: flex; flex-direction: column; gap: 6px; flex: none; max-height: 0; margin: 0; overflow: hidden; }
+  .pd-m .pdA.s3 .tv.cv .tl, .pd-m .pdA.s2 .tv.cv .tl { animation: pdTlGrow .7s var(--e) both; animation-delay: var(--d); }
+  .pd-m .pdA .tv.cv .okp { flex: none; max-height: 0; overflow: hidden; }
+  .pd-m .pdA.s3 .tv.cv .okp, .pd-m .pdA.s2 .tv.cv .okp { animation: pdTlGrow .7s var(--e) both; animation-delay: var(--d); }
+}
+@keyframes pdTlGrow { from { max-height: 0; margin-top: 0; opacity: 0; transform: translateY(12px); } to { max-height: 240px; margin-top: 30px; opacity: 1; transform: none; } }
+/* phones (Dec 15): step 0 starts on its filled pages; the frame fades in once loaded instead of showing wireframe panes first */
+.pd-m .pdA.ph-hand .site { opacity: 0; transition: none; }
+.pd-m .pdA.ph-hand .stats { transition: opacity .35s ease; }
+.pd-m .pdA.ph-hand:not(.ld) .stats { opacity: 0; }
+/* phones (Dec 15): lead sources show their logos from the first frame; only the conversation animates */
+@media (max-width: 760px) { .pd-m .pdA .site.ld > * { animation: none; } .pd-m .pdA .site.ld { transition: none; } }
+/* phones (Dec 15): status tags (ETA, booked, confirmed) get real vertical padding */
+@media (max-width: 760px) { .pd-m .pdA .okp { height: auto; padding: 14px 18px; line-height: 1.1; } }

@@ -568,3 +568,49 @@
   .cta-m a { height: 60px; display: grid; place-items: center; font-size: 17px; font-weight: 500; border: 1.5px solid var(--navy); color: var(--navy); background: var(--cream); text-decoration: none; }
   .cta-m .cta-m-demo { background: var(--navy); color: var(--cream); }
 }
+/* product suite on phones (Dec 15): a hairline divides each product from the next, with a little more air around it */
+@media (max-width: 760px) {
+  #features .ft-item + .ft-item { margin-top: 48px; padding-top: 48px; border-top: 1px solid color-mix(in srgb, var(--navy) 18%, transparent); }
+}
+/* product suite on phones (Dec 15): title sits tight on its description; more air before the link and the product moment */
+@media (max-width: 760px) {
+  #features .ft-item .ft-head { min-height: 0 !important; height: auto !important; padding-top: 0; padding-bottom: 0; }
+  #features .ft-item .ft-inner > p { margin-top: 8px !important; margin-bottom: 0 !important; }
+  #features .ft-item .ft-go { margin-top: 36px !important; }
+  #features .ft-item .ft-mpanel { margin-top: 36px !important; }
+}
+@media (max-width: 760px) { #features .ft-sticky { padding-bottom: 56px !important; } } /* less air under the last product before the section line (Dec 15) */
+/* mobile menu (Dec 15): Log in is a full-width grey button under Book a Demo / Talk to our AI */
+@media (max-width: 760px) {
+  .m-actions .m-signin { grid-column: 1 / -1; background: color-mix(in srgb, var(--navy) 9%, var(--cream)); border-color: transparent; color: var(--navy); }
+}
+/* phones (Dec 15): Take the Wheel cards get more vertical padding */
+@media (max-width: 760px) { body .ct-card { padding: 40px 24px !important; } }
+/* phones (Dec 15): FAQ rows keep the + clear of the right edge */
+@media (max-width: 760px) { body .hfaq.hfaq-in { padding-left: 20px !important; padding-right: 20px !important; } body .hfaq-i summary { padding-right: 4px; } }
+/* phones (Dec 15): closing CTA is a square sky tile with one hugging Book a Demo button */
+@media (max-width: 760px) {
+  body .cta { height: auto !important; min-height: 0 !important; aspect-ratio: 1 / 1; }
+  body .cta .cta-blue { opacity: .18; }
+  body .cta .cta-grain { opacity: .35; }
+  body .cta-m { display: flex !important; justify-content: center; width: 100%; margin: 20px auto 0; }
+  body .cta-m .cta-m-ai { display: none !important; }
+  body .cta-m .cta-m-demo { width: auto; height: 52px; padding: 0 28px; font-size: 16px; border-color: var(--navy); }
+}
+@media (max-width: 760px) {
+  body .cta-m { flex-direction: column; align-items: center; margin-top: 12px; }
+  body .cta-m .cta-m-sub { margin: 0 0 28px; font-size: 18px; font-weight: 500; line-height: 1.4; color: var(--cream); }
+}
+/* phones (Dec 15): the demo modal is just the form: no photo slider, no logo strip */
+@media (max-width: 760px) { body .dm .dm-art, body .dm .dm-trust { display: none !important; } }
+/* phones (Dec 15): every demo modal is the plain sheet (as the industry pages' dm-simple): inputs only, as tall as its content */
+@media (max-width: 760px) {
+  dialog.dm:not(.dm-simple) { height: auto !important; max-height: 92svh; background: var(--cream); }
+  dialog.dm:not(.dm-simple) .dm-in { display: block; height: auto; grid-template-rows: none; }
+  dialog.dm:not(.dm-simple) .dm-side { display: block; padding: 0; max-height: none; }
+  dialog.dm:not(.dm-simple) .dm-head { padding: 28px 76px 0 24px; }
+  dialog.dm:not(.dm-simple) .dm-x { top: 16px; right: 16px; }
+  dialog.dm:not(.dm-simple) .dm-card { flex: none; background: none; border: 0; padding: 0 24px calc(24px + env(safe-area-inset-bottom)); overflow: visible; height: auto; }
+  dialog.dm:not(.dm-simple) .dm-form { flex: none; display: block; padding: 24px 0 0; }
+  dialog.dm:not(.dm-simple) :is(.cta-email, .cta-f, .cta-f input, .cta-f select, .cta-email input) { background-color: #fff; }
+}
