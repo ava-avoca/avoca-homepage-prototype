@@ -183,6 +183,30 @@ body { font-family: InterV, -apple-system, sans-serif; color: var(--ink); -webki
 .av { overflow:hidden; }
 .av img { width:100%; height:100%; object-fit:cover; display:block; filter:saturate(.88) contrast(1.04); }
 .dot i { display:none; }
+/* phones (m=1): a 440 card (scale ~.83 at 390); the prompt wraps to two lines in the 128px bar, messages land ~12px on screen,
+   labels ~12-13px; campaign rows put the key over the value, and the weekly chart is one row per day */
+.m #L0 { padding:32px 22px 32px 24px; } .m #ptext { font-size:22px; line-height:32px; width:auto; margin-right:118px; white-space:pre-wrap; }
+.m .caret { height:26px; vertical-align:-5px; } .m #btns { right:20px; top:30px; gap:10px; } .m .ib { width:46px; height:46px; border-radius:13px; }
+.m #attach i { font-size:21px !important; } .m #send i { font-size:20px !important; }
+.m #L1, .m #L2 { padding:24px; } .m #L3 { padding:26px 24px; }
+.m .bubble-me { font-size:14.5px; line-height:20px; padding:10px 14px; max-width:300px; } .m .avo { margin-top:16px; } .m .shimmer, .m .avo-ready { font-size:15.5px; } .m .avo-ready { top:4px; }
+.m .phead { padding:14px 16px; } .m .ptitle { font-size:18px; }
+.m .prow { display:block; height:auto; padding:9px 16px 10px; font-size:15px; } .m .prow .k { width:auto; font-size:14.5px; margin-bottom:5px; }
+.m .arrow { font-size:15px; } .m .step { font-size:14.5px; padding:3px 8px; gap:5px; } .m .step i { font-size:14px; }
+.m .pfoot { padding:12px 14px; } .m .btn { font-size:15px; padding:9px 18px; }
+.m .tx { gap:10px; } .m .b { font-size:14.5px; line-height:20px; padding:9px 13px; text-wrap:balance; } .m .msg .mark { width:26px; height:26px; }
+.m .booked { margin-top:14px; padding:11px 14px; } .m .bk1 { font-size:15.5px; }
+.m .rtitle { font-size:21px; } .m .tl { font-size:15px; }
+.m .tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px; } .m .tile:nth-child(3) { grid-column:1 / -1; } /* phones: two tiles on top, one below */
+.m .tile { padding:14px 12px 12px; display:flex; flex-direction:column; justify-content:space-between; } .m .tv { font-size:38px; white-space:nowrap; margin-top:0; }
+.m .chart { margin-top:18px; } .m .chd { font-size:16px; }
+.m .bars { height:auto; display:flex; flex-direction:column; align-items:stretch; gap:10px; padding:0; border-bottom:0; margin-top:14px; } /* phones: the days run left to right */
+.m .bar { width:auto; height:auto; flex-direction:row; align-items:center; justify-content:flex-start; gap:10px; }
+.m .bar u { width:40px; flex:none; text-decoration:none; font-size:15px; color:var(--mute); }
+.m .bar i { width:0; height:26px; border-radius:4px 9px 9px 4px; flex:none; } .m .bar b { margin:0; font-size:15px; } .m .days { display:none; }
+/* 12-14px on screen (max 16.8px css at S .83); big numerals ~24px */
+.m .rtitle, .m .ptitle { font-size:16.8px; } .m .tv { font-size:29px; }
+.m #L0 { padding-top:29px; padding-bottom:29px; } .m #ptext { font-size:16.8px; line-height:24px; display:flex; align-items:center; min-height:48px; } .m .caret { height:20px; }
 </style></head>
 <body>
 <div id="stage">
@@ -251,13 +275,21 @@ body { font-family: InterV, -apple-system, sans-serif; color: var(--ink); -webki
 <script>
 const Q = new URLSearchParams(location.search);
 const EXP = +(Q.get('cw') || 0); // expanded card width (design px), 0 = source widths
-const W = +(Q.get('w') || 1312), H = +(Q.get('h') || 1080), T = 24, S = +(Q.get('s') || 1.3);
+// (Dec 15) m=1: phone layout. A narrower card (CW) the animation scales to the frame width itself, larger type; the height is
+// the iframe's own (live), and it posts the height it needs to the page ({animH}) so the frame grows to fit
+const M = Q.get('m') === '1';
+let W = +(Q.get('w') || 1312), H = M ? innerHeight : +(Q.get('h') || 1080), S = +(Q.get('s') || 1.3);
+const CW = M ? Math.min(440, Math.round((W - 24) / .832)) : 840; // phones: up to 440, narrower on small screens so the scale stays ~.83 (type 12-14px on screen)
+const T = 24;
+if (M) document.documentElement.classList.add('m');
 const $ = id => document.getElementById(id);
 const NOBG = Q.get('bg') === '0';
 if (NOBG) { document.documentElement.style.background = document.body.style.background = 'transparent'; }
 const stage = $('stage'); stage.style.width = W + 'px'; stage.style.height = H + 'px';
 document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
 const bgc = $('bgc'); bgc.width = W; bgc.height = H; const g = bgc.getContext('2d');
+let lastT = 0;
+if (M) addEventListener('resize', () => { H = innerHeight; stage.style.height = H + 'px'; document.body.style.height = H + 'px'; bgc.height = H; if (window.__ready) window.render(lastT); });
 
 // ---------- easing ----------
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -311,26 +343,31 @@ function words(el, s) { el.innerHTML = s.split(' ').map(w => `<span>${w}</span>`
 const w1 = words($('b1'), B1), w2 = words($('b2'), B2), w3 = words($('b3'), B3);
 const wave = $('wave'); const wb = []; for (let i = 0; i < 22; i++) { const e = document.createElement('i'); wave.appendChild(e); wb.push(e); }
 const DAYS = [21, 26, 28, 19, 24], BMAX = 32; const bars = $('bars'); const bb = DAYS.map(v => { const d = document.createElement('div'); d.className = 'bar'; d.innerHTML = `<b>${v}</b><i></i>`; bars.appendChild(d); return d; });
+if (M) bb.forEach((d, i) => { const u = document.createElement('u'); u.textContent = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'][i]; d.prepend(u); d.appendChild(d.querySelector('b')); }); // phones: rows, day | bar | value
 const rows = [...document.querySelectorAll('#L1 .r')];
 
 // ---------- container size keys ----------
 let SZ = [];
 function buildSZ() {
-  const L2 = $('L2'); L2.style.display = 'block'; L2.style.width = (EXP ? EXP - 22 : 818) + 'px'; L2.style.height = 'auto'; L2.style.opacity = 0;
+  const L2 = $('L2'); L2.style.display = 'block'; L2.style.width = (EXP ? EXP - 22 : CW - 22) + 'px'; L2.style.height = 'auto'; L2.style.opacity = 0;
   const bot = el => el.offsetTop + el.offsetHeight;
   const hb = bot($('m1')) + 30 + 22, /* call header removed: the card opens straight to the first line */ h1 = bot($('m1')) + 30 + 22, h2 = bot($('m2')) + 30 + 22, h3 = bot($('m3')) + 30 + 22, h4 = bot($('booked')) + 28 + 22;
   const L1 = $('L1'); L1.style.display = 'block'; L1.style.width = LS.L1[0] + 'px'; L1.style.height = 'auto'; L1.style.opacity = 0; const g1 = L1.offsetHeight + 22, g1a = bot(L1.querySelector('.avo')) + 30 + 22; LS.L1[1] = null; /* L1 top-anchored: opens compact (ask + status), unrolls as the campaign card lands */
-  const L3 = $('L3'); L3.style.display = 'block'; L3.style.width = (EXP ? EXP - 22 : 842) + 'px'; L3.style.height = 'auto'; L3.style.opacity = 0;
+  const L3 = $('L3'); L3.style.display = 'block'; L3.style.width = (EXP ? EXP - 22 : RW - 22) + 'px'; L3.style.height = 'auto'; L3.style.opacity = 0;
   const r3 = bot(document.querySelector('#L3 .chart')) + 30; LS.L3[1] = r3; const g3 = r3 + 22;
   window.__h = [hb, h1, h2, h3, h4, g3];
-  const E1 = EXP || 840, E2 = EXP || 864;
+  const E1 = EXP || CW, E2 = EXP || RW;
   /* consolidated: the card is sized to what's in it at every beat, and the call/results beats run .5s earlier (dead air cut) */
   SZ = [[0, 1080, 128, io], [2.56, 1080, 128, io], [2.86, 1080, 128, spring], [4.3, 1080, 128, spring], [4.9, E1, g1a, spring], [5.25, E1, g1a, spring], [6.2, E1, g1, spring], [9.0, E1, g1, spring],
     [9.6, E1, h1, spring], [11.75, E1, h1, spring], [12.2, E1, h2, spring], [12.65, E1, h2, spring], [13.1, E1, h3, spring],
     [14.25, E1, h3, spring], [14.8, E1, h4, spring], [15.55, E1, h4, spring], [16.25, E2, g3, spring], [22.4, E2, g3, spring], [23.05, 1080, 128, spring], [24, 1080, 128, spring]];
+  if (M) { SZ.forEach(e => { if (e[1] === 1080) e[1] = CW; });
+    const mw = Math.max(...SZ.map(e => e[1])), mh = Math.max(...SZ.map(e => e[2]));
+    S = Math.min(1.2, (W - 24) / mw); parent.postMessage({ animH: Math.ceil(mh * S + 88) }, '*'); }
 }
-function size(t) { for (let i = 0; i < SZ.length - 1; i++) { const [a, w0, h0, e] = SZ[i], [b, w1, h1] = SZ[i + 1]; if (t <= b) { const p = e(seg(t, a, b)); return [lerp(w0, w1, p), lerp(h0, h1, p)]; } } return [1080, 128]; }
-const LS = { L0: [1058, null], L1: [EXP ? EXP - 22 : 818, 538], L2: [EXP ? EXP - 22 : 818, null], L3: [EXP ? EXP - 22 : 842, 538] };
+function size(t) { for (let i = 0; i < SZ.length - 1; i++) { const [a, w0, h0, e] = SZ[i], [b, w1, h1] = SZ[i + 1]; if (t <= b) { const p = e(seg(t, a, b)); return [lerp(w0, w1, p), lerp(h0, h1, p)]; } } return [M ? CW : 1080, 128]; }
+const RW = M ? CW : 864; // results card (phones: the call card's width)
+const LS = { L0: [M ? CW - 22 : 1058, null], L1: [EXP ? EXP - 22 : CW - 22, 538], L2: [EXP ? EXP - 22 : CW - 22, null], L3: [EXP ? EXP - 22 : RW - 22, 538] };
 // visibility: [inStart, inEnd, outStart, outEnd] (one or two windows)
 /* hand-offs overlap: the next layer starts as the last one leaves, never an empty card between */
 const VIS = { L0: [[-1, -1, 4.3, 4.55], [22.5, 22.85, 99, 99]], L1: [[4.55, 5.0, 9.0, 9.25]], L2: [[9.2, 9.5, 15.55, 15.8]], L3: [[15.7, 16.05, 22.4, 22.65]] };
@@ -361,12 +398,12 @@ function mv(a, b, p, arc = 40) { const e = io(p); const x = lerp(a[0], b[0], e),
 function morph(el, t, vars) { const ph = (t % 1), br = 50 * (0.5 + 0.5 * Math.cos(ph * 2 * Math.PI)); // circle <-> square, no rotation
   if (vars) { el.style.setProperty('--rot', '0deg'); el.style.setProperty('--br', br + '%'); } else { el.style.transform = 'none'; el.style.borderRadius = br + '%'; } }
 window.render = function (t) {
-  t = ((t % T) + T) % T;
+  t = ((t % T) + T) % T; lastT = t;
   drawBg(t);
   const gi = Math.floor(t * 12) % 4; const gr = $('grain'); if (NOBG) gr.style.display = 'none'; gr.style.backgroundImage = `url(${grains[gi]})`;
   // container
   const [gw, gh] = size(t); const G = $('glass');
-  G.style.width = gw + 'px'; G.style.height = gh + 'px'; G.style.left = (W - gw) / 2 + 'px'; G.style.top = (H - gh) / 2 + 'px'; G.style.transform = `scale(${S})`;
+  G.style.width = gw + 'px'; G.style.height = gh + 'px'; G.style.left = (W - gw) / 2 + 'px'; G.style.top = (M ? 48 - gh * (1 - S) / 2 : (H - gh) / 2) + 'px'; G.style.transform = `scale(${S})`;
   const cw = gw - 22, ch = gh - 22;
   for (const k of ['L0', 'L1', 'L2', 'L3']) {
     const el = $(k), v = vis(t, k); const [lw, lh0] = LS[k]; const lh = lh0 == null ? ch : lh0;
@@ -382,6 +419,7 @@ window.render = function (t) {
   // --- L1 build
   const sh = $('shim'); const sp = (t - 5.2) / 1.5; sh.style.backgroundPosition = `${100 - (sp % 1) * 100}% 0`;
   const rp = o3(seg(t, 7.3, 7.7)); sh.style.opacity = 1 - rp; $('ready').style.opacity = rp; $('ready').style.transform = `translateY(${(1 - rp) * 6}px)`;
+  if (M) { sh.style.opacity = 1 - o3(seg(t, 7.3, 7.5)); $('ready').style.opacity = o3(seg(t, 7.5, 7.7)); } // phones: out, then in (no overlap)
   appear($('pcard'), t, 5.25, .45, 14);
   // rows + footer waterfall in: starts .12s apart, all land at 6.6, then hold
   rows.forEach((r, i) => appearTo(r, t, 5.6 + i * .12, 6.6, 8));
@@ -405,7 +443,7 @@ window.render = function (t) {
   // counters waterfall: starts .14s apart, all stop at 17.4
   REELS.forEach((cols, k) => { const p = reelEase(seg(t, 15.85 + k * .14, 17.4)); cols.forEach(([el, a, b]) => { el.style.transform = `translateY(${-(a + (b - a) * p) * 1.2}em)`; }); });
   // bars waterfall (rise with the counters, not after): starts .1s apart, all land at 17.5; value labels start .08s apart, all land at 17.7
-  bb.forEach((d, i) => { const p = o5(seg(t, 16.1 + i * .1, 17.5)); d.querySelector('i').style.height = (DAYS[i] / BMAX * 140 * p) + 'px'; const lp = o3(seg(t, 17.05 + i * .08, 17.7)); const b = d.querySelector('b'); b.style.opacity = lp; b.style.transform = `translateY(${(1 - lp) * 5}px)`; });
+  bb.forEach((d, i) => { const p = o5(seg(t, 16.1 + i * .1, 17.5)); d.querySelector('i').style[M ? 'width' : 'height'] = (DAYS[i] / BMAX * (M ? CW - 170 : 140) * p) + 'px'; const lp = o3(seg(t, 17.05 + i * .08, 17.7)); const b = d.querySelector('b'); b.style.opacity = lp; b.style.transform = M ? `translateX(${(1 - lp) * -5}px)` : `translateY(${(1 - lp) * 5}px)`; });
   $('tot').style.opacity = o3(seg(t, 18.0, 18.4));
   // --- cursor
   const C = $('cursor'); let pos = OFF(), cs = 1, co = 1;

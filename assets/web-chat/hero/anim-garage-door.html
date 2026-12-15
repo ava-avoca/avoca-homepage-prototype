@@ -203,6 +203,42 @@ body { font-weight:500; }
 #L0 .lt2 { font-size:17px !important; line-height:22px !important; display:flex; align-items:center; gap:8px; }
 #L0 .lt2 i { font-size:19px; display:block; }
 #L0 #lrow { padding: 0 18px !important; }
+/* phones (m=1): a 440-px browser with the site's mobile layout, a 440-px chat; messages at ~12 px on screen; the results
+   tiles stack as rows and the booked card's details stack */
+.m #bbar .url { min-width:0; margin-left:12px; }
+.m #snav { height:68px; padding:0 18px; } .m #snav .links, .m #snav .ph-n { display:none; }
+.m #snav .bmark { width:38px; height:38px; } .m #snav .bname { font-size:21px; }
+.m #snav #bookbtn { margin-left:auto; height:46px; padding:0 18px; }
+.m #shero { grid-template-columns:1fr; gap:22px; padding:28px 18px 0; } .m #shero h1 { font-size:34px; } .m #shero .sub { font-size:17px; }
+.m #shero .img { height:180px; }
+.m #stiles { grid-template-columns:1fr 1fr; gap:12px; padding:24px 18px 0; } .m #stiles .st { height:72px; }
+.m #srev { padding:28px 18px 0; } .m #srev .rvs { grid-template-columns:1fr; }
+.m #chead { padding:0 20px; }
+.m #mlist { padding:16px 18px; gap:14px; }
+.m .b { font-size:14.5px; line-height:21px; padding:10px 14px; }
+.m .mark, .m .bl .mark { width:28px; height:28px; } .m .mark img { width:16px; height:16px; } .m .bl { gap:10px; }
+.m .tdots { left:38px; height:41px; padding:0 16px; } .m .tdots i { width:7px; height:7px; }
+.m .under { margin:10px 0 0 38px; gap:10px; } .m .slot { font-size:15px; padding:8px 18px; }
+.m .bk { margin-left:38px; min-width:0; width:auto; }
+.m .bkh { padding:12px 16px; gap:12px; } .m .gchk { width:28px; height:28px; } .m .bkt { font-size:18px; }
+.m .bkf { flex-direction:column; gap:4px; padding:12px 16px 14px; } .m .bkf .v { font-size:16px; } .m .bkf .v + .v::before { content:none; }
+.m #inp { padding:16px 18px 20px; } .m #itext { font-size:16px; }
+.m #L3 { padding:24px 22px; }
+.m .tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:18px; } .m .tile:nth-child(3) { grid-column:1 / -1; } /* two tiles on top, one below */
+.m .tile { padding:14px 14px 12px; display:flex; flex-direction:column; justify-content:space-between; } .m .tv { font-size:38px; white-space:nowrap; }
+.m .chart { margin-top:22px; }
+.m .bars { height:auto; display:flex; flex-direction:column; align-items:stretch; gap:10px; padding:0; border-bottom:0; margin-top:14px; } /* the weeks run left to right */
+.m .bar { width:auto; height:auto; flex-direction:row; align-items:center; justify-content:flex-start; gap:10px; }
+.m .bar u { width:58px; flex:none; text-decoration:none; font-size:15px; color:var(--mute); }
+.m .bar i { width:0; height:26px; border-radius:4px 9px 9px 4px; flex:none; } .m .bar b { margin:0; font-size:15px; } .m .days { display:none; }
+/* phones, type pass: everything lands 12-14 px on screen (S ~ .83: 14.5-16.8 px here); stat numerals ~24 px */
+.m #snav .bname { font-size:17px; } .m #snav #bookbtn { font-size:16px; height:42px; }
+.m #shero h1 { font-size:17px; line-height:22px; } .m #shero .eb { font-size:15px; } .m #shero .sub { font-size:16px; margin-top:8px; } .m #shero .ob { font-size:16px; height:44px; }
+.m #shero .cta { margin-top:18px; } .m #srev .rvh { font-size:17px; } .m #stiles .st, .m .st { font-size:16px; }
+.m #chead { height:68px; } .m #mwrap { top:68px; } .m .hmark { width:40px; height:40px; } .m .hmark img { width:22px; height:22px; } .m .hname { font-size:16.5px; }
+.m .b { font-size:15px; line-height:21px; } .m .bkt { font-size:16.5px; }
+.m .rtitle { font-size:16.5px; } .m .tv { font-size:28px; }
+.m.n #stiles { gap:10px; } .m.n #stiles .st { padding:0 14px; gap:10px; } .m.n #stiles .st i { font-size:24px; }
 </style></head>
 <body>
 <div id="stage">
@@ -295,12 +331,20 @@ body { font-weight:500; }
 <script src="../../shared/typer.js"></script>
 <script>
 const Q = new URLSearchParams(location.search);
-const W = +(Q.get('w') || 1312), H = +(Q.get('h') || 1080), T = 24, S = +(Q.get('s') || 1.3);
+// (Dec 15) m=1: phone layout. A phone-width browser (the site in its mobile layout) and a narrower chat (CW), scaled to the
+// frame width by the animation itself; the height is the iframe's own (live), and it posts the height it needs ({animH})
+const MW = Math.round(Math.min(440, ((+Q.get('w') || 390) - 24) / .832)); // phones: card width that keeps the scale at ~.83 (type 12-14 px on screen) on any phone width
+const M = Q.get('m') === '1', CW = M ? MW : 840, DW = M ? CW : 1000; // DW: the results card
+let W = +(Q.get('w') || 1312), H = M ? innerHeight : +(Q.get('h') || 1080);
+const T = 24;
+if (M) document.documentElement.classList.add('m');
+if (M && MW < 400) document.documentElement.classList.add('n'); // narrow phones (SE): a few rows tighten
 const $ = id => document.getElementById(id);
-const BW = 1080, BHT = 900, VISF = .8;            // browser frame (design px), as the scheduler: runs off the bottom of the frame
-const HV = +(Q.get('vh') || H);   // visible frame height: the page runs the animation taller (data-ext) so the browser bleeds off the bottom
-const BTOP = H - VISF * BHT * S, BLEFT = (W - BW * S) / 2;
-const LIFT = Math.max(0, BTOP - 28) * .5;   // as the scheduler: the whole site rises while the chat is open so the full widget sits in view
+const BW = M ? MW : 1080, BHT = 900, VISF = .8;            // browser frame (design px), as the scheduler: runs off the bottom of the frame
+const S = M ? Math.min(1.2, (W - 24) / BW) : +(Q.get('s') || 1.3);
+let HV = M ? H : +(Q.get('vh') || H);   // visible frame height: the page runs the animation taller (data-ext) so the browser bleeds off the bottom
+const BTOP = M ? 12 : H - VISF * BHT * S, BLEFT = (W - BW * S) / 2;
+const LIFT = M ? 0 : Math.max(0, BTOP - 28) * .5;   // as the scheduler: the whole site rises while the chat is open so the full widget sits in view
 const DIP = [2.1, 2.9], UNDIP = [22.55, 23.25];  // the site dims + blurs while the chat is open (scheduler treatment)
 const DOCK = [[2.12, 3.0], [22.35, 23.1]];        // launcher sits bottom-middle of the site; once clicked the site fades away and the chat centres
 const NOBG = Q.get('bg') === '0'; // on the site: transparent, the page's own sky shows through
@@ -308,6 +352,7 @@ if (NOBG) { document.documentElement.style.background = document.body.style.back
 const stage = $('stage'); stage.style.width = W + 'px'; stage.style.height = H + 'px';
 document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
 const bgc = $('bgc'); bgc.width = W; bgc.height = H; const g = bgc.getContext('2d');
+if (M) addEventListener('resize', () => { H = HV = innerHeight; stage.style.height = H + 'px'; document.body.style.height = H + 'px'; bgc.height = H; if (window.__ready) { computeWP(); window.render(window.__t || 0); } });
 
 // ---------- easing ----------
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -362,16 +407,17 @@ function words(el, s) { el.innerHTML = s.split(' ').map(w => `<span>${w}</span>`
 const BKV = [...document.querySelectorAll('#bk .v')], TILES = [...document.querySelectorAll('#L3 .tile')];
 const w2 = words($('b2'), A1), w4 = words($('b4'), A2), w5 = words($('b5'), A3);
 const WEEKS = [82, 96, 101, 106], BMAX = 112, BH = 172; const bars = $('bars'); const bb = WEEKS.map(v => { const d = document.createElement('div'); d.className = 'bar'; d.innerHTML = `<b>${v}</b><i></i>`; bars.appendChild(d); return d; });
+if (M) bb.forEach((d, i) => { const u = document.createElement('u'); u.textContent = 'Week ' + (i + 1); d.prepend(u); d.appendChild(d.querySelector('b')); }); // phones: rows, week | bar | value
 
 // timeline (seconds)
 const E = { click0: 1.75, focus: 3.65, ty1: [3.85, 5.45], send1: 5.8, ty2: [9.0, 10.45], send2: 10.6, pick: 12.72, ty3: [13.85, 14.95], send3: 15.0 };
 
 // ---------- container size keys ----------
-const CH_TOP = 84, CH_BOT = 90, AMAX = 330, PW = 238, PH = 84;   // launcher: a small pill, bottom-middle of the site
+const CH_TOP = M ? 68 : 84, CH_BOT = 90, AMAX = 330, PW = 238, PH = 84;   // launcher: a small pill, bottom-middle of the site
 let SZ = [];
-const LS = { L0: [158, 50], L1: [818, null], L3: [978, 538] };
+const LS = { L0: [158, 50], L1: [CW - 22, null], L3: [DW - 22, 538] };
 function buildSZ() {
-  const L1 = $('L1'); L1.style.display = 'block'; L1.style.width = '818px'; L1.style.height = '700px'; L1.style.opacity = 0;
+  const L1 = $('L1'); L1.style.display = 'block'; L1.style.width = (CW - 22) + 'px'; L1.style.height = '700px'; L1.style.opacity = 0;
   const bot = el => el.offsetTop + el.offsetHeight;
   const need = ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7'].map(id => bot($(id)) + 14);
   // the card sizes to what is on screen (no room held for the next message), then grows as each row lands
@@ -379,18 +425,19 @@ function buildSZ() {
   const st = need.map(stage);
   const m4 = $('m4'), bl4 = m4.querySelector('.bl'); const s4b = stage(bl4.offsetTop + bl4.offsetHeight + 14); // m4 bubble, before its slot chips
   window.__need = need; window.__st = st;
-  const L3 = $('L3'); L3.style.display = 'block'; L3.style.width = '978px'; L3.style.height = 'auto'; L3.style.opacity = 0;
+  const L3 = $('L3'); L3.style.display = 'block'; L3.style.width = (DW - 22) + 'px'; L3.style.height = 'auto'; L3.style.opacity = 0;
   const r3 = bot(document.querySelector('#L3 .chart')) + 30; LS.L3[1] = r3; const g3 = r3 + 22;
-  const [s0, s1, s2, s3, s4, s5, s6, s7] = st; const CW = 840;
+  const [s0, s1, s2, s3, s4, s5, s6, s7] = st;
   SZ = [[0, PW, PH, io, 0], [2.12, PW, PH, spring, 0], [3.0, CW, s0[0], spring, 0], [5.9, CW, s0[0], spring, 0], [6.35, CW, s1[0], spring, 0], [6.95, CW, s2[0], spring, s2[1]],
     [10.6, CW, s2[0], spring, s2[1]], [11.15, CW, s3[0], spring, s3[1]], [11.2, CW, s3[0], spring, s3[1]], [11.75, CW, s4b[0], spring, s4b[1]],
     [12.05, CW, s4b[0], spring, s4b[1]], [12.6, CW, s4[0], spring, s4[1]], [13.05, CW, s4[0], spring, s4[1]], [13.7, CW, s5[0], spring, s5[1]],
     [15.0, CW, s5[0], spring, s5[1]], [15.5, CW, s6[0], spring, s6[1]], [15.6, CW, s6[0], spring, s6[1]], [16.4, CW, s7[0], spring, s7[1]],
-    [18.45, CW, s7[0], spring, s7[1]], [19.15, 1000, g3, spring, s7[1]], [22.35, 1000, g3, spring, s7[1]], [23.1, PW, PH, spring, 0], [24, PW, PH, spring, 0]];
+    [18.45, CW, s7[0], spring, s7[1]], [19.15, DW, g3, spring, s7[1]], [22.35, DW, g3, spring, s7[1]], [23.1, PW, PH, spring, 0], [24, PW, PH, spring, 0]];
+  if (M) { const mh = Math.max(...SZ.map(e => e[2])); parent.postMessage({ animH: Math.ceil(mh * S + 88) }, '*'); }
 }
 function size(t) { for (let i = 0; i < SZ.length - 1; i++) { const [a, w0, h0, e, c0] = SZ[i], [b, w1, h1, , c1] = SZ[i + 1]; if (t <= b) { const p = e(seg(t, a, b)); return [lerp(w0, w1, p), lerp(h0, h1, p), lerp(c0, c1, p)]; } } return [PW, PH, 0]; }
 // visibility: [inStart, inEnd, outStart, outEnd] (one or two windows)
-const VIS = { L0: [[-1, -1, 2.1, 2.35], [22.6, 23.0, 99, 99]], L1: [[2.28, 2.7, 18.45, 18.7]], L3: [[18.55, 18.95, 22.35, 22.6]] };
+const VIS = { L0: [[-1, -1, 2.1, 2.35], [22.6, 23.0, 99, 99]], L1: [[2.28, 2.7, M ? 18.4 : 18.45, M ? 18.55 : 18.7]], L3: [[18.55, 18.95, 22.35, 22.6]] }; // phones: the chat leaves before the results land
 function vis(t, k) { let best = { o: 0, y: 0, b: 0 }; for (const [a, b, c, d] of VIS[k]) { if (t < a || t > d) continue; const pi = a < 0 ? 1 : o3(seg(t, a, b)), po = io(seg(t, c, d)); const o = pi * (1 - po); if (o > best.o) best = { o, y: (1 - pi) * 12 - po * 8, b: (1 - pi) * 7 + po * 5 }; } return best; }
 
 function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
@@ -456,14 +503,14 @@ function inputText(t) {
 }
 
 window.render = function (t) {
-  t = ((t % T) + T) % T;
+  t = ((t % T) + T) % T; window.__t = t;
   drawBg(t);
   const gi = Math.floor(t * 12) % 4; const gr = $('grain'); gr.style.backgroundImage = `url(${grains[gi]})`;
   // container
   const [gw, gh, sc] = size(t); const G = $('glass');
   // website behind: still; dims and softly blurs while the chat is open
   const dipL = spring(seg(t, DIP[0], DIP[1])) * (1 - io(seg(t, UNDIP[0], UNDIP[1]))), bTop = BTOP;
-  const B = $('bro'); B.style.width = BW + 'px'; B.style.height = BHT + 'px'; B.style.left = BLEFT + 'px'; B.style.top = bTop + 'px'; B.style.transformOrigin = '0 0'; B.style.transform = `scale(${S})`; B.style.opacity = 1 - clamp(dipL); B.style.display = dipL > .999 ? 'none' : 'block';
+  const B = $('bro'); B.style.width = BW + 'px'; B.style.height = BHT + 'px'; B.style.left = BLEFT + 'px'; B.style.top = bTop + 'px'; B.style.transformOrigin = '0 0'; B.style.transform = `scale(${S})`; B.style.opacity = 1 - (M ? Math.max(clamp(dipL), seg(t, 2.1, 2.28) * (1 - seg(t, UNDIP[0], UNDIP[1]))) : clamp(dipL)); // phones: the site is gone before the chat's text lands B.style.display = dipL > .999 ? 'none' : 'block';
   const dip = spring(seg(t, DIP[0], DIP[1])) * (1 - io(seg(t, UNDIP[0], UNDIP[1])));
   $('dim').style.opacity = .42 * dip; $('site').style.filter = dip > .01 ? `blur(${3 * dip}px)` : 'none';
   // widget dock: right-aligned inside the browser, bottom-anchored (grows upward) while it fits; centred for the dashboard
@@ -471,7 +518,7 @@ window.render = function (t) {
   // the launcher sits in the site's hero, where its "Call us" button was (left-aligned to it, same height)
   const ctaR = $('sitecta').getBoundingClientRect();
   const cxDock = ctaR.left + (gw - 22) * S / 2, cyDock = ctaR.top + ctaR.height / 2;
-  const cx = lerp(W / 2, cxDock, dock), cy = lerp(HV / 2, cyDock, dock);
+  const cx = lerp(W / 2, cxDock, dock), cy = lerp(M ? 48 + gh * S / 2 : HV / 2, cyDock, dock); // phones: top-aligned when not docked
   G.style.width = gw + 'px'; G.style.height = gh + 'px'; G.style.left = (cx - gw / 2) + 'px'; G.style.top = (cy - gh / 2) + 'px'; G.style.transform = `scale(${S})`;
   const l0 = vis(t, 'L0').o; G.style.setProperty('--l0', l0.toFixed(3)); // launcher: a solid blue pill, the cream frame fades in as the chat opens
   const cw = gw - 22, ch = gh - 22;
@@ -516,7 +563,7 @@ window.render = function (t) {
   // --- L3 results
   wf(TILES, t, 18.5, .08, 19.0, 10);
   REELS.forEach((cols, k) => { const p = reelEase(seg(t, 18.85 + k * .12, 20.2)); cols.forEach(([el, a, b]) => { el.style.transform = `translateY(${-(a + (b - a) * p) * 1.2}em)`; }); });
-  bb.forEach((d, i) => { const p = o5(seg(t, 18.75 + i * .1, 19.9)); d.querySelector('i').style.height = (WEEKS[i] / BMAX * BH * p) + 'px'; const lp = io(seg(t, 19.5 + i * .1, 20.1)); const b = d.querySelector('b'); b.style.opacity = lp; b.style.transform = `translateY(${(1 - lp) * 5}px)`; });
+  bb.forEach((d, i) => { const p = o5(seg(t, 18.75 + i * .1, 19.9)); d.querySelector('i').style[M ? 'width' : 'height'] = (WEEKS[i] / BMAX * (M ? CW - 190 : BH) * p) + 'px'; const lp = io(seg(t, 19.5 + i * .1, 20.1)); const b = d.querySelector('b'); b.style.opacity = lp; b.style.transform = M ? `translateX(${(1 - lp) * -5}px)` : `translateY(${(1 - lp) * 5}px)`; });
   // --- cursor
   const C = $('cursor'); let pos = OFF(), cs = 1;
   if (WP) pos = cursorPos(t);

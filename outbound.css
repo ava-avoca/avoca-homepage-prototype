@@ -1380,3 +1380,28 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 }
 /* (Dec 15) Esteban: phones: product hero sits closer to the nav (32px nav → H1, was 80px) */
 @media (max-width: 760px) { .ob-hero { padding-top: 32px !important; } }
+/* (Dec 15) Esteban: phones: the features list sits further from its title, and every feature is the same distance apart
+   (the active one no longer opens a wider gap around itself) */
+@media (max-width: 760px) {
+  .obp-one .obp-left { gap: 48px; }
+  .obp-one .obp-list { gap: 16px; }
+  .obp-one .obp-it.on + .obp-it, .obp-one .obp-it:has(+ .obp-it.on) { margin: 0; }
+}
+/* (Dec 15) Esteban: phones: the how-it-works drawings scale down to the screen (400 → ~356 wide), so their labels step up to land
+   ~12.5px on screen (12-14px is the product-animation range) */
+@media (max-width: 760px) {
+  .hw-art :is(.hw-l, .hw-rl, .hw-ct, .hw-jt, .hw-mt, .hx-chipt, .hx-chipt2, .hx-btl, .hx-btr, .hx-val, .hx-slt) { font-size: 14px; }
+  .hw-art .hw-cap { font-size: 13.5px; letter-spacing: .04em; }
+}
+@media (max-width: 760px) { .hw-art .hx-bsync { transform: translateX(-8px); } } /* the larger "Synced" clears the board header's right edge */
+/* (Dec 15) Esteban: phones: the customer logo bar no longer rides the bottom of the screen. iOS Safari resizes the viewport as its
+   URL bar collapses and the bottom-stuck bar chased it a frame late (judder + a 1px gap under it); it now sits in its slot, landed */
+@media (max-width: 760px) {
+  .ob-page > .ob-logos { position: relative; bottom: auto; --stk: 0; }
+  .ob-page > .ob-logos::before { border-top-color: transparent; }
+}
+/* (Dec 15) Esteban: phones: a rule between the features box and the Google booking block, centred in the gap */
+@media (max-width: 760px) {
+  .ob-plays:has(+ .pr-gb) { padding-bottom: 48px; border-bottom: 1px solid var(--rule); }
+  .ob-plays + .pr-gb { padding-top: 48px; }
+}

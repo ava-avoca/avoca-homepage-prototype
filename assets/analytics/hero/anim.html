@@ -38,6 +38,19 @@ body { font-family: InterV, -apple-system, sans-serif; color: var(--ink); -webki
 #s3 .btn { height:60px; padding:0 30px; border-radius:10px; background: var(--ink); color:#fff; font-size:24px; font-weight:600; display:flex; align-items:center; gap:10px; }
 #s3 .btn.ok { background: var(--blue); }
 .av { display:inline-flex; width:40px; height:40px; border-radius:10px; background: var(--blue); align-items:center; justify-content:center; vertical-align:-6px; margin-right:14px; } .av img { width:22px; }
+/* phones (m=1): a narrow card; the funnel stacks into rows, channel names sit over their bars, the suggestion wraps */
+.m .tt { left:28px; top:28px; font-size:30px; } .m .scene { left:28px; right:28px; top:96px; bottom:28px; }
+.m #s1 { flex-direction:column; align-items:stretch; justify-content:center; gap:0; } .m .arr { display:none; }
+.m .st { display:flex; align-items:baseline; justify-content:space-between; padding:14px 0; border-top:1px solid var(--line); } .m .st:first-child { border-top:0; }
+.m .st .v { font-size:38px; order:2; } .m .st .k { margin-top:0; font-size:22px; order:1; }
+.m .row { height:auto; flex-wrap:wrap; } .m .row .n { width:100%; font-size:22px; margin-bottom:8px; } .m .row .track { flex:1 1 50%; height:32px; } .m .row .v { width:84px; font-size:32px; }
+.m #s3 .t { font-size:32px; } .m #s3 .f { margin-top:28px; flex-wrap:wrap; gap:16px 20px; } .m #s3 .g { font-size:24px; } .m #s3 .btn { height:54px; font-size:22px; }
+/* phones: on-screen text 12-14px (S ~.83 on a 390 screen), stat numerals ~23px */
+.m .tt { left:24px; top:24px; font-size:16.5px; } .m .av { width:30px; height:30px; border-radius:8px; margin-right:10px; vertical-align:-9px; } .m .av img { width:17px; }
+.m .scene { left:24px; right:24px; top:72px; bottom:24px; }
+.m .st { padding:12px 0; } .m .st .v { font-size:28px; } .m .st .k { font-size:16px; }
+.m .row .n { font-size:16px; margin-bottom:6px; } .m .row .track { height:22px; } .m .row .v { width:64px; font-size:16.5px; }
+.m #s3 .t { font-size:16.5px; line-height:1.3; letter-spacing:-.01em; } .m #s3 .f { margin-top:18px; gap:12px 16px; } .m #s3 .g { font-size:16px; } .m #s3 .btn { height:40px; padding:0 18px; font-size:16px; border-radius:8px; }
 </style></head>
 <body>
 <div id="stage">
@@ -61,7 +74,13 @@ body { font-family: InterV, -apple-system, sans-serif; color: var(--ink); -webki
 </div>
 <script>
 const Q = new URLSearchParams(location.search);
-const W = +(Q.get('w') || 1312), H = +(Q.get('h') || 1080), T = 24, S = +(Q.get('s') || 1.3), HV = +(Q.get('vh') || H);
+// (Dec 15) m=1: phone layout. A narrower card (CW) scaled to the frame width; the height is the iframe's own (live), and it
+// posts the height it needs to the page ({animH}) so the frame grows to fit
+// phones: the card width follows the screen so the scale holds at ~.83 and the type lands at 12-14px on any phone (440 at 390)
+const M = Q.get('m') === '1', CW = Math.round((+(Q.get('w') || 390) - 24) / .832);
+let W = +(Q.get('w') || 1312), H = M ? innerHeight : +(Q.get('h') || 1080), S = +(Q.get('s') || 1.3), HV = M ? H : +(Q.get('vh') || H);
+const T = 24;
+if (M) document.documentElement.classList.add('m');
 const $ = id => document.getElementById(id);
 const NOBG = Q.get('bg') === '0';
 if (NOBG) document.documentElement.style.background = document.body.style.background = 'transparent';
@@ -82,8 +101,20 @@ const CH = [['Local Services', 13], ['Organic', 11], ['Google Ads', 8.5], ['Angi
 const s2 = $('s2');
 CH.forEach(([n, r], i) => s2.insertAdjacentHTML('beforeend', `<div class="row${n === 'Angi' ? ' low' : ''}" style="top:${i * 92}px"><div class="n">${n}</div><div class="track"><div class="bar"></div></div><div class="v">${r}x</div></div>`));
 const rows = [...s2.children];
-const AW = 1000, AH = 560, GW = AW + 22, GH = AH + 22, GX = -GW / 2, GY = -GH / 2;
+let AW = M ? CW - 22 : 1000, AH = 560, GW = AW + 22, GH = AH + 22, GX = -GW / 2, GY = -GH / 2;
 Object.assign($('glass').style, { left: GX + 'px', top: GY + 'px', width: GW + 'px', height: GH + 'px' });
+// phones: stack the channel rows by their measured heights, size the card to the tallest scene, scale it to the width, post the height
+function mfit() {
+  let y = 0; rows.forEach(r => { r.style.top = y + 'px'; y += r.offsetHeight + 18; });
+  const nat = el => { el.style.bottom = 'auto'; const h = el.offsetHeight; el.style.bottom = ''; return h; };
+  const b = $('btn'), bh = b.innerHTML; b.innerHTML = '<i class="ph-bold ph-check"></i>Applied';
+  const need = Math.max(nat($('s1')), y - 18, nat($('s3'))); b.innerHTML = bh;
+  const cs = getComputedStyle($('s1')); AH = Math.ceil(parseFloat(cs.top) + need + parseFloat(cs.bottom)); GH = AH + 22; GY = -GH / 2;
+  Object.assign($('glass').style, { top: GY + 'px', height: GH + 'px' });
+  S = Math.min(1.2, (W - 24) / GW); parent.postMessage({ animH: Math.ceil(GH * S + 96) }, '*');
+}
+let lastT = 0;
+if (M) addEventListener('resize', () => { H = HV = innerHeight; stage.style.height = H + 'px'; document.body.style.height = H + 'px'; bgc.height = H; window.render(lastT); });
 const world = $('world');
 const show = (el, o, dy = 0) => { el.style.opacity = o; el.style.visibility = o > .002 ? 'visible' : 'hidden'; el.style.transform = `translateY(${dy}px)`; };
 // a state is on between a and b: fades up in .6s, out in .5s
@@ -92,9 +123,9 @@ const on = (t, a, b) => spring(seg(t, a, a + .7)) * (1 - io(seg(t, b - .5, b)));
 const land = (t, a, i, end) => spring(seg(t, a + i * .12, end));
 
 window.render = function (t) {
-  t = ((t % T) + T) % T;
+  t = ((t % T) + T) % T; lastT = t;
   drawBg();
-  const fit = Math.min(W * .92 / (GW * S), HV * .9 / (GH * S), 1);
+  const fit = M ? 1 : Math.min(W * .92 / (GW * S), HV * .9 / (GH * S), 1);
   world.style.transform = `translate(${W / 2}px, ${Math.min(H, HV) / 2}px) scale(${S * fit})`;
   // 1 · spend to revenue (0.3 – 7.6)
   const a1 = on(t, .3, 7.6); show($('t1'), a1, 10 * (1 - a1));
@@ -110,7 +141,7 @@ window.render = function (t) {
   const done = t > 18.2; const b = $('btn'); b.classList.toggle('ok', done); b.innerHTML = done ? '<i class="ph-bold ph-check"></i>Applied' : 'Apply';
   b.style.transform = `scale(${1 - .05 * Math.sin(Math.PI * seg(t, 18.0, 18.4))})`;
 };
-document.fonts.ready.then(() => { window.render(+(Q.get('t') || 0)); window.__ready = true; });
+document.fonts.ready.then(() => { if (M) mfit(); window.render(+(Q.get('t') || 0)); window.__ready = true; });
 if (!navigator.webdriver && !Q.has('t')) document.fonts.ready.then(() => { const t0 = performance.now(); const tick = now => { window.render((now - t0) / 1000); requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
 </script>
 </body></html>

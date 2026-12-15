@@ -174,6 +174,21 @@ body { font-weight:500; }
 .me .tdots i { background: rgba(255,255,255,.75); }
 .tc.done { background:#0072ce; color:#fff; box-shadow:none; }
 .av.av-src.mk svg { width:46%; }
+/* phones (m=1): a narrow card; messages ~12px on screen, the leads board stacks each lead onto two lines, tiles tighten */
+.m #L1, .m #L2 { padding:24px 22px; } .m #L3 { padding:24px 20px; }
+.m .b { font-size:14.5px; line-height:20px; padding:9px 13px; } .m .tdots { height:38px; width:56px; } .m .msg .mark { width:26px; height:26px; } .m .msg .mark img { width:14px; height:14px; }
+.m .tx { gap:10px; } .m .av { width:42px; height:42px; } .m .cname { font-size:18px; } .m .tc { height:34px; font-size:15px; padding:0 12px 0 10px; } .m .tc .pi { font-size:15px; }
+.m .btitle { font-size:21px; } .m .gchk { width:46px; height:46px; } .m .gchk .pi { font-size:22px; }
+.m .prow { height:auto; min-height:50px; padding:10px 16px; font-size:16px; } .m .prow .k { width:78px; font-size:15px; }
+.m .chip.sm { height:28px; font-size:14.5px; padding:0 10px 0 8px; gap:6px; } .m .chip.sm .pi { font-size:15px; }
+.m .rtitle { font-size:21px; } .m .btable { margin-top:14px; } .m .bcols { display:none; }
+.m .brow { height:auto; display:grid; grid-template-columns:118px 1fr auto; grid-template-areas:"c1 c2 c3" "c5 c4 c4"; align-items:center; gap:6px 10px; padding:10px 14px; font-size:16px; }
+.m .brow:nth-child(2) { border-top:0; }
+.m .brow .c1 { grid-area:c1; width:auto; } .m .brow .c2 { grid-area:c2; } .m .brow .c3 { grid-area:c3; width:auto; text-align:right; } .m .brow .c5 { grid-area:c5; width:auto; } .m .brow .c4 { grid-area:c4; width:auto; justify-self:end; }
+.m .st { height:28px; font-size:14.5px; padding:0 10px 0 8px; gap:6px; } .m .st .pi { font-size:14.5px; }
+.m .tiles { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; } .m .tile:nth-child(3) { grid-column:1 / -1; } /* phones: two tiles on top, one below */ .m .tile { padding:12px 12px 11px; display:flex; flex-direction:column; justify-content:space-between; } .m .tl { font-size:14.5px; white-space:nowrap; } .m .tv { font-size:36px; white-space:nowrap; }
+/* phones: on-screen text 12-14px (S ~.83 on a 390 screen), stat numerals ~23px */
+.m .cname, .m .btitle, .m .rtitle { font-size:16.5px; } .m .brow .c2, .m .brow .c5 { white-space:nowrap; } .m .b { font-size:14.75px; } .m .tv { font-size:28px; }
 </style></head>
 <body>
 <div id="stage">
@@ -228,13 +243,21 @@ body { font-weight:500; }
 </div>
 <script>
 const Q = new URLSearchParams(location.search);
-const W = +(Q.get('w') || 1312), H = +(Q.get('h') || 1080), T = 24, S = +(Q.get('s') || 1.3);
+// (Dec 15) m=1: phone layout. A narrower card (CW) the animation scales to the frame width itself, larger type; the height is
+// the iframe's own (live), and it posts the height it needs to the page ({animH}) so the frame grows to fit
+// phones: the card width follows the screen so the scale holds at ~.83 and the type lands at 12-14px on any phone (440 at 390)
+const M = Q.get('m') === '1', CW = M ? Math.round((+(Q.get('w') || 390) - 24) / .832) : 820, DW = M ? CW : 960;
+let W = +(Q.get('w') || 1312), H = M ? innerHeight : +(Q.get('h') || 1080), S = +(Q.get('s') || 1.3);
+const T = 24;
+if (M) document.documentElement.classList.add('m');
 const $ = id => document.getElementById(id);
 const NOBG = Q.get('bg') === '0'; // on the site: transparent, the page's own sky shows through
 if (NOBG) { document.documentElement.style.background = document.body.style.background = 'transparent'; }
 const stage = $('stage'); stage.style.width = W + 'px'; stage.style.height = H + 'px';
 document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
 const bgc = $('bgc'); bgc.width = W; bgc.height = H; const g = bgc.getContext('2d');
+let lastT = 0;
+if (M) addEventListener('resize', () => { H = innerHeight; stage.style.height = H + 'px'; document.body.style.height = H + 'px'; bgc.height = H; if (window.__ready) window.render(lastT); });
 
 // ---------- easing ----------
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -329,23 +352,25 @@ let L1H = 0;
 const PH = 230;                       // picked source logo + lead line
 const SWAP = 1.5;                     // the glass card replaces the picked tile
 const TS = 200;                       // tile size = the card's size when it takes over from the picked tile
-const LS = { L0: [818, null], L1: [798, null], L2: [798, 300], L3: [938, 538] };
+const LS = { L0: [CW - 2, null], L1: [CW - 22, null], L2: [CW - 22, 300], L3: [DW - 22, 538] };
 function buildSZ() {
   const bot = el => el.offsetTop + el.offsetHeight;
-  const L1 = $('L1'); L1.style.display = 'block'; L1.style.width = '798px'; L1.style.height = 'auto'; L1.style.opacity = 0;
+  const L1 = $('L1'); L1.style.display = 'block'; L1.style.width = LS.L1[0] + 'px'; L1.style.height = 'auto'; L1.style.opacity = 0;
   const hb = bot($('thead')) + 30 + 22, h1 = bot($('m1')) + 30 + 22, h2 = bot($('m2')) + 30 + 22, h3 = bot($('m3')) + 30 + 22, h4 = bot($('m4')) + 30 + 22;
-  const L2 = $('L2'); L2.style.display = 'block'; L2.style.width = '798px'; L2.style.height = 'auto'; L2.style.opacity = 0;
+  const L2 = $('L2'); L2.style.display = 'block'; L2.style.width = LS.L2[0] + 'px'; L2.style.height = 'auto'; L2.style.opacity = 0;
   const r2 = bot($('bcard')) + 28; LS.L2[1] = r2; const hk = r2 + 22;
-  const L3 = $('L3'); L3.style.display = 'block'; L3.style.width = '938px'; L3.style.height = 'auto'; L3.style.opacity = 0;
+  const L3 = $('L3'); L3.style.display = 'block'; L3.style.width = LS.L3[0] + 'px'; L3.style.height = 'auto'; L3.style.opacity = 0;
   const r3 = bot($('tiles')) + 30; LS.L3[1] = r3; const g3 = r3 + 22;
   L1H = h4 - 22; window.__h = [hb, h1, h2, h3, h4, hk, g3];
-  SZ = [[0, TS, TS, io], [SWAP, TS, TS, spring], [2.75, 820, h1, spring],  // the picked tile grows straight into the thread with the first reply (no empty-header beat)
-    [5.6, 820, h1, spring], [6.45, 820, h2, spring],     // grows with Tom's typing dots
-    [7.7, 820, h2, spring], [8.55, 820, h3, spring],     // grows as Avoca's offer streams in
-    [9.75, 820, h3, spring], [10.6, 820, h4, spring],    // grows with Tom's typing dots
-    [12.0, 820, h4, spring], [13.0, 820, hk, spring],    // eases down to the booked panel as the thread crossfades out
-    [15.4, 820, hk, spring], [16.6, 960, g3, spring],   // leads board: one continuous grow, width and height together
-    [22.4, 960, g3, spring], [22.75, 960, g3, io], [24, TS, TS, io]];
+  SZ = [[0, TS, TS, io], [SWAP, TS, TS, spring], [2.75, CW, h1, spring],  // the picked tile grows straight into the thread with the first reply (no empty-header beat)
+    [5.6, CW, h1, spring], [6.45, CW, h2, spring],     // grows with Tom's typing dots
+    [7.7, CW, h2, spring], [8.55, CW, h3, spring],     // grows as Avoca's offer streams in
+    [9.75, CW, h3, spring], [10.6, CW, h4, spring],    // grows with Tom's typing dots
+    [12.0, CW, h4, spring], [13.0, CW, hk, spring],    // eases down to the booked panel as the thread crossfades out
+    [15.4, CW, hk, spring], [16.6, DW, g3, spring],   // leads board: one continuous grow, width and height together
+    [22.4, DW, g3, spring], [22.75, DW, g3, io], [24, TS, TS, io]];
+  if (M) { const mw = Math.max(...SZ.map(e => e[1])), mh = Math.max(...SZ.map(e => e[2]));
+    S = Math.min(1.2, (W - 24) / mw); parent.postMessage({ animH: Math.ceil(mh * S + 88) }, '*'); }
 }
 function size(t) { for (let i = 0; i < SZ.length - 1; i++) { const [a, w0, h0, e] = SZ[i], [b, w1, h1] = SZ[i + 1]; if (t <= b) { const p = e(seg(t, a, b)); return [lerp(w0, w1, p), lerp(h0, h1, p)]; } } return [TS, TS]; }
 // visibility: [inStart, inEnd, outStart, outEnd] (one or two windows)
@@ -377,14 +402,14 @@ const tickPos = t => { if (t < LEAD0) return 0; const x = Math.min(6, (t - LEAD0
 function morph(el, t, vars) { const ph = (t % 1), br = 50 * (0.5 + 0.5 * Math.cos(ph * 2 * Math.PI)); // circle <-> square, no rotation
   if (vars) { el.style.setProperty('--rot', '0deg'); el.style.setProperty('--br', br + '%'); } else { el.style.transform = 'none'; el.style.borderRadius = br + '%'; } }
 window.render = function (t) {
-  const LP = Math.floor(t / T);
+  const LP = Math.floor(t / T); lastT = t;
   t = ((t % T) + T) % T;
   { const c = CYC[(((LP + (t > 20 ? 1 : 0)) % CYC.length) + CYC.length) % CYC.length]; SEL = c[1]; setSource(t > 20 ? CYC[((LP % CYC.length) + CYC.length) % CYC.length][0] : c[0]); }
   drawBg(t);
   const gi = Math.floor(t * 12) % 4; const gr = $('grain'); gr.style.backgroundImage = `url(${grains[gi]})`;
   // container
   const [gw, gh] = size(t); const G = $('glass');
-  G.style.width = gw + 'px'; G.style.height = gh + 'px'; G.style.left = (W - gw) / 2 + 'px'; G.style.top = (H - gh) / 2 + 'px'; G.style.transform = `scale(${S})`;
+  G.style.width = gw + 'px'; G.style.height = gh + 'px'; G.style.left = (W - gw) / 2 + 'px'; G.style.top = (M ? 48 - gh * (1 - S) / 2 : (H - gh) / 2) + 'px'; /* phones: top-aligned, the card grows down (the frame fits its tallest state) */ G.style.transform = `scale(${S})`;
   G.style.opacity = t < 12 ? (t >= SWAP ? 1 : 0) : 1 - io(seg(t, 22.45, 22.75));
   const cw = gw - 22, ch = gh - 22;
   for (const k of ['L0', 'L1', 'L2', 'L3']) {

@@ -2876,7 +2876,7 @@ def hx_board(days, rows, taken, pick):  # Simple Scheduler "Synced with ServiceT
          f'<g class="hx-fade"{_st(.1, .45)}><rect class="hw-jh" x="{X - 4}" y="30" width="{W}" height="34"/></g>'
          f'<path class="hx-st" d="{_HIW["servicetitan"]}" transform="translate({X + 6} 35) scale({24 / 153:.4f})"/>'
          f'<text class="hw-l hw-rl" x="{X + 38}" y="51.5">Your ServiceTitan board</text>'
-         f'<g class="hx-in hx-pop"{_st(.3, .5)}>{_hic("plugs", X + W - 70, 39, 16, "hw-jic")}<text class="hw-jt" x="{X + W - 50}" y="51.5">Synced</text></g>')
+         f'<g class="hx-in hx-pop"{_st(.3, .5)}><g class="hx-bsync">{_hic("plugs", X + W - 70, 39, 16, "hw-jic")}<text class="hw-jt" x="{X + W - 50}" y="51.5">Synced</text></g></g>')
     for j, dy in enumerate(days): o += f'<text class="hw-cap" x="{X + j * 70 + 30}" y="88" text-anchor="middle">{dy}</text>'
     k = 0
     for i, tm in enumerate(rows):

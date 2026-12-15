@@ -199,6 +199,33 @@ body { font-weight:500; }
 .st i { font-size:28px; color:#0072ce; display:block; }
 #dim { position:absolute; inset:0; background:#0d204f; opacity:0; pointer-events:none; }
 #card { left:0; top:0; right:auto; bottom:auto; border-radius:18px; border:1px solid rgba(13,32,79,.16); transform-origin:50% 50%; will-change: transform, opacity; }
+/* phones (m=1): a 440-px browser with the site's mobile layout; the booking modal 398 wide, grids drop to two columns */
+.m #bbar .url { min-width:0; margin-left:12px; }
+.m #snav { height:68px; padding:0 18px; } .m #snav .links, .m #snav .ph-n { display:none; }
+.m #snav .bmark { width:38px; height:38px; } .m #snav .bname { font-size:21px; }
+.m #snav #bookbtn { margin-left:auto; height:46px; padding:0 18px; }
+.m #shero { grid-template-columns:1fr; gap:22px; padding:28px 18px 0; } .m #shero h1 { font-size:34px; } .m #shero .sub { font-size:17px; }
+.m #shero .img { height:180px; }
+.m #stiles { grid-template-columns:1fr 1fr; gap:12px; padding:24px 18px 0; } .m .st { height:72px; }
+.m #srev { padding:28px 18px 0; } .m #srev .rvs { grid-template-columns:1fr; }
+.m #whead { padding:0 22px; } .m .pane { padding:22px 22px 24px; }
+.m #tiles { display:grid; grid-template-columns:1fr 1fr; gap:10px; } .m .svc { height:100px; gap:9px; } .m .svc > i { font-size:34px; }
+.m #days { gap:6px; } .m .day { padding:0 2px; } .m .day .dw { font-size:15px; } .m .day .dn { font-size:17px; white-space:nowrap; }
+.m #slots { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.m .prow { padding:0 18px; } .m .prow .k { width:92px; }
+.m #schips { flex-direction:column; align-items:center; gap:10px; }
+/* phones, type pass: everything lands 12-14 px on screen (S ~ .83: 14.5-16.8 px here) */
+.m #snav .bname { font-size:17px; } .m #snav #bookbtn { font-size:16px; height:42px; }
+.m #shero h1 { font-size:17px; line-height:22px; } .m #shero .eb { font-size:15px; } .m #shero .sub { font-size:16px; margin-top:8px; } .m #shero .ob { font-size:16px; height:44px; }
+.m #shero .cta { margin-top:18px; } .m #srev .rvh { font-size:17px; } .m #stiles .st, .m .st { font-size:16px; }
+.m #whead { height:60px; } .m #wbody { top:60px; } .m #whead .bname { font-size:16.5px; } .m #whead .bmark { width:30px; height:30px; }
+.m .stitle { font-size:16.5px; } .m #tiles { margin-top:14px; } .m .svc { height:84px; font-size:16px; gap:7px; } .m .svc > i { font-size:28px; }
+.m #fblock { margin-top:16px; } .m #field { height:52px; font-size:15.5px; } .m .pbtn { font-size:16px; height:46px; } .m #ffoot { margin-top:14px; }
+.m #P2 #days { margin-top:14px; } .m .day { height:64px; } .m .day .dn { font-size:16px; } .m #slots { margin-top:10px; } .m .slot { height:50px; font-size:16px; }
+.m .sumcard { margin-top:14px; } .m .prow { height:50px; font-size:16px; } .m .prow .k { font-size:15.5px; } .m #cwrap { margin-top:14px; } .m #confirm { height:50px; font-size:16.5px; }
+.m #bigchk { width:64px; height:64px; } .m #stt { font-size:16.5px; margin-top:14px; } .m .chip { font-size:15.5px; }
+.m.n #days { gap:5px; } .m.n .day .dw, .m.n .day .dn { font-size:14.5px; }
+.m.n #stiles { gap:10px; } .m.n .st { padding:0 14px; gap:10px; } .m.n .st i { font-size:24px; }
 </style></head>
 <body>
 <div id="stage">
@@ -322,12 +349,19 @@ body { font-weight:500; }
 <script src="../../shared/typer.js"></script>
 <script>
 const Q = new URLSearchParams(location.search);
-const W = +(Q.get('w') || 1312), H = +(Q.get('h') || 1080), T = 18;  // 18s loop: ends on the booking (the drop-off recovery step was removed)
-const BW = 1080, BH = 900; // browser frame (design px); tall, so it runs off the bottom of the frame
-const S = Q.has('s') ? +Q.get('s') : Math.min(1.3, .92 * W / BW);
+// (Dec 15) m=1: phone layout. A phone-width browser (the site in its mobile layout) and a narrower modal (CW), scaled to the
+// frame width by the animation itself; the height is the iframe's own (live), and it posts the height it needs ({animH})
+const MW = Math.round(Math.min(440, ((+Q.get('w') || 390) - 24) / .832)); // phones: card width that keeps the scale at ~.83 (type 12-14 px on screen) on any phone width
+const M = Q.get('m') === '1', CW = M ? MW - 20 : 840; // CW: the modal's size-key width (the card is 22 px narrower)
+let W = +(Q.get('w') || 1312), H = M ? innerHeight : +(Q.get('h') || 1080);
+const T = 18;  // 18s loop: ends on the booking (the drop-off recovery step was removed)
+if (M) document.documentElement.classList.add('m');
+if (M && MW < 400) document.documentElement.classList.add('n'); // narrow phones (SE): a few rows tighten
+const BW = M ? MW : 1080, BH = 900; // browser frame (design px); tall, so it runs off the bottom of the frame
+const S = M ? Math.min(1.2, (W - 24) / BW) : Q.has('s') ? +Q.get('s') : Math.min(1.3, .92 * W / BW);
 const VISF = .8;                    // share of the browser above the frame's bottom edge; the rest hangs below
-const GTOP = H - VISF * BH * S;
-const LIFT = Math.max(0, GTOP - 28) * .5;     // the whole browser rises while the modal is open so the full flow sits in view
+const GTOP = M ? 48 : H - VISF * BH * S;
+const LIFT = M ? 0 : Math.max(0, GTOP - 28) * .5;     // the whole browser rises while the modal is open so the full flow sits in view
 const dipG = t => spring(seg(t, DIP[0], DIP[1])) * (1 - io(seg(t, UNDIP[0], UNDIP[1])));
 const $ = id => document.getElementById(id);
 const NOBG = Q.get('bg') === '0'; // on the site: transparent, the page's own sky shows through
@@ -335,6 +369,7 @@ if (NOBG) { document.documentElement.style.background = document.body.style.back
 const stage = $('stage'); stage.style.width = W + 'px'; stage.style.height = H + 'px';
 document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
 const bgc = $('bgc'); bgc.width = W; bgc.height = H; const g = bgc.getContext('2d');
+if (M) addEventListener('resize', () => { H = innerHeight; stage.style.height = H + 'px'; document.body.style.height = H + 'px'; bgc.height = H; if (window.__ready) { measureTP(); window.render(window.__t || 0); } });
 
 // ---------- easing ----------
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -391,25 +426,28 @@ const PHASE = {
 const HH = 72; // widget header height
 let SZ = [];
 function buildSZ() {
-  const LW = $('LW'); LW.style.display = 'block'; LW.style.width = '818px'; LW.style.height = 'auto'; LW.style.opacity = 0;
+  const LW = $('LW'); LW.style.display = 'block'; LW.style.width = (CW - 22) + 'px'; LW.style.height = 'auto'; LW.style.opacity = 0;
   ['P1', 'P2', 'P3', 'P4'].forEach(k => { $(k).style.display = 'block'; $(k).style.height = 'auto'; });
   const bot = el => el.offsetTop + el.offsetHeight;
   const g1a = HH + bot($('tiles')) + 26 + 22, g1b = HH + $('P1').offsetHeight + 22, g2 = HH + $('P2').offsetHeight + 22, g3 = HH + $('P3').offsetHeight + 22;
   $('P4').style.height = $('P3').offsetHeight + 'px';
-  const L2 = $('L2'); L2.style.display = 'block'; L2.style.width = '818px'; L2.style.height = 'auto'; L2.style.opacity = 0;
+  const L2 = $('L2'); L2.style.display = 'block'; L2.style.width = (CW - 22) + 'px'; L2.style.height = 'auto'; L2.style.opacity = 0;
   $('typ').style.top = $('m1').offsetTop + 'px';
   const hb = bot(document.querySelector('#L2 .chead')) + 30 + 22, ht = bot($('typ')) + 30 + 22, h1 = bot($('m1')) + 30 + 22, h2 = bot($('m2')) + 30 + 22, h3 = bot($('booked')) + 28 + 22;
   window.__h = [g1a, g1b, g2, g3, hb, ht, h1, h2, h3];
-  const WW = 840, WR = 840;
+  const WW = CW, WR = CW;
   // modal sizes (incl. the old 11px frame allowance; the card itself is 22px smaller). The modal is hidden outside 2.15–23.0.
   SZ = [[0, WW, g1a, spring], [4.6, WW, g1a, spring], [5.25, WW, g1b, spring], [6.95, WW, g1b, spring],
     [7.6, WW, g2, spring], [11.95, WW, g2, spring], [12.6, WW, g3, spring], [17.0, WW, g3, spring], [17.01, WW, g1a, spring], [18, WW, g1a, spring]];
+  // phones: the frame shows the browser bar and room for the tallest modal step (the browser runs on below)
+  if (M) { const mh = Math.max(...SZ.map(e => e[2])) - 22; parent.postMessage({ animH: Math.ceil(GTOP + (46 + mh + 44) * S + 12) }, '*'); }
 }
 function size(t) { for (let i = 0; i < SZ.length - 1; i++) { const [a, w0, h0, e] = SZ[i], [b, w1, h1] = SZ[i + 1]; if (t <= b) { const p = e(seg(t, a, b)); return [lerp(w0, w1, p), lerp(h0, h1, p)]; } } return [SZ[0][1], SZ[0][2]]; }
-const LS = { LW: [818, null], L2: [818, null] };
+const LS = { LW: [CW - 22, null], L2: [CW - 22, null] };
 // visibility: [inStart, inEnd, outStart, outEnd] (one or two windows)
 const VIS = { LW: [[-1, -1, 99, 99]], L2: [[99, 99, 99, 99]] };  // recovery thread (L2) no longer shown
-const PV = { P1: [[-1, -1, 7.0, 7.2]], P2: [[6.96, 7.25, 12.0, 12.2]], P3: [[11.98, 12.25, 13.8, 14.0]], P4: [[13.88, 14.2, 17.0, 17.05]] };
+const PV = M ? { P1: [[-1, -1, 6.86, 7.0]], P2: [[7.0, 7.3, 11.86, 12.0]], P3: [[12.0, 12.27, 13.76, 13.9]], P4: [[13.9, 14.2, 17.0, 17.05]] } // phones: each step leaves before the next lands (no crossed titles)
+  : { P1: [[-1, -1, 7.0, 7.2]], P2: [[6.96, 7.25, 12.0, 12.2]], P3: [[11.98, 12.25, 13.8, 14.0]], P4: [[13.88, 14.2, 17.0, 17.05]] };
 function visW(t, wins) { let best = { o: 0, y: 0 }; for (const [a, b, c, d] of wins) { if (t < a || t > d) continue; const pi = a < 0 ? 1 : o3(seg(t, a, b)), po = io(seg(t, c, d)); const o = pi * (1 - po); if (o > best.o) best = { o, y: (1 - pi) * 12 - po * 8 }; } return best; }
 // modal open/close + website dip (website at rest at t=0 and t=T)
 const MOPEN = [2.15, 2.85], MCLOSE = [16.55, 16.9], DIP = [2.1, 2.9], UNDIP = [16.6, 17.4];
@@ -449,7 +487,7 @@ const rows3 = [...document.querySelectorAll('#P3 .r')];
 const GREY = [221, 224, 230];
 
 window.render = function (t) {
-  t = ((t % T) + T) % T;
+  t = ((t % T) + T) % T; window.__t = t;
   drawBg(t);
   const gi = Math.floor(t * 12) % 4; const gr = $('grain'); gr.style.backgroundImage = `url(${grains[gi]})`;
   // container
@@ -464,7 +502,7 @@ window.render = function (t) {
   const mo = o3(seg(t, MOPEN[0], MOPEN[1])), mc = io(seg(t, MCLOSE[0], MCLOSE[1]));
   const vpH = 560;                      // modal centres in the upper part of the page (the rest runs below the frame)
   CD.style.display = mo * (1 - mc) > .001 ? 'block' : 'none'; CD.style.opacity = clamp(mo * 1.6) * (1 - mc);
-  CD.style.width = cw + 'px'; CD.style.height = ch + 'px'; CD.style.left = (BW - cw) / 2 + 'px'; CD.style.top = Math.min(96, (vpH - ch) / 2) + 'px';
+  CD.style.width = cw + 'px'; CD.style.height = ch + 'px'; CD.style.left = (BW - cw) / 2 + 'px'; CD.style.top = (M ? Math.max(16, ((H - GTOP) / S - 46 - ch) / 2) : Math.min(96, (vpH - ch) / 2)) + 'px';
   CD.style.transform = `translateY(${(1 - spring(seg(t, MOPEN[0], MOPEN[1]))) * 40 + mc * 18}px) scale(${.9 + .1 * spring(seg(t, MOPEN[0], MOPEN[1])) - .05 * mc})`;
   for (const k of ['LW', 'L2']) {
     const el = $(k), v = visW(t, VIS[k]); const [lw, lh0] = LS[k]; const lh = lh0 == null ? ch : lh0;
@@ -535,9 +573,10 @@ window.render = function (t) {
   C.style.opacity = Math.max(o3(seg(t, .45, .7)) * (1 - o3(seg(t, PHASE.click0 + .35, PHASE.click0 + .6))), near([PHASE.tile, PHASE.field, PHASE.cont, PHASE.slot, PHASE.conf]));
   C.style.transform = `translate(${pos[0] - 4}px, ${pos[1] - 3}px) scale(${cs})`;
 };
+function measureTP() { for (const [k, id, tt] of [['btn', 'bookbtn', 1.9], ['tile', 'sv0', 4.0], ['field', 'field', 6.0], ['cont', 'cont', 6.0], ['slot', 'sl2', 9.0], ['conf', 'confirm', 13.4]]) { window.render(tt); TP[k] = center($(id)); } }
 document.fonts.ready.then(() => {
   buildSZ();
-  for (const [k, id, tt] of [['btn', 'bookbtn', 1.9], ['tile', 'sv0', 4.0], ['field', 'field', 6.0], ['cont', 'cont', 6.0], ['slot', 'sl2', 9.0], ['conf', 'confirm', 13.4]]) { window.render(tt); TP[k] = center($(id)); }
+  measureTP();
   window.render(+(Q.get('t') || 0)); window.__ready = true;
 });
 // Plays the loop when opened in a browser; ?t=<seconds> shows one frame; the renderer (headless) drives render(t) itself.
