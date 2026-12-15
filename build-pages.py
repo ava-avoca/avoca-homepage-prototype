@@ -97,7 +97,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "469"  # bumped Dec 15 (teams merged: mobile pass, demo sheet, film sections)
+V = "470"  # bumped Dec 15 (PE mobile pass, logo bar, rings to vault, logo deploy fix)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -3664,6 +3664,7 @@ _VAULT_HOME = [("Home", "index.html", "Dec 14, 2026", t, open(f"archive/{f}").re
     ("home-verticals.html", "Real Work for Real Technicians"), ("home-avo.html", "Avo at the centre"))]
 _VAULT = [
     ("Home", "index.html", "Dec 11, 2026", "Turn every first call into a customer for life", open("archive/home-growth.html").read()),
+    ("Home", "index.html", "Dec 15, 2026", "How Avoca catches the jobs that used to slip through the cracks (rings)", open("archive/home-rings.html").read()),
     ("Podcast", "podcast.html", "Dec 11, 2026", "Stories from the ground up (story band + episodes)", _pod_more),
     ("Changelog", "changelog.html", "Dec 14, 2026", "Avoca by the numbers (waiting on real figures)", _stats),
     ("Outbound", "outbound.html", "Dec 7, 2026", "What the data shows", _ob_data),

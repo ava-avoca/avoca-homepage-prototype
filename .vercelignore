@@ -30,6 +30,10 @@ data/partners
 !assets/customers/gbi-logo.png
 !assets/customers/shipley-white.png
 !assets/customers/viking-logo.png
+# every customer logo file (fhfurr-logo.png and genzryan-lg.png were 404ing live, Dec 15)
+!assets/customers/*.png
+# hero logo bar: navy one-colour logos (Dec 15)
+!assets/logos/*.png
 
 # photos used by pages and animations (portraits, demo people, hero stills)
 !assets/**/*.jpg

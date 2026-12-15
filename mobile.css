@@ -716,3 +716,61 @@
 @media (max-width: 760px) {
   .sg-eyebrow, .st-eyebrow, .pk-eyebrow, .cl-eyebrow, .rf-eyebrow, .ob-roi-eyebrow { display: none !important; }
 }
+/* phones (Dec 15): PE portfolio tiles are logo only at rest (no "Backed by" line); the backer shows only in the navy state (.pf-on) */
+@media (max-width: 760px) {
+  body .pf-grid .pf-pe { display: none !important; }
+  body .pf-grid .pf-tile { justify-content: center !important; }
+  body .pf-grid .pf-tile .pf-mark { flex: 1 1 auto; }
+}
+/* phones (Dec 15): smoother PE tile reveal: the navy fades in slower on a soft ease while the company logo fades out,
+   then the eyebrow and backer logo rise in just after it (going back runs the same, reversed, without the delay) */
+@media (max-width: 760px) {
+  body .pf-grid .pf-tile { transition: border-color .7s cubic-bezier(.22, .61, .36, 1); }
+  body .pf-grid .pf-tile .pf-mark { transition: opacity .5s ease; }
+  body .pf-grid .pf-tile.pf-on .pf-mark { opacity: 0; transition-delay: .1s; }
+  body .pf-grid .pf-tile .pf-hov { transition: opacity .7s cubic-bezier(.22, .61, .36, 1); }
+  body .pf-grid .pf-tile .pf-hov-e { opacity: 0; transform: translateY(6px); transition: opacity .5s ease, transform .7s cubic-bezier(.22, .61, .36, 1); }
+  body .pf-grid .pf-tile :is(.pf-firm, .pf-firm-name) { opacity: 0; transform: translateY(10px) scale(var(--s, 1)); transition: opacity .55s ease, transform .9s cubic-bezier(.22, .61, .36, 1); }
+  body .pf-grid .pf-tile.pf-on .pf-hov-e { opacity: 1; transform: none; transition-delay: .2s; }
+  body .pf-grid .pf-tile.pf-on :is(.pf-firm, .pf-firm-name) { opacity: 1; transform: scale(var(--s, 1)); transition-delay: .3s; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  body .pf-grid .pf-tile :is(.pf-mark, .pf-hov, .pf-hov-e, .pf-firm, .pf-firm-name) { transition: opacity .3s ease !important; transform: none !important; }
+}
+/* phones (Dec 15): no cream hairline between a film section and the dark section under it (sub-pixel seam showed the
+   page ground); where the next section is dark, the divider is a light line (15%) */
+@media (max-width: 760px) {
+  body .cr-team + * { margin-top: -1px !important; }
+  body .cr-team + :is(.sg-band, .has-band, .cp-band, .cp-faq-dark) { border-top: 1px solid rgba(255, 255, 255, .15) !important; }
+}
+/* phones (Dec 15): PE "One view": the product video sits behind the header at the top of the section and fades out
+   into the navy ground (long eased mask, no hard edge); the feature list follows on the navy */
+@media (max-width: 760px) {
+  body .sg-view { background: var(--navy) !important; padding-top: 72px !important; }
+  body .sg-view::before, body .sg-view-stage::after { display: none !important; }
+  body .sg-view-stage { position: absolute !important; inset: 0 0 auto 0 !important; height: 700px; margin: 0 !important; z-index: 0; }
+  body .sg-view-video { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; aspect-ratio: auto !important;
+    object-fit: cover; object-position: 62% 70%; opacity: .9;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,.18) 12%, rgba(0,0,0,.32) 24%, rgba(0,0,0,.6) 36%, #000 48%, #000 56%, rgba(0,0,0,.75) 66%, rgba(0,0,0,.45) 76%, rgba(0,0,0,.18) 87%, rgba(0,0,0,.04) 95%, rgba(0,0,0,0) 100%) !important;
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,.18) 12%, rgba(0,0,0,.32) 24%, rgba(0,0,0,.6) 36%, #000 48%, #000 56%, rgba(0,0,0,.75) 66%, rgba(0,0,0,.45) 76%, rgba(0,0,0,.18) 87%, rgba(0,0,0,.04) 95%, rgba(0,0,0,0) 100%) !important; }
+  body .sg-view-copy { position: relative !important; top: auto !important; z-index: 2; }
+  body .sg-view-feats { position: relative !important; z-index: 2; margin-top: 340px !important; }
+  body .sg-view-copy p { color: #c9d6f2 !important; }
+  body .sg-view-feats span { color: color-mix(in srgb, #c9d6f2 82%, var(--navy)) !important; }
+  body .sg-view-feats li { border-top-color: rgba(255, 255, 255, .15) !important; }
+}
+/* phones (Dec 15): PE tile reveal is a quiet fill: the tile's border grey fills it and the backer logo + line are navy (no navy block) */
+@media (max-width: 760px) {
+  body .pf-grid .pf-tile.pf-on { border-color: var(--pf-edge) !important; }
+  body .pf-grid .pf-tile .pf-hov { background: var(--pf-edge) !important; }
+  body .pf-grid .pf-tile .pf-firm { background: var(--navy) !important; }
+  body .pf-grid .pf-tile .pf-firm-name { color: var(--navy) !important; }
+  body .pf-grid .pf-tile .pf-hov-e { color: color-mix(in srgb, var(--navy) 62%, transparent) !important; }
+  body .pf-grid .pf-tile .pf-hov-e u { color: var(--navy); }
+}
+/* phones (Dec 15): PE tiles carry no small text at all: the grey reveal shows only the backer's logo, centred */
+@media (max-width: 760px) {
+  body .pf-grid .pf-tile .pf-hov-e { display: none !important; }
+  body .pf-grid > li.pf-tile .pf-hov { padding: 18px !important; justify-content: center !important; align-items: center !important; }
+  body .pf-grid > li.pf-tile .pf-firm { margin: 0 !important; }
+}
