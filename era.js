@@ -133,8 +133,10 @@
       setTimeout(() => (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go), Math.max(0, START - performance.now()));
     };
     // hover opens with a mouse only: a tap would fire mouseenter (open) and then click (toggle shut)
-    tag.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") open(true); });
-    tag.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") closeT = setTimeout(() => open(false), 160); });
+    // (Dec 15) Esteban: phone widths (the bottom-sheet breakpoint) open on click/tap only, never on hover, mouse or not
+    const PHONE_W = matchMedia("(max-width: 760px)");
+    tag.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && !PHONE_W.matches) open(true); });
+    tag.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !PHONE_W.matches) closeT = setTimeout(() => open(false), 160); });
 
     btn.addEventListener("click", () => open(menu.hidden));
     tag.addEventListener("focusout", e => { if (!tag.contains(e.relatedTarget) && !menu.contains(e.relatedTarget)) open(false); });
