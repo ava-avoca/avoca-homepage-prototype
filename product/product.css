@@ -532,3 +532,5 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
   .pd-m .pdA.s2 .msgs { height: 500px; }
   .pd-m .pdA.s3 .msgs { height: 536px; }
 }
+/* phones (Dec 15): the enlarged type made the job title run into the customer chip; the chip keeps the name only */
+.pd-m .pdA .ome-t small { display: none; }

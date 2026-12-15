@@ -124,3 +124,15 @@ Object.assign(M_ICONS, {"Press Kit": "<svg viewBox=\"0 0 256 256\" fill=\"curren
   const shut = () => document.querySelectorAll('details[open][class*="faq"], [class*="faq"] details[open]').forEach((d) => d.removeAttribute("open"));
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", shut); else shut();
 })();
+// phones (Dec 15): in every film section the play / pause button sits right above the quote card
+(() => {
+  const mq = matchMedia("(max-width: 760px)");
+  const place = () => document.querySelectorAll(".cr-vid-btn").forEach((b) => {
+    const sec = b.closest("section"), q = sec && sec.querySelector(".cr-team-quote");
+    if (!q || !mq.matches) { b.style.top = b.style.bottom = b.style.left = ""; return; }
+    const sr = sec.getBoundingClientRect(), qr = q.getBoundingClientRect();
+    b.style.bottom = "auto"; b.style.top = Math.round(qr.top - sr.top - b.offsetHeight - 12) + "px"; b.style.left = Math.round(qr.left - sr.left) + "px";
+  });
+  const go = () => requestAnimationFrame(place);
+  addEventListener("load", go); addEventListener("resize", go); document.fonts && document.fonts.ready.then(go); setTimeout(go, 1500);
+})();
