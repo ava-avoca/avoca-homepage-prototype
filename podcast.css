@@ -236,3 +236,7 @@ body.pd-body { background: var(--navy-deep); color: var(--cream); }
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) { dialog.pd-subdlg { transition: none; } }
 .pd-subdlg .dm-terms { margin: 0; font: 500 12px/1.5 var(--font-sans); text-align: left; color: rgb(0 0 0 / .65); }
 .pd-subdlg .dm-terms a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* (Dec 15) Subscribe runs edge to edge across the sheet, flush between the divider lines */
+@media (max-width: 760px) {
+  .pd-menu [data-act="sub"] { margin: 0 -16px !important; width: calc(100% + 32px) !important; }
+}
