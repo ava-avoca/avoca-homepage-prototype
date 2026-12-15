@@ -97,7 +97,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "476"  # bumped Dec 15 (team-2 final: demo panels on phones)
+V = "477"  # bumped Dec 15 (Carey: enterprise hero photo frame)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -837,15 +837,15 @@ _PE_FURR = {"slug": "fh-furr", "logo": "assets/customers/fhfurr-logo.png", "titl
 _PE_RT = {"slug": "right-time-group", "logo": "assets/pe-logos/right-time.svg", "title": "Right Time Group"}
 _PE_HLB = {"slug": "hl-bowman", "logo": "assets/customers/hlbowman-logo.svg", "title": "HL Bowman"}
 SG_BX_SILA = "".join([
-    _pe_card(_bx_case(_PE_FURR, "Outbound booked like 7 full-time CSRs", ["HVAC, plumbing, electrical", "Mid-Atlantic"],
-             "AI texts past customers a reason to book. Those visits led to ~$9M in completed work, Jan. to Nov. ’26.", src="assets/segments/fhfurr-tech.jpg"), "/customers", skel_img=False),
+    _pe_card(_bx_case(_PE_FURR, "Outbound booked as much as 7 full-time CSRs", ["HVAC, plumbing, electrical", "Mid-Atlantic"],
+             "AI texts give past customers a reason to book again. Those visits turned into about $9M of completed work in 2026.", src="assets/segments/fhfurr-tech.jpg"), "/customers", skel_img=False),
     _pe_card(_bx_tall(_PE_HLB, "60 → 12", ["CSRs needed", "Harrisburg, PA"],
-             "HL Bowman grew revenue 70% year on year while cost per conversion fell from $350 to $215.",
+             "HL Bowman grew revenue 70% in a year and cut its cost per conversion from $350 to $215.",
              src="assets/segments/hlbowman-vans.jpg"), _AVCS + "hl-bowman", skel_img=False),
-    _pe_card(_bx_photo(_PE_RT, "assets/segments/righttime-van.jpg?v=3", "+8 pts", "booking rate across 6 Ontario brands, with fewer people on the phones"), "/customers", skel_img=False),
+    _pe_card(_bx_photo(_PE_RT, "assets/segments/righttime-van.jpg?v=3", "+8 points", "higher booking rate across 6 Ontario brands, with fewer people on the phones"), "/customers", skel_img=False),
     _pe_card(_bx_says("/customers", "assets/pe-logos/right-time.svg", "Right Time Group", "The superpower of being able to review 100% of calls and then grade them… I think that’s the big game changer for us.",
              "Sean Ruczko, Right Time Group"), "/customers", skel_img=False),
-    _pe_card(_bx_photo(_PE_FURR, "assets/segments/fhfurr-van.jpg", "1 in 3", "outbound-booked visits led to a sale", "bx-narrow"), "/customers", skel_img=False),
+    _pe_card(_bx_photo(_PE_FURR, "assets/segments/fhfurr-van.jpg", "1 in 3", "visits booked by Outbound ended in a sale", "bx-narrow"), "/customers", skel_img=False),
 ])
 CP_MILE = next(x for x in _cs if x["slug"] == "milestone-electric-scaling")
 CP_SHIP = next(x for x in _cs if x["slug"] == "shipley-energy-complexity")
@@ -1687,7 +1687,7 @@ def _sgcirc(P):
         ttl = "".join(f'<b{hid(j)}>{_e(t)}</b>' for j, t in enumerate(tts)) if len(set(tts)) > 1 else f'<b>{_e(tts[0])}</b>'
         stops.append(f'<li class="cc-lab" data-side="{side}"' + (f' data-v="{s["v"]}"' if "v" in s else "")
                      + (f' data-vs="{",".join(str(x["v"]) for x in L)}"' if len(L) > 1 else "")
-                     + f' style="left:{50 + 45.5 * c:.2f}%;top:{50 + 45.5 * si:.2f}%">{ttl}<em>{_e(s["p"])}</em>'
+                     + f' style="left:{50 + 45.5 * c:.2f}%;top:{50 + 45.5 * si:.2f}%">{ttl}{f"<em>{_e(s[chr(112)])}</em>" if s.get("p") else ""}'
                      + (f'<span class="cc-ok">{_CC_OK}{_e(s["ok"])}</span>' if s.get("ok") else "")
                      + "".join(f'<span class="cc-ok cc-msg"{hid(j)}>{_CC_CH.get(x.get("ch"), "")}<span>{_cc_msg(x["msg"])}</span></span>' for j, x in enumerate(L) if x.get("msg")) + '</li>')
     laps = max(len(s.get("laps") or [s]) for s in C["stops"])
@@ -3546,7 +3546,7 @@ def _pk_cp(text, what):
     return f'<button type="button" class="pk-cp" data-copy="{_h.escape(text)}" aria-label="Copy {_h.escape(what)}">{_PK_COPY_ICON}<em data-copy-label></em></button>'
 def _pk_cpw(html, text, what): return f'<span class="pk-cpw">{html}{_pk_cp(text, what)}</span>'
 # no banner or navbar on the press kit
-_m_stmt = " ".join(_cr["hero"]["title_top"] + _cr["hero"]["title_bottom"]) + "."  # every headline line, not just the first of each
+_m_stmt = (_cr["hero"].get("mission") or " ".join(_cr["hero"]["title_top"] + _cr["hero"]["title_bottom"])) + "."  # every headline line, not just the first of each
 presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class="cms pk-nonav">\n' + '''  <header class="pk-bar"><div class="pk-wrap pk-bar-in">
     <a href="index.html" class="pk-bar-logo" aria-label="Avoca home"><img src="assets/press/avoca-lockup-white.svg" alt="Avoca" /></a>
     <div class="pk-bar-acts">

@@ -1299,7 +1299,7 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
 .sg-pj .pj-prods:not(.pj-tags) .pj-prod { padding: 11px 14px 11px 12px; gap: 10px; background: var(--navy); color: #fff; line-height: 1.1; }
 .sg-pj .pj-prods:not(.pj-tags) .pj-prod-ic { color: #8ec0f5; }
 /* (Dec 11) PE hero photos: hairline frame set just off the photo (blueprint style) */
-.sg-body[data-seg="private-equity"] .sg-hero .cr-ph-in { outline: 1.5px solid color-mix(in srgb, var(--navy) 22%, transparent); outline-offset: 3px; }
+.sg-body[data-seg="private-equity"] .sg-hero .cr-ph-in, .sg-body[data-seg="enterprise"] .sg-hero .cr-ph-in { outline: 1.5px solid color-mix(in srgb, var(--navy) 22%, transparent); outline-offset: 3px; }
 /* (Dec 11) PE problems: rails share the logo grid's outer edges */
 .sg-pj .sg-pj-pin > .bp-frame { left: var(--pj-fl, 50%); width: var(--pj-fw, var(--fw)); transform: var(--pj-fx, none); }
 .sg-pj .sg-pj-pin:not([style*="--pj-fl"]) > .bp-frame { --pj-fx: translateX(-50%); }

@@ -383,7 +383,7 @@
           },
           {
             "title": "Avo flags what changed",
-            "text": "A drop at one brand surfaces right away."
+            "text": "If bookings drop at one brand, Avo flags it right away and shows you what changed."
           },
           {
             "title": "Totals and detail",
@@ -812,7 +812,7 @@
       "meta": "Avoca has something for every customer touchpoint, from the first search to the next visit: one platform, one login for your whole team, systems that talk to each other. SOC 2 Type 2 and SSO.",
       "hero": {
         "eyebrow": "",
-        "title": "The full customer journey,\nin one platform",
+        "title": "Every touchpoint\nin one platform",
         "sub": "Deliver the best customer experience with one seamless journey.",
         "cta": {
           "label": "Talk to our enterprise team",
@@ -872,7 +872,7 @@
         ],
         "cred": "",
         "badges": [],
-        "title_hi": "The full customer journey",
+        "title_hi": "Every touchpoint",
         "photos": [
           {
             "src": "https://cdn.sanity.io/images/neepyjvo/production/b5e17ec42c1d8982b2301852a6f904d04becb54d-2526x1380.png?w=1200&fm=jpg&q=80",
@@ -1135,7 +1135,7 @@
           },
           {
             "title": "Avo flags what changed",
-            "text": "A drop at one location surfaces right away."
+            "text": "If bookings drop at one location, Avo flags it right away and shows you what changed."
           },
           {
             "title": "Totals and detail",
@@ -1210,12 +1210,11 @@
       },
       "circle": {
         "title": "You put your customer at the center.",
-        "sub": "So we did too.",
+        "sub": "We handle every customer touchpoint to grow lifetime revenue.",
         "who": "",
         "stops": [
           {
             "t": "They book a job",
-            "p": "AI CSR",
             "laps": [
               {
                 "v": 0,
@@ -1236,7 +1235,6 @@
           },
           {
             "t": "You do the job",
-            "p": "Avo in the Field",
             "laps": [
               {
                 "v": 389,
@@ -1257,7 +1255,6 @@
           },
           {
             "t": "They get nurtured",
-            "p": "Outbound",
             "laps": [
               {
                 "v": 389,
