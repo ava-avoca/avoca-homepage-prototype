@@ -365,3 +365,12 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-ms .cr-ms-go { display: none; } /* the list is a pinned legend here; the links stay tappable on the label */
 }
 @media (max-width: 760px) { .cr-ms { z-index: 5; } } /* the pinned list stays above the sticky "N Employees" tag as it scrolls under */
+/* (Dec 15, later) Esteban: phones: a taller section; the film fills the top and fades out, the quote sits low in the black band
+   under it, so the two overlap less. The pause button rides on the quote's top edge (--cq-h from careers.js) */
+@media (max-width: 760px) {
+  .cr-team.cr-takeover { min-height: max(84svh, 600px); }
+  .cr-team.cr-takeover .cr-team-vid { height: calc(100% - 190px); }
+  .cr-team::after { background: linear-gradient(180deg, rgb(0 0 0 / 0) 35%, rgb(0 0 0 / .6) 55%, #000 calc(100% - 190px)); }
+  .cr-team.cr-takeover .cr-team-quote { bottom: 32px; }
+  .cr-team.cr-takeover .cr-vid-btn { left: var(--pad); right: auto; bottom: calc(32px + var(--cq-h, 190px) + 12px); }
+}

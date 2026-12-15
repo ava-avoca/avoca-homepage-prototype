@@ -268,3 +268,9 @@
   let q = 0; const set = () => { q = 0; ms.style.setProperty("--cr-stick", Math.max(0, Math.round(nav.getBoundingClientRect().bottom)) + "px"); };
   addEventListener("scroll", () => { q ||= requestAnimationFrame(set); }, { passive: true }); set();
 })();
+
+/* (Dec 15) phones: the team film's pause button sits just above the quote card, whatever its height */
+(() => {
+  const q = document.getElementById("crQuotes"); if (!q || !window.ResizeObserver) return;
+  new ResizeObserver(() => q.parentElement.style.setProperty("--cq-h", q.offsetHeight + "px")).observe(q);
+})();
