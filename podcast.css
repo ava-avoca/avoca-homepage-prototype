@@ -197,11 +197,10 @@ body.pd-body { background: var(--navy-deep); color: var(--cream); }
   /* copy: up under the clip */
   .pd-bg { height: 40svh; }
   .pd-copy { align-self: start; padding-top: calc(40svh - 190px); padding-bottom: 24px; }
-  /* strip: pinned to the foot, small tiles, arrows stacked on the left in line with the thumbnails */
-  .pd-strip { align-self: end; display: flex; align-items: flex-end; gap: 12px; padding-left: var(--pd-x); }
-  .pd-arrows { flex: none; flex-direction: column; gap: 4px; padding: 0; margin: 0 0 52px; } /* 44px name lines + 8px strip padding */
+  /* strip: pinned to the foot, small tiles; the arrows sit above them on the right */
+  .pd-strip { align-self: end; }
+  .pd-arrows { justify-content: flex-end; gap: 6px; padding: 0 var(--pd-x); margin: 0 0 12px; }
   .pd-arrow { width: 32px; height: 32px; }
-  .pd-eps { --pd-card: 104px; --pd-card-on: 128px; --pd-gap: 14px; flex: 1; min-width: 0; padding: 8px var(--pd-x) 8px 4px; }
-  .pd-eps::after { width: max(0px, calc(100vw - 2 * var(--pd-x) - 48px - var(--pd-card-on) - var(--pd-gap))); }
+  .pd-eps { --pd-card: 104px; --pd-card-on: 128px; --pd-gap: 14px; }
   .pd-ep b { font-size: 13px; }
 }
