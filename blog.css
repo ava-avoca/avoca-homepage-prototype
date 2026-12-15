@@ -388,3 +388,5 @@ html .blog-post .bp-authors-top .bp-author .btn { margin-left: 0; color: var(--n
   .ch-more .bl-tool { padding: 0 10px; }
 }
 .ch-card2 .ch-card2-desc { display: block; margin-top: -4px; font-size: 15px; font-weight: 500; line-height: 1.45; color: color-mix(in srgb, var(--navy) 70%, transparent); text-wrap: pretty; }
+/* (Dec 15) phones: blog hero visual is square */
+@media (max-width: 900px) { html body .bl-lead { aspect-ratio: 1 / 1; } }
