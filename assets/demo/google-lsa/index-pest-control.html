@@ -92,13 +92,32 @@
   .rate .res { display: flex; align-items: center; gap: 10px; }
   .rate .res .sent { display: flex; align-items: center; gap: 6px; font-size: 15px; color: var(--navy); font-weight: 600; }
   .rate .res .sent .ph { font-size: 18px; color: var(--blue); }
+  /* phones (.m, module.js): the phone is m-skip and runs off the bottom edge as on desktop, .mbox sets the part that must
+     show; cards fill the narrower panel; small type up a step so it lands at 12px+ on screen */
+  .mbox { display: none; }
+  .m .mbox { display: block; position: absolute; left: 0; width: 1px; }
+  .m .m1 { --phw: min(358px, calc(var(--pw) - 28px)); }
+  .m .m1 .phone { top: 24px; width: var(--phw); left: calc((var(--pw) - var(--phw)) / 2); }
+  .m .m1 .mbox { top: 24px; height: 520px; } .mn .m1 .mbox { height: 534px; }
+  .m .phone .status, .m .scene .meta, .m .scene .tag, .m .lsahead .sb, .m .m1 .booked, .m .ch .cs, .m .row .k, .m .row .v small,
+  .m .rate .fld .k { font-size: 15px; }
+  .m .ch .ct { font-size: 18px; }
+  .mn .lsahead { left: 14px; right: 14px; gap: 10px; } .mn .lsahead .nm { font-size: 16px; white-space: nowrap; }
+  .m .card.job, .m .card.rate { left: 14px; width: calc(var(--pw) - 28px); padding: 18px 18px 20px; }
+  .m .row .k { width: 92px; }
+  .m .rate .fld .k { width: 66px; }
+  .m .rate .foot { height: auto; flex-wrap: wrap; gap: 12px; }
+  .m .rate .res .sent, .m .rate .res .tag { white-space: nowrap; }
+  .m .rate .fld { gap: 10px; }
+  .m .rate .fld .box { height: auto; min-height: 42px; padding: 8px 10px 8px 12px; }
 </style></head>
 <body><div id="module"></div>
 <template id="scenes">
 
   <!-- play 1: a message lead answered in Google's LSA messaging and booked in the thread -->
   <div class="scene m1">
-    <div class="phone">
+    <div class="mbox"></div>
+    <div class="phone m-skip">
       <div class="status"><span>10:42</span><span class="sig"><i></i></span></div>
       <div class="lsahead"><div class="av"><img src="/assets/demo/kit/people/p-summit.jpg" alt=""></div>
         <div><div class="nm">Greenleaf Pest Control</div><div class="sb">Local Services · Message</div></div></div>
