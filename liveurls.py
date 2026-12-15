@@ -118,6 +118,6 @@ CONSENT_HEAD = f"""  <script id="osano-preload">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js" defer></script>
   <script src="/lottie-icons.js?v=7" defer></script>
   <script id="osano-cmp" src="{_OSANO}" defer></script>
-  <script src="/consent.js?v=4" defer></script>
+  <script src="/consent.js?v=5" defer></script>
   <style id="osano-widget-off">.osano-cm-widget{{display:none!important}}</style>"""
 GTM_NOSCRIPT = f'\n  <noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'

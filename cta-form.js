@@ -13,17 +13,25 @@ window.AVOCA_HS_VALUES = {
   country: { "United States": "United States of America", "Canada": "Canada", "Australia": "Australia" },
   volume: { "Below 100": "Below 100", "100-300": "100 - 300", "300-1,000": "300 - 1000", "1,000+": "1000+" },
 };
+/* (Dec 15) Esteban: an error sits directly under the field it's about: put each email error right after its email field */
+document.querySelectorAll(":is(.cta-step1, .cta-step2, .dm-s1) > :is(.cta-err, .dm-err)").forEach((e) => {
+  const f = e.parentElement.querySelector(":scope > :is(.cta-email, .dm-email)"); if (f && f.nextElementSibling !== e) f.after(e);
+});
 window.avocaBook = (scope, emailVal) => {
   const C = window.AVOCA_CHILI, M = window.AVOCA_HS_VALUES, v = (sel) => (scope.querySelector(sel)?.value || "").trim();
   const sels = [...scope.querySelectorAll("select")].map((x) => x.value.trim());
   const map = (t, k) => (k ? M[t][k] || M[t][k.replace(/\s*&\s*.*$/, " & Access")] || k : "");
   const lead = { "0-1/email": (emailVal || v('input[type="email"]')).trim(), "0-1/phone": v('input[type="tel"]'), "0-2/name": v('input[autocomplete="organization"]') };
+  lead["0-2/crm_dropdown"] = ""; // (Dec 15) RevOps snippet lists it; our forms have no CRM field
   if (sels[0]) lead["0-2/verticals"] = map("industry", sels[0]);
   if (sels[1]) lead["0-2/country_dropdown"] = map("country", sels[1]);
   if (sels[2]) lead["0-2/monthly_call_volume_new_range"] = map("volume", sels[2]);
   const url = `https://${C.tenant}.chilipiper.com/router/${C.router}?` + new URLSearchParams({ email: lead["0-1/email"] }).toString();
   const go = (n = 0) => {
-    if (window.ChiliPiper && typeof ChiliPiper.submit === "function") { ChiliPiper.submit(C.tenant, C.router, { lead, map: true }); return; }
+    if (window.ChiliPiper && typeof ChiliPiper.submit === "function") {
+      // (Dec 15) Esteban: our demo modal leaves so Chili Piper's scheduler isn't stuck underneath it
+      document.querySelectorAll("dialog.dm[open]").forEach((d) => d.close());
+      ChiliPiper.submit(C.tenant, C.router, { lead, map: true }); return; }
     if (n < 40) setTimeout(() => go(n + 1), 50); else window.open(url, "_blank", "noopener"); // script still loading → wait up to 2s, then the router page
   };
   go();
@@ -213,16 +221,18 @@ Object.assign(AVOCA_INDUSTRY_ICONS, {
       const r = box.getBoundingClientRect();
       (box.closest("dialog") || document.body).appendChild(list); // inside a modal <dialog> the list must live in its top layer
       Object.assign(list.style, { left: r.left - 1 + "px", top: r.bottom + 6 + "px", width: r.width + 2 + "px", maxHeight: "" });
-      // (Dec 13) desktop: a list that would run past the bottom of the window opens above the field instead
-      // (whichever side has more room, capped to it). Mobile keeps opening down; people scroll there.
+      // (Dec 15) inside a dialog with a transform/containment the fixed list is placed against the dialog, not the window: correct by what it measures
+      // a list that would run past the bottom of the window opens above the field instead (whichever side has more room,
+      // capped to it). (Dec 15) Esteban: phones too, not just desktop.
       list.classList.remove("dd-up");
-      if (matchMedia("(min-width: 768px)").matches) {
-        const h = list.offsetHeight, below = innerHeight - r.bottom - 14, above = r.top - 14;
+      { const h = list.offsetHeight, below = innerHeight - r.bottom - 14, above = r.top - 24;
         if (h > below && above > below) {
           if (h > above) list.style.maxHeight = above + "px";
-          list.style.top = r.top - 6 - Math.min(h, above) + "px"; list.classList.add("dd-up");
-        } else if (h > below) list.style.maxHeight = Math.max(120, below) + "px";
-      }
+          list.style.top = r.top - 16 - Math.min(h, above) + "px"; list.classList.add("dd-up"); // clears the notched label on the top border
+        } else if (h > below) list.style.maxHeight = Math.max(120, below) + "px"; }
+      // (Dec 15) inside a dialog with a transform/containment the fixed list is placed against the dialog, not the window: correct by what it measures
+      { const want = parseFloat(list.style.top), lr = list.getBoundingClientRect(), dx = lr.left - (r.left - 1), dy = lr.top - want;
+        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) Object.assign(list.style, { left: r.left - 1 - dx + "px", top: want - dy + "px" }); }
       requestAnimationFrame(() => list.classList.add("show"));
       if (q) { q.value = ""; filter(); setTimeout(() => q.focus({ preventScroll: true }), 30); }
       setAct(Math.max(0, opts.indexOf(sel.value)), true);

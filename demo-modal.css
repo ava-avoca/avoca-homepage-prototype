@@ -157,3 +157,5 @@ dialog.dm.dm-simple .cta-step2 .cta-fields .cta-f { margin-top: 0 !important; }
 /* (Dec 15) Esteban: the consent checkbox is now one line of text that links to the Terms and Conditions */
 dialog.dm .dm-terms { margin: 0; font: 500 12px/1.5 var(--sans); color: rgb(0 0 0 / .65); }
 dialog.dm .dm-terms a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* (Dec 15) Esteban: the terms line only shows on step 2 (with the details and Book a Demo), not on the email step */
+dialog.dm .cta-step1 > .dm-terms { display: none !important; }

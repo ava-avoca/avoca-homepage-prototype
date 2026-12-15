@@ -24,6 +24,12 @@
   dm.querySelector(".dm-x").addEventListener("click", shut);
   dm.addEventListener("click", (e) => { if (e.target === dm) shut(); });
   document.querySelectorAll('.cta-m-demo, .sg-hero a[href="#talk"], .nav-demo[href="#talk"], .m-actions a[href="#talk"], .pf-more, [data-page-modal] .nav-demo, [data-page-modal] .m-demo, [data-page-modal] a[href$="demo.html"], [data-page-modal] a[href="/demo"], [data-page-modal] a[href="#demo"], [data-page-modal] a[href="#talk"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(); }));
+  // (Dec 15) Esteban: on phones only, the fixed Book a Demo buttons (header, sticky bar, menu) open the modal instead of going to /demo
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest(".nav-demo, .m-sticky-cta, .m-actions .m-demo");
+    if (!a || !matchMedia("(max-width: 760px)").matches || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); open();
+  });
   // the closing CTA's email + button: open the modal carrying the email instead of stepping in place
   window.addEventListener("submit", (e) => {
     const f = e.target;

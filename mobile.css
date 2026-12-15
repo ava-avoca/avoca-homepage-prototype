@@ -614,3 +614,59 @@
   dialog.dm:not(.dm-simple) .dm-form { flex: none; display: block; padding: 24px 0 0; }
   dialog.dm:not(.dm-simple) :is(.cta-email, .cta-f, .cta-f input, .cta-f select, .cta-email input) { background-color: #fff; }
 }
+/* phones (Dec 15): the footer opens on a full-bleed brand-blue block (logo + line), flush under the section above */
+@media (max-width: 760px) {
+  body footer.site-ft { padding-top: 0 !important; }
+  body footer.site-ft .ft-brand { margin: 0 calc(-1 * var(--ftx, 16px)) 40px; padding: 32px var(--ftx, 16px) 32px; background: var(--blue); }
+  body footer.site-ft .ft-brand :is(p, span, div) { color: rgba(255, 255, 255, .86); }
+}
+/* phones (Dec 15): demo modal form: no icons in the inputs, tighter gap under the description, left-aligned terms, taller submit */
+@media (max-width: 760px) {
+  dialog.dm .dm-form .cta-sub { display: none !important; }
+  dialog.dm .dm-form { padding-top: 20px !important; }
+  dialog.dm :is(.cta-email, .cta-f) :is(.cta-mail, svg.lt-ico, lord-icon, .lt-ico):not(.btn *) { display: none !important; }
+  dialog.dm .dm-terms { text-align: left !important; }
+  dialog.dm .dm-form .btn { --btn-h: 60px !important; height: 60px !important; }
+}
+/* phones (Dec 15): demo sheet spacing: one inset (24px) for text, field text and label; even gaps; the close X floats above the sheet */
+@media (max-width: 760px) {
+  dialog.dm { overflow: visible !important; }
+  dialog.dm .dm-side { max-height: 92svh; overflow-y: auto; }
+  dialog.dm .dm-head { padding: 28px 24px 0 !important; }
+  dialog.dm .dm-head h2 { margin-bottom: 10px; }
+  dialog.dm .dm-form { padding-top: 24px !important; }
+  dialog.dm .dm-form .cta-form { gap: 16px !important; }
+  dialog.dm .cta-email { padding-left: 16px !important; padding-right: 16px !important; }
+  dialog.dm .cta-email input { padding-left: 0 !important; }
+  dialog.dm .cta-email.fl-wrap .fl-lab { left: 16px !important; }
+  dialog.dm .dm-form :is(.cta-step1, .cta-step2) > .cta-err:not([hidden]) { margin-top: -16px !important; }
+  dialog.dm .dm-card { padding-bottom: calc(24px + env(safe-area-inset-bottom)) !important; }
+  dialog.dm .dm-x { top: -60px !important; right: 16px !important; width: 44px; height: 44px; color: #fff; border: 1px solid rgba(255, 255, 255, .6) !important; background: transparent !important; }
+}
+@media (max-width: 760px) { dialog.dm .dm-side { position: static !important; } dialog.dm .dm-in { position: static !important; } dialog.dm[open] .dm-x { position: absolute !important; z-index: 5; } }
+@media (max-width: 760px) { dialog.dm .dm-x, dialog.dm .dm-x svg { color: #fff !important; } dialog.dm .dm-x svg :is(path, line) { stroke: #fff !important; } }
+/* phones (Dec 15): every demo sheet (simple or not) hugs its content; the floating X leaves with the sheet */
+@media (max-width: 760px) {
+  dialog.dm, dialog.dm.dm-simple { height: auto !important; min-height: 0 !important; }
+  dialog.dm :is(.dm-in, .dm-side, .dm-card, .dm-form) { height: auto !important; min-height: 0 !important; flex: none !important; }
+  dialog.dm .dm-form { justify-content: flex-start !important; }
+  dialog.dm:not([open]) .dm-x { visibility: hidden; }
+}
+/* phones (Dec 15): a divider between the products intro and the first product, as between products */
+@media (max-width: 760px) {
+  #features .ft-list > .ft-item:first-child { padding-top: 48px; border-top: 1px solid color-mix(in srgb, var(--navy) 18%, transparent); }
+}
+/* phones (Dec 15): every form input is taller (64px) */
+@media (max-width: 760px) {
+  body :is(.cta-email, .dm-email, .cta-f:not(.cta-check), .fl-field):not(.cta-wide-ta) { height: 64px !important; min-height: 64px; }
+  body :is(.cta-f, .fl-field) textarea { min-height: 120px; }
+}
+@media (max-width: 760px) { dialog.dm .dm-form { padding-top: 36px !important; } }
+/* phones (Dec 15): the top stat's brand-blue fill fades in again as it scrolls in (everything else in results stays static) */
+@media (max-width: 760px) {
+  body .rs .rs-list > .rs-row.rs-row { transition: background-color .9s ease .2s !important; }
+}
+/* phones (Dec 15): the nav Book a Demo has no arrow block on tap/hover */
+@media (max-width: 760px) {
+  body .nav .nav-demo .btn-blk { display: none !important; }
+}
