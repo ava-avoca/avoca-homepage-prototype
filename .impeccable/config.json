@@ -250,6 +250,42 @@
         ],
         "createdAt": "2026-12-14T20:52:48.310Z",
         "reason": "Claude: internal git-ignored report reusing site-index chrome; same finding tracked in DESIGN-PASS.md for the shared chrome"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "outbound.css"
+        ],
+        "createdAt": "2026-12-15T19:30:03.573Z",
+        "reason": "false positive: .pr-px .px-card sets border-radius: 0 (square sharp brand rules, commit 2e0435ae)"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "web-chat.html"
+        ],
+        "createdAt": "2026-12-15T19:30:03.622Z",
+        "reason": "Esteban asked (Dec 15) for the product hero to keep eyebrow + H1 + description as one block; the eyebrow is intended"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "speed-to-lead.html"
+        ],
+        "createdAt": "2026-12-15T19:30:03.674Z",
+        "reason": "Esteban asked (Dec 15) for the product hero to keep eyebrow + H1 + description as one block; the eyebrow is intended"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "simple-scheduler.html"
+        ],
+        "createdAt": "2026-12-15T19:30:03.725Z",
+        "reason": "Esteban asked (Dec 15) for the product hero to keep eyebrow + H1 + description as one block; the eyebrow is intended"
       }
     ]
   }

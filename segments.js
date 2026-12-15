@@ -253,7 +253,7 @@
 (() => {
   const s = document.querySelector(".sg-pj"), pin = s && s.querySelector(".sg-pj-pin");
   if (!s) return;
-  const mq = matchMedia("(max-width: 1023px), (prefers-reduced-motion: reduce)");
+  const mq = matchMedia("(max-width: 1023px), (prefers-reduced-motion: reduce)"), still = matchMedia("(prefers-reduced-motion: reduce)");
   // the drawings are CSS animations held at their mid frame; the trigger plays each forward to its resolved frame, or backward to the mid frame
   const setSol = (on) => {
     if (s.classList.contains("is-sol") === on) return;
@@ -280,8 +280,16 @@
   let zone = "";
   const update = () => {
     // (Dec 15) phones show only the solution side, so its animation plays in the solution state
-    if (mq.matches) { s.classList.add("pj-flat"); if (zone !== "sol") { zone = "sol"; setSol(true); }
-      if (!s._io) { s._io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-play"); s._io.unobserve(e.target); } }), { threshold: .35 });
+    // (Dec 15, later) each card waits at its problem pose and plays its own drawing to the solution when it scrolls into view
+    // (35% visible), instead of all of them playing at page load while still off screen
+    if (mq.matches) { s.classList.add("pj-flat"); if (zone !== "sol") { zone = "sol"; s.classList.add("is-sol"); }
+      if (!s._io && !still.matches) {
+        const go = (c) => { const flip = c.matches("[data-flip]") ? -1 : 1;
+          c.getAnimations({ subtree: true }).forEach((a) => { if (a.animationName) { a.playbackRate = flip; a.play(); } }); };
+        // flipped cards read backwards (their problem is the end frame): seat them there first, as desktop does, so they play back to mid
+        const seatFlip = () => s.querySelectorAll(".sg-pb[data-flip]:not(.pj-went)").forEach((c) => c.getAnimations({ subtree: true }).forEach((a) => { if (a.animationName) { a.pause(); a.currentTime = a.effect.getComputedTiming().endTime; } }));
+        seatFlip(); addEventListener("load", seatFlip);
+        s._io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("pj-went"); go(e.target); s._io.unobserve(e.target); } }), { threshold: .35 });
         s.querySelectorAll(".sg-pb").forEach((c) => s._io.observe(c)); }
       return; }
     s.classList.remove("pj-flat");
@@ -391,7 +399,7 @@
     out.forEach((li, n) => (li.style.order = n));
     // the fade starts right under the row holding Left Lane (Dec 15), wherever the reorder puts it
     const bento = grid.closest(".pf-bento"), mark = grid.querySelector('[aria-label^="Left Lane"]');
-    if (bento && mark) requestAnimationFrame(() => { const li = mark.closest("li"); bento.style.maxHeight = Math.round(li.getBoundingClientRect().bottom - bento.getBoundingClientRect().top + 4 + 138) + "px"; });
+    if (bento && mark) requestAnimationFrame(() => { const li = mark.closest("li"); bento.style.maxHeight = Math.round(li.getBoundingClientRect().bottom - bento.getBoundingClientRect().top + 4 + 240) + "px"; });
   };
   run(); mq.addEventListener("change", run); addEventListener("load", run);
 })();
@@ -401,19 +409,19 @@
   [...ul.children].forEach((li) => { const c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.classList.add("marq-dup"); ul.appendChild(c); });
   ul.classList.add("is-marq");
 })();
-// PE portfolio on phones (Dec 15): each tile plays its hover state (backer reveal) while it crosses the middle of the screen.
-// Uses tap-hover.js's .tap-on copies of the :hover rules, so it is the same animation as a tap.
+// PE portfolio on phones (Dec 15): each tile plays its backer reveal once its top edge scrolls past the middle of the
+// screen (50% of the viewport height), and goes back when it drops below it again. Works on any phone-width window,
+// touch or not: the state is its own class (.pf-on, styled in segments.css), not tap-hover.js's .tap-on.
 (() => {
-  if (!matchMedia("(hover: none) and (max-width: 760px)").matches || !("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("tap-on", e.isIntersecting)), { rootMargin: "-50% 0px -50% 0px", threshold: 0 });
-  document.querySelectorAll(".pf-grid .pf-tile").forEach((t) => io.observe(t));
+  if (!("IntersectionObserver" in window)) return;
+  const mq = matchMedia("(max-width: 760px)"), tiles = [...document.querySelectorAll(".pf-grid .pf-tile")];
+  // the observed area is the top half of the screen: a tile is "in" once any part of it is above the middle line
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("pf-on", e.isIntersecting)), { rootMargin: "0px 0px -50% 0px", threshold: 0 });
+  const run = () => { io.disconnect(); tiles.forEach((t) => t.classList.remove("pf-on")); if (mq.matches) tiles.forEach((t) => io.observe(t)); };
+  run(); mq.addEventListener("change", run);
 })();
-// phones (Dec 15): the hero CTA plays its block hover (square + arrow out) once it is in view, after a beat
+// (Dec 15) Esteban: phones: every FAQ starts closed (desktop keeps the first one open)
 (() => {
-  if (!matchMedia("(hover: none)").matches || !("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return; io.unobserve(e.target);
-    setTimeout(() => { e.target.classList.add("tap-on"); e.target.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" })); e.target.dispatchEvent(new MouseEvent("mouseenter")); }, 700);
-  }), { threshold: 1 });
-  document.querySelectorAll('.sg-ctas .btn[data-variant="block"]').forEach((b) => io.observe(b));
+  if (!matchMedia("(max-width: 760px)").matches) return;
+  document.querySelectorAll(".sg-faq-i[open]").forEach((d) => d.removeAttribute("open"));
 })();

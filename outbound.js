@@ -95,8 +95,8 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
   }
   sets[0].classList.add("on"); items[0].classList.add("on");
   new IntersectionObserver(([en]) => {
-    if (en.isIntersecting && !live) { live = true; play(cur); }
-    else if (!en.isIntersecting && live) { live = false; const c = cur; clear(); sets[c].classList.add("on"); items[c].classList.add("on"); }
+    if (en.isIntersecting && !live) { live = true; box.classList.add("is-live"); play(cur); }
+    else if (!en.isIntersecting && live) { live = false; box.classList.remove("is-live"); const c = cur; clear(); sets[c].classList.add("on"); items[c].classList.add("on"); }
   }, { threshold: 0.35 }).observe(box);
 })();
 
@@ -139,8 +139,12 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
     cw.render.__fit = true;
   };
   f.addEventListener("load", fitPhone);
-  let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(set, 200); }).observe(box);
-  set();
+  // (Dec 15) phones: the film sits below the hero, so its 24 s loop starts only once the frame is 35% on screen
+  let seen = !PHONE.matches || !("IntersectionObserver" in window);
+  if (!seen) { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); seen = true; set(); } }, { threshold: .35 }); io.observe(box); }
+  const set0 = set;
+  let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => seen && set0(), 200); }).observe(box);
+  if (seen) set();
 })();
 
 // ---- hero film parallax: the campaign animation starts high in the frame and settles to centre as the frame scrolls to mid-screen.
@@ -208,8 +212,8 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
   items.forEach((it, n) => it.querySelector(".obp-tab").addEventListener("click", () => { live = true; play(n); }));
   show(0); steps(0, 99);
   new IntersectionObserver(([en]) => {
-    if (en.isIntersecting && !live) { live = true; play(cur); }
-    else if (!en.isIntersecting && live) { live = false; clearTimeout(timer); rest(cur); }
+    if (en.isIntersecting && !live) { live = true; box.classList.add("is-live"); play(cur); }
+    else if (!en.isIntersecting && live) { live = false; box.classList.remove("is-live"); clearTimeout(timer); rest(cur); }
   }, { threshold: 0.35 }).observe(box);
 })();
 

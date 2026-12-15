@@ -1328,3 +1328,47 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 /* (Dec 14, Ava PR #5) phones: the product hero animation gets a square frame instead of 16:9 (390 x 219 left the card at ~0.22 scale);
    outbound.js sizes the card to the screen width. Inbound's voice cards (.pv-frame) and Direct Mail's film keep theirs. */
 @media (max-width: 767px) { .ob-film-frame:has(> .ob-film-anim) { aspect-ratio: 1 / 1; } }
+
+/* ================= (Dec 15) Esteban: product pages on phones (<= 760px; desktop untouched) ================= */
+@media (max-width: 760px) {
+  /* hero: eyebrow, H1 and description read as one block (the two desktop columns dissolve into one stack), tight
+     H1 → description, more room before the buttons; H1 the same size as the segment pages (12.4vw) */
+  .ob-hero .ob-hero-in { display: flex; flex-direction: column; align-items: stretch; row-gap: 0; }
+  .ob-hero :is(.ob-hero-main, .ob-hero-side) { display: contents; }
+  .ob-hero .ob-eyebrow { margin: 0 0 12px; }
+  .ob-hero .ob-title { font-size: 12.4vw; line-height: 1.02; }
+  .ob-hero .ob-hero-side p { margin: 16px 0 32px; }
+
+  /* no divider lines: the blueprint rails + dots, the rules under the nav and over the film, the stat rules, the
+     comparison's "How the call ends" rule */
+  .ob-bp .bp-frame, .ob-bp .ob-film::before { display: none; }
+  body.ob-body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: transparent; }
+  .ob-page .sg-num-list li { border-top: 0; padding-top: 0; }
+  .ob-page .vs-end { border-top: 0; }
+
+  /* comparisons (AI CSR, Web Chat) stack vertically: question, the average answer, then Avoca's, each labelled */
+  .vs { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .vs > * { grid-row: auto !important; grid-column: 1 !important; }
+  .vs-hd { display: none; }
+  .vs-ask { padding-block: 24px 4px; }
+  .vs-ans, .vs-end-t { padding-inline: 14px; }
+  .vs-ans::before, .vs-end-t::before { display: block; margin-bottom: 2px; font: 600 .75rem/1.2 var(--sans); letter-spacing: .02em; text-transform: uppercase; }
+  .vs-ans.vs-c2::before, .vs-end-t.vs-c2::before { content: "Average AI CSR"; color: color-mix(in srgb, var(--navy) 55%, transparent); }
+  .vs-ans.vs-c3::before, .vs-end-t.vs-c3::before { content: "Avoca"; color: var(--blue); }
+  .vs-ans.vs-c3, .vs-end-t.vs-c3 { margin-bottom: 8px; }
+  .vs-end-l { margin-top: 16px; }
+
+  /* the plays' progress line waits until the section is on screen (outbound.js sets .is-live) */
+  .obp-one:not(.is-live) .obp-it.on .obp-prog { animation: none; }
+}
+/* (Dec 15) Esteban: phones: each exchange in the stacked comparison is its own section, split by a rule; end-row labels sit
+   above their text */
+@media (max-width: 760px) {
+  .vs-ask:not(.vs-hd + .vs-ask), .vs-end-l { margin-top: 24px; padding-top: 28px; border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
+  .vs-end-t { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 760px) {
+  .ob-page .vs-end-l { border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
+  /* (Dec 15) Esteban: one plain rule between the hero buttons and the film (full width, no rail notches on phones) */
+  .ob-bp .ob-film::before { display: block; -webkit-mask-image: none; mask-image: none; }
+}

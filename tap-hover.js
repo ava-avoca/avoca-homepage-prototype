@@ -45,8 +45,10 @@
   }
   // click fires after the touch's own pointerup/pointerleave, so the tap state is set last and sticks
   document.addEventListener("click", (e) => {
+    // (Dec 15) Esteban: CTA buttons keep their flat rest state on touch: no BLOCK square / arrow sliding out on tap
     const next = [];
-    for (let el = e.target; el && el !== document.body && el.nodeType === 1; el = el.parentElement) next.push(el);
+    const btn = e.target.closest && e.target.closest(".btn");
+    for (let el = btn ? btn.parentElement : e.target; el && el !== document.body && el.nodeType === 1; el = el.parentElement) next.push(el);
     setChain(next);
   }, true);
 })();

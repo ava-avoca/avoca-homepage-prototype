@@ -1629,3 +1629,81 @@ dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 40px 36px; }
 @media (max-width: 760px) { .pf-grid { grid-auto-rows: 140px !important; } } /* taller logo tiles on phones, room for the backer line (Dec 15) */
 /* phones (Dec 15): the film gets more room; the quote card sits lower */
 @media (max-width: 760px) { .cr-team.sg-story { height: 900px !important; min-height: 0 !important; } .cr-team.sg-story .sg-quote { top: auto !important; bottom: 88px !important; } }
+/* (Dec 15) Esteban: PE portfolio on phones: the "Company backed by:" label sits in the flow above the firm logo, so a
+   two-line name no longer runs into the logo; the logo centres in the space that's left. */
+@media (max-width: 760px) {
+  .pf-grid > li.pf-tile .pf-hov { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 8px; padding: 12px 14px 14px; }
+  .pf-grid > li.pf-tile .pf-hov-e { position: static; font-size: 12px; line-height: 1.3; }
+  .pf-grid > li.pf-tile .pf-firm { flex: none; align-self: center; width: 64%; height: 28px; margin: auto 0; }
+}
+/* (Dec 15) phones: .pf-on (set by segments.js as the tile passes the middle of the screen) = the hover state */
+@media (max-width: 760px) {
+  .pf-grid .pf-tile.pf-on { border-color: var(--navy); }
+  .pf-grid .pf-tile.pf-on .pf-hov { opacity: 1; }
+  .pf-grid .pf-tile.pf-on :is(.pf-firm, .pf-firm-name) { transform: scale(var(--s, 1)); }
+}
+/* (Dec 15) Esteban: phones: "One view" video fades cleanly into the black ground (tall eased black scrim), and the feature
+   list rides up over the bottom of the fade */
+@media (max-width: 760px) {
+  .sg-view-stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 55%; z-index: 1; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,.25) 30%, rgba(0,0,0,.6) 58%, rgba(0,0,0,.88) 80%, #000 100%); }
+  .sg-view-feats { position: relative !important; inset: auto !important; z-index: 2; margin-top: -56px !important; }
+}
+/* (Dec 15) Esteban: phones: "Enterprise-grade security" sits above the SOC badges, and the block keeps one divider
+   (bottom) instead of three; the FAQ's last rule already closes the section above */
+@media (max-width: 760px) {
+  .sg-trust { padding-top: 8px; }
+  .sg-trust-in { display: flex; flex-direction: column; border-top: 0; border-bottom: 0; }
+  .sg-trust-stat { order: -1; border-top: 0 !important; padding: 40px 0 40px; }
+  .sg-trust-badges { padding: 0 0 40px; }
+}
+/* (Dec 15) Esteban: phones: the security block is one bordered box on the FAQ's edges, even 24px inset, bigger SOC badges */
+@media (max-width: 760px) {
+  .sg-trust { padding-left: 20px; padding-right: 20px; }
+  .sg-trust-in { padding: 28px 24px !important; margin: 0 !important; max-width: none; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent) !important; }
+  .sg-trust-stat { padding: 0 0 32px !important; }
+  .sg-trust-badges { padding: 0 !important; gap: 20px; }
+  .sg-trust-badges img { width: 128px; }
+}
+/* (Dec 15) Esteban: phones: security box gets a grey fill (replaces the outline) and more inner room */
+@media (max-width: 760px) {
+  .sg-trust-in { background: #e9e6e1; border: 0 !important; padding: 40px 32px !important; }
+}
+/* (Dec 15) Esteban: phones: the PE drawings rest at the problem pose (the desktop mid frame; segments.js seats flipped cards at
+   their end frame, as desktop does) until segments.js plays each one as it scrolls into view. Reduced motion keeps the resolved frame. */
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .sg-pj.pj-flat .sg-pb :is(.pa-draw, .pa-xg, .pa-ring, .pa-dim, .pa-node, .pa-sq, .pa-wf, .pa-mark, .pa-copy, .pa-adopt, .pa-bar, .pa-stage) { animation-delay: calc(var(--d, 0s) - 1.8s); animation-play-state: paused; }
+}
+/* (Dec 15) Esteban: phones: "Backed by" becomes a tag above the investor logos (same look as the product tags), with more room */
+@media (max-width: 760px) {
+  .sg-backed { padding-top: 40px; padding-bottom: 40px; row-gap: 48px; }
+  .sg-backed-label { display: inline-flex; align-items: center; padding: 7px 10px; background: color-mix(in srgb, var(--ombre-1) 26%, #fff); color: var(--blue-ink, #005fae); font: 500 14px/1.1 var(--sans); }
+}
+/* (Dec 15) Esteban: phones: PE FAQ heading "Ways we partner with PE firms" on one line (scales with the screen) */
+@media (max-width: 760px) {
+  body[data-seg="private-equity"] .sg-faq-head h2 { max-width: none; white-space: nowrap; font-size: min(30px, 6.6vw); }
+}
+/* (Dec 15) Esteban: phones: security block as a bento (replaces the grey box): the heading in a full-width tile, each SOC
+   badge in its own tile, outlined like the PE logo tiles (1.5px rule, 8px gaps), no fill */
+@media (max-width: 760px) {
+  .sg-trust-in { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 !important; background: none; border: 0 !important; }
+  .sg-trust-stat { grid-column: 1 / -1; padding: 28px 24px !important; border: 1.5px solid color-mix(in srgb, var(--navy) 14%, var(--cream-2, #f6f0e5)) !important; }
+  .sg-trust-badges { display: contents; }
+  .sg-trust-badges img { box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 1; padding: 22px; border: 1.5px solid color-mix(in srgb, var(--navy) 14%, var(--cream-2, #f6f0e5)); }
+}
+/* (Dec 15) Esteban: phones: security bento tiles touch (no gaps; shared edges keep one line), more room round the badges */
+@media (max-width: 760px) {
+  .sg-trust-in { gap: 0; }
+  .sg-trust-badges img { padding: 40px; border-top: 0; }
+  .sg-trust-badges img + img { border-left: 0; }
+}
+/* (Dec 15) Esteban: phones: more room between the Backed by strip and the FAQ */
+@media (max-width: 760px) { .sg-backed + .sg-faq { padding-top: 112px; } }
+/* (Dec 15) Esteban: phones: taller, more gradual fade over the end of the PE logo grid (segments.js crops the grid 240px
+   below the Left Lane row to match) */
+@media (max-width: 760px) {
+  .pf-fade { height: 240px; background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--cream) 0%, transparent) 0%, color-mix(in srgb, var(--cream) 18%, transparent) 22%,
+    color-mix(in srgb, var(--cream) 45%, transparent) 42%, color-mix(in srgb, var(--cream) 72%, transparent) 60%,
+    color-mix(in srgb, var(--cream) 90%, transparent) 76%, var(--cream) 90%); }
+}
