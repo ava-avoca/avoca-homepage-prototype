@@ -52,6 +52,24 @@
   .jr .ev .dt { margin-left: auto; font-size: 14px; color: var(--mute); }
   .jr .ev.bk .ic { background: var(--green); border-color: var(--green); color: #fff; }
   .jr .ev.bk .nm { color: var(--green); font-weight: 600; }
+  /* phones (.m, module.js): lead card + phone centred in the narrower panel; the phone is m-skip and runs off the bottom
+     edge as on desktop, the status button anchors the scene's bottom; small type up a step so it lands at 12px+ on screen */
+  .m .stl { --phw: min(358px, calc(var(--pw) - 28px)); }
+  .m .stl .phone { top: 108px; width: var(--phw); left: calc((var(--pw) - var(--phw)) / 2); }
+  .m .stl .lead { left: calc((var(--pw) - var(--phw)) / 2); width: var(--phw); }
+  .m .el-bot { top: 558px; bottom: auto; }
+  .m .stl .thread { top: 170px; } .m .stl .thread.call { top: 198px; }
+  .mn .el-bot { top: 566px; } /* narrow phones (SE): bubbles wrap to more lines */
+  .m .lead .l2, .m .phone .status, .m .thd .tm, .m .missed, .m .dayline { font-size: 15px; }
+  .m .stl .callhead .nm { font-size: 18px; }
+  .m .s4 .lead { top: 24px; }
+  .m .jr { left: 14px; width: calc(var(--pw) - 28px); top: 112px; padding: 16px 18px 4px; }
+  .m .jr .jn { font-size: 18px; }
+  .m .jr .jk, .m .jr .jp, .m .jr .jb .crm, .m .jr .ev .dt, .m .jr .jb .tag { font-size: 15px; }
+  .m .jr .jh { gap: 10px; }
+  .m .jr .jp, .m .jr .jb .tag, .m .jr .ev .nm, .m .jr .ev .dt { white-space: nowrap; }
+  .mn .jr { padding-left: 14px; padding-right: 14px; } .mn .jr .ev { gap: 10px; } .mn .jr .jb .tag { padding: 0 8px; gap: 5px; }
+  .m .s4 .el-bot { top: 500px; }
 </style></head>
 <body><div id="module"></div>
 <template id="scenes">
@@ -61,7 +79,7 @@
       <div><div class="l1">New lead · Angi</div><div class="l2">EV charger · 80211</div></div>
       </div>
     <div class="el el-bot"><span class="tag on stl-tag" data-in="0.15"><span class="st" data-in="0.15" data-out="0.85"><i data-icon="Clock"></i>Just now</span><span class="st" data-in="1.0" data-out="3.75"><i data-icon="Clock"></i>About 1 min</span><span class="st" data-in="3.9"><i data-icon="Check"></i>Booked</span></span></div>
-    <div class="phone">
+    <div class="phone m-skip">
       <div class="status"><span>9:41</span><span class="sig"><i></i></span></div>
       <div class="thd" data-in="0.9"><div class="av"><img src="/assets/demo/kit/people/p-summit.jpg" alt=""></div>
         <div class="nm">Brightway Electric</div><div class="tm">Text message</div></div>
@@ -79,7 +97,7 @@
       <div><div class="l1">New lead · Website form</div><div class="l2">Lights flickering · 80027</div></div>
       </div>
     <div class="el el-bot"><span class="tag on stl-tag" data-in="0.15"><span class="st" data-in="0.15" data-out="0.85"><i data-icon="Clock"></i>Just now</span><span class="st" data-in="1.0" data-out="4.85"><i data-icon="Clock"></i>About 1 min</span><span class="st" data-in="5.0"><i data-icon="Check"></i>Booked</span></span></div>
-    <div class="phone">
+    <div class="phone m-skip">
       <div class="status"><span>9:41</span><span class="sig"><i></i></span></div>
       <div class="thd" data-in="0.9" data-out="2.0"><div class="av"><img src="/assets/demo/kit/people/p-summit.jpg" alt=""></div>
         <div class="nm">Brightway Electric</div><div class="tm">Text message</div></div>
@@ -102,7 +120,7 @@
       <div><div class="l1">New lead · Facebook form</div><div class="l2">Dead outlets · 80301</div></div>
       </div>
     <div class="el el-bot"><span class="tag on stl-tag" data-in="0.15"><span class="st" data-in="0.15" data-out="0.85"><i data-icon="Clock"></i>Just now</span><span class="st" data-in="1.0" data-out="2.55"><i data-icon="Clock"></i>About 1 min</span><span class="st" data-in="2.7" data-out="3.6"><i data-icon="Clock"></i>5 min later</span><span class="st" data-in="3.75" data-out="5.75"><i data-icon="Clock"></i>Next morning</span><span class="st" data-in="5.9"><i data-icon="Check"></i>Booked</span></span></div>
-    <div class="phone">
+    <div class="phone m-skip">
       <div class="status"><span>9:41</span><span class="sig"><i></i></span></div>
       <div class="thd" data-in="0.9"><div class="av"><img src="/assets/demo/kit/people/p-summit.jpg" alt=""></div>
         <div class="nm">Brightway Electric</div><div class="tm">Text message</div></div>

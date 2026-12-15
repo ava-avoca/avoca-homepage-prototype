@@ -141,6 +141,36 @@
   .p4 .hdr-swap > * { position: absolute; left: 0; top: 0; }
   .p4 .nm-swap { position: relative; height: 20px; flex: 1; }
   .p4 .nm-swap > * { position: absolute; left: 0; top: 0; }
+
+  /* phones (.m, module.js): cards fill the narrower panel, the phone is a whole, shorter handset, the editor stacks
+     settings over the preview; small type up a step so it lands at 12-14px on screen */
+  .m .bar, .m .bar .ph, .m .lbl2, .m .note, .m .p1 .day, .m .done .crm, .m .done .crm .ph, .m .bk-line, .m .left-tag span,
+  .m .phone .status, .m .p3 .meta, .m .p4 .mini .tile { font-size: 15px; }
+  .m .stt, .m .p4 .mini .stt, .m .done .h, .m .callhead .nm { font-size: 18px; }
+  .m .bcard { left: 14px; width: calc(var(--pw) - 28px); top: 20px; }
+  .m .p1 .bcard { height: 410px; }
+  .m .p1 .shead { padding: 0 18px; }
+  .m .p1 .shead .bn { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .m .p1 .shead .bn { font-size: 15px; }
+  .m .p1 .steps i { width: 12px; }
+  .mn .p1 .steps { display: none; } /* SE: the business name needs the row */
+  .m .p1 .pane { left: 18px; right: 18px; top: 122px; }
+  .m .p1 .tiles { grid-template-columns: 1fr 1fr; margin-top: 16px; }
+  .m .p1 .tile { height: 88px; gap: 8px; } .m .p1 .tile .ph { font-size: 26px; }
+  .m .p1 .fld { font-size: 16px; }
+  .m .p1 .done { top: 130px; }
+  .m .phone { left: calc((var(--pw) - 358px) / 2); top: 20px; height: 548px; border-bottom: 7px solid var(--frame); border-radius: 48px; }
+  .m .p4 .bcard { height: 552px; }
+  .m .p4 .set { right: 0; bottom: auto; width: auto; height: 176px; border-right: 0; border-bottom: 1px solid var(--panel-line); padding: 16px 18px;
+    display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 12px; align-items: center; align-content: start; }
+  .m .p4 .set > .lbl2 { margin-top: 0 !important; }
+  .m .p4 .swwrap, .m .p4 .up { margin-top: 0; }
+  .m .p4 .save { position: relative; left: auto; bottom: auto; grid-column: 1 / -1; justify-self: start; margin-top: 2px; }
+  .m .p4 .pv { left: 0; top: 216px; padding: 14px; }
+  .m .p4 .up { font-size: 15px; height: auto; min-height: 44px; padding: 5px 0; }
+  .m .p4 .mini { height: 280px; }
+  .m .p4 .mini .tiles { grid-template-columns: 1fr 1fr; }
+  .m .p4 .mini .tile { height: 44px; flex-direction: row; gap: 8px; } .m .p4 .mini .tile .ph { font-size: 20px; }
 </style></head>
 <body><div id="module"></div>
 <template id="scenes">
