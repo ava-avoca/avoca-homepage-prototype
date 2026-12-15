@@ -1657,3 +1657,11 @@ dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 40px 36px; }
   .sg-trust-stat { order: -1; border-top: 0 !important; padding: 40px 0 40px; }
   .sg-trust-badges { padding: 0 0 40px; }
 }
+/* (Dec 15) Esteban: phones: the security block is one bordered box on the FAQ's edges, even 24px inset, bigger SOC badges */
+@media (max-width: 760px) {
+  .sg-trust { padding-left: 20px; padding-right: 20px; }
+  .sg-trust-in { padding: 28px 24px !important; margin: 0 !important; max-width: none; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent) !important; }
+  .sg-trust-stat { padding: 0 0 32px !important; }
+  .sg-trust-badges { padding: 0 !important; gap: 20px; }
+  .sg-trust-badges img { width: 128px; }
+}
