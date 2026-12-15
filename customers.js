@@ -87,8 +87,8 @@
     return t === c.name ? [c.name, ""] : [c.name, t]; };
   const blCard = (c) => { const ind = industriesOf(c)[0], co = COMPANY[c.name];
     const logo = CARD_LOGO[c.name] || (c.logo ? img(c.logo, 400) : "");
-    return `<a class="bl-card ch-card2" href="${url(c)}"><span class="bl-card-img${c.thumb ? "" : " cr-skel"}">${c.thumb ? `<img loading="lazy" src="${img(c.thumb, 720)}" alt="">` : ""}${logo ? `<span class="ch-card2-lg"><img loading="lazy" src="${logo}" alt=""></span>` : ""}<span class="ch-card2-go" aria-hidden="true">Read more<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span>
-    <span class="bl-card-txt"><b title="${esc(c.title || c.name)}">${esc(cardHead(c).filter(Boolean).join(": "))}</b></span></a>`; };
+    return `<a class="bl-card ch-card2" href="${url(c)}"><span class="bl-card-img${c.thumb ? "" : " cr-skel"}">${c.thumb ? `<img loading="lazy" src="${img(c.thumb, 720)}" alt="">` : ""}${logo ? `<span class="ch-card2-lg"><img loading="lazy" src="${logo}" alt=""></span>` : ""}<span class="ch-card2-go" aria-hidden="true">Read more<span class="ch-card2-go-b"><svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span></span>
+    <span class="bl-card-txt"><b title="${esc(c.title || c.name)}">${esc(cardHead(c).filter(Boolean).join(": "))}</b><span class="bl-meta ch-card2-tags"><span class="ch-card2-tag">${ind ? indIco(ind) : ""}<span>${esc(ind || "Home services")}</span></span>${co ? `<span class="ch-card2-tag">${I_BLD}<span>${esc(co[0])}</span></span><span class="ch-card2-tag">${I_PIN}<span>${esc(co[2])}</span></span>` : ""}</span></span></a>`; };
   // Early adopters film: the PE story card, swiping through customer quotes (Dec 11); wherever #chQuotes is (customers + demo pages)
     {
       const qBox = document.getElementById("chQuotes");

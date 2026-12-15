@@ -1099,3 +1099,9 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
 .cms-story .cs-body > :last-child { margin-bottom: 0; }
 /* (Dec 15) card title is one "Company: description" line; wraps to two lines at most instead of cutting off */
 .ch-card2 .bl-card-txt b { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+/* (Dec 15) less room between the film and "More Customer Stories" (was 96-140px) */
+.ch-more { padding-top: clamp(56px, 5vw, 80px); }
+@media (max-width: 760px) { body .ch-more { padding-top: 48px; } }
+/* (Dec 15) card "Read more": white tag, navy text, the arrow on its own blue block at the right end */
+.ch-card2-go { padding-right: 0; gap: 12px; background: #fff; color: var(--navy); }
+.ch-card2-go-b { display: grid; place-items: center; width: 32px; height: 32px; flex: none; background: var(--blue); color: #fff; }
