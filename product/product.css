@@ -553,3 +553,9 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 @media (max-width: 760px) { .pd-m .pdA .site.ld > * { animation: none; } .pd-m .pdA .site.ld { transition: none; } }
 /* phones (Dec 15): status tags (ETA, booked, confirmed) get real vertical padding */
 @media (max-width: 760px) { .pd-m .pdA .okp { height: auto; padding: 14px 18px; line-height: 1.1; } }
+/* (Dec 15) phones: the call step starts already formed (pill, caller photos, mic + end icons), no grey skeleton circles */
+@media (max-width: 760px) {
+  .pd-m .pdA.ph-call .site.cl { transition: none !important; }
+  .pd-m .pdA.ph-call .site.cl > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .pd-m .pdA.ph-call .site.cl.av::before, .pd-m .pdA.ph-call .site.cl.q::before { animation: none !important; opacity: 1 !important; }
+}

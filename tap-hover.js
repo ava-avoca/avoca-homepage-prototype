@@ -12,7 +12,9 @@
   function collect(rules, out) {
     for (const r of rules) {
       if (r.type === 1) { // style rule
-        if (r.selectorText && r.selectorText.includes(":hover")) out.push(`${swap(r.selectorText)} { ${r.style.cssText} }`);
+        // (Dec 15) Esteban: no button hover states on touch: .btn rules are never copied (also kills :focus-visible
+        // showing the BLOCK arrow when focus returns to the button after the demo modal closes)
+        if (r.selectorText && r.selectorText.includes(":hover") && !/\.btn\b|\.btn-/.test(r.selectorText)) out.push(`${swap(r.selectorText)} { ${r.style.cssText} }`);
       } else if (r.type === 4) { // @media
         const inner = []; collect(r.cssRules, inner);
         if (!inner.length) continue;

@@ -2763,3 +2763,7 @@ body .rg-copy h2 { max-width: 22ch; margin-left: auto; margin-right: auto; }
 body .rs-row b .rs-n, body .rs-row b .rs-n * { filter: none !important; }
 html.js .rs-row:not(.go) > span, html.js .rs-row:not(.go) b { opacity: 1; transform: none; }
 .rs-row.hot { transition: background-color .7s ease .2s; }
+/* (Dec 15) hero first frame: a small Mux thumbnail under the video, painted at once; the video fades in over it */
+.era-media .era-poster, .era-media .era-poster img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.era-media .era-poster img { object-fit: cover; } /* same look as the playing video (new era: no filter) */
+/* the picture comes before the video in the markup, so the video paints over it with no z-index (a z-index lifted it over the hero text) */

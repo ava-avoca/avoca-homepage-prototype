@@ -670,3 +670,46 @@
 @media (max-width: 760px) {
   body .nav .nav-demo .btn-blk { display: none !important; }
 }
+/* phones (Dec 15): no close X; a grab bar sits on top of the sheet and dragging the sheet down closes it (demo-modal.js) */
+.dm-grab { display: none; }
+@media (max-width: 760px) {
+  dialog.dm .dm-x { display: none !important; }
+  dialog.dm .dm-grab { display: block; position: absolute; z-index: 6; top: 10px; left: 50%; width: 44px; height: 5px; margin-left: -22px; background: color-mix(in srgb, var(--navy) 28%, transparent); pointer-events: none; }
+  dialog.dm .dm-head { padding-top: 36px !important; }
+}
+/* phones (Dec 15): Log in in the menu is a plain text button, no grey fill */
+@media (max-width: 760px) { body .m-actions .m-signin { background: transparent !important; border-color: transparent !important; } }
+/* phones (Dec 15): logo strip under the hero sits closer to it (less top space) with slightly tighter logos */
+@media (max-width: 760px) {
+  body .v3-logos { height: auto !important; padding: 22px 0 40px !important; }
+  body .v3-logo-run { gap: 56px !important; padding-right: 56px !important; }
+}
+/* phones (Dec 15, later): the grab bar sits just above the sheet, on the dimmed page, in white */
+@media (max-width: 760px) {
+  dialog.dm .dm-grab { top: -15px !important; background: rgba(255, 255, 255, .75) !important; }
+  dialog.dm .dm-head { padding-top: 28px !important; }
+}
+/* phones (Dec 15): the segment pages' "Trusted by" logos are a bento: 2-up bordered tiles, logo centred (as the PE portfolio grid) */
+@media (max-width: 760px) {
+  body .sg-bkline .cr-bkline-logos { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+  body .sg-bkline .cr-bkline-logos li { height: 96px; padding: 0 18px; border: 1.5px solid color-mix(in srgb, var(--navy) 14%, var(--cream-2, #f6f0e5)); }
+  body .sg-bkline .cr-bkline-logos li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  body .sg-bkline .cr-bkline-logos img { max-height: 34px !important; max-width: 100% !important; }
+  body .sg-bkline .cr-bkline-logos img[alt="Call Dad"] { max-height: 24px !important; }
+  body .sg-bkline .cr-bkline-logos img[alt="Brody Pennell"] { max-height: 46px !important; }
+}
+@media (max-width: 760px) { body .sg-bkline { height: auto !important; padding-bottom: 32px !important; } }
+/* phones (Dec 15): every customer film section (careers, segment pages, compare pages): the film is a 1:1 square at the top
+   that fades to black, and the quote sits below it on the black (overlapping the fade), with the play/pause just above it */
+@media (max-width: 760px) {
+  body .cr-team.cr-team.cr-team { height: auto !important; min-height: 0 !important; background: #000 !important; padding-bottom: 32px !important; margin-bottom: 0 !important; overflow: hidden; }
+  body .cr-team.sg-story .sg-quote { bottom: auto !important; }
+  body .cr-team + .has-band, body .cr-team + .sg-band { padding-top: 32px !important; }
+  body .cr-team > :is(.cr-team-vid, .sg-st-bgs, .sg-st-fade), body .cr-team > .sg-st-bgs > *, body .cr-team .cp-story-vid, body .cr-team .cp-story-scrim { top: 0 !important; bottom: auto !important; height: 100vw !important; }
+  body .cr-team > :is(.cr-team-vid, .sg-st-bgs) { position: absolute !important; left: 0; right: 0; width: 100%; }
+  body .cr-team::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(100vw + 2px); z-index: 1; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 48%, #000 100%); }
+  body .cr-team > .cr-team-quote { position: relative !important; inset: auto !important; z-index: 2; margin: calc(100vw - 56px) 16px 0 !important; width: auto !important; max-width: none !important; }
+  body .cr-team > .cr-vid-btn { position: absolute !important; top: calc(100vw - 56px - 60px) !important; bottom: auto !important; z-index: 3; }
+  body .cr-team > .sg-st-title { z-index: 3; }
+}

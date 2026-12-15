@@ -32,7 +32,7 @@
   <!-- (Dec 14) Lottie icons load as plain tags ahead of Osano: injected later (btn.js), Osano held them back and every arrow stayed static -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js" defer></script>
   <script src="/lottie-icons.js?v=7" defer></script>
-  <script id="osano-cmp" src="https://cmp.osano.com/Lv65TThgA6/518078e9-f2ac-4ad0-9f34-4d7cde38cac5/osano.js?v=1797363188" defer></script>
+  <script id="osano-cmp" src="https://cmp.osano.com/Lv65TThgA6/518078e9-f2ac-4ad0-9f34-4d7cde38cac5/osano.js?v=1797368272" defer></script>
   <script src="/consent.js?v=5" defer></script>
   <style id="osano-widget-off">.osano-cm-widget{display:none!important}</style>
   <base href="/">
@@ -50,6 +50,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preconnect" href="https://stream.mux.com" crossorigin />
+  <link rel="preconnect" href="https://image.mux.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Special+Gothic+Condensed+One&family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet" />
   <meta name="description" content="Avoca is the AI front office for service businesses: answer every call, follow up on every lead and fill the board." />
@@ -69,12 +70,14 @@
   <link rel="stylesheet" href="buttons.css?v=12" />
   <link rel="stylesheet" href="tokens.css?v=11" />
   <link rel="stylesheet" href="visual.css?v=1797300468" />
-  <link rel="stylesheet" href="styles.css?v=1797300470" />
+  <link rel="stylesheet" href="styles.css?v=1797300472" />
   <link rel="stylesheet" href="stack.css?v=1" />
-  <link rel="stylesheet" href="product/product.css?v=95" />
+  <link rel="stylesheet" href="product/product.css?v=96" />
+  <!-- (Dec 15) caller photos for the product call step: ready before the animation reaches it -->
+  <link rel="preload" as="image" href="assets/av3.webp" /><link rel="preload" as="image" href="assets/av1.webp" /><link rel="preload" as="image" href="assets/av4.webp" />
   <link rel="stylesheet" href="nav.css?v=1796947402" />
-  <link rel="stylesheet" href="mobile.css?v=100" />
-  <script src="tap-hover.js?v=4" defer></script>
+  <link rel="stylesheet" href="mobile.css?v=108" />
+  <script src="tap-hover.js?v=5" defer></script>
   <link rel="stylesheet" href="sheet.css?v=2" />
   <script src="sheet.js?v=5" defer></script>
   <link rel="stylesheet" href="swipe.css?v=5" />
@@ -105,7 +108,7 @@
 
     <!-- A New Era masthead (Legora-style): full-bleed footage, nav over it, statement + CTA low and centred -->
     <div class="era-hero" data-lines="off" aria-hidden="false"><!-- data-lines="on|off": hero bounding lines -->
-      <div class="era-media" aria-hidden="true"><video id="eraVideo" data-mux="J02l2GVggu3k01uNGVhN9v00zXhmUyRC37eqDkgdRrraAs" data-mux-m="fzHqI02hmtnY01PJdiR3XgnqUALCX2DiL6TNqE8xaAEKs" muted playsinline loop autoplay preload="auto" poster="https://image.mux.com/J02l2GVggu3k01uNGVhN9v00zXhmUyRC37eqDkgdRrraAs/thumbnail.webp?time=0&amp;width=1920"></video></div>
+      <div class="era-media" aria-hidden="true"><picture class="era-poster"><source class="era-poster-m" media="(max-width: 760px)" srcset="https://image.mux.com/fzHqI02hmtnY01PJdiR3XgnqUALCX2DiL6TNqE8xaAEKs/thumbnail.webp?time=0&amp;width=540" /><img src="https://image.mux.com/J02l2GVggu3k01uNGVhN9v00zXhmUyRC37eqDkgdRrraAs/thumbnail.webp?time=0&amp;width=1280" alt="" fetchpriority="high" decoding="async" /></picture><video id="eraVideo" data-mux="J02l2GVggu3k01uNGVhN9v00zXhmUyRC37eqDkgdRrraAs" data-mux-m="fzHqI02hmtnY01PJdiR3XgnqUALCX2DiL6TNqE8xaAEKs" muted playsinline loop autoplay preload="auto"></video></div>
       <div class="era-shade" aria-hidden="true"></div>
       <div class="era-grid" aria-hidden="true"></div>
       <div class="era-copy">
@@ -524,9 +527,9 @@
     </div>
   </footer>
   <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969011"></script>
+  <script src="nav.js?v=1794969014"></script>
   <script src="variants.js?v=16"></script>
-  <script src="era.js?v=35"></script>
+  <script src="era.js?v=37"></script>
   <script async id="hlsjs" src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="stories.js?v=40"></script>
   <script src="results.js?v=12"></script>
@@ -575,9 +578,9 @@
       </div>
     </div>
   </dialog>
-  <script src="cta-form.js?v=14"></script>
+  <script src="cta-form.js?v=15"></script>
   <script src="stripes.js"></script>
-  <script src="mobile.js?v=51"></script>
+  <script src="mobile.js?v=52"></script>
   <script src="pause.js"></script>
   <script src="grid.js?v=5"></script>
   <script>
@@ -596,8 +599,8 @@
   </script>
   <script src="footer-mark.js?v=7"></script>
   <script src="h2-reveal.js"></script>
-  <script src="demo-modal.js?v=467.2"></script>
+  <script src="demo-modal.js?v=468.5"></script>
   <script src="iuc.js?v=468"></script>
-  <script src="demo-modal.js?v=468.2"></script>
+  <script src="demo-modal.js?v=468.5"></script>
 </body>
 </html>

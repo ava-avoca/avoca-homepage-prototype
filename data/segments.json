@@ -586,11 +586,13 @@
           },
           {
             "title": "Calls you miss on the job",
-            "text": "You can't answer from a crawlspace. By the time you call back, they've booked someone else."
+            "text": "You can't answer from a crawlspace. By the time you call back, they've booked someone else.",
+            "flip": true
           },
           {
             "title": "Leads that wait",
-            "text": "Web and Google leads sit until tonight, and the fastest shop wins the job."
+            "text": "Web and Google leads sit until tonight, and the fastest shop wins the job.",
+            "flip": true
           }
         ],
         "solution": {

@@ -13,7 +13,7 @@
   // (Dec 13) each page plays its own hero cut from ~/Desktop/Hero Videos, streamed from Mux (HLS, adaptive up to 1080p)
   // (Dec 14) phones (<=760px) play the 9:16 cut (data-mux-m) with its own poster
   const mob = !!v.dataset.muxM && matchMedia("(max-width: 760px)").matches;
-  if (mob) v.poster = `https://image.mux.com/${v.dataset.muxM}/thumbnail.webp?time=0&width=1080`;
+  // (Dec 15) the first frame is a <picture class="era-poster"> under the video (index.html), shown from the first paint
   const pid = (mob && v.dataset.muxM) || v.dataset.mux || "WFhFEADn97alnK3kTUPp3pQraP9vpYb3S1qixU6e7K00"; // index.html sets the home cut; build-pages.py swaps in each industry's (data/industries.json hero_mux)
   // (Dec 14) reveal: blur-fade in on the first played frame (styles.css .is-in); 4 s fallback so a stalled stream still shows its poster
   const reveal = () => v.classList.add("is-in");
@@ -22,7 +22,7 @@
   function startMux() {
   const src = `https://stream.mux.com/${pid}.m3u8`;
   const attach = () => {
-    if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true, startLevel: -1, maxBufferLength: 10, maxMaxBufferLength: 20 }); h.attachMedia(v); h.loadSource(src); }
+    if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true, startLevel: 0, /* (Dec 15) open on the lightest rendition, then step up */ maxBufferLength: 10, maxMaxBufferLength: 20 }); h.attachMedia(v); h.loadSource(src); }
     else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src;
     v.play().catch(() => {});
   };
@@ -133,8 +133,9 @@
       setTimeout(() => (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go), Math.max(0, START - performance.now()));
     };
     // hover opens with a mouse only: a tap would fire mouseenter (open) and then click (toggle shut)
-    tag.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") open(true); });
-    tag.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") closeT = setTimeout(() => open(false), 160); });
+    // (Dec 15) real mice only: tap-hover.js sends synthetic mouse pointerenter on touch taps, which opened the menu and the tap's click shut it again
+    tag.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && e.isTrusted) open(true); });
+    tag.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && e.isTrusted) closeT = setTimeout(() => open(false), 160); });
 
     btn.addEventListener("click", () => open(menu.hidden));
     tag.addEventListener("focusout", e => { if (!tag.contains(e.relatedTarget) && !menu.contains(e.relatedTarget)) open(false); });

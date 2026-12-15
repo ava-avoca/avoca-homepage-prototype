@@ -17,10 +17,39 @@
     document.documentElement.style.overflow = "hidden";
     const inp = dm.querySelector('.cta-step1 input[type="email"], .cta-steps[data-one] input[type="email"], .pe-form input[type="email"]');
     if (email && inp) { inp.value = email; inp.dispatchEvent(new Event("input")); }
-    go(0); inp?.focus({ preventScroll: true });
+    go(0);
+    // (Dec 15) Esteban: phones don't auto-focus (the keyboard opened over the field); showModal's own focus is dropped too
+    if (matchMedia("(max-width: 760px)").matches) document.activeElement?.blur(); else inp?.focus({ preventScroll: true });
   };
   const shut = () => dm.close();
-  dm.addEventListener("close", () => { clearTimeout(t); document.documentElement.style.overflow = ""; });
+  // (Dec 15) Esteban: phones have no X; a grab bar on top of the sheet, and dragging the sheet down closes it
+  {
+    const PHONE = matchMedia("(max-width: 760px)");
+    const grab = document.createElement("div"); grab.className = "dm-grab"; grab.setAttribute("aria-hidden", "true"); dm.prepend(grab);
+    const side = dm.querySelector(".dm-side");
+    let y0 = null, dy = 0, t0 = 0, dragging = false;
+    dm.addEventListener("touchstart", (e) => {
+      if (!PHONE.matches || e.touches.length !== 1 || e.target.closest(".dd-list, input, select, textarea")) { y0 = null; return; }
+      y0 = e.touches[0].clientY; dy = 0; t0 = performance.now(); dragging = false;
+    }, { passive: true });
+    dm.addEventListener("touchmove", (e) => {
+      if (y0 === null) return;
+      const d = e.touches[0].clientY - y0;
+      // only a downward pull, and only when the sheet's content is scrolled to its top
+      if (!dragging) { if (d < 6 || (side && side.scrollTop > 0) || dm.scrollTop > 0) { if (d < -6) y0 = null; return; } dragging = true; dm.style.transition = "none"; }
+      dy = Math.max(0, d); dm.style.translate = `0 ${dy}px`; e.preventDefault();
+    }, { passive: false });
+    const end = () => {
+      if (y0 === null) return; y0 = null; if (!dragging) return; dragging = false;
+      const fast = dy / Math.max(1, performance.now() - t0) > 0.6;
+      dm.style.transition = ""; dm.style.translate = "";
+      if (dy > Math.min(140, dm.offsetHeight * 0.3) || (fast && dy > 40)) shut();
+    };
+    dm.addEventListener("touchend", end); dm.addEventListener("touchcancel", end);
+  }
+  dm.addEventListener("close", () => { clearTimeout(t); document.documentElement.style.overflow = "";
+    // (Dec 15) phones: the dialog hands focus back to the button that opened it; drop it so no focus/hover state shows
+    if (matchMedia("(max-width: 760px)").matches) setTimeout(() => document.activeElement?.blur?.(), 0); });
   dm.querySelector(".dm-x").addEventListener("click", shut);
   dm.addEventListener("click", (e) => { if (e.target === dm) shut(); });
   document.querySelectorAll('.cta-m-demo, .sg-hero a[href="#talk"], .nav-demo[href="#talk"], .m-actions a[href="#talk"], .pf-more, [data-page-modal] .nav-demo, [data-page-modal] .m-demo, [data-page-modal] a[href$="demo.html"], [data-page-modal] a[href="/demo"], [data-page-modal] a[href="#demo"], [data-page-modal] a[href="#talk"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(); }));

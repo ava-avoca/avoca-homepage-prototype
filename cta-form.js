@@ -234,7 +234,7 @@ Object.assign(AVOCA_INDUSTRY_ICONS, {
       { const want = parseFloat(list.style.top), lr = list.getBoundingClientRect(), dx = lr.left - (r.left - 1), dy = lr.top - want;
         if (Math.abs(dx) > 1 || Math.abs(dy) > 1) Object.assign(list.style, { left: r.left - 1 - dx + "px", top: want - dy + "px" }); }
       requestAnimationFrame(() => list.classList.add("show"));
-      if (q) { q.value = ""; filter(); setTimeout(() => q.focus({ preventScroll: true }), 30); }
+      if (q) { q.value = ""; filter(); if (!matchMedia("(max-width: 760px)").matches) setTimeout(() => q.focus({ preventScroll: true }), 30); } // (Dec 15) phones: no keyboard on open
       setAct(Math.max(0, opts.indexOf(sel.value)), true);
     };
     btn.addEventListener("click", (e) => { e.preventDefault(); box.classList.contains("open") ? close(box) : open(); });

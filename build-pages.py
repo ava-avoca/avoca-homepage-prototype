@@ -78,18 +78,18 @@ tail = f'''
 {cta}
 {footer}
   <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969011"></script>
+  <script src="nav.js?v=1794969014"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="data/customers.js?v={{V}}"></script>
   <script src="customers.js?v={{V}}"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="early.js?v={{V}}"></script>
   <script src="listen.js?v={{V}}"></script>
-  <script src="cta-form.js?v=14"></script>
+  <script src="cta-form.js?v=15"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=51"></script>
+  <script src="mobile.js?v=52"></script>
   <script src="devgrid.js?v=6"></script>
   <script src="tokens-model.js?v=2"></script>
   <script src="tokens-panel.js?v=6"></script>
@@ -172,7 +172,7 @@ guide = head.replace("{TITLE}", "Styles | Avoca").replace("</head>", '  <link re
 ''' + '''
   <script src="tokens-model.js?v={V}"></script>
   <script src="styles-page.js?v={V}"></script>
-  <script src="mobile.js?v=51"></script>
+  <script src="mobile.js?v=52"></script>
 </body>
 </html>
 '''
@@ -412,7 +412,7 @@ _ev_more = _more("Where we meet operators",
      + _t_photo(_ehref(_EV[3]), _eimg(_EV[3], 900), _eday(_EV[3]), _EV[3]["name"], "bx-narrow")) if len(_EV) >= 4 else "",
     "Events")
 _more_css = '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}.1" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <link rel="stylesheet" href="podcast-more.css?v={V}" />\n'
-_more_js = '  <script src="segments.js?v={V}"></script>\n  <script src="demo-modal.js?v={V}.2"></script>\n'
+_more_js = '  <script src="segments.js?v={V}"></script>\n  <script src="demo-modal.js?v={V}.5"></script>\n'
 
 # Laid out like linear.app/quality: one screen. The episode's clip loops top right and fades into the ground, the episode
 # copy sits bottom left, a strip of episode cards runs along the bottom (the current one larger), Play opens the full episode
@@ -461,7 +461,7 @@ podcast = phead.replace("{TITLE}", "Trade Secrets: From the Ground Up | Avoca Po
 """ + ptail
 # (Dec 11) nothing under the fold on the podcast page: the story band, episodes band and footer are gone (Esteban)
 podcast = podcast.replace(footer, "", 1)
-podcast = podcast.replace('  <script src="podcast.js?v={V}"></script>', '  <script src="cta-form.js?v=14"></script>\n  <script src="podcast.js?v={V}"></script>', 1)  # (Dec 14) floating label on the subscribe modal
+podcast = podcast.replace('  <script src="podcast.js?v={V}"></script>', '  <script src="cta-form.js?v=15"></script>\n  <script src="podcast.js?v={V}"></script>', 1)  # (Dec 14) floating label on the subscribe modal
 podcast = podcast.replace("</head>", _more_css + "</head>", 1).replace('  <script src="podcast.js?v={V}"></script>', '  <script src="podcast.js?v={V}"></script>\n' + _more_js.rstrip("\n"), 1)
 open("podcast.html", "w").write(podcast.replace("{V}", V).replace("{{V}}", V))
 print("built podcast.html")
@@ -518,7 +518,7 @@ events = ehead.replace("{TITLE}", "Events | Avoca") + "\n" + f"""<body class="cm
 """ + etail
 events = events.replace("</head>", _more_css + "</head>", 1).replace("  </main>\n", "  </main>\n" + _ev_more, 1).replace('  <script src="events.js?v={V}"></script>', '  <script src="events.js?v={V}"></script>\n' + _more_js.rstrip("\n"), 1)
 # (Dec 14) cta-form.js: floating labels + notched focus on the subscribe field, and the demo modal's form
-events = events.replace('  <script src="segments.js', '  <script src="cta-form.js?v=14"></script>\n  <script src="segments.js', 1)
+events = events.replace('  <script src="segments.js', '  <script src="cta-form.js?v=15"></script>\n  <script src="segments.js', 1)
 open("events.html", "w").write(events.replace("{V}", V).replace("{{V}}", V))
 print("built events.html")
 
@@ -875,12 +875,12 @@ ctail = f"""
 {cta}
 {footer}
   <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969011"></script>
-  <script src="cta-form.js?v=14"></script>
+  <script src="nav.js?v=1794969014"></script>
+  <script src="cta-form.js?v=15"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=51"></script>
+  <script src="mobile.js?v=52"></script>
 </body>
 </html>
 """
@@ -1017,7 +1017,7 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
     _hid = re.findall(r'\n    <section[^>]* hidden data-hidden="[^"]*"[^>]*>.*?\n    </section>', body, re.S) + re.findall(r'<div class="cp-band-platform" hidden data-hidden="[^"]*">.*?</div></div>', body, re.S)
     for _x in _hid: body = body.replace(_x, "", 1)
     if _hid and not _CP_VAULT: _CP_VAULT.append((f"Compare: {comp}", f"compare-{c['slug']}.html", "Dec 14, 2026", "Hidden blocks (where each fits, cost, why, film, platform cards)", "\n".join(_hid)))
-    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=6"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=6"></script>\n  <script src="layout-editor.js?v=5"></script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="stack.js?v={V}"></script>\n  <script src="cp-moments.js?v={V}"></script>\n  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>\n  <script src="lottie-icons.js?v={V}"></script>\n  <script src="segments.js?v={V}"></script>\n  <script src="demo-modal.js?v={V}.2"></script>\n  <script src="compare-calc.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
+    page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=6"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=6"></script>\n  <script src="layout-editor.js?v=5"></script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="stack.js?v={V}"></script>\n  <script src="cp-moments.js?v={V}"></script>\n  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>\n  <script src="lottie-icons.js?v={V}"></script>\n  <script src="segments.js?v={V}"></script>\n  <script src="demo-modal.js?v={V}.5"></script>\n  <script src="compare-calc.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
     open(f"compare-{c['slug']}.html", "w").write(page.replace("{V}", V))
     print(f"built compare-{c['slug']}.html")
 
@@ -1389,7 +1389,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
   </main>
 {{footer}}
   <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969011"></script>
+  <script src="nav.js?v=1794969014"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="assets/vendor/gsap.min.js?v={{V}}"></script>
@@ -1397,7 +1397,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=51"></script>
+  <script src="mobile.js?v=52"></script>
 </body>
 </html>
 """.replace("{footer}", footer)
@@ -1918,6 +1918,7 @@ for I in _j.load(open("data/industries.json")):
     assert 'class="era-ind"' in pg
     pg = pg.replace('aria-live="polite">every industry</span>', 'aria-live="polite">every moment</span>', 1).replace('aria-label="Choose an industry"', 'aria-label="Choose a product"', 1)  # (Dec 13) era.js lists products here
     pg = pg.replace("02bg5JT02zXcM19B00wkrKM00kG01LeR024600RYg7vEABTf02M", I.get("hero_mux_m", ""))  # (Dec 14) phones play the trade's 9:16 cut (era.js, data-mux-m)
+    if not I.get("hero_mux_m"): pg = re.sub(r'<source class="era-poster-m"[^>]*>', "", pg, count=1)  # (Dec 15) no 9:16 cut: phones use the 16:9 first frame
     pg = pg.replace("WFhFEADn97alnK3kTUPp3pQraP9vpYb3S1qixU6e7K00", I["hero_mux"])  # (Dec 13) the trade's own hero cut on Mux (data/industries.json hero_mux): data-mux + poster
     # Industry-Specific Use Cases (Figma Website 3509:4544) right after the product suite: Ava's demos, bundled by iuc-src
     # (Dec 14) Esteban: first section right below the hero fold, no corner dots on its top edge
@@ -1948,7 +1949,7 @@ for I in _j.load(open("data/industries.json")):
     # the modal is printed before cta-form.js so its custom dropdowns and one-step submit get wired (they bind on load)
     assert '  <script src="cta-form.js' in pg
     pg = pg.replace('  <script src="cta-form.js', _dm_simple(_sgmodal(_IND_MODAL), I['slug']) + '\n  <script src="cta-form.js', 1)
-    pg = pg.replace("</body>", '  <script src="demo-modal.js?v={V}.2"></script>\n</body>', 1).replace("{V}", V)
+    pg = pg.replace("</body>", '  <script src="demo-modal.js?v={V}.5"></script>\n</body>', 1).replace("{V}", V)
     open(f"industry-{I['slug']}.html", "w").write(_ind_prod_links(pg, I["slug"]))
     print(f"built industry-{I['slug']}.html")
 
@@ -2169,18 +2170,18 @@ for P in _sg:
 {close}
 {footer}
   <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969011"></script>
+  <script src="nav.js?v=1794969014"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
 {'  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>' + chr(10) if P["story"].get("video") else ""}  <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
   <script src="demo-modal.js?v={{V}}"></script>
 {('  <script>window.AvocaSys = window.AvocaSys || { step: 0, set(i) { this.step = i; } };</script>\n  <script src="features.js?v=37"></script>\n' + _SG_FEAT_JS) if P.get("flow") else ""}
-  <script src="cta-form.js?v=14"></script>
+  <script src="cta-form.js?v=15"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=51"></script>
+  <script src="mobile.js?v=52"></script>
 </body>
 </html>
 """
@@ -2501,16 +2502,16 @@ outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" 
 {_ob_close}
 {footer}
   <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969011"></script>
+  <script src="nav.js?v=1794969014"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="outbound.js?v={{V}}"></script>
-  <script src="cta-form.js?v=14"></script>
+  <script src="cta-form.js?v=15"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=51"></script>
+  <script src="mobile.js?v=52"></script>
 </body>
 </html>
 """
@@ -3092,16 +3093,16 @@ def _pr_page(P):
 {close}
 {_pr_links(footer)}
   <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969011"></script>
+  <script src="nav.js?v=1794969014"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="outbound.js?v={{V}}"></script>
-{pvjs}  <script src="cta-form.js?v=14"></script>
+{pvjs}  <script src="cta-form.js?v=15"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=51"></script>
+  <script src="mobile.js?v=52"></script>
 </body>
 </html>
 """
@@ -3229,7 +3230,7 @@ def _ip_page(I, slug, label, o, biz=None):
     if "demo-modal.css" not in html: html = html.replace("</head>", '  <link rel="stylesheet" href="demo-modal.css?v={V}.1" />\n</head>', 1)
     assert '  <script src="cta-form.js' in html
     html = html.replace('  <script src="cta-form.js', _dm_simple(_sgmodal(_IND_MODAL), trade_slug) + '\n  <script src="cta-form.js', 1)
-    html = html.replace("</body>", '  <script src="demo-modal.js?v={V}.2"></script>\n</body>', 1)
+    html = html.replace("</body>", '  <script src="demo-modal.js?v={V}.5"></script>\n</body>', 1)
     return html
 _ip_n = 0
 for I in _j.load(open("data/industries.json")):
@@ -3338,7 +3339,7 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
     <iframe title="Partner application form" loading="lazy"></iframe>
   </dialog>
   <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969011"></script>
+  <script src="nav.js?v=1794969014"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
@@ -3348,7 +3349,7 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=51"></script>
+  <script src="mobile.js?v=52"></script>
 </body>
 </html>
 """
@@ -3425,17 +3426,17 @@ refer = rfhead.replace("{TITLE}", f'{_e(_rf["seo_title"])} | Avoca') + "\n" + to
   </main>
 {footer}
   <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969011"></script>
+  <script src="nav.js?v=1794969014"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
   <script src="demo-modal.js?v={{V}}"></script>
   <script src="refer.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=51"></script>
+  <script src="mobile.js?v=52"></script>
 </body>
 </html>
 """
-refer = refer.replace('  <script src="segments.js', '  <script src="cta-form.js?v=14"></script>\n  <script src="segments.js', 1)
+refer = refer.replace('  <script src="segments.js', '  <script src="cta-form.js?v=15"></script>\n  <script src="segments.js', 1)
 open("refer.html", "w").write(refer.replace("{V}", V))
 print("built refer.html")
 
@@ -3623,12 +3624,12 @@ presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class=
   </main>
 {footer}
   <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969011"></script>
+  <script src="nav.js?v=1794969014"></script>
   <script src="press-kit.js?v={{V}}"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=51"></script>
+  <script src="mobile.js?v=52"></script>
 </body>
 </html>
 """
@@ -3706,7 +3707,7 @@ for _f in sorted(glob.glob("*.html")):
         _p = _p.replace("</head>", f'  <link rel="stylesheet" href="demo-modal.css?v={V}.1" />\n</head>', 1)
     _p = _p.replace('  <script src="cta-form.js', "<!-- dm-all -->" + _dm_all.replace("{V}", V).replace("{{V}}", V) + "<!-- /dm-all -->" + '\n  <script src="cta-form.js', 1)
     if 'src="demo-modal.js' not in _p:
-        _p = _p.replace("</body>", f'  <script src="demo-modal.js?v={V}.2"></script>\n</body>', 1)
+        _p = _p.replace("</body>", f'  <script src="demo-modal.js?v={V}.5"></script>\n</body>', 1)
     open(_f, "w").write(_p)
     print(f"demo modal added: {_f}")
 

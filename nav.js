@@ -172,6 +172,7 @@
 (() => {
   const nav = document.querySelector(".nav"), hero = document.querySelector(".hero");
   if (!nav || !hero) return;
+  const PHONE = matchMedia("(max-width: 760px)"); // (Dec 15) Esteban: on phones the bar never tucks away on scroll down
   // inner pages (customers): the standard cream bar is always pinned at the top
   if (document.body.classList.contains("cms")) {
     // content pages: the bar tucks away while you scroll down and comes straight back the moment you scroll up
@@ -192,7 +193,7 @@
     addEventListener("scroll", () => {
       const y = scrollY, dy = y - lastY;
       if (Math.abs(dy) < 4) return;
-      if (!nav.classList.contains("open")) nav.classList.toggle("show", dy < 0 || y < 80);
+      if (!nav.classList.contains("open")) nav.classList.toggle("show", PHONE.matches || dy < 0 || y < 80);
       lastY = y;
     }, { passive: true });
     return;
@@ -207,18 +208,18 @@
   // floating bar is always the navy variant (same as the customer pages), over light and dark sections alike
   function theme() { nav.classList.toggle("on-dark", nav.classList.contains("float")); }
   function update() {
-    const y = scrollY, past = hero.getBoundingClientRect().bottom < 0, dy = y - lastY;
+    const y = scrollY, past = hero.getBoundingClientRect().bottom < 0 || (PHONE.matches && y > 0), dy = y - lastY;
     if (Math.abs(dy) < 4 && floating === past) return;
     if (past && !floating) {
       floating = true; lift(true);
-      nav.classList.add("float", "snap"); hero.classList.add("nav-floating");
+      nav.classList.add("float", "snap"); if (PHONE.matches) nav.classList.add("show"); hero.classList.add("nav-floating"); // (Dec 15) phones: pinned at once, no slide-out/slide-in
       void nav.offsetWidth; nav.classList.remove("snap");
     } else if (!past && floating && y <= 0 + hero.offsetTop) {
       floating = false; nav.classList.remove("float", "show"); hero.classList.remove("nav-floating"); lift(false);
     }
-    if (floating && !nav.classList.contains("open")) nav.classList.toggle("show", dy < 0);
+    if (floating && !nav.classList.contains("open")) nav.classList.toggle("show", PHONE.matches || dy < 0);
     // back inside the hero: once the original bar position is in view, drop the float
-    if (floating && !past && hero.getBoundingClientRect().top > -40) { floating = false; nav.classList.remove("float", "show"); hero.classList.remove("nav-floating"); lift(false); }
+    if (floating && !past && (PHONE.matches || hero.getBoundingClientRect().top > -40)) { floating = false; nav.classList.remove("float", "show"); hero.classList.remove("nav-floating"); lift(false); }
     theme(); lastY = y;
   }
   addEventListener("scroll", update, { passive: true });
