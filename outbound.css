@@ -1414,12 +1414,18 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
     background: linear-gradient(to bottom, rgb(0 0 0 / 0), #000); }
   .ob-film .ob-film-quote { position: relative; inset: auto; width: auto; margin: -56px calc(var(--pad) + 6px) 0 var(--pad); }
 }
-/* (Dec 15) Esteban: phones: the hero animation fades in once it is fully loaded (outbound.js adds .is-in), never mid-load */
-@media (max-width: 767px) {
-  .ob-film-anim { transition: opacity .6s cubic-bezier(.2, .7, .2, 1), translate .6s cubic-bezier(.2, .7, .2, 1); }
-  .ob-film-anim.fade-wait:not(.is-in) { opacity: 0; translate: 0 10px; } /* hidden only once outbound.js has taken charge of revealing it */
+/* (Dec 15) Esteban: the hero animation enters once it is fully loaded (fonts in, sizes measured, first frame drawn; outbound.js adds
+   .is-in, or after 3 s regardless): it fades up and settles from a slight scale. Until then the frame shows a quiet loading sweep. */
+.ob-film-anim.fade-wait { transition: opacity .8s cubic-bezier(.2, .7, .2, 1), translate .9s cubic-bezier(.2, .7, .2, 1), scale .9s cubic-bezier(.2, .7, .2, 1); }
+.ob-film-anim.fade-wait:not(.is-in) { opacity: 0; translate: 0 24px; scale: .97; }
+.ob-film-frame:has(> .ob-film-anim.fade-wait:not(.is-in))::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .14) 50%, transparent 70%) 0 0 / 250% 100% no-repeat;
+  animation: ob-load-sweep 1.4s linear infinite; }
+@keyframes ob-load-sweep { from { background-position: 150% 0; } to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ob-film-anim.fade-wait { transition: opacity .3s linear; } .ob-film-anim.fade-wait:not(.is-in) { translate: none; scale: none; }
+  .ob-film-frame:has(> .ob-film-anim.fade-wait:not(.is-in))::after { animation: none; }
 }
-@media (max-width: 767px) and (prefers-reduced-motion: reduce) { .ob-film-anim, .ob-film-anim.fade-wait:not(.is-in) { translate: none; transition: opacity .2s linear; } }
 /* (Dec 15) phones: each hero animation's frame is its known phone height from the first paint (outbound.js ANIM_H; the animation's
    posted height fine-tunes it), so the page below never jumps when the animation loads */
 @media (max-width: 767px) {

@@ -130,7 +130,7 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
       if (!(c > 100)) { const m = (f.dataset.src || "").match(/assets\/([^/]+)\/hero\//); c = m ? ANIM_H[m[1]] || 0 : 0; }
       if (c > 100) { box.style.aspectRatio = "auto"; box.style.height = c + "px"; } }
     if (q !== last) { last = q;
-      if (PHONE.matches) { f.classList.add("fade-wait"); f.classList.remove("is-in"); clearTimeout(f.__fadeT); f.__fadeT = setTimeout(() => f.classList.add("is-in"), 3000); } // never left hidden
+      f.classList.add("fade-wait"); f.classList.remove("is-in"); clearTimeout(f.__fadeT); f.__fadeT = setTimeout(() => f.classList.add("is-in"), 3000); // entrance; never left hidden
       f.src = q; }
   };
   // phones: the dashboards and site scenes run wider than the 840-px card (up to 1,200). The frame is same-origin, so
@@ -156,7 +156,6 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
   // fades in; the height it asks for is remembered per animation + width, so a return visit reserves the space up front
   const hkey = () => `animH:${f.dataset.src}:${Math.round(box.clientWidth)}`;
   f.addEventListener("load", () => {
-    if (!PHONE.matches) return;
     const t0 = performance.now();
     const wait = () => { const cw = f.contentWindow;
       let ok = performance.now() - t0 > 2500; try { ok = ok || !!(cw && cw.__ready); } catch (_) { ok = true; }
