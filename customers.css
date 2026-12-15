@@ -1080,10 +1080,12 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
 /* (Dec 15) team review: story sidebar card is the logo only (the name stays for screen readers + schema), shown at wordmark size */
 .cs-brand .cs-brand-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .cs-brand { justify-content: center; padding: 20px; }
-.cs-brand img { width: auto; height: 56px; max-width: 100%; }
+.cs-brand img { width: auto; height: 44px; max-width: 100%; }
 /* (Dec 15) desktop: the Early Adopters heading runs on one line; the description keeps its measure */
 @media (min-width: 1024px) {
   #chEarly .ch-early-copy { max-width: none; }
   #chEarly .ch-early-copy h2 { white-space: nowrap; }
   #chEarly .ch-early-copy p { max-width: 440px; }
 }
+/* (Dec 15) story video runs flush with the frame lines again (was inset 8px) */
+.cms-story .cs-main > .cs-media { margin-left: calc(-1 * var(--cs-pad)); margin-right: calc(-1 * var(--cs-pad)); }

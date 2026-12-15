@@ -433,11 +433,12 @@
       "granite-comfort": ["9 → 1", "Contact centers", "Each new brand plugs into 1 platform, 1 CSR team and 1 data view."],
     };
     const bd = bandQ ? null : BAND[c.slug] || (st ? [st.big, gist(st).label, ""] : null);
-    const statBanner = st || bd ? `<div class="cs-band${bandQ ? " has-q" : ""}${bd && !bd[2] ? " is-solo" : ""}"><div class="cs-band-n"><b>${esc(bd ? bd[0] : st.big)}</b>${(bd ? bd[1] : bandCtx) ? `<span>${esc(bd ? bd[1] : bandCtx)}</span>` : ""}</div>${bandQ
+    const statBanner = st || bd ? `<div class="cs-band${bandQ ? " has-q" : ""}${bd && !bd[2] ? " is-solo" : ""}"><div class="cs-band-n"><b>${esc(bd ? bd[0] : st.big)}</b>${(bd ? bd[1] : bandCtx) && !(bd && bd[2] && !bandQ) ? `<span>${esc(bd ? bd[1] : bandCtx)}</span>` : ""}</div>${bandQ
       ? `<figure class="cs-band-q">${QM}<blockquote>${esc(bandQ[1])}</blockquote><figcaption>${caption(bandQ[2].trim(), (bandQ[3] || "").trim())}</figcaption></figure>`
-      : bd[2] ? `<i></i><span>${esc(bd[2])}</span>` : ""}<div class="cs-band-stripes"><i></i><i></i><i></i><i></i></div></div>` : "";
+      : bd[2] ? `<i></i><span>${esc(bd[1] ? `${bd[1]}, ${bd[2].charAt(0).toLowerCase()}${bd[2].slice(1)}` : bd[2])}</span>` : ""}<div class="cs-band-stripes"><i></i><i></i><i></i><i></i></div></div>` : "";
     const h2s = out.map((h, k) => (h.startsWith("<h2") ? k : -1)).filter((k) => k >= 0);
-    [[h2s[4] ?? out.length, statBanner], [h2s[3] ?? out.length, callCard], [h2s[2] ?? Math.min(out.length, 4), quoteCard]].forEach(([at, html]) => { if (html) out.splice(at, 0, html); });
+    // (Dec 15) Esteban: the call-player card is off every story
+    [[h2s[4] ?? out.length, statBanner], [h2s[2] ?? Math.min(out.length, 4), quoteCard]].forEach(([at, html]) => { if (html) out.splice(at, 0, html); });
     document.getElementById("csBody").innerHTML = out.join("");
     // call card: play walks the transcript and fills the track; skip jumps a line
     const call = story.querySelector(".cs-call");
@@ -455,7 +456,7 @@
     const row = (ic, t) => (t ? `<li><span class="ic">${ic}</span>${esc(t)}</li>` : "");
     document.getElementById("csSide").innerHTML = `
       <a class="cs-back" href="customers.html"><svg data-lt="arrow-right" data-lt-rot="-135" viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>All Customers</a>
-      <div class="cs-brand" itemscope itemtype="https://schema.org/Organization">${c.logo ? `<img src="${img(c.logo, 160)}" alt="${esc(c.name)} logo" itemprop="logo">` : ""}<span class="cs-brand-txt"><span class="cs-brand-name" itemprop="name">${esc(c.name)}</span><span class="cs-brand-sub">Case study</span></span></div>
+      <div class="cs-brand" itemscope itemtype="https://schema.org/Organization">${c.logo ? `<img src="${img(c.logo, 400)}" alt="${esc(c.name)} logo" itemprop="logo">` : ""}<span class="cs-brand-txt"><span class="cs-brand-name" itemprop="name">${esc(c.name)}</span><span class="cs-brand-sub">Case study</span></span></div>
       <div class="cs-group"><p class="cs-eb">Company</p><ul>${row(I_BLD, co[0])}${row(I_TRADE, co[1] || c.industry)}${row(I_PIN, co[2])}</ul></div>
       ${productsOf(c).length ? `<div class="cs-group"><p class="cs-eb">Avoca products</p><ul>${productsOf(c).map((p) => row(P_ICONS[p] || I_PROD, p)).join("")}</ul></div>` : ""}
       <div class="cs-stick">
