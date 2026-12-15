@@ -76,7 +76,7 @@
   const CARD_T = { "milestone-electric-scaling": "Milestone: Start Small, Scale Fast", "hl-bowman": "HL Bowman: The Best Decision",
     "viking-pest-control": "Viking Pest: Deep CRM Integration", "brody-pennell-direct-mail": "Brody Pennell: Direct Mail at Speed",
     "sila-services": "Sila: One Playbook, 40+ Brands", "gbi-pools-outbound": "GBI Pools: $100K in One Weekend",
-    "genz-ryan-outbound": "Genz-Ryan: 115 Jobs in Month One", "granite-comfort": "Granite Comfort: From 9 to 1 Contact Centers", "shipley-energy-complexity": "Shipley Energy: Fuel Market, Handled",
+    "genz-ryan-outbound": "Genz-Ryan: 115 Jobs in Month One", "granite-comfort": "Granite Comfort: From 9 to 1 Contact Centers", "granite-comfort-people": "Granite Comfort: The People Behind the Bot", "shipley-energy-complexity": "Shipley Energy: Fuel Market, Handled",
     "lodi-garage-door-record-months": "Lodi: New-Build Warranty, Done Right", "rescue-air": "Rescue Air & Plumbing: Every Call Answered", "top-flight-electric": "Top Flight Electric: 10x Booking Rate", "call-dad": "Call Dad: Scaled Instantly with AI", "my-plumber-plus": "My Plumber Plus: Hold Times, Eliminated", "brody-pennell-platform-consolidation": "Brody Pennell: Four Platforms to One",
     "brody-pennell-customer-service-legacy": "Brody Pennell: Customer Service Legacy" };
   // white logo shown over the navy hover; local transparent files where Sanity's logo has a solid ground
