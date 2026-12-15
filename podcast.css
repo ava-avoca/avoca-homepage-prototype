@@ -204,3 +204,13 @@ body.pd-body { background: var(--navy-deep); color: var(--cream); }
   .pd-eps { --pd-card: 104px; --pd-card-on: 128px; --pd-gap: 14px; }
   .pd-ep b { font-size: 13px; }
 }
+/* (Dec 15) Esteban: phones fit the whole hero in one screen (100svh); the copy sits right over the thumbnails, the clip fills above */
+@media (max-width: 760px) {
+  .pd-page { height: 100svh; min-height: 0; }
+  .pd-bg { height: 62svh; }
+  .pd-copy { align-self: end; padding-top: 0; padding-bottom: 20px; }
+  .pd-copy h1 { margin-bottom: 12px; } .pd-dek { margin-bottom: 20px; } .pd-acts { margin-bottom: 14px; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .pd-copy h1 { font-size: 32px; } .pd-dek { font-size: 15px; margin-bottom: 16px; } .pd-cta { --btn-h: 46px; }
+}
