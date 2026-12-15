@@ -1218,3 +1218,7 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
   html body .cms-story .cs-main { padding-bottom: 32px; }
   html body .cs-more.bp { padding-top: 56px; }
 }
+/* (Dec 15) phones: stats without the grey fill, more vertical padding */
+@media (max-width: 900px) {
+  html body .cms-story .cs-stats .cs-stat { background: none; padding-top: 48px; padding-bottom: 48px; }
+}
