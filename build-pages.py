@@ -805,7 +805,9 @@ CP_BX = "".join([
 ])
 # customers page: the same customer bento sits under the Early adopters film
 _ch = open("customers.html").read()
-open("customers.html", "w").write(_ch.replace("<!--CUST_BX-->", CP_BX))
+# (Dec 15) Esteban: the customer bento tiles are off the customers page (the PE / partner bands keep their own)
+_ch = re.sub(r'    <section class="ch-list ch-list-dark">\n.*?<!--CUST_BX-->.*?</section>\n', '', _ch, count=1, flags=re.S)
+open("customers.html", "w").write(_ch)
 # PE: the customer-stories band is all Sila (figures from the Sila case study, Jan. to Oct. '26; stills from the Sila film)
 def _bx_said(c, text, who):
     return (f'<a class="bx bx-quote" href="/customers/{c["slug"]}"><img class="bx-qlogo" src="{c["logo"]}" alt="Sila Services" loading="lazy">'
@@ -1511,7 +1513,7 @@ _DM_PROD = f"""    <section class="ch-list ch-list-dark dm-prod" aria-labelledby
       </div>
     </section>
 """
-_dm_early = _DM_CUST[:_DM_CUST.index('    <section class="ch-list ch-list-dark">')]  # the Early Adopters film stays; the customer bento goes
+_dm_early = _DM_CUST.split('    <section class="ch-list ch-list-dark">')[0]  # the Early Adopters film stays; the customer bento goes
 _dmmore = f"""    <div class="cr-page sg-page dm-more">
     <section class="sg-sec dm-calls" aria-labelledby="dmCalls">
       <div class="cr-wrap">
