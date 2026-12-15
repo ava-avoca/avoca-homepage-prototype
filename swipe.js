@@ -17,7 +17,10 @@
     dots.innerHTML = AR(-1) + `<span class="m-dot-row">` + items.map((_, i) => `<button type="button" role="tab" aria-label="Card ${i + 1} of ${items.length}"></button>`).join("") + `</span>` + AR(1);
     row.after(dots);
     const btns = [...dots.querySelectorAll(".m-dot-row button")];
-    dots.querySelectorAll(".m-arw").forEach((a) => a.addEventListener("click", () => go((cur + +a.dataset.d + items.length) % items.length)));
+    dots.querySelectorAll(".m-arw").forEach((a) => a.addEventListener("click", () => {
+      a.classList.add("is-hit"); clearTimeout(a._hit); a._hit = setTimeout(() => a.classList.remove("is-hit"), 600); // navy for a moment, then back to the outline
+      go((cur + +a.dataset.d + items.length) % items.length);
+    }));
     let cur = -1, lock = 0, t = 0;
     const mark = (i) => { cur = i; btns.forEach((b, j) => b.setAttribute("aria-selected", String(j === i))); };
     const openIt = (i) => { if (!R.tab) return; const it = items[i]; if (!it.classList.contains(R.on)) it.querySelector(R.tab)?.click(); };
