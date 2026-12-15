@@ -97,7 +97,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "477"  # bumped Dec 15 (Carey: enterprise hero photo frame)
+V = "478"  # bumped Dec 15 (Carey: enterprise circle with no sub)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">

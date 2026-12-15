@@ -1707,3 +1707,9 @@ dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 40px 36px; }
     color-mix(in srgb, var(--cream) 45%, transparent) 42%, color-mix(in srgb, var(--cream) 72%, transparent) 60%,
     color-mix(in srgb, var(--cream) 90%, transparent) 76%, var(--cream) 90%); }
 }
+
+/* circle without a sub (Carey, Dec 15): one hairline under the headline, not two */
+@media (min-width: 1181px) {
+  .cc-copy h2:has(+ .cc-pts) { border-bottom: 0; }
+  .cc-copy h2 + .cc-pts { margin-top: 12px; }
+}
