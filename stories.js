@@ -16,15 +16,7 @@
       tags: [["industry", "HVAC"], ["size", "40+ brands"]], stat: ["40+", "Brands on one playbook"],
       quote: "We had such an outstanding improvement to the business through Avoca’s Responder that we just doubled down.",
       author: "Keith Chisholm", role: "CTO, Sila Services", products: ["Responder", "Simple Scheduler"], extra: ["43", "Locations nationwide · full rollout"] },
-    { slug: "hl-bowman", loopMux: "00lKnUJMDHQPkgptyXsPlf4oPXP8CponyA2Ut01UQVBFA", name: "HL Bowman", logo: "hlbowman-logo.svg", mux: "q01rkC4OWnUD3Sz500UytgmGlzmil77sXJ2Cyi02trj8GU", img: "hlbowman",
-      tags: [["industry", "HVAC"], ["size", "Pennsylvania"]], stat: ["70%", "Revenue growth YoY"],
-      quote: "The best decision I've ever made for the business.",
-      author: "Bryan Enders", role: "President, HL Bowman", products: ["Outbound Campaign", "Responder", "Simple Scheduler", "Speed to Lead"] },
-    { slug: "lodi-garage-door", loopMux: "2GLqJ02Z201CCJ4jsyGKfYInMiivDs7LdehquMY6yyFUI", name: "Lodi Garage Door", logo: "lodi-logo.webp", yt: "52Kvg9gkpMc", img: "lodi",
-      tags: [["industry", "Garage Doors"]], stat: ["70%", "Closing rate"],
-      quote: "We had our best service month in December. We followed that with our best replacement month in probably the company’s history in January.",
-      author: "Sam Sciotto", role: "President, Lodi Garage Door", products: ["Responder", "Speed to Lead", "Simple Scheduler"], extra: ["1,000", P("Label needed in Sanity")] },
-    // (Dec 15) Carey: Shipley instead of Lodi on the homepage (Lodi stays on the garage-door / home-services pages). Sanity customer
+    // (Dec 15) Carey: Shipley above HL Bowman. Shipley instead of Lodi on the homepage (Lodi stays on the garage-door / home-services pages). Sanity customer
     // shipley-energy-complexity: no Mux, so the panel plays its YouTube film and the tile + poster use the case study's hero still.
     // Stat + quote are from the published case study (holds on the coldest days 20–30 min → 0; quote = its first two sentences).
     { slug: "shipley-energy", name: "Shipley Energy", logo: "shipley-energy.svg", yt: "zv-b6XdbVTQ",
@@ -33,6 +25,14 @@
       tags: [["industry", "Energy & Fuel"], ["size", "Pennsylvania"]], stat: ["0 min", "Hold time on the coldest days, down from 20–30 min"],
       quote: "Our ROI has been really fantastic. This past winter, which was particularly cold in the Northeast, we were able to run 39 instances simultaneously.",
       author: "Matt Sommer", role: "President, Shipley Energy", products: ["Responder"] },
+    { slug: "hl-bowman", loopMux: "00lKnUJMDHQPkgptyXsPlf4oPXP8CponyA2Ut01UQVBFA", name: "HL Bowman", logo: "hlbowman-logo.svg", mux: "q01rkC4OWnUD3Sz500UytgmGlzmil77sXJ2Cyi02trj8GU", img: "hlbowman",
+      tags: [["industry", "HVAC"], ["size", "Pennsylvania"]], stat: ["70%", "Revenue growth YoY"],
+      quote: "The best decision I've ever made for the business.",
+      author: "Bryan Enders", role: "President, HL Bowman", products: ["Outbound Campaign", "Responder", "Simple Scheduler", "Speed to Lead"] },
+    { slug: "lodi-garage-door", loopMux: "2GLqJ02Z201CCJ4jsyGKfYInMiivDs7LdehquMY6yyFUI", name: "Lodi Garage Door", logo: "lodi-logo.webp", yt: "52Kvg9gkpMc", img: "lodi",
+      tags: [["industry", "Garage Doors"]], stat: ["70%", "Closing rate"],
+      quote: "We had our best service month in December. We followed that with our best replacement month in probably the company’s history in January.",
+      author: "Sam Sciotto", role: "President, Lodi Garage Door", products: ["Responder", "Speed to Lead", "Simple Scheduler"], extra: ["1,000", P("Label needed in Sanity")] },
     // (Dec 14) pest control: Viking (Sanity customer viking-pest-control). No video yet, so its case-study photo is the still;
     // no stat in Sanity, so the number block hides rather than show an invented one. Quote is verbatim (one sentence of it).
     { slug: "viking-pest-control", name: "Viking Pest Control", logo: "viking-logo.png", poster: "https://cdn.sanity.io/images/neepyjvo/production/e233b483aacbac990266f721338a67409ae27b78-1280x720.jpg?w=1600&fm=webp",

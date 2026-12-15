@@ -429,7 +429,7 @@
    "close": "Let customers book themselves",
    "extra": {
     "gband": {
-     "text": "Drivers tap Book on your Google listing and pick a time your bays can take.",
+     "text": "Drivers tap Book on your Google listing and pick a bay time in Avoca Simple Scheduler.",
      "query": "auto repair near me",
      "ads": [
       {
@@ -585,7 +585,7 @@
     }
    ],
    "features": {
-    "title": "Better calls. More booked jobs.",
+    "title": "Coach your team to book more jobs",
     "sub": "Every call scored, so you know who to coach and why.",
     "items": [
      {

@@ -1446,3 +1446,8 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 .gb-solo .gb-search { margin-right: 0; }
 .gb-solo .gb-ad { flex: 1 1 auto; width: auto; max-width: none; }
 @media (max-width: 1023px) { .gb-serp.gb-solo { padding-right: 14px; } }
+/* (Dec 15) Carey: the Google band's picker + booked card say they're Avoca Simple Scheduler (Simple Scheduler pages only) */
+.gb-brand { display: none; }
+.gb-flow .gb-brand { position: absolute; top: 22px; left: 24px; display: inline-flex; align-items: center; gap: 8px; color: var(--navy); font: 600 14px/1 var(--font-sans); letter-spacing: -.01em; }
+.gb-flow .gb-brand svg { width: 20px; height: 20px; flex: none; }
+@media (max-width: 760px) { .gb-flow .gb-brand { top: 16px; left: 16px; font-size: 13px; } .gb-flow .gb-brand svg { width: 18px; height: 18px; } }

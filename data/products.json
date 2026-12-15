@@ -346,7 +346,7 @@
       "gband": {
         "badge": "Reserve with Google Partner",
         "title": "Book straight from Google",
-        "text": "Customers tap Book on your Local Services ad and pick a time your team can take.",
+        "text": "Customers tap Book on your Local Services ad and pick a time in Avoca Simple Scheduler.",
         "link": {
           "label": "How it works with Google LSA",
           "href": "google-lsa.html"
@@ -853,7 +853,7 @@
         ]
       },
       "features": {
-        "title": "Better calls. More booked jobs.",
+        "title": "Coach your team to book more jobs",
         "sub": "Every call scored, so you know who to coach and why.",
         "demo": "coach",
         "items": [
