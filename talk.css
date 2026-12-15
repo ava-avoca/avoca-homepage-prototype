@@ -244,3 +244,16 @@ html.tt-in .vox-acts { animation-delay: .58s; } html.tt-in .vox-pager { animatio
 .vox-greet p { margin: 12px 0 0; font-size: 17px; font-weight: 500; line-height: 1.45; opacity: .8; }
 .vox-quick[data-step="2"] .vox-greet, .vox-quick[data-step="3"] .vox-greet { display: none; }
 @media (max-width: 760px) { .vox-greet { top: 84px; left: 20px; right: 20px; max-width: none; } }
+/* (Dec 15) Esteban: phones: the play button sits in the centre of the voice orb (icon only; "Listen" stays as its accessible name),
+   no "press space" hint, no "Swipe to hear another voice" line (the dots stay) */
+@media (max-width: 760px) {
+  html body .vox-lwrap { left: var(--orb-x, 50vw); top: var(--orb-y, 30vh); translate: -50% -50%; justify-items: center; }
+  html body .vox-lwrap .vox-listen { min-width: 0; width: 64px; height: 64px; padding: 0; justify-content: center; box-shadow: none; background: none; border: 0; }
+  .vox-lwrap .vox-ll { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .vox-lwrap .vox-li { scale: 1.15; }
+  .vox-key { display: none !important; }
+  .vox-pager p { display: none; }
+  .vox-pager { justify-content: flex-end; }
+}
+/* (Dec 15) phones: the form card starts below the small orb, so the orb stays visible on top */
+@media (max-width: 760px) { .vox-form { padding-top: 112px; align-items: start; } }

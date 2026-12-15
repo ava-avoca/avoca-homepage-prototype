@@ -148,7 +148,7 @@
   const mobile = () => W < 900;
   function target() {
     if (S.step === 1) return mobile() ? { x: .5, y: .26, s: .85, solo: 0 } : { x: .5, y: .48, s: 1, solo: 0 };
-    if (S.step === 2) return mobile() ? { x: .5, y: .2, s: .5, solo: 1 } : { x: .3, y: .5, s: .95, solo: 1 };
+    if (S.step === 2) return mobile() ? { x: .5, y: .142, s: .3, solo: 1 } /* (Dec 15) phones: a much smaller orb above the form */ : { x: .3, y: .5, s: .95, solo: 1 };
     return mobile() ? { x: .5, y: .3, s: 1.2, solo: 1 } : { x: .62, y: .44, s: 1.05, solo: 1 };
   }
 
