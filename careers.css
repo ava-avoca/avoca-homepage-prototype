@@ -330,3 +330,16 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-team::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
     background: linear-gradient(180deg, rgb(0 0 0 / 0) 30%, rgb(0 0 0 / .55) 58%, #000 88%); }
 }
+/* (Dec 15) Esteban: phones: each value opens in its own coloured row (accordion, first open); the side text is hidden */
+.cr-vbody { display: none; }
+@media (max-width: 760px) {
+  .cr-values .cr-vtext { display: none; }
+  .cr-vside { min-height: 0; }
+  .cr-vbody { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2, .7, .2, 1); }
+  .cr-vbody > div { overflow: hidden; }
+  .cr-vbody p { margin: 0; padding: 0 20px 22px; font: 500 1.0625rem/1.45 var(--sans); color: var(--fg); text-wrap: pretty; }
+  .cr-vrow.open .cr-vbody { grid-template-rows: 1fr; }
+  .cr-vrow .cr-arr { transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+  .cr-vrow.open .cr-arr { transform: rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) { .cr-vbody, .cr-vrow .cr-arr { transition: none; } }

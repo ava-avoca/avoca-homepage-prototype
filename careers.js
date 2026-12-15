@@ -102,6 +102,27 @@
     });
     list.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && !list.contains(document.activeElement) && show(-1));
     list.addEventListener("focusout", (e) => !list.contains(e.relatedTarget) && show(-1));
+    // (Dec 15) Esteban: phones read the values as an accordion inside the coloured rows, the first one open
+    const PH = matchMedia("(max-width: 760px)");
+    vrows.forEach((b, i) => {
+      const body = document.createElement("div"); body.className = "cr-vbody"; body.id = "crVb" + i;
+      body.innerHTML = `<div><p>${b.nextElementSibling.content.querySelector("p")?.innerHTML || ""}</p></div>`;
+      b.closest(".cr-vrow").append(body);
+    });
+    const acc = (on) => vrows.forEach((b, i) => {
+      const li = b.closest(".cr-vrow");
+      if (!on) { b.removeAttribute("aria-expanded"); b.setAttribute("aria-controls", "crVText"); li.classList.remove("open"); return; }
+      b.setAttribute("aria-controls", "crVb" + i); const o = li.classList.contains("open"); b.setAttribute("aria-expanded", String(o));
+    });
+    vrows[0].closest(".cr-vrow").classList.add("open");
+    list.addEventListener("click", (e) => {
+      if (!PH.matches) return; const b = e.target.closest(".cr-vrow button"); if (!b) return;
+      const li = b.closest(".cr-vrow"), was = li.classList.contains("open");
+      list.querySelectorAll(".cr-vrow.open").forEach((x) => x.classList.remove("open"));
+      if (!was) li.classList.add("open");
+      acc(true);
+    });
+    acc(PH.matches); PH.addEventListener("change", (e) => acc(e.matches));
   }
 
   // ---- team: the team film (repo mp4, or Mux HLS) plays muted while the section is on screen; the button pauses it,
