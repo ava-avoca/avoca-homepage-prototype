@@ -552,7 +552,7 @@ function setActive(i){
    2650       stats rise, oversized and bleeding past the frame         */
 const T = { trace:0, lay:[150,600], fill:[500,1350], hug:[1150,550], stats:1550, stagger:40 }; // product A: tightened (was lay 500–1150, fill 1050–2300, hug 2050, stats 2950)
 function at(ms, fn){ timers.push(setTimeout(fn, ms)); }
-function play(){
+function play(filled){
   timers.forEach(clearTimeout); timers = []; ready = false; tweenId++; current = null; clearInterval(cyc); held = false;
   document.body.classList.add("resetting");
   document.body.classList.remove("hovering","ready");
@@ -562,6 +562,8 @@ function play(){
   document.querySelectorAll(".sk").forEach(e => e.classList.remove("on","lay"));
   document.querySelectorAll(".site").forEach(e => e.classList.remove("painted"));
   slots.forEach(s => { s.style.opacity = "0"; });
+  // (Dec 15) phones: {play, filled} skips the skeleton build; the pages are painted from the first frame
+  if (filled) { document.querySelectorAll(".sk").forEach(e => e.classList.add("lay","on")); document.querySelectorAll(".site").forEach(e => e.classList.add("painted")); }
   void document.body.offsetWidth;                   // commit the skeleton state before anything animates
   document.body.classList.remove("resetting");
 
@@ -585,12 +587,12 @@ function play(){
 
     const site = slot.querySelector(".site");
     const blocks = [...slot.querySelectorAll(".sk")], n = blocks.length;
-    blocks.forEach((b, j) => {
+    if (!filled) blocks.forEach((b, j) => {
       at(ms(T.lay[0] + d + (j/n) * (T.lay[1] - T.lay[0] - 120)), () => b.classList.add("lay"));
       const p = j/n, eased = p*p*(3-2*p);
       at(ms(T.fill[0] + 120 + d + eased * (T.fill[1] - T.fill[0] - 500)), () => b.classList.add("on"));
     });
-    at(ms(T.fill[0] + d), () => site.classList.add("painted"));
+    if (!filled) at(ms(T.fill[0] + d), () => site.classList.add("painted"));
   });
   at(ms(T.hug[0] + T.hug[1]), () => document.body.classList.add("ready"));
   at(ms(T.stats), () => { ready = true; setActive(DEF); cycle(); });
@@ -628,7 +630,7 @@ syncSpeed();
     document.querySelectorAll(".sk").forEach(e => e.classList.remove("on","lay")); document.querySelectorAll(".site").forEach(e => e.classList.remove("painted"));
     void document.body.offsetWidth; document.body.classList.remove("resetting"); }
   blank();
-  addEventListener("message", (e) => { if (!e.data) return; if (e.data.play) play(); if (e.data.reset) blank(); });
+  addEventListener("message", (e) => { if (!e.data) return; if (e.data.play) play(!!e.data.filled); if (e.data.reset) blank(); });
   parent.postMessage({ statsReady: true }, "*");
 })();
 </script>

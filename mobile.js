@@ -137,3 +137,9 @@ Object.assign(M_ICONS, {"Press Kit": "<svg viewBox=\"0 0 256 256\" fill=\"curren
   const go = () => requestAnimationFrame(place);
   addEventListener("load", go); addEventListener("resize", go); document.fonts && document.fonts.ready.then(go); setTimeout(go, 1500);
 })();
+// phones (Dec 15): the closing CTA shows the form's line ("Get a 30 min walkthrough", or the page's own) under its title
+(() => {
+  const m = document.querySelector(".cta-m"), t = document.getElementById("ctaTitle");
+  if (!m || !t || m.querySelector(".cta-m-sub")) return;
+  const p = document.createElement("p"); p.className = "cta-m-sub"; p.textContent = t.textContent.trim(); m.prepend(p);
+})();

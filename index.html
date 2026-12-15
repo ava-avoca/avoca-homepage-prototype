@@ -32,7 +32,7 @@
   <!-- (Dec 14) Lottie icons load as plain tags ahead of Osano: injected later (btn.js), Osano held them back and every arrow stayed static -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js" defer></script>
   <script src="/lottie-icons.js?v=7" defer></script>
-  <script id="osano-cmp" src="https://cmp.osano.com/Lv65TThgA6/518078e9-f2ac-4ad0-9f34-4d7cde38cac5/osano.js?v=1797357181" defer></script>
+  <script id="osano-cmp" src="https://cmp.osano.com/Lv65TThgA6/518078e9-f2ac-4ad0-9f34-4d7cde38cac5/osano.js?v=1797358014" defer></script>
   <script src="/consent.js?v=4" defer></script>
   <style id="osano-widget-off">.osano-cm-widget{display:none!important}</style>
   <base href="/">
@@ -71,10 +71,10 @@
   <link rel="stylesheet" href="visual.css?v=1797300468" />
   <link rel="stylesheet" href="styles.css?v=1797300470" />
   <link rel="stylesheet" href="stack.css?v=1" />
-  <link rel="stylesheet" href="product/product.css?v=90" />
+  <link rel="stylesheet" href="product/product.css?v=95" />
   <link rel="stylesheet" href="nav.css?v=1796947401" />
-  <link rel="stylesheet" href="mobile.css?v=77" />
-  <script src="tap-hover.js?v=1" defer></script>
+  <link rel="stylesheet" href="mobile.css?v=92" />
+  <script src="tap-hover.js?v=3" defer></script>
   <link rel="stylesheet" href="sheet.css?v=2" />
   <script src="sheet.js?v=4" defer></script>
   <link rel="stylesheet" href="swipe.css?v=5" />
@@ -288,11 +288,10 @@
         <button type="button" class="m-item" data-panel="solutions"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Products</span><i class="m-chev" aria-hidden="true">›</i></button>
         <button type="button" class="m-item" data-panel="explore"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Explore</span><i class="m-chev" aria-hidden="true">›</i></button>
         <a href="/customers" class="m-item m-plain"><span class="m-label">Customers</span></a>
-        <a href="https://app.avoca.ai" class="m-item m-plain"><span class="m-label">Log in</span></a>
       </nav>
       <div class="m-sub" aria-live="polite"></div>
     </div>
-    <div class="m-actions"><a href="/demo" class="m-demo">Book a Demo</a><a href="/try-avoca" class="m-login">Talk to our AI</a></div>
+    <div class="m-actions"><a href="/demo" class="m-demo">Book a Demo</a><a href="/try-avoca" class="m-login">Talk to our AI</a><a href="https://app.avoca.ai" class="m-signin">Log in</a></div>
   </div>
 
 
@@ -537,7 +536,7 @@
     // product stack (React + htm + product.js, ~150KB) loads shortly before the Features section scrolls in
     (() => {
       const host = document.getElementById("features"); if (!host) return;
-      const srcs = ["https://unpkg.com/react@18.3.1/umd/react.production.min.js", "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js", "https://unpkg.com/htm@3.1.1/dist/htm.umd.js", "product/product.js?v=79"];
+      const srcs = ["https://unpkg.com/react@18.3.1/umd/react.production.min.js", "https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js", "https://unpkg.com/htm@3.1.1/dist/htm.umd.js", "product/product.js?v=81"];
       let done = false;
       const go = () => { if (done) return; done = true; io.disconnect(); srcs.forEach((src) => { const s = document.createElement("script"); s.src = src; s.async = false; if (src.startsWith("http")) s.crossOrigin = ""; document.body.appendChild(s); }); };
       const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) go(); }, { rootMargin: "1800px 0px" });
@@ -586,7 +585,7 @@
   </dialog><!-- /dm-all -->
   <script src="cta-form.js?v=8"></script>
   <script src="stripes.js"></script>
-  <script src="mobile.js?v=46"></script>
+  <script src="mobile.js?v=49"></script>
   <script src="pause.js"></script>
   <script src="grid.js?v=5"></script>
   <script>
