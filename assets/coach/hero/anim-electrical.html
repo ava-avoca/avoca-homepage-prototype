@@ -270,7 +270,7 @@ const Q = new URLSearchParams(location.search);
 const M = Q.get('m') === '1';
 let W = +(Q.get('w') || 1312), H = M ? innerHeight : +(Q.get('h') || 1080), S = +(Q.get('s') || 1.3);
 const KW = M ? Math.min(440, Math.round((W - 24) / .832)) : 840; // phones: up to 440, narrower on small screens so the scale stays ~.83 (type 12-14px on screen)
-const T = 24;
+const T = 21, T0 = 2.0; // (Dec 15, Esteban) the loop skips the opening call pill: it runs 2.0 -> 23.0 (the card is back at pill size at the seam)
 if (M) document.documentElement.classList.add('m');
 const $ = id => document.getElementById(id);
 const NOBG = Q.get('bg') === '0'; // on the site: transparent, the page's own sky shows through
@@ -334,7 +334,7 @@ const TX = [
   ['Customer', 'The panel’s from 1975.', ['a', 'Missed upsell']],
   ['Jackie', 'Mike can be there at 2 PM.', ['g', 'Booked']],
 ];
-const RT = [2.45, 3.75, 5.05, 6.35, 7.65];   // row appears
+const RT = [2.05, 3.75, 5.05, 6.35, 7.65];   // row appears (the first lands with the card: no empty header state)
 const TG = [0, 4.45, 5.75, 7.05, 8.35];      // tag pops
 const rowsEl = $('rows');
 const TR = TX.map(([who, txt, tag]) => {
@@ -394,7 +394,7 @@ function buildSZ() {
 }
 function size(t) { for (let i = 0; i < SZ.length - 1; i++) { const [a, w0, h0, e] = SZ[i], [b, w1, h1] = SZ[i + 1]; if (t <= b) { const p = e(seg(t, a, b)); return [lerp(w0, w1, p), lerp(h0, h1, p)]; } } return [PW, 106]; }
 // visibility: [inStart, inEnd, outStart, outEnd] (one or two windows)
-const VIS = { L0: [[-1, -1, 1.95, 2.1], [22.5, 22.95, 99, 99]], L1: [[2.0, 2.25, 10.0, 10.25]], L2: [[10.1, 10.45, 16.0, 16.25]], L3: [[16.25, 16.5, 22.35, 22.6]] };
+const VIS = { L0: [], L1: [[2.0, 2.25, 10.0, 10.25]], L2: [[10.1, 10.45, 16.0, 16.25]], L3: [[16.25, 16.5, 22.35, 22.6]] };
 function vis(t, k) { let best = { o: 0, y: 0, b: 0 }; for (const [a, b, c, d] of VIS[k]) { if (t < a || t > d) continue; const pi = a < 0 ? 1 : io(seg(t, a - .1, b + .15)), po = io(seg(t, c - .05, d + .1)); const o = pi * (1 - po); if (o > best.o) best = { o, y: (1 - pi) * 12 - po * 8, b: (1 - pi) * 7 + po * 5 }; } return best; }
 
 function appear(el, t, a, d = .35, dy = 10) { d *= 1.6; dy *= .6; const p = io(seg(t, a, a + d)); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; el.style.filter = p < 1 ? 'none' : 'none'; }
@@ -415,7 +415,7 @@ function mv(a, b, p, arc = 40) { const e = io(p); const x = lerp(a[0], b[0], e),
 const shims = [...document.querySelectorAll('.shimmer')];
 const spins = [...document.querySelectorAll('.scoring .mark img')];
 window.render = function (t) {
-  t = ((t % T) + T) % T; lastT = t;
+  t = ((t % T) + T) % T; lastT = t; t += T0;
   drawBg(t);
   const gi = Math.floor(t * 12) % 4; const gr = $('grain'); gr.style.backgroundImage = `url(${grains[gi]})`;
   // container
@@ -430,11 +430,11 @@ window.render = function (t) {
   // --- shimmer (period 1.5 s divides T, so t=0 and t=24 match)
   const sp = (t / 1.5) % 1; shims.forEach(s => s.style.backgroundPosition = `${100 - sp * 100}% 0`);
   // scoring: the flat spin mark (avoca-spin.svg, centred on its box) turns slowly, one full turn per 6 s (divides T, so the loop is seamless)
-  spins.forEach(m => m.style.transform = `rotate(${((t / 6) % 1) * 360}deg)`);
+  spins.forEach(m => m.style.transform = `rotate(${((t / 5.25) % 1) * 360}deg)`); // 4 turns per loop (T = 21)
   // --- L1 transcript
   TR.forEach((r, i) => {
-    appear(r.el, t, RT[i], .3, 8); stream(r.w, t, RT[i] + .1, RT[i] + .1 + .1 * r.w.length);
-    if (r.tag) { pop(r.tag, t, TG[i]); const p = io(seg(t, TG[i], TG[i] + .6)); r.el.style.background = r.kind === 'g' ? `rgba(0,114,206,${.055 * p})` : `rgba(243,89,32,${.085 * p})`; }
+    appear(r.el, t, RT[i], .3, 8); stream(r.w, t, RT[i], RT[i]); // each row lands whole, its tag with it (no word-by-word typing)
+    if (r.tag) { pop(r.tag, t, RT[i]); const p = io(seg(t, RT[i], RT[i] + .6)); r.el.style.background = r.kind === 'g' ? `rgba(0,114,206,${.055 * p})` : `rgba(243,89,32,${.085 * p})`; }
   });
   // --- L2 scorecard
   const rp = o3(seg(t, 10.45, 12.45));

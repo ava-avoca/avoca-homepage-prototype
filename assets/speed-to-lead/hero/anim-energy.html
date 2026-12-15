@@ -432,7 +432,7 @@ window.render = function (t) {
     const x = 225 * sl - 13 * sl * a, sc = Math.max(.5, 1 - .13 * a);
     const push = sel ? 0 : Math.sign(sl) * 260 * past;
     el.style.filter = 'none';
-    el.style.transform = `translate(${W / 2 + (x + push) * S}px, ${H / 2}px) scale(${sc * S * (sel ? 1 + .05 * Math.sin(Math.PI * seg(t, 1.15, 1.5)) * (early ? 1 : 0) : 1)})`;
+    el.style.transform = `translate(${W / 2 + (x + push) * S}px, ${M ? 48 + 100 * S : H / 2}px) scale(${sc * S * (sel ? 1 + .05 * Math.sin(Math.PI * seg(t, 1.15, 1.5)) * (early ? 1 : 0) : 1)})`;
     el.style.opacity = (sel ? (early && t >= SWAP ? 0 : 1) : (1 - io(seg(past, 0, .7))) * clamp(2.9 - a)) * fin;
     el.style.zIndex = 100 - Math.round(a * 10);
     el.firstChild.style.color = sel ? mixc('#0d204f', '#0072ce', hi) : '';

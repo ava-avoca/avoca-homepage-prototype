@@ -1405,3 +1405,12 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
   .ob-plays:has(+ .pr-gb) { padding-bottom: 48px; border-bottom: 1px solid var(--rule); }
   .ob-plays + .pr-gb { padding-top: 48px; }
 }
+/* (Dec 15) Esteban: phones: the Direct Mail film block grows; the video keeps its 420px, fades to black at its foot, and the quote
+   sits under it on the black (no longer laid over the video) */
+@media (max-width: 760px) {
+  .ob-film-vid { background: #000; padding-bottom: 32px; }
+  .ob-film-vid .ob-film-frame { position: relative; }
+  .ob-film-vid .ob-film-frame::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 180px; pointer-events: none;
+    background: linear-gradient(to bottom, rgb(0 0 0 / 0), #000); }
+  .ob-film .ob-film-quote { position: relative; inset: auto; width: auto; margin: -56px calc(var(--pad) + 6px) 0 var(--pad); }
+}
