@@ -16,11 +16,11 @@ for e in evs:
     if e.get("location") in ("TBD", None):
         e["location"] = None
 # hand-added tiles (not in the CMS): shown first in their year's strip; "video" loops as the background media
-# PLACEHOLDER copy on Golf Trip (type, date, location, summary, register link): dummy values to preview the layout; replace before publishing
-EXTRA = [{"title": "Golf Trip", "name": "Golf Trip", "slug": "golf-trip", "year": 2026, "local": True, "placeholder": True,
-          "eventType": "Sponsorship", "startDate": "2026-10-14T00:00:00.000Z", "endDate": "2026-10-15T00:00:00.000Z",
-          "dateRange": "Oct 14–15, 2026", "location": "Austin, TX", "registrationUrl": "#",
-          "summary": "Two days on the course with Brian Harman and the operators we work with. Golf, dinner and shop talk.",
+# Golf trip details (Dec 14, Ava from #event-brianharman-austin-nov9-10): invite-only for customers + prospects, so a recap tile with no register link
+EXTRA = [{"title": "Avoca x Harman Golf", "name": "Avoca x Harman Golf", "slug": "golf-trip", "year": 2026, "local": True,
+          "eventType": "Meetup", "startDate": "2026-11-09T00:00:00.000Z", "endDate": "2026-11-10T00:00:00.000Z",
+          "dateRange": "Nov 9–10, 2026", "location": "Omni Barton Creek Resort, Austin, TX",
+          "summary": "Two rounds at Omni Barton Creek with PGA Tour pro Brian Harman and the operators we work with, plus dinner and shop talk.",
           "thumb": "assets/events/golf-trip-thumb.jpg", "poster": "assets/events/golf-trip.jpg", "video": "assets/events/golf-trip.mp4", "recap": "assets/events/golf-trip.mp4"}]  # the background loop (muted) and the recap (with sound) share one file
 evs = EXTRA + evs
 open("data/events.js", "w").write("window.AVOCA_EVENTS = " + json.dumps({"events": evs}, ensure_ascii=False) + ";\n")

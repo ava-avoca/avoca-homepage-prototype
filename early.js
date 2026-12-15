@@ -11,12 +11,12 @@ document.querySelectorAll(".ch-early, .ch-film").forEach((ea) => {
     const hls = v.dataset.hls;
     if (!hls) { v.src = v.dataset.src; return; }
     // hls.js first (some Chromes claim native HLS but can't play it); native HLS where MSE is missing (iPhone Safari)
-    if (window.Hls?.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); h.loadSource(hls); h.attachMedia(v); }
+    if (window.Hls?.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true, maxBufferLength: 10, maxMaxBufferLength: 20 }); h.loadSource(hls); h.attachMedia(v); }
     else v.src = hls;
   };
   const sync = () => ea.querySelectorAll("[data-v]").forEach((b) => { b.setAttribute("aria-pressed", String((b.dataset.v === "play") === !v.paused)); if ("toggle" in b.dataset) b.setAttribute("aria-label", v.paused ? "Play video" : "Pause video"); });
   v.addEventListener("play", sync); v.addEventListener("pause", sync);
-  new IntersectionObserver(([e]) => { load(); if (e.isIntersecting && !RM && user !== "pause") v.play().catch(() => {}); else if (!e.isIntersecting) v.pause(); }, { threshold: .35 }).observe(ea);
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) load(); if (e.isIntersecting && !RM && user !== "pause") v.play().catch(() => {}); else if (!e.isIntersecting) v.pause(); }, { threshold: .35 }).observe(ea);
   // sound toggle (top right): unmuting also starts playback, since the click counts as a user gesture
   const snd = ea.querySelector("[data-snd]");
   if (snd) snd.addEventListener("click", () => { load(); v.muted = !v.muted; if (!v.muted) { user = "play"; v.play().catch(() => {}); }

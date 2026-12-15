@@ -48,6 +48,8 @@
   };
   const place = (b) => { placeBlk(b); tone(b); };
   const placeBlk = (b) => {
+    // (Dec 14) Esteban: hero CTA pairs (product / segment pages): only the arrow animates, inside the button's right end, so the row never reflows
+    if (b.closest(".sg-ctas")) { b.dataset.blk = "in"; b.setAttribute("data-blk-lock", ""); b.dataset.arrowOnly = ""; }
     if (b.hasAttribute("data-blk-lock")) return; // the page fixed where the square grows (talk page Call me: inside, Dec 11)
     const r = b.getBoundingClientRect();
     // full-width = stretched past its own label; a parent that merely shrink-wraps one button doesn't count (PE hero, Dec 14)

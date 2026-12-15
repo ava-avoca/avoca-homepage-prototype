@@ -102,6 +102,7 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
 
 // ---- hero film: size the campaign animation to the frame (it reads w/h/s once at load, so reload on resize)
 (() => {
+  const PHONE = matchMedia("(max-width: 767px)");
   const f = document.querySelector(".ob-film-anim");
   if (!f) return;
   const box = f.parentElement;
@@ -110,13 +111,34 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
     const w = Math.round(box.clientWidth), h = Math.round(box.clientHeight);
     if (!w || !h) return;
     const fill = box.closest(".ob-page:not(.pr-page)") ? 0.8 : 0.69; // Outbound: shorter frame, the card fills more of it (less empty sky above and below)
-    const s = Math.min(fill * h / 560, 0.48 * w / 864).toFixed(3); // legible: ~0.71 at 1440x900: between the old .62 (text too small) and .80 (modals too big)
+    // (Dec 14) phones: the desktop formula gave ~0.22 at 390 px (5 px text). Size the 840-px card to the screen width
+    // instead (~0.44 at 390); the square phone frame (outbound.css) gives it the height, and fitPhone() shrinks wider scenes
+    const s = (PHONE.matches ? Math.min(0.5, (w - 24) / 840) : Math.min(fill * h / 560, 0.48 * w / 864)).toFixed(3); // legible: ~0.71 at 1440x900: between the old .62 (text too small) and .80 (modals too big)
     // data-ext: the animation runs this much taller than the frame (clipped by it), so content meant to touch the
     // bottom edge still does while the parallax holds it high on load
     const ext = +(f.dataset.ext || 0), hh = Math.round(h * (1 + ext)); f.style.height = hh + "px";
     const q = `${f.dataset.src}?bg=0&w=${w}&h=${hh}&s=${s}&vh=${h}`; // vh: the visible frame height (h runs taller by data-ext) // source card widths (the ?cw= full-width option was too wide)
     if (q !== last) { last = q; f.src = q; }
   };
+  // phones: the dashboards and site scenes run wider than the 840-px card (up to 1,200). The frame is same-origin, so
+  // wrap its render(t) and scale the stage down just enough to keep the card (#glass) inside the screen, with 12 px a side
+  const fitPhone = () => {
+    if (!PHONE.matches) return;
+    const cw = f.contentWindow, d = f.contentDocument;
+    if (!cw || !d || typeof cw.render !== "function" || cw.render.__fit) return;
+    const st = d.getElementById("stage"), gl = d.getElementById("glass");
+    if (!st || !gl) return;
+    const r0 = cw.render, W = box.clientWidth; let k = 1;
+    st.style.transformOrigin = `${W / 2}px ${box.clientHeight / 2}px`;
+    st.style.overflow = "visible"; // the stage clips at its own edge before the scale; the iframe still clips at the frame
+    cw.render = (t) => {
+      r0(t);
+      const nw = gl.getBoundingClientRect().width / k, nk = nw ? Math.min(1, (W - 24) / nw) : 1;
+      if (Math.abs(nk - k) > 0.002) { k = nk; st.style.transform = k < 1 ? `scale(${k.toFixed(4)})` : ""; }
+    };
+    cw.render.__fit = true;
+  };
+  f.addEventListener("load", fitPhone);
   let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(set, 200); }).observe(box);
   set();
 })();

@@ -23,7 +23,7 @@
   dm.addEventListener("close", () => { clearTimeout(t); document.documentElement.style.overflow = ""; });
   dm.querySelector(".dm-x").addEventListener("click", shut);
   dm.addEventListener("click", (e) => { if (e.target === dm) shut(); });
-  document.querySelectorAll('.sg-hero a[href="#talk"], .nav-demo[href="#talk"], .m-actions a[href="#talk"], .pf-more, [data-page-modal] .nav-demo, [data-page-modal] .m-demo, [data-page-modal] a[href$="demo.html"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(); }));
+  document.querySelectorAll('.cta-m-demo, .sg-hero a[href="#talk"], .nav-demo[href="#talk"], .m-actions a[href="#talk"], .pf-more, [data-page-modal] .nav-demo, [data-page-modal] .m-demo, [data-page-modal] a[href$="demo.html"], [data-page-modal] a[href="/demo"], [data-page-modal] a[href="#demo"], [data-page-modal] a[href="#talk"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(); }));
   // the closing CTA's email + button: open the modal carrying the email instead of stepping in place
   window.addEventListener("submit", (e) => {
     const f = e.target;

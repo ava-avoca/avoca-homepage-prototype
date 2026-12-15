@@ -219,7 +219,7 @@
     p.innerHTML = '<a href="/legal/privacy-policy">Privacy Policy</a><a href="/legal/privacy-policy#your-choices" data-privacy-choices>Your Privacy Choices</a>';
     const st = document.createElement("style");
     st.textContent = ".pc-line{display:flex;gap:16px;justify-content:center;margin:0;padding:20px 24px 24px;font:500 12px/1.2 'Instrument Sans',system-ui,sans-serif}"
-      + ".pc-line a{color:inherit;opacity:.6;text-decoration:none}.pc-line a:hover,.pc-line a:focus-visible{opacity:1;text-decoration:underline}"
+      + ".pc-line a{color:inherit;opacity:.8;text-decoration:none}.pc-line a:hover,.pc-line a:focus-visible{opacity:1;text-decoration:underline}"
       + ".pc-line.pc-pin{position:fixed;left:0;bottom:0;z-index:30;justify-content:flex-start;padding:12px 16px;pointer-events:none}.pc-line.pc-pin a{pointer-events:auto}";
     document.head.appendChild(st); document.body.appendChild(p);
     // full-screen pages (no page scroll): pin it to the bottom-left corner as small text so it stays reachable

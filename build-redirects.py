@@ -135,6 +135,7 @@ for p in PRODUCTS:
         if os.path.exists(f"industry-{ours}-{p}.html"): W.append({"source": f"/{p}/{live}", "destination": f"/industry-{ours}-{p}"})
     for s in UNBUILT_IND: r(f"/{p}/{s}", f"/{p}")  # simple-scheduler: only its marketing slugs reach here (others hand off to the app above)
 r("/analytics/:slug", "/analytics")
+r("/customers/wilson-companies", "/customers"); r("/customers/the-wilson-companies", "/customers")  # (Dec 14, Ava) empty case study: title only, no story coming
 r("/integrations/servicetitan", "/integrations")  # no integration detail pages yet  # no analytics x industry pages
 # renamed / merged pages
 r("/try", "/try-avoca")

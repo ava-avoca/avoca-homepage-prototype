@@ -132,3 +132,28 @@ dialog.dm.dm-simple .cta-step2 .cta-f { background: #fff; box-shadow: inset 0 0 
 dialog.dm.dm-simple .cta-step2 .cta-f:focus-within, dialog.dm.dm-simple .cta-step2 .cta-f.dd.open { box-shadow: none; }
 dialog.dm.dm-simple .cta-step2 .fl-wrap:focus-within .fl-lab, dialog.dm.dm-simple .cta-step2 .fl-wrap input:not(:placeholder-shown) ~ .fl-lab, dialog.dm.dm-simple .cta-step2 .dd.open .dd-lab, dialog.dm.dm-simple .cta-step2 .dd.has:focus-within .dd-lab { background: linear-gradient(var(--cream) 50%, #fff 50%) !important; }
 dialog.dm.dm-simple .cta-step2 .cta-fields .cta-f { margin-top: 0 !important; }
+/* (Dec 14) phones: the demo form is a bottom sheet that slides up from the bottom edge, like an app, and slides back down to close */
+@media (max-width: 760px) {
+  dialog.dm, dialog.dm.dm-simple { inset: auto 0 0 0; margin: 0; width: 100vw; max-width: 100vw; height: auto; max-height: 92svh; overflow: auto;
+    opacity: 1; translate: 0 100%; transition: translate .5s cubic-bezier(.32, .72, 0, 1), display .5s allow-discrete, overlay .5s allow-discrete; overscroll-behavior: contain; }
+  dialog.dm[open] { translate: 0 0; }
+  @starting-style { dialog.dm[open] { translate: 0 100%; } }
+  dialog.dm:not(.dm-simple) { height: 92svh; }
+  dialog.dm.dm-simple .dm-side { max-height: none; }
+  dialog.dm.dm-simple .dm-card { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+  dialog.dm::backdrop { opacity: 0; transition: opacity .4s ease, display .5s allow-discrete, overlay .5s allow-discrete; }
+  dialog.dm[open]::backdrop { opacity: 1; }
+  @starting-style { dialog.dm[open]::backdrop { opacity: 0; } }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) { dialog.dm, dialog.dm.dm-simple { transition: none; } }
+/* (Dec 14) phones: bigger heading, the close X has no box, and the email label lines up with the other fields */
+@media (max-width: 760px) {
+  dialog.dm .dm-head h2, dialog.dm.dm-simple .dm-head h2 { font-size: 30px; line-height: 1.15; }
+  dialog.dm .dm-x, dialog.dm.dm-simple .dm-x { background: transparent; border: 0; }
+  dialog.dm.dm-simple .cta-email { padding-left: 14px !important; padding-right: 16px !important; }
+  dialog.dm.dm-simple .cta-email.fl-wrap .fl-lab { left: 16px !important; }
+}
+
+/* (Dec 15) Esteban: the consent checkbox is now one line of text that links to the Terms and Conditions */
+dialog.dm .dm-terms { margin: 0; font: 500 12px/1.5 var(--sans); color: rgb(0 0 0 / .65); }
+dialog.dm .dm-terms a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

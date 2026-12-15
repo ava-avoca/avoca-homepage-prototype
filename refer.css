@@ -75,3 +75,6 @@ body.rf-body .nav.float::before, body.rf-body .nav.float.on-dark:not(.open)::bef
   .rf-card { margin-right: 8px; padding: 32px 24px; }
   .rf-lead { margin-bottom: 32px; }
 }
+/* (Dec 14) Esteban: navy form buttons where only the arrow animates in; the square takes the button's own navy, so no block shows */
+.rf-card .btn[data-variant="block"] { --btn-sq-bg: var(--navy); }
+.rf-card .btn[data-variant="block"] .btn-blk::before { display: none; }

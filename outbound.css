@@ -1319,3 +1319,12 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 .ob-page > .ob-logos .ob-marq { mask-image: none; margin-inline: -25%; transform-origin: 50% 50%;
   transform: translateY(calc(var(--stk) * 22px)) scale(calc(.82 - .14 * var(--stk))); } /* landed .82, riding .68 */
 .ob-page > .ob-logos.is-ready .ob-marq { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+
+/* (Dec 14) Esteban: tighter vertical rhythm for "Why it works" and the section under it */
+.ob-page > .ob-logos { margin-bottom: 56px; }
+@media (max-width: 1023px) { .ob-page > .ob-logos { margin-bottom: 40px; } }
+.ob-why { padding-top: clamp(16px, 1.5vw, 28px); padding-bottom: clamp(72px, 7vw, 112px); }
+.ob-plays, .ob-plays:has(+ .pr-gb) { padding-bottom: clamp(72px, 7vw, 112px); }
+/* (Dec 14, Ava PR #5) phones: the product hero animation gets a square frame instead of 16:9 (390 x 219 left the card at ~0.22 scale);
+   outbound.js sizes the card to the screen width. Inbound's voice cards (.pv-frame) and Direct Mail's film keep theirs. */
+@media (max-width: 767px) { .ob-film-frame:has(> .ob-film-anim) { aspect-ratio: 1 / 1; } }

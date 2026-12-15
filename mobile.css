@@ -351,3 +351,220 @@
 }
 /* mobile hero: wider email field */
 @media (max-width: 760px) { .email-cta, #heroEmailForm { width: min(400px, 100%) !important; } }
+/* (Dec 14) Book a Demo and Talk to our AI stack full width; Log in moved up into the list as a plain row like Customers */
+@media (max-width: 1180px) { .m-actions { grid-template-columns: 1fr; } }
+/* (Dec 14) less air between the top bar and the first menu row */
+@media (max-width: 1180px) { .m-menu:not([hidden]) { padding-top: 6px; } }
+/* (Dec 14) Customers / Log in rows match the section rows (.m-links a was out-ranking .m-item: 26px vs 22px) */
+@media (max-width: 1180px) { .m-links a.m-item { font-size: 22px; padding: 14px 0; } }
+/* (Dec 14) taller Book a Demo / Talk to our AI in the phone menu */
+@media (max-width: 1180px) { .m-actions a { height: 60px; font-size: 17px; } }
+/* (Dec 14) phones, customer stories: no industry/location tags, the ROI sits on the video (bottom-left, on a black scrim),
+   and page dots under the cards */
+.st-dots { display: none; }
+@media (max-width: 760px) {
+  .stories .st-tags, .stories .st-info .st-stat { display: none !important; }
+  .st-slide-roi { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; gap: 4px; padding: 64px 18px 18px;
+    background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.35) 55%, rgba(0,0,0,0)); color: #fff; pointer-events: none; }
+  .st-slide-roi b { font-family: "Special Gothic Expanded One", sans-serif; font-weight: 400; font-size: 52px; line-height: 1; letter-spacing: -.02em; }
+  .st-slide-roi span { font-size: 17px; font-weight: 500; line-height: 1.35; }
+
+  .st-dots button { all: unset; cursor: pointer; width: 8px; height: 8px; background: color-mix(in srgb, var(--navy) 22%, transparent); transition: background-color .25s, width .35s cubic-bezier(.16,1,.3,1); }
+  .st-dots button[aria-selected="true"] { width: 22px; background: var(--navy); }
+}
+/* (Dec 14) phones: every section header is left-aligned, wraps, and uses the same rhythm (h2, 16px, description) */
+@media (max-width: 760px) {
+  body :is(.ft-intro, .ic-head, .rg-copy, .ct-head, .cta-in, .st-head, .hfaq-head) { text-align: left !important; align-items: flex-start; justify-items: start; }
+  body :is(.ft-intro, .ic-head, .rg-copy, .ct-head, .cta-in) h2 { white-space: normal !important; text-align: left !important; margin: 0 0 16px !important; max-width: none; }
+  body :is(.ft-intro, .ic-head, .rg-copy, .ct-head, .cta-in) h2 + :is(p, div) { text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; max-width: none; }
+  body :is(.ft-intro, .ic-head, .rg-copy, .ct-head) h2 br { display: none; }
+  body[data-era="new"] #features .ft-top { padding-top: 80px; }
+  #features .ft-item .ft-title { font-size: 26px; line-height: 1.2; }
+}
+@media (max-width: 760px) {
+  body .ft-intro.ft-top, body .ic-head { padding-left: 16px !important; padding-right: 16px !important; }
+  body .rg-head { width: calc(100% - 32px) !important; max-width: none !important; margin-left: 16px !important; margin-right: 16px !important; }
+  body .rg-copy { width: 100% !important; left: 0 !important; }
+}
+@media (max-width: 760px) {
+  body .rg-copy p { padding-left: 0 !important; padding-right: 0 !important; }
+  body .ft-intro p br { display: none; }
+}
+@media (max-width: 760px) { .stories .st-info { margin-top: 24px !important; } }
+/* (Dec 14) phones: the dataset block runs on the 16px gutter like the other sections, and each stat row (the blue fill) runs edge to edge */
+@media (max-width: 760px) {
+  body .rs-in { width: auto !important; margin-left: 0 !important; margin-right: 0 !important; padding: 0 16px !important; }
+  body .rs-row { margin-left: calc(50% - 50svw) !important; margin-right: calc(50% - 50svw) !important; --rs-x: 16px; padding-left: 16px !important; padding-right: 16px !important; }
+  /* customer-story ROI on the video: the number stays Special Gothic Expanded, the label is Instrument Sans Medium */
+  .st-slide-roi span { font-family: "Instrument Sans", sans-serif; font-weight: 500; }
+}
+
+/* mobile header rhythm: 80px from section top to the heading, 16px heading to copy, 40px copy to content */
+@media (max-width: 760px) {
+  body[data-era="new"] #features .ft-intro.ft-top { padding-bottom: 16px !important; }
+  body .st-wrap { padding-top: 80px !important; } body .st-head { margin-bottom: 40px !important; }
+  body .v3-bento { padding-top: 80px !important; } body .ic-head { margin-bottom: 40px !important; }
+  body .rg-sticky { padding-top: 80px !important; }
+  body .rg-stage { flex: 0 0 auto !important; align-items: start !important; place-items: start !important; padding: 40px 0 0 !important; }
+  body .ct-head { margin-bottom: 40px !important; }
+  body .rs-in > .rs-rule:first-child { margin-bottom: 80px !important; }
+  body .hfaq.hfaq-in { padding-top: 80px !important; } body .hfaq-head { margin-bottom: 12px !important; }
+  body .cta { padding-top: 80px !important; padding-bottom: 80px !important; }
+  #features .ft-go { color: var(--blue) !important; }
+  /* rings on phones: no pin (rings.js plays it once on scroll-in), rings centred, the three options under the circle */
+  body .rg-scroll { height: auto !important; }
+  body .rg-sticky { position: relative !important; height: auto !important; padding-bottom: 80px !important; }
+  body .rg-stage { display: block !important; padding: 0 !important; }
+  body #ringsMount { width: 166vw !important; margin: 24px 0 0 -33vw !important; }
+  body #ringsMount :is(.rg-logo, .rg-viz) { left: 50%; }
+  body .rg-stage > .rg-list { display: grid; position: static; translate: none !important; width: auto; margin: 48px 16px 0; gap: 20px; }
+  /* dataset rows on phones: just the number and its label (A/B + sparkline visuals and their captions hidden) */
+  body .rs-row :is(.rs-ab, .rs-spark) { display: none !important; }
+  /* footer on phones: one column, brand line under the logo, then each link group */
+  body .site-ft .ft-top { grid-template-columns: 1fr !important; gap: 36px !important; }
+  body .site-ft .ft-brand { flex-wrap: wrap !important; }
+  body .site-ft .ft-brand p { flex-basis: 100% !important; max-width: none !important; margin: 12px 0 0 !important; }
+  /* results on phones: no reveal; heading, rules, rows and figures are simply there (results.js skips straight to the end state) */
+  body .rs *, body .rs *::before, body .rs *::after { transition: none !important; }
+  /* closing CTA on phones: the form fills the 16px gutter (it was shrink-wrapped to ~250px), bigger heading */
+  body .cta-in h2 { font-size: 32px !important; }
+  body .cta-in .cta-steps, body .cta-in .cta-form, body .cta-in .cta-form > :is(label, button) { width: 100% !important; max-width: none !important; box-sizing: border-box; }
+  body .cta-in .cta-sub { width: 100%; margin-bottom: 32px !important; }
+  /* closing CTA: tighter field padding; heading centred (the one centred header on mobile); the section grows for step 2 */
+  body .cta-in .cta-email { padding: 0 16px !important; }
+  body .cta-in .cta-email.fl-wrap .fl-lab { left: 16px !important; }
+  body .cta-in, body .cta-in h2 { text-align: center !important; }
+  body .cta-in h2 { margin: 0 auto 16px !important; }
+}
+
+/* phones: Book a Demo bar that rises on scroll-down (mobile.js), over a fade in the colour of the section beneath */
+.m-sticky { display: none; }
+@media (max-width: 760px) {
+  .m-sticky { display: block; position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; --fade: #f0ebe0;
+    padding: 56px 16px calc(16px + env(safe-area-inset-bottom)); pointer-events: none;
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--fade) 0%, transparent), var(--fade) 72%);
+    transform: translateY(100%); opacity: 0; transition: transform .4s cubic-bezier(.16, 1, .3, 1), opacity .3s ease; }
+  .m-sticky.on { transform: none; opacity: 1; }
+  /* (Dec 15) Esteban: iOS Safari tints its bottom toolbar from whatever fixed element touches the bottom edge, and it was picking
+     up the blue button even while the bar was hidden. Hidden = not rendered (visibility waits for the slide-out to finish), and a
+     solid parchment strip under the button is what touches the edge when the bar is up, so the toolbar matches the page. */
+  .m-sticky:not(.on) { visibility: hidden; transition: transform .4s cubic-bezier(.16, 1, .3, 1), opacity .3s ease, visibility 0s .4s; }
+  .m-sticky::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(16px + env(safe-area-inset-bottom)); background-color: var(--fade); z-index: -1; }
+  .m-sticky-cta { display: flex; align-items: center; justify-content: center; height: 56px; background: var(--blue, #0072ce); color: #fff;
+    font: 500 17px/1 "Instrument Sans", sans-serif; text-decoration: none; -webkit-tap-highlight-color: transparent; pointer-events: auto; }
+  .m-sticky:not(.on) .m-sticky-cta { pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { .m-sticky { transition: opacity .2s ease; } }
+}
+@media (max-width: 760px) {
+  /* (Dec 14) mobile H2s one step larger, one size everywhere */
+  body :is(.ft-intro, .st-head, .ic-head, .rg-copy, .ct-head, .rs-in, .hfaq-head, .cta-in) h2 { font-size: 34px !important; line-height: 1.12 !important; }
+  /* "Then Win Them Again" on its own line */
+  body .ft-intro h2 .ft-h2-b { display: block; }
+  /* Win the Customer: each step's tags sit under its moment (product.js moves them there on phones) */
+  body #features .ft-item > .ft-tags { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; max-width: none; margin: 16px 0 8px; }
+}
+
+/* (Dec 14) a mobile-only 4th tag so the 2-column tag grid is even (desktop keeps its 3-up row) */
+@media (min-width: 761px) { .ft-tags .ft-tag-m { display: none; } }
+
+/* (Dec 14) mobile menu sections: slide-over panels (mobile.js). The root list eases left and fades; the section panel slides in from
+   the right on transform + opacity only, so it stays smooth on any phone. The old drill-down (.m-sub) is no longer used. */
+@media (max-width: 760px) {
+  .m-sub { display: none !important; }
+  .m-menu > .m-stage, .m-menu > .m-actions { transition: transform .38s cubic-bezier(.32, .72, 0, 1), opacity .25s ease; }
+  .m-menu.pushed > .m-stage, .m-menu.pushed > .m-actions { transform: translateX(-28%); opacity: 0; }
+  .m-pane { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; background: var(--cream); padding: 6px 16px 0;
+    transform: translateX(100%); visibility: hidden; transition: transform .38s cubic-bezier(.32, .72, 0, 1), visibility 0s .38s; }
+  .m-pane.on { transform: none; visibility: visible; transition: transform .38s cubic-bezier(.32, .72, 0, 1), visibility 0s; }
+  .m-pback { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 10px; width: 100%; padding: 14px 0;
+    font-size: 22px; font-weight: 500; letter-spacing: -.01em; color: var(--navy); border-bottom: 1px solid color-mix(in srgb, var(--navy) 12%, transparent);
+    -webkit-tap-highlight-color: transparent; }
+  .m-pback svg { width: 20px; height: 20px; flex: none; }
+  .m-pback:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .m-pbody { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .m-pbody .m-group { opacity: 1; animation: none; padding: 6px 0 12px; }
+  .m-pbody .m-group:first-child { border-top: 0; }
+  .m-pbody .m-eb { margin: 14px 0 6px; }
+  .m-pbody a { display: flex; align-items: center; gap: 12px; padding: 11px 0; font-size: 18px; font-weight: 500; color: var(--navy); -webkit-tap-highlight-color: transparent; }
+  .m-item[data-panel] { -webkit-tap-highlight-color: transparent; }
+  @media (prefers-reduced-motion: reduce) { .m-pane, .m-pane.on, .m-menu > .m-stage, .m-menu > .m-actions { transition: none; } }
+}
+
+/* (Dec 14) the section's links still load in: a short staggered rise once the panel is sliding in (replays each time it opens) */
+@media (max-width: 760px) {
+  .m-pane .m-pbody .m-eb, .m-pane .m-pbody a { opacity: 0; }
+  .m-pane.on .m-pbody .m-eb, .m-pane.on .m-pbody a { animation: mSub .42s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.14s + var(--i, 0) * 28ms); }
+  @media (prefers-reduced-motion: reduce) { .m-pane .m-pbody .m-eb, .m-pane .m-pbody a { opacity: 1; animation: none !important; } }
+}
+
+/* (Dec 14, launch spacing pass) one mobile rhythm across page types: 16px gutters, 80 / 16 / 40 section header rhythm, 30-34px h2s */
+@media (max-width: 760px) {
+  /* inbound / outbound / speed-to-lead hero: desktop centring calc left a 172px column with 109px gutters */
+  body .ob-bp .ob-hero { padding-left: 16px; padding-right: 16px; }
+  /* Early Adopters (customers, demo, partner pages): copy ran into the right edge */
+  body #chEarly .ch-early-copy { left: 16px; right: 16px; max-width: none; }
+  /* enterprise "Scale multiplies complexity": 80px side insets */
+  body .sg-pj.bp .sg-pj-pin { --pj-in: 16px; }
+  /* demo "Meet the AI front office": 40px gutters + centred head -> 16px, left like every other mobile section */
+  body .dm-calls > .cr-wrap { width: auto; padding-inline: 16px; }
+  body .dm-head-c { text-align: left; justify-items: start; }
+  body .dm-head-c h2, body .dm-head-c p { margin-left: 0; margin-right: 0; }
+  body .sg-pj.bp .sg-pj-pin { padding-top: 40px; }  /* the logo band above overlaps 96px; this lands the h2 ~80px under it */
+  /* industry "See it in action": match the home header rhythm */
+  body .iuc-wrap { padding-top: 80px; }
+  body .iuc-head { text-align: left; margin-bottom: 40px; }
+  body .iuc-head h2 { font-size: 34px; line-height: 1.12; margin-bottom: 16px; }
+  body .iuc-head p { margin-left: 0; }
+  /* ob pages: headings that sat 16px / 0px under their section top */
+  body .ob-why.vs-sec, body .ob-plays .obp-left { padding-top: 80px; }
+  body .pr-page .sg-faq .pr-faq-h { font-size: 1.875rem; }
+  /* one gutter: 16px on the cr / segment pages too (was 20) */
+  .cr-page { --pad: 16px; }
+  /* careers: open roles + benefits on the page's 72px section rhythm */
+  body .cr-roles { padding: 72px 0 96px; }
+  body .cr-benefits { padding: 72px 0; }
+  /* partners: 24px h2s and odd gaps -> page standard */
+  body .cr-backers-head h2, body .pt-why .sg-side h2 { font-size: 1.875rem !important; }
+  body .cr-backers-head h2 { margin-bottom: 16px; }
+  body .pt-head { row-gap: 16px; }
+  /* enterprise: h2 sizes and h2 -> copy gaps */
+  body .cc-copy h2 { font-size: 1.875rem; padding-bottom: 0; }
+  body .cc-sub { margin-top: 16px; }
+  body .sg-view-copy p { margin-top: 16px; }
+  /* customers: "More customer stories" on the 72px rhythm */
+  body .ch-more { padding-top: 72px; }
+  /* home: even section bottoms */
+  body[data-era="new"] .stories .st-wrap { padding-bottom: 80px; }
+  body #control .tl-row:last-child { margin-bottom: 0; }
+}
+/* (Dec 14, Ava PR #6) phones: every copy + product demo pair reads description first, then the demo (Esteban, Dec 14) */
+@media (max-width: 760px) {
+  /* product pages, "Why it works" cards: title and text, then the animation */
+  .ob-why .sg-pb .sg-pb-body { order: -1; }
+  .ob-why .sg-pb .sg-pb-art { border-bottom: 0; border-top: 1px solid var(--rule); }
+  /* home + industry, Constant Control & Security cards: title and text, then the art */
+  .ct-card .ct-art { order: 1; padding-bottom: 0; }
+  .ct-card > p { margin-top: 10px; }
+}
+@media (max-width: 767px) {
+  /* enterprise ring: headline, sub and the three points, then the ring */
+  .sg-circ .cc-pts { order: 3; }
+  .sg-circ .cc-stage { order: 4; padding-top: 32px; }
+}
+
+/* (Dec 15) Esteban: story cards on phones: a small white logo top-right, and a smaller ROI figure */
+@media (max-width: 760px) {
+  .st-slide-mark { position: absolute; z-index: 3; top: 16px; right: 16px; height: 22px; width: auto; max-width: 96px; object-fit: contain; object-position: right top;
+    filter: brightness(0) invert(1); pointer-events: none; }
+  .st-slide-roi b { font-size: 40px; }
+  .st-slide-roi span { font-size: 15px; }
+}
+
+/* (Dec 15) closing CTA on phones: two stacked buttons (menu style), Book a Demo at the bottom opens the demo modal */
+.cta-m { display: none; }
+@media (max-width: 760px) {
+  body .cta-in .cta-steps { display: none !important; }
+  .cta-m { display: grid; gap: 10px; width: 100%; margin-top: 8px; }
+  .cta-m a { height: 60px; display: grid; place-items: center; font-size: 17px; font-weight: 500; border: 1.5px solid var(--navy); color: var(--navy); background: var(--cream); text-decoration: none; }
+  .cta-m .cta-m-demo { background: var(--navy); color: var(--cream); }
+}

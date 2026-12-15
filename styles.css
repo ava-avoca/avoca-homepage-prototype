@@ -1,5 +1,4 @@
-@import url("tokens.css?v=11");
-@import url("visual.css?v=1794972000");
+/* tokens.css + visual.css are linked in each page head (Dec 14: no @import chain, it blocked first paint ~1s on mobile) */
 :root { color-scheme: light; } /* all tokens live in tokens.css */
 
 * { box-sizing: border-box; }
@@ -2221,7 +2220,7 @@ body[data-era="new"] .nav.open .nav-backdrop, body[data-era="new"] .nav-scrim.op
 .era-tag-txt { display: inline-block; transition: opacity .25s ease, transform .25s ease; }
 .era-reel-win { display: inline-block; overflow: hidden; vertical-align: top; height: 1lh; } /* 1lh from the start so the stacked rows never inflate the line */
 .era-reel { display: block; will-change: transform; }
-.era-reel > span { display: block; white-space: nowrap; height: 1lh; }
+.era-reel > span { display: block; white-space: nowrap; height: 1lh; width: max-content; }
 /* load sequence: dot + Book a Demo wait for the industry reel, then fade in as the row glides to centre (era.js) */
 body[data-era="new"] .era-side p::after { transition: opacity .9s ease; }
 .era-side[data-seq="pre"] p::after { opacity: 0; }
@@ -2583,13 +2582,13 @@ body[data-era="new"] .era-side .era-cta.btn .btn-blk :is(.btn-blk-ar, .lt-ico) {
 .hfaq-head { position: sticky; top: 120px; }
 .hfaq-list { border-top: 1px solid rgba(248, 246, 242, .35); }
 .hfaq-i { border-bottom: 1px solid rgba(248, 246, 242, .18); }
-.hfaq-i summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; list-style: none; cursor: pointer; font: 600 20px/1.3 var(--font-sans); color: var(--cream); transition: color .25s ease; }
+.hfaq-i summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; list-style: none; cursor: pointer; font: 600 20px/1.3 var(--font-sans); color: var(--cream); -webkit-tap-highlight-color: transparent; }
 .hfaq-i summary::-webkit-details-marker { display: none; }
-.hfaq-i summary:hover { color: #8fb4ff; }
+@media (hover: hover) { .hfaq-i summary:hover { color: #8fb4ff; } } /* no sticky blue after a tap on phones */
 .hfaq-i summary:focus-visible { outline: 2px solid #8fb4ff; outline-offset: 2px; }
 .hfaq-ind { position: relative; width: 12px; height: 12px; flex: none; }
 .hfaq-ind::before, .hfaq-ind::after { content: ""; position: absolute; left: 0; top: 50%; width: 12px; height: 1.5px; margin-top: -.75px; background: currentColor; }
-.hfaq-ind::after { transform: rotate(90deg); transition: transform .3s; }
+.hfaq-ind::after { transform: rotate(90deg); }
 .hfaq-i[open] .hfaq-ind::after { transform: rotate(180deg); }
 .hfaq-i p { margin: 0; padding: 0 0 28px; max-width: 52ch; font: 500 18px/1.55 var(--font-sans); color: rgba(248, 246, 242, .72); }
 .rs:has(.hfaq) { padding-bottom: 160px; }
@@ -2719,3 +2718,48 @@ body section.cta .cta-f.dd.open .dd-val { margin-top: 16px; }
 /* (Dec 14) customer-story sidebar form is underline-style on the page ground: its open dropdown keeps the plain float-up label, no notch backing */
 body .cs-form .cta-f.dd.open { outline-color: transparent; }
 body .cs-form .cta-f.dd.open .dd-lab { transform: none !important; padding: 0; margin-left: 0; background: none; }
+
+/* (Dec 14) Esteban: tighter "Win The Customer" intro: less air above the title and between the subtitle and the steps */
+body[data-era="new"] #features .ft-top { padding-top: 72px; }
+@media (min-width: 761px) { body[data-era="new"] #features .ft-top { margin-bottom: -120px; } }
+@media (max-width: 760px) { body[data-era="new"] #features .ft-top { padding-top: 56px; } }
+body .feat.ft-timed .ft-sticky, body[data-era="new"] .feat.ft-timed .ft-sticky { padding-top: 152px; }
+/* (Dec 14) phones: blurred nav bar over the hero, a deeper bottom scrim, no hero Book a Demo (the nav carries it), and a bigger
+   brand-blue nav CTA */
+@media (max-width: 760px) {
+  body[data-era="new"] #siteNav:not(.open) { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); background-color: rgba(0, 0, 0, .12); }
+  body[data-era="new"] .era-shade { background:
+    linear-gradient(to bottom, rgba(0,0,0,.6) 0%, rgba(0,0,0,.47) 20%, rgba(0,0,0,.3) 45%, rgba(0,0,0,.13) 70%, rgba(0,0,0,.04) 88%, rgba(0,0,0,0) 100%) top / 100% clamp(200px, 21vw, 380px) no-repeat,
+    linear-gradient(to top, rgba(0,0,0,.88) 0%, rgba(0,0,0,.66) 22%, rgba(0,0,0,.32) 45%, rgba(0,0,0,0) 68%); }
+  body[data-era="new"] .era-side .era-cta, body[data-era="new"] .era-side .era-dot { display: none; }
+  body #siteNav .nav-demo, body[data-era="new"] .hero .nav:not(.float):not(.open) .nav-demo, body[data-era="new"] .nav.float:not(.open) .nav-demo {
+    height: 42px; padding: 0 18px; font-size: 15px; background: var(--blue) !important; color: #fff !important; border-color: var(--blue); --btn-bg: var(--blue); --btn-fg: #fff; }
+  body #siteNav .nav-demo * { color: #fff !important; }
+  body[data-era="new"] .hero #siteNav { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; } /* blur edge to edge (hero-inner pads 16px) */
+}
+/* (Dec 14) phones: with the menu open, the top bar is a solid navy fill (no video showing through), cream mark and close icon */
+@media (max-width: 760px) {
+  body.m-open #siteNav, body.m-open #siteNav:not(.open) { background-color: var(--navy); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body.m-open #siteNav .brand-set img { filter: brightness(0) invert(95%) sepia(6%) saturate(250%) hue-rotate(350deg); }
+  body.m-open #siteNav .nav-burger i { background: var(--cream); }
+}
+
+/* (Dec 15) demo forms: a required field left empty gets a hard orange outline (cta-form.js avocaCheck) */
+.cta-f.invalid, .dm-email.invalid { box-shadow: inset 0 0 0 2px var(--orange-deep) !important; }
+.cta-req-err:not([hidden]) { display: block; margin: 0; color: var(--orange-deep); font-weight: 600; }
+
+/* (Dec 15) Esteban: one line under every demo and subscribe form that links the Terms and Conditions */
+.dm-terms { margin: 0; font: 500 13px/1.45 var(--sans); color: inherit; opacity: .72; text-align: center; }
+.dm-terms a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.dm-terms[hidden] { display: none; }
+
+/* (Dec 15) Esteban: the rings section is static now (end state, no build animation), so it no longer pins */
+body .rg-scroll { height: auto !important; }
+body .rg-sticky { position: relative !important; height: auto !important; min-height: 0; padding-bottom: 96px; }
+body .rg-copy h2 { max-width: 22ch; margin-left: auto; margin-right: auto; }
+
+/* (Dec 15) Esteban: the results figures read wrong thinned by the erode filter: plain Instrument Sans Medium now, and they no longer
+   fade or roll in. The top row's blue fill is the one thing that still animates. */
+body .rs-row b .rs-n, body .rs-row b .rs-n * { filter: none !important; }
+html.js .rs-row:not(.go) > span, html.js .rs-row:not(.go) b { opacity: 1; transform: none; }
+.rs-row.hot { transition: background-color .7s ease .2s; }

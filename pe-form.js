@@ -10,7 +10,7 @@
     e.preventDefault();
     const v = email.value.trim(), dom = v.slice(v.indexOf("@") + 1).toLowerCase();
     // live-site rule: valid address, work domains only (free providers like gmail never reach the API)
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || (window.FREE_EMAIL_DOMAINS && window.FREE_EMAIL_DOMAINS.has(dom))) { fail("Add in your work email."); email.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || (window.FREE_EMAIL_DOMAINS && window.FREE_EMAIL_DOMAINS.has(dom))) { fail("Add in your business email."); email.focus(); return; }
     btn.disabled = true; label.textContent = "Sending…";
     const body = {
       email: email.value.trim(),
@@ -21,7 +21,7 @@
     };
     try {
       const r = await fetch("/api/pe-lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-      if (r.status === 400) { const j = await r.json().catch(() => ({})); if (j.error) { fail("Add in your work email."); btn.disabled = false; label.textContent = idle; email.focus(); return; } }
+      if (r.status === 400) { const j = await r.json().catch(() => ({})); if (j.error) { fail("Add in your business email."); btn.disabled = false; label.textContent = idle; email.focus(); return; } }
       if (!r.ok) throw 0;
       f.hidden = true; done.hidden = false;
     } catch {

@@ -46,7 +46,7 @@
             "traits": [
               "Female",
               "Southern",
-              "Calm"
+              "Bright"
             ]
           },
           {
@@ -63,7 +63,7 @@
             "line": "Thanks for calling Summit Heating and Air, this is Alex. How can I help?",
             "traits": [
               "Male",
-              "Midwestern",
+              "Southern",
               "Steady"
             ]
           },
@@ -81,12 +81,12 @@
             "line": "Hi Dana! This is Tucker at Summit Heating and Air. Are you calling about your fall tune-up?",
             "traits": [
               "Male",
-              "Neutral",
-              "Upbeat"
+              "Midwestern",
+              "Relaxed"
             ]
           }
         ],
-        "traits_note": "Voice tags (Dec 10): gender measured from each file's pitch (Erin ~229 Hz, Alex ~116 Hz, Tucker ~119 Hz); accents (Neutral / Midwestern / Southern) and tones are placeholders to confirm by ear."
+        "traits_note": "Dec 14 (Ava, from each ElevenLabs voice design + our product copy): Erin Southern/Bright, Alex Southern/Steady, Tucker Midwestern/Relaxed (Tucker still worth a listen). Earlier: Voice tags (Dec 10): gender measured from each file's pitch (Erin ~229 Hz, Alex ~116 Hz, Tucker ~119 Hz); accents (Neutral / Midwestern / Southern) and tones are placeholders to confirm by ear."
       },
       "why": {
         "title": "Why it works",
@@ -713,7 +713,7 @@
       },
       "film": {
         "label": "Direct mail header video",
-        "video": "assets/direct-mail/film.mp4",
+        "video": "assets/direct-mail/film-1080.mp4",
         "poster": "assets/direct-mail/film-poster.jpg",
         "quote": {
           "company": "Brody Pennell",
@@ -1050,7 +1050,7 @@
       "by": "Garrett Incze",
       "role": "President, GBI Pools",
       "quote": "It was just walking into the office on Monday morning and seeing all the jobs booked on the board with all the information needed.",
-      "headline": "$100K booked in one weekend"
+      "headline": "$100K booked in one week"
     },
     "milestone-lsa": {
       "case": "milestone-electric-scaling",

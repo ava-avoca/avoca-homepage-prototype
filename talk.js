@@ -325,7 +325,7 @@
       els.forEach((x) => x.closest(".vox-f").classList.toggle("bad", empty.includes(x)));
       let msg = empty.length ? "Please complete all fields." : "";
       if (!msg && !QUICK && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(S.info.email || "")) msg = "Add a valid email address.";
-      else if (!msg && !QUICK && FREE.test(S.info.email)) msg = "Please use your work email address.";
+      else if (!msg && !QUICK && FREE.test(S.info.email)) msg = "Please use your business email address.";
       else if (!msg && (S.info.phone || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "").length !== 10) msg = "Add a US or Canadian phone number.";
       err.textContent = msg; err.hidden = !msg;
       if (!msg) toStep(3);

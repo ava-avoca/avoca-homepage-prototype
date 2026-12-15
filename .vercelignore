@@ -23,6 +23,14 @@ data/partners
 # press kit logo downloads
 !assets/press/*.png
 
+# brand logos used by pages (PE portfolio + firms, partners, customer cards) - were 404ing live (Dec 14)
+!assets/pe-logos/*.png
+!assets/pe-firms/*.png
+!assets/partners/*.png
+!assets/customers/gbi-logo.png
+!assets/customers/shipley-white.png
+!assets/customers/viking-logo.png
+
 # photos used by pages and animations (portraits, demo people, hero stills)
 !assets/**/*.jpg
 
@@ -44,3 +52,13 @@ sanity
 build-redirects.py
 check-redirects.py
 redirects-live.tsv
+design-sweep
+
+# deployed but unused heavy files (Dec 14 audit)
+assets/home-hero.mp4
+assets/careers/team-film-avoca-1210.mp4
+assets/cardboard.jpg
+assets/careers/nyc-sunset.jpg
+assets/outbound/hero-ambient.jpg
+data/blog-raw.json
+assets/direct-mail/film.mp4

@@ -29,8 +29,11 @@
       'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
       })(window,document,'script','dataLayer','GTM-PVTB7CCB');
   </script>
-  <script id="osano-cmp" src="https://cmp.osano.com/Lv65TThgA6/518078e9-f2ac-4ad0-9f34-4d7cde38cac5/osano.js?v=1797277424" defer></script>
-  <script src="/consent.js?v=3" defer></script>
+  <!-- (Dec 14) Lottie icons load as plain tags ahead of Osano: injected later (btn.js), Osano held them back and every arrow stayed static -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js" defer></script>
+  <script src="/lottie-icons.js?v=7" defer></script>
+  <script id="osano-cmp" src="https://cmp.osano.com/Lv65TThgA6/518078e9-f2ac-4ad0-9f34-4d7cde38cac5/osano.js?v=1797355986" defer></script>
+  <script src="/consent.js?v=4" defer></script>
   <style id="osano-widget-off">.osano-cm-widget{display:none!important}</style>
   <base href="/">
   <meta name="avoca-page" content="careers">
@@ -62,18 +65,26 @@
   <meta name="twitter:image" content="https://avoca-homepage-prototype.vercel.app/assets/og.jpg?v=2" />
   <link rel="icon" href="assets/logo-icon.svg" />
   <script src="tokens-live.js?v=1"></script>
-    <link rel="stylesheet" href="buttons.css?v=10" />
-  <link rel="stylesheet" href="styles.css?v=1797025869" />
+    <link rel="stylesheet" href="buttons.css?v=12" />
+  <link rel="stylesheet" href="tokens.css?v=11" />
+  <link rel="stylesheet" href="visual.css?v=1797300468" />
+  <link rel="stylesheet" href="styles.css?v=1797300470" />
   <link rel="stylesheet" href="stack.css?v=1" />
-  <link rel="stylesheet" href="product/product.css?v=79" />
+  <link rel="stylesheet" href="product/product.css?v=89" />
   <link rel="stylesheet" href="nav.css?v=1796947401" />
-  <link rel="stylesheet" href="mobile.css?v=42" />
-  <link rel="stylesheet" href="ind-bento.css?v=30" />
+  <link rel="stylesheet" href="mobile.css?v=77" />
+  <script src="tap-hover.js?v=1" defer></script>
+  <link rel="stylesheet" href="sheet.css?v=2" />
+  <script src="sheet.js?v=4" defer></script>
+  <link rel="stylesheet" href="swipe.css?v=3" />
+  <script src="swipe.js?v=2" defer></script>
+  <link rel="stylesheet" href="ind-bento.css?v=32" />
   <link rel="stylesheet" href="ind-grid.css?v=3" />
   <link rel="stylesheet" href="layout.css" />
   <link rel="stylesheet" href="mast-b.css?v=7" />
-  <link rel="stylesheet" href="customers.css?v=460" />
-  <link rel="stylesheet" href="careers.css?v=460" />
+  <link rel="stylesheet" href="demo-modal.css?v=467" />
+  <link rel="stylesheet" href="customers.css?v=467" />
+  <link rel="stylesheet" href="careers.css?v=467" />
   <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("cr-intro");setTimeout(function(){document.documentElement.classList.remove("cr-intro")},2500)}</script>
 </head>
 <body class="cms cr-body">
@@ -96,7 +107,7 @@
             </span>
           </a>
           <button type="button" class="nav-link nav-item nav-trigger" data-menu="serve" aria-expanded="false" aria-controls="np-serve">Who We Serve <span class="nav-ind" aria-hidden="true"><i></i><i></i></span></button>
-          <button type="button" class="nav-link nav-item nav-trigger" data-menu="solutions" aria-expanded="false" aria-controls="np-solutions">Solutions <span class="nav-ind" aria-hidden="true"><i></i><i></i></span></button>
+          <button type="button" class="nav-link nav-item nav-trigger" data-menu="solutions" aria-expanded="false" aria-controls="np-solutions">Products <span class="nav-ind" aria-hidden="true"><i></i><i></i></span></button>
           <button type="button" class="nav-link nav-item nav-trigger" data-menu="explore" aria-expanded="false" aria-controls="np-explore">Explore <span class="nav-ind" aria-hidden="true"><i></i><i></i></span></button>
           <a href="/customers" class="nav-link nav-item nav-customers" href="/customers">Customers</a>
           <div class="nav-actions">
@@ -116,9 +127,8 @@
             <div class="np-col np-c1">
               <p class="np-eyebrow">Agents for all trades <i class="np-se"></i></p>
               <div class="np-grid np-big">
-                <a href="/industries/hvac" class="np-link">HVAC</a>
+                <a href="/industries/hvac" class="np-link">HVAC &amp; Plumbing</a>
                 <a href="/industries/junk-removal" class="np-link">Junk Removal</a>
-                <a href="/industries/plumbing" class="np-link">Plumbing</a>
                 <a href="/industries/movers" class="np-link">Movers</a>
                 <a href="/industries/home-services" class="np-link">Home Services</a>
                 <a href="/industries/garage-door" class="np-link">Garage Door</a>
@@ -245,13 +255,14 @@
     <div class="m-stage">
       <nav class="m-links">
         <button type="button" class="m-item" data-panel="serve"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Who We Serve</span><i class="m-chev" aria-hidden="true">›</i></button>
-        <button type="button" class="m-item" data-panel="solutions"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Solutions</span><i class="m-chev" aria-hidden="true">›</i></button>
+        <button type="button" class="m-item" data-panel="solutions"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Products</span><i class="m-chev" aria-hidden="true">›</i></button>
         <button type="button" class="m-item" data-panel="explore"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Explore</span><i class="m-chev" aria-hidden="true">›</i></button>
         <a href="/customers" class="m-item m-plain"><span class="m-label">Customers</span></a>
+        <a href="https://app.avoca.ai" class="m-item m-plain"><span class="m-label">Log in</span></a>
       </nav>
       <div class="m-sub" aria-live="polite"></div>
     </div>
-    <div class="m-actions"><a href="https://app.avoca.ai" class="m-signin">Log in</a><a href="/try-avoca" class="m-login">Talk to our AI</a><a href="/demo" class="m-demo">Book a Demo</a></div>
+    <div class="m-actions"><a href="/demo" class="m-demo">Book a Demo</a><a href="/try-avoca" class="m-login">Talk to our AI</a></div>
   </div>
 
   <main class="cr-page">
@@ -287,10 +298,10 @@
     </section>
     <section class="cr-join" aria-labelledby="crJoinTitle">
       <div class="cr-join-in">
-        <div class="cr-grid100" id="crGrid100" aria-hidden="true" data-n="283" data-ms="2,5,90,200,280,283" data-hc="[{&quot;at&quot;: 5, &quot;month&quot;: &quot;2023-01&quot;, &quot;src&quot;: &quot;YC W23 batch start; &#x27;at&#x27; is the milestone placeholder&quot;}, {&quot;at&quot;: 216, &quot;month&quot;: &quot;2026-08&quot;, &quot;src&quot;: &quot;simplify.jobs/c/Avoca-AI&quot;}, {&quot;at&quot;: 283, &quot;month&quot;: &quot;2026-12&quot;, &quot;src&quot;: &quot;Dec 7 2026 meeting (Rippling)&quot;}]"></div>
+        <div class="cr-grid100" id="crGrid100" aria-hidden="true" data-n="283" data-ms="2,5,90,200,283" data-hc="[{&quot;at&quot;: 5, &quot;month&quot;: &quot;2023-01&quot;, &quot;src&quot;: &quot;YC W23 batch start; &#x27;at&#x27; is the milestone placeholder&quot;}, {&quot;at&quot;: 216, &quot;month&quot;: &quot;2026-08&quot;, &quot;src&quot;: &quot;simplify.jobs/c/Avoca-AI&quot;}, {&quot;at&quot;: 283, &quot;month&quot;: &quot;2026-12&quot;, &quot;src&quot;: &quot;Dec 7 2026 meeting (Rippling)&quot;}]"></div>
         <div class="cr-join-copy">
           <h2 id="crJoinTitle">We’ve grown fast,<br>and we’re accelerating</h2>
-          <ol class="cr-ms"><li data-at="2"><span>Got into Y Combinator</span><time>Winter 2023</time></li><li data-at="5"><span>First Paying Customer</span><time>Month YYYY</time></li><li data-at="90"><a class="cr-ms-a" href="/blog/avoca-raises-125m-series-b-1b-valuation"><span>Raised our Series A</span><time>April 2026</time><span class="cr-ms-go">Read the announcement<svg data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a></li><li data-at="200"><a class="cr-ms-a" href="https://fortune.com/2026/04/27/avoca-ai-agents-missed-calls-hvac-plumbing-roofing-kleiner-perkins-chen-shrivastava-braswell/" target="_blank" rel="noopener"><span>Raised our Series B</span><time>April 2026</time><span class="cr-ms-go">Read in Fortune<svg data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a></li><li data-at="280"><span>Booked $1B Jobs</span><time>Month YYYY</time></li><li data-at="283" class="now"><span>283 employees and counting</span></li></ol>
+          <ol class="cr-ms"><li data-at="2"><span>Got into Y Combinator</span><time>Winter 2023</time></li><li data-at="5"><a class="cr-ms-a" href="https://fortune.com/2026/04/27/avoca-ai-agents-missed-calls-hvac-plumbing-roofing-kleiner-perkins-chen-shrivastava-braswell/" target="_blank" rel="noopener"><span>First Home-Services Customer</span><time>2023</time><span class="cr-ms-go">Read in Fortune<svg data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a></li><li data-at="90"><a class="cr-ms-a" href="https://www.kleinerperkins.com/perspectives/avoca-bringing-ai-to-the-backbone-of-the-real-economy/" target="_blank" rel="noopener"><span>Raised our Series A</span><time>April 2026</time><span class="cr-ms-go">Read the announcement<svg data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a></li><li data-at="200"><a class="cr-ms-a" href="https://fortune.com/2026/04/27/avoca-ai-agents-missed-calls-hvac-plumbing-roofing-kleiner-perkins-chen-shrivastava-braswell/" target="_blank" rel="noopener"><span>Raised our Series B</span><time>April 2026</time><span class="cr-ms-go">Read in Fortune<svg data-lt="arrow-right" viewBox="0 0 17 17" aria-hidden="true"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a></li><li data-at="283" class="now"><span>283 employees and counting</span></li></ol>
         </div>
       </div>
     </section>
@@ -339,15 +350,15 @@
       </div>
     </div>
   </footer>
-  <script src="btn.js?v=22"></script>
+  <script src="btn.js?v=24"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
-  <script src="lottie-icons.js?v=460"></script>
-  <script src="assets/vendor/gsap.min.js?v=460"></script>
-  <script src="assets/vendor/SplitText.min.js?v=460"></script>
+  <script src="lottie-icons.js?v=467"></script>
+  <script src="assets/vendor/gsap.min.js?v=467"></script>
+  <script src="assets/vendor/SplitText.min.js?v=467"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
-  <script src="careers.js?v=460"></script>
+  <script src="careers.js?v=467"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=36"></script>
+  <script src="mobile.js?v=44"></script>
 </body>
 </html>

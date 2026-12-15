@@ -10,15 +10,16 @@
   const FRAME1 = 2200;       // before-screen fully in, each piece already has its channel dot
   const FLIP = 2850 + 400;   // header flips as the dots start to converge (ring timeline offset + travel start)
   const TRIGGER = -0.04;   // a touch before the section pins      // fraction of the pinned scroll that starts the animation
+  const PHONE = matchMedia("(max-width: 760px)").matches; // phones: no pin, rings centred, plays on scroll-in, list under the rings
   let step = 0, settled = false;
-  const setHead = (i) => copies.forEach((c, j) => c.classList.toggle("on", j === i));
+  const setHead = (i) => copies.forEach((c, j) => c.classList.toggle("on", copies.length === 1 || j === i)); // (Dec 15) one combined header now
   // Cleaner before-screen (Ramp-like): drop the big washed-out backdrop, show the UI pieces crisp as separate floating
   // cards with a soft shadow instead of faint overlapping greys.
   const items = window.AVOCA_INTRO.items;
   items.forEach((c) => (c.opacity = 0)); // background product pieces hidden for now — just the channel dots
   let chaos = null;
   const R = AvocaRings.mount(document.getElementById("ringsMount"), {
-    intro: window.AVOCA_INTRO, transparent: true, autoplay: false, speed: 1.4, ringX: -300, order: "ombre", // outer → inner: light blue, brand blue, deep blue, navy
+    intro: window.AVOCA_INTRO, transparent: true, autoplay: false, speed: 1.4, ringX: PHONE ? 0 : -300, order: "ombre", // outer → inner: light blue, brand blue, deep blue, navy
     onTick: (t, total) => { setHead(t >= FLIP ? 1 : 0); if (t >= total - 1300 && step === 1 && !settled) { settled = true; mount.classList.remove("rg-building"); anchor(); setAct(REST); list.classList.add("in"); logo.classList.add("in"); hot = null; R.focusRing(null); startCycle(); } }, // every ring lit (the build ran dimmed)
   });
   // soft card shadow on each UI piece
@@ -42,6 +43,7 @@
   function onScroll() {
     const r = scroller.getBoundingClientRect(), total = scroller.offsetHeight - innerHeight;
     if (step === 1) return; // one-way: once the build has triggered it stays built (scrolling back up never rewinds it)
+    if (PHONE) { if (mount.getBoundingClientRect().top < innerHeight * .7) setStep(1); return; }
     if (-r.top / total >= TRIGGER) setStep(1);
   }
   addEventListener("scroll", onScroll, { passive: true });
@@ -92,7 +94,7 @@
   // centre the list on the rings at its open height (one box is always open once settled). Measured from the closed
   // height + one box, so switching between statements never shifts the list under the cursor.
   const anchor = () => {
-    const box = list.querySelector(".rg-box-in"); if (!list.offsetHeight || !box) return;
+    const box = list.querySelector(".rg-box-in"); if (PHONE || !list.offsetHeight || !box) return;
     const closed = [...list.children].reduce((h, li) => h + li.querySelector(".rg-li-head").offsetHeight, 0) + 30 * (list.children.length - 1);
     const open = closed + box.offsetHeight + parseFloat(getComputedStyle(box).marginTop);
     list.style.translate = `0 ${-open / 2}px`;
@@ -159,7 +161,8 @@
       }
     });
   }
-  mount.append(logo, viz, list);
+  mount.append(logo, viz);
+  if (PHONE) mount.after(list); else mount.append(list);
   let hot = null;
   function setHot(r, fromList) {
     if (r === hot) return;
@@ -179,5 +182,7 @@
   addEventListener("avoca:pause", (e) => {
     if (e.detail) { sec.dataset.was = R.isPlaying() ? "1" : ""; R.pause(); } else if (sec.dataset.was) R.play();
   });
-  onScroll();
+  // (Dec 15) Esteban: no build animation and no pin: the section opens on the finished rings (the end state), under one
+  // combined header. Seeking to the end runs the same settle step the animation used to finish on.
+  step = 1; R.seek(1e9);
 })();

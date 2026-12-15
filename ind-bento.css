@@ -43,6 +43,7 @@
 .ib-slide .ib-tile { grid-column: var(--c) / span var(--cs); grid-row: var(--r) / span var(--rs); }
 html.js .ib-slide.leaving .ib-tile { opacity: 0; transition: opacity .35s ease; transition-delay: 0ms; }
 @media (max-width: 760px) {
+  .v3-bento .ic-head h2 { white-space: normal; text-wrap: balance; }
   .v3-bento { padding: 88px 0 96px; }
   .v3-bento .ic-head { margin-bottom: 64px; }
   .ib-ctrl { width: auto; padding: 0 16px; }
@@ -177,3 +178,8 @@ body .ab-toggle.ab-ind { display: flex !important; bottom: 16px !important; }
 .ib-card.tag .btn-blk::before { display: none; }
 .ib-card.tag .btn-blk :is(.btn-blk-ar, .lt-ico) { width: 12px; height: 12px; margin: -6px 0 0 -6px; }
 @media (hover: hover) { .ib-tile:is(:hover, :focus-visible) .ib-card.tag .btn-blk { width: 28px; } }
+/* (Dec 14) phones: two rows of big cells instead of four rows of 64px ones (ind-bento.js halves the spans) */
+@media (max-width: 760px) {
+  .v3-bento { --ib-u: 168px; }
+  .ib-grid { grid-template-rows: repeat(2, var(--ib-u)); grid-auto-flow: column dense; }
+}

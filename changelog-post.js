@@ -59,8 +59,9 @@
     <div class="cs-stick">
       ${toc.length > 1 ? `<nav class="cs-toc" aria-label="On this page">${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</nav>` : ""}
       <form class="cs-form bp-sub" novalidate>
-        <label class="cta-f cs-email"><input type="email" placeholder="Work Email" aria-label="Work email" autocomplete="email"></label>
-        <p class="cs-err" hidden>Add in your work email.</p>
+        <label class="cta-f cs-email"><input type="email" placeholder="Business Email" aria-label="Business email" autocomplete="email"></label>
+        <p class="cs-err" hidden>Add in your business email.</p>
+        <p class="dm-terms">By subscribing, you agree to our <a href="/legal/terms-and-conditions">Terms and Conditions</a>.</p>
         <button type="submit" class="btn" data-variant="shift" data-tone="navy">Get updates</button>
         <p class="cs-done" hidden>You're subscribed. New updates land in your inbox.</p>
       </form>

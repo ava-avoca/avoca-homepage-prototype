@@ -49,7 +49,10 @@ nav = nav.replace('<a class="brand" href="#"', '<a class="brand" href="index.htm
 mmenu = block(r'<div class="m-menu" id="mMenu"', r"^  </div>")
 nav, mmenu = (x.replace("https://www.avoca.ai/events", "events.html") for x in (nav, mmenu))  # the events page is built here now
 nav, mmenu = (x.replace("https://www.avoca.ai/partnership-program", "partners.html") for x in (nav, mmenu))  # Become a Partner is built here now
-ticker = block(r'<div class="ticker st-ticker"', r"^    </div>")
+# (Dec 14) the industries carousel that held the ticker is in the vault; other pages still use the ticker, so read it from the archive copy
+_tl = open("archive/home-industries-carousel.html").read().split("\n")
+_ti = next(k for k, l in enumerate(_tl) if re.search(r'<div class="ticker st-ticker"', l)); _tj = next(k for k in range(_ti + 1, len(_tl)) if re.search(r"^    </div>", _tl[k]))
+ticker = "\n".join(_tl[_ti:_tj + 1])
 cta = block(r'<section class="cta"', r"^  </section>")
 footer = block(r'<footer class="site-ft[^"]*">', r"</footer>")
 footer = footer.replace("https://www.avoca.ai/blog", "blog.html")  # the Newsroom is built here now
@@ -74,7 +77,7 @@ top = f'''<body class="cms">
 tail = f'''
 {cta}
 {footer}
-  <script src="btn.js?v=22"></script>
+  <script src="btn.js?v=24"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="data/customers.js?v={{V}}"></script>
@@ -82,11 +85,11 @@ tail = f'''
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="early.js?v={{V}}"></script>
   <script src="listen.js?v={{V}}"></script>
-  <script src="cta-form.js?v=7"></script>
+  <script src="cta-form.js?v=8"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=36"></script>
+  <script src="mobile.js?v=44"></script>
   <script src="devgrid.js?v=6"></script>
   <script src="tokens-model.js?v=2"></script>
   <script src="tokens-panel.js?v=6"></script>
@@ -94,7 +97,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "460"  # bumped Dec 14 (blog live images, trade links)
+V = "467"  # bumped Dec 14 (blog live images, trade links)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -104,10 +107,10 @@ home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
       </div>
     </section>
 ''' + ticker + '''
-    <section class="ch-early" id="chEarly" aria-label="Early adopters">
+    <section class="ch-early" id="chEarly" aria-label="Our customers, in their own words">
       <video muted loop playsinline preload="none" data-src="assets/customers/early-adopters.mp4?v=2" poster="assets/customers/early-adopters-poster.jpg?v=2" aria-hidden="true"></video>
       <div class="ch-early-scrim" aria-hidden="true"></div>
-      <div class="ch-early-copy"><h2>The Early Adopters</h2><p>The trades teams that put AI through its paces first, and are now pulling ahead.</p></div>
+      <div class="ch-early-copy"><h2>Our Customers, In Their Own Words</h2><p>The trades teams that put AI through its paces first, and are now pulling ahead.</p></div>
       <div class="ch-quote" id="chQuotes" role="region" aria-roledescription="carousel" aria-label="Customer quotes" tabindex="-1"></div>
 ''' + EARLY_SND + EARLY_CTL_CH + '''    </section>
     <section class="ch-list ch-list-dark">
@@ -124,6 +127,7 @@ home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
           <div class="bl-topics" id="blTopics" role="group" aria-label="Filter by industry"></div>
           <div class="bl-tools">
             <label class="bl-search" id="blSearchWrap"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.4 10.4L14 14" stroke="currentColor" stroke-width="1.3"/></svg><input type="search" id="blSearch" placeholder="Search" aria-label="Search customers" autocomplete="off"></label>
+            <div class="bl-pop bl-pop-ind"><button type="button" class="bl-tool" id="blIndBtn" aria-expanded="false" aria-controls="blIndMenu"><span id="blIndLbl">Industries</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="bl-menu" id="blIndMenu" role="menu" hidden></div></div>
             <div class="bl-pop"><button type="button" class="bl-tool" id="blFilterBtn" aria-expanded="false" aria-controls="blFilterMenu">Filter<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h7M12 4.5h2M2 11.5h2M7 11.5h7" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="10.5" cy="4.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="5.5" cy="11.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></button><div class="bl-menu" id="blFilterMenu" role="menu" hidden></div></div>
             <div class="bl-pop"><button type="button" class="bl-tool" id="blSortBtn" aria-expanded="false" aria-controls="blSortMenu"><span id="blSortLbl">Sort</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="bl-menu" id="blSortMenu" role="menu" hidden></div></div>
             <div class="bl-views" role="group" aria-label="Layout"><button type="button" class="bl-view" data-view="grid" aria-pressed="true" aria-label="Grid view"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg></button><button type="button" class="bl-view" data-view="list" aria-pressed="false" aria-label="List view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h1.5M5.5 3.5H14M2 8h1.5M5.5 8H14M2 12.5h1.5M5.5 12.5H14" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
@@ -168,7 +172,7 @@ guide = head.replace("{TITLE}", "Styles | Avoca").replace("</head>", '  <link re
 ''' + '''
   <script src="tokens-model.js?v={V}"></script>
   <script src="styles-page.js?v={V}"></script>
-  <script src="mobile.js?v=36"></script>
+  <script src="mobile.js?v=44"></script>
 </body>
 </html>
 '''
@@ -284,7 +288,7 @@ talk = thead.replace("{TITLE}", "Talk to Avoca's AI CSR | Avoca") + "\n" + f"""<
     <section class="vox-form" id="voxForm" aria-label="Your details" hidden></section>
     <section class="vox-call" id="voxCall" aria-label="The call" hidden></section>
   </main>
-  <script src="btn.js?v=22"></script>
+  <script src="btn.js?v=24"></script>
   <script src="data/talk.js?v={{V}}"></script>
   <script src="talk.js?v={{V}}"></script>
   <script src="cta-form.js?v={{V}}"></script>
@@ -316,7 +320,7 @@ for _slug, _greet, _desc, _title in [
 phead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V}" />\n</head>')
 ptail = f"""
 {footer}
-  <script src="btn.js?v=22"></script>
+  <script src="btn.js?v=24"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -428,8 +432,9 @@ podcast = phead.replace("{TITLE}", "Trade Secrets: From the Ground Up | Avoca Po
       <form class="pd-subf" id="pdSubF" novalidate>
         <h2 id="pdSubT">Get new episodes</h2>
         <p class="pd-subd">One email when a new episode drops.</p>
-        <label class="cta-f pd-subem"><input type="email" placeholder="Work Email" aria-label="Work email" autocomplete="email"></label>
-        <p class="pd-suberr" hidden>Add in your work email.</p>
+        <label class="cta-f pd-subem"><input type="email" placeholder="Business Email" aria-label="Business email" autocomplete="email"></label>
+        <p class="pd-suberr" hidden>Add in your business email.</p>
+        <p class="dm-terms">By subscribing, you agree to our <a href="/legal/terms-and-conditions">Terms and Conditions</a>.</p>
         <button type="submit" class="btn" data-variant="block" data-blk="in" data-blk-lock data-cta data-tone="navy">Subscribe</button>
       </form>
       <div class="pd-subok" hidden role="status"><span class="pd-subok-ic" aria-hidden="true"></span><p>You're subscribed. New episodes land in your inbox.</p></div>
@@ -456,7 +461,7 @@ podcast = phead.replace("{TITLE}", "Trade Secrets: From the Ground Up | Avoca Po
 """ + ptail
 # (Dec 11) nothing under the fold on the podcast page: the story band, episodes band and footer are gone (Esteban)
 podcast = podcast.replace(footer, "", 1)
-podcast = podcast.replace('  <script src="podcast.js?v={V}"></script>', '  <script src="cta-form.js?v=7"></script>\n  <script src="podcast.js?v={V}"></script>', 1)  # (Dec 14) floating label on the subscribe modal
+podcast = podcast.replace('  <script src="podcast.js?v={V}"></script>', '  <script src="cta-form.js?v=8"></script>\n  <script src="podcast.js?v={V}"></script>', 1)  # (Dec 14) floating label on the subscribe modal
 podcast = podcast.replace("</head>", _more_css + "</head>", 1).replace('  <script src="podcast.js?v={V}"></script>', '  <script src="podcast.js?v={V}"></script>\n' + _more_js.rstrip("\n"), 1)
 open("podcast.html", "w").write(podcast.replace("{V}", V).replace("{{V}}", V))
 print("built podcast.html")
@@ -466,7 +471,7 @@ print("built podcast.html")
 ehead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V}" />\n  <link rel="stylesheet" href="events.css?v={V}" />\n</head>')
 etail = f"""
 {footer}
-  <script src="btn.js?v=22"></script>
+  <script src="btn.js?v=24"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="data/events.js?v={{V}}"></script>
@@ -492,7 +497,8 @@ events = ehead.replace("{TITLE}", "Events | Avoca") + "\n" + f"""<body class="cm
       <div class="pd-acts pd-in" data-g="content">
         <button type="button" class="btn pd-cta" data-variant="shift" data-tone="cream" id="evRecap" hidden><svg class="btn-ico" viewBox="0 0 256 256" aria-hidden="true" data-lt="play"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></svg><span class="btn-label">Watch the recap</span></button>
         <form class="ev-sub" id="evSub" novalidate>
-          <label class="ev-email" hidden><input type="email" placeholder="Work email" aria-label="Work email" autocomplete="email"></label>
+          <label class="ev-email" hidden><input type="email" placeholder="Business email" aria-label="Business email" autocomplete="email"></label>
+          <p class="dm-terms ev-terms" hidden>By subscribing, you agree to our <a href="/legal/terms-and-conditions">Terms and Conditions</a>.</p>
           <button type="submit" class="ev-subbtn">Subscribe</button>
           <p class="ev-msg" role="status" hidden></p>
         </form>
@@ -512,13 +518,13 @@ events = ehead.replace("{TITLE}", "Events | Avoca") + "\n" + f"""<body class="cm
 """ + etail
 events = events.replace("</head>", _more_css + "</head>", 1).replace("  </main>\n", "  </main>\n" + _ev_more, 1).replace('  <script src="events.js?v={V}"></script>', '  <script src="events.js?v={V}"></script>\n' + _more_js.rstrip("\n"), 1)
 # (Dec 14) cta-form.js: floating labels + notched focus on the subscribe field, and the demo modal's form
-events = events.replace('  <script src="segments.js', '  <script src="cta-form.js?v=7"></script>\n  <script src="segments.js', 1)
+events = events.replace('  <script src="segments.js', '  <script src="cta-form.js?v=8"></script>\n  <script src="segments.js', 1)
 open("events.html", "w").write(events.replace("{V}", V).replace("{{V}}", V))
 print("built events.html")
 
 # ---------------- Demo (Book a Demo): standalone like the Figma (logo, no nav/footer), industries ticker at the foot ----------------
 # reuses: the closing CTA's step-2 fields (single source: index.html), the customer logos, the industries ticker, customer stories (data/customers.js)
-dm_fields = re.search(r'<div class="cta-fields">.*?</div>(?=\s*<button)', cta, re.S).group(0)
+dm_fields = re.search(r'<div class="cta-fields">.*?</div>(?=\s*<p class="dm-terms">)', cta, re.S).group(0)
 DM_LOGOS = [("l-windownation.svg", "Window Nation"), ("l-apex.svg", "Apex Service Partners"), ("l-shipley.svg", "Shipley Energy"), ("l-lodi.svg", "Lodi Garage Door"), ("l-omnia.svg", "Omnia")]
 MAIL = '<svg class="cta-mail" data-lt="mail" viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.5 1.8L10 8.6l8.5-6.8" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>'
 dhead = head.replace("</head>", '  <link rel="stylesheet" href="demo.css?v={V}" />\n</head>')
@@ -526,18 +532,19 @@ demo = dhead.replace("{TITLE}", "Book a Demo | Avoca") + "\n" + f"""<body class=
   <main class="dm" id="demoPage">
     <section class="dm-left">
       <div class="dm-copy">
-        <a class="dm-logo" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon.svg" width="30" height="30" alt=""><img src="assets/logo-wordmark.svg" width="81" height="16" alt=""></a>
+        <a class="dm-logo" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon-navy.svg" width="30" height="30" alt=""><img src="assets/logo-wordmark-navy.svg" width="81" height="16" alt=""></a>
         <h1>Capture every lead<br>win every customer</h1>
         <p class="dm-sub">See in 30 minutes how Avoca's AI can answer every call, fill every board and grow your revenue.</p>
         <div class="dm-rule"><i></i><span id="dmTitle">Get a personalized demo</span><i></i></div>
         <div class="dm-form" id="dmForm" data-step="1">
           <form class="dm-s1" id="dmStep1" novalidate>
-            <label class="dm-email"><input type="email" placeholder="Work Email" aria-label="Work email" autocomplete="email">{MAIL}</label>
-            <p class="dm-err" hidden>Add in your work email.</p>
+            <label class="dm-email"><input type="email" placeholder="Business Email" aria-label="Business email" autocomplete="email">{MAIL}</label>
+            <p class="dm-err" hidden>Add in your business email.</p>
             <button type="submit" class="btn" data-variant="shift" data-tone="navy" data-size="lg">Get Started</button>
           </form>
           <form class="dm-s2 cta-form" id="dmStep2" hidden novalidate>
             {dm_fields}
+            <p class="dm-terms">By booking a demo, you agree to our <a href="/legal/terms-and-conditions">Terms and Conditions</a>.</p>
             <button type="submit" class="btn" data-variant="shift" data-tone="navy" data-size="lg">Book a Demo</button>
           </form>
           <p class="dm-done" hidden>Thanks, we'll be in touch shortly to set up your demo.</p>
@@ -556,10 +563,10 @@ demo = dhead.replace("{TITLE}", "Book a Demo | Avoca") + "\n" + f"""<body class=
     </section>
   </main>
   <footer class="dm-foot">
-    <a class="dm-foot-logo" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon.svg" width="22" height="22" alt=""><img src="assets/logo-wordmark.svg" width="60" height="12" alt=""></a>
+    <a class="dm-foot-logo" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon-navy.svg" width="22" height="22" alt=""><img src="assets/logo-wordmark-navy.svg" width="60" height="12" alt=""></a>
 {ticker}
   </footer>
-  <script src="btn.js?v=22"></script>
+  <script src="btn.js?v=24"></script>
   <script src="data/customers.js?v={{V}}"></script>
   <script src="demo.js?v={{V}}"></script>
   <script src="cta-form.js?v={{V}}"></script>
@@ -715,6 +722,9 @@ def _h1dim(s):
 def _t(s):
     s = str(s or "")
     return f'<span class="cp-tbc">{_h.escape(s[4:].strip() or "TBC")}</span>' if s.startswith("TBC") else _h.escape(s)
+def _md(s):  # FAQ answers from Sanity carry markdown links: [text](url) -> <a>; avoca.ai URLs become site-relative
+    import re as _re
+    return _re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+|/[^)\s]*)\)', lambda m: f'<a href="{_h.escape(_re.sub(r"^https?://(www\.)?avoca\.ai", "", m.group(2)) or "/")}">{m.group(1)}</a>', _t(s))
 CHK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'
 ARW = '<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M200,64V168a8,8,0,0,1-13.66,5.66L140,127.31,69.66,197.66a8,8,0,0,1-11.32-11.32L128.69,116,82.34,69.66A8,8,0,0,1,88,56H192A8,8,0,0,1,200,64Z"/></svg>'  # Phosphor arrow-up-right, fill
 CP_YES = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
@@ -759,7 +769,9 @@ CP_HFORM = CP_HFORM.replace('data-tone="navy"', 'data-tone="blue"')  # hero form
 # floating stat card spanning rows 1–2; row 2: full-bleed photo with a stat; row 3 (flipped): a quote card + a photo stat.
 CP_GBI = next(x for x in _cs if x["slug"] == "gbi-pools-outbound")
 CP_GENZ = next(x for x in _cs if x["slug"] == "genz-ryan-outbound")
-def _cimg(c, w=1400): return f'{c["hero"]}?w={w}&auto=format'
+def _cimg(c, w=1400):  # no hero in Sanity -> "" so callers fall back to their skeleton (was "None?w=...", a 404)
+    h = (c or {}).get("hero")
+    return f'{h}?w={w}&auto=format' if h and h != "None" else ""
 # white customer logo, top-left of every bento box (local transparent files where Sanity's logo has a solid ground)
 _BX_LOGO = {"brody": "assets/customers/brody-white.svg", "gbi": "assets/customers/gbi-logo.png?v=4",
             "sila": "assets/customers/sila-logo.webp", "genz": "assets/customers/genzryan-logo.svg"}
@@ -798,16 +810,7 @@ open("customers.html", "w").write(_ch.replace("<!--CUST_BX-->", CP_BX))
 def _bx_said(c, text, who):
     return (f'<a class="bx bx-quote" href="/customers/{c["slug"]}"><img class="bx-qlogo" src="{c["logo"]}" alt="Sila Services" loading="lazy">'
             f'<blockquote>“{_h.escape(text)}”</blockquote><span class="bx-who">{_h.escape(who)}</span></a>')
-SG_BX_SILA = "".join([
-    _bx_case(CP_SILA, "One playbook across 40+ brands", ["Northeast, Mid-Atlantic, Midwest"],
-             "A newly acquired brand starts from proven best practices, set up from one standard.", src="assets/segments/sila-office.jpg?v=2"),
-    _bx_tall(CP_SILA, "4x", ["Booking rate", "Simple Scheduler"],
-             "Sila rolled Simple Scheduler out to 35+ brands in two weeks, booking at 4x the rate for half the cost of its last provider.",
-             src="assets/segments/sila-pipe.jpg"),
-    _bx_photo(CP_SILA, "assets/segments/sila-unload.jpg", "$100M+", "revenue booked through Avoca, Jan. to Oct. ’26"),
-    _bx_said(CP_SILA, "I didn’t realize you were a digital assistant… I thought you were human, so well done.", "A caller to Astacio, a Sila brand in New York"),
-    _bx_photo(CP_SILA, "assets/segments/sila-stock.jpg?v=2", "95%+", "of callers stay with the AI", "bx-narrow"),
-])
+
 # Enterprise and owner-operator bands (Carey, Dec 11: those pages in the PE page's format, "case studies that are relevant"):
 # the same five-card bento as Sila's, one customer per card. Stories not on this site link to their avoca.ai case study.
 # Figures from the published case studies (Sanity futureStatement / roiSummary).
@@ -817,6 +820,28 @@ def _bx_to(html, href): return re.sub(r'href="customer\.html\?slug=[^"]*"', f'hr
 def _bx_says(href, logo, name, text, who):
     return (f'<a class="bx bx-quote" href="{href}"><img class="bx-qlogo" src="{logo}" alt="{_h.escape(name)}" loading="lazy">'
             f'<blockquote>“{_h.escape(text)}”</blockquote><span class="bx-who">{_h.escape(who)}</span></a>')
+# (Dec 15) Esteban: the PE band now runs the three PE case studies (FH Furr / APEX, Right Time Group / Gryphon, HL Bowman),
+# figures from the case study PDFs ("DRAFT for approval": FH Furr, Right Time). Images and logos still to come: skeletons.
+_GIF = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+def _pe_card(html, href, skel_img=True, skel_logo=False):
+    html = re.sub(r'href="/customers/[^"]*"', f'href="{href}"', html, count=1)
+    if skel_logo: html = re.sub(r'<img class="bx-logo"[^>]*>', '<span class="bx-logo bx-logo-skel" aria-hidden="true"></span>', html, count=1)
+    if skel_img: html = html.replace('class="bx ', 'class="bx bx-skel ', 1)
+    return html
+_PE_FURR = {"slug": "fh-furr", "logo": "assets/customers/fhfurr-logo.png", "title": "FH Furr"}  # from fhfurr.com, full colour
+_PE_RT = {"slug": "right-time-group", "logo": "assets/pe-logos/right-time.svg", "title": "Right Time Group"}
+_PE_HLB = {"slug": "hl-bowman", "logo": "assets/customers/hlbowman-logo.svg", "title": "HL Bowman"}
+SG_BX_SILA = "".join([
+    _pe_card(_bx_case(_PE_FURR, "Outbound booked like 7 full-time CSRs", ["HVAC, plumbing, electrical", "Mid-Atlantic"],
+             "AI texts past customers a reason to book. Those visits led to ~$9M in completed work, Jan. to Nov. ’26.", src="assets/segments/fhfurr-tech.jpg"), "/customers", skel_img=False),
+    _pe_card(_bx_tall(_PE_HLB, "60 → 12", ["CSRs needed", "Harrisburg, PA"],
+             "HL Bowman grew revenue 70% year on year while cost per conversion fell from $350 to $215.",
+             src="assets/segments/hlbowman-vans.jpg"), _AVCS + "hl-bowman", skel_img=False),
+    _pe_card(_bx_photo(_PE_RT, "assets/segments/righttime-van.jpg?v=3", "+8 pts", "booking rate across 6 Ontario brands, with fewer people on the phones"), "/customers", skel_img=False),
+    _pe_card(_bx_says("/customers", "assets/pe-logos/right-time.svg", "Right Time Group", "The superpower of being able to review 100% of calls and then grade them… I think that’s the big game changer for us.",
+             "Sean Ruczko, Right Time Group"), "/customers", skel_img=False),
+    _pe_card(_bx_photo(_PE_FURR, "assets/segments/fhfurr-van.jpg", "1 in 3", "outbound-booked visits led to a sale", "bx-narrow"), "/customers", skel_img=False),
+])
 CP_MILE = next(x for x in _cs if x["slug"] == "milestone-electric-scaling")
 CP_SHIP = next(x for x in _cs if x["slug"] == "shipley-energy-complexity")
 CP_LODI = next(x for x in _cs if x["slug"] == "lodi-garage-door-record-months")
@@ -847,13 +872,13 @@ chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.go
 ctail = f"""
 {cta}
 {footer}
-  <script src="btn.js?v=22"></script>
+  <script src="btn.js?v=24"></script>
   <script src="nav.js?v=1794969011"></script>
-  <script src="cta-form.js?v=7"></script>
+  <script src="cta-form.js?v=8"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=36"></script>
+  <script src="mobile.js?v=44"></script>
 </body>
 </html>
 """
@@ -870,6 +895,8 @@ CP_LOGO = {x["name"]: x.get("logo") for x in _cpd}
 CP_MONO = {x["name"] for x in _cpd if x.get("hoverMono")}
 CP_ALL = {x["name"]: x.get("page") for x in _cpd}
 for x in _cps: CP_ALL[x["competitorName"]] = CP_ALL.get(x["competitorName"]) or f"compare-{x['slug']}.html"
+# (Dec 14) drop comparisons that only exist on the old avoca.ai (Podium): this site replaces it, so those links would 404
+CP_ALL = {k: v for k, v in CP_ALL.items() if not (v or "").startswith("http")}
 CP_ALL = sorted(CP_ALL.items(), key=lambda kv: kv[0].lower())
 def _cpmark(n, color=False):
     if color and CP_LOGO.get(n):  # dropdown: the competitor's full-colour logo (assets/cmp/color)
@@ -878,12 +905,13 @@ def _cpmark(n, color=False):
     if CP_LOGO.get(n) and n in CP_MONO:  # white-on-navy on hover (CSS mask of the same file)
         return f'<span class="cp-mark cp-mk-mono" style="--mk:url({CP_LOGO[n]}?v=2)" aria-hidden="true"><img src="{CP_LOGO[n]}?v=2" alt="" width="22" height="22"></span>'
     return f'<img class="cp-mark" src="{CP_LOGO[n]}?v=2" alt="" width="22" height="22">' if CP_LOGO.get(n) else f'<span class="cp-mark" aria-hidden="true">{_h.escape(n[0])}</span>'
+_CP_VAULT = []
 for cf in sorted(glob.glob("data/compare/[!_]*.json")):
     c = _j.load(open(cf)); comp = c["competitorName"]; h = c["hero"]
     # sections hidden on the current design; a page fetched from Sanity (fetch-compare.py) doesn't carry them
     for k, v in {"glance": {"title": "", "columns": [], "rows": []}, "cost": {"title": "", "note": "", "columns": [], "rows": []},
                  "why": {"title": "", "rows": []}, "shortAnswer": {"title": "", "body": ""}, "platform": {"title": "", "cards": []}}.items(): c.setdefault(k, v)
-    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in c["faqs"] if not f["a"].startswith("TBC")]}
+    faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": __import__("re").sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", f["a"])}} for f in c["faqs"] if not f["a"].startswith("TBC")]}
     body = f"""
   <main class="cp" id="comparePage">
     <section class="cp-hero bp" data-frame="off">
@@ -939,8 +967,8 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
       {_cpsbs(c)}
       <div class="cp-faq-in cp-band-faq">
           <div><h2 class="cp-h2">Frequently asked questions</h2>
-            {f'<nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p>{"".join(f"<a href=\"{u}\">{_h.escape(l)}{ARW}</a>" for l, u in c["related"])}</nav>' if c.get("related") else ""}</div>
-          <div class="cp-faq">{"".join(f'<details{" open" if not i else ""}><summary><span>{_h.escape(f["q"])}</span><i aria-hidden="true"></i></summary><p>{_t(f["a"])}</p></details>' for i, f in enumerate(c['faqs']))}</div>
+            {f'<nav class="cp-related" aria-label="Other comparisons"><p>Compare Avoca with other tools</p>{"".join(f"<a href=\"{u}\">{_h.escape(l)}{ARW}</a>" for l, u in c["related"] if not u.startswith("http"))}</nav>' if c.get("related") else ""}</div>
+          <div class="cp-faq">{"".join(f'<details{" open" if not i else ""}><summary><span>{_h.escape(f["q"])}</span><i aria-hidden="true"></i></summary><p>{_md(f["a"])}</p></details>' for i, f in enumerate(c['faqs']))}</div>
         </div>
       </div>
     </section>
@@ -983,6 +1011,10 @@ for cf in sorted(glob.glob("data/compare/[!_]*.json")):
     ch = re.sub(r'<meta name="description" content="[^"]*" />', lambda m: f'<meta name="description" content="{_h.escape(c["seo"]["metaDescription"], quote=True)}" />', chead.replace("{TITLE}", _h.escape(c["seo"]["seoTitle"])))
     # per-comparison share image if one exists (assets/og-<slug>.jpg, 1200×630); otherwise the site default
     if __import__("os").path.exists(f"assets/og-{c['slug']}.jpg"): ch = ch.replace("assets/og.jpg?v=2", f"assets/og-{c['slug']}.jpg?v=1")
+    # (Dec 14) Esteban: hidden blocks go to the vault (one copy, from the first comparison) instead of shipping hidden
+    _hid = re.findall(r'\n    <section[^>]* hidden data-hidden="[^"]*"[^>]*>.*?\n    </section>', body, re.S) + re.findall(r'<div class="cp-band-platform" hidden data-hidden="[^"]*">.*?</div></div>', body, re.S)
+    for _x in _hid: body = body.replace(_x, "", 1)
+    if _hid and not _CP_VAULT: _CP_VAULT.append((f"Compare: {comp}", f"compare-{c['slug']}.html", "Dec 14, 2026", "Hidden blocks (where each fits, cost, why, film, platform cards)", "\n".join(_hid)))
     page = (ch + "\n" + top + body + ctail).replace("{COPY}", cf).replace("</body>", '  <script src="xray.js?v={V}"></script>\n  <script src="devgrid.js?v=6"></script>\n  <script src="tokens-model.js?v=2"></script>\n  <script src="tokens-panel.js?v=6"></script>\n  <script src="layout-editor.js?v=5"></script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="early.js?v={V}"></script>\n  <script src="stack.js?v={V}"></script>\n  <script src="cp-moments.js?v={V}"></script>\n  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>\n  <script src="lottie-icons.js?v={V}"></script>\n  <script src="segments.js?v={V}"></script>\n  <script src="demo-modal.js?v={V}"></script>\n  <script src="compare-calc.js?v={V}"></script>\n  <script src="edit.js?v={V}"></script>\n</body>')
     open(f"compare-{c['slug']}.html", "w").write(page.replace("{V}", V))
     print(f"built compare-{c['slug']}.html")
@@ -1077,7 +1109,7 @@ cl_page = bhead.replace("{TITLE}", "What's New | Avoca").replace("</head>", '  <
         </div>
       </div>
     </section>
-{_stats}    <section class="cl-list bp" data-frame="on">
+    <section class="cl-list bp" data-frame="on">
       {FRAME}
       <div class="cms-wrap">
         <div class="cl-bar">
@@ -1213,6 +1245,9 @@ ig_page = bhead.replace("{TITLE}", "Integrations | Avoca").replace("</head>", ' 
 # (Dec 11) hidden from launch: noindex, and its cards no longer link out to the live /integrations/* detail pages
 ig_page = ig_page.replace("<head>", '<head>\n  <meta name="robots" content="noindex, nofollow">', 1)
 ig_page = _re.sub(r'\shref="https://www\.avoca\.ai/integrations/[^"]*"', "", ig_page)
+# (Dec 14) ...and with no link, no link affordance: the feature card becomes a plain card, shelf tiles drop "Learn more"
+ig_page = _re.sub(r'<a class="ig-card ig-feature">(.*?)</a>', lambda m: '<div class="ig-card ig-feature">' + _re.sub(r'<span class="ig-link">.*?</span>', "", m.group(1), count=1, flags=_re.S) + '</div>', ig_page, count=1, flags=_re.S)
+ig_page = _re.sub(r'<a class="ig-app">(.*?)<span class="ig-app-go">Learn more.*?</span></a>', r'<div class="ig-app">\1</div>', ig_page, flags=_re.S)
 open("integrations.html", "w").write(ig_page.replace("{V}", V))
 print("built integrations.html")
 
@@ -1351,7 +1386,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
     </section>
   </main>
 {{footer}}
-  <script src="btn.js?v=22"></script>
+  <script src="btn.js?v=24"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -1360,7 +1395,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=36"></script>
+  <script src="mobile.js?v=44"></script>
 </body>
 </html>
 """.replace("{footer}", footer)
@@ -1403,9 +1438,11 @@ _CI = {  # line icons, 24px grid
     "booking": '<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5M9 15l2 2 4-4"/>',
     "dispatch": '<path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3v3.5h-7M7 19a1.8 1.8 0 1 0 0-.1M17 19a1.8 1.8 0 1 0 0-.1"/>',
     "lead": '<path d="M9.5 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2.5 20c.8-3.4 3.6-5.5 7-5.5s6.2 2.1 7 5.5M19 8v6M16 11h6"/>',
+    "billing": '<path d="M5 3.5h14v17l-2.5-1.5-2.5 1.5-2-1.5-2 1.5-2.5-1.5L5 20.5zM8.5 8h7M8.5 11.5h7M8.5 15h4"/>',
 }
 _ico = lambda k: f'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">{_CI[k]}</svg>'
-_PLAYI = '<svg class="vid-pp" data-lt="play-pause" data-lt-toggle="morph-pause" data-lt-watch="class:playing" data-lt-scope=".dm-acc" data-lt-hover="hover-pinch" viewBox="0 0 24 24" aria-hidden="true"><path class="dm-pl" d="M7 4.5v15l12-7.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+_PLAYI = ('<svg class="dm-pp-play" data-lt="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor"/></svg>'  # (Dec 15) the standard hover play Lottie
+          '<svg class="dm-pp-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2"/></svg>')  # static pause while playing
 _FFI = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 6v12l8.5-6zM12 6v12l8.5-6z"/></svg>'
 def _dmcall(k, c):
     n = len(c["lines"])
@@ -1445,6 +1482,36 @@ _VAULT_LATER = []  # sections pages retire this build (demo timeline, segment fl
 _cu = open("customers.html").read()
 _DM_CUST = _cu[_cu.index('    <section class="ch-early" id="chEarly"'):_cu.index('    <!-- more customers, blog style')]
 _VAULT_LATER.append(("Book a Demo", "demo.html", "Dec 11, 2026", _DA["title"] + " (go-live timeline)", _dmafter))
+# (Dec 15) Esteban: the live /demo page's "Your AI Front Office on One Platform" product pillars replace the customer bento under the film
+# (copy from avoca.ai/demo). Visuals: the homepage product moments (stack.js MOMENT, shown flat by cp-moments.js as on the compare pages)
+_PILLARS = [
+    ("Speed to Lead", "Book every lead from every source.", [
+        ("Reply Instantly, Follow Up Relentlessly", "Every lead gets a reply in under 60 seconds, then Avoca keeps following up with calls and texts until the job's booked."),
+        ("AI That Actually Books", "Avoca runs the full conversation and can actually book complex jobs with no human touch."),
+        ("Native to Google LSA", "Built directly into Local Services Ads to respond in 30 seconds or book directly.")], "mo", "Convert Every Lead"),
+    ("Outbound", "Fill your board with jobs you actually want.", [
+        ("Omnichannel Campaigns", "Turn old leads into new revenue with texts, calls, and direct mail."),
+        ("Maintenance and Rehash", "Automatically re-engage maintenance plan members and old estimates before a competitor beats you to it."),
+        ("Weather-Based Triggers", "Launch campaigns the moment a cold snap, heat wave, or storm hits your area.")], "mo", "Fill the Board"),
+    ("Avo", "Ask Avo anything about your business.", [
+        ("Data You Can Act On", "Avo reads your CRM and call data together, so it can answer questions and give you instant recommendations."),
+        ("Build Reports Instantly", "Stop waiting on spreadsheets or ops. Ask for a report and get it back in seconds."),
+        ("Proactive Alerts", "Avo flags what needs your attention before you have to go looking for it.")], "mo", "Take the Wheel"),
+]
+def _dmpillar(k, P):
+    label, head, feats, kind, anim = P
+    vis = f'<div class="cp-visual cp-has-mo dm-pl-vis" role="img" aria-label="{_e(label)} product moment" data-moment="{anim}"></div>'
+    lis = "".join(f'<li><h4>{_e(t)}</h4><p>{_e(x)}</p></li>' for t, x in feats)
+    return (f'<div class="dm-pl{" is-rev" if k % 2 else ""}"><div class="dm-pl-copy"><span class="dm-pl-lab">{_e(label)}</span><h3>{_e(head)}</h3><ul>{lis}</ul></div>'
+            f'<div class="dm-pl-vis">{vis}</div></div>')
+_DM_PROD = f"""    <section class="ch-list ch-list-dark dm-prod" aria-labelledby="dmProd">
+      <div class="dm-prod-in">
+        <div class="dm-head dm-head-c"><h2 class="sg-h2" id="dmProd">Your AI Front Office on One Platform.</h2><p>Capture leads, book jobs, and level up your team 24/7.</p></div>
+        {"".join(_dmpillar(k, P) for k, P in enumerate(_PILLARS))}
+      </div>
+    </section>
+"""
+_dm_early = _DM_CUST[:_DM_CUST.index('    <section class="ch-list ch-list-dark">')]  # the Early Adopters film stays; the customer bento goes
 _dmmore = f"""    <div class="cr-page sg-page dm-more">
     <section class="sg-sec dm-calls" aria-labelledby="dmCalls">
       <div class="cr-wrap">
@@ -1452,11 +1519,12 @@ _dmmore = f"""    <div class="cr-page sg-page dm-more">
         <ul class="dm-acc-row">{_dmcalls}</ul>
       </div>
     </section>
-{_DM_CUST}    </div>
+{_dm_early}{_DM_PROD}    </div>
 {_DM_CTRL}
   </main>
-{_dmclose}"""
-_dm = demo.replace('<link rel="stylesheet" href="demo.css', '<link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}" />\n  <link rel="stylesheet" href="demo.css', 1)
+{_dmclose}
+{footer}"""  # (Dec 15) Esteban: the demo page gets the site footer
+_dm = demo.replace('<link rel="stylesheet" href="demo.css', '<link rel="stylesheet" href="stack.css?v={V}" />\n  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="compare.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}" />\n  <link rel="stylesheet" href="demo.css', 1)
 _dm = _dm.replace('<body class="cms dm-body">', '<body class="cms dm-body dm-long">', 1)
 _dm = _dm.replace('  <main class="dm" id="demoPage">', '  <main id="demoPage">\n  <div class="dm">', 1)
 # the industries ticker stays where it was: along the foot of the first screen, straight under the form
@@ -1464,8 +1532,10 @@ _fi = _dm.index('  <footer class="dm-foot">'); _fj = _dm.index('</footer>', _fi)
 _foot = _dm[_fi:_fj].replace('<footer class="dm-foot">', '<div class="dm-foot">', 1)[:-len('</footer>')] + '</div>'
 _dm = _dm[:_fi] + _dm[_fj:]
 _dm = _dm.replace('  </main>\n', '  </div>\n' + _foot + '\n' + _dmmore + '\n', 1)
+# (Dec 15) Esteban: a fixed Book a Demo button that slides in once the form has scrolled out of view (demo.js, .dm-fab in demo.css)
+_dm = _dm.replace('</body>', '  <a class="btn dm-fab" id="dmFab" href="#demoPage" data-variant="shift" data-tone="navy" data-size="lg" aria-hidden="true" tabindex="-1">Book a Demo</a>\n</body>', 1)
 assert '  <script src="demo.js?v={V}"></script>' in _dm  # the f-string above already turned {{V}} into {V}
-_dm = _dm.replace('  <script src="demo.js?v={V}"></script>', '  <script src="demo.js?v={V}"></script>\n  <script src="features/orbit.js"></script>\n  <script>window.avocaOrbit = AvocaOrbit.mount(document.getElementById("orbitMount"));</script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="sky.js?v=1"></script>\n  <script src="stripes.js"></script>\n  <script src="careers.js?v={V}"></script>\n  <script src="customers.js?v={V}"></script>\n  <script src="early.js?v={V}"></script>', 1)
+_dm = _dm.replace('  <script src="demo.js?v={V}"></script>', '  <script src="demo.js?v={V}"></script>\n  <script src="footer-mark.js?v=7"></script>\n  <script src="stack.js?v={V}"></script>\n  <script src="cp-moments.js?v={V}"></script>\n  <script src="features/orbit.js"></script>\n  <script>window.avocaOrbit = AvocaOrbit.mount(document.getElementById("orbitMount"));</script>\n  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>\n  <script src="sky.js?v=1"></script>\n  <script src="stripes.js"></script>\n  <script src="careers.js?v={V}"></script>\n  <script src="customers.js?v={V}"></script>\n  <script src="early.js?v={V}"></script>', 1)
 open("demo.html", "w").write(_dm.replace("{V}", V).replace("{{V}}", V))
 
 # ---------------- Partner pages (Figma 2474:3256): the Book a Demo page co-branded "Avoca × Partner", with the partner's offer on the rule ----------------
@@ -1731,16 +1801,16 @@ def _sgmodal(P):
     dots = "".join(f'<i{" class=is-on" if k == 0 else ""}><b></b></i>' for k in range(len(M["slides"])))
     n = iter(("Get Started", "Book a Demo"))
     form = re.sub(r'<button type="submit" class="btn"[^>]*>[^<]*</button>', lambda m: f'<button type="submit" class="btn" data-variant="block" data-blk="full" data-tone="navy" data-size="lg"><span class="btn-label">{next(n)}</span>{BLK}</button>', CP_FORM)
-    form = form.replace('<p class="cta-err" hidden>', f'<label class="dm-ok"><input type="checkbox" required><span>{_e(M["consent"])}</span></label>\n          <p class="cta-err" hidden>', 1)
+    form = form.replace('<p class="cta-err" hidden>', f'<p class="dm-terms">{_e(M["consent"]).replace("Terms and Conditions", "<a href=\"/legal/terms-and-conditions\">Terms and Conditions</a>")}</p>\n          <p class="cta-err" hidden>', 1)
     if M.get("form"):  # (Dec 11) PE: no demo booking; email + interests + note go to Slack #pe-nibbles via api/pe-lead.js (pe-form.js)
         F = M["form"]
         _box = "".join(f'<label class="dm-ok pe-int"><input type="checkbox" name="interest" value="{_e(t)}"><span>{_e(t)}</span></label>' for t in F["interests"])
         form = f'''<form class="pe-form" id="peForm" novalidate>
-          <label class="cta-email"><input type="email" name="email" placeholder="Work Email" aria-label="Work email" autocomplete="email" required maxlength="200"><svg class="cta-mail" data-lt="mail" viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 2l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+          <label class="cta-email"><input type="email" name="email" placeholder="Business Email" aria-label="Business email" autocomplete="email" required maxlength="200"><svg class="cta-mail" data-lt="mail" viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 2l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
           <label class="pe-note"><textarea name="note" rows="3" maxlength="2000" placeholder="{_e(F["note"])}" aria-label="{_e(F["note"])}"></textarea></label>
           <fieldset class="pe-ints"><legend>What would you like to talk about?</legend>{_box}</fieldset>
           <input class="pe-hp" type="text" name="company_site" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <p class="cta-err" hidden>Add in your work email.</p>
+          <p class="cta-err" hidden>Add in your business email.</p>
           <button type="submit" class="btn" data-variant="block" data-blk="full" data-tone="navy" data-size="lg"><span class="btn-label">{_e(F["button"])}</span>{BLK}</button>
           <p class="pe-fine">{_e(F["fine"])}</p>
         </form>
@@ -1780,7 +1850,7 @@ def _dm_simple(h, slug=None):
     h, n = re.subn(r'\n\s*<div class="dm-art".*?\n      </div>\n', "\n", h, count=1, flags=re.S); assert n == 1
     m = re.search(r'<form class="cta-form cta-step1" novalidate>(.*?)</form>', h, re.S); assert m
     email = re.search(r'<label class="cta-email">.*?</label>', m.group(1), re.S).group(0)
-    ok = re.search(r'<label class="dm-ok">.*?</label>', m.group(1), re.S).group(0)
+    ok = re.search(r'<p class="dm-terms">.*?</p>', m.group(1), re.S).group(0)
     err = re.search(r'<p class="cta-err" hidden>.*?</p>', m.group(1), re.S).group(0)
     h = h[:m.start()] + h[m.end():]
     h = h.replace('<form class="cta-form cta-step2" hidden novalidate>', f'<form class="cta-form cta-step2" novalidate>\n          {email}', 1)
@@ -1797,7 +1867,7 @@ def _dm_simple(h, slug=None):
                        lambda x: x.group(1) + f'<option selected>{opt}</option>', h, count=1, flags=re.S); assert n == 1, opt
     return h.replace('<div class="cta-steps" data-step="1">', '<div class="cta-steps" data-step="2" data-one>', 1)
 # industry page slug -> the form's Industry option (the hidden, pre-filled field above)
-_IND_OPT = {"hvac": "HVAC", "plumbing": "Plumbing", "electrical": "Electrical", "roofing": "Roofing", "pest-control": "Pest Control",
+_IND_OPT = {"hvac": "HVAC & Plumbing", "plumbing": "HVAC & Plumbing", "electrical": "Electrical", "roofing": "Roofing", "pest-control": "Pest Control",
             "restoration": "Restoration", "garage-door": "Garage Doors & Access", "energy": "Energy (Oil & Gas)", "auto": "Auto",
             "home-services": "Home Services (General)"}
 _IND_BAR = [("assets/l-sila.svg", "Sila Services"), ("assets/customers/brody-dark.svg", "Brody Pennell"), ("assets/l-apex.svg", "Apex Service Partners"),
@@ -1817,6 +1887,9 @@ def _iuc_section(I, first=None):
     f = f"data/iuc/{I['slug']}.json"
     demos = _j.load(open(f)) if _os.path.exists(f) else []
     if not demos: return ""
+    if I.get("iuc_mix"):  # (Dec 14) HVAC & Plumbing: each product's demo from the trade named in data/industries.json iuc_mix
+        _pool = {t: {d["kind"]: d for d in _j.load(open(f"data/iuc/{t}.json"))} for t in set(I["iuc_mix"].values())}
+        demos = [_pool[t][k] for k, t in I["iuc_mix"].items() if k in _pool[t]]
     if first: demos = sorted(demos, key=lambda d: d["kind"] != first)  # (Dec 14) an industry x product page opens on its own product's demo
     ps = []
     for n, d in enumerate(demos):
@@ -1841,6 +1914,7 @@ for I in _j.load(open("data/industries.json")):
     pg = pg.replace('<meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/" />', f'<meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/industry-{I["slug"]}" />', 1)
     assert 'class="era-ind"' in pg
     pg = pg.replace('aria-live="polite">every industry</span>', 'aria-live="polite">every moment</span>', 1).replace('aria-label="Choose an industry"', 'aria-label="Choose a product"', 1)  # (Dec 13) era.js lists products here
+    pg = pg.replace("02bg5JT02zXcM19B00wkrKM00kG01LeR024600RYg7vEABTf02M", I.get("hero_mux_m", ""))  # (Dec 14) phones play the trade's 9:16 cut (era.js, data-mux-m)
     pg = pg.replace("WFhFEADn97alnK3kTUPp3pQraP9vpYb3S1qixU6e7K00", I["hero_mux"])  # (Dec 13) the trade's own hero cut on Mux (data/industries.json hero_mux): data-mux + poster
     # Industry-Specific Use Cases (Figma Website 3509:4544) right after the product suite: Ava's demos, bundled by iuc-src
     # (Dec 14) Esteban: first section right below the hero fold, no corner dots on its top edge
@@ -1857,7 +1931,7 @@ for I in _j.load(open("data/industries.json")):
         _run = lambda hide: f'<div class="v3-logo-run"{' aria-hidden="true"' if hide else ''}>' + "".join(f'<img src="{s}" alt="{"" if hide else _h.escape(a)}" />' for s, a in _bar) + "</div>"
         pg = re.sub(r'<div class="v3-logo-track">.*?</div></div>', lambda m: f'<div class="v3-logo-track">{_run(False)}{_run(True)}</div>', pg, count=1, flags=re.S)
     # (Dec 14) Esteban: industry pages drop the "Built for every team in every trade" industries modules (carousel, bento, grid)
-    for _id in ("industries", "industriesB", "industriesG"):
+    for _id in ("industriesB",):  # (Dec 14) the carousel + grid variants are in the vault
         pg, _n = re.subn(r'\n  <!-- ============[^\n]*-->\n  <section class="[^"]*" id="' + _id + r'".*?\n  </section>\n', "\n", pg, count=1, flags=re.S)
         assert _n == 1, _id
     # (Dec 14) customer stories: stories.js keeps only this trade's customers (data-ind), and drops the section if it has none
@@ -2091,19 +2165,19 @@ for P in _sg:
 """ if P.get("trust") else ""}  </main>
 {close}
 {footer}
-  <script src="btn.js?v=22"></script>
+  <script src="btn.js?v=24"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
 {'  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>' + chr(10) if P["story"].get("video") else ""}  <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
   <script src="demo-modal.js?v={{V}}"></script>
-{('  <script src="stack.js?v=6"></script>\n  <script src="features.js?v=37"></script>\n' + _SG_FEAT_JS) if P.get("flow") else ""}
-  <script src="cta-form.js?v=7"></script>
+{('  <script>window.AvocaSys = window.AvocaSys || { step: 0, set(i) { this.step = i; } };</script>\n  <script src="features.js?v=37"></script>\n' + _SG_FEAT_JS) if P.get("flow") else ""}
+  <script src="cta-form.js?v=8"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=36"></script>
+  <script src="mobile.js?v=44"></script>
 </body>
 </html>
 """
@@ -2423,17 +2497,17 @@ outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" 
   </main>
 {_ob_close}
 {footer}
-  <script src="btn.js?v=22"></script>
+  <script src="btn.js?v=24"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="outbound.js?v={{V}}"></script>
-  <script src="cta-form.js?v=7"></script>
+  <script src="cta-form.js?v=8"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=36"></script>
+  <script src="mobile.js?v=44"></script>
 </body>
 </html>
 """
@@ -3014,17 +3088,17 @@ def _pr_page(P):
 ''' if stories else ""}{faq}  </main>
 {close}
 {_pr_links(footer)}
-  <script src="btn.js?v=22"></script>
+  <script src="btn.js?v=24"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="outbound.js?v={{V}}"></script>
-{pvjs}  <script src="cta-form.js?v=7"></script>
+{pvjs}  <script src="cta-form.js?v=8"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=36"></script>
+  <script src="mobile.js?v=44"></script>
 </body>
 </html>
 """
@@ -3147,6 +3221,12 @@ def _ip_page(I, slug, label, o, biz=None):
     html = html.replace("</head>", '  <link rel="stylesheet" href="iuc.css?v={V}" />\n  <link rel="stylesheet" href="ip.css?v={V}" />\n'
                         f'  <link rel="canonical" href="https://avoca-homepage-prototype.vercel.app/industry-{trade_slug}-{slug}" />\n</head>', 1)
     html = html.replace("</body>", '  <script src="iuc.js?v={V}"></script>\n  <script src="ip.js?v={V}"></script>\n</body>', 1)
+    # (Dec 14) Esteban: every Book a Demo on an industry x product page opens the industry page's demo modal, Industry pre-filled
+    html = html.replace("<body ", "<body data-page-modal ", 1)
+    if "demo-modal.css" not in html: html = html.replace("</head>", '  <link rel="stylesheet" href="demo-modal.css?v={V}" />\n</head>', 1)
+    assert '  <script src="cta-form.js' in html
+    html = html.replace('  <script src="cta-form.js', _dm_simple(_sgmodal(_IND_MODAL), trade_slug) + '\n  <script src="cta-form.js', 1)
+    html = html.replace("</body>", '  <script src="demo-modal.js?v={V}"></script>\n</body>', 1)
     return html
 _ip_n = 0
 for I in _j.load(open("data/industries.json")):
@@ -3254,7 +3334,7 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
     <div class="pt-modal-bar"><h2 id="ptModalTitle">Partner application</h2><button type="button" class="pt-modal-x" aria-label="Close" data-close><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
     <iframe title="Partner application form" loading="lazy"></iframe>
   </dialog>
-  <script src="btn.js?v=22"></script>
+  <script src="btn.js?v=24"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -3265,7 +3345,7 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=36"></script>
+  <script src="mobile.js?v=44"></script>
 </body>
 </html>
 """
@@ -3291,13 +3371,13 @@ _rfform = f"""<div class="rf-card" data-step="1">
             <h3>{_e(_RFF["you"])}</h3>
             <div class="cta-fields">{_rf_field("name", "Full name", auto="name")}{_rf_field("email", "Email", "email", auto="email")}{_rf_field("phone", "Phone number (optional)", "tel", False, "tel")}{_rf_field("company", "Company name", auto="organization")}</div>
             <p class="rf-err" hidden>Add in the required fields.</p>
-            <button class="btn" data-variant="shift" data-tone="navy" data-size="lg" type="submit"><span class="btn-label">{_e(_RFF["next"])}</span></button>
+            <button class="btn" data-variant="block" data-blk="full" data-blk-lock data-tone="navy" data-size="lg" type="submit"><span class="btn-label">{_e(_RFF["next"])}</span>{BLK}</button>
           </form>
           <form class="rf-step" data-n="2" hidden novalidate>
             <h3>{_e(_RFF["them"])}</h3>
             <div class="cta-fields">{_rf_field("ref_name", "Their full name")}{_rf_field("ref_email", "Their email", "email")}{_rf_field("ref_phone", "Their phone number (optional)", "tel", False)}{_rf_field("ref_company", "Their company name")}</div>
             <p class="rf-err" hidden>Add in the required fields.</p>
-            <button class="btn" data-variant="shift" data-tone="navy" data-size="lg" type="submit"><span class="btn-label">{_e(_RFF["send"])}</span></button>
+            <button class="btn" data-variant="block" data-blk="full" data-blk-lock data-tone="navy" data-size="lg" type="submit"><span class="btn-label">{_e(_RFF["send"])}</span>{BLK}</button>
             <button class="rf-back" type="button">Back</button>
           </form>
           <div class="rf-done" hidden><h3>{_e(_RFF["done_title"])}</h3><p>{_e(_RFF["done_body"])}</p></div>
@@ -3341,18 +3421,18 @@ refer = rfhead.replace("{TITLE}", f'{_e(_rf["seo_title"])} | Avoca') + "\n" + to
     </section>
   </main>
 {footer}
-  <script src="btn.js?v=22"></script>
+  <script src="btn.js?v=24"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
   <script src="demo-modal.js?v={{V}}"></script>
   <script src="refer.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=36"></script>
+  <script src="mobile.js?v=44"></script>
 </body>
 </html>
 """
-refer = refer.replace('  <script src="segments.js', '  <script src="cta-form.js?v=7"></script>\n  <script src="segments.js', 1)
+refer = refer.replace('  <script src="segments.js', '  <script src="cta-form.js?v=8"></script>\n  <script src="segments.js', 1)
 open("refer.html", "w").write(refer.replace("{V}", V))
 print("built refer.html")
 
@@ -3539,13 +3619,13 @@ presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class=
     </section>
   </main>
 {footer}
-  <script src="btn.js?v=22"></script>
+  <script src="btn.js?v=24"></script>
   <script src="nav.js?v=1794969011"></script>
   <script src="press-kit.js?v={{V}}"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=36"></script>
+  <script src="mobile.js?v=44"></script>
 </body>
 </html>
 """
@@ -3555,7 +3635,7 @@ print("built press-kit.html")
 # ---------------- Attract (hand-built landing page, not generated here): the same site nav, phone menu and nav styles as
 # every other page, written into its marked blocks so it follows index.html (Carey, Slack 2026-12-09) ----------------
 _at = open("attract.html").read()
-_at_css = "\n".join(re.search(rf'  <link rel="stylesheet" href="{f}(\?v=[^"]*)?" />', src).group(0) for f in ("buttons.css", "styles.css", "nav.css", "mobile.css"))
+_at_css = "\n".join(re.search(rf'  <link rel="stylesheet" href="{f}(\?v=[^"]*)?" />', src).group(0) for f in ("buttons.css", "tokens.css", "visual.css", "styles.css", "nav.css", "mobile.css"))
 _at_nav = f'''  <section class="hero hero-slim as-navwrap" aria-label="Avoca">
     <div class="hero-inner">
 {nav}
@@ -3571,10 +3651,17 @@ print("built attract.html (shared nav)")
 # ---------------- Vault (vault.html): sections taken off live pages, kept whole so they can be pulled back later.
 # Each entry is tagged with the page it lived on and the day it came off. Gated by middleware.js (VAULT_PASSWORD) + noindex.
 # To retire a section: cut its markup into archive/<page>-<name>.html and add a row to _VAULT. ----------------
+_VAULT_HOME = [("Home", "index.html", "Dec 14, 2026", t, open(f"archive/{f}").read()) for f, t in (
+    ("home-retro-masthead.html", "Retro carousel masthead (?era=retro)"), ("home-customers.html", "The AI partner for 1,000+ businesses"),
+    ("home-industries-carousel.html", "Industries carousel (variant A)"), ("home-industries-grid.html", "Industries grid sliders (variant G)"),
+    ("home-verticals.html", "Real Work for Real Technicians"), ("home-avo.html", "Avo at the centre"))]
 _VAULT = [
     ("Home", "index.html", "Dec 11, 2026", "Turn every first call into a customer for life", open("archive/home-growth.html").read()),
     ("Podcast", "podcast.html", "Dec 11, 2026", "Stories from the ground up (story band + episodes)", _pod_more),
-] + _VAULT_LATER
+    ("Changelog", "changelog.html", "Dec 14, 2026", "Avoca by the numbers (waiting on real figures)", _stats),
+    ("Outbound", "outbound.html", "Dec 7, 2026", "What the data shows", _ob_data),
+    ("Outbound", "outbound.html", "Dec 7, 2026", "ROI", _ob_roi),
+] + _CP_VAULT + _VAULT_HOME + _VAULT_LATER
 _vrows = "".join(f'''  <section class="vt-entry" id="vault-{i}">
     <header class="vt-tag"><span class="vt-from">From: <a href="{pg}">{name}</a> <code>{pg}</code></span><span class="vt-title">{_ph.escape(t)}</span><span class="vt-date">Removed {d}</span></header>
 {html}
@@ -3600,6 +3687,25 @@ vault = head.replace("{TITLE}", "Vault | Avoca").replace("<head>", '<head>\n  <m
 ''' + btail.replace("</body>", _more_js + "</body>")
 open("vault.html", "w").write(vault.replace("{V}", V).replace("{{V}}", V))
 print("built vault.html")
+
+# ---------------- (Dec 15) Esteban: on phones the closing CTA is a Book a Demo button that opens the demo modal, so every page
+# with the closing form carries the modal (pages that already have one keep theirs)
+_dm_all = _sgmodal(_IND_MODAL)
+for _f in sorted(glob.glob("*.html")):
+    _p = open(_f).read()
+    if _p.count('id="demoModal"') > 1 and "<!-- dm-all -->" in _p:  # a page built from index.html that brings its own modal
+        _p = re.sub(r"\n?<!-- dm-all -->.*?<!-- /dm-all -->", "", _p, flags=re.S)
+        open(_f, "w").write(_p)
+        continue
+    if 'class="cta-m"' not in _p or 'id="demoModal"' in _p or '<script src="cta-form.js' not in _p:
+        continue
+    if 'href="demo-modal.css' not in _p:
+        _p = _p.replace("</head>", f'  <link rel="stylesheet" href="demo-modal.css?v={V}" />\n</head>', 1)
+    _p = _p.replace('  <script src="cta-form.js', "<!-- dm-all -->" + _dm_all.replace("{V}", V).replace("{{V}}", V) + "<!-- /dm-all -->" + '\n  <script src="cta-form.js', 1)
+    if 'src="demo-modal.js' not in _p:
+        _p = _p.replace("</body>", f'  <script src="demo-modal.js?v={V}"></script>\n</body>', 1)
+    open(_f, "w").write(_p)
+    print(f"demo modal added: {_f}")
 
 # ---------------- Live URLs (Dec 14): internal links -> www.avoca.ai paths, <base href="/"> on every page (see liveurls.py)
 import liveurls as _lu

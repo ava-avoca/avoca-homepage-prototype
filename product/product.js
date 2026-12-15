@@ -245,21 +245,26 @@
   // phase for this step: dots → open → hand (step 0); hug → leads (step 1); → call (step 2+).
   // Any step can be reached from any other: the five dots always morph directly from wherever they are; leaving the live
   // sites (hand) first snaps placeholders onto the hugged frames (hug) so the morph starts from what's on screen.
-  function usePhase(live, step) {
-    const [ph, setPh] = useState("dots");
+  const PH_OF = (step) => step === 0 ? "open" : step === 1 ? "leads" : step === 2 ? "call" : step === 3 ? "ob" : step === 6 ? "job" : step === 4 ? "soon" : "os";
+  function usePhase(live, step, direct) {
+    // (Dec 14) direct (phones, one stage per step): start already in this step's layout, so nothing morphs in from the dots
+    const [ph, setPh] = useState(direct ? PH_OF(step) : "dots");
     useEffect(() => {
       const ts = [], at = (ms, p) => ts.push(setTimeout(() => setPh(p), ms));
+      if (direct) return () => ts.forEach(clearTimeout); // step 0 hands off once its sites frame has loaded (VSites)
       if (!live) setPh("dots");
       else if (step === 0) { setPh("open"); at(HANDOFF, "hand"); }
       else if (step === 1) { setPh((cur) => (cur === "leads" || cur === "call" ? cur : "hug")); at(60, "leads"); } // sites (or the call) morph straight into the lead bubbles
       else { const to = step === 2 ? "call" : step === 3 ? "ob" : step === 6 ? "job" : step === 4 ? "soon" : "os"; /* Coach + AI OS parked for now ("co" / "os" kept below) */ setPh((cur) => (cur === "hand" || cur === "open" ? "hug" : cur)); at(60, to); } // straight from whatever is on screen
       return () => ts.forEach(clearTimeout);
     }, [live, step]);
-    return ph;
+    return [ph, setPh];
   }
 
-  function VSites({ live, step }) {
-    const frame = useRef(null), ph = usePhase(live, step);
+  function VSites({ live, step, direct }) {
+    const frame = useRef(null), [ph, setPh] = usePhase(live, step, direct), [loaded, setLoaded] = useState(false);
+    // (Dec 14) phones: the frame swap waits for the sites iframe, so it never shows half-loaded and then restarts
+    useEffect(() => { if (!direct || step !== 0 || !loaded) return; const t = setTimeout(() => setPh("hand"), 350); return () => clearTimeout(t); }, [loaded]);
     const send = (msg) => { const f = frame.current; f && f.contentWindow && f.contentWindow.postMessage(msg, "*"); };
     useEffect(() => { if (ph === "hand") send({ play: true }); else if (ph === "dots" || ph === "open") send({ reset: true }); }, [ph]);
     const pos = P[ph] || (ph === "fold" ? P.hug : P.open);
@@ -287,7 +292,7 @@
             role=${ring && i <= last ? "button" : null} aria-label=${ring && i <= last ? (D[i].name + (D[i].lab ? " · " + D[i].lab : "")) : null} aria-pressed=${ring && i <= last ? String(i === act) : null}></div></div>`)}
         <span class="cpbg" aria-hidden="true"></span>
         <span class="soon">Coming soon</span>
-        <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=7" title="Customer landing pages" loading="eager"></iframe>
+        <iframe class="stats" ref=${frame} src="product/sites-stats.html?v=7" title="Customer landing pages" loading="eager" onLoad=${() => setLoaded(true)}></iframe>
       </div>
       <svg class="wires" viewBox="0 0 720 752" aria-hidden="true">
         ${[192, 318, 402, 486, 570].map((x, k) => html`<path d=${`M${x} 156 V214`} pathLength="1" style=${{ "--d": 800 + k * 50 + "ms" }} />`)}
@@ -341,7 +346,7 @@
   }
 
   /* ---------------- stage + scaling + wiring ---------------- */
-  function ProductStage({ variant, step, live }) {
+  function ProductStage({ variant, step, live, direct }) {
     const ref = useRef(null), [k, setK] = useState(1);
     useLayoutEffect(() => {
       const el = ref.current.parentElement;
@@ -352,7 +357,7 @@
       };
       fit(); const ro = new ResizeObserver(fit); ro.observe(el); return () => ro.disconnect();
     }, []);
-    return html`<div class="pd-fit" ref=${ref}><div class="pd-cv" style=${{ transform: `translate(-50%, -50%) scale(${k})` }}><${VSites} step=${step} live=${live} /></div></div>`;
+    return html`<div class="pd-fit" ref=${ref}><div class="pd-cv" style=${{ transform: `translate(-50%, -50%) scale(${k})` }}><${VSites} step=${step} live=${live} direct=${direct} /></div></div>`;
   }
 
   // the product section is variant A ("Window") only; the A/B toggle and variants B/C are gone
@@ -403,6 +408,20 @@
     });
     const now = byView ? (panelSeen || step > 0) : (r.top <= 1 || step > 0);
     if (now !== live) { live = now; render(); }
+  }
+  // (Dec 14) phones: no sticky panel. Each visible step gets its own stage, fixed to that step's moment, and plays while it's on screen
+  if (phone.matches) {
+    [...document.querySelectorAll("#features .ft-item:not([hidden])")].forEach((it) => {
+      const st = +(it.dataset.sys || it.dataset.i), box = document.createElement("div"), m = document.createElement("div");
+      box.className = "ft-mpanel"; box.setAttribute("aria-hidden", "true"); m.className = "pd-m"; box.appendChild(m); it.appendChild(box);
+      const tg = it.querySelector(".ft-tags"); if (tg) box.after(tg); // (Dec 14) tags at the bottom, under the moment
+      // mounted the first time it's mostly on screen, already in its final layout: only this step's own content plays
+      const io = new IntersectionObserver(([e]) => {
+        if (e.intersectionRatio < .35) return; io.disconnect();
+        ReactDOM.createRoot(m).render(html`<${ProductStage} variant=${variant} step=${st} live=${true} direct=${true} />`);
+      }, { threshold: [0, .35, .7] });
+      io.observe(box);
+    });
   }
   addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
   addEventListener("resize", () => { if (!raf) raf = requestAnimationFrame(tick); });

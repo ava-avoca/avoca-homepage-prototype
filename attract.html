@@ -29,8 +29,11 @@
       'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
       })(window,document,'script','dataLayer','GTM-PVTB7CCB');
   </script>
-  <script id="osano-cmp" src="https://cmp.osano.com/Lv65TThgA6/518078e9-f2ac-4ad0-9f34-4d7cde38cac5/osano.js?v=1797277424" defer></script>
-  <script src="/consent.js?v=3" defer></script>
+  <!-- (Dec 14) Lottie icons load as plain tags ahead of Osano: injected later (btn.js), Osano held them back and every arrow stayed static -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js" defer></script>
+  <script src="/lottie-icons.js?v=7" defer></script>
+  <script id="osano-cmp" src="https://cmp.osano.com/Lv65TThgA6/518078e9-f2ac-4ad0-9f34-4d7cde38cac5/osano.js?v=1797355986" defer></script>
+  <script src="/consent.js?v=4" defer></script>
   <style id="osano-widget-off">.osano-cm-widget{display:none!important}</style>
   <base href="/">
   <meta name="avoca-page" content="attract">
@@ -49,13 +52,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Special+Gothic+Condensed+One&family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet" />
   <link rel="icon" href="assets/logo-icon.svg" />
   <!-- shared nav styles: filled from index.html by build-pages.py -->
-  <link rel="stylesheet" href="buttons.css?v=10" />
-  <link rel="stylesheet" href="styles.css?v=1797025869" />
+  <link rel="stylesheet" href="buttons.css?v=12" />
+  <link rel="stylesheet" href="tokens.css?v=11" />
+  <link rel="stylesheet" href="visual.css?v=1797300468" />
+  <link rel="stylesheet" href="styles.css?v=1797300470" />
   <link rel="stylesheet" href="nav.css?v=1796947401" />
-  <link rel="stylesheet" href="mobile.css?v=42" />
+  <link rel="stylesheet" href="mobile.css?v=77" />
   <!-- /shared nav styles -->
   <link rel="stylesheet" href="attract.css?v=4" />
   <link rel="stylesheet" href="attract-form.css?v=2" />
+  <script src="tap-hover.js?v=1" defer></script>
+  <link rel="stylesheet" href="sheet.css?v=2" />
+  <script src="sheet.js?v=4" defer></script>
+  <link rel="stylesheet" href="swipe.css?v=3" />
+  <script src="swipe.js?v=2" defer></script>
 </head>
 <body class="cms as-body">
   <noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id=GTM-PVTB7CCB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -73,7 +83,7 @@
             </span>
           </a>
           <button type="button" class="nav-link nav-item nav-trigger" data-menu="serve" aria-expanded="false" aria-controls="np-serve">Who We Serve <span class="nav-ind" aria-hidden="true"><i></i><i></i></span></button>
-          <button type="button" class="nav-link nav-item nav-trigger" data-menu="solutions" aria-expanded="false" aria-controls="np-solutions">Solutions <span class="nav-ind" aria-hidden="true"><i></i><i></i></span></button>
+          <button type="button" class="nav-link nav-item nav-trigger" data-menu="solutions" aria-expanded="false" aria-controls="np-solutions">Products <span class="nav-ind" aria-hidden="true"><i></i><i></i></span></button>
           <button type="button" class="nav-link nav-item nav-trigger" data-menu="explore" aria-expanded="false" aria-controls="np-explore">Explore <span class="nav-ind" aria-hidden="true"><i></i><i></i></span></button>
           <a href="/customers" class="nav-link nav-item nav-customers" href="/customers">Customers</a>
           <div class="nav-actions">
@@ -93,9 +103,8 @@
             <div class="np-col np-c1">
               <p class="np-eyebrow">Agents for all trades <i class="np-se"></i></p>
               <div class="np-grid np-big">
-                <a href="/industries/hvac" class="np-link">HVAC</a>
+                <a href="/industries/hvac" class="np-link">HVAC &amp; Plumbing</a>
                 <a href="/industries/junk-removal" class="np-link">Junk Removal</a>
-                <a href="/industries/plumbing" class="np-link">Plumbing</a>
                 <a href="/industries/movers" class="np-link">Movers</a>
                 <a href="/industries/home-services" class="np-link">Home Services</a>
                 <a href="/industries/garage-door" class="np-link">Garage Door</a>
@@ -222,13 +231,14 @@
     <div class="m-stage">
       <nav class="m-links">
         <button type="button" class="m-item" data-panel="serve"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Who We Serve</span><i class="m-chev" aria-hidden="true">›</i></button>
-        <button type="button" class="m-item" data-panel="solutions"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Solutions</span><i class="m-chev" aria-hidden="true">›</i></button>
+        <button type="button" class="m-item" data-panel="solutions"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Products</span><i class="m-chev" aria-hidden="true">›</i></button>
         <button type="button" class="m-item" data-panel="explore"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Explore</span><i class="m-chev" aria-hidden="true">›</i></button>
         <a href="/customers" class="m-item m-plain"><span class="m-label">Customers</span></a>
+        <a href="https://app.avoca.ai" class="m-item m-plain"><span class="m-label">Log in</span></a>
       </nav>
       <div class="m-sub" aria-live="polite"></div>
     </div>
-    <div class="m-actions"><a href="https://app.avoca.ai" class="m-signin">Log in</a><a href="/try-avoca" class="m-login">Talk to our AI</a><a href="/demo" class="m-demo">Book a Demo</a></div>
+    <div class="m-actions"><a href="/demo" class="m-demo">Book a Demo</a><a href="/try-avoca" class="m-login">Talk to our AI</a></div>
   </div>
   <!-- /shared nav -->
   <!-- Ported from avoca-next PR #30986 (/attract, dark beams). The password gate is left out here. -->
@@ -254,13 +264,13 @@
         <div class="cta-steps" data-step="1" data-title2="Tell us about your business" data-chili="https://avoca.chilipiper.com/router/phased-demo---2026-territories---master-inbound-router">
           <div class="cta-sub"><span class="cta-seg"><i></i></span><h2 class="cta-title" id="asDemoTitle">Get early access</h2><span class="cta-seg"><i></i></span></div>
         <form class="cta-form cta-step1" novalidate>
-          <label class="cta-email"><input type="email" placeholder="Work Email" aria-label="Work email" autocomplete="email"><svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 2l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
-          <p class="cta-err" hidden>Add in your work email.</p>
+          <label class="cta-email"><input type="email" placeholder="Business Email" aria-label="Business email" autocomplete="email"><svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 2l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+          <p class="cta-err" hidden>Add in your business email.</p>
           <button type="submit" class="btn as-form-btn">Continue</button>
         </form>
         <form class="cta-form cta-step2" hidden novalidate>
           <div class="cta-fields">
-            <label class="cta-f cta-wide"><select required><option value="" selected disabled hidden>Industry</option><option>HVAC</option><option>Plumbing</option><option>Electrical</option><option>Roofing</option><option>Pest Control</option><option>Restoration</option><option>Garage Doors & Access</option><option>Energy (Oil & Gas)</option><option>Auto</option><option>Home Services (General)</option><option>Other</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
+            <label class="cta-f cta-wide"><select required><option value="" selected disabled hidden>Industry</option><option>HVAC & Plumbing</option><option>Electrical</option><option>Roofing</option><option>Pest Control</option><option>Restoration</option><option>Garage Doors & Access</option><option>Energy (Oil & Gas)</option><option>Auto</option><option>Home Services (General)</option><option>Other</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
             <label class="cta-f"><input type="tel" placeholder="Phone Number" autocomplete="tel"></label>
             <label class="cta-f"><input type="text" placeholder="Company name" autocomplete="organization"></label>
             <label class="cta-f"><select required><option value="" selected disabled hidden>Company Location</option><option>United States</option><option>Canada</option><option>Australia</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
@@ -403,7 +413,7 @@ void main() {
   </script>
   <script src="btn.js?v=19"></script>
   <script src="nav.js?v=1794969011"></script>
-  <script src="mobile.js?v=36"></script>
+  <script src="mobile.js?v=43"></script>
   <script src="cta-form.js?v=7"></script>
 </body>
 </html>

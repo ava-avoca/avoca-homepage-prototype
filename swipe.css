@@ -1,0 +1,31 @@
+/* (Dec 15) Esteban: one phone UX for every row of cards that used to fold into a vertical accordion: a horizontal swiper
+   (next card peeks in, snaps) with page dots under it. swipe.js adds .m-swipe to the row and builds the dots. */
+.m-dots { display: none; }
+.m-swipe { display: flex !important; flex-direction: row !important; height: auto !important; gap: 8px !important; overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; scroll-padding: 0 20px; margin-left: -20px !important; margin-right: -20px !important; padding: 0 20px !important;
+  scrollbar-width: none; overscroll-behavior-x: contain; }
+.m-swipe::-webkit-scrollbar { display: none; }
+.m-swipe > * { flex: 0 0 86% !important; height: var(--sw-h, 440px) !important; scroll-snap-align: start; display: block !important; transition: none !important; }
+.m-dots.on { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.m-dot-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.m-dots .m-arw { all: unset; cursor: pointer; display: grid; place-items: center; width: 44px; height: 44px; flex: none; background: var(--navy); color: var(--cream); transition: background-color .2s; }
+.m-dots .m-arw:active, .m-dots .m-arw:focus-visible { background: var(--blue); }
+.m-dots .m-arw svg { width: 17px; height: 17px; }
+.m-dots.dark .m-arw { background: var(--cream); color: var(--navy); }
+.m-dot-row button { all: unset; cursor: pointer; width: 8px; height: 8px; background: color-mix(in srgb, var(--navy) 22%, transparent); transition: background-color .25s, width .35s cubic-bezier(.16,1,.3,1); }
+.m-dot-row button[aria-selected="true"] { width: 22px; background: var(--navy); }
+.m-dots.dark .m-dot-row button { background: color-mix(in srgb, var(--cream) 30%, transparent); }
+.m-dots.dark .m-dot-row button[aria-selected="true"] { background: var(--cream); }
+/* every card shows its open face, so the peeking neighbour reads as a card, not a folded strip */
+.m-swipe > .ch-pan { --sw-h: 440px; }
+.m-swipe .ch-pan-body { opacity: 1; visibility: visible; transition: none; }
+.m-swipe .ch-pan::after { opacity: 1; }
+.m-swipe .ch-pan-tab { display: none; }
+.m-swipe .ch-pan-img { transform: none; }
+.m-swipe .ch-pan-play { opacity: 1; pointer-events: auto; }
+.m-swipe .ch-pan-body { padding: 24px 24px 88px; } /* the stat sits above Read More instead of running into it */
+.m-swipe .ch-pan-stat { max-width: none; }
+.m-swipe > .dm-acc { --sw-h: 612px; position: relative; }
+.m-swipe .dm-acc-body { min-width: 0; opacity: 1; visibility: visible; transition: none; }
+.m-swipe .dm-acc .dm-acc-tag { inset: 20px auto auto 20px; padding: 12px 18px; background: #fff; box-shadow: 4px 4px 0 var(--ink); cursor: default; }
+.m-dots .m-arw svg[data-lt-flip] { transform: scaleX(-1); }

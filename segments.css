@@ -1561,3 +1561,71 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
 /* (Dec 14) PE modal in the industry pages' simple card: the form lines up with the title (40px sides, 24px on phones) */
 dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 40px 36px; }
 @media (max-width: 860px) { dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 24px 28px; } }
+
+/* (Dec 15) PE band: skeletons where the case-study photos and logos are still to come */
+.cp-bx > .bx.bx-skel:not(.bx-case) { background: #1a2440; }
+.cp-bx > .bx.bx-skel > img:not(.bx-qlogo):not(.bx-logo), .cp-bx > .bx.bx-skel .bx-img img { opacity: 0; }
+.cp-bx > .bx.bx-tall.bx-skel { background: #1a2440; }
+.cp-bx > .bx.bx-skel .bx-img { background: #1a2440; }
+.cp-bx > .bx.bx-skel .bx-img::before, .cp-bx > .bx.bx-skel .bx-img::after { display: none; }
+.cp-bx > .bx > .bx-logo-skel { display: block; width: 110px !important; height: 24px !important; background: rgba(248,246,242,.18); }
+.cp-bx > .bx.bx-quote img.bx-qlogo.bx-qlogo-skel { width: 120px !important; height: 26px !important; background: color-mix(in srgb, var(--navy) 12%, transparent); filter: none !important; }
+.cp-bx > .bx > img.bx-logo[src*="fhfurr-logo"] { filter: none !important; height: 44px !important; max-width: 150px; } /* full-colour lockup with its own outline: a flat-white mark would lose it */
+/* (Dec 15) Esteban, phones: the hero photos sit higher and a little smaller so the backer logos start to show in the first screen */
+@media (max-width: 760px) {
+  .sg-hero-cr .cr-cluster { aspect-ratio: 402 / 196; }
+  .sg-hero-cr .cr-ph { top: calc(var(--mt) * .78); left: calc(var(--ml) * .78 + 4vw); width: calc(var(--mw) * .78); height: calc(var(--mh) * .78); }
+  .sg-hero-cr .cr-hero-in { row-gap: 24px; padding-bottom: 28px; }
+}
+/* (Dec 15) Esteban, phones: the "see more" fade starts after the Trusted-by card instead of washing over it */
+@media (max-width: 760px) {
+  .pf-bento { max-height: 1690px; padding-bottom: 0 !important; } /* fade starts under the Landmark / Left Lane row (Dec 15) */
+  .pf-fade { height: 138px; background: linear-gradient(to bottom, color-mix(in srgb, var(--cream) 0%, transparent), var(--cream) 72%); }
+  .pf-more { bottom: 28px; }
+}
+/* (Dec 15) Esteban, phones (pj-flat): only the solution side, its animation then its text; the header is just the solution title.
+   The pin keeps no sticky offset, so the cards no longer run past the section into the next one */
+.sg-pj.pj-flat .sg-pj-pin { position: static !important; top: auto !important; }
+.sg-pj.pj-flat :is(.pj-t, .pj-art).pj-prob { display: none !important; }
+.sg-pj.pj-flat .pj-stack > .pj-t.pj-sol, .sg-pj.pj-flat .pj-t.pj-sol { margin-top: 0; }
+.sg-pj.pj-flat .sg-pb-art { display: block; aspect-ratio: 4 / 3; }
+/* (Dec 15) phones: no scroll scrub in the flat layout, so each card's drawing plays through once as it comes into view (segments.js adds .is-play) */
+.sg-pj.pj-flat .sg-pb.is-play :is(.pa-draw, .pa-xg, .pa-ring, .pa-dim, .pa-node, .pa-sq, .pa-wf, .pa-mark, .pa-copy, .pa-adopt, .pa-bar) { animation: var(--a) 3.6s cubic-bezier(.6, 0, .25, 1) var(--d, 0s) both; }
+.sg-pj.pj-flat .sg-pb.is-play .pa-stage { animation: paCam 3.6s cubic-bezier(.6, 0, .25, 1) both; }
+.sg-pj.pj-flat .sg-pb.is-play .pa-stage { animation: paCam 3.6s cubic-bezier(.6, 0, .25, 1) both; }
+/* PE portfolio on phones (Dec 15): the blue "Trusted by" tile sits right under the first 4 logos, text set large across the tile */
+@media (max-width: 760px) {
+  .pf-lead p.pf-cred { font-size: clamp(2.125rem, 10vw, 2.75rem) !important; line-height: 1.02 !important; max-width: none; }
+  .pf-lead { padding: 24px 22px; }
+}
+/* "One view / Every brand" in the house display face (Dec 15) */
+.sg-view-copy h2 { font: 400 clamp(3rem, 5vw, 5.5rem)/.92 var(--display, "Special Gothic Condensed One"), "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: -.005em; }
+@media (max-width: 760px) { .sg-view-copy h2 { font-size: clamp(2.75rem, 13vw, 3.5rem); } }
+/* phones (Dec 15): big portfolio tiles drop to the Flint Group size (full width, one row); segments.js keeps two from stacking */
+@media (max-width: 760px) { .pf-tile[data-size="xl"], .pf-tile[data-size="lg"] { grid-column: span 2; grid-row: span 1; } .pf-tile[data-size="xl"] .pf-logo { width: 52%; height: 46px; } }
+/* phones (Dec 15): "One view" reads header → product video → feature list, in flow instead of stacked over the footage */
+@media (max-width: 760px) {
+  .sg-view { height: auto !important; min-height: 0 !important; display: flex; flex-direction: column; padding: 72px 0 56px; }
+  .sg-view-copy { position: static !important; order: 1; padding: 0 var(--pad); }
+  .sg-view-stage { position: relative !important; inset: auto !important; order: 2; margin: 32px 0 8px; }
+  .sg-view-video { position: static !important; display: block; width: 100% !important; height: auto !important; max-height: none !important; aspect-ratio: 4 / 3; object-fit: cover; object-position: left center; -webkit-mask-image: none; mask-image: none; }
+  .sg-view-feats { position: static !important; order: 3; margin: 0 !important; padding: 0 var(--pad); }
+}
+/* phones (Dec 15): Backed by logos run as a looping carousel */
+@media (max-width: 760px) {
+  .sg-backed { overflow: hidden; }
+  .sg-backed-logos.is-marq { flex-wrap: nowrap !important; justify-content: flex-start !important; gap: 0 !important; width: max-content; flex-basis: auto !important; animation: sgMarq 28s linear infinite; }
+  .sg-backed-logos.is-marq li { flex: none; padding-right: 40px; }
+  @media (prefers-reduced-motion: reduce) { .sg-backed-logos.is-marq { animation: none; } }
+}
+@keyframes sgMarq { to { transform: translateX(-50%); } }
+@media (min-width: 761px) { .sg-backed-logos .marq-dup { display: none !important; } }
+/* phones (Dec 15): stacked / big logos fit the one-row tile instead of overflowing it */
+@media (max-width: 760px) {
+  .pf-grid .pf-tile .pf-logo, .pf-grid .pf-tile.is-stack .pf-logo, .pf-grid .pf-tile[data-size] .pf-logo { height: 46px !important; max-height: 46px; }
+  .pf-grid .pf-tile.is-stack .pf-logo { height: 62px !important; max-height: 62px; }
+}
+@media (max-width: 760px) { .sg-backed-logos.is-marq img, .sg-backed-logos.is-marq li:nth-child(n) img { max-height: 26px !important; width: auto !important; max-width: 150px; } }
+@media (max-width: 760px) { .pf-grid { grid-auto-rows: 140px !important; } } /* taller logo tiles on phones, room for the backer line (Dec 15) */
+/* phones (Dec 15): the film gets more room; the quote card sits lower */
+@media (max-width: 760px) { .cr-team.sg-story { height: 900px !important; min-height: 0 !important; } .cr-team.sg-story .sg-quote { top: auto !important; bottom: 88px !important; } }

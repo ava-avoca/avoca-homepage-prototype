@@ -279,7 +279,11 @@
   // fully on screen and you keep scrolling (its top passes ~20% down the viewport), and back when you scroll up past ~45%.
   let zone = "";
   const update = () => {
-    if (mq.matches) { s.classList.add("pj-flat"); return; }
+    // (Dec 15) phones show only the solution side, so its animation plays in the solution state
+    if (mq.matches) { s.classList.add("pj-flat"); if (zone !== "sol") { zone = "sol"; setSol(true); }
+      if (!s._io) { s._io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-play"); s._io.unobserve(e.target); } }), { threshold: .35 });
+        s.querySelectorAll(".sg-pb").forEach((c) => s._io.observe(c)); }
+      return; }
     s.classList.remove("pj-flat");
     const t = s.getBoundingClientRect().top / innerHeight;
     const z = t < .2 ? "sol" : t > .45 ? "prob" : zone;
@@ -363,4 +367,53 @@
     });
   };
   mark(); addEventListener("resize", mark); addEventListener("load", mark);
+})();
+// PE portfolio on phones (Dec 15): the blue tile goes after the first 4 logos, and no two full-width tiles sit on top of
+// each other (a pair of small tiles is pulled up between them). CSS order only; the DOM stays as authored.
+(() => {
+  const grid = document.querySelector(".pf-grid"); if (!grid) return;
+  const mq = matchMedia("(max-width: 760px)");
+  const wide = (li) => li.matches(":is([data-size=wide],[data-size=xl],[data-size=lg])");
+  const run = () => {
+    const lis = [...grid.children];
+    if (!mq.matches) { lis.forEach((li) => (li.style.order = "")); return; }
+    const lead = lis.find((li) => li.classList.contains("pf-lead")), rest = lis.filter((li) => li !== lead);
+    const out = rest.splice(0, 4); if (lead) out.push(lead);
+    let prevWide = true; // the blue tile is full width
+    while (rest.length) {
+      let i = 0;
+      if (prevWide && wide(rest[0])) { const j = rest.findIndex((li) => !wide(li)); if (j > 0) i = j; }
+      if (!wide(rest[i])) { // small tiles go in pairs so the next full-width tile starts a fresh row
+        const a = rest.splice(i, 1)[0], k = rest.findIndex((li) => !wide(li));
+        out.push(a); if (k >= 0) out.push(rest.splice(k, 1)[0]); prevWide = false;
+      } else { out.push(rest.splice(i, 1)[0]); prevWide = true; }
+    }
+    out.forEach((li, n) => (li.style.order = n));
+    // the fade starts right under the row holding Left Lane (Dec 15), wherever the reorder puts it
+    const bento = grid.closest(".pf-bento"), mark = grid.querySelector('[aria-label^="Left Lane"]');
+    if (bento && mark) requestAnimationFrame(() => { const li = mark.closest("li"); bento.style.maxHeight = Math.round(li.getBoundingClientRect().bottom - bento.getBoundingClientRect().top + 4 + 138) + "px"; });
+  };
+  run(); mq.addEventListener("change", run); addEventListener("load", run);
+})();
+// Backed by logos: duplicated once so the phone carousel loops seamlessly (Dec 15)
+(() => {
+  const ul = document.querySelector(".sg-backed-logos"); if (!ul || ul.classList.contains("is-marq")) return;
+  [...ul.children].forEach((li) => { const c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); c.classList.add("marq-dup"); ul.appendChild(c); });
+  ul.classList.add("is-marq");
+})();
+// PE portfolio on phones (Dec 15): each tile plays its hover state (backer reveal) while it crosses the middle of the screen.
+// Uses tap-hover.js's .tap-on copies of the :hover rules, so it is the same animation as a tap.
+(() => {
+  if (!matchMedia("(hover: none) and (max-width: 760px)").matches || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("tap-on", e.isIntersecting)), { rootMargin: "-50% 0px -50% 0px", threshold: 0 });
+  document.querySelectorAll(".pf-grid .pf-tile").forEach((t) => io.observe(t));
+})();
+// phones (Dec 15): the hero CTA plays its block hover (square + arrow out) once it is in view, after a beat
+(() => {
+  if (!matchMedia("(hover: none)").matches || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    setTimeout(() => { e.target.classList.add("tap-on"); e.target.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" })); e.target.dispatchEvent(new MouseEvent("mouseenter")); }, 700);
+  }), { threshold: 1 });
+  document.querySelectorAll('.sg-ctas .btn[data-variant="block"]').forEach((b) => io.observe(b));
 })();

@@ -13,7 +13,7 @@
       quote: "We had four platforms that didn’t talk to each other, and now it’s one, flexible system. Our customers feel the difference, and so does my team.",
       author: "Lawrence Castillo", role: "President and Operating Partner", products: ["Outbound Campaign", "Responder", "Coach"], extra: ["1 day", "To launch a campaign, down from weeks"] },
     { slug: "sila-services", loopMux: "y6i7zoryusYRIUq00o3n2lfUXuP012GEC583OOOJw3Mm4", name: "Sila Services", logo: "sila-logo.webp", yt: "_5KhxicpUAk", img: "sila",
-      tags: [["industry", P("Industry")], ["size", "40+ brands"]], stat: ["40+", "Brands on one playbook"],
+      tags: [["industry", "HVAC"], ["size", "40+ brands"]], stat: ["40+", "Brands on one playbook"],
       quote: "We had such an outstanding improvement to the business through Avoca’s Responder that we just doubled down.",
       author: "Keith Chisholm", role: "CTO, Sila Services", products: ["Responder"], extra: ["43", "Locations nationwide · full rollout"] },
     { slug: "hl-bowman", loopMux: "00lKnUJMDHQPkgptyXsPlf4oPXP8CponyA2Ut01UQVBFA", name: "HL Bowman", logo: "hlbowman-logo.svg", mux: "q01rkC4OWnUD3Sz500UytgmGlzmil77sXJ2Cyi02trj8GU", img: "hlbowman",
@@ -26,10 +26,10 @@
       author: "Sam Sciotto", role: "President, Lodi Garage Door", products: ["Responder", "Speed to Lead", "Simple Scheduler"], extra: ["1,000", P("Label needed in Sanity")] },
     // (Dec 14) pest control: Viking (Sanity customer viking-pest-control). No video yet, so its case-study photo is the still;
     // no stat in Sanity, so the number block hides rather than show an invented one. Quote is verbatim (one sentence of it).
-    { slug: "viking-pest-control", name: "Viking Pest Control", logo: null, poster: "https://cdn.sanity.io/images/neepyjvo/production/e233b483aacbac990266f721338a67409ae27b78-1280x720.jpg?w=1600&fm=webp",
+    { slug: "viking-pest-control", name: "Viking Pest Control", logo: "viking-logo.png", poster: "https://cdn.sanity.io/images/neepyjvo/production/e233b483aacbac990266f721338a67409ae27b78-1280x720.jpg?w=1600&fm=webp",
       tags: [["industry", "Pest Control"]], stat: null,
       quote: "The bot handles customer interactions effectively, ensuring that no calls slip through the cracks, even when our team is off the clock.",
-      author: "Viking Pest Control", role: "Overflow and after-hours calls, booked in PestPac", products: ["Responder"] },
+      author: "Ben Snyder", role: "VP of Business Development, Viking Pest Control", products: ["Responder"] },
   ];
   const PRODUCT_ICON = { Responder: "Responder", "Responder Hybrid": "Responder Hybrid", Coach: "Coach", "Outbound Campaign": "Outbound Campaign",
     "Speed to Lead": "Speed to Lead", "Simple Scheduler": "Simple Scheduler", WebChat: "WebChat", "Human-in-the-loop": "Human-in-the-loop" };
@@ -60,7 +60,7 @@
     const [p, l] = TILE[s.slug] || ["", s.logo];
     return `<button class="st-tile" data-i="${i}" aria-label="${s.name}">
       ${s.loopMux ? `<img loading="lazy" decoding="async" class="st-photo" src="https://image.mux.com/${s.loopMux}/thumbnail.webp?time=3&width=480" alt="">` : ""}
-      <span class="st-lbox">${s.slug === "brody-pennell" ? `<img loading="lazy" decoding="async" class="st-lg st-lg-dark" src="${A}brody-dark.svg" alt="${s.name}"><img loading="lazy" decoding="async" class="st-lg st-lg-white" src="${A}brody-light.svg" alt="">` : `<img loading="lazy" decoding="async" class="st-lg" src="${A}${l}" alt="${s.name}">`}</span>
+      <span class="st-lbox">${s.slug === "brody-pennell" ? `<img loading="lazy" decoding="async" class="st-lg st-lg-dark" src="${A}brody-dark.svg" alt="${s.name}"><img loading="lazy" decoding="async" class="st-lg st-lg-white" src="${A}brody-light.svg" alt="">` : (l ? `<img loading="lazy" decoding="async" class="st-lg" src="${A}${l}" alt="${s.name}">` : "")}</span>
     </button>`;
   }).join("");
 
@@ -95,7 +95,7 @@
     // primed before the section is on screen: buffer only; the visibility observer plays it on entry
     next = v;
     const go = () => { if (tok === loadTok && onScreen) v.play().catch(() => {}); };
-    const attach = () => { if (tok !== loadTok) return; if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); hlsOf[k] = h; h.attachMedia(v); h.loadSource(src); } else v.src = src; v.addEventListener("canplay", go, { once: true }); go(); };
+    const attach = () => { if (tok !== loadTok) return; if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true, maxBufferLength: 10, maxMaxBufferLength: 20 }); hlsOf[k] = h; h.attachMedia(v); h.loadSource(src); } else v.src = src; v.addEventListener("canplay", go, { once: true }); go(); };
     const hs = document.getElementById("hlsjs"); // hls.js loads async; native-HLS browsers (Safari) don't need it
     // newer Chrome claims native HLS, which stalls on these streams: wait for hls.js wherever MediaSource exists (native only on iOS Safari)
     const mse = !!(window.MediaSource || window.ManagedMediaSource);
@@ -178,10 +178,15 @@
   // ---------- mobile: swipe carousel of story cards (neighbours peek in); the live player docks into the active card ----------
   const mob = matchMedia("(max-width: 760px)");
   const media = root.querySelector(".st-media"), player = root.querySelector(".st-player");
+  // (Dec 15) Esteban: a small white logo in each card's top-right corner. Clean transparent marks where we have them
+  // (a filtered Sanity logo with a backing box turns into a solid white block)
+  const MARK = { "genz-ryan": "assets/l-genzryan.svg", "brody-pennell": A + "brody-white.svg", "sila-services": "assets/l-sila.svg",
+    "hl-bowman": A + "hlbowman-logo.svg", "lodi-garage-door": "assets/l-lodi.svg" };
   const track = document.createElement("div"); track.className = "st-swipe";
   track.innerHTML = STORIES.map((s, i) => `<div class="st-slide" data-i="${i}" style="${s.img ? `background-image:url(${A}${s.img}-poster.webp)` : ""}">
-    ${s.img ? "" : `<img class="st-slide-logo" src="${A}${s.logo}" alt="">`}<span class="st-slide-name">${s.name}</span></div>`).join("");
+    ${s.img || !s.logo ? "" : `<img class="st-slide-logo" src="${A}${s.logo}" alt="">`}${MARK[s.slug] || s.logo ? `<img class="st-slide-mark" src="${MARK[s.slug] || A + s.logo}" alt="${s.name}">` : ""}<span class="st-slide-name">${s.name}</span>${s.stat ? `<div class="st-slide-roi"><b>${s.stat[0]}</b><span>${s.stat[1]}</span></div>` : ""}</div>`).join("");
   media.before(track);
+
   const slides = [...track.children];
   let swipeLock = false;
   function dock(i) {

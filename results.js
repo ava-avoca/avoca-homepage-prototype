@@ -5,14 +5,14 @@
   const rs = document.querySelector(".rs");
   if (!rs) return;
   const rows = [...rs.querySelectorAll(".rs-row")];
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches; // (Dec 15) phones animate the blue fill too // (Dec 14) phones: no reveal, everything shows in its final state
   const fmt = (x, d) => x.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
   const strip = "0123456789".repeat(2).split("").map((c) => `<span>${c}</span>`).join("");
   rows.forEach((r, ri) => {
     const n = r.querySelector(".rs-n"); if (!n) return;
     const txt = fmt(+n.dataset.to, +n.dataset.dec);
     n.setAttribute("aria-label", txt);
-    if (ri > 0) { n.textContent = txt; return; } // only the top stat rolls; the rest simply fade in with their row
+    n.textContent = txt; return; // (Dec 15) Esteban: no slot-machine roll; every figure is set as plain text (the blue fill is the only motion)
     let k = 0;
     n.innerHTML = [...txt].map((c) => {
       if (!/\d/.test(c)) return `<span class="od-c" aria-hidden="true">${c}</span>`;

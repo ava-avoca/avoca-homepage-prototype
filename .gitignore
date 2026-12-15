@@ -13,3 +13,6 @@ __pycache__/
 
 # per-machine Claude Code settings (cross-folder access for the team folders)
 .claude/settings.local.json
+
+# internal design sweep report (local only, built from the scratchpad)
+design-sweep/

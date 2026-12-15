@@ -208,7 +208,7 @@ export default function CallPlayer(props: Props) {
 
                 {/* caption row: play / pause, caption, next checkpoint */}
                 <div style={{ position: "absolute", left: L.side, right: L.side, top: L.cap.y, height: L.cap.h, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                    <SlabButton label={playing ? "Pause" : "Play"} icon={playing ? "pause" : "play"} onClick={() => (playing ? pause() : play())} w={L.cap.bw} h={L.cap.bh} ic={L.cap.ic} />
+                    {mobile ? null : <SlabButton label={playing ? "Pause" : "Play"} icon={playing ? "pause" : "play"} onClick={() => (playing ? pause() : play())} w={L.cap.bw} h={L.cap.bh} ic={L.cap.ic} />}
                     <div style={{ flex: 1, textAlign: "center", fontSize: L.cap.fs, letterSpacing: -0.2, padding: L.cap.pad, whiteSpace: mobile ? "normal" : "nowrap", lineHeight: mobile ? 1.3 : undefined, textWrap: "balance", opacity: f.capOpacity } as CSSProperties}>
                         {f.cap?.tok.map(([w, s, red], i) => (
                             <span key={i} style={{ opacity: s <= t + 0.03 ? 1 : 0.28 }}>
@@ -217,8 +217,16 @@ export default function CallPlayer(props: Props) {
                             </span>
                         ))}
                     </div>
-                    <SlabButton label="Next checkpoint" icon="forward" onClick={nextCheckpoint} w={L.cap.bw} h={L.cap.bh} ic={L.cap.ic} />
+                    {mobile ? null : <SlabButton label="Next checkpoint" icon="forward" onClick={nextCheckpoint} w={L.cap.bw} h={L.cap.bh} ic={L.cap.ic} />}
                 </div>
+                {/* phones: controls under the caption. The middle gap is where the page's sound button sits (iuc.js puts it 0.3 slab right of play) */}
+                {mobile ? (
+                    <div style={{ position: "absolute", left: 0, right: 0, top: L.ctl.y, height: L.ctl.s, display: "flex", alignItems: "center", justifyContent: "center", gap: L.ctl.s * 0.3 }}>
+                        <SlabButton label={playing ? "Pause" : "Play"} icon={playing ? "pause" : "play"} onClick={() => (playing ? pause() : play())} w={L.ctl.s} h={L.ctl.s} ic={L.ctl.ic} />
+                        <div style={{ width: L.ctl.s, height: L.ctl.s }} />
+                        <SlabButton label="Next checkpoint" icon="forward" onClick={nextCheckpoint} w={L.ctl.s} h={L.ctl.s} ic={L.ctl.ic} />
+                    </div>
+                ) : null}
 
                 {/* timeline: checkpoints, plus the play square on hover to scrub */}
                 <div
@@ -327,9 +335,9 @@ const DESKTOP = {
 const MOBILE = {
     W: 1080, H: 1280, side: 52,
     tag: { x: 52, y: 52, fs: 34, gap: 20, pad: "14px 36px 14px 14px", sh: 10, bw: 56, bh: 60, ic: 28 },
-    wave: { y: 250, h: 310, gap: 18, bw: 16, max: 250 }, who: 590,
-    cap: { y: 650, h: 170, bw: 64, bh: 68, ic: 32, fs: 48, pad: "0 30px" }, red: 120,
-    prog: 872, knob: { w: 40, h: 42, ic: 18 }, panel: 936, col: { pad: "34px 0 0 52px", fs: 38 }, logo: 440,
+    wave: { y: 210, h: 290, gap: 18, bw: 16, max: 240 }, who: 520,
+    cap: { y: 560, h: 170, bw: 64, bh: 68, ic: 32, fs: 48, pad: "0 30px" }, red: 120, ctl: { y: 748, s: 132, ic: 56 },
+    prog: 916, knob: { w: 40, h: 42, ic: 18 }, panel: 976, col: { pad: "30px 0 0 52px", fs: 38 }, logo: 440,
 }
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x))

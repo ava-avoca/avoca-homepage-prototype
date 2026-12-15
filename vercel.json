@@ -1454,6 +1454,16 @@
       "permanent": false
     },
     {
+      "source": "/customers/wilson-companies",
+      "destination": "/customers",
+      "permanent": false
+    },
+    {
+      "source": "/customers/the-wilson-companies",
+      "destination": "/customers",
+      "permanent": false
+    },
+    {
       "source": "/integrations/servicetitan",
       "destination": "/integrations",
       "permanent": false

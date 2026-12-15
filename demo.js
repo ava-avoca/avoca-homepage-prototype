@@ -20,6 +20,7 @@
     s2.addEventListener("change", (e) => e.target.closest(".cta-f")?.classList.toggle("has", !!e.target.value));
     s2.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (window.avocaCheck && !window.avocaCheck(s2)) return;
       window.avocaBook?.(s2, email.value); // Chili Piper scheduler (cta-form.js)
       s1.hidden = s2.hidden = true; root.querySelector(".dm-done").hidden = false; title.textContent = "You're booked in";
     });
@@ -134,6 +135,19 @@
   const v = document.querySelector(".dm-film"); if (!v) return;
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches; let loaded = false;
   const load = () => { if (loaded) return; loaded = true; const u = v.dataset.hls;
-    if (window.Hls?.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); h.loadSource(u); h.attachMedia(v); } else v.src = u; };
+    if (window.Hls?.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true, maxBufferLength: 10, maxMaxBufferLength: 20 }); h.loadSource(u); h.attachMedia(v); } else v.src = u; };
   new IntersectionObserver(([e]) => { if (e.isIntersecting) { load(); if (!RM) v.play().catch(() => {}); } else v.pause(); }, { rootMargin: "200px 0px" }).observe(v.closest("section"));
+
+  // ---- fixed Book a Demo button: shows once the form has scrolled out of view, scrolls back up and focuses the form ----
+  const fab = document.getElementById("dmFab"), formEl = document.getElementById("dmForm");
+  if (fab && formEl && "IntersectionObserver" in window) {
+    new IntersectionObserver(([en]) => {
+      const on = !en.isIntersecting && en.boundingClientRect.top < 0;
+      fab.classList.toggle("on", on); fab.setAttribute("aria-hidden", on ? "false" : "true"); fab.tabIndex = on ? 0 : -1;
+    }).observe(formEl);
+    fab.addEventListener("click", (e) => {
+      e.preventDefault(); window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      setTimeout(() => formEl.querySelector("input, select")?.focus({ preventScroll: true }), 500);
+    });
+  }
 })();

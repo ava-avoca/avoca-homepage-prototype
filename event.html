@@ -29,8 +29,11 @@
       'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
       })(window,document,'script','dataLayer','GTM-PVTB7CCB');
   </script>
-  <script id="osano-cmp" src="https://cmp.osano.com/Lv65TThgA6/518078e9-f2ac-4ad0-9f34-4d7cde38cac5/osano.js?v=1797277424" defer></script>
-  <script src="/consent.js?v=3" defer></script>
+  <!-- (Dec 14) Lottie icons load as plain tags ahead of Osano: injected later (btn.js), Osano held them back and every arrow stayed static -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js" defer></script>
+  <script src="/lottie-icons.js?v=7" defer></script>
+  <script id="osano-cmp" src="https://cmp.osano.com/Lv65TThgA6/518078e9-f2ac-4ad0-9f34-4d7cde38cac5/osano.js?v=1797355986" defer></script>
+  <script src="/consent.js?v=4" defer></script>
   <style id="osano-widget-off">.osano-cm-widget{display:none!important}</style>
   <base href="/">
   <meta name="avoca-page" content="event">
@@ -52,16 +55,24 @@
   <meta name="description" content="Find Avoca at this event." />
   <link rel="icon" href="/assets/logo-icon.svg" />
   <script src="/tokens-live.js?v=1"></script>
-    <link rel="stylesheet" href="/buttons.css?v=10" />
-  <link rel="stylesheet" href="/styles.css?v=1797025869" />
+    <link rel="stylesheet" href="/buttons.css?v=12" />
+  <link rel="stylesheet" href="/tokens.css?v=11" />
+  <link rel="stylesheet" href="/visual.css?v=1797300468" />
+  <link rel="stylesheet" href="/styles.css?v=1797300470" />
   <link rel="stylesheet" href="/stack.css?v=1" />
-  <link rel="stylesheet" href="/product/product.css?v=79" />
+  <link rel="stylesheet" href="/product/product.css?v=89" />
   <link rel="stylesheet" href="/nav.css?v=1796947401" />
-  <link rel="stylesheet" href="/mobile.css?v=42" />
-  <link rel="stylesheet" href="/ind-bento.css?v=30" />
+  <link rel="stylesheet" href="/mobile.css?v=77" />
+  <script src="/tap-hover.js?v=1" defer></script>
+  <link rel="stylesheet" href="/sheet.css?v=2" />
+  <script src="/sheet.js?v=4" defer></script>
+  <link rel="stylesheet" href="/swipe.css?v=3" />
+  <script src="/swipe.js?v=2" defer></script>
+  <link rel="stylesheet" href="/ind-bento.css?v=32" />
   <link rel="stylesheet" href="/ind-grid.css?v=3" />
   <link rel="stylesheet" href="/layout.css" />
   <link rel="stylesheet" href="/mast-b.css?v=7" />
+  <link rel="stylesheet" href="/demo-modal.css?v=467" />
   <meta name="robots" content="noindex" />
   <link rel="stylesheet" href="/customers.css?v=25" />
   <link rel="stylesheet" href="/legal.css?v=25" />
@@ -86,7 +97,7 @@
             </span>
           </a>
           <button type="button" class="nav-link nav-item nav-trigger" data-menu="serve" aria-expanded="false" aria-controls="np-serve">Who We Serve <span class="nav-ind" aria-hidden="true"><i></i><i></i></span></button>
-          <button type="button" class="nav-link nav-item nav-trigger" data-menu="solutions" aria-expanded="false" aria-controls="np-solutions">Solutions <span class="nav-ind" aria-hidden="true"><i></i><i></i></span></button>
+          <button type="button" class="nav-link nav-item nav-trigger" data-menu="solutions" aria-expanded="false" aria-controls="np-solutions">Products <span class="nav-ind" aria-hidden="true"><i></i><i></i></span></button>
           <button type="button" class="nav-link nav-item nav-trigger" data-menu="explore" aria-expanded="false" aria-controls="np-explore">Explore <span class="nav-ind" aria-hidden="true"><i></i><i></i></span></button>
           <a href="/customers" class="nav-link nav-item nav-customers">Customers</a>
           <div class="nav-actions">
@@ -106,9 +117,8 @@
             <div class="np-col np-c1">
               <p class="np-eyebrow">Agents for all trades <i class="np-se"></i></p>
               <div class="np-grid np-big">
-                <a href="/industries/hvac" class="np-link">HVAC</a>
+                <a href="/industries/hvac" class="np-link">HVAC &amp; Plumbing</a>
                 <a href="/industries/junk-removal" class="np-link">Junk Removal</a>
-                <a href="/industries/plumbing" class="np-link">Plumbing</a>
                 <a href="/industries/movers" class="np-link">Movers</a>
                 <a href="/industries/home-services" class="np-link">Home Services</a>
                 <a href="/industries/garage-door" class="np-link">Garage Door</a>
@@ -235,13 +245,14 @@
     <div class="m-stage">
       <nav class="m-links">
         <button type="button" class="m-item" data-panel="serve"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Who We Serve</span><i class="m-chev" aria-hidden="true">›</i></button>
-        <button type="button" class="m-item" data-panel="solutions"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Solutions</span><i class="m-chev" aria-hidden="true">›</i></button>
+        <button type="button" class="m-item" data-panel="solutions"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Products</span><i class="m-chev" aria-hidden="true">›</i></button>
         <button type="button" class="m-item" data-panel="explore"><span class="m-back" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="m-label">Explore</span><i class="m-chev" aria-hidden="true">›</i></button>
         <a href="/customers" class="m-item m-plain"><span class="m-label">Customers</span></a>
+        <a href="https://app.avoca.ai" class="m-item m-plain"><span class="m-label">Log in</span></a>
       </nav>
       <div class="m-sub" aria-live="polite"></div>
     </div>
-    <div class="m-actions"><a href="https://app.avoca.ai" class="m-signin">Log in</a><a href="/try-avoca" class="m-login">Talk to our AI</a><a href="/demo" class="m-demo">Book a Demo</a></div>
+    <div class="m-actions"><a href="/demo" class="m-demo">Book a Demo</a><a href="/try-avoca" class="m-login">Talk to our AI</a></div>
   </div>
 
   <main class="legal-page ux-page">
@@ -251,7 +262,7 @@
         <div class="ux-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <h1 id="evTitle">Event</h1>
         <p class="ux-msg" id="evSum">Find Avoca at this event.</p>
-        <p class="ev1-meta" id="evMeta"></p><form class="ux-form ev1-form" id="evForm" novalidate><label class="ux-field"><input type="text" name="name" placeholder="Full name" aria-label="Full name" autocomplete="name" required></label><label class="ux-field"><input type="email" name="email" placeholder="Work email" aria-label="Work email" autocomplete="email" required></label><label class="ux-field"><input type="text" name="company" placeholder="Company" aria-label="Company" autocomplete="organization" required></label><p class="rf-err" role="alert" hidden></p><button class="btn" data-variant="block" data-blk="in" data-blk-lock data-cta data-tone="navy" type="submit">Meet us there</button></form>
+        <p class="ev1-meta" id="evMeta"></p><form class="ux-form ev1-form" id="evForm" novalidate><label class="ux-field"><input type="text" name="name" placeholder="Full name" aria-label="Full name" autocomplete="name" required></label><label class="ux-field"><input type="email" name="email" placeholder="Business email" aria-label="Business email" autocomplete="email" required></label><label class="ux-field"><input type="text" name="company" placeholder="Company" aria-label="Company" autocomplete="organization" required></label><p class="rf-err" role="alert" hidden></p><button class="btn" data-variant="block" data-blk="in" data-blk-lock data-cta data-tone="navy" type="submit">Meet us there</button></form>
       </div></div>
     </section>
   </main>
@@ -282,11 +293,11 @@
     </div>
   </footer>
   <script src="/data/events.js?v=1"></script>
-  <script src="/cta-form.js?v=7"></script>
+  <script src="/cta-form.js?v=8"></script>
   <script src="/event.js?v=1"></script>
-  <script src="/btn.js?v=20"></script>
+  <script src="/btn.js?v=24"></script>
   <script src="/nav.js?v=1794969011"></script>
-  <script src="/mobile.js?v=36"></script>
+  <script src="/mobile.js?v=43"></script>
   <script src="/stripes.js"></script>
   <script src="/footer-mark.js?v=7"></script>
   <script src="/legal.js?v=25"></script>

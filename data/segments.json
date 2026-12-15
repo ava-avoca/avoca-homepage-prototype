@@ -75,10 +75,9 @@
         "title_hi": "The AI workforce",
         "photos": [
           {
-            "src": "assets/segments/brody-crew.jpg",
-            "pos": "45% 30%",
-            "alt": "Brody Pennell technician moving a new HVAC unit",
-            "zoom": 1.4
+            "src": "assets/segments/allcounty-storefront.webp",
+            "pos": "60% 45%",
+            "alt": "All County Tire & Auto storefront sign, a Straightaway brand"
           },
           {
             "src": "assets/placeholders/unsplash-1761544775659-aaa6fa2e5b3d.jpg",
@@ -395,8 +394,8 @@
       },
       "faq_title": "Ways we partner with PE firms",
       "trust": {
-        "stat": "400K+ calls",
-        "stat_sub": "handled / month"
+        "stat": "Enterprise-grade security",
+        "stat_sub": "SOC 2 Type II, single sign-on"
       },
       "hide_roll": true,
       "backed": {
@@ -414,7 +413,7 @@
       "modal": {
         "title": "Talk to our PE team",
         "sub": "Tell us about your platform and we'll reach out.",
-        "consent": "I agree to receive emails and calls from Avoca about my demo. See our Privacy Policy.",
+        "consent": "By booking a demo, you agree to our Terms and Conditions.",
         "trust": "Trusted by 70+ PE-backed service companies",
         "logos": [
           {
@@ -765,13 +764,13 @@
       "faq_title": "Questions owners ask",
       "faq_sub": "",
       "trust": {
-        "stat": "400K+ calls",
-        "stat_sub": "handled / month"
+        "stat": "Enterprise-grade security",
+        "stat_sub": "SOC 2 Type II, single sign-on"
       },
       "modal": {
         "title": "Never miss another weekend call",
         "sub": "See in 30 minutes how Avoca answers your calls and books the jobs you'd have missed.",
-        "consent": "I agree to receive emails and calls from Avoca about my demo. See our Privacy Policy.",
+        "consent": "By booking a demo, you agree to our Terms and Conditions.",
         "trust": "Trusted by 1,000+ service businesses",
         "logos": [
           {
@@ -1171,13 +1170,13 @@
       "faq_title": "Questions from enterprise teams",
       "faq_sub": "What contact center and operations leaders ask before rolling Avoca out.",
       "trust": {
-        "stat": "400K+ calls",
-        "stat_sub": "handled / month"
+        "stat": "Enterprise-grade security",
+        "stat_sub": "SOC 2 Type II, single sign-on"
       },
       "modal": {
         "title": "The full customer journey in one platform",
         "sub": "See in 30 minutes how Avoca covers every touchpoint, with one login for your whole team.",
-        "consent": "I agree to receive emails and calls from Avoca about my demo. See our Privacy Policy.",
+        "consent": "By booking a demo, you agree to our Terms and Conditions.",
         "trust": "Trusted by leading service companies",
         "logos": [
           {

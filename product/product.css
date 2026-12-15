@@ -3,11 +3,13 @@
 #prod { position: absolute; inset: 0; display: none; }
 body[data-prod="a"] #prod, body[data-prod="b"] #prod, body[data-prod="c"] #prod { display: block; }
 body[data-prod="a"] #sys, body[data-prod="b"] #sys, body[data-prod="c"] #sys { visibility: hidden; }
+/* (Dec 14) Esteban: the old glass stack flashed in (under the lead-source chips) until React + product.js loaded: it never shows now, the panel waits empty */
+#features #sys { visibility: hidden; }
 .pd-fit { position: absolute; inset: 0; overflow: hidden; }
 .pd-cv { position: absolute; left: 50%; top: 50%; width: 720px; height: 752px; transform-origin: center; color: var(--navy); font-family: var(--font-sans); }
 .pd-cv * { box-sizing: border-box; }
 .pd-cv svg { display: block; overflow: visible; }
-#prod { --e: cubic-bezier(.16, 1, .3, 1); --io: cubic-bezier(.65, 0, .35, 1); --hair: rgba(13, 32, 79, .16); --hair2: rgba(13, 32, 79, .3); --paper: #fdfcfa; }
+#prod, .pd-m { --e: cubic-bezier(.16, 1, .3, 1); --io: cubic-bezier(.65, 0, .35, 1); --hair: rgba(13, 32, 79, .16); --hair2: rgba(13, 32, 79, .3); --paper: #fdfcfa; }
 
 /* ---------- build-in primitives ---------- */
 @keyframes pd-up { from { opacity: 0; transform: translateY(10px); } }
@@ -27,7 +29,7 @@ body[data-prod="a"] #sys, body[data-prod="b"] #sys, body[data-prod="c"] #sys { v
 .on .pdraw.dash { animation: pd-up .8s ease both; animation-delay: var(--d, 0ms); }
 .on .pgrow { animation: pd-grow 1s var(--e) both; animation-delay: var(--d, 0ms); }
 .on .pgrowy { animation: pd-growy 1s var(--e) both; animation-delay: var(--d, 0ms); }
-@media (prefers-reduced-motion: reduce) { #prod *, #prod *::before, #prod *::after { animation: none !important; transition-duration: 0s !important; } }
+@media (prefers-reduced-motion: reduce) { #prod *, #prod *::before, #prod *::after, .pd-m *, .pd-m *::before, .pd-m *::after { animation: none !important; transition-duration: 0s !important; } }
 
 /* ---------- scene kit (440 × 400) ---------- */
 .pd-scene { position: absolute; inset: 0; width: 440px; height: 400px; }
@@ -486,3 +488,47 @@ body[data-prod="a"] #features .ft-panel { border-color: transparent; }
 .pdA .site.ld .mk { width: 41px; height: 41px; }
 .pdA .site.ld.g svg { width: 26px; height: 26px; }
 .pdA .site.ld .gw { font-size: 25px; }
+/* (Dec 14) Esteban: the newest transcript line (and its tag) sat under the chips + fade; the box keeps room at the foot so it scrolls the latest line up clear of them */
+.pdA .tsc { padding-bottom: 150px; }
+
+/* (Dec 14) phones: each step carries its own product moment under its description (description, moment, description, moment) */
+.ft-mpanel { display: none; }
+@media (max-width: 760px) {
+  #features .ft-panel { display: none !important; }
+  #features .ft-mpanel { display: block; position: relative; width: 100%; aspect-ratio: 720 / 752; margin: 24px 0 8px; overflow: hidden; }
+  #features .ft-mpanel .pd-m { position: absolute; inset: 0; }
+}
+@media (max-width: 760px) {
+  #features .ft-item .ft-title { opacity: 1 !important; }   /* every step is "on" when it sits next to its own moment */
+  body .feat.ft-timed .ft-sticky, body[data-era="new"] .feat.ft-timed .ft-sticky { padding-top: 24px; }
+}
+
+/* (Dec 14) phones: the stage renders at ~half size, so its small labels are bumped to read at ~11px+ on screen */
+@media (max-width: 760px) {
+  .pd-m .pdA .days span, .pd-m .pdA .okp, .pd-m .pdA .who, .pd-m .pdA .ome-t small, .pd-m .pdA .hitl small,
+  .pd-m .pdA .who2 small, .pd-m .pdA .lh .crm, .pd-m .pdA .cst span, .pd-m .pdA .flag, .pd-m .pdA .pc-b, .pd-m .pdA .pc-s, .pd-m .pdA .pc-c,
+  .pd-m .pdA .lav2, .pd-m .pdA .cav.ini, .pd-m .pdA .pd-lab, .pd-m .pdA .soon { font-size: 22px; }
+  .pd-m .pdA .bub, .pd-m .pdA .tl, .pd-m .pdA .avo-l li, .pd-m .pdA .rr2, .pd-m .pdA .cq, .pd-m .pdA .ome-t b, .pd-m .pdA .cpill b, .pd-m .pdA .lh b { font-size: 25px; }
+  .pd-m .pdA .tl.one { font-size: 26px; }
+  .pd-m .pdA .tl span, .pd-m .pdA .tl.one span { font-size: 17px; } /* speaker names sit in a fixed column */
+  .pd-m .pdA .who2 b, .pd-m .pdA .hitl b, .pd-m .pdA .avo-h b, .pd-m .pdA .cl1 b { font-size: 26px; }
+  .pd-m .pdA .oc { font-size: 24px; }
+}
+
+/* (Dec 15) Esteban: on phones a moment's label must not run off the stage: drop the description, wrap the title to two lines */
+@media (max-width: 760px) {
+  .pd-m .pdA .hitl small { display: none; }
+  .pd-m .pdA .hitl b { white-space: normal; max-width: 5.6em; line-height: 1.1; }
+}
+
+/* (Dec 15) Esteban: phones: the moments ran off the bottom of their panel (the phone type is larger, so threads and transcripts
+   need more room). The panel is taller and so is the canvas inside it (752 -> 900): everything pinned to the top stays put,
+   and the cards anchored to the bottom grow into the extra height, so their content is no longer cut off. Same width scale. */
+@media (max-width: 760px) {
+  #features .ft-mpanel { aspect-ratio: 720 / 900 !important; }
+  #features .ft-mpanel .pd-cv { height: 900px; }
+  /* the card under each moment keeps its top and now runs to the new bottom (900 - top) */
+  .pd-m .pdA .msgs { height: 554px; }
+  .pd-m .pdA.s2 .msgs { height: 500px; }
+  .pd-m .pdA.s3 .msgs { height: 536px; }
+}

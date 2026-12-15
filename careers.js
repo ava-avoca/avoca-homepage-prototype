@@ -114,7 +114,7 @@
     const load = () => {
       if (loaded) return; loaded = true;
       if (file) tv.src = file;
-      else if (window.Hls && Hls.isSupported()) { const hls = new Hls({ startLevel: -1 }); hls.loadSource(src); hls.attachMedia(tv); }
+      else if (window.Hls && Hls.isSupported()) { const hls = new Hls({ startLevel: -1, capLevelToPlayerSize: true, maxBufferLength: 10, maxMaxBufferLength: 20 }); hls.loadSource(src); hls.attachMedia(tv); }
       else tv.src = src;
     };
     const apply = () => { if (want && inView) { load(); tv.play().catch(() => {}); } else tv.pause(); };

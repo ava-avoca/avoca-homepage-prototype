@@ -1,14 +1,14 @@
 [
-  {"slug": "hvac", "nav": "HVAC", "word": "HVAC Pros", "hero_mux": "1AAVwQcRY3tXPIJahZRIE6F01ly2t957GVUHnQBN4zlM"},
-  {"slug": "junk-removal", "nav": "Junk Removal", "word": "Junk Haulers", "hero_mux": "J02l2GVggu3k01uNGVhN9v00zXhmUyRC37eqDkgdRrraAs"},
-  {"slug": "plumbing", "nav": "Plumbing", "word": "Plumbers", "hero_mux": "01201z300u4xHhsHlgjHsJ01E0101cwjJY024kyY6CdjOW123Y"},
-  {"slug": "movers", "nav": "Movers", "word": "Movers", "hero_mux": "V9OEEJi8SWRlZI6wQ76FEHvdTPUjBqjbKMF2l116sDQ"},
-  {"slug": "home-services", "nav": "Home Services", "word": "Home Pros", "hero_mux": "W7enlbJMfI8x3uYg8SdPxiCy02qtrjCh2nTQxlLm4EAY"},
-  {"slug": "garage-door", "nav": "Garage Door", "word": "Garage Door Pros", "hero_mux": "wnU01KQugzLxJ6nl7O8WKq5y2OZa13mNpRcFfuMhgLtY"},
-  {"slug": "electrical", "nav": "Electrical", "word": "Electricians", "hero_mux": "ooRPs9JsGvoIdj5hzixiIUFLQoVc02WqCu4a7ma9i2Lg"},
-  {"slug": "auto", "nav": "Auto", "word": "Auto Shops", "hero_mux": "iXPhb56pc3gyFd36aVagJZcPxYme02pKysJLwICdTZsI"},
-  {"slug": "restoration", "nav": "Restoration", "word": "Restorers", "hero_mux": "xnF8bP6UQ3sOdr32FG1N5EBUiEDd01VpEtQybvS4lBks"},
-  {"slug": "energy", "nav": "Energy &amp; Fuel", "word": "Fuel Dealers", "hero_mux": "5eGXD7c6lce003CGDA24dtrBfIBkwago5iJXJzdvp7500"},
-  {"slug": "pest-control", "nav": "Pest Control", "word": "Pest Pros", "hero_mux": "Qkr01KXEdrH02zohQ3TQj619DR6tDaa99kad00fqplh7Y00"},
-  {"slug": "roofing", "nav": "Roofing", "word": "Roofers", "hero_mux": "MW00s38iZtQtA2ccPwRQhEX8k6bOqg5LdtvfQCsm02DJk"}
+  {"slug": "hvac", "nav": "HVAC &amp; Plumbing", "word": "HVAC Pros", "hero_mux": "EpVq4BdS5JcrBKSP1vgZ9EnSeP2FpEFXBn7mySQDB00M", "hero_mux_m": "luIDJ25DCY02uxPT00n4KnLOliFcsiE00sJGkJykMSFY02o", "ucSub": "Calls, texts and coaching, built for HVAC and plumbing pros.", "iuc_mix": {"call": "hvac", "speedToLead": "plumbing", "outbound": "hvac", "coach": "plumbing"}},
+  {"slug": "junk-removal", "nav": "Junk Removal", "word": "Junk Haulers", "hero_mux": "J02l2GVggu3k01uNGVhN9v00zXhmUyRC37eqDkgdRrraAs", "hero_mux_m": "fzHqI02hmtnY01PJdiR3XgnqUALCX2DiL6TNqE8xaAEKs"},
+  {"slug": "plumbing", "nav": "Plumbing", "word": "Plumbers", "hero_mux": "01201z300u4xHhsHlgjHsJ01E0101cwjJY024kyY6CdjOW123Y", "hero_mux_m": "UgeZjSxURpqBgecjZu004rCE22ZJtQfRBEV9zUSQacEc"},
+  {"slug": "movers", "nav": "Moving", "word": "Moving", "hero_mux": "V9OEEJi8SWRlZI6wQ76FEHvdTPUjBqjbKMF2l116sDQ", "hero_mux_m": "dvw601ybVE23FF02nl6N02lu02ERfwYUb9S5CaYuiC5jZCE"},
+  {"slug": "home-services", "nav": "Home Services", "word": "Home Pros", "hero_mux": "W7enlbJMfI8x3uYg8SdPxiCy02qtrjCh2nTQxlLm4EAY", "hero_mux_m": "cI01xOsQ01PID00LZRjEI00MWC017pgo4cWed017ND01K3BEJw"},
+  {"slug": "garage-door", "nav": "Garage Door", "word": "Garage Door Pros", "hero_mux": "wnU01KQugzLxJ6nl7O8WKq5y2OZa13mNpRcFfuMhgLtY", "hero_mux_m": "GlYmHGAmMvRku02wxY2MPIEbEsDc5W38EKIdXCp4sA0000"},
+  {"slug": "electrical", "nav": "Electrical", "word": "Electricians", "hero_mux": "ooRPs9JsGvoIdj5hzixiIUFLQoVc02WqCu4a7ma9i2Lg", "hero_mux_m": "ReHXhH6BbYxm8TfMNgci00tUrwuJi3DkZNF6c4v7eUyU"},
+  {"slug": "auto", "nav": "Auto", "word": "Auto Shops", "hero_mux": "iXPhb56pc3gyFd36aVagJZcPxYme02pKysJLwICdTZsI", "hero_mux_m": "pbv02zC3vSL3c4NHEv00kUWxtNq9YPaSEWSaOU8XhsHIs"},
+  {"slug": "restoration", "nav": "Restoration", "word": "Restorers", "hero_mux": "xnF8bP6UQ3sOdr32FG1N5EBUiEDd01VpEtQybvS4lBks", "hero_mux_m": "yqw44MWScn4ubRPJe9GbCPtpS8ip0202yAkw01cxWSAogY"},
+  {"slug": "energy", "nav": "Energy &amp; Fuel", "word": "Fuel Dealers", "hero_mux": "5eGXD7c6lce003CGDA24dtrBfIBkwago5iJXJzdvp7500", "hero_mux_m": "3BFRMuRXuJMNfvogWGwuPlTPFwNZX100wueUFK4bvlkA"},
+  {"slug": "pest-control", "nav": "Pest Control", "word": "Pest Pros", "hero_mux": "Qkr01KXEdrH02zohQ3TQj619DR6tDaa99kad00fqplh7Y00", "hero_mux_m": "97yqQUltuBIlGzuxFtEl6VnRG2A01dAAGGB7sgE5x3008"},
+  {"slug": "roofing", "nav": "Roofing", "word": "Roofers", "hero_mux": "MW00s38iZtQtA2ccPwRQhEX8k6bOqg5LdtvfQCsm02DJk", "hero_mux_m": "kQDkphNIab4aNcmwJyuAjNrke701muzz02ZodivBP01fTM"}
 ]

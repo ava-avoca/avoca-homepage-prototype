@@ -149,7 +149,7 @@
   "stat": "283",
   "stat_label": "employees and counting",
   "body": "",
-  "milestones_note": "Orange squares: 'at' is the employee number when it happened (placeholders until confirmed). Dates: YC batch from ycombinator.com/companies/avoca; Series B from the Apr 27, 2026 announcement; Series A date not public yet (empty shows a skeleton). 'Month YYYY' dates are placeholders (First Paying Customer, Booked $1B Jobs); Booked $1B Jobs 'at' is a placeholder. The last entry ('now') is today's headcount (stat): the grid's last square turns orange and the list shows it with no date (Carey, Dec 10). Links (Dec 10): Series A -> our 'Why We Are Building' post (announces Seed to Series B); Series B -> the Fortune exclusive; First Paying Customer has no article yet (empty href = no link).",
+  "milestones_note": "Orange squares: 'at' is the employee number when it happened. Dec 14 (Ava, public sources): YC Winter 2023, at 2 = the two founders (confirmed). First home-services customer = Rescue Air, 2023 (Fortune, Apr 27 2026); 'first paying' isn't provable (restaurant customers came first), so the label says home-services. Series A: never announced alone; it went public Apr 27 2026 with the Series B (Kleiner Perkins post is the link). Series B: Apr 2026, Fortune. 'Booked $1B Jobs' removed: nothing public says we've crossed it. The 'at' counts (5, 90, 200) and today's 283 are NOT confirmed: only Rippling/Erika can confirm them. The last entry ('now') is today's headcount (stat).",
   "milestones": [
    {
     "label": "Got into Y Combinator",
@@ -157,17 +157,17 @@
     "date": "Winter 2023"
    },
    {
-    "label": "First Paying Customer",
+    "label": "First Home-Services Customer",
     "at": 5,
-    "date": "Month YYYY",
-    "href": "",
-    "link": "Read the story"
+    "date": "2023",
+    "href": "https://fortune.com/2026/04/27/avoca-ai-agents-missed-calls-hvac-plumbing-roofing-kleiner-perkins-chen-shrivastava-braswell/",
+    "link": "Read in Fortune"
    },
    {
     "label": "Raised our Series A",
     "at": 90,
     "date": "April 2026",
-    "href": "/blog/avoca-raises-125m-series-b-1b-valuation",
+    "href": "https://www.kleinerperkins.com/perspectives/avoca-bringing-ai-to-the-backbone-of-the-real-economy/",
     "link": "Read the announcement"
    },
    {
@@ -176,11 +176,6 @@
     "date": "April 2026",
     "href": "https://fortune.com/2026/04/27/avoca-ai-agents-missed-calls-hvac-plumbing-roofing-kleiner-perkins-chen-shrivastava-braswell/",
     "link": "Read in Fortune"
-   },
-   {
-    "label": "Booked $1B Jobs",
-    "at": 280,
-    "date": "Month YYYY"
    },
    {
     "label": "283 employees and counting",

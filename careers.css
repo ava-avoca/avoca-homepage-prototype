@@ -7,8 +7,7 @@ html:has(.cr-body) { scroll-behavior: smooth; }
 
 /* ---------- Hero ---------- */
 .cr-hero { position: relative; overflow: clip; }
-.cr-hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 150px; z-index: 1; pointer-events: none;
-  background: linear-gradient(to bottom, var(--cream-2, #f8f6f2), transparent); }
+/* (Dec 15) Esteban: no cream fade over the top of the hero photos */
 .cr-hero-in { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; column-gap: var(--pad);
   min-height: calc(100svh - 72px - var(--bk-h, 0px)); padding: 40px var(--nav-r, var(--pad)) 70px var(--nav-l, 40px); }
 .cr-cluster { position: absolute; top: 50%; left: 0; width: 100%; aspect-ratio: 1440 / 820; transform: translateY(-50%); }

@@ -112,3 +112,7 @@
 .nav-ind i + i { width: 1.5px; height: 10px; }
 [aria-expanded="true"] > .nav-ind i { width: 7px; height: 7px; }
 @media (prefers-reduced-motion: reduce) { .nav-ind i { transition: none; } }
+/* (Dec 14) Esteban: arrow-only block (hero CTA pairs, btn.js data-arrow-only): the square takes the button's own fill and text colour, no divider, so only the arrow shows */
+.btn[data-variant="block"][data-arrow-only] .btn-blk { background: var(--btn-bg); color: var(--btn-fg); }
+.btn[data-variant="block"][data-arrow-only] .btn-blk::before { display: none; }
+.ob-body .sg-ctas .btn[data-variant="block"][data-arrow-only]:is(:hover, :focus-visible) :is(.btn-blk, .btn-blk span) { color: var(--btn-fg); }

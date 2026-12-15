@@ -126,8 +126,8 @@
         "src": ""
       },
       {
-        "tag": "New lead",
-        "icon": "lead",
+        "tag": "Billing",
+        "icon": "billing",
         "title": "Billing dispute escalation",
         "text": "Avoca logs the concern and loops in a manager fast.",
         "lines": [

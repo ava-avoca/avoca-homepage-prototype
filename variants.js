@@ -12,7 +12,7 @@
   // default is Old (the rings); ?rings=new|old overrides, otherwise the last choice in this browser
   const PQ = new URLSearchParams(location.search).get("rings");
   // the "New" (Avo wheel) variant is retired: always the rings. Its section stays in the page, hidden, and ?rings=new still previews it.
-  let plat = PQ === "new" ? "new" : "old";
+  let plat = "old"; // (Dec 14) the Avo wheel section is in the vault: always the rings
   const pui = document.createElement("div");
   pui.className = "ab-toggle ab-plat"; pui.setAttribute("role", "group"); pui.setAttribute("aria-label", "Platform section");
   pui.innerHTML = '<span class="ab-label">Platform</span><button type="button" data-p="new">New</button><button type="button" data-p="old">Old</button>';

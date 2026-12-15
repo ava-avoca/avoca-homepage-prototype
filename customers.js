@@ -27,6 +27,7 @@
     "Viking Pest Control": ["Multi-state", "Pest Control", "NJ, PA, DE & MD"],
     "Milestone": ["Founded 2004", "HVAC, Plumbing & Electrical", "Dallas–Fort Worth, TX"],
     "HL Bowman": ["Full-service", "HVAC & Plumbing", "Pennsylvania"],
+    "Granite Comfort": ["9 brands", "HVAC & Plumbing", "TX, PA, IL, GA, NC & NY"],
   };
   const MENTIONS = [["Responder", /Responder|AI CSR|voice agent/i], ["Coach", /\bCoach\b/], ["Speed to Lead", /Speed to Lead/i], ["Outbound", /Outbound/i],
     ["Simple Scheduler", /Simple Scheduler|web schedul/i], ["Web Chat", /Web Chat|\bchat\b/i], ["Human in the Loop", /Human[- ]in[- ]the[- ]Loop/i], ["Direct Mail", /Direct Mail/i], ["Attract", /Avoca Attract/i]];
@@ -72,15 +73,19 @@
   const CARD_T = { "milestone-electric-scaling": "Milestone: Start Small, Scale Fast", "hl-bowman": "HL Bowman: The Best Decision",
     "viking-pest-control": "Viking Pest: Deep CRM Integration", "brody-pennell-direct-mail": "Brody Pennell: Direct Mail at Speed",
     "sila-services": "Sila: One Playbook, 40+ Brands", "gbi-pools-outbound": "GBI Pools: $100K in One Weekend",
-    "genz-ryan-outbound": "Genz-Ryan: 115 Jobs in Month One", "shipley-energy-complexity": "Shipley Energy: Fuel Market, Handled",
+    "genz-ryan-outbound": "Genz-Ryan: 115 Jobs in Month One", "granite-comfort": "Granite Comfort: From 9 to 1 Contact Centers", "shipley-energy-complexity": "Shipley Energy: Fuel Market, Handled",
     "lodi-garage-door-record-months": "Lodi: New-Build Warranty, Done Right", "brody-pennell-platform-consolidation": "Brody Pennell: Four Platforms to One",
     "brody-pennell-customer-service-legacy": "Brody Pennell: Customer Service Legacy" };
   // white logo shown over the navy hover; local transparent files where Sanity's logo has a solid ground
   const CARD_LOGO = { "Brody Pennell": "assets/customers/brody-white.svg", "GBI Pools": "assets/customers/gbi-logo.png?v=4", "Shipley Energy": "assets/customers/shipley-white.png?v=1" };
+  // (Dec 15) Esteban: the card title is just the customer; what followed the ":" sits under it as the description
+  const cardHead = (c) => { const t = CARD_T[c.slug] || c.headline || c.title || c.name, k = t.indexOf(":");
+    if (k > 0) return [t.slice(0, k).trim(), t.slice(k + 1).trim()];
+    return t === c.name ? [c.name, ""] : [c.name, t]; };
   const blCard = (c) => { const ind = industriesOf(c)[0], co = COMPANY[c.name];
     const logo = CARD_LOGO[c.name] || (c.logo ? img(c.logo, 400) : "");
     return `<a class="bl-card ch-card2" href="${url(c)}"><span class="bl-card-img${c.thumb ? "" : " cr-skel"}">${c.thumb ? `<img loading="lazy" src="${img(c.thumb, 720)}" alt="">` : ""}${logo ? `<span class="ch-card2-lg"><img loading="lazy" src="${logo}" alt=""></span>` : ""}<span class="ch-card2-go" aria-hidden="true">Read more<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span>
-    <span class="bl-card-txt"><b title="${esc(c.title || c.name)}">${esc(CARD_T[c.slug] || c.headline || c.title || c.name)}</b><span class="bl-meta ch-card2-tags"><span class="ch-card2-tag">${ind ? indIco(ind) : ""}<span>${esc(ind || "Home services")}</span></span>${co ? `<span class="ch-card2-tag">${I_BLD}<span>${esc(co[0])}</span></span><span class="ch-card2-tag">${I_PIN}<span>${esc(co[2])}</span></span>` : ""}</span></span></a>`; };
+    <span class="bl-card-txt"><b title="${esc(c.title || c.name)}">${esc(cardHead(c)[0])}</b>${cardHead(c)[1] ? `<span class="ch-card2-desc">${esc(cardHead(c)[1])}</span>` : ""}<span class="bl-meta ch-card2-tags"><span class="ch-card2-tag">${ind ? indIco(ind) : ""}<span>${esc(ind || "Home services")}</span></span>${co ? `<span class="ch-card2-tag">${I_BLD}<span>${esc(co[0])}</span></span><span class="ch-card2-tag">${I_PIN}<span>${esc(co[2])}</span></span>` : ""}</span></span></a>`; };
   // Early adopters film: the PE story card, swiping through customer quotes (Dec 11); wherever #chQuotes is (customers + demo pages)
     {
       const qBox = document.getElementById("chQuotes");
@@ -130,7 +135,8 @@
     // horizontal accordion (Figma 3821:24487): one panel per company; the open panel shows the photo, logo, headline number and play;
     // the others are narrow portraits. Hover / focus / click opens a panel; play swaps the photo for the story's video in place.
     // the hero's stories, in order (Carey, Dec 10): Sila, Shipley, Brody, Viking, GBI; the first one opens
-    const HERO = ["brody-pennell-platform-consolidation", "sila-services", "shipley-energy-complexity", "gbi-pools-outbound", "viking-pest-control"];
+    // (Dec 15) Esteban: the five title cards are Sila, Brody, Milestone, Shipley and Granite Comfort
+    const HERO = ["sila-services", "brody-pennell-platform-consolidation", "milestone-electric-scaling", "shipley-energy-complexity", "granite-comfort"];
     const panels = HERO.map((s) => ALL.find((c) => c.slug === s)).filter(Boolean);
     // the open panel's button: the Lottie arrow turned up-right (Dec 11); static svg until the Lottie mounts (btn.js / lottie-icons.js)
     // the open panel's tag (Dec 11): "Read More"; on hover the BLOCK square with the Lottie arrow grows out of it (buttons.css .btn-blk)
@@ -140,11 +146,12 @@
     // accordion headline number per company, taken from each story's own ROI summary; companies without one show their summary line
     const ACC_STATS = { "Brody Pennell": ["90%", "booking rate, up from ~70%"],
       "Sila Services": ["$100M+", "revenue booked through Avoca this year"], "GBI Pools": ["<5 min", "response time, down from 24 hrs"],
-      "Shipley Energy": ["39 calls", "handled at once on the coldest days"] };
+      "Shipley Energy": ["39 calls", "handled at once on the coldest days"], "Milestone": ["1,000+", "jobs booked a month by AI"],
+      "Granite Comfort": ["9 → 1", "contact centers, with a 20% revenue lift at its pilot brand"] };
     // Sanity's Brody logo is an opaque navy square, which the white logo filter turns into a blank box; use the transparent file
     // hero stills picked over the Sanity hero (Dec 11): Sila = the warehouse hand-truck frame from the Sila film
     const PAN_IMG = { "Sila Services": "assets/segments/sila-stock.jpg?v=2", "Brody Pennell": "assets/customers/brody-main.jpg?v=1",
-      "Shipley Energy": "assets/customers/shipley-main.jpg?v=1", "GBI Pools": "assets/customers/gbi-main.jpg?v=1" };
+      "Shipley Energy": "assets/customers/shipley-main.jpg?v=1", "GBI Pools": "assets/customers/gbi-main.jpg?v=1", "Milestone": "assets/customers/milestone.jpg" };
     const PAN_LOGO = { "Brody Pennell": "assets/customers/brody-white.svg" };
     const PAN_LOGO_W = { "Shipley Energy": "assets/customers/shipley-white.png?v=1" }; // wide logos pre-whitened with their layers kept
     acc.innerHTML = panels.map((c, i) => { const s = ACC_STATS[c.name] ? { big: ACC_STATS[c.name][0], text: ACC_STATS[c.name][0] + " " + ACC_STATS[c.name][1] } : null;
@@ -173,7 +180,7 @@
       x._vt = setTimeout(() => {
         if (!v) { v = document.createElement("video"); v.className = "ch-pan-vid"; v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("aria-hidden", "true");
           x.querySelector(".ch-pan-img").after(v); const src = `https://stream.mux.com/${id}.m3u8`;
-          if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true }); h.attachMedia(v); h.loadSource(src); } else v.src = src; }
+          if (window.Hls && Hls.isSupported()) { const h = new Hls({ capLevelToPlayerSize: true, maxBufferLength: 10, maxMaxBufferLength: 20 }); h.attachMedia(v); h.loadSource(src); } else v.src = src; }
         const show = () => { if (x.classList.contains("open")) { v.classList.add("on"); x.classList.add("vid-on"); } };
         v.play().catch(() => {}); if (v.readyState >= 3) show(); else v.addEventListener("playing", show, { once: true });
       }, 500);
@@ -200,7 +207,7 @@
     // ---- more customers, blog style (Dec 11): industry chips (from each company's trades), search, product filter, sort, grid / list ----
     // Brody Pennell keeps two cards, Platform Consolidation and Direct Mail; its Customer Service story tells the same
     // four-vendors-into-one story, so it stays reachable by link but is off the grid (Carey, Dec 10)
-    const GRID_HIDE = ["brody-pennell-customer-service-legacy"];
+    const GRID_HIDE = [];  // (Dec 15) Esteban: the Brody Customer Service story is back on the grid
     const POOL = ALL.filter((c) => !GRID_HIDE.includes(c.slug));
     const INDS = Object.keys(IND_ICON).filter((n) => POOL.some((c) => industriesOf(c).includes(n)));
     const PRODS = [...new Set(POOL.flatMap((c) => c.products.map(pname)))].sort();
@@ -216,7 +223,14 @@
         && (!q || `${c.name} ${c.headline || ""} ${c.title || ""} ${c.excerpt || ""} ${industriesOf(c).join(" ")}`.toLowerCase().includes(q))); };
     const drawC = () => { const l = listC(); bgrid.innerHTML = l.slice(0, st.shown).map(blCard).join("");
       document.getElementById("blEmpty").hidden = !!l.length; document.getElementById("blMoreWrap").hidden = l.length <= st.shown; };
-    const renderInds = () => { tEl.innerHTML = INDS.map((n) => `<button type="button" class="bl-topic" aria-pressed="${st.ind === n}" data-t="${esc(n)}">${indIco(n)}${esc(n)}</button>`).join(""); };
+    // (Dec 15) phones: the industry chips become an Industries button whose list opens as a bottom sheet (blog.css, sheet.js)
+    const iMenu = document.getElementById("blIndMenu");
+    const renderInds = () => { tEl.innerHTML = INDS.map((n) => `<button type="button" class="bl-topic" aria-pressed="${st.ind === n}" data-t="${esc(n)}">${indIco(n)}${esc(n)}</button>`).join("");
+      if (!iMenu) return;
+      iMenu.innerHTML = `<p class="bl-menu-h">Industry</p>` + [["", "All industries"], ...INDS.map((n) => [n, n])].map(([k, l]) => `<button type="button" role="menuitemradio" aria-checked="${st.ind === k}" data-ind="${esc(k)}">${esc(l)}</button>`).join("");
+      document.getElementById("blIndLbl").textContent = st.ind || "Industries"; document.getElementById("blIndBtn").classList.toggle("on", !!st.ind); };
+    iMenu?.addEventListener("click", (e) => { const b = e.target.closest("[data-ind]"); if (!b) return; st.ind = b.dataset.ind; st.shown = PAGE; renderInds(); drawC();
+      iMenu.hidden = true; document.getElementById("blIndBtn").setAttribute("aria-expanded", "false"); });
     tEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; st.ind = st.ind === b.dataset.t ? "" : b.dataset.t; st.shown = PAGE; renderInds(); drawC(); });
     let tmr; document.getElementById("blSearch").addEventListener("input", (e) => { clearTimeout(tmr); tmr = setTimeout(() => { st.q = e.target.value; st.shown = PAGE; drawC(); }, 120); });
     document.getElementById("blMore").addEventListener("click", () => { st.shown += PAGE; drawC(); });
@@ -391,9 +405,30 @@
     const BAND_CTX = { "brody-pennell-platform-consolidation": "of call grading done in minutes" };
     const bandCtx = BAND_CTX[c.slug] || (st ? (() => { const [lab, rest = ""] = st.text.split(/:\s*/, 2), from = (rest.split(/→|->/)[0] || "").trim().replace(/\s+to\s+/, "–");
       return /→|->/.test(rest) ? `${lab}, up from ${from}` : lab.length < 60 ? lab : ""; })() : "");
-    const statBanner = st ? `<div class="cs-band${bandQ ? " has-q" : ""}"><div class="cs-band-n"><b>${esc(st.big)}</b>${bandCtx ? `<span>${esc(bandCtx)}</span>` : ""}</div>${bandQ
+    // the band never repeats itself (team review, Dec 15): number + label on the left, a different supporting line on the
+    // right, all taken from the story's own bullets. Stories not listed here show the number + label only.
+    const BAND = {
+      "milestone-electric-scaling": ["1,000+", "Jobs booked by the AI CSR every month", "Revenue flowing through Avoca tops $10M a quarter."],
+      "hl-bowman": ["70%", "Revenue growth, year over year", "Driven by higher capture and conversion across the funnel."],
+      "viking-pest-control": ["100%", "Coverage at peak and after hours", "With zero hold time for callers."],
+      "brody-pennell-direct-mail": ["16.4x", "Return on new-customer mailers", "Up from 11–12x with long-time vendors."],
+      "sila-services": ["1M+", "Minutes of calls handled by AI", "From January to October ’26."],
+      "gbi-pools-outbound": ["50%", "Booked by the next day", "From the membership inspection Outbound Campaign."],
+      "genz-ryan-outbound": ["24%", "Booking rate on unsold estimates", "With a 36% response rate over two weeks."],
+      "brody-pennell-customer-service-legacy": ["90%", "Booking rate, up from 65–70%", "Thousands of additional appointments captured."],
+      "shipley-energy-complexity": ["2x", "Calls answered on peak days", "20 to 30 minute holds on the coldest days fell to zero."],
+      "lodi-garage-door-record-months": ["70%", "Closing rate", "After back-to-back record months for service and replacement."],
+      "rescue-air": ["$250", "Recovered per call", "From calls that would have been missed before."],
+      "top-flight-electric": ["7.5x", "Improvement in conversion", "Booking rate rose from 10% to 75%."],
+      "call-dad": ["70%+", "Of booked jobs are repair and service", "The highest-margin category."],
+      "my-plumber-plus": ["17%", "Higher booking rate on AI-handled calls", "Compared to the previous overflow process."],
+      "aire-serv": ["41%", "Of eligible callers joined a plan", "Creating predictable recurring revenue."],
+      "granite-comfort": ["9 → 1", "Contact centers", "Each new brand plugs into 1 platform, 1 CSR team and 1 data view."],
+    };
+    const bd = bandQ ? null : BAND[c.slug] || (st ? [st.big, gist(st).label, ""] : null);
+    const statBanner = st || bd ? `<div class="cs-band${bandQ ? " has-q" : ""}${bd && !bd[2] ? " is-solo" : ""}"><div class="cs-band-n"><b>${esc(bd ? bd[0] : st.big)}</b>${(bd ? bd[1] : bandCtx) ? `<span>${esc(bd ? bd[1] : bandCtx)}</span>` : ""}</div>${bandQ
       ? `<figure class="cs-band-q">${QM}<blockquote>${esc(bandQ[1])}</blockquote><figcaption>${caption(bandQ[2].trim(), (bandQ[3] || "").trim())}</figcaption></figure>`
-      : `<i></i><span>${esc(st.text)}</span>`}<div class="cs-band-stripes"><i></i><i></i><i></i><i></i></div></div>` : "";
+      : bd[2] ? `<i></i><span>${esc(bd[2])}</span>` : ""}<div class="cs-band-stripes"><i></i><i></i><i></i><i></i></div></div>` : "";
     const h2s = out.map((h, k) => (h.startsWith("<h2") ? k : -1)).filter((k) => k >= 0);
     [[h2s[4] ?? out.length, statBanner], [h2s[3] ?? out.length, callCard], [h2s[2] ?? Math.min(out.length, 4), quoteCard]].forEach(([at, html]) => { if (html) out.splice(at, 0, html); });
     document.getElementById("csBody").innerHTML = out.join("");
@@ -419,8 +454,8 @@
       <div class="cs-stick">
         ${toc.length ? `<nav class="cs-toc" aria-label="On this page">${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</nav>` : ""}
         <div class="cs-form" id="csForm">
-          <form class="cs-f1" novalidate><label class="cta-f cs-email"><input type="email" placeholder="Work Email" autocomplete="email"></label><p class="cs-err" hidden>Add in your work email.</p><button type="submit" class="btn" data-variant="shift" data-tone="navy">Get Started</button></form>
-          <form class="cs-f2" hidden novalidate><div class="cs-fields">${(document.querySelector("#ctaStep2 .cta-fields") || {}).innerHTML || ""}</div><button type="submit" class="btn" data-variant="shift" data-tone="navy">Book a Demo</button></form>
+          <form class="cs-f1" novalidate><label class="cta-f cs-email"><input type="email" placeholder="Business Email" autocomplete="email"></label><p class="cs-err" hidden>Add in your business email.</p><button type="submit" class="btn" data-variant="shift" data-tone="navy">Get Started</button></form>
+          <form class="cs-f2" hidden novalidate><div class="cs-fields">${(document.querySelector("#ctaStep2 .cta-fields") || {}).innerHTML || ""}</div><p class="dm-terms">By booking a demo, you agree to our <a href="/legal/terms-and-conditions">Terms and Conditions</a>.</p><button type="submit" class="btn" data-variant="shift" data-tone="navy">Book a Demo</button></form>
           <p class="cs-done" hidden>Thanks, we’ll be in touch shortly.</p>
         </div>
       </div>`;
@@ -433,7 +468,7 @@
       f1.hidden = true; f2.hidden = false; sf.classList.add("open"); // step 2 replaces the email (Dec 14)
     });
     // step 2 hands the lead to Chili Piper's scheduler (cta-form.js), like every other demo form on the site
-    f2.addEventListener("submit", (e) => { e.preventDefault(); window.avocaBook?.(f2, f1.querySelector("input").value); f1.hidden = f2.hidden = true; sf.querySelector(".cs-done").hidden = false; });
+    f2.addEventListener("submit", (e) => { e.preventDefault(); if (window.avocaCheck && !window.avocaCheck(f2)) return; window.avocaBook?.(f2, f1.querySelector("input").value); f1.hidden = f2.hidden = true; sf.querySelector(".cs-done").hidden = false; });
     // the pinned block starts level with the article (below the divider under the stats)
     // quote highlights wipe in once the card is 20% up into the viewport
     const qio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); qio.unobserve(e.target); } }), { rootMargin: "0px 0px -20% 0px" });

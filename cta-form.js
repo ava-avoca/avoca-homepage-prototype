@@ -7,7 +7,7 @@ window.AVOCA_CHILI = window.AVOCA_CHILI || { tenant: "avoca", router: "phased-de
  * with HubSpot's enum values rather than the visible labels (avoca-next src/lib/hubspot/formOptions.ts). */
 /* (Dec 14) the concierge script is loaded by consent.js once Osano allows ESSENTIAL (as on live), not here */
 window.AVOCA_HS_VALUES = {
-  industry: { "HVAC": "HVAC Services", "Plumbing": "Plumbing Services", "Electrical": "Electrical Services", "Roofing": "Roofing Services",
+  industry: { "HVAC & Plumbing": "HVAC Services", "HVAC": "HVAC Services", "Plumbing": "Plumbing Services", "Electrical": "Electrical Services", "Roofing": "Roofing Services",
     "Pest Control": "Pest Control Services", "Restoration": "Restoration Services", "Garage Doors & Access": "Garage Doors & Access",
     "Home Services (General)": "Home Services (General)", "Auto": "Auto", "Energy (Oil & Gas)": "Energy (Oil & Gas)", "Other": "Other" },
   country: { "United States": "United States of America", "Canada": "Canada", "Australia": "Australia" },
@@ -30,21 +30,40 @@ window.avocaBook = (scope, emailVal) => {
   return url;
 };
 
+/* (Dec 15) Esteban: every field in a demo form is required except Company name. The forms are novalidate, so this runs on submit:
+ * marks each empty required field, focuses the first, and shows one message above the button. Returns true when all are filled. */
+window.avocaCheck = (scope) => {
+  const bad = [...scope.querySelectorAll("input[required], select[required]")].filter((x) => x.type !== "hidden" && !x.disabled &&
+    (x.type === "checkbox" ? !x.checked : !x.value.trim() || (x.type === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value.trim()))));
+  scope.querySelectorAll(".cta-f.invalid, .dm-email.invalid").forEach((l) => l.classList.remove("invalid"));
+  let msg = scope.querySelector(".cta-req-err");
+  if (!bad.length) { if (msg) msg.hidden = true; return true; }
+  bad.forEach((x) => {
+    const l = x.closest(".cta-f, .dm-email, .cta-email"); l?.classList.add("invalid");
+    const clear = () => { l?.classList.remove("invalid"); if (!scope.querySelector(".invalid") && msg) msg.hidden = true; };
+    x.addEventListener("input", clear, { once: true }); x.addEventListener("change", clear, { once: true });
+  });
+  if (!msg) { msg = document.createElement("p"); msg.className = "cta-err cta-req-err"; msg.setAttribute("role", "alert"); msg.textContent = "Fill in the highlighted fields.";
+    const btn = scope.querySelector('button[type="submit"]'); btn ? btn.before(msg) : scope.append(msg); }
+  msg.hidden = false; bad[0].focus();
+  return false;
+};
+
 /* Two-step demo form (closing CTA, and any copy of it such as the compare hero) — prototype, nothing is submitted.
  * Mirrors /demo's DemoStepForm: left rule fills when the email field is focused/filled; step 2's fields stagger in;
  * right rule fills as each field gets a value. Every .cta-steps block runs on its own (scoped queries, no ids). */
 document.querySelectorAll(".cta-steps").forEach((root) => {
   // (Dec 14) one-step version (industry pages' demo modal): email, consent and details in one form, one submit
   if (root.hasAttribute("data-one")) {
-    const f = root.querySelector(".cta-step2"), em = f?.querySelector('input[type="email"]'), err = root.querySelector(".cta-err"), ok = f?.querySelector(".dm-ok input");
+    const f = root.querySelector(".cta-step2"), em = f?.querySelector('input[type="email"]'), err = root.querySelector(".cta-err");
     if (!f || !em) return;
     const sync = () => f.querySelectorAll(".cta-f input, .cta-f select").forEach((x) => x.closest(".cta-f")?.classList.toggle("has", !!x.value));
     f.addEventListener("input", sync); f.addEventListener("change", sync);
     f.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)) { if (err) { err.textContent = "Add in your work email."; err.hidden = false; } em.focus(); return; }
-      if (ok && !ok.checked) { if (err) { err.textContent = "Tick the box to agree to be contacted."; err.hidden = false; } ok.focus(); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)) { if (err) { err.textContent = "Add in your business email."; err.hidden = false; } em.focus(); return; }
       if (err) err.hidden = true;
+      if (!window.avocaCheck(f)) return;
       f.hidden = true; root.querySelector(".cta-done").hidden = false;
       const url = window.avocaBook(f, em.value), link = root.querySelector(".cta-chili");
       if (link) link.href = url;
@@ -74,6 +93,7 @@ document.querySelectorAll(".cta-steps").forEach((root) => {
   fields.forEach((f) => { f.addEventListener("input", fill); f.addEventListener("change", fill); });
   s2.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (!window.avocaCheck(s2)) return;
     s2.hidden = true; root.querySelector(".cta-done").hidden = false; if (segR) segR.style.width = "100%";
     // step 2 hands off to Chili Piper to pick a time, prefilled with what they typed (every demo form)
     const url = window.avocaBook(s2, email.value), link = root.querySelector(".cta-chili");
@@ -81,7 +101,7 @@ document.querySelectorAll(".cta-steps").forEach((root) => {
   });
 });
 
-/* Hero: step 2 opens out of the same email box (one form, two steps). A valid work email + Book a Demo → the box
+/* Hero: step 2 opens out of the same email box (one form, two steps). A valid business email + Book a Demo → the box
  * grows downward to reveal the rest of the fields, the pillar tabs step aside, and the carousel finishes its current
  * stage then holds. */
 (() => {
@@ -121,6 +141,7 @@ const AVOCA_INDUSTRY_ICONS = {"HVAC": "<svg viewBox=\"0 0 256 256\" fill=\"curre
 /* The Talk to our AI form's industry labels (Sanity hubspotField 'verticals'): same Phosphor Regular set, reusing an icon where the trade matches. */
 Object.assign(AVOCA_INDUSTRY_ICONS, {
   "HVAC Services": AVOCA_INDUSTRY_ICONS["HVAC"],
+  "HVAC & Plumbing": AVOCA_INDUSTRY_ICONS["HVAC"],
   "Plumbing Services": AVOCA_INDUSTRY_ICONS["Plumbing"],
   "Electrical Services": AVOCA_INDUSTRY_ICONS["Electrical"],
   "Roofing Services": AVOCA_INDUSTRY_ICONS["Roofing"],
@@ -226,7 +247,7 @@ Object.assign(AVOCA_INDUSTRY_ICONS, {
 })();
 
 /* Floating labels for the text inputs in both forms (closing email, Phone, Company name): the placeholder becomes a
- * label that lifts into a small header on focus / when filled — same behaviour as the hero's Work Email. */
+ * label that lifts into a small header on focus / when filled — same behaviour as the hero's Business Email. */
 // (Dec 14) runs once the page has parsed, so forms printed after this script (modals) get labels too; also covers the
 // password and events subscribe fields, so every form shares the notched focus (styles.css)
 const avocaFloatLabels = () => {

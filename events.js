@@ -152,12 +152,12 @@
   const sub = $("evSub"), field = sub.querySelector(".ev-email"), input = field.querySelector("input"), msg = sub.querySelector(".ev-msg");
   sub.addEventListener("submit", (ev) => {
     ev.preventDefault();
-    if (field.hidden) { field.hidden = false; input.focus(); return; }
+    if (field.hidden) { field.hidden = false; sub.querySelector(".ev-terms").hidden = false; input.focus(); return; }
     const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
     sub.classList.toggle("bad", !ok);
     msg.hidden = false;
-    if (!ok) { msg.textContent = "Add your work email."; input.focus(); return; }
-    sub.classList.add("done"); field.hidden = true; sub.querySelector("button").hidden = true;
+    if (!ok) { msg.textContent = "Add your business email."; input.focus(); return; }
+    sub.classList.add("done"); field.hidden = true; sub.querySelector(".ev-terms").hidden = true; sub.querySelector("button").hidden = true;
     msg.textContent = "You're subscribed. We'll email you before each event.";
   });
 

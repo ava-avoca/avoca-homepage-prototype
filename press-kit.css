@@ -133,6 +133,8 @@
 .pk-tiles[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .pk-logo-row[data-logo="mark-shaded"] .pk-tile-art { padding: 20% 24% 30%; }
 @media (max-width: 1100px) { .pk-tiles[data-n="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* phones: one tile per row, so the PNG / SVG / EPS / download row fits inside its tile */
+@media (max-width: 560px) { .pk-tiles, .pk-tiles[data-n="3"] { grid-template-columns: minmax(0, 1fr); } }
 
 /* hero: title on the left, the sections as a stack of colour bars on the right (light blue down to navy) */
 .pk-hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(40px, 5vw, 96px); align-items: end; }

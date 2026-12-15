@@ -232,6 +232,24 @@
           "segments.css"
         ],
         "createdAt": "2026-12-11T18:52:04.621Z"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "design-sweep/index.html"
+        ],
+        "createdAt": "2026-12-14T20:52:48.266Z",
+        "reason": "Claude: internal git-ignored report reusing site-index chrome; same finding tracked in DESIGN-PASS.md for the shared chrome"
+      },
+      {
+        "rule": "marketing-buzzword",
+        "value": "*",
+        "files": [
+          "design-sweep/index.html"
+        ],
+        "createdAt": "2026-12-14T20:52:48.310Z",
+        "reason": "Claude: internal git-ignored report reusing site-index chrome; same finding tracked in DESIGN-PASS.md for the shared chrome"
       }
     ]
   }

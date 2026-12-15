@@ -116,10 +116,13 @@
   strip.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") go(cur - 1); else if (e.key === "ArrowRight") go(cur + 1); });
   tiles = [...track.querySelectorAll(".ib-tile")];
   } else {
-  const grid = sec.querySelector(".ib-grid"), PASS = 35;
+  // (Dec 14) phones: a 2-row strip of bigger cells. Spans halve (4 → 2, 3 → 2, 2 → 1) and the tiles pack in order
+  // (column flow, no holes for this set), so one pass is 19 columns
+  const PHONE = matchMedia("(max-width: 760px)").matches, half = (n) => (n >= 3 ? 2 : 1);
+  const grid = sec.querySelector(".ib-grid"), PASS = PHONE ? 19 : 35;
   // two passes side by side; the strip slides one pass width and loops (the second pass is decorative)
     grid.innerHTML = [0, 1].map((pass) => MARQUEE.map((t) => {
-    const [c, cs, r, rs] = t.at, big = cs === 4 && rs === 4, /* product moments only on the big callout squares; the rest get an industry tag */ place = `grid-column:${c + pass * PASS} / span ${cs};grid-row:${r} / span ${rs}`;
+    const [c, cs, r, rs] = t.at, big = cs === 4 && rs === 4, /* product moments only on the big callout squares; the rest get an industry tag */ place = PHONE ? `grid-column:span ${half(cs)};grid-row:span ${half(rs)}` : `grid-column:${c + pass * PASS} / span ${cs};grid-row:${r} / span ${rs}`;
     return `<a class="ib-tile" style="${place}" href="${IND_HREF(t.ind)}" ${pass ? 'aria-hidden="true" tabindex="-1"' : `aria-label="${esc(t.ind)}"`}>
       <img src="${t.img}" alt="" loading="lazy" decoding="async"${t.pos ? ` style="object-position:${t.pos}"` : ""}>
       ${big ? `<span class="ib-card mo${t.m.logo ? " has-logo" : ""}">${t.m.logo ? `<span class="ib-logo"><img src="${t.m.logo}" alt="${esc(t.m.co || "")}" loading="lazy"></span>` : ""}<span class="ib-mo-main">${moment(t.m)}</span></span><span class="ib-card tag top"><svg class="ib-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${ICON[t.ind] || ""}</svg>${esc(t.ind)}<span class="btn-blk" aria-hidden="true"><svg class="btn-blk-ar" data-lt="arrow-right" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span>`
@@ -159,4 +162,16 @@
     if (e.isIntersecting && !reduce) { v.dataset.vis = "1"; attach(v); v.play?.().catch(() => {}); } else { delete v.dataset.vis; v.pause(); }
   }), { threshold: .25 });
   tiles.filter((t) => t.classList.contains("is-video")).forEach((t) => play.observe(t));
+
+  // (Dec 15) Esteban: touch screens. A tile is a link, so one tap used to flash its hover card and navigate at once.
+  // Now the first tap is the hover (tap-hover.js gives it the card / arrow and pauses the strip); a second tap on the same
+  // tile opens its page. Tapping anywhere else lets the strip run again.
+  if (matchMedia("(hover: none)").matches) {
+    let armed = null;
+    document.addEventListener("click", (e) => {
+      const t = e.target.closest && e.target.closest("#industriesB .ib-tile");
+      if (!t) { armed = null; return; }
+      if (armed !== t) { e.preventDefault(); armed = t; }
+    });
+  }
 })();

@@ -114,7 +114,10 @@ CONSENT_HEAD = f"""  <script id="osano-preload">
       'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
       }})(window,document,'script','dataLayer','{GTM_ID}');
   </script>
+  <!-- (Dec 14) Lottie icons load as plain tags ahead of Osano: injected later (btn.js), Osano held them back and every arrow stayed static -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js" defer></script>
+  <script src="/lottie-icons.js?v=7" defer></script>
   <script id="osano-cmp" src="{_OSANO}" defer></script>
-  <script src="/consent.js?v=3" defer></script>
+  <script src="/consent.js?v=4" defer></script>
   <style id="osano-widget-off">.osano-cm-widget{{display:none!important}}</style>"""
 GTM_NOSCRIPT = f'\n  <noscript><iframe title="Google Tag Manager" src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'

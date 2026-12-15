@@ -511,8 +511,8 @@ html.vx-lock { overflow: hidden; }
 .ch-pan-body { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; padding: 28px; color: #fff;
   opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
 .ch-pan.open .ch-pan-body { opacity: 1; visibility: visible; transition: opacity .45s ease .25s, visibility 0s; }
-.ch-pan-logo { height: 34px; width: auto; max-width: 180px; object-fit: contain; object-position: left; filter: brightness(0) invert(1); align-self: flex-start; }
-.ch-pan-logo.sq { height: 56px; }
+.ch-pan-logo { height: 48px; width: auto; max-width: 240px; object-fit: contain; object-position: left; filter: brightness(0) invert(1); align-self: flex-start; }
+.ch-pan-logo.sq { height: 76px; }
 .ch-pan-name { font-size: 22px; font-weight: 600; }
 .ch-pan-stat { display: grid; gap: 6px; max-width: min(420px, 70%); }
 .ch-pan-stat b { font-family: "Special Gothic Expanded One", sans-serif; font-weight: 400; font-size: clamp(36px, 3.2vw, 52px); line-height: 1; }
@@ -886,7 +886,8 @@ img:is([src*="brody-white"], [src*="shipley-white"]) { filter: none !important; 
 .ch-card2:is(:hover, :focus-visible) .ch-card2-go { width: 48px; height: 48px; }
 /* story page More Stories: the customers-page card, three across */
 .cs-more .bl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-@media (max-width: 900px) { .cs-more .bl-grid { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .cs-more .bl-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .cs-more > .cms-wrap { width: calc(100% - 40px); } } /* the desktop --fw - 138px inset left a 172px column on phones */
 /* (Dec 11) quote cards: text only, no photo panel on the side */
 .cms-story .cs-qcard { grid-template-columns: 1fr; min-height: 0; }
 .cms-story .cs-qcard .cs-qface { display: none; }
@@ -1013,3 +1014,15 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
 .cs-stats .cs-sv b { white-space: nowrap; }
 .cs-stats .cs-delta .cs-sv b { font-size: min(clamp(64px, 6.4vw, 96px), 18cqi); }
 .cs-ph { width: 100%; aspect-ratio: 16 / 9; }
+
+/* (Dec 15) Esteban, phones: the quote moves under the film. The video runs a little longer and fades to black at the bottom
+   (gradient mask); the sound + pause buttons sit above the quote */
+@media (max-width: 760px) {
+  body #chEarly { height: auto !important; max-height: none !important; min-height: 0 !important; aspect-ratio: auto !important;
+    display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; padding: 548px 16px 64px; background: #000; }
+  body #chEarly > video, body #chEarly .ch-early-scrim { inset: 0 0 auto 0; height: 620px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 58%, transparent 100%); }
+  body #chEarly .ch-early-snd, body #chEarly .ch-early-ctl { position: relative; inset: auto !important; z-index: 3; }
+  body #chEarly .ch-early-snd { order: 1; } body #chEarly .ch-early-ctl { order: 2; }
+  body #chEarly .ch-quote { order: 3; position: relative; inset: auto !important; flex: 0 0 100%; width: auto !important; margin: 0 8px 0 0; box-sizing: border-box; }
+}

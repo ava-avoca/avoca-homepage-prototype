@@ -7,9 +7,9 @@
   if (!side || side.querySelector(".mast-email")) return;
   const f = document.createElement("form");
   f.className = "mast-email"; f.noValidate = true;
-  f.innerHTML = `<input type="email" placeholder="Work Email" aria-label="Work email" autocomplete="email">
+  f.innerHTML = `<input type="email" placeholder="Business Email" aria-label="Business email" autocomplete="email">
     <button type="submit" class="btn" data-variant="shift" data-tone="blue">Book a Demo</button>
-    <p class="mast-err" hidden>Add in your work email.</p>`;
+    <p class="mast-err" hidden>Add in your business email.</p>`;
   side.appendChild(f);
   const input = f.querySelector("input");
   f.addEventListener("submit", (e) => {
