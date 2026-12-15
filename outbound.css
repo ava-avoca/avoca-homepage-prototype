@@ -1378,3 +1378,5 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
   .ob-page .ob-stories:has(+ .sg-faq) { padding-bottom: 0; }
   .ob-page .ob-stories + .sg-faq { padding-top: 56px; }
 }
+/* (Dec 15) Esteban: phones: product hero sits closer to the nav (32px nav → H1, was 80px) */
+@media (max-width: 760px) { .ob-hero { padding-top: 32px !important; } }
