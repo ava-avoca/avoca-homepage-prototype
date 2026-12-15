@@ -77,7 +77,7 @@
     "viking-pest-control": "Viking Pest: Deep CRM Integration", "brody-pennell-direct-mail": "Brody Pennell: Direct Mail at Speed",
     "sila-services": "Sila: One Playbook, 40+ Brands", "gbi-pools-outbound": "GBI Pools: $100K in One Weekend",
     "genz-ryan-outbound": "Genz-Ryan: 115 Jobs in Month One", "granite-comfort": "Granite Comfort: From 9 to 1 Contact Centers", "shipley-energy-complexity": "Shipley Energy: Fuel Market, Handled",
-    "lodi-garage-door-record-months": "Lodi: New-Build Warranty, Done Right", "brody-pennell-platform-consolidation": "Brody Pennell: Four Platforms to One",
+    "lodi-garage-door-record-months": "Lodi: New-Build Warranty, Done Right", "rescue-air": "Rescue Air & Plumbing: Every Call Answered", "top-flight-electric": "Top Flight Electric: 10x Booking Rate", "call-dad": "Call Dad: Scaled Instantly with AI", "my-plumber-plus": "My Plumber Plus: Hold Times, Eliminated", "brody-pennell-platform-consolidation": "Brody Pennell: Four Platforms to One",
     "brody-pennell-customer-service-legacy": "Brody Pennell: Customer Service Legacy" };
   // white logo shown over the navy hover; local transparent files where Sanity's logo has a solid ground
   const CARD_LOGO = { "Brody Pennell": "assets/customers/brody-white.svg", "GBI Pools": "assets/customers/gbi-logo.png?v=4", "Shipley Energy": "assets/customers/shipley-white.png?v=1", "Lodi Garage Door": "assets/customers/lodi-lg.webp" }; // Lodi: Sanity has the round badge, which whitens to a blank disc
@@ -88,7 +88,7 @@
   const blCard = (c) => { const ind = industriesOf(c)[0], co = COMPANY[c.name];
     const logo = CARD_LOGO[c.name] || (c.logo ? img(c.logo, 400) : "");
     return `<a class="bl-card ch-card2" href="${url(c)}"><span class="bl-card-img${c.thumb ? "" : " cr-skel"}">${c.thumb ? `<img loading="lazy" src="${img(c.thumb, 720)}" alt="">` : ""}${logo ? `<span class="ch-card2-lg"><img loading="lazy" src="${logo}" alt=""></span>` : ""}<span class="ch-card2-go" aria-hidden="true">Read more<svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span>
-    <span class="bl-card-txt"><b title="${esc(c.title || c.name)}">${esc(cardHead(c)[0])}</b>${cardHead(c)[1] ? `<span class="ch-card2-desc">${esc(cardHead(c)[1])}</span>` : ""}</span></a>`; };
+    <span class="bl-card-txt"><b title="${esc(c.title || c.name)}">${esc(cardHead(c).filter(Boolean).join(": "))}</b></span></a>`; };
   // Early adopters film: the PE story card, swiping through customer quotes (Dec 11); wherever #chQuotes is (customers + demo pages)
     {
       const qBox = document.getElementById("chQuotes");
