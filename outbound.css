@@ -1372,3 +1372,9 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
   /* (Dec 15) Esteban: one plain rule between the hero buttons and the film (full width, no rail notches on phones) */
   .ob-bp .ob-film::before { display: block; -webkit-mask-image: none; mask-image: none; }
 }
+/* (Dec 15) Esteban: product pages on phones: even ~88px rhythm: more room between customer stories, less before the FAQ */
+@media (max-width: 760px) {
+  .ob-page .ob-stack > .ob-st + .ob-st { margin-top: 56px; }
+  .ob-page .ob-stories:has(+ .sg-faq) { padding-bottom: 0; }
+  .ob-page .ob-stories + .sg-faq { padding-top: 56px; }
+}
