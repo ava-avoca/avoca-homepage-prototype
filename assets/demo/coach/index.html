@@ -89,6 +89,22 @@
     color: var(--amber); font-size: 15px; background: #fff; }
   .banner .ph { font-size: 17px; }
   .banner .go { margin-left: auto; color: var(--blue); font-size: 14px; }
+  /* phones (.m, module.js): the card fills the narrower panel; small type up a step so it lands at 12px+ on screen */
+  .m .co .card { left: 14px; width: calc(var(--pw) - 28px); }
+  .m .co .hd, .m .co .sec { padding-left: 18px; padding-right: 18px; }
+  .m .co .t2, .m .co .lab, .m .pill, .m .tl .ts, .m .rr .ts, .m .tl .sp, .m .ans, .m .btn, .m .done, .m .kv .k, .m .line .e0, .m .line .e1,
+  .m .task .who, .m .ini, .m .thd, .m .ag .pill, .m .banner .go, .m .score .sl { font-size: 15px; }
+  .m .co .t1 { font-size: 17px; }
+  .m .tl, .m .rr, .m .why, .m .kv, .m .ag .who, .m .ag .bv, .m .ag .sc, .m .banner { font-size: 16px; }
+  .m .tl { grid-template-columns: 44px 56px 1fr; }
+  .m .ans { width: 52px; }
+  .m .thd, .m .ag { grid-template-columns: minmax(0, 1fr) 112px 74px; } .m .ag .who { white-space: nowrap; } .m .banner .go { white-space: nowrap; }
+  .mn .thd, .mn .ag { grid-template-columns: minmax(0, 1fr) 92px 82px; } .mn .ag .bt { display: none; } .mn .ag .br { justify-content: flex-end; } .mn .thd span:nth-child(2) { text-align: right; } .m .thd span { white-space: nowrap; }
+  .m .ag .bt { width: 56px; }
+  .m .ag .br { gap: 8px; }
+  .m .ag.flag .who { display: grid; grid-template-columns: 32px auto; column-gap: 10px; row-gap: 2px; justify-content: start; align-items: center; }
+  .m .ag.flag .who .ini { grid-row: span 2; } .m .ag.flag .who .pill { justify-self: start; padding: 1px 6px; font-size: 14.5px; }
+  .m .ag { height: 64px; } .m .rows { height: 256px; }
 </style></head>
 <body><div id="module"></div>
 <template id="scenes">
@@ -215,7 +231,7 @@ window.MODULE = {
   hook(i, lt, s) {
     if (i !== 3) return;
     const c = x => Math.max(0, Math.min(1, x)), e = x => (x = c(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-    const k = e((lt - 2.3) / 0.6), H = 58;
+    const k = e((lt - 2.3) / 0.6), H = document.documentElement.classList.contains('m') ? 64 : 58;
     s.querySelectorAll('.ag').forEach(r => {
       const n = +r.dataset.row;
       r.style.top = (n === 3 ? (3 - 3 * k) * H : (n + k) * H) + 'px';
