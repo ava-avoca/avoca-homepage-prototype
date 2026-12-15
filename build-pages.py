@@ -427,6 +427,8 @@ podcast = phead.replace("{TITLE}", "Trade Secrets: From the Ground Up | Avoca Po
         <div class="pd-seasons" role="tablist" aria-label="Season" id="pdSeasons"></div>
       </div>
       <div class="pd-bar-r"><button type="button" class="pd-subbtn" id="pdSubOpen" aria-haspopup="dialog">Subscribe</button><a class="pd-x" href="index.html" aria-label="Close">{TX_CLOSE}</a></div>
+      <button type="button" class="pd-mbtn" id="pdMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="pdMenu" aria-label="Podcast menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <div class="bl-menu pd-menu" id="pdMenu" role="menu" aria-label="Podcast menu" hidden></div>
     </header>
     <dialog class="pd-subdlg" id="pdSubDlg" aria-labelledby="pdSubT">
       <button type="button" class="pd-subdlg-x" aria-label="Close" data-close>{TX_CLOSE}</button>

@@ -32,7 +32,7 @@
   <!-- (Dec 14) Lottie icons load as plain tags ahead of Osano: injected later (btn.js), Osano held them back and every arrow stayed static -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js" defer></script>
   <script src="/lottie-icons.js?v=7" defer></script>
-  <script id="osano-cmp" src="https://cmp.osano.com/Lv65TThgA6/518078e9-f2ac-4ad0-9f34-4d7cde38cac5/osano.js?v=1797365321" defer></script>
+  <script id="osano-cmp" src="https://cmp.osano.com/Lv65TThgA6/518078e9-f2ac-4ad0-9f34-4d7cde38cac5/osano.js?v=1797366100" defer></script>
   <script src="/consent.js?v=5" defer></script>
   <style id="osano-widget-off">.osano-cm-widget{display:none!important}</style>
   <base href="/">
@@ -101,6 +101,8 @@
         <div class="pd-seasons" role="tablist" aria-label="Season" id="pdSeasons"></div>
       </div>
       <div class="pd-bar-r"><button type="button" class="pd-subbtn" id="pdSubOpen" aria-haspopup="dialog">Subscribe</button><a class="pd-x" href="/" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+      <button type="button" class="pd-mbtn" id="pdMenuBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="pdMenu" aria-label="Podcast menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <div class="bl-menu pd-menu" id="pdMenu" role="menu" aria-label="Podcast menu" hidden></div>
     </header>
     <dialog class="pd-subdlg" id="pdSubDlg" aria-labelledby="pdSubT">
       <button type="button" class="pd-subdlg-x" aria-label="Close" data-close><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
