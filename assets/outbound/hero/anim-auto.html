@@ -207,6 +207,7 @@ body { font-family: InterV, -apple-system, sans-serif; color: var(--ink); -webki
 /* 12-14px on screen (max 16.8px css at S .83); big numerals ~24px */
 .m .rtitle, .m .ptitle { font-size:16.8px; } .m .tv { font-size:29px; }
 .m #L0 { padding-top:29px; padding-bottom:29px; } .m #ptext { font-size:16.8px; line-height:24px; display:flex; align-items:center; min-height:48px; } .m .caret { height:20px; }
+.m #ptext { white-space:pre; overflow:hidden; } /* phones: the prompt stays on one line and slides left as it types (typer.js line) */
 </style></head>
 <body>
 <div id="stage">
@@ -412,7 +413,7 @@ window.render = function (t) {
   }
   // --- L0 composer
   // typing: shared Typer (GSAP SplitText), smooth per-character fade + gliding caret; the prompt clears after it's sent
-  TYP = TYP || Typer($('ptext'), PROMPT, { start: TY0, end: TY1 });
+  TYP = TYP || Typer($('ptext'), PROMPT, { start: TY0, end: TY1, line: M });
   const caretOn = t < 4.2 || t > 22.6; // empty bar: just a blinking caret, no placeholder
   const typing = TYP.at(t < 20 ? t : -99, { caret: caretOn, clock: t });
   press($('send'), t, 4.1);

@@ -18,7 +18,7 @@
     const o = Object.assign({ start: 0, end: 1 }, opts);
     if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
     el.innerHTML = '';
-    const body = document.createElement('span'); body.className = 'ty-body'; body.textContent = text; el.appendChild(body);
+    const body = document.createElement('span'); body.className = 'ty-body'; if (o.line) body.style.cssText = 'display:inline-block;white-space:pre'; body.textContent = text; el.appendChild(body);
     const split = SplitText.create(body, { type: 'words,chars', charsClass: 'ty-c', wordsClass: 'ty-w' });
     const chars = split.chars;
     const caret = document.createElement('span'); caret.className = 'caret ty-caret';
@@ -60,6 +60,12 @@
       at(t, f = {}) {
         const lt = t - o.start;
         tl.seek(clamp(lt, 0, tl.duration()), false);
+        // opts.line (Dec 15, phones): one line that never wraps; once the typed text outruns the field it slides left to keep
+        // the caret in view, and the field's left edge fades. The field needs white-space:pre + overflow:hidden.
+        if (o.line) { const kk = api.count(t), br = body.getBoundingClientRect(), sc = (br.width / body.offsetWidth) || 1;
+          const r = kk ? body.offsetLeft + (chars[kk - 1].getBoundingClientRect().right - br.left) / sc : 0; // typed edge, in the field's px
+          const sh = Math.max(0, r + 6 - el.clientWidth); body.style.transform = sh ? `translateX(${-sh}px)` : '';
+          el.style.webkitMaskImage = el.style.maskImage = sh ? 'linear-gradient(90deg, transparent, #000 48px)' : ''; }
         const k = api.count(t), typing = lt >= 0 && lt <= dur + FADE;
         // caret: glides from the previous edge to the new one as each character lands
         if (f.caret === false) { caret.style.opacity = 0; return k; }

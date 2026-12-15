@@ -267,6 +267,7 @@ body { font-weight:500; }
 .m .cname { font-size:16.5px; } .m .timer { font-size:16px; } .m .b { font-size:15px; line-height:21px; }
 .m #L2 .tl { font-size:16px; } .m #L2 .tv { font-size:28px; } .m #L2 .chd { font-size:16.5px; } .m #L2 .chd .lg { font-size:15.5px; }
 .m #L2 .fhd { font-size:16.5px; } .m #L2 .fn { font-size:16px; line-height:21px; } .m #L2 .fs { font-size:15.5px; }
+.m #ftext { min-width:0; overflow:hidden; } /* phones: one line, slides left as it types (typer.js line) */
 </style>
 <body>
 <div id="stage">
@@ -526,7 +527,7 @@ window.render = function (t) {
   $('fs1').style.opacity = M ? 1 - clamp(sent * 2) : 1 - sent; $('fs2').style.opacity = M ? clamp(sent * 2 - 1) : sent; // phones: Send out, then Sent in (no crossed labels) $('fsend').style.background = mix('#0072ce', '#0072ce', sent);
   press($('fsend'), t0, 2.5);
   // typing: shared Typer (GSAP SplitText), smooth per-character fade + gliding caret
-  TYP = TYP || Typer($('ftext'), 'Can you haul a hot tub today?', { start: 1.5, end: 2.4 });
+  TYP = TYP || Typer($('ftext'), 'Can you haul a hot tub today?', { start: 1.5, end: 2.4, line: M });
   TYP.at(on0 ? t0 : -99, { caret: on0 && t0 > 1.4 && t0 < 2.55, clock: t });
 
   // --- L1: lead header, progress, body
