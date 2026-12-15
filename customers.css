@@ -1196,3 +1196,14 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
   html body .cms-story .cs-stats.cs-stack .cs-stat + .cs-stat { border-top: 1px solid var(--rule); }
   html body .cms-story .cs-main > .cs-mtags { margin-top: 0; }
 }
+/* (Dec 15) phones: tag strip on the stats' grey instead of navy, sitting right on the next divider */
+@media (max-width: 900px) {
+  html body .cms-story .cs-main > .cs-mtags { margin-bottom: 0; background: color-mix(in srgb, var(--navy) 5%, transparent); border-top: 1px solid var(--rule); }
+  html body .cms-story .cs-mtags li { background: var(--cream); border-color: var(--rule); color: var(--navy); }
+  html body .cms-story .cs-mtags + .cs-rule { margin-top: 0; }
+}
+/* (Dec 15) phones: more room above the stat numbers, numbers a touch smaller */
+@media (max-width: 900px) {
+  html body .cms-story .cs-stats .cs-stat { padding-top: 36px; }
+  html body .cms-story .cs-stats .cs-delta .cs-sv b { font-size: 48px; }
+}
