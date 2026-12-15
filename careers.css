@@ -343,9 +343,9 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-vrow.open .cr-arr { transform: rotate(90deg); }
 }
 @media (prefers-reduced-motion: reduce) { .cr-vbody, .cr-vrow .cr-arr { transition: none; } }
-/* (Dec 15) Esteban: phones: the dot grid is narrower, square spacing (column gap = row gap) instead of spanning the full width */
+/* (Dec 15) Esteban: phones: the dot grid spans the full width with a small side inset */
 @media (max-width: 760px) {
-  .cr-grid100 { justify-content: start; column-gap: 20px; }
+  .cr-grid100 { justify-content: space-between; column-gap: 0; padding: 8px 16px 0; } /* (later) full width again, a little inset */
 }
 /* (Dec 15) Esteban: a one-line description above the journey header (all sizes); on phones the milestone list stays pinned
    under the nav while the dots scroll beneath it, so you can watch each one light up */
