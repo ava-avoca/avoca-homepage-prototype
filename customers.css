@@ -1126,3 +1126,9 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
   body #chEarly .ch-early-copy { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   body #chEarly .ch-early-scrim { display: none; }
 }
+/* (Dec 15) customers: empty filter result is a boxed state with an icon on top */
+.ch-empty:not([hidden]) { display: grid; justify-items: start; gap: 16px; margin: 40px 0; padding: 32px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--navy) 4%, transparent); }
+.ch-empty-ic { display: grid; place-items: center; width: 40px; height: 40px; background: var(--navy); color: var(--cream); }
+.ch-empty-ic svg { width: 20px; height: 20px; }
+.ch-empty p { margin: 0; font: 500 16px/1.5 var(--font-sans); color: color-mix(in srgb, var(--navy) 70%, transparent); }
+@media (max-width: 760px) { .ch-empty:not([hidden]) { padding: 24px; margin: 32px 0; } }

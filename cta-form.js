@@ -18,6 +18,7 @@ window.avocaBook = (scope, emailVal) => {
   const sels = [...scope.querySelectorAll("select")].map((x) => x.value.trim());
   const map = (t, k) => (k ? M[t][k] || M[t][k.replace(/\s*&\s*.*$/, " & Access")] || k : "");
   const lead = { "0-1/email": (emailVal || v('input[type="email"]')).trim(), "0-1/phone": v('input[type="tel"]'), "0-2/name": v('input[autocomplete="organization"]') };
+  lead["0-2/crm_dropdown"] = ""; // (Dec 15) RevOps snippet lists it; our forms have no CRM field
   if (sels[0]) lead["0-2/verticals"] = map("industry", sels[0]);
   if (sels[1]) lead["0-2/country_dropdown"] = map("country", sels[1]);
   if (sels[2]) lead["0-2/monthly_call_volume_new_range"] = map("volume", sels[2]);

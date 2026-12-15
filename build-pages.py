@@ -85,7 +85,7 @@ tail = f'''
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="early.js?v={{V}}"></script>
   <script src="listen.js?v={{V}}"></script>
-  <script src="cta-form.js?v=8"></script>
+  <script src="cta-form.js?v=9"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
@@ -133,7 +133,7 @@ home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
             <div class="bl-views" role="group" aria-label="Layout"><button type="button" class="bl-view" data-view="grid" aria-pressed="true" aria-label="Grid view"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg></button><button type="button" class="bl-view" data-view="list" aria-pressed="false" aria-label="List view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h1.5M5.5 3.5H14M2 8h1.5M5.5 8H14M2 12.5h1.5M5.5 12.5H14" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div>
           </div>
         </div>
-        <p class="bl-empty" id="blEmpty" hidden>No stories match that yet. Try another industry or search.</p>
+        <div class="bl-empty ch-empty" id="blEmpty" hidden><span class="ch-empty-ic" aria-hidden="true"><svg viewBox="0 0 256 256"><path fill="currentColor" d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></span><p>No stories match that yet. Try another industry or search.</p></div>
         <div class="bl-grid" id="blGrid"></div>
         <div class="bl-more" id="blMoreWrap"><button type="button" class="btn" data-variant="shift" data-tone="navy" id="blMore">Load more</button></div>
       </div>
@@ -461,7 +461,7 @@ podcast = phead.replace("{TITLE}", "Trade Secrets: From the Ground Up | Avoca Po
 """ + ptail
 # (Dec 11) nothing under the fold on the podcast page: the story band, episodes band and footer are gone (Esteban)
 podcast = podcast.replace(footer, "", 1)
-podcast = podcast.replace('  <script src="podcast.js?v={V}"></script>', '  <script src="cta-form.js?v=8"></script>\n  <script src="podcast.js?v={V}"></script>', 1)  # (Dec 14) floating label on the subscribe modal
+podcast = podcast.replace('  <script src="podcast.js?v={V}"></script>', '  <script src="cta-form.js?v=9"></script>\n  <script src="podcast.js?v={V}"></script>', 1)  # (Dec 14) floating label on the subscribe modal
 podcast = podcast.replace("</head>", _more_css + "</head>", 1).replace('  <script src="podcast.js?v={V}"></script>', '  <script src="podcast.js?v={V}"></script>\n' + _more_js.rstrip("\n"), 1)
 open("podcast.html", "w").write(podcast.replace("{V}", V).replace("{{V}}", V))
 print("built podcast.html")
@@ -518,7 +518,7 @@ events = ehead.replace("{TITLE}", "Events | Avoca") + "\n" + f"""<body class="cm
 """ + etail
 events = events.replace("</head>", _more_css + "</head>", 1).replace("  </main>\n", "  </main>\n" + _ev_more, 1).replace('  <script src="events.js?v={V}"></script>', '  <script src="events.js?v={V}"></script>\n' + _more_js.rstrip("\n"), 1)
 # (Dec 14) cta-form.js: floating labels + notched focus on the subscribe field, and the demo modal's form
-events = events.replace('  <script src="segments.js', '  <script src="cta-form.js?v=8"></script>\n  <script src="segments.js', 1)
+events = events.replace('  <script src="segments.js', '  <script src="cta-form.js?v=9"></script>\n  <script src="segments.js', 1)
 open("events.html", "w").write(events.replace("{V}", V).replace("{{V}}", V))
 print("built events.html")
 
@@ -876,7 +876,7 @@ ctail = f"""
 {footer}
   <script src="btn.js?v=24"></script>
   <script src="nav.js?v=1794969011"></script>
-  <script src="cta-form.js?v=8"></script>
+  <script src="cta-form.js?v=9"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
@@ -2175,7 +2175,7 @@ for P in _sg:
   <script src="segments.js?v={{V}}"></script>
   <script src="demo-modal.js?v={{V}}"></script>
 {('  <script>window.AvocaSys = window.AvocaSys || { step: 0, set(i) { this.step = i; } };</script>\n  <script src="features.js?v=37"></script>\n' + _SG_FEAT_JS) if P.get("flow") else ""}
-  <script src="cta-form.js?v=8"></script>
+  <script src="cta-form.js?v=9"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
@@ -2505,7 +2505,7 @@ outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" 
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="outbound.js?v={{V}}"></script>
-  <script src="cta-form.js?v=8"></script>
+  <script src="cta-form.js?v=9"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
@@ -3096,7 +3096,7 @@ def _pr_page(P):
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="outbound.js?v={{V}}"></script>
-{pvjs}  <script src="cta-form.js?v=8"></script>
+{pvjs}  <script src="cta-form.js?v=9"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
@@ -3434,7 +3434,7 @@ refer = rfhead.replace("{TITLE}", f'{_e(_rf["seo_title"])} | Avoca') + "\n" + to
 </body>
 </html>
 """
-refer = refer.replace('  <script src="segments.js', '  <script src="cta-form.js?v=8"></script>\n  <script src="segments.js', 1)
+refer = refer.replace('  <script src="segments.js', '  <script src="cta-form.js?v=9"></script>\n  <script src="segments.js', 1)
 open("refer.html", "w").write(refer.replace("{V}", V))
 print("built refer.html")
 

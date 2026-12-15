@@ -181,19 +181,19 @@ rf_form = ('<form class="ux-form rf-form" id="rfForm" novalidate><div class="rf-
            + '<label class="rf-check"><input type="checkbox" name="i_am_interested_in_being_contacted_by_the_avoca_team"><span class="rf-box" aria-hidden="true"></span><span>I am interested in being contacted by the Avoca team</span></label>'
            + '<p class="rf-err" role="alert" hidden></p><button class="btn" data-variant="block" data-blk="in" data-blk-lock data-cta data-tone="navy" type="submit">Enter the raffle</button></form>')
 _rf = status("Raffle | Avoca", "Raffle Freedom 2026", "Drop your info below so that we can reach out if you win.", rf_form, icon=TICKET, redirect=False)
-open("field-raffle.html", "w").write(_rf.replace('  <script src="/btn.js', '  <script src="/cta-form.js?v=8"></script>\n  <script src="/field-raffle.js?v=1"></script>\n  <script src="/btn.js', 1))
+open("field-raffle.html", "w").write(_rf.replace('  <script src="/btn.js', '  <script src="/cta-form.js?v=9"></script>\n  <script src="/field-raffle.js?v=1"></script>\n  <script src="/btn.js', 1))
 # (Dec 14) /events/<slug>: one basic page per event (noindex, as on live), filled from data/events.js by event.js, with a short form
 ev_form = ('<form class="ux-form ev1-form" id="evForm" novalidate>' + _f("name", "Full name", ac="name") + _f("email", "Business email", "email", "email") + _f("company", "Company", ac="organization")
            + '<p class="rf-err" role="alert" hidden></p><button class="btn" data-variant="block" data-blk="in" data-blk-lock data-cta data-tone="navy" type="submit">Meet us there</button></form>')
 _ev1 = status("Event | Avoca", "Event", "Find Avoca at this event.", '<p class="ev1-meta" id="evMeta"></p>' + ev_form, icon=PIN, redirect=False)
 open("event.html", "w").write(_ev1.replace("<h1>Event</h1>", '<h1 id="evTitle">Event</h1>').replace('<p class="ux-msg">Find Avoca at this event.</p>', '<p class="ux-msg" id="evSum">Find Avoca at this event.</p>')
-                              .replace('  <script src="/btn.js', '  <script src="/data/events.js?v=1"></script>\n  <script src="/cta-form.js?v=8"></script>\n  <script src="/event.js?v=1"></script>\n  <script src="/btn.js', 1))
+                              .replace('  <script src="/btn.js', '  <script src="/data/events.js?v=1"></script>\n  <script src="/cta-form.js?v=9"></script>\n  <script src="/event.js?v=1"></script>\n  <script src="/btn.js', 1))
 # gate + errors
 pw_form = f'<form class="ux-form" id="pwForm" action="#"><label class="ux-field"><input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required></label><button class="btn" data-variant="shift" data-tone="navy" data-size="md" type="submit"><span class="btn-label">Continue</span></button></form>' + r'''<p class="ux-msg" id="pwErr" hidden>That password didn&#39;t work.</p><script>(()=>{const f=document.getElementById("pwForm"),e=document.getElementById("pwErr");f.addEventListener("submit",async(ev)=>{ev.preventDefault();e.hidden=true;const r=await fetch("/api/vault-login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:f.password.value})}).catch(()=>null);if(r&&r.ok){const n=new URLSearchParams(location.search).get("next")||"/vault";location.href=/^\/[a-z0-9\/-]*$/i.test(n)?n:"/vault";}else{e.hidden=false;f.password.select();}});})();</script>'''
 _pw = status("Password Required | Avoca", "Password required", "Enter the password to see this page.", pw_form, icon=LOCK, tone="muted", redirect=False)
 # (Dec 14) cta-form.js gives the password field the shared floating label + notched focus
 assert '  <script src="/btn.js' in _pw
-open("password.html", "w").write(_pw.replace('  <script src="/btn.js', '  <script src="/cta-form.js?v=8"></script>\n  <script src="/btn.js', 1))
+open("password.html", "w").write(_pw.replace('  <script src="/btn.js', '  <script src="/cta-form.js?v=9"></script>\n  <script src="/btn.js', 1))
 err_actions = f'<div class="ux-actions">{btn("Try again", "javascript:location.reload()")}{btn("Back to home", "index.html", "navy")}</div>'
 open("error.html", "w").write(status("Something went wrong | Avoca", "Something went wrong", "We hit an unexpected error, so try again.", err_actions, icon=ALERT, tone="alert", redirect=False))
 # 404: a full-page takeover. A leaky pipe drips into a catch bucket, the wrench slips and knocks it over, and the bucket becomes the 0.
