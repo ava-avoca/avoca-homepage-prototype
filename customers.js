@@ -1,8 +1,11 @@
 /* Customers CMS: home (customers.html) + story (customer.html?slug=…), rendered from Sanity data in data/customers.js
  * (project neepyjvo / production, `customer` docs that have a body + hero image). */
 (() => {
+  // (Dec 15) card thumbnails Ava made (Sanity drafts until published): used here so the cards show them now
+  const SAN_IMG = "https://cdn.sanity.io/images/neepyjvo/production/";
+  const THUMB = { "aire-serv": SAN_IMG + "d2215dbd32842127ba7ca33b991f8d43672f7f07-1728x1080.jpg", "wilson-companies": SAN_IMG + "9dba0f87ff847f32160bbf7ca68ca3bb16857ed5-1728x1080.jpg" };
   const ALL = (window.AVOCA_CUSTOMERS || []).map((c) => ({
-    ...c,
+    ...c, ...(THUMB[c.slug] ? { thumb: THUMB[c.slug] } : {}),
     name: (c.title || "").split("|")[0].trim(),
     headline: (c.caseStudyTitle || c.title || "").trim(),
     products: (c.products || []).filter(Boolean),
@@ -76,7 +79,7 @@
   const CARD_T = { "milestone-electric-scaling": "Milestone: Start Small, Scale Fast", "hl-bowman": "HL Bowman: The Best Decision",
     "viking-pest-control": "Viking Pest: Deep CRM Integration", "brody-pennell-direct-mail": "Brody Pennell: Direct Mail at Speed",
     "sila-services": "Sila: One Playbook, 40+ Brands", "gbi-pools-outbound": "GBI Pools: $100K in One Weekend",
-    "genz-ryan-outbound": "Genz-Ryan: 115 Jobs in Month One", "granite-comfort": "Granite Comfort: From 9 to 1 Contact Centers", "shipley-energy-complexity": "Shipley Energy: Fuel Market, Handled",
+    "genz-ryan-outbound": "Genz-Ryan: 115 Jobs in Month One", "granite-comfort": "Granite Comfort: From 9 to 1 Contact Centers", "granite-comfort-people": "Granite Comfort: The People Behind the Bot", "aire-serv": "Aire Serv: After-Hours Booking", "shipley-energy-complexity": "Shipley Energy: Fuel Market, Handled",
     "lodi-garage-door-record-months": "Lodi: New-Build Warranty, Done Right", "rescue-air": "Rescue Air & Plumbing: Every Call Answered", "top-flight-electric": "Top Flight Electric: 10x Booking Rate", "call-dad": "Call Dad: Scaled Instantly with AI", "my-plumber-plus": "My Plumber Plus: Hold Times, Eliminated", "brody-pennell-platform-consolidation": "Brody Pennell: Four Platforms to One",
     "brody-pennell-customer-service-legacy": "Brody Pennell: Customer Service Legacy" };
   // white logo shown over the navy hover; local transparent files where Sanity's logo has a solid ground
@@ -149,7 +152,7 @@
     // accordion headline number per company, taken from each story's own ROI summary; companies without one show their summary line
     const ACC_STATS = { "Brody Pennell": ["90%", "booking rate, up from ~70%"],
       "Sila Services": ["$100M+", "revenue booked through Avoca this year"], "GBI Pools": ["<5 min", "response time, down from 24 hrs"],
-      "Shipley Energy": ["39 calls", "handled at once on the coldest days"], "Milestone": ["1,000+", "jobs booked a month by AI"],
+      "Shipley Energy": ["39 calls", "handled at once on the coldest days"], "Milestone": ["$10M+", "revenue that flowed through Avoca quarterly"],
       "Granite Comfort": ["9 → 1", "contact centers, with a 20% revenue lift at its pilot brand"] };
     // Sanity's Brody logo is an opaque navy square, which the white logo filter turns into a blank box; use the transparent file
     // hero stills picked over the Sanity hero (Dec 11): Sila = the warehouse hand-truck frame from the Sila film
@@ -225,7 +228,7 @@
     // ---- more customers, blog style (Dec 11): industry chips (from each company's trades), search, product filter, sort, grid / list ----
     // Brody Pennell keeps two cards, Platform Consolidation and Direct Mail; its Customer Service story tells the same
     // four-vendors-into-one story, so it stays reachable by link but is off the grid (Carey, Dec 10)
-    const GRID_HIDE = ["wilson-companies", "aire-serv", "aire-serv-granbury"];  // (Dec 15) Esteban: Wilson Companies and both Aire Serv stories off the grid  // (Dec 15) Esteban: the Brody Customer Service story is back on the grid
+    const GRID_HIDE = ["aire-serv-granbury"];  // (Dec 15, later) Esteban: Wilson Companies and Aire Serv back on the grid, pinned so they show without Load more;  // (Dec 15) Esteban: Wilson Companies and both Aire Serv stories off the grid  // (Dec 15) Esteban: the Brody Customer Service story is back on the grid
     const POOL = ALL.filter((c) => !GRID_HIDE.includes(c.slug));
     const INDS = Object.keys(IND_ICON).filter((n) => POOL.some((c) => industriesOf(c).includes(n)));
     const PRODS = [...new Set(POOL.flatMap((c) => c.products.map(pname)))].sort();
@@ -235,7 +238,7 @@
     const SORTS = [["new", "Newest"], ["old", "Oldest"], ["az", "A–Z"]];
     // default order leads with Brody Pennell's platform story (Dec 11); the other sorts are untouched
     const PIN = "brody-pennell-platform-consolidation";
-    const PINS = [PIN, "granite-comfort"], pr = (c) => { const i = PINS.indexOf(c.slug); return i < 0 ? 99 : i; }; // (Dec 15) Granite Comfort second, so it shows without Load more
+    const PINS = [PIN, "granite-comfort", "granite-comfort-people", "aire-serv", "wilson-companies"], pr = (c) => { const i = PINS.indexOf(c.slug); return i < 0 ? 99 : i; }; // (Dec 15) both Granite Comfort stories next, so they show without Load more
     const sorter = { new: (a, b) => pr(a) - pr(b) || String(b._createdAt).localeCompare(String(a._createdAt)), old: (a, b) => String(a._createdAt).localeCompare(String(b._createdAt)), az: (a, b) => a.name.localeCompare(b.name) };
     const listC = () => { const q = st.q.trim().toLowerCase();
       return POOL.slice().sort(sorter[st.sort]).filter((c) => (!st.ind || industriesOf(c).includes(st.ind)) && (!st.prod || c.products.map(pname).includes(st.prod))

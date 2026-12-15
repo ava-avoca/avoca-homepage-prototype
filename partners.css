@@ -150,3 +150,19 @@
 
 /* "What partners get" rows: more room before the navy How it works band */
 .pt-why { padding-bottom: clamp(96px, 9vw, 160px); }
+/* (Dec 15) Esteban: phones/tablets: the hero takes the careers structure: a two-photo cluster up top (portrait left, landscape right
+   and lower, as on /careers), then the title, lede and buttons */
+@media (max-width: 1023px) {
+  .pt-page:not(.rf-page) .sg-hero { display: flex; flex-direction: column; }
+  .pt-page:not(.rf-page) .sg-hero .cr-strip.sg-strip { order: -1; height: auto; aspect-ratio: 402 / 250; margin: 0; overflow: hidden; }
+  .pt-page:not(.rf-page) .sg-strip .cr-ph:not(:nth-child(1)):not(:nth-child(3)) { display: none; }
+  .pt-page:not(.rf-page) .sg-strip .cr-ph:nth-child(1) { --ml: 0vw !important; --mt: 6vw !important; --mw: 38vw !important; --mh: 50.67vw !important; }
+  .pt-page:not(.rf-page) .sg-strip .cr-ph:nth-child(3) { --ml: 50vw !important; --mt: 22vw !important; --mw: 56vw !important; --mh: 37.33vw !important; }
+  .pt-page:not(.rf-page) .sg-strip .cr-ph-in[data-par] { transform: none; }
+  .pt-page:not(.rf-page) .sg-hero-in { padding-top: 36px; }
+}
+/* (Dec 15) Esteban: phones: less space between "What partners get" and its rows */
+@media (max-width: 760px) {
+  .pt-why.sg-pillars { row-gap: 20px; }
+  .pt-why .sg-side h2 { margin-bottom: 0 !important; }
+}

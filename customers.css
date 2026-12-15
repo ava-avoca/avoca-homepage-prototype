@@ -1255,3 +1255,8 @@ html body a.ch-card2 .bl-card-txt { padding-left: 0; padding-right: 0; }
 /* (Dec 15) More Stories: tags sit closer to the heading */
 html body .cs-more .ch-h2 { margin-bottom: 28px; }
 @media (max-width: 760px) { html body .cs-more .ch-h2 { margin-bottom: 24px; } }
+/* (Dec 15) a story without a thumbnail yet (Wilson Companies) shows a skeleton tile until the image lands, never a stand-in */
+.ch-card2 .bl-card-img.cr-skel { background: linear-gradient(100deg, color-mix(in srgb, var(--navy) 6%, var(--cream)) 40%, color-mix(in srgb, var(--navy) 10%, var(--cream)) 50%, color-mix(in srgb, var(--navy) 6%, var(--cream)) 60%) 0 0 / 200% 100%;
+  animation: chSkel 1.6s linear infinite; }
+@keyframes chSkel { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .ch-card2 .bl-card-img.cr-skel { animation: none; } }
