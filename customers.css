@@ -1250,8 +1250,8 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
 }
 /* (Dec 15) phones: More Stories shows only its first three tags */
 @media (max-width: 760px) { #csMoreTags > :nth-child(n+4) { display: none; } }
-/* (Dec 15) story tiles: the tag row spreads to both edges of the card */
-.ch-card2 .ch-card2-tags { display: flex; justify-content: space-between; gap: 12px; }
+/* (Dec 15) story tiles: title + tags flush with the image edges, tags left-aligned (More Stories cards had 18px side padding) */
+html body a.ch-card2 .bl-card-txt { padding-left: 0; padding-right: 0; }
 /* (Dec 15) More Stories: tags sit closer to the heading */
 html body .cs-more .ch-h2 { margin-bottom: 28px; }
 @media (max-width: 760px) { html body .cs-more .ch-h2 { margin-bottom: 24px; } }
