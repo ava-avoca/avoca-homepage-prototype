@@ -1110,3 +1110,10 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
 .cms-story .cs-top { padding-bottom: 0; }
 .cms-story .cs-main { padding-bottom: 72px; }
 @media (max-width: 900px) { .cms-story .cs-top { padding-bottom: 48px; } .cms-story .cs-main { padding-bottom: 56px; } }
+/* (Dec 15) story sidebar form: smaller terms line (the shared .dm-terms font shorthand uses an undefined var(--sans), so it fell back to 16px) */
+.cs-f2 .dm-terms { margin: 12px 0; font: 500 12px/1.45 var(--font-sans); }
+/* (Dec 15) story pages: bullet lists sit in a light grey box, sidebar logo centred, video gets a light rule border */
+.cms-story .cs-body ul { padding: 24px 28px; background: color-mix(in srgb, var(--navy) 4%, transparent); border: 1px solid var(--rule); }
+@media (max-width: 760px) { .cms-story .cs-body ul { padding: 20px; } }
+.cs-brand { justify-content: center; }
+.cms-story .cs-main > .cs-media { border: 1px solid var(--rule); }
