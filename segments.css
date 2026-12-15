@@ -1683,3 +1683,11 @@ dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 40px 36px; }
 @media (max-width: 760px) {
   body[data-seg="private-equity"] .sg-faq-head h2 { max-width: none; white-space: nowrap; font-size: min(30px, 6.6vw); }
 }
+/* (Dec 15) Esteban: phones: security block as a bento (replaces the grey box): the heading in a full-width tile, each SOC
+   badge in its own tile, outlined like the PE logo tiles (1.5px rule, 8px gaps), no fill */
+@media (max-width: 760px) {
+  .sg-trust-in { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 !important; background: none; border: 0 !important; }
+  .sg-trust-stat { grid-column: 1 / -1; padding: 28px 24px !important; border: 1.5px solid color-mix(in srgb, var(--navy) 14%, var(--cream-2, #f6f0e5)) !important; }
+  .sg-trust-badges { display: contents; }
+  .sg-trust-badges img { box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 1; padding: 22px; border: 1.5px solid color-mix(in srgb, var(--navy) 14%, var(--cream-2, #f6f0e5)); }
+}
