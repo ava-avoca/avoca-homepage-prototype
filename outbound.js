@@ -210,6 +210,8 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
   // demo modules (assets/demo/*): the stage is an iframe in ?stage mode; each play runs for its own length,
   // the frame reports which step it is on, and the AI CSR's calls can be heard with the sound button
   const fr = box.querySelector(".obp-stage iframe"), post = (m) => fr && fr.contentWindow && fr.contentWindow.postMessage(m, "*");
+  if (fr && matchMedia("(max-width: 599px)").matches) { try { const h = +localStorage.getItem("demoH:" + fr.getAttribute("src").split("?")[0] + ":" + Math.round(fr.parentElement.clientWidth)); // last size seen: no jump on load
+    if (h) { fr.parentElement.style.aspectRatio = "auto"; fr.parentElement.style.height = h + "px"; } } catch (_) {} }
   const hold = (n) => (+items[n].dataset.dur || 0) * 1000 || HOLD;
   const snd = box.querySelector(".obp-snd"), au = snd ? new Audio() : null;
   let cur = 0, timer = 0, live = false, sound = false, began = 0;
@@ -232,6 +234,8 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
   };
   const rest = (n) => { show(n); post({ demo: "show", n }); steps(n, 99); if (au) au.pause(); };
   addEventListener("message", (e) => { if (!fr || e.source !== fr.contentWindow) return; const d = e.data || {};
+    if (d.demo === "size" && matchMedia("(max-width: 599px)").matches) { const st = fr.parentElement; st.style.aspectRatio = "auto"; st.style.height = d.h + "px";
+      try { localStorage.setItem("demoH:" + fr.getAttribute("src").split("?")[0] + ":" + d.w, d.h); } catch (_) {} } // phones: the panel reflows, the stage takes its height
     if (d.demo === "step" && live) steps(d.n, d.k);
     if (d.demo === "ready") live ? post({ demo: "play", n: cur, lt: (performance.now() - began) / 1000 }) : post({ demo: "show", n: cur }); });
   if (snd) snd.addEventListener("click", () => { sound = !sound; snd.setAttribute("aria-pressed", sound); snd.querySelector("span").textContent = sound ? "Sound on" : "Play with sound";

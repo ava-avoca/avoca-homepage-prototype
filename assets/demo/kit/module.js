@@ -124,9 +124,24 @@
     // stage mode: the page owns the play list. It posts {demo:'play', n} / {demo:'pause'}; we post back the
     // current step of the play so the page can light its own step list. Paused, the play holds its end frame.
     document.documentElement.classList.add('stage');
-    const fit = () => { const k = Math.min(innerWidth / 685, innerHeight / 656);
-      root.style.transform = `scale(${k}) translate(-50%, -100%)`; }; // bottom-anchored: phones always run off the bottom edge, any spare height goes above
-    addEventListener('resize', fit); fit();
+    // phones (a stage under 600px): the panel is laid out narrower (PW, ~0.83 scale) so its type lands at 12-14px on screen;
+    // each demo's .m CSS reflows its scenes, every scene is centred vertically, and the page is told the height it needs
+    const MOB = innerWidth < 600, PAD = 26;
+    if (MOB) document.documentElement.classList.add('m');
+    const box = s => { let a = 1e9, b = -1e9; [...s.children].forEach(c => { if (c.classList.contains('m-skip')) return; a = Math.min(a, c.offsetTop); b = Math.max(b, c.offsetTop + c.offsetHeight); }); return [a, b]; };
+    const fit = () => {
+      if (!MOB) { const k = Math.min(innerWidth / 685, innerHeight / 656);
+        root.style.transform = `scale(${k}) translate(-50%, -100%)`; return; } // bottom-anchored: phones always run off the bottom edge, any spare height goes above
+      const PW = Math.min(685, Math.round(innerWidth / .83)), k = innerWidth / PW;
+      document.documentElement.classList.toggle('mn', PW < 400); // narrow phones (SE): demos can drop secondary bits
+      root.style.setProperty('--pw', PW + 'px'); root.style.width = PW + 'px'; root.style.transform = `scale(${k})`;
+      scenes.forEach(s => { s.style.top = s.style.bottom = '0px'; });
+      const bx = scenes.map(box), need = Math.max(...bx.map(([a, b]) => b - a)) + 2 * PAD;
+      parent.postMessage({ demo: 'size', h: Math.ceil(need * k), w: innerWidth }, '*');
+      const ph = Math.max(need, innerHeight / k); root.style.height = ph + 'px';
+      scenes.forEach((s, j) => { const [a, b] = bx[j], off = Math.round((ph - (b - a)) / 2 - a); s.style.top = off + 'px'; s.style.bottom = -off + 'px'; });
+    };
+    addEventListener('resize', fit); if (!MOB) fit();
     let cur = 0, run = false, s0 = 0, lastStep = '';
     const rest = n => plays[n].start + plays[n].dur - X - 0.05;
     const now = () => performance.now() / 1000;
@@ -138,7 +153,7 @@
       if (d.demo === 'show') { cur = d.n; run = false; }
     });
     document.fonts.ready.then(() => {
-      measure(); window.render(rest(0)); window.__ready = true; parent.postMessage({ demo: 'ready' }, '*');
+      measure(); if (MOB) fit(); window.render(rest(0)); window.__ready = true; parent.postMessage({ demo: 'ready' }, '*');
       (function loop() {
         const lt = run ? Math.min(now() - s0, plays[cur].dur + 0.4) : plays[cur].dur - X - 0.05; // running past dur cross-fades into the next play, as the page moves on
         window.render(plays[cur].start + lt); tell(cur, lt); requestAnimationFrame(loop);
