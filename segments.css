@@ -1642,3 +1642,18 @@ dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 40px 36px; }
   .pf-grid .pf-tile.pf-on .pf-hov { opacity: 1; }
   .pf-grid .pf-tile.pf-on :is(.pf-firm, .pf-firm-name) { transform: scale(var(--s, 1)); }
 }
+/* (Dec 15) Esteban: phones: "One view" video fades cleanly into the black ground (tall eased black scrim), and the feature
+   list rides up over the bottom of the fade */
+@media (max-width: 760px) {
+  .sg-view-stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 55%; z-index: 1; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,.25) 30%, rgba(0,0,0,.6) 58%, rgba(0,0,0,.88) 80%, #000 100%); }
+  .sg-view-feats { position: relative !important; inset: auto !important; z-index: 2; margin-top: -56px !important; }
+}
+/* (Dec 15) Esteban: phones: "Enterprise-grade security" sits above the SOC badges, and the block keeps one divider
+   (bottom) instead of three; the FAQ's last rule already closes the section above */
+@media (max-width: 760px) {
+  .sg-trust { padding-top: 8px; }
+  .sg-trust-in { display: flex; flex-direction: column; border-top: 0; }
+  .sg-trust-stat { order: -1; border-top: 0 !important; padding: 40px 0 24px; }
+  .sg-trust-badges { padding: 0 0 40px; }
+}
