@@ -220,3 +220,19 @@ body.pd-body { background: var(--navy-deep); color: var(--cream); }
   .pd-menu [data-act="sub"]:active { background: color-mix(in srgb, var(--blue) 85%, #000); }
   .pd-menu [data-act="sub"] + a { border-top: 1px solid var(--rule); }
 }
+/* (Dec 15) Esteban: on phones the Subscribe modal is a bottom sheet, the same UX as the demo form (demo-modal.css) */
+@media (max-width: 760px) {
+  dialog.pd-subdlg { position: fixed; inset: auto 0 0 0; margin: 0; width: 100vw; max-width: 100vw; max-height: 92svh; overflow: auto; overscroll-behavior: contain;
+    padding: 32px 20px calc(24px + env(safe-area-inset-bottom)); translate: 0 100%;
+    transition: translate .5s cubic-bezier(.32, .72, 0, 1), display .5s allow-discrete, overlay .5s allow-discrete; }
+  dialog.pd-subdlg[open] { translate: 0 0; }
+  @starting-style { dialog.pd-subdlg[open] { translate: 0 100%; } }
+  dialog.pd-subdlg::backdrop { opacity: 0; transition: opacity .4s ease, display .5s allow-discrete, overlay .5s allow-discrete; }
+  dialog.pd-subdlg[open]::backdrop { opacity: 1; }
+  @starting-style { dialog.pd-subdlg[open]::backdrop { opacity: 0; } }
+  .pd-subdlg .pd-subf h2 { font-size: 30px; line-height: 1.15; padding-right: 40px; }
+  .pd-subdlg-x { top: 16px; right: 12px; }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) { dialog.pd-subdlg { transition: none; } }
+.pd-subdlg .dm-terms { margin: 0; font: 500 12px/1.5 var(--font-sans); text-align: left; color: rgb(0 0 0 / .65); }
+.pd-subdlg .dm-terms a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
