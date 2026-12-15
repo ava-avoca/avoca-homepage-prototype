@@ -1134,3 +1134,6 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
 @media (max-width: 760px) { .ch-empty:not([hidden]) { padding: 24px; margin: 32px 0; } }
 /* (Dec 15) mobile story card: smaller arrow in the blue box */
 @media (max-width: 760px) { #cmsHome .ch-pan-more .btn-blk :is(.btn-blk-ar, .lt-ico) { width: 13px; height: 13px; } }
+/* (Dec 15) customers grid toolbar: same space above and below the divider */
+.ch-more .bl-bar { padding-bottom: 32px; margin-bottom: 32px; }
+@media (max-width: 760px) { .ch-more .bl-bar { padding-bottom: 24px; margin-bottom: 24px; } }
