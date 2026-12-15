@@ -1213,3 +1213,8 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
 @media (max-width: 760px) {
   .cms-story .cs-band.has-q .cs-band-n { align-self: stretch; margin: 0 -24px; padding: 0 24px 32px; border-bottom: 1px solid var(--rule); }
 }
+/* (Dec 15) phones: tighter gap around the divider above More Stories */
+@media (max-width: 760px) {
+  html body .cms-story .cs-main { padding-bottom: 32px; }
+  html body .cs-more.bp { padding-top: 56px; }
+}
