@@ -1250,3 +1250,5 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
 }
 /* (Dec 15) phones: More Stories shows only its first three tags */
 @media (max-width: 760px) { #csMoreTags > :nth-child(n+4) { display: none; } }
+/* (Dec 15) story tiles: the tag row spreads to both edges of the card */
+.ch-card2 .ch-card2-tags { display: flex; justify-content: space-between; gap: 12px; }
