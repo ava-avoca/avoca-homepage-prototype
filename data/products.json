@@ -614,7 +614,7 @@
         "anim": "assets/google-lsa/hero/anim.html"
       },
       "why": {
-        "title": "How Avoca answers each button",
+        "title": "How Avoca books every Google lead",
         "items": [
           {
             "title": "Tap Call: Responder answers"
@@ -652,7 +652,7 @@
       "gband": {
         "badge": "Reserve with Google Partner",
         "title": "Book straight from Google",
-        "text": "Google approved Avoca as a Booking Partner, so customers can book from your ad without calling.",
+        "text": "Customers book right from your ad, no call needed.",
         "link": {
           "label": "See Simple Scheduler",
           "href": "simple-scheduler.html"
@@ -853,7 +853,7 @@
         ]
       },
       "features": {
-        "title": "Coach every call, lift your booking rate",
+        "title": "Better calls. More booked jobs.",
         "sub": "Every call scored, so you know who to coach and why.",
         "demo": "coach",
         "items": [

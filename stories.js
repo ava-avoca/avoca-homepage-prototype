@@ -5,7 +5,7 @@
   const P = (text) => ({ text, placeholder: true });
   const STORIES = [
     { slug: "genz-ryan", loopMux: "KJ9ccQaZ00dbzOTLKDeshQKOXKutd02pVQhOaa8fpgGeU", name: "Genz-Ryan", logo: "genzryan-logo.svg", img: null,
-      tags: [["industry", "HVAC"], ["size", "Minnesota"]], stat: ["115", "Jobs booked in month one"],
+      tags: [["industry", "HVAC"], ["size", "Minnesota"]], stat: ["115", "New jobs in month 1"],
       quote: "I can set it and forget it, and it will just help me fill the board when I need the capacity and pause when I don’t need the capacity.",
       author: "Autumn Brekke", role: "Genz-Ryan", products: ["Outbound Campaign", "Coach", "Human-in-the-loop"], extra: ["24%", P("Label needed in Sanity")] },
     { slug: "brody-pennell", loopMux: "mB02QvuewYlR26fkzu780202R01WQq556fxH016ucXi17gQs", name: "Brody Pennell", logo: "brody-logo.webp", yt: "W18M8r7EPLc", img: "brody",
@@ -15,7 +15,7 @@
     { slug: "sila-services", loopMux: "y6i7zoryusYRIUq00o3n2lfUXuP012GEC583OOOJw3Mm4", name: "Sila Services", logo: "sila-logo.webp", yt: "_5KhxicpUAk", img: "sila",
       tags: [["industry", "HVAC"], ["size", "40+ brands"]], stat: ["40+", "Brands on one playbook"],
       quote: "We had such an outstanding improvement to the business through Avoca’s Responder that we just doubled down.",
-      author: "Keith Chisholm", role: "CTO, Sila Services", products: ["Responder"], extra: ["43", "Locations nationwide · full rollout"] },
+      author: "Keith Chisholm", role: "CTO, Sila Services", products: ["Responder", "Simple Scheduler"], extra: ["43", "Locations nationwide · full rollout"] },
     { slug: "hl-bowman", loopMux: "00lKnUJMDHQPkgptyXsPlf4oPXP8CponyA2Ut01UQVBFA", name: "HL Bowman", logo: "hlbowman-logo.svg", mux: "q01rkC4OWnUD3Sz500UytgmGlzmil77sXJ2Cyi02trj8GU", img: "hlbowman",
       tags: [["industry", "HVAC"], ["size", "Pennsylvania"]], stat: ["70%", "Revenue growth YoY"],
       quote: "The best decision I've ever made for the business.",
@@ -55,7 +55,11 @@
     const keep = STORIES.filter((s) => (IND[s.slug] || []).includes(root.dataset.ind));
     if (!keep.length) { root.remove(); return; }
     STORIES.splice(0, STORIES.length, ...keep);
-  } else for (const g of ["viking-pest-control", "lodi-garage-door"]) STORIES.splice(STORIES.findIndex((s) => s.slug === g), 1);
+  } else {
+    for (const g of ["viking-pest-control", "lodi-garage-door"]) STORIES.splice(STORIES.findIndex((s) => s.slug === g), 1);
+    // (Dec 15) Carey: Sila is the homepage's first story (industry pages keep the order above)
+    STORIES.unshift(...STORIES.splice(STORIES.findIndex((s) => s.slug === "sila-services"), 1));
+  }
   // one story: no tiles column to pick from
   root.classList.toggle("st-solo", STORIES.length === 1);
   const A = "assets/customers/";

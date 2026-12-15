@@ -97,7 +97,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "473"  # bumped Dec 15 (team-2 final: demo panels on phones)
+V = "474"  # bumped Dec 15 (team-2 final: demo panels on phones)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -2616,6 +2616,7 @@ def _pr_gband(G):
     # Simple Scheduler: a small navy banner under the feature list about booking from Google (Avoca is a Google LSA
     # booking partner): copy on the left, a Local Services ad mock on the right; the Book button gets tapped and a
     # "You're booked" card pops up (CSS loop, still under reduced motion). Per Carey, Dec 9.
+    # (Dec 15) only the listing with Book online shows (Carey: "simplify this a bit maybe just show one listing").
     star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>'
     gg = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#188038"/><path d="M7 12.4l3.2 3.2L17.2 8.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     ic = {"cal": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -2646,10 +2647,10 @@ def _pr_gband(G):
           <a class="pr-gb-link" href="{_e(G["link"]["href"])}">{_e(G["link"]["label"])}<svg data-lt="arrow-right" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4L12.5 8l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
         <div class="pr-gb-art" role="img" aria-label="A Google Local Services ad with a Book online button. Tapping it and picking a time books the job and adds it to ServiceTitan.">
-          <div class="gb-serp" aria-hidden="true">
+          <div class="gb-serp gb-solo" aria-hidden="true">
             <div class="gb-search">{_G_LOGO}<span>{_e(G["query"])}</span>{ic["srch"]}</div>
             <p class="gb-spon">Sponsored</p>
-            <ul class="gb-ads">{"".join(ad(a) for a in G["ads"])}</ul>
+            <ul class="gb-ads">{"".join(ad(a) for a in ([a for a in G["ads"] if a.get("book")] or G["ads"])[:1])}</ul>
           </div>
 {pick}          <div class="gb-done" aria-hidden="true"><i>{ic["ok"]}</i><div><b>{_e(B[0])}</b><span>{_e(B[1])}</span><em>{ic["ok"]}{_e(B[2])}</em></div></div>
         </div>
