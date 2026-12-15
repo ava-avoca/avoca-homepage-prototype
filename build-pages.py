@@ -322,7 +322,7 @@ phead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V
 ptail = f"""
 {footer}
   <script src="btn.js?v=24"></script>
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="data/podcast.js?v={{V}}"></script>

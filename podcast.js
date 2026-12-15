@@ -24,20 +24,43 @@
 
   // ---------- background clip ----------
   const bg = $("pdBg");
-  let hls = null;
+  // (Dec 15) Esteban: lazy video. The still paints first; the clip only loads once the page has finished
+  // loading and the browser is idle; quick episode switching waits for the picker to settle; nothing loads on Save-Data / 2G;
+  // the clip pauses while it's off screen or the tab is hidden.
+  // hls.js is a deferred tag in the page (Osano blocks third-party scripts injected later); by the load event it is in
+  const loadHls = () => Promise.resolve(window.Hls || null);
+  const net = navigator.connection, LITE = !!(net && (net.saveData || /(^|-)2g$/.test(net.effectiveType || "")));
+  const loaded$ = new Promise((ok) => (document.readyState === "complete" ? ok() : addEventListener("load", ok, { once: true })))
+    .then(() => new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 1500 }) : setTimeout(ok, 200))));
+  let hls = null, clipT = 0, clipN = 0, firstClip = true, onScreen = true, inView = true;
+  const want = () => onScreen && inView && !document.hidden;
+  const sync = () => { const v = bg.querySelector("video"); if (!v || !v.dataset.ready) return; want() ? v.play().catch(() => {}) : v.pause(); };
+  new IntersectionObserver(([en]) => { inView = en.isIntersecting; sync(); }).observe(bg);
+  document.addEventListener("visibilitychange", sync);
   function heroClip(e) {
-    hls?.destroy(); hls = null;
-    bg.innerHTML = `<img src="${thumb(e, 1920)}" alt="">${RM ? "" : '<video muted loop playsinline preload="none"></video>'}`;
+    hls?.destroy(); hls = null; clearTimeout(clipT); const n = ++clipN;
+    bg.innerHTML = `<img src="${thumb(e, 1920)}" alt=""${firstClip ? ' fetchpriority="high"' : ""} decoding="async">`;
     // the short muted preview clip the current site plays on thumbnail hover (/media); the full episode stream if there isn't one
     const clip = e.hoverMuxPlaybackId || e.muxPlaybackId;
-    const v = bg.querySelector("video"); if (!v || !clip) return;
-    const src = `https://stream.mux.com/${clip}.m3u8`;
-    v.addEventListener("playing", () => v.classList.add("on"), { once: true });
-    // hls.js first: desktop Chrome now says it "maybe" plays HLS natively, then fails (MEDIA_ERR_SRC_NOT_SUPPORTED); native only where hls.js can't run (iOS Safari)
-    if (window.Hls?.isSupported()) { hls = new Hls({ capLevelToPlayerSize: true }); hls.loadSource(src); hls.attachMedia(v); }
-    else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src;
-    v.play().catch(() => {});
+    if (RM || LITE || !clip) return;
+    const wait = firstClip ? loaded$ : new Promise((ok) => (clipT = setTimeout(ok, 350)));
+    firstClip = false;
+    wait.then(loadHls).catch(() => null).then((H) => {
+      if (n !== clipN) return; // a newer episode was picked meanwhile
+      const v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.setAttribute("playsinline", "");
+      bg.append(v);
+      const src = `https://stream.mux.com/${clip}.m3u8`;
+      v.addEventListener("playing", () => v.classList.add("on"), { once: true });
+      // hls.js first: desktop Chrome now says it "maybe" plays HLS natively, then fails (MEDIA_ERR_SRC_NOT_SUPPORTED); native only where hls.js can't run (iOS Safari)
+      if (H?.isSupported()) { hls = new H({ capLevelToPlayerSize: true, maxBufferLength: 10, maxMaxBufferLength: 20 }); hls.loadSource(src); hls.attachMedia(v); }
+      else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src;
+      else return;
+      v.dataset.ready = "1";
+      if (want()) v.play().catch(() => {});
+    });
   }
+  // the film overlay pauses the clip; it resumes on close
+  const setOnScreen = (on) => { onScreen = on; sync(); };
 
   // description: two lines then …; when it's cut off, clicking it (or Enter / Space) shows the whole thing, again to fold it
   const dek = $("pdDek");
@@ -142,13 +165,13 @@
     player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${e.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${esc(e.title || e.name)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
     film.hidden = false; film.classList.remove("in"); void film.offsetWidth; film.classList.add("in");
     document.documentElement.style.overflow = "hidden";
-    bg.querySelector("video")?.pause();
+    setOnScreen(false);
     $("pdClose").focus();
   }
   function closeFilm() {
     if (film.hidden) return;
     film.hidden = true; player.innerHTML = ""; document.documentElement.style.overflow = "";
-    bg.querySelector("video")?.play().catch(() => {});
+    setOnScreen(true);
     opener?.focus?.();
   }
   $("pdPlay").addEventListener("click", openFilm);
