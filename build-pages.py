@@ -1700,7 +1700,7 @@ def _sgcirc(P):
     ltv = f'<span class="cc-ltv"><small>{_e(lv)}</small><b class="cc-v">${v0:,}</b></span>' if has else ""
     return f"""    <section class="sg-circ" aria-labelledby="sgCirc">
       <div class="sg-circ-in">
-        <div class="cc-copy"><h2 id="sgCirc">{_e(C["title"])}</h2><p class="cc-sub">{_e(C["sub"])}</p><ul class="cc-pts" role="list">{pts}</ul></div>
+        <div class="cc-copy"><h2 id="sgCirc">{_e(C["title"])}</h2>{f'<p class="cc-sub">{_e(C["sub"])}</p>' if C.get("sub") else ""}<ul class="cc-pts" role="list">{pts}</ul></div>
         <div class="cc-stage">
           <div class="cc-ring"{f' data-laps="{laps}"' if laps > 1 else ""}>
             <svg class="cc-rings" viewBox="0 0 100 100" aria-hidden="true">{gauge}</svg>
