@@ -53,3 +53,9 @@ Findings come from the impeccable design hook and from review. "Unknown" = preda
 - 124 findings across 19 generated pages, mostly low-contrast (the intended grey-on-parchment, see placeholder-contrast note) and cramped-padding on tags/pills.
 - Heaviest: private-equity (13); inbound, enterprise, outbound (9 each); demo, direct-mail, analytics, web-chat, mid-sized, coach (8 each).
 - Re-run `/impeccable audit` for the full list.
+
+## Dec 15 hook sweep (unknown, logged from team-3 session)
+- Form result pages thank-you.html, success.html, unqualified.html: 6 findings each, same mix on all three, so look for one shared template/CSS fix (likely the same talk.css halo as the internal-* pages)
+- web-chat.html (13) and speed-to-lead.html (12): low contrast (web-chat L97/275/359/426) + cramped padding (web-chat L284); part of the product-page template group above
+- talk.html (1), styles.html (2), visual.css (1): one-offs, re-run `/impeccable audit` for detail
+- Surfaced because the swiper cache-bust touched every page (no new issues from that change): partner-* pages (11 each, one template), private-equity (16), simple-scheduler (14), field-raffle (10), event (8), partners (7); 6 each on raffle-success, password, error, refer, press-kit; 2–3 on 404s, attract, podcast. Recurring kinds: low contrast, icon tile over heading (raffle-success L263), radial halo on dark pages (same talk.css root as above). The cream-palette flag is our brand ground (#F8F6F2), not an issue
