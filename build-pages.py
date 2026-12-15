@@ -110,7 +110,7 @@ home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
     <section class="ch-early" id="chEarly" aria-label="Our customers, in their own words">
       <video muted loop playsinline preload="none" data-src="assets/customers/early-adopters.mp4?v=2" poster="assets/customers/early-adopters-poster.jpg?v=2" aria-hidden="true"></video>
       <div class="ch-early-scrim" aria-hidden="true"></div>
-      <div class="ch-early-copy"><h2><span class="ch-early-l1">Our Customers,</span> In Their Own Words</h2><p>The trades teams that put AI through its paces first, and are now pulling ahead.</p></div>
+      <div class="ch-early-copy"><h2><span class="ch-early-l1">Our Customers,</span> In Their Own Words</h2></div>
       <div class="ch-quote" id="chQuotes" role="region" aria-roledescription="carousel" aria-label="Customer quotes" tabindex="-1"></div>
 ''' + EARLY_SND + EARLY_CTL_CH + '''    </section>
     <section class="ch-list ch-list-dark">
