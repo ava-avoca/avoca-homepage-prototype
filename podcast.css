@@ -214,3 +214,9 @@ body.pd-body { background: var(--navy-deep); color: var(--cream); }
 @media (max-width: 760px) and (max-height: 700px) {
   .pd-copy h1 { font-size: 32px; } .pd-dek { font-size: 15px; margin-bottom: 16px; } .pd-cta { --btn-h: 46px; }
 }
+/* (Dec 15) Esteban: Subscribe in the phone menu sheet is a solid blue button */
+@media (max-width: 760px) {
+  .pd-menu [data-act="sub"] { margin: 16px 0 8px; padding: 0 16px !important; background: var(--blue); color: #fff; border: 0 !important; justify-content: center; transition: background-color .2s; }
+  .pd-menu [data-act="sub"]:active { background: color-mix(in srgb, var(--blue) 85%, #000); }
+  .pd-menu [data-act="sub"] + a { border-top: 1px solid var(--rule); }
+}
