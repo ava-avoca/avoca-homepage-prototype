@@ -1697,3 +1697,5 @@ dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 40px 36px; }
   .sg-trust-badges img { padding: 40px; border-top: 0; }
   .sg-trust-badges img + img { border-left: 0; }
 }
+/* (Dec 15) Esteban: phones: more room between the Backed by strip and the FAQ */
+@media (max-width: 760px) { .sg-backed + .sg-faq { padding-top: 112px; } }

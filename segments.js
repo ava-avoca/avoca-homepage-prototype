@@ -420,3 +420,8 @@
   const run = () => { io.disconnect(); tiles.forEach((t) => t.classList.remove("pf-on")); if (mq.matches) tiles.forEach((t) => io.observe(t)); };
   run(); mq.addEventListener("change", run);
 })();
+// (Dec 15) Esteban: phones: every FAQ starts closed (desktop keeps the first one open)
+(() => {
+  if (!matchMedia("(max-width: 760px)").matches) return;
+  document.querySelectorAll(".sg-faq-i[open]").forEach((d) => d.removeAttribute("open"));
+})();
