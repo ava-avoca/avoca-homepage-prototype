@@ -1222,3 +1222,7 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
 @media (max-width: 900px) {
   html body .cms-story #csStats .cs-stat { background: none; padding-top: 48px; padding-bottom: 48px; }
 }
+/* (Dec 15) phones: vertical divider between the company tags and the product tags */
+@media (max-width: 900px) {
+  html body .cms-story .cs-mtags li.cs-mtags-div { flex: none; align-self: stretch; width: 1px; height: auto; margin: 0 8px; padding: 0; border: 0; background: var(--rule); }
+}
