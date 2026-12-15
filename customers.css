@@ -1063,7 +1063,10 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
   .ch-more .bl-menu.m-sheet button.bl-menu-h { min-height: 0; margin: 4px 0 6px; padding: 6px 8px !important; font-size: 13px !important; border-bottom: 0; }
   .ch-more .ch-more-h { margin-bottom: 20px; }
 }
-/* (Dec 15) desktop: the story accordion breaks out of the 12-column width to the blueprint rails (1488px); the header stays on the columns */
+/* (Dec 15) desktop: the story accordion breaks out of the 12 columns; one gutter (--ch-g) sets its side margins and the space under it,
+   so the horizontal padding matches the bottom. The header stays on the columns. Read More moves to the top right, level with the logo. */
 @media (min-width: 761px) {
-  .ch-hero #chFeature { margin-inline: calc((min(1488px, 100vw - 64px) - 100%) / -2); }
+  .ch-hero { --ch-g: clamp(32px, 4.4vw, 72px); padding-bottom: var(--ch-g); }
+  .ch-hero #chFeature { margin-inline: calc((100vw - 2 * var(--ch-g) - 100%) / -2); }
+  .ch-pan-more { top: 32px; right: 28px; bottom: auto; }
 }
