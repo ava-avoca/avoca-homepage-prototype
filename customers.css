@@ -1082,7 +1082,7 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
 .ch-more .bl-bar::after { left: calc(50% - 50vw); right: calc(50% - 50vw); }
 /* (Dec 15) team review: story sidebar card is the logo only (the name stays for screen readers + schema), shown at wordmark size */
 .cs-brand .cs-brand-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.cs-brand { justify-content: center; padding: 20px; }
+.cs-brand { justify-content: flex-start; padding: 20px; }
 .cs-brand img { width: auto; height: 44px; max-width: 100%; }
 /* (Dec 15) desktop: the Early Adopters heading runs on one line; the description keeps its measure */
 @media (min-width: 1024px) {
@@ -1090,8 +1090,9 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
   #chEarly .ch-early-copy h2 { white-space: nowrap; }
   #chEarly .ch-early-copy p { max-width: 440px; }
 }
-/* (Dec 15) story video runs flush with the frame lines again (was inset 8px) */
-.cms-story .cs-main > .cs-media { margin-left: calc(-1 * var(--cs-pad)); margin-right: calc(-1 * var(--cs-pad)); }
+/* (Dec 15) story video lines up with the copy's left and right edges */
+.cms-story .cs-main > .cs-media { max-width: 760px; margin-left: auto; margin-right: auto; } /* same measure as .cs-title / .cs-body */
+@media (min-width: 901px) { .cms-story .cs-main > .cs-media { max-width: 880px; } }
 /* (Dec 15) story sections: less air above each heading (was 80px desktop / 56px phone); blank paragraphs from Sanity collapse */
 .cms-story .cs-body h2 { margin-top: 56px; }
 @media (max-width: 900px) { .cms-story .cs-body h2 { margin-top: 40px; } }
@@ -1105,3 +1106,7 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
 /* (Dec 15) card "Read more": white tag, navy text, the arrow on its own blue block at the right end */
 .ch-card2-go { padding-right: 0; gap: 12px; background: #fff; color: var(--navy); }
 .ch-card2-go-b { display: grid; place-items: center; width: 32px; height: 32px; flex: none; background: var(--blue); color: #fff; }
+/* (Dec 15) less room under the story (was 120 + 120px on desktop) */
+.cms-story .cs-top { padding-bottom: 0; }
+.cms-story .cs-main { padding-bottom: 72px; }
+@media (max-width: 900px) { .cms-story .cs-top { padding-bottom: 48px; } .cms-story .cs-main { padding-bottom: 56px; } }
