@@ -20,6 +20,8 @@
     };
     rows.forEach((b, i) => b.addEventListener("click", () => open(b.getAttribute("aria-expanded") === "true" ? (intro === null ? i : -1) : i)));
     rows.forEach((b, i) => { if (b.getAttribute("aria-expanded") === "true") b.parentElement.classList.add("is-open"); });
+    // (Dec 15) Esteban: the first row starts open when none is marked open
+    if (!rows.some((b) => b.getAttribute("aria-expanded") === "true")) open(0);
   }
 
   // ---- featured story: tabs under the card switch the quote and the photo behind it; arrow keys and swipe too
