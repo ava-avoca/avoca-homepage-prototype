@@ -235,7 +235,7 @@
     const SORTS = [["new", "Newest"], ["old", "Oldest"], ["az", "A–Z"]];
     // default order leads with Brody Pennell's platform story (Dec 11); the other sorts are untouched
     const PIN = "brody-pennell-platform-consolidation";
-    const PINS = [PIN, "granite-comfort"], pr = (c) => { const i = PINS.indexOf(c.slug); return i < 0 ? 99 : i; }; // (Dec 15) Granite Comfort second, so it shows without Load more
+    const PINS = [PIN, "granite-comfort", "granite-comfort-people"], pr = (c) => { const i = PINS.indexOf(c.slug); return i < 0 ? 99 : i; }; // (Dec 15) both Granite Comfort stories next, so they show without Load more
     const sorter = { new: (a, b) => pr(a) - pr(b) || String(b._createdAt).localeCompare(String(a._createdAt)), old: (a, b) => String(a._createdAt).localeCompare(String(b._createdAt)), az: (a, b) => a.name.localeCompare(b.name) };
     const listC = () => { const q = st.q.trim().toLowerCase();
       return POOL.slice().sort(sorter[st.sort]).filter((c) => (!st.ind || industriesOf(c).includes(st.ind)) && (!st.prod || c.products.map(pname).includes(st.prod))
