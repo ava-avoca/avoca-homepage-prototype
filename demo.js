@@ -13,6 +13,7 @@
       e.preventDefault();
       const ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value.trim());
       s1.querySelector(".dm-err").hidden = ok; if (!ok) return email.focus();
+      window.avocaLead?.({ email: email.value, partial_demo_submission: "true" });
       root.dataset.step = "2"; title.textContent = "Tell us about your business";
       s1.hidden = true; s2.hidden = false; // (Dec 14) step two drops the email field s2.classList.add("entering"); // fields stagger in (styles.css ctaFieldUp)
       s2.querySelector("input, select")?.focus({ preventScroll: true });

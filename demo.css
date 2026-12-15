@@ -177,7 +177,7 @@ body.dm-body { min-height: 100vh; display: flex; flex-direction: column; }
 .dm-s1, .dm-s2 { gap: 8px; }
 .dm-trust { margin-top: 56px; }
 .dm-trust p { margin-bottom: 36px; }
-.dm-logos { justify-content: space-between; gap: 20px; }
+.dm-logos { justify-content: center; gap: 48px; } /* (Dec 15) centred as a group, not spread edge to edge */
 @media (max-width: 560px) { .dm-logos { justify-content: center; } }
 
 /* story band: starts right on the ticker's rule, the customer montage film behind the quote */
@@ -477,3 +477,6 @@ dialog.dmv .dmv-x svg { width: 16px; height: 16px; }
 .dm-acc.playing .dm-acc-play .dm-pp-pause { display: block; }
 .dm-acc.playing .dm-acc-play :is(.dm-pp-play, .lt-ico) { display: none; }
 .dm-acc-player svg { width: 18px; height: 18px; }
+
+/* (Dec 15) terms line: smaller and left-aligned, matching the demo popup */
+.dm-form .dm-terms { font-size: 12px; line-height: 1.5; text-align: left; }

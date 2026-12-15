@@ -885,7 +885,7 @@
             "alt": "A Shipley Energy fuel truck"
           },
           {
-            "src": "assets/customers/brody-poster.jpg",
+            "src": "assets/customers/brody-main.jpg",
             "pos": "50% 50%",
             "alt": "Brody Pennell's team at its Avoca rollout"
           }
@@ -1191,7 +1191,7 @@
           },
           {
             "name": "Brody Pennell",
-            "img": "assets/customers/brody-poster.jpg",
+            "img": "assets/customers/brody-main.jpg",
             "logo": "assets/customers/brody-light.svg"
           },
           {

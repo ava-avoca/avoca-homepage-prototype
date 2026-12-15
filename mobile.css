@@ -681,7 +681,7 @@
 @media (max-width: 760px) { body .m-actions .m-signin { background: transparent !important; border-color: transparent !important; } }
 /* phones (Dec 15): logo strip under the hero sits closer to it (less top space) with slightly tighter logos */
 @media (max-width: 760px) {
-  body .v3-logos { height: auto !important; padding: 22px 0 40px !important; }
+  body .v3-logos { height: auto !important; padding: 32px 0 31px !important; } /* equal space above and below the logos (31 + the 1px bottom rule) */
   body .v3-logo-run { gap: 56px !important; padding-right: 56px !important; }
 }
 /* phones (Dec 15, later): the grab bar sits just above the sheet, on the dimmed page, in white */
@@ -773,4 +773,11 @@
   body .pf-grid .pf-tile .pf-hov-e { display: none !important; }
   body .pf-grid > li.pf-tile .pf-hov { padding: 18px !important; justify-content: center !important; align-items: center !important; }
   body .pf-grid > li.pf-tile .pf-firm { margin: 0 !important; }
+}
+/* phones (Dec 15): a tall step (step 2's five fields) never pushes the sheet past the screen: the sheet is capped to the
+   visible viewport (dvh follows Safari's toolbars) and its content scrolls inside it; drag-to-close only starts when
+   that content is scrolled to the top (demo-modal.js) */
+@media (max-width: 760px) {
+  body dialog.dm, body dialog.dm.dm-simple { max-height: calc(100dvh - 32px) !important; }
+  body dialog.dm .dm-side, body dialog.dm:not(.dm-simple) .dm-side { max-height: calc(100dvh - 32px) !important; overflow-y: auto !important; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 }

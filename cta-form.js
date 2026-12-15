@@ -17,6 +17,26 @@ window.AVOCA_HS_VALUES = {
 document.querySelectorAll(":is(.cta-step1, .cta-step2, .dm-s1) > :is(.cta-err, .dm-err)").forEach((e) => {
   const f = e.parentElement.querySelector(":scope > :is(.cta-email, .dm-email)"); if (f && f.nextElementSibling !== e) f.after(e);
 });
+/* (Dec 15) Book a Demo leads take the same path as avoca.ai's /demo form (avoca-next DemoStepForm): each step posts to
+ * /api/hubspot-fallback-lead (forwarded to www.avoca.ai), which syncs the HubSpot contact + company and logs a row to the
+ * demo-form Sheet. Step 1 sends the email with partial_demo_submission "true"; step 2 sends the details with "false".
+ * Personal emails never reach it (live gates them client-side too). Fire-and-forget: Chili Piper never waits on it. */
+window.avocaLead = (fields) => {
+  const email = (fields.email || "").trim(), dom = email.slice(email.indexOf("@") + 1).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return;
+  if (window.FREE_EMAIL_DOMAINS ? window.FREE_EMAIL_DOMAINS.has(dom) : /^(gmail|yahoo|hotmail|outlook|aol|icloud|me|live|msn|proton(mail)?|gmx|yandex|mail)\./.test(dom)) return;
+  const q = new URLSearchParams(location.search), p = (k) => q.get(k) || "";
+  const ck = (n) => { const m = document.cookie.split("; ").find((c) => c.startsWith(n + "=")); return m ? decodeURIComponent(m.slice(n.length + 1)) : ""; };
+  let sid = ""; try { sid = sessionStorage.getItem("avoca_demo_session_id") || crypto.randomUUID(); sessionStorage.setItem("avoca_demo_session_id", sid); } catch (_) {}
+  const body = { ...fields, email, demo_page_variant: "redesign",
+    utm_source: p("utm_source"), utm_medium: p("utm_medium"), utm_campaign: p("utm_campaign"), utm_term: p("utm_term"), utm_content: p("utm_content"), utm_owner: p("utm_owner"),
+    referring_shortcode: p("shortcode"), form_submission_url: location.href,
+    page_referrer: document.referrer, session_id: sid, gclid: p("gclid"), fbclid: p("fbclid"), fbc: ck("_fbc"), msclkid: p("msclkid"), li_fat_id: p("li_fat_id"),
+    hubspotutk: ck("hubspotutk"), ga_client_id: ck("_ga").split(".").slice(-2).join("."), language: navigator.language,
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, screen: `${screen.width}x${screen.height}`, viewport: `${innerWidth}x${innerHeight}` };
+  fetch("/api/hubspot-fallback-lead", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    .then((r) => r.ok || console.warn("[demo-lead] hubspot-fallback-lead", r.status)).catch((e) => console.warn("[demo-lead] failed", e));
+};
 window.avocaBook = (scope, emailVal) => {
   const C = window.AVOCA_CHILI, M = window.AVOCA_HS_VALUES, v = (sel) => (scope.querySelector(sel)?.value || "").trim();
   const sels = [...scope.querySelectorAll("select")].map((x) => x.value.trim());
@@ -26,6 +46,8 @@ window.avocaBook = (scope, emailVal) => {
   if (sels[0]) lead["0-2/verticals"] = map("industry", sels[0]);
   if (sels[1]) lead["0-2/country_dropdown"] = map("country", sels[1]);
   if (sels[2]) lead["0-2/monthly_call_volume_new_range"] = map("volume", sels[2]);
+  window.avocaLead({ email: lead["0-1/email"], phone: lead["0-1/phone"], company: lead["0-2/name"], industry: lead["0-2/verticals"] || "",
+    country: lead["0-2/country_dropdown"] || "", call_volume: lead["0-2/monthly_call_volume_new_range"] || "", partial_demo_submission: "false" });
   const url = `https://${C.tenant}.chilipiper.com/router/${C.router}?` + new URLSearchParams({ email: lead["0-1/email"] }).toString();
   const go = (n = 0) => {
     if (window.ChiliPiper && typeof ChiliPiper.submit === "function") {
@@ -89,6 +111,7 @@ document.querySelectorAll(".cta-steps").forEach((root) => {
     e.preventDefault();
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) { if (err) err.hidden = false; email.focus(); return; }
     if (err) err.hidden = true;
+    window.avocaLead({ email: email.value, partial_demo_submission: "true" });
     root.dataset.step = "2"; setL();
     swapTitle(root.dataset.title2 || "Tell us about yourself");
     s1.hidden = true; s2.hidden = false; s2.classList.add("entering");
@@ -127,6 +150,7 @@ document.querySelectorAll(".cta-steps").forEach((root) => {
       return;
     }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) { f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); email.focus(); return; }
+    window.avocaLead({ email: email.value, partial_demo_submission: "true" });
     window.avocaHeroHold = true;
     document.querySelector(".hero").classList.add("demo-open");
     // widen the box a little as it becomes step 2

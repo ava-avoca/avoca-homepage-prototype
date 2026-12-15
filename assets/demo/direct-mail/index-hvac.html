@@ -96,6 +96,39 @@
     background: var(--green); color: #fff; font-size: 16px; font-weight: 600; }
   .m3 .booked .ph { font-size: 18px; }
   .m3 .bk-bot { position: absolute; left: 0; right: 0; bottom: 16px; z-index: 5; width: max-content; margin: 0 auto; height: 32px; padding: 0 12px; } /* bottom centre, as in Speed to Lead */
+
+  /* phones (.m, module.js): cards fill the narrower panel; the postcard scales to the card width (hook), the Radius
+     Blast map is cropped round the job, the phone is a whole, shorter handset; small type up a step (12-14px on screen) */
+  .m .card.cb, .m .card.rb { left: 14px; top: 20px; width: calc(var(--pw) - 28px); padding: 16px 14px 14px; }
+  .m .ch { gap: 10px; padding-bottom: 12px; }
+  .m .ch .ic { width: 34px; height: 34px; font-size: 18px; }
+  .m .ch > div:not(.ic):not(.apv) { min-width: 0; }
+  .m .ch .ct { font-size: 18px; }
+  .m .ch .cs { font-size: 15.5px; }
+  .m .cb .apv { height: 36px; padding: 0 12px; font-size: 15.5px; flex: none; }
+  .m .cb .pcw { margin-top: 12px; width: auto; height: auto; aspect-ratio: 632 / 434; overflow: hidden; }
+  .m .cb .ch .ic { display: none; } /* the Approve button needs the room */
+  .m .cb .ask { margin-top: 12px; height: 46px; font-size: 15px; gap: 8px; padding-left: 12px; white-space: nowrap; }
+  .m .cb .ask .hint { left: 40px; }
+  .m .cb .ask .go { width: 34px; height: 34px; }
+  .m .cb .st { margin-top: 10px; font-size: 15.5px; }
+  .m .rb .map { margin-top: 12px; width: auto; height: 284px; }
+  .m .rb .map > * { margin: -16px 0 0 calc((100% - 585px) / 2); }
+  .m .rb .rad { margin-top: 14px; gap: 12px; }
+  .m .rb .rad .k { width: auto; }
+  .m .rb .trk { flex: 1; width: auto; }
+  .m .rb .rad .val { width: 76px; text-align: right; flex: none; }
+  .m .rb .foot { margin-top: 12px; height: auto; flex-wrap: wrap; row-gap: 12px; gap: 10px; }
+  .m .rb .foot .tag { font-size: 15px; }
+  .mn .rb .foot .tag:nth-of-type(3) { display: none; }
+  .m .rb .send { height: 40px; }
+  .m .rb .st { margin-top: 10px; }
+  .m .phone { left: calc((var(--pw) - 358px) / 2); top: 20px; height: 576px; border-bottom: 7px solid var(--frame); border-radius: 48px; }
+  .m .phone .status, .m .m3 .mail .lb { font-size: 15px; }
+  .m .lsahead { top: 48px; }
+  .m .lsahead .nm { font-size: 18px; }
+  .m .m3 .thread { top: 120px; }
+  .m .m3 .bk-bot { top: 532px; bottom: auto; }
 </style></head>
 <body><div id="module"></div>
 <template id="scenes">
@@ -246,8 +279,14 @@
     ],
     hook(i, lt, s) {
       if (i === 0) {
-        const card = s.querySelector('.card');
-        cursor(s, card, [[0, OFF], [0.25, OFF], [0.95, [120, 520]], [1.2, [120, 520]], [1.75, OFF], [2.4, OFF], [3.0, 'p1-go'], [3.6, 'p1-go'],
+        const card = s.querySelector('.card'), M = document.documentElement.classList.contains('m');
+        if (M) { // phones: the postcard fills the card width; its "Edited" label stays at UI size
+          const pc = s.querySelector('.pcw .pc'), k = s.querySelector('.pcw').clientWidth / 632, hl = pc.querySelector('.hl'), lab = hl.querySelector('span');
+          pc.style.transform = `scale(${k})`; hl.style.borderWidth = (2 / k) + 'px';
+          lab.style.transformOrigin = '100% 100%'; lab.style.transform = `translateX(${2.5 - 2 / k}px) scale(${1 / k})`; lab.style.top = (-29 - 2 / k) + 'px';
+        }
+        const ASK = M ? () => [80, pt(s, card, 'p1-ask')[1]] : [120, 520];
+        cursor(s, card, [[0, OFF], [0.25, OFF], [0.95, ASK], [1.2, ASK], [1.75, OFF], [2.4, OFF], [3.0, 'p1-go'], [3.6, 'p1-go'],
           [4.15, OFF], [5.8, OFF], [6.4, 'p1-ok'], [7.0, 'p1-ok'], [7.6, OFF]], [1.1, 3.4, 6.8], [[0, 99]], lt);
         const scan = s.querySelector('.scan'), q = clamp((lt - 3.7) / 0.9);
         scan.style.transform = `translateX(${q * (632 + 260)}px)`; scan.style.opacity = q > 0 && q < 1 ? 1 : 0;
@@ -270,7 +309,7 @@
         const wave = s.querySelector('.wave'), wq = clamp((lt - SEND) / 1.5);
         Object.assign(wave.style, { left: (CX - W) + 'px', top: (CY - W) + 'px', width: Math.max(0, 2 * W) + 'px', height: Math.max(0, 2 * W) + 'px',
           opacity: wq > 0 && wq < 1 ? 0.7 * (1 - wq) : 0 });
-        const knob = () => { const c = pt(s, card, 'p2-trk'); return [c[0] - 190 + p * 380, c[1]]; };
+        const knob = () => { const c = pt(s, card, 'p2-trk'), w = trk.offsetWidth; return [c[0] - w / 2 + p * w, c[1]]; };
         cursor(s, card, [[0, OFF], [0.3, OFF], [1.05, knob], [3.95, knob], [4.45, 'p2-send'], [5.0, 'p2-send'], [5.65, OFF]],
           [1.3, 4.8], [[0, 99]], lt);
       }
