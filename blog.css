@@ -406,3 +406,6 @@ html .blog-post .bp-authors-top .bp-author .btn { margin-left: 0; color: var(--n
 /* (Dec 15) post header: an empty lede paragraph added ~36px between the title and the dek */
 .bp-head .cs-lede:empty { display: none; }
 .bp-head .cs-title + .bp-dek, .bp-head .cs-title + .cs-lede:empty + .bp-dek { margin-top: 0; }
+/* (Dec 15) post header authors: a divider above with "Written by" centred on it */
+.bp-authors-top::before { content: "Written by"; grid-column: 1 / -1; display: block; margin: 8px 0 20px; text-align: center; font: 500 12px/1 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--navy) 55%, transparent);
+  background: linear-gradient(var(--rule), var(--rule)) left center / calc(50% - 56px) 1px no-repeat, linear-gradient(var(--rule), var(--rule)) right center / calc(50% - 56px) 1px no-repeat; }
