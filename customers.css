@@ -1154,3 +1154,19 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
   .cms-story .cs-band.has-q .cs-band-n { align-self: flex-start; min-width: 0; }
   .cms-story .cs-band.has-q .cs-band-q { margin-left: -26px; padding-left: 26px; }
 }
+/* (Dec 15) phones: story facts as a horizontal tag scroller under the stats; no back link, logo box or fact lists in the lower sidebar */
+.cs-mtags { display: none; }
+@media (max-width: 900px) {
+  .cms-story .cs-mtags { display: flex; gap: 8px; margin: 0 calc(-1 * var(--cs-pad, 22px)) 8px; padding: 0 var(--cs-pad, 22px) 4px; list-style: none; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .cms-story .cs-mtags::-webkit-scrollbar { display: none; }
+  .cms-story .cs-mtags li { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 1px solid var(--rule); background: var(--cream-2); font: 500 14px/1 var(--font-sans); color: var(--navy); white-space: nowrap; }
+  .cms-story .cs-mtags .ic { display: inline-flex; width: 16px; height: 16px; }
+  .cms-story .cs-mtags .ic svg { width: 16px; height: 16px; }
+  .cms-story .cs-side :is(.cs-back, .cs-brand, .cs-group) { display: none; }
+}
+/* (Dec 15) phones: tag row starts on the content edge and bleeds off the right; side-by-side stats centre in their columns */
+@media (max-width: 900px) {
+  .cms-story .cs-mtags { margin: 0 calc(-1 * var(--cs-pad, 22px)) 8px 0; padding: 0 var(--cs-pad, 22px) 4px 0; }
+  .cms-story .cs-stats:not(.cs-stack) .cs-stat, .cms-story .cs-stats:not(.cs-stack) .cs-stat:first-child { padding: 40px 12px; align-items: center; text-align: center; }
+  .cms-story .cs-stats:not(.cs-stack) .cs-sv { display: flex; justify-content: center; }
+}

@@ -461,6 +461,10 @@
     const SIDE_LOGO = { "Genz-Ryan": "assets/customers/genzryan-lg.png" }; // Sanity's Genz-Ryan logo is white, invisible on the cream tile
     const co = COMPANY[c.name] || [null, c.industry, null];
     const row = (ic, t) => (t ? `<li><span class="ic">${ic}</span>${esc(t)}</li>` : "");
+    // (Dec 15) phones: company + product facts as one horizontal row of tags under the stats (the sidebar copy is hidden there)
+    { const tags = [[I_BLD, co[0]], [I_TRADE, co[1] || c.industry], [I_PIN, co[2]], ...productsOf(c).map((p) => [P_ICONS[p] || I_PROD, p])].filter(([, t]) => t);
+      const sb = document.getElementById("csStats");
+      if (sb && tags.length) sb.insertAdjacentHTML("afterend", `<ul class="cs-mtags" aria-label="Company and Avoca products">${tags.map(([ic, t]) => `<li><span class="ic">${ic}</span>${esc(t)}</li>`).join("")}</ul>`); }
     document.getElementById("csSide").innerHTML = `
       <a class="cs-back" href="customers.html"><svg data-lt="arrow-right" data-lt-rot="-135" viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>All Customers</a>
       <div class="cs-brand" itemscope itemtype="https://schema.org/Organization">${c.logo ? `<img src="${SIDE_LOGO[c.name] || img(c.logo, 400)}" alt="${esc(c.name)} logo" itemprop="logo">` : ""}<span class="cs-brand-txt"><span class="cs-brand-name" itemprop="name">${esc(c.name)}</span><span class="cs-brand-sub">Case study</span></span></div>
