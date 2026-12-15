@@ -348,10 +348,13 @@
     const sio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); sio.unobserve(e.target); } }), { rootMargin: "0px 0px -15% 0px", threshold: 0 }); // counts once the stat is 15svh up the screen
     document.querySelectorAll("#csStats .cs-delta").forEach((el) => sio.observe(el));
     // (Dec 15) phones: the stats sit side by side when every number fits its half; otherwise they stack (no divider)
-    const statFit = () => { const box = document.getElementById("csStats"); if (!box) return; box.classList.remove("cs-stack");
+    const statFit = () => { const box = document.getElementById("csStats"); if (!box) return; box.classList.remove("cs-stack"); box.style.removeProperty("--cs-fs");
       if (!matchMedia("(max-width: 900px)").matches) return;
-      const tight = [...box.querySelectorAll(".cs-sv")].some((sv) => { const b = sv.querySelector("b"); return b && b.scrollWidth > sv.clientWidth + 1; });
-      box.classList.toggle("cs-stack", tight); };
+      // shrink the numbers (48px down to 28px) until each fits its half; stack only if even 28px overflows
+      const over = () => [...box.querySelectorAll(".cs-sv")].some((sv) => { const b = sv.querySelector("b"); return b && b.scrollWidth > sv.clientWidth + 1; });
+      let fs = 48; box.style.setProperty("--cs-fs", fs + "px");
+      while (over() && fs > 28) { fs -= 2; box.style.setProperty("--cs-fs", fs + "px"); }
+      if (over()) { box.style.removeProperty("--cs-fs"); box.classList.add("cs-stack"); } };
     statFit(); addEventListener("resize", statFit); document.fonts?.ready.then(statFit);
 
 

@@ -1233,3 +1233,5 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
   html body .cms-story .cs-band:not(.has-q) > i { align-self: auto; width: auto; height: 1px; margin: 32px -24px; background: var(--rule); }
   html body .cms-story .cs-band:not(.has-q) > span { font-size: 17px; line-height: 1.6; max-width: none; }
 }
+/* (Dec 15) phones: stat numbers shrink to fit side by side (customers.js sets --cs-fs, 48px down to 28px) */
+@media (max-width: 900px) { html body .cms-story #csStats .cs-delta .cs-sv b { font-size: var(--cs-fs, 48px); } }
