@@ -1252,3 +1252,6 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
 @media (max-width: 760px) { #csMoreTags > :nth-child(n+4) { display: none; } }
 /* (Dec 15) story tiles: the tag row spreads to both edges of the card */
 .ch-card2 .ch-card2-tags { display: flex; justify-content: space-between; gap: 12px; }
+/* (Dec 15) More Stories: tags sit closer to the heading */
+html body .cs-more .ch-h2 { margin-bottom: 28px; }
+@media (max-width: 760px) { html body .cs-more .ch-h2 { margin-bottom: 24px; } }
