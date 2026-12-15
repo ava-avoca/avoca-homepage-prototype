@@ -1226,3 +1226,10 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
 @media (max-width: 900px) {
   html body .cms-story .cs-mtags li.cs-mtags-div { flex: none; align-self: stretch; width: 1px; height: auto; margin: 0 8px; padding: 0; border: 0; background: var(--rule); }
 }
+/* (Dec 15) phones, stat band without a quote: same stack as the quote band (stat left, full-width divider, text below) */
+@media (max-width: 760px) {
+  html body .cms-story .cs-band:not(.has-q) { flex-direction: column; align-items: stretch; gap: 0; padding: 40px 24px; }
+  html body .cms-story .cs-band:not(.has-q) .cs-band-n { align-self: flex-start; min-width: 0; }
+  html body .cms-story .cs-band:not(.has-q) > i { align-self: auto; width: auto; height: 1px; margin: 32px -24px; background: var(--rule); }
+  html body .cms-story .cs-band:not(.has-q) > span { font-size: 17px; line-height: 1.6; max-width: none; }
+}
