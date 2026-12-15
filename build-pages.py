@@ -77,19 +77,19 @@ top = f'''<body class="cms">
 tail = f'''
 {cta}
 {footer}
-  <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969014"></script>
+  <script src="btn.js?v=25"></script>
+  <script src="nav.js?v=1794969015"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="data/customers.js?v={{V}}"></script>
   <script src="customers.js?v={{V}}"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="early.js?v={{V}}"></script>
   <script src="listen.js?v={{V}}"></script>
-  <script src="cta-form.js?v=15"></script>
+  <script src="cta-form.js?v=16"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=52"></script>
+  <script src="mobile.js?v=53"></script>
   <script src="devgrid.js?v=6"></script>
   <script src="tokens-model.js?v=2"></script>
   <script src="tokens-panel.js?v=6"></script>
@@ -97,7 +97,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "468"  # bumped Dec 14 (blog live images, trade links)
+V = "469"  # bumped Dec 15 (teams merged: mobile pass, demo sheet, film sections)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -172,7 +172,7 @@ guide = head.replace("{TITLE}", "Styles | Avoca").replace("</head>", '  <link re
 ''' + '''
   <script src="tokens-model.js?v={V}"></script>
   <script src="styles-page.js?v={V}"></script>
-  <script src="mobile.js?v=52"></script>
+  <script src="mobile.js?v=53"></script>
 </body>
 </html>
 '''
@@ -289,7 +289,7 @@ talk = thead.replace("{TITLE}", "Talk to Avoca's AI CSR | Avoca") + "\n" + f"""<
     <section class="vox-form" id="voxForm" aria-label="Your details" hidden></section>
     <section class="vox-call" id="voxCall" aria-label="The call" hidden></section>
   </main>
-  <script src="btn.js?v=24"></script>
+  <script src="btn.js?v=25"></script>
   <script src="data/talk.js?v={{V}}"></script>
   <script src="talk.js?v={{V}}"></script>
   <script src="cta-form.js?v={{V}}"></script>
@@ -321,7 +321,7 @@ for _slug, _greet, _desc, _title in [
 phead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V}" />\n</head>')
 ptail = f"""
 {footer}
-  <script src="btn.js?v=24"></script>
+  <script src="btn.js?v=25"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
@@ -464,7 +464,7 @@ podcast = phead.replace("{TITLE}", "Trade Secrets: From the Ground Up | Avoca Po
 """ + ptail
 # (Dec 11) nothing under the fold on the podcast page: the story band, episodes band and footer are gone (Esteban)
 podcast = podcast.replace(footer, "", 1)
-podcast = podcast.replace('  <script src="podcast.js?v={V}"></script>', '  <script src="cta-form.js?v=15"></script>\n  <script src="podcast.js?v={V}"></script>', 1)  # (Dec 14) floating label on the subscribe modal
+podcast = podcast.replace('  <script src="podcast.js?v={V}"></script>', '  <script src="cta-form.js?v=16"></script>\n  <script src="podcast.js?v={V}"></script>', 1)  # (Dec 14) floating label on the subscribe modal
 podcast = podcast.replace("</head>", _more_css + "</head>", 1).replace('  <script src="podcast.js?v={V}"></script>', '  <script src="podcast.js?v={V}"></script>\n' + _more_js.rstrip("\n"), 1)
 open("podcast.html", "w").write(podcast.replace("{V}", V).replace("{{V}}", V))
 print("built podcast.html")
@@ -474,7 +474,7 @@ print("built podcast.html")
 ehead = head.replace("</head>", '  <link rel="stylesheet" href="podcast.css?v={V}" />\n  <link rel="stylesheet" href="events.css?v={V}" />\n</head>')
 etail = f"""
 {footer}
-  <script src="btn.js?v=24"></script>
+  <script src="btn.js?v=25"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="data/events.js?v={{V}}"></script>
@@ -521,7 +521,7 @@ events = ehead.replace("{TITLE}", "Events | Avoca") + "\n" + f"""<body class="cm
 """ + etail
 events = events.replace("</head>", _more_css + "</head>", 1).replace("  </main>\n", "  </main>\n" + _ev_more, 1).replace('  <script src="events.js?v={V}"></script>', '  <script src="events.js?v={V}"></script>\n' + _more_js.rstrip("\n"), 1)
 # (Dec 14) cta-form.js: floating labels + notched focus on the subscribe field, and the demo modal's form
-events = events.replace('  <script src="segments.js', '  <script src="cta-form.js?v=15"></script>\n  <script src="segments.js', 1)
+events = events.replace('  <script src="segments.js', '  <script src="cta-form.js?v=16"></script>\n  <script src="segments.js', 1)
 open("events.html", "w").write(events.replace("{V}", V).replace("{{V}}", V))
 print("built events.html")
 
@@ -569,7 +569,7 @@ demo = dhead.replace("{TITLE}", "Book a Demo | Avoca") + "\n" + f"""<body class=
     <a class="dm-foot-logo" href="index.html" aria-label="Avoca home"><img src="assets/logo-icon-navy.svg" width="22" height="22" alt=""><img src="assets/logo-wordmark-navy.svg" width="60" height="12" alt=""></a>
 {ticker}
   </footer>
-  <script src="btn.js?v=24"></script>
+  <script src="btn.js?v=25"></script>
   <script src="data/customers.js?v={{V}}"></script>
   <script src="demo.js?v={{V}}"></script>
   <script src="cta-form.js?v={{V}}"></script>
@@ -877,13 +877,13 @@ chead = head.replace("</head>", '  <link rel="stylesheet" href="https://fonts.go
 ctail = f"""
 {cta}
 {footer}
-  <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969014"></script>
-  <script src="cta-form.js?v=15"></script>
+  <script src="btn.js?v=25"></script>
+  <script src="nav.js?v=1794969015"></script>
+  <script src="cta-form.js?v=16"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=52"></script>
+  <script src="mobile.js?v=53"></script>
 </body>
 </html>
 """
@@ -1391,8 +1391,8 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
     </section>
   </main>
 {{footer}}
-  <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969014"></script>
+  <script src="btn.js?v=25"></script>
+  <script src="nav.js?v=1794969015"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="assets/vendor/gsap.min.js?v={{V}}"></script>
@@ -1400,7 +1400,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=52"></script>
+  <script src="mobile.js?v=53"></script>
 </body>
 </html>
 """.replace("{footer}", footer)
@@ -2172,19 +2172,19 @@ for P in _sg:
 """ if P.get("trust") else ""}  </main>
 {close}
 {footer}
-  <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969014"></script>
+  <script src="btn.js?v=25"></script>
+  <script src="nav.js?v=1794969015"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
 {'  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>' + chr(10) if P["story"].get("video") else ""}  <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
   <script src="demo-modal.js?v={{V}}"></script>
 {('  <script>window.AvocaSys = window.AvocaSys || { step: 0, set(i) { this.step = i; } };</script>\n  <script src="features.js?v=37"></script>\n' + _SG_FEAT_JS) if P.get("flow") else ""}
-  <script src="cta-form.js?v=15"></script>
+  <script src="cta-form.js?v=16"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=52"></script>
+  <script src="mobile.js?v=53"></script>
 </body>
 </html>
 """
@@ -2504,17 +2504,17 @@ outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" 
   </main>
 {_ob_close}
 {footer}
-  <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969014"></script>
+  <script src="btn.js?v=25"></script>
+  <script src="nav.js?v=1794969015"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="outbound.js?v={{V}}"></script>
-  <script src="cta-form.js?v=15"></script>
+  <script src="cta-form.js?v=16"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=52"></script>
+  <script src="mobile.js?v=53"></script>
 </body>
 </html>
 """
@@ -3095,17 +3095,17 @@ def _pr_page(P):
 ''' if stories else ""}{faq}  </main>
 {close}
 {_pr_links(footer)}
-  <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969014"></script>
+  <script src="btn.js?v=25"></script>
+  <script src="nav.js?v=1794969015"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="outbound.js?v={{V}}"></script>
-{pvjs}  <script src="cta-form.js?v=15"></script>
+{pvjs}  <script src="cta-form.js?v=16"></script>
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=52"></script>
+  <script src="mobile.js?v=53"></script>
 </body>
 </html>
 """
@@ -3341,8 +3341,8 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
     <div class="pt-modal-bar"><h2 id="ptModalTitle">Partner application</h2><button type="button" class="pt-modal-x" aria-label="Close" data-close><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
     <iframe title="Partner application form" loading="lazy"></iframe>
   </dialog>
-  <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969014"></script>
+  <script src="btn.js?v=25"></script>
+  <script src="nav.js?v=1794969015"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="careers.js?v={{V}}"></script>
@@ -3352,7 +3352,7 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=52"></script>
+  <script src="mobile.js?v=53"></script>
 </body>
 </html>
 """
@@ -3428,18 +3428,18 @@ refer = rfhead.replace("{TITLE}", f'{_e(_rf["seo_title"])} | Avoca') + "\n" + to
     </section>
   </main>
 {footer}
-  <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969014"></script>
+  <script src="btn.js?v=25"></script>
+  <script src="nav.js?v=1794969015"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="segments.js?v={{V}}"></script>
   <script src="demo-modal.js?v={{V}}"></script>
   <script src="refer.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=52"></script>
+  <script src="mobile.js?v=53"></script>
 </body>
 </html>
 """
-refer = refer.replace('  <script src="segments.js', '  <script src="cta-form.js?v=15"></script>\n  <script src="segments.js', 1)
+refer = refer.replace('  <script src="segments.js', '  <script src="cta-form.js?v=16"></script>\n  <script src="segments.js', 1)
 open("refer.html", "w").write(refer.replace("{V}", V))
 print("built refer.html")
 
@@ -3626,13 +3626,13 @@ presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class=
     </section>
   </main>
 {footer}
-  <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969014"></script>
+  <script src="btn.js?v=25"></script>
+  <script src="nav.js?v=1794969015"></script>
   <script src="press-kit.js?v={{V}}"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=52"></script>
+  <script src="mobile.js?v=53"></script>
 </body>
 </html>
 """

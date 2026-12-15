@@ -54,9 +54,9 @@ chrome_top = f'''<body class="cms legal-body">
 '''
 chrome_tail = f'''
 {footer}
-  <script src="btn.js?v=24"></script>
-  <script src="nav.js?v=1794969014"></script>
-  <script src="mobile.js?v=43"></script>
+  <script src="btn.js?v=25"></script>
+  <script src="nav.js?v=1794969015"></script>
+  <script src="mobile.js?v=53"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
   <script src="{{JS}}"></script>
