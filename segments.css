@@ -1699,3 +1699,11 @@ dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 40px 36px; }
 }
 /* (Dec 15) Esteban: phones: more room between the Backed by strip and the FAQ */
 @media (max-width: 760px) { .sg-backed + .sg-faq { padding-top: 112px; } }
+/* (Dec 15) Esteban: phones: taller, more gradual fade over the end of the PE logo grid (segments.js crops the grid 240px
+   below the Left Lane row to match) */
+@media (max-width: 760px) {
+  .pf-fade { height: 240px; background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--cream) 0%, transparent) 0%, color-mix(in srgb, var(--cream) 18%, transparent) 22%,
+    color-mix(in srgb, var(--cream) 45%, transparent) 42%, color-mix(in srgb, var(--cream) 72%, transparent) 60%,
+    color-mix(in srgb, var(--cream) 90%, transparent) 76%, var(--cream) 90%); }
+}

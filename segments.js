@@ -399,7 +399,7 @@
     out.forEach((li, n) => (li.style.order = n));
     // the fade starts right under the row holding Left Lane (Dec 15), wherever the reorder puts it
     const bento = grid.closest(".pf-bento"), mark = grid.querySelector('[aria-label^="Left Lane"]');
-    if (bento && mark) requestAnimationFrame(() => { const li = mark.closest("li"); bento.style.maxHeight = Math.round(li.getBoundingClientRect().bottom - bento.getBoundingClientRect().top + 4 + 138) + "px"; });
+    if (bento && mark) requestAnimationFrame(() => { const li = mark.closest("li"); bento.style.maxHeight = Math.round(li.getBoundingClientRect().bottom - bento.getBoundingClientRect().top + 4 + 240) + "px"; });
   };
   run(); mq.addEventListener("change", run); addEventListener("load", run);
 })();
