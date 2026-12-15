@@ -97,7 +97,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "472"  # bumped Dec 15 (team-2 final: demo panels on phones)
+V = "473"  # bumped Dec 15 (team-2 final: demo panels on phones)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -1919,7 +1919,7 @@ for I in _j.load(open("data/industries.json")):
     pg = pg.replace("Avoca | AI For Service Businesses", f"Avoca for {_h.escape(trade)} | AI Front Office")
     pg = pg.replace('<meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/" />', f'<meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/industry-{I["slug"]}" />', 1)
     assert 'class="era-ind"' in pg
-    pg = pg.replace('aria-live="polite">every industry</span>', 'aria-live="polite">every moment</span>', 1).replace('aria-label="Choose an industry"', 'aria-label="Choose a product"', 1)  # (Dec 13) era.js lists products here
+    pg = pg.replace('aria-live="polite">every trade</span>', 'aria-live="polite">every moment</span>', 1).replace('aria-label="Choose an industry"', 'aria-label="Choose a product"', 1)  # (Dec 13) era.js lists products here
     pg = pg.replace("02bg5JT02zXcM19B00wkrKM00kG01LeR024600RYg7vEABTf02M", I.get("hero_mux_m", ""))  # (Dec 14) phones play the trade's 9:16 cut (era.js, data-mux-m)
     if not I.get("hero_mux_m"): pg = re.sub(r'<source class="era-poster-m"[^>]*>', "", pg, count=1)  # (Dec 15) no 9:16 cut: phones use the 16:9 first frame
     pg = pg.replace("WFhFEADn97alnK3kTUPp3pQraP9vpYb3S1qixU6e7K00", I["hero_mux"])  # (Dec 13) the trade's own hero cut on Mux (data/industries.json hero_mux): data-mux + poster

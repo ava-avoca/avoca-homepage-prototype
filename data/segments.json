@@ -751,18 +751,6 @@
         }
       ],
       "hide_roll": true,
-      "backed": {
-        "title": "Backed by",
-        "line": "$125M+ raised at a $1B valuation",
-        "logos": [
-          "Amplify Partners",
-          "Kleiner Perkins",
-          "Y Combinator",
-          "General Catalyst",
-          "Meritech",
-          "BoxGroup"
-        ]
-      },
       "faq_title": "Questions owners ask",
       "faq_sub": "",
       "trust": {

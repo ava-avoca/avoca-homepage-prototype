@@ -302,7 +302,7 @@ html.cr-intro .cr-title { visibility: hidden; }
 @media (max-width: 1023px) { .cr-gcol { width: auto; } }
 .cr-gtag { position: sticky; z-index: 3; bottom: 32px; display: flex; width: fit-content; align-items: baseline; gap: 14px; margin: -116px auto 70px; padding: 14px 20px; background: var(--blue); color: #fff; white-space: nowrap;
   font: 500 1rem/1 ui-monospace, "SF Mono", Menlo, monospace; font-variant-numeric: tabular-nums;
-  box-sizing: content-box; width: 25ch; justify-content: space-between; } /* fixed width: "300 Employees · Sep 2026" */
+  box-sizing: content-box; width: 25ch; justify-content: center; } /* fixed width: "300 Employees · Sep 2026" */
 .cr-gtag b, .cr-gtag span { font-weight: 500; color: #fff; } /* one weight: medium */
 .cr-gtag b + span::before { content: "·"; margin-right: 14px; opacity: .7; }
 .cr-gtag[hidden] { display: none; }
