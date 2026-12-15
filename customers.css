@@ -1186,3 +1186,13 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
 }
 /* (Dec 15) phones: the sidebar is empty now (facts moved under the stats), so it goes */
 @media (max-width: 900px) { .cms-story .cs-side { display: none; } }
+/* (Dec 15) phones: video + stats run edge to edge; stats sit flush with a divider line instead of a gap */
+@media (max-width: 900px) {
+  html body .cms-story .cs-main > :is(.cs-media, .cs-stats) { max-width: none; margin-left: calc(-1 * var(--cs-pad, 22px)); margin-right: calc(-1 * var(--cs-pad, 22px)); }
+  html body .cms-story .cs-main > .cs-media { border-left: 0; border-right: 0; }
+  html body .cms-story .cs-main > .cs-stats { gap: 0; margin-bottom: 0; }
+  html body .cms-story .cs-stats .cs-stat { padding: 24px var(--cs-pad, 22px); }
+  html body .cms-story .cs-stats:not(.cs-stack) .cs-stat + .cs-stat { border-left: 1px solid var(--rule); }
+  html body .cms-story .cs-stats.cs-stack .cs-stat + .cs-stat { border-top: 1px solid var(--rule); }
+  html body .cms-story .cs-main > .cs-mtags { margin-top: 0; }
+}
