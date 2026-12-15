@@ -1414,3 +1414,23 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
     background: linear-gradient(to bottom, rgb(0 0 0 / 0), #000); }
   .ob-film .ob-film-quote { position: relative; inset: auto; width: auto; margin: -56px calc(var(--pad) + 6px) 0 var(--pad); }
 }
+/* (Dec 15) Esteban: phones: the hero animation fades in once it is fully loaded (outbound.js adds .is-in), never mid-load */
+@media (max-width: 767px) {
+  .ob-film-anim { opacity: 0; translate: 0 10px; transition: opacity .6s cubic-bezier(.2, .7, .2, 1), translate .6s cubic-bezier(.2, .7, .2, 1); }
+  .ob-film-anim.is-in { opacity: 1; translate: none; }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) { .ob-film-anim { translate: none; transition: opacity .2s linear; } }
+/* (Dec 15) phones: each hero animation's frame is its known phone height from the first paint (outbound.js ANIM_H; the animation's
+   posted height fine-tunes it), so the page below never jumps when the animation loads */
+@media (max-width: 767px) {
+  .ob-film-frame:has(> .ob-film-anim[data-src*="/analytics/hero/"]) { aspect-ratio: auto; height: 399px; }
+  .ob-film-frame:has(> .ob-film-anim[data-src*="/coach/hero/"]) { aspect-ratio: auto; height: 603px; }
+  .ob-film-frame:has(> .ob-film-anim[data-src*="/direct-mail/hero/"]) { aspect-ratio: auto; height: 631px; }
+  .ob-film-frame:has(> .ob-film-anim[data-src*="/google-lsa/hero/"]) { aspect-ratio: auto; height: 694px; }
+  .ob-film-frame:has(> .ob-film-anim[data-src*="/human-in-the-loop/hero/"]) { aspect-ratio: auto; height: 531px; }
+  .ob-film-frame:has(> .ob-film-anim[data-src*="/inbound/hero/"]) { aspect-ratio: auto; height: 761px; }
+  .ob-film-frame:has(> .ob-film-anim[data-src*="/outbound/hero/"]) { aspect-ratio: auto; height: 511px; }
+  .ob-film-frame:has(> .ob-film-anim[data-src*="/simple-scheduler/hero/"]) { aspect-ratio: auto; height: 516px; }
+  .ob-film-frame:has(> .ob-film-anim[data-src*="/speed-to-lead/hero/"]) { aspect-ratio: auto; height: 673px; }
+  .ob-film-frame:has(> .ob-film-anim[data-src*="/web-chat/hero/"]) { aspect-ratio: auto; height: 513px; }
+}

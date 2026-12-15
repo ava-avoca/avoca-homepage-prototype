@@ -239,6 +239,7 @@ body { font-weight:500; }
 .m .b { font-size:15px; line-height:21px; } .m .bkt { font-size:16.5px; }
 .m .rtitle { font-size:16.5px; } .m .tv { font-size:28px; }
 .m.n #stiles { gap:10px; } .m.n #stiles .st { padding:0 14px; gap:10px; } .m.n #stiles .st i { font-size:24px; }
+.m #L0 .lt2 { font-size:15px !important; line-height:20px !important; gap:6px; } .m #L0 .lt2 i { font-size:16px; } .m #L0 #lrow { padding:0 10px !important; }
 </style></head>
 <body>
 <div id="stage">
@@ -413,9 +414,9 @@ if (M) bb.forEach((d, i) => { const u = document.createElement('u'); u.textConte
 const E = { click0: 1.75, focus: 3.65, ty1: [3.85, 5.45], send1: 5.8, ty2: [9.0, 10.45], send2: 10.6, pick: 12.72, ty3: [13.85, 14.95], send3: 15.0 };
 
 // ---------- container size keys ----------
-const CH_TOP = M ? 68 : 84, CH_BOT = 90, AMAX = 330, PW = 238, PH = 84;   // launcher: a small pill, bottom-middle of the site
+const CH_TOP = M ? 68 : 84, CH_BOT = 90, AMAX = 330, PW = M ? 168 : 238, PH = M ? 58 : 84; // phones: a smaller launcher (Esteban, Dec 15)   // launcher: a small pill, bottom-middle of the site
 let SZ = [];
-const LS = { L0: [158, 50], L1: [CW - 22, null], L3: [DW - 22, 538] };
+const LS = { L0: M ? [PW - 22, PH - 22] : [158, 50], L1: [CW - 22, null], L3: [DW - 22, 538] };
 function buildSZ() {
   const L1 = $('L1'); L1.style.display = 'block'; L1.style.width = (CW - 22) + 'px'; L1.style.height = '700px'; L1.style.opacity = 0;
   const bot = el => el.offsetTop + el.offsetHeight;

@@ -106,6 +106,9 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
   const f = document.querySelector(".ob-film-anim");
   if (!f) return;
   const box = f.parentElement;
+  // (Dec 15) phone heights of each hero animation (m=1, measured at 390 wide); see the reserve in set()
+  const ANIM_H = { "analytics": 399, "coach": 603, "direct-mail": 631, "google-lsa": 694, "human-in-the-loop": 531, "inbound": 761,
+    "outbound": 511, "simple-scheduler": 516, "speed-to-lead": 673, "web-chat": 513 };
   let last = "";
   const set = () => {
     const w = Math.round(box.clientWidth), h = Math.round(box.clientHeight);
@@ -120,8 +123,13 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
     let q = `${f.dataset.src}?bg=0&w=${w}&h=${hh}&s=${s}&vh=${h}`; // vh: the visible frame height (h runs taller by data-ext) // source card widths (the ?cw= full-width option was too wide)
     // (Dec 15) phones: the animation's own phone layout (m=1): a narrower card it scales to the screen width itself, so the type
     // is legible; it reads its height live and posts the height it needs ({animH}), which sizes the frame (no reload on height)
-    if (PHONE.matches) { f.style.height = "100%"; q = `${f.dataset.src}?bg=0&m=1&w=${w}`; }
-    if (q !== last) { last = q; f.src = q; }
+    if (PHONE.matches) { f.style.height = "100%"; q = `${f.dataset.src}?bg=0&m=1&w=${w}`;
+      // reserve the height up front: last measured on this device, else the animation's known phone height (the card tracks the
+      // screen width, so it barely changes between phones); the posted {animH} corrects it if needed
+      let c = 0; try { c = +localStorage.getItem(hkey()); } catch (_) {}
+      if (!(c > 100)) { const m = (f.dataset.src || "").match(/assets\/([^/]+)\/hero\//); c = m ? ANIM_H[m[1]] || 0 : 0; }
+      if (c > 100) { box.style.aspectRatio = "auto"; box.style.height = c + "px"; } }
+    if (q !== last) { last = q; f.classList.remove("is-in"); f.src = q; }
   };
   // phones: the dashboards and site scenes run wider than the 840-px card (up to 1,200). The frame is same-origin, so
   // wrap its render(t) and scale the stage down just enough to keep the card (#glass) inside the screen, with 12 px a side
@@ -142,8 +150,20 @@ document.querySelectorAll("[data-yt-play]").forEach((b) => b.addEventListener("c
     cw.render.__fit = true;
   };
   f.addEventListener("load", fitPhone);
+  // (Dec 15) phones: the frame stays hidden until the animation is ready (fonts in, sizes measured, first frame drawn), then
+  // fades in; the height it asks for is remembered per animation + width, so a return visit reserves the space up front
+  const hkey = () => `animH:${f.dataset.src}:${Math.round(box.clientWidth)}`;
+  f.addEventListener("load", () => {
+    if (!PHONE.matches) return;
+    const t0 = performance.now();
+    const wait = () => { const cw = f.contentWindow;
+      if ((cw && cw.__ready) || performance.now() - t0 > 4000) requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add("is-in")));
+      else requestAnimationFrame(wait); };
+    wait();
+  });
   addEventListener("message", (e) => { const d = e.data || {};
-    if (e.source === f.contentWindow && d.animH && PHONE.matches) { box.style.aspectRatio = "auto"; box.style.height = Math.round(d.animH) + "px"; } });
+    if (e.source === f.contentWindow && d.animH && PHONE.matches) { const hh = Math.round(d.animH); box.style.aspectRatio = "auto"; box.style.height = hh + "px";
+      try { localStorage.setItem(hkey(), hh); } catch (_) {} } });
   // (Dec 15) phones: the film sits below the hero, so its 24 s loop starts only once the frame is 35% on screen
   let seen = !PHONE.matches || !("IntersectionObserver" in window);
   if (!seen) { const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); seen = true; set(); } }, { threshold: .35 }); io.observe(box); }
