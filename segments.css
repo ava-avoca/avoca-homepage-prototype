@@ -1653,7 +1653,7 @@ dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 40px 36px; }
    (bottom) instead of three; the FAQ's last rule already closes the section above */
 @media (max-width: 760px) {
   .sg-trust { padding-top: 8px; }
-  .sg-trust-in { display: flex; flex-direction: column; border-top: 0; }
-  .sg-trust-stat { order: -1; border-top: 0 !important; padding: 40px 0 24px; }
+  .sg-trust-in { display: flex; flex-direction: column; border-top: 0; border-bottom: 0; }
+  .sg-trust-stat { order: -1; border-top: 0 !important; padding: 40px 0 40px; }
   .sg-trust-badges { padding: 0 0 40px; }
 }
