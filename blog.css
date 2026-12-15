@@ -409,3 +409,6 @@ html .blog-post .bp-authors-top .bp-author .btn { margin-left: 0; color: var(--n
 /* (Dec 15) post header authors: a divider above with "Written by" centred on it */
 .bp-authors-top::before { content: "Written by"; grid-column: 1 / -1; display: block; margin: 8px 0 20px; text-align: center; font: 500 12px/1 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: color-mix(in srgb, var(--navy) 55%, transparent);
   background: linear-gradient(var(--rule), var(--rule)) left center / calc(50% - 56px) 1px no-repeat, linear-gradient(var(--rule), var(--rule)) right center / calc(50% - 56px) 1px no-repeat; }
+/* (Dec 15) authors block: same, tighter space under the Written by divider and above the bottom rule (20px each) */
+html .blog-post .bp-authors.bp-authors-top { padding-top: 0; padding-bottom: 20px; }
+html .blog-post .bp-authors-top::before { margin: 0 0 -9px; }
