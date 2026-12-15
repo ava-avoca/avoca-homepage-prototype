@@ -1170,3 +1170,12 @@ html .cms-story .cs-band > i { align-self: stretch; height: auto; margin: -56px 
   .cms-story .cs-stats:not(.cs-stack) .cs-stat, .cms-story .cs-stats:not(.cs-stack) .cs-stat:first-child { padding: 40px 12px; align-items: center; text-align: center; }
   .cms-story .cs-stats:not(.cs-stack) .cs-sv { display: flex; justify-content: center; }
 }
+/* (Dec 15) phones: story stats are grey bento boxes, text left-aligned (replaces the centred/divider layout) */
+@media (max-width: 900px) {
+  .cms-story .cs-stats { gap: 8px; margin-bottom: 16px; }
+  .cms-story .cs-stats .cs-stat, .cms-story .cs-stats .cs-stat:first-child,
+  .cms-story .cs-stats:not(.cs-stack) .cs-stat, .cms-story .cs-stats:not(.cs-stack) .cs-stat:first-child,
+  .cms-story .cs-stats.cs-stack .cs-stat, .cms-story .cs-stats.cs-stack .cs-stat:first-child, .cms-story .cs-stats.cs-stack .cs-stat:last-child {
+    padding: 24px 20px; border: 0; background: color-mix(in srgb, var(--navy) 5%, transparent); align-items: flex-start; text-align: left; }
+  .cms-story .cs-stats:not(.cs-stack) .cs-sv { justify-content: flex-start; }
+}
