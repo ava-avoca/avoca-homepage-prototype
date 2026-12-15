@@ -1674,3 +1674,12 @@ dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 40px 36px; }
 @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
   .sg-pj.pj-flat .sg-pb :is(.pa-draw, .pa-xg, .pa-ring, .pa-dim, .pa-node, .pa-sq, .pa-wf, .pa-mark, .pa-copy, .pa-adopt, .pa-bar, .pa-stage) { animation-delay: calc(var(--d, 0s) - 1.8s); animation-play-state: paused; }
 }
+/* (Dec 15) Esteban: phones: "Backed by" becomes a tag above the investor logos (same look as the product tags), with more room */
+@media (max-width: 760px) {
+  .sg-backed { padding-top: 40px; padding-bottom: 40px; row-gap: 24px; }
+  .sg-backed-label { display: inline-flex; align-items: center; padding: 7px 10px; background: color-mix(in srgb, var(--ombre-1) 26%, #fff); color: var(--blue-ink, #005fae); font: 500 14px/1.1 var(--sans); }
+}
+/* (Dec 15) Esteban: phones: PE FAQ heading "Ways we partner with PE firms" on one line (scales with the screen) */
+@media (max-width: 760px) {
+  body[data-seg="private-equity"] .sg-faq-head h2 { max-width: none; white-space: nowrap; font-size: min(30px, 6.6vw); }
+}
