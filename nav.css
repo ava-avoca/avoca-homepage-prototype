@@ -654,3 +654,8 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
 /* Who We Serve icons: Lordicon, coloured by currentColor instead of the img filters */
 .np-ibox .np-ico.lt-ico { filter: none !important; color: var(--navy); transition: color .2s ease; }
 .np-link.has-ico:hover .np-ibox .np-ico.lt-ico, .np-link.has-ico:focus-visible .np-ibox .np-ico.lt-ico { color: #fff; }
+/* (Dec 15) Esteban: mobile menu lists Private Equity, Enterprise, SMB (desktop keeps SMB first) */
+@media (max-width: 1180px) {
+  .np-list > a[href="/private-equity"] { order: -2; }
+  .np-list > a[href="/enterprise"] { order: -1; }
+}
