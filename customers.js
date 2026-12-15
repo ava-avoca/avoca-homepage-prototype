@@ -18,14 +18,14 @@
   const I_PIN = PH("M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z");
   const I_PROD = PH("M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,160H40V56H216V200ZM176,88a48,48,0,0,1-96,0,8,8,0,0,1,16,0,32,32,0,0,0,64,0,8,8,0,0,1,16,0Z");
   const COMPANY = {
-    "Brody Pennell": ["200+ employees", "HVAC", "Los Angeles, CA"],
+    "Brody Pennell": ["Multi-brand", "HVAC", "Los Angeles, CA"],
     "Sila Services": ["40+ brands", "HVAC, Plumbing & Electrical", "Northeast, Mid-Atlantic & Midwest"],
-    "GBI Pools": ["15 trucks", "Pools", "Ottawa, ON"],
-    "Genz-Ryan": ["Single location", "HVAC, Plumbing & Electrical", "Burnsville, MN"],
+    "GBI Pools": ["", "Pools", "Ottawa, ON"],
+    "Genz-Ryan": ["", "HVAC, Plumbing & Electrical", "Burnsville, MN"],
     "Shipley Energy": ["Multi-division", "Energy & Fuel", "York, PA"],
-    "Lodi Garage Door": ["3 markets", "Garage Door", "Phoenix, AZ"],
+    "Lodi Garage Door": ["Multi-market", "Garage Door", "Phoenix, AZ"],
     "Viking Pest Control": ["Multi-state", "Pest Control", "NJ, PA, DE & MD"],
-    "Milestone": ["Founded 2004", "HVAC, Plumbing & Electrical", "Dallas–Fort Worth, TX"],
+    "Milestone": ["Multi-brand", "HVAC, Plumbing & Electrical", "Dallas–Fort Worth, TX"],
     "HL Bowman": ["Full-service", "HVAC & Plumbing", "Pennsylvania"],
     "Granite Comfort": ["9 brands", "HVAC & Plumbing", "TX, PA, IL, GA, NC & NY"],
   };
@@ -58,7 +58,7 @@
   const card = (c) => `<a class="ch-card" href="${url(c)}">
       <span class="ch-card-img"><img loading="lazy" src="${img(c.thumb, 720)}" alt=""></span>
       <span class="ch-card-tags">${c.products.slice(0, 3).map((p) => `<i>${esc(pname(p))}</i>`).join("")}${c.industry ? `<i>${esc(c.industry)}</i>` : ""}</span>
-      <span class="ch-card-meta">${(() => { const f = COMPANY[c.name]; return f ? [[I_TRADE, f[1]], [I_BLD, f[0]], [I_PIN, f[2]]].map(([i, t]) => `<i>${i}${esc(t)}</i>`).join("") : c.industry ? `<i>${I_TRADE}${esc(c.industry)}</i>` : ""; })()}</span>
+      <span class="ch-card-meta">${(() => { const f = COMPANY[c.name]; return f ? [[I_TRADE, f[1]], [I_BLD, f[0]], [I_PIN, f[2]]].filter(([, t]) => t).map(([i, t]) => `<i>${i}${esc(t)}</i>`).join("") : c.industry ? `<i>${I_TRADE}${esc(c.industry)}</i>` : ""; })()}</span>
       <b class="ch-card-name">${cardName(c)}</b>
       <span class="ch-card-sum">${esc(preview(c.roiSummary || c.excerpt || ""))}</span>
     </a>`;
@@ -88,7 +88,7 @@
   const blCard = (c) => { const ind = industriesOf(c)[0], co = COMPANY[c.name];
     const logo = CARD_LOGO[c.name] || (c.logo ? img(c.logo, 400) : "");
     return `<a class="bl-card ch-card2" href="${url(c)}"><span class="bl-card-img${c.thumb ? "" : " cr-skel"}">${c.thumb ? `<img loading="lazy" src="${img(c.thumb, 720)}" alt="">` : ""}${logo ? `<span class="ch-card2-lg"><img loading="lazy" src="${logo}" alt=""></span>` : ""}<span class="ch-card2-go" aria-hidden="true">Read more<span class="ch-card2-go-b"><svg data-lt="arrow-right" data-lt-rot="-45" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></span></span>
-    <span class="bl-card-txt"><b title="${esc(c.title || c.name)}">${esc(cardHead(c).filter(Boolean).join(": "))}</b><span class="bl-meta ch-card2-tags"><span class="ch-card2-tag">${ind ? indIco(ind) : ""}<span>${esc(ind || "Home services")}</span></span>${co ? `<span class="ch-card2-tag">${I_BLD}<span>${esc(co[0])}</span></span><span class="ch-card2-tag">${I_PIN}<span>${esc(co[2])}</span></span>` : ""}</span></span></a>`; };
+    <span class="bl-card-txt"><b title="${esc(c.title || c.name)}">${esc(cardHead(c).filter(Boolean).join(": "))}</b><span class="bl-meta ch-card2-tags"><span class="ch-card2-tag">${ind ? indIco(ind) : ""}<span>${esc(ind || "Home services")}</span></span>${co ? `${co[0] ? `<span class="ch-card2-tag">${I_BLD}<span>${esc(co[0])}</span></span>` : ""}<span class="ch-card2-tag">${I_PIN}<span>${esc(co[2])}</span></span>` : ""}</span></span></a>`; };
   // Early adopters film: the PE story card, swiping through customer quotes (Dec 11); wherever #chQuotes is (customers + demo pages)
     {
       const qBox = document.getElementById("chQuotes");
@@ -452,11 +452,12 @@
       show(0);
     }
 
+    const SIDE_LOGO = { "Genz-Ryan": "assets/customers/genzryan-lg.png" }; // Sanity's Genz-Ryan logo is white, invisible on the cream tile
     const co = COMPANY[c.name] || [null, c.industry, null];
     const row = (ic, t) => (t ? `<li><span class="ic">${ic}</span>${esc(t)}</li>` : "");
     document.getElementById("csSide").innerHTML = `
       <a class="cs-back" href="customers.html"><svg data-lt="arrow-right" data-lt-rot="-135" viewBox="0 0 12 12" aria-hidden="true"><path d="M9 9L3 3M8 3H3v5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>All Customers</a>
-      <div class="cs-brand" itemscope itemtype="https://schema.org/Organization">${c.logo ? `<img src="${img(c.logo, 400)}" alt="${esc(c.name)} logo" itemprop="logo">` : ""}<span class="cs-brand-txt"><span class="cs-brand-name" itemprop="name">${esc(c.name)}</span><span class="cs-brand-sub">Case study</span></span></div>
+      <div class="cs-brand" itemscope itemtype="https://schema.org/Organization">${c.logo ? `<img src="${SIDE_LOGO[c.name] || img(c.logo, 400)}" alt="${esc(c.name)} logo" itemprop="logo">` : ""}<span class="cs-brand-txt"><span class="cs-brand-name" itemprop="name">${esc(c.name)}</span><span class="cs-brand-sub">Case study</span></span></div>
       <div class="cs-group"><p class="cs-eb">Company</p><ul>${row(I_BLD, co[0])}${row(I_TRADE, co[1] || c.industry)}${row(I_PIN, co[2])}</ul></div>
       ${productsOf(c).length ? `<div class="cs-group"><p class="cs-eb">Avoca products</p><ul>${productsOf(c).map((p) => row(P_ICONS[p] || I_PROD, p)).join("")}</ul></div>` : ""}
       <div class="cs-stick">
