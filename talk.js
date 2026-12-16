@@ -310,7 +310,9 @@
   let sending = false;
   async function placeCall(fm, err) {
     if (sending) return; sending = true;
-    const btn = fm.querySelector('button[type="submit"]'); if (btn) btn.setAttribute("aria-busy", "true");
+    // (Dec 15) Esteban: while avoca.ai places the call the button reads "Placing call" with a loading shimmer, so it never looks stuck
+    const btn = fm.querySelector('button[type="submit"]'), lab = btn && (btn.querySelector(".btn-label") || btn), was = lab ? lab.textContent : "";
+    if (btn) { btn.setAttribute("aria-busy", "true"); btn.disabled = true; btn.classList.add("is-placing"); lab.textContent = "Placing call"; }
     const I = S.info, v = voices[S.idx] || {}, C = D.config || {};
     const leadSource = v.leadSource || C.leadSource || "hvac erin lead source";
     const post = (route, body) => fetch("/api/" + route, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -330,8 +332,10 @@
     let msg = "";
     try { const r = await post("demo-call", call); const j = await r.json().catch(() => ({})); console.info("[talk] demo-call", r.status, { sent: call, got: j }); if (!r.ok) msg = j.error || "We couldn't place the call. Try again."; }
     catch (e) { console.error("[talk] demo-call failed", e); msg = "We couldn't place the call. Try again."; }
-    sending = false; if (btn) btn.removeAttribute("aria-busy");
-    if (msg) { err.textContent = msg; err.hidden = false; return; }
+    sending = false;
+    const reset = () => { if (!btn) return; btn.removeAttribute("aria-busy"); btn.disabled = false; btn.classList.remove("is-placing"); lab.textContent = was; };
+    if (msg) { reset(); err.textContent = msg; err.hidden = false; return; }
+    setTimeout(reset, 900); // reset once step 3 has slid in, so "Call me" is back if they start over
     toStep(3);
   }
   function buildForm() {

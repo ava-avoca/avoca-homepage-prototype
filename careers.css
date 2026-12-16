@@ -359,7 +359,8 @@ html.cr-intro .cr-title { visibility: hidden; }
     background: var(--cream); border-bottom: 1px solid var(--rule); }
 }
 @media (max-width: 760px) {
-  .cr-ms { gap: 8px; padding: 16px var(--pad); transition: top .3s ease; }
+  /* (Dec 15) Esteban: pinned list jittered (top was re-set every scroll frame and eased). The phone nav never hides, so it sits at a fixed offset under it */
+  .cr-ms { gap: 8px; padding: 16px var(--pad); top: calc(64px + env(safe-area-inset-top, 0px)) !important; }
   .cr-ms li, .cr-ms-a { font-size: .9375rem; gap: 10px; }
   .cr-ms li::before { width: 9px; height: 9px; }
   .cr-ms .cr-ms-go { display: none; } /* the list is a pinned legend here; the links stay tappable on the label */

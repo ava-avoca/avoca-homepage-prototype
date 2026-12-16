@@ -245,14 +245,17 @@
   // phase for this step: dots → open → hand (step 0); hug → leads (step 1); → call (step 2+).
   // Any step can be reached from any other: the five dots always morph directly from wherever they are; leaving the live
   // sites (hand) first snaps placeholders onto the hugged frames (hug) so the morph starts from what's on screen.
+  // (Dec 15) Esteban: the timed homepage list (desktop) skips the dots intro: it opens with the box already built ("open"),
+  // and plays once the panel is on screen instead of following the scroll
+  const BOXED = () => !!document.querySelector("#features.ft-timed") && !matchMedia("(max-width: 760px)").matches;
   const PH_OF = (step) => step === 0 ? "open" : step === 1 ? "leads" : step === 2 ? "call" : step === 3 ? "ob" : step === 6 ? "job" : step === 4 ? "soon" : "os";
   function usePhase(live, step, direct) {
     // (Dec 14) direct (phones, one stage per step): start already in this step's layout, so nothing morphs in from the dots
-    const [ph, setPh] = useState(direct ? (step === 0 ? "hand" : PH_OF(step)) : "dots"); // (Dec 15) phones: step 0 opens on its filled pages, never the wireframe panes
+    const [ph, setPh] = useState(direct ? (step === 0 ? "hand" : PH_OF(step)) : BOXED() ? "open" : "dots"); // (Dec 15) phones: step 0 opens on its filled pages, never the wireframe panes
     useEffect(() => {
       const ts = [], at = (ms, p) => ts.push(setTimeout(() => setPh(p), ms));
       if (direct) return () => ts.forEach(clearTimeout); // step 0 hands off once its sites frame has loaded (VSites)
-      if (!live) setPh("dots");
+      if (!live) setPh(BOXED() ? "open" : "dots");
       else if (step === 0) { setPh("open"); at(HANDOFF, "hand"); }
       else if (step === 1) { setPh((cur) => (cur === "leads" || cur === "call" ? cur : "hug")); at(60, "leads"); } // sites (or the call) morph straight into the lead bubbles
       else { const to = step === 2 ? "call" : step === 3 ? "ob" : step === 6 ? "job" : step === 4 ? "soon" : "os"; /* Coach + AI OS parked for now ("co" / "os" kept below) */ setPh((cur) => (cur === "hand" || cur === "open" ? "hug" : cur)); at(60, to); } // straight from whatever is on screen
@@ -393,20 +396,21 @@
   const scroller = document.querySelector("#features .ft-scroll"), panel = document.querySelector("#features .ft-panel");
   const phone = matchMedia("(max-width: 760px)");
   let panelSeen = false;
-  new IntersectionObserver(([e]) => { panelSeen = e.intersectionRatio > .6; tick(); }, { threshold: [0, .6, 1] }).observe(panel);
+  let panelIn = false; // (Dec 15) timed desktop list: starts once a third of the panel is on screen, and stays started
+  new IntersectionObserver(([e]) => { panelSeen = e.intersectionRatio > .6; if (e.intersectionRatio > .3) panelIn = true; tick(); }, { threshold: [0, .3, .6, 1] }).observe(panel);
   let raf = 0;
   function tick() {
     raf = 0;
     if (variant !== "a") return;
     const r = scroller.getBoundingClientRect();
     const byView = phone.matches || !!scroller.closest(".ft-timed");  // (Dec 11) timed homepage list: no pin, so start when the panel is on screen
-    const p = byView ? (panelSeen ? 1 : Math.min(1, Math.max(0, (innerHeight - panel.getBoundingClientRect().top) / (innerHeight * .8))))
+    const p = BOXED() ? 1 : byView ? (panelSeen ? 1 : Math.min(1, Math.max(0, (innerHeight - panel.getBoundingClientRect().top) / (innerHeight * .8))))
       : Math.min(1, Math.max(0, 1 - r.top / innerHeight));
     mount.querySelectorAll(".dw").forEach((el) => {
       const i = +el.dataset.i, q = Math.max(0, (p - .12) / .88), e = 1 - Math.pow(1 - q, 1.8 * DOT_POW[i]);
       el.style.transform = `translateY(${((1 - e) * DOT_FROM[i]).toFixed(1)}px)`;
     });
-    const now = byView ? (panelSeen || step > 0) : (r.top <= 1 || step > 0);
+    const now = BOXED() ? (panelIn || step > 0) : byView ? (panelSeen || step > 0) : (r.top <= 1 || step > 0);
     if (now !== live) { live = now; render(); }
   }
   // (Dec 14) phones: no sticky panel. Each visible step gets its own stage, fixed to that step's moment, and plays while it's on screen

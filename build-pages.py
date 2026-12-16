@@ -97,7 +97,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "479"  # bumped Dec 15 (merge v3 V 473 into carey-edits; Carey: enterprise Brody photo without the logo overlay)
+V = "480"  # bumped Dec 15 (merge v3 V 475 into carey-edits)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -1431,7 +1431,7 @@ _SG_FLOW_AMBZ = [-.9, .8, -.6, 1, -1, .7, -.5, .9, -.8, .6, -.7, 1, .8, -.9]
 # the homepage product accordion (Drive More Traffic ... Take the Wheel), shown under the flow section's heading.
 # Same markup as index.html minus its own "Win The Customer" header; styled by feat-sg.css, driven by features.js + stack.js.
 _SG_FEAT = re.sub(r'\s*<header class="ft-intro ft-top">.*?</header>', "", block(r'<section class="feat bp"', r'^  </section>'), flags=re.S)
-_SG_FEAT_JS = src[src.index('  <script>\n    // product stack (React'):src.index('</script>', src.index('// product stack (React')) + 9]
+_SG_FEAT_JS = src[src.index('  <!-- (Dec 15) product stack as plain tags'):src.index('</script>', src.index('product/product.js?v=')) + 9]  # static tags (Osano blocks injected scripts in Safari)
 # ---------------- Demo page, below the fold: the live /demo page's content in the segment pages' system (careers.css + segments.css) ----------------
 # copy: data/demo.json. Call recordings aren't in the repo yet: each player is a skeleton until "src" is filled in.
 _DM = _j.load(open("data/demo.json"))

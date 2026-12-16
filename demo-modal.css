@@ -163,3 +163,6 @@ dialog.dm .cta-step1 > .dm-terms { display: none !important; }
 /* (Dec 15) a closed demo modal never takes space or clicks: demo.html's own layout class .dm { display: grid } was
    keeping it laid out (invisible) over the /demo form, so the email field could not be clicked */
 dialog.dm:not([open]) { display: none; }
+
+/* (Dec 15) Esteban: industry popup on phones: the email field sits the same 8px from the next field as the fields do from each other */
+@media (max-width: 760px) { dialog.dm .cta-steps[data-one] .cta-email + .cta-fields { margin-top: -8px; } }

@@ -51,7 +51,7 @@
     const heroSet = new Set([feat, ...side]);
     document.getElementById("blFeature").innerHTML = `<div class="bl-hero-grid">
         <a class="bl-lead" href="${url(feat)}">
-          <span class="bl-lead-img"><img src="${img(feat.thumb, 1600)}" alt="">${LEAD_VIDEO[feat.slug] ? `<video muted loop playsinline autoplay preload="auto" poster="https://image.mux.com/${LEAD_VIDEO[feat.slug]}/thumbnail.webp?width=1600&time=1" aria-hidden="true"></video>` : ""}</span>
+          <span class="bl-lead-img">${LEAD_VIDEO[feat.slug] ? `<video class="on" muted loop playsinline autoplay preload="auto" poster="https://image.mux.com/${LEAD_VIDEO[feat.slug]}/thumbnail.webp?width=1600&time=0" aria-hidden="true"></video>` : `<img src="${img(feat.thumb, 1600)}" alt="">`}</span>
           <span class="bl-lead-txt">
             <span class="bl-chips"><i>${topicIco(feat.topic)}${esc(feat.category)}</i><i>${date(feat.date)}</i></span>
             <b>${esc(feat.title)}</b>
@@ -70,6 +70,7 @@
     const navEl = document.querySelector(".nav, header nav, header");
     const stickTop = () => document.documentElement.style.setProperty("--bl-stick", Math.max(0, Math.round(navEl?.getBoundingClientRect().bottom || 0)) + 24 + "px");
     stickTop(); addEventListener("scroll", stickTop, { passive: true }); addEventListener("resize", stickTop);
+    // (Dec 15) Esteban: the lead is only the video (no photo under it, poster = its first frame), so nothing swaps when it starts
     // lead story video (Mux HLS): plays muted on load, starts on the 1080p rendition; reduced motion waits for the button
     const lv = document.querySelector(".bl-lead-img video");
     if (lv) {
