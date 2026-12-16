@@ -39,7 +39,17 @@
     const place = () => {  // just right of the player's play/pause slab, same size
       const k = stage.querySelector('button[aria-label="Pause"], button[aria-label="Play"]');
       if (!k) return requestAnimationFrame(place);
-      const s = stage.getBoundingClientRect(), r = k.getBoundingClientRect();
+      const s = stage.getBoundingClientRect();
+      // (Dec 16) Esteban: phones: only pause + sound, pushed to either side of the card (the player's side margin is 52 of its 1080 canvas)
+      if (matchMedia("(max-width: 760px)").matches && k.closest("div") !== stage) {
+        const row = k.parentElement; // inside the player's 1080px canvas (scaled), so the margin is in canvas px
+        Object.assign(row.style, { justifyContent: "space-between", padding: "0 52px", boxSizing: "border-box" });
+        [...row.children].forEach((c) => { if (c !== k) c.style.display = "none"; });
+        const r = k.getBoundingClientRect(), inset = r.left - s.left; // the sound button mirrors pause on the right
+        Object.assign(b.style, { left: s.width - inset - r.width + "px", top: r.top - s.top + "px", width: r.width + "px", height: r.height + "px" });
+        return;
+      }
+      const r = k.getBoundingClientRect();
       Object.assign(b.style, { left: r.right - s.left + r.width * .3 + "px", top: r.top - s.top + "px", width: r.width + "px", height: r.height + "px" });
     };
     stage.parentElement.appendChild(b);  // beside the stage (React owns the stage's children)

@@ -308,7 +308,7 @@
           "a": "Yes. It offers real openings from your CRM and books the job while the visitor is still in the chat."
         }
       ],
-      "close": "Book jobs from every chat",
+      "close": "Book jobs\nfrom every chat",
       "anim": {
         "comfortairaustin.com": "northgatedoors.com",
         "Comfort Air": "Northgate",

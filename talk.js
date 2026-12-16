@@ -35,7 +35,7 @@
   // ---------- state ----------
   const S = { step: 1, idx: start, at: start, pos: start, vel: 0, info: {}, level: 0, bands: new Float32Array(64), playing: -1, ring: 0 };
   const wrap = (k) => ((k % N) + N) % N; // the carousel loops: positions run on forever, voices repeat every N
-  const lay = { x: .5, y: .47, s: 1, solo: 0 }; // eased toward the step's layout each frame
+  const lay = { x: .5, y: .47, s: 1, solo: 0, p: 1 }; // eased toward the step's layout each frame
 
   // ---------- colour ----------
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -132,7 +132,7 @@
       const w = Math.sin(y0 * 7 + t * 2.5) * Math.sin(x0 * 5 - t * 1.9 + z0 * 4);
       const r = R * (1 + .015 * Math.sin(t * 1.4) + L * .4 * w); // breathes evenly, so the orb never drifts off centre
       let x = x0 * cy + z0 * sy, z = -x0 * sy + z0 * cy, y = y0 * cx - z * sx; z = y0 * sx + z * cx;
-      const front = z >= 0, s = front ? 2 + z * 3.6 * (1 + L * .4) : 1.4 + (z + 1) * 1.4;
+      const front = z >= 0, s = (front ? 2 + z * 3.6 * (1 + L * .4) : 1.4 + (z + 1) * 1.4) * lay.p; // lay.p: particle scale (finer on the phone form step)
       groups[h < mixT ? 1 : 0][front ? 1 : 0].push(x * r, y * r, s);
     }
     for (const side of [0, 1]) for (const k of [0, 1]) {
@@ -147,9 +147,10 @@
   // ---------- layout per step ----------
   const mobile = () => W < 900;
   function target() {
-    if (S.step === 1) return mobile() ? { x: .5, y: .26, s: .85, solo: 0 } : { x: .5, y: .48, s: 1, solo: 0 };
-    if (S.step === 2) return mobile() ? { x: .5, y: .142, s: .3, solo: 1 } /* (Dec 15) phones: a much smaller orb above the form */ : { x: .3, y: .5, s: .95, solo: 1 };
-    return mobile() ? { x: .5, y: .3, s: 1.2, solo: 1 } : { x: .62, y: .44, s: 1.05, solo: 1 };
+    if (S.step === 1) return mobile() ? { x: .5, y: .26, s: .85, solo: 0, p: 1 } : { x: .5, y: .48, s: 1, solo: 0, p: 1 };
+    // (Dec 16) Esteban: phones: a little bigger orb with finer particles (more texture), its bottom tucked just under the form card
+    if (S.step === 2) return mobile() ? { x: .5, y: .16, s: .42, solo: 1, p: .55 } : { x: .3, y: .5, s: .95, solo: 1, p: 1 };
+    return mobile() ? { x: .5, y: .3, s: 1.2, solo: 1, p: 1 } : { x: .62, y: .44, s: 1.05, solo: 1, p: 1 };
   }
 
   // ---------- loop ----------

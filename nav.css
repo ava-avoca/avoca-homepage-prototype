@@ -659,3 +659,5 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
   .np-list > a[href="/private-equity"] { order: -2; }
   .np-list > a[href="/enterprise"] { order: -1; }
 }
+/* (Dec 16) Esteban: under 1400px the spotlight past the divider has no room (213px at 1440, 53px at 1280): drop it and the divider */
+@media (max-width: 1399px) { :is(#np-serve, #np-solutions) .np-spot, #np-explore .np-mission, .nav-vrule { display: none !important; } } /* Explore keeps its spotlight card; its mission line (pinned at 1002px) would run off the edge */

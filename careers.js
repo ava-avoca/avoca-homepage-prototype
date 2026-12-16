@@ -115,12 +115,18 @@
       b.setAttribute("aria-controls", "crVb" + i); const o = li.classList.contains("open"); b.setAttribute("aria-expanded", String(o));
     });
     vrows[0].closest(".cr-vrow").classList.add("open");
+    // phones: the row arrows don't play on tap (data-lt-still on the list); the open row's arrow plays from here
+    let ltT = 0;
+    const ltOf = (li) => { const box = li.querySelector(".lt-ico"); return box && window.lottie?.getRegisteredAnimations?.().find((a) => a.wrapper === box); };
     list.addEventListener("click", (e) => {
       if (!PH.matches) return; const b = e.target.closest(".cr-vrow button"); if (!b) return;
       const li = b.closest(".cr-vrow"), was = li.classList.contains("open");
-      list.querySelectorAll(".cr-vrow.open").forEach((x) => x.classList.remove("open"));
+      list.querySelectorAll(".cr-vrow.open").forEach((x) => { x.classList.remove("open"); ltOf(x)?.goToAndStop(0, true); });
       if (!was) li.classList.add("open");
       acc(true);
+      // (Dec 16) Esteban: the arrow's Lottie plays 0.25 s after the row has finished opening (.4s), not on the tap (that jittered)
+      clearTimeout(ltT);
+      if (!was && !reduce) ltT = setTimeout(() => li.classList.contains("open") && ltOf(li)?.playSegments([0, 30], true), 400 + 250);
     });
     acc(PH.matches); PH.addEventListener("change", (e) => acc(e.matches));
   }
@@ -210,9 +216,24 @@
       msLi.forEach((li) => li.classList.toggle("on", +li.dataset.at <= lit));
       if (!hovering()) tagAt(lit);
     };
-    addEventListener("scroll", () => raf || (raf = requestAnimationFrame(set)), { passive: true });
-    addEventListener("resize", set);
-    set();
+    // (Dec 16) Esteban: phones scrub the fill in CSS (scroll-driven animations in careers.css, .cr-css), with no scroll handler,
+    // because the per-frame class toggles jittered. Here we only name the timelines once: each orange square is its milestone's timeline
+    const scope = g.closest(".cr-join-in");
+    const cssFill = isTeam && scope && !reduce && matchMedia("(max-width: 760px)").matches
+      && CSS.supports("animation-timeline: view()") && CSS.supports("timeline-scope: --a");
+    if (cssFill) {
+      const names = ["--crg"];
+      sq.forEach((el, i) => { if (el.classList.contains("ms")) { el.style.viewTimelineName = `--crm${i + 1}`; names.push(`--crm${i + 1}`); } });
+      msLi.forEach((li) => { li.style.animationTimeline = `--crm${li.dataset.at}`; });
+      scope.style.timelineScope = names.join(", ");
+      document.head.insertAdjacentHTML("beforeend", `<style>@keyframes cr-count { to { --crn: ${n}; } }</style>`);
+      tag.innerHTML = "<b></b>"; tag.hidden = false;
+      scope.classList.add("cr-css");
+    } else {
+      addEventListener("scroll", () => raf || (raf = requestAnimationFrame(set)), { passive: true });
+      addEventListener("resize", set);
+      set();
+    }
 
     // hover: squares bulge around the pointer (lens) and the tag reads the nearest square's headcount
     if (isTeam && fine && !reduce) {

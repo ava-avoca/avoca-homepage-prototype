@@ -480,3 +480,17 @@ dialog.dmv .dmv-x svg { width: 16px; height: 16px; }
 
 /* (Dec 15) terms line: smaller and left-aligned, matching the demo popup */
 .dm-form .dm-terms { font-size: 12px; line-height: 1.5; text-align: left; }
+/* (Dec 16) Esteban: phones: header only (no description); the transcript line, then play + next under it on either side;
+   the details sit side by side and wrap onto the next line when they run out of room; both control icons the same size */
+@media (max-width: 760px) {
+  .dm-acc-stage p { display: none; }
+  .dm-acc-player { grid-template-columns: 40px 1fr 40px; grid-template-areas: "line line line" "play . ff"; row-gap: 16px; padding: 0 20px; }
+  .dm-acc-player .dm-acc-line { grid-area: line; }
+  .dm-acc-player .dm-acc-play { grid-area: play; }
+  .dm-acc-player .dm-acc-ff { grid-area: ff; }
+  .dm-acc-meta { display: flex !important; flex-wrap: wrap; gap: 12px 24px; padding: 16px 20px 18px; }
+  .dm-acc-meta > div { display: block !important; padding: 0 !important; border: 0 !important; min-width: 0; }
+  .dm-acc-meta dd { margin: 2px 0 0 !important; white-space: nowrap; }
+}
+.dm-acc-player button :is(svg, .lt-ico) { width: 20px !important; height: 20px !important; }
+.dm-acc-player .dm-acc-ff svg { scale: 1.1; } /* the double arrow sits smaller in its box than the play glyph */

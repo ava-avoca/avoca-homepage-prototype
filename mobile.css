@@ -1,15 +1,6 @@
 /* ================= Mobile (≤ 760px) — Figma "Mobile Break" (Noodling 27:2337) ================= */
 .nav-burger, .m-menu { display: none; }
-@media (max-width: 760px) {
-  html, body { overflow-x: clip; }
-
-  /* ---------- hero ---------- */
-  .hero { height: auto; padding-bottom: 0; overflow: hidden; }
-  .banner { display: none; }
-  .hero-inner { position: relative; inset: auto; left: auto; transform: none; width: auto; padding: 0 16px; }
-  .sky, .cardboard, .blue-overlay { top: 0; height: 100%; }
-
-  /* nav: logo · burger · Book a Demo, hairline below */
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
   .nav { position: relative; top: 0; height: auto; }
   .nav-bar { height: 76px; display: flex; align-items: center; gap: 0; }
   .nav-bar::after { content: ""; position: absolute; left: -16px; right: -16px; bottom: 0; height: 1px; background: rgba(255,255,255,.25); }
@@ -30,7 +21,15 @@
   .m-actions a { height: 52px; display: grid; place-items: center; font-size: 16px; font-weight: 500; border: 1.5px solid var(--navy); color: var(--navy); }
   .m-actions .m-demo { background: var(--navy); color: var(--cream); }
   body.m-open .nav-bar { position: relative; z-index: 61; }
-
+}
+@media (max-width: 760px) {
+  html, body { overflow-x: clip; }
+  /* ---------- hero ---------- */
+  .hero { height: auto; padding-bottom: 0; overflow: hidden; }
+  .banner { display: none; }
+  .hero-inner { position: relative; inset: auto; left: auto; transform: none; width: auto; padding: 0 16px; }
+  .sky, .cardboard, .blue-overlay { top: 0; height: 100%; }
+  /* nav: logo · burger · Book a Demo, hairline below */
   /* copy: centred, 2-line headline */
   .hero-copy { position: relative; top: auto; width: 100%; margin: 44px 0 0; gap: 0; text-align: center; align-items: center; }
   .hero-copy h1 { font-size: clamp(44px, 13.5vw, 58px); line-height: .95; text-box: none; }
@@ -46,7 +45,6 @@
   .hero.demo-open .hero-copy { top: auto; }
   .hero-step2 .cta-fields { grid-template-columns: 1fr; }
   .hero-step2 .cta-wide { grid-column: auto; }
-
   /* pillars hidden; phone sits under the form, frame width = content width */
   .pillars { display: none; }
   .visual { position: relative; right: auto; left: 0; bottom: auto; margin: 44px 0 0;
@@ -56,14 +54,16 @@
   @supports not (width: calc(1px / 1px)) { .visual { --ms: 1; transform: translateX(-138px); } }
   .hero .stripes { position: relative; }
 }
-@media (max-width: 760px) { .nav-burger { order: -1; } }
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
+  .nav-burger { order: -1; }
+}
+
 
 /* ---------- below the hero ---------- */
 @media (max-width: 760px) {
   .bp-frame { display: none; }
   .cust-wrap, .st-wrap, .ft-wrap, .ft-grid, .ct-wrap, .ft-in { width: calc(100% - 32px) !important; max-width: none; }
   section h2 { letter-spacing: -.01em; }
-
   /* logo grid section */
   .customers { padding: 0 0 64px; }
   .cust-wrap { padding-top: 72px; gap: 36px; }
@@ -71,9 +71,10 @@
   .cust-row { gap: 2px; }
   .feature { height: 380px; }
   .grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 120px; }
-  .cell.stat .stat-txt { left: 18px; bottom: 16px; } .logo-tl { left: 18px; top: 18px; } .cell .arr { top: 18px; right: 18px; }
+  .cell.stat .stat-txt { left: 18px; bottom: 16px; }
+  .logo-tl { left: 18px; top: 18px; }
+  .cell .arr { top: 18px; right: 18px; }
   .big { font-size: 32px; }
-
   /* customer stories */
   .st-ticker { height: 52px; }
   .st-wrap { padding-top: 64px; }
@@ -82,47 +83,58 @@
   .st-all { width: 100%; }
   .st-media { grid-template-columns: 1fr; gap: 2px; }
   .st-player { aspect-ratio: 16 / 9; }
-  .st-tags { left: 10px; bottom: 10px; gap: 6px; } .st-tag { padding: 6px 9px; font-size: 11.5px; }
+  .st-tags { left: 10px; bottom: 10px; gap: 6px; }
+  .st-tag { padding: 6px 9px; font-size: 11.5px; }
   .st-tiles { grid-template-rows: none; grid-template-columns: none; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; height: auto; }
   .st-tiles::-webkit-scrollbar { display: none; }
   .st-tile { flex: 0 0 132px; height: 78px; }
-  .st-lbox { width: 56px; height: 22px; top: 9px; right: 9px; } .st-lbox img { max-width: 56px; max-height: 22px; }
+  .st-lbox { width: 56px; height: 22px; top: 9px; right: 9px; }
+  .st-lbox img { max-width: 56px; max-height: 22px; }
   .st-tile .st-face { width: 62% !important; left: -4% !important; top: 14% !important; }
   .st-info { height: auto; grid-template-columns: 1fr; gap: 36px; margin-top: 40px; }
-  .st-stat { padding: 0; gap: 8px; } .st-num { font-size: 52px; } .st-lbl { font-size: 17px; }
-  .st-quote { margin: 0; padding: 0 0 0 28px; } .st-quote q { font-size: 18px; } .st-who { font-size: 16px; gap: 4px; margin-top: 18px; }
+  .st-stat { padding: 0; gap: 8px; }
+  .st-num { font-size: 52px; }
+  .st-lbl { font-size: 17px; }
+  .st-quote { margin: 0; padding: 0 0 0 28px; }
+  .st-quote q { font-size: 18px; }
+  .st-who { font-size: 16px; gap: 4px; margin-top: 18px; }
   .st-products { padding: 30px 22px 24px; }
-
   /* features: plain stacked accordion, graphic under the list */
   .feat { padding-top: 0; }
   .ft-scroll { height: auto !important; }
   .ft-sticky { position: static; height: auto; padding: 72px 0 64px; display: block; }
   .ft-grid { display: flex; flex-direction: column; gap: 36px; }
-  .ft-intro { padding: 0 0 32px; } .ft-intro h2 { white-space: normal; font-size: 28px; } .ft-intro h2 br { display: none; }
+  .ft-intro { padding: 0 0 32px; }
+  .ft-intro h2 { white-space: normal; font-size: 28px; }
+  .ft-intro h2 br { display: none; }
   .ft-mark { display: none; }
   .ft-item.on::after { left: 0; right: 0; }
   .ft-title { font-size: 20px; }
   .ft-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
   .ft-panel { width: 100%; height: auto !important; max-height: none; aspect-ratio: 731 / 762; }
   .ft-replay { right: 10px; bottom: 10px; }
-
   /* rings */
   .rg-scroll { height: 140vh; }
   .rg-sticky { padding-top: 12vh; }
-  .rg-copy h2 { font-size: 26px; } .rg-copy p { font-size: 15px; padding: 0 8px; }
-  #ringsMount { width: 166vw; justify-self: start; margin-left: calc(50vw - 166vw * .3); } /* rings sit at 30% of the stage (desktop ringX); centre them on phones */
-
+  .rg-copy h2 { font-size: 26px; }
+  .rg-copy p { font-size: 15px; padding: 0 8px; }
+  #ringsMount { width: 166vw; justify-self: start; margin-left: calc(50vw - 166vw * .3); }
+  /* rings sit at 30% of the stage (desktop ringX); centre them on phones */
   /* control & security */
   .ctrl { padding: 80px 0 72px; }
-  .ct-head { margin-bottom: 48px; } .ct-head h2 { font-size: 28px; } .ct-head p br { display: none; }
+  .ct-head { margin-bottom: 48px; }
+  .ct-head h2 { font-size: 28px; }
+  .ct-head p br { display: none; }
   .ct-card { min-height: 0; padding: 24px 20px; }
-  .ct-tools { margin-top: 64px; } .ct-tools-h { margin-bottom: 28px; }
-  .tl-tile { width: 72px; height: 72px; } .tl-tile img { inset: 16px; width: calc(100% - 32px); height: calc(100% - 32px); }
-
+  .ct-tools { margin-top: 64px; }
+  .ct-tools-h { margin-bottom: 28px; }
+  .tl-tile { width: 72px; height: 72px; }
+  .tl-tile img { inset: 16px; width: calc(100% - 32px); height: calc(100% - 32px); }
   /* CTA + footer */
   .cta { height: auto; padding: 96px 0 120px; }
   .cta-in { width: calc(100% - 32px); }
-  .cta-fields { grid-template-columns: 1fr; } .cta-wide { grid-column: auto; }
+  .cta-fields { grid-template-columns: 1fr; }
+  .cta-wide { grid-column: auto; }
   .site-ft { padding: 64px 0 32px; }
   .ft-top { grid-template-columns: 1fr 1fr; gap: 36px 20px; padding-bottom: 48px; }
   .ft-brand { grid-column: 1 / -1; }
@@ -133,9 +145,7 @@
   .customers.bp > .cust-wrap, .cust-wrap { position: relative; left: auto; top: auto; transform: none; margin: 0 auto; }
   .customers { height: auto; }
 }
-@media (max-width: 760px) {
-  .visual { transform: none; margin-bottom: 0; }
-  /* drill-down menu */
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
   .m-stage { position: relative; flex: 1; min-height: 0; }
   .m-links { position: relative; }
   .m-item { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 0; width: 100%;
@@ -157,6 +167,10 @@
   @keyframes mSub { from { opacity: 0; transform: translateY(8px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
   .m-menu:not([hidden]) { overflow: hidden; }
 }
+@media (max-width: 760px) {
+  .visual { transform: none; margin-bottom: 0; }
+  /* drill-down menu */
+}
 /* people pulled in beside the phone so they stay visible on narrow screens (visual canvas units) */
 @media (max-width: 760px) {
   .visual img.photo[data-s="0"] { left: 200px !important; top: 236px !important; width: 420px !important; height: 280px !important; }
@@ -164,37 +178,46 @@
   .visual img.photo.behind[data-s="2"] { left: 300px !important; top: 150px !important; width: 340px !important; height: 425px !important; }
   .visual img.photo[data-s="3"] { left: 191px !important; top: 300px !important; width: 560px !important; height: 281px !important; }
 }
-@media (max-width: 760px) {
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
   .m-sub a { display: flex; align-items: center; gap: 14px; }
   .m-ic { width: 22px; height: 22px; flex: none; display: grid; place-items: center; font-style: normal; color: var(--blue); }
   .m-ic svg, .m-ic img { width: 20px; height: 20px; }
-  /* back: children vanish instantly, parents wait until they're gone */
   .m-menu.leaving .m-sub { opacity: 0; transition: opacity .12s ease; }
   .m-menu.leaving .m-item:not(.pick) { transition-delay: .16s; }
   .m-menu.leaving .m-item { transition-delay: .1s; }
 }
-@media (max-width: 760px) { .m-ic img { filter: invert(27%) sepia(96%) saturate(2000%) hue-rotate(196deg) brightness(.92); } }
-@media (max-width: 760px) { .email-cta, #heroEmailForm { width: min(320px, 84%) !important; align-self: center; margin-left: auto; margin-right: auto; } }
+
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
+  .m-ic img { filter: invert(27%) sepia(96%) saturate(2000%) hue-rotate(196deg) brightness(.92); }
+}
+
 @media (max-width: 760px) {
-  /* one colour for every sub-item icon: image icons are drawn as masks in currentColor */
+  .email-cta, #heroEmailForm { width: min(320px, 84%) !important; align-self: center; margin-left: auto; margin-right: auto; }
+}
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
   .m-ic { color: var(--blue); }
   .m-mask { width: 18px; height: 18px; background: currentColor; -webkit-mask: no-repeat center / contain; mask: no-repeat center / contain; }
   .m-ic svg { color: var(--blue); }
 }
-@media (max-width: 760px) {
-  /* header tag: compact while open (less padding), springs back to full size on back */
+
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
   .m-menu.drill .m-item.pick { padding: 6px 0; font-size: 17px; }
   .m-item { transition: opacity .22s ease, transform .5s cubic-bezier(.16,1,.3,1), font-size .45s cubic-bezier(.16,1,.3,1), padding .45s cubic-bezier(.16,1,.3,1), border-color .3s; }
   .m-sub { top: 46px; }
-  /* sequencing: siblings fade first (fast), then the picked header moves; children start after it lands */
   .m-menu.drill .m-item:not(.pick) { transition-duration: .16s; transform: translateY(-6px); }
   .m-menu.drill .m-item.pick { transition-delay: 0s, .06s, .06s, .06s, 0s; }
   .m-sub .m-eb, .m-sub a { animation-fill-mode: both; }
   .m-menu:not(.drill) .m-sub { visibility: hidden; }
   .m-menu.leaving .m-sub { visibility: visible; }
 }
-@media (max-width: 760px) { .m-sub .m-group { opacity: 0; animation: mSub .4s cubic-bezier(.16,1,.3,1) .2s forwards; } }
-@media (max-width: 760px) { .hs2-back { display: none !important; } }
+
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
+  .m-sub .m-group { opacity: 0; animation: mSub .4s cubic-bezier(.16,1,.3,1) .2s forwards; }
+}
+
+@media (max-width: 760px) {
+  .hs2-back { display: none !important; }
+}
 /* wider phones / small tablets: cap the hero column so the phone mockup and type don't balloon */
 @media (max-width: 760px) {
   .hero-copy { max-width: 480px; margin-left: auto; margin-right: auto; }
@@ -209,21 +232,27 @@
   .ft-item .ft-inner > * { opacity: 1; filter: none; transform: none; }
   .ft-item .ft-inner, .ft-item.on .ft-inner { padding-bottom: 0; }
   .ft-item + .ft-item { margin-top: 56px; }
-  .ft-item + .ft-phase { margin-top: 64px; } .ft-phase + .ft-item { margin-top: 6px; }
+  .ft-item + .ft-phase { margin-top: 64px; }
+  .ft-phase + .ft-item { margin-top: 6px; }
   .ft-item::after, .ft-item.on::after { display: none; }
   .ft-mpanel { display: block; position: relative; width: 100%; aspect-ratio: 731 / 762; margin-top: 32px; background: var(--tile); border: 1px solid var(--cream-2); overflow: hidden; }
   .ft-mpanel .ft-stage { overflow: hidden; }
 }
-@media (max-width: 760px) { .ct-tools-h { white-space: nowrap; gap: 14px; } .ct-tools-h::before, .ct-tools-h::after { flex: 1 1 0; min-width: 16px; } }
 @media (max-width: 760px) {
-  .hero-inner { margin-left: 0; }
+  .ct-tools-h { white-space: nowrap; gap: 14px; }
+  .ct-tools-h::before, .ct-tools-h::after { flex: 1 1 0; min-width: 16px; }
+}
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
   .nav.float { left: 0; right: 0; padding: 0 16px; height: 64px; }
   .nav.float .nav-bar { height: 64px; }
   .nav.float .nav-bar::after { display: none; }
 }
+@media (max-width: 760px) {
+  .hero-inner { margin-left: 0; }
+}
 /* mobile menu v2: page underneath can't scroll; drilled header sits flush at the top in a warm parchment band
    (the band is the divider, so no rule under it); sub-items a touch smaller */
-@media (max-width: 760px) {
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
   html:has(body.m-open), body.m-open { overflow: hidden; overscroll-behavior: none; }
   .m-menu:not([hidden]) { bottom: 0; overscroll-behavior: contain; }
   .m-menu.drill .m-item.pick { margin: 0 -16px; width: calc(100% + 32px); padding: 13px 16px; font-size: 16px; background: var(--tile); border-color: transparent; }
@@ -237,39 +266,49 @@
   .m-ic, .m-ic svg, .m-ic img { width: 18px; height: 18px; }
   .m-mask { width: 16px; height: 16px; }
 }
+
 /* mobile menu v3: more air under eyebrows; smoother back (sub out → header home → siblings in) */
-@media (max-width: 760px) {
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
   .m-eb { margin-bottom: 10px; }
   .m-menu.leaving .m-sub { opacity: 0; transition: opacity .14s ease; }
   .m-menu.leaving .m-item.was-pick { transition-delay: .1s, .1s, .1s, .1s, .1s, .1s, .1s; }
   .m-menu.leaving .m-item:not(.was-pick) { transition: opacity .32s ease .42s, transform .45s cubic-bezier(.16,1,.3,1) .4s; }
 }
+
 /* mobile menu v4: slower, calmer drill-in — siblings fade, header glides up, parchment band arrives once it lands, then children */
-@media (max-width: 760px) {
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
   .m-menu.drill .m-item:not(.pick) { transition: opacity .28s ease, transform .4s cubic-bezier(.16,1,.3,1); }
   .m-menu.drill .m-item.pick { transition: opacity .3s ease,
       transform .7s cubic-bezier(.22,1,.36,1) .14s, font-size .6s cubic-bezier(.22,1,.36,1) .14s, padding .6s cubic-bezier(.22,1,.36,1) .14s,
       border-color .3s ease, background-color .45s ease .62s, margin .6s cubic-bezier(.22,1,.36,1) .14s; }
   .m-sub .m-group { animation-delay: .58s !important; }
 }
-@media (max-width: 760px) {
+
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
   .m-menu.drill .m-item.pick { transition: opacity .3s ease,
       transform var(--hdur, .7s) cubic-bezier(.22,1,.36,1) .14s, font-size var(--hdur, .6s) cubic-bezier(.22,1,.36,1) .14s, padding var(--hdur, .6s) cubic-bezier(.22,1,.36,1) .14s,
       border-color .3s ease, background-color .45s ease var(--land, .62s), margin var(--hdur, .6s) cubic-bezier(.22,1,.36,1) .14s; }
-
 }
+
 /* logo grid on mobile: no featured case study; long (stat) tiles alternate with pairs of logo squares, never two longs in a row */
 @media (max-width: 760px) {
   .cust-row .feature { display: none !important; }
   .grid { grid-auto-rows: 120px; }
   .grid > .cell.rspan2 { grid-row: auto; }
-  .grid > .cell:nth-child(3) { display: none; }            /* plain Brody Pennell logo (Brody has its own stat tile) */
-  .grid > .cell:nth-child(1) { order: 1; }                 /* Shipley — long */
-  .grid > .cell:nth-child(4) { order: 2; } .grid > .cell:nth-child(5) { order: 3; }
-  .grid > .cell:nth-child(2) { order: 4; }                 /* Genz-Ryan — long */
-  .grid > .cell:nth-child(6) { order: 5; } .grid > .cell:nth-child(7) { order: 6; }
-  .grid > .cell:nth-child(8) { order: 7; }                 /* Brody Pennell — long */
-  .grid > .cell:nth-child(9) { order: 8; } .grid > .cell:nth-child(10) { order: 9; }
+  .grid > .cell:nth-child(3) { display: none; }
+  /* plain Brody Pennell logo (Brody has its own stat tile) */
+  .grid > .cell:nth-child(1) { order: 1; }
+  /* Shipley — long */
+  .grid > .cell:nth-child(4) { order: 2; }
+  .grid > .cell:nth-child(5) { order: 3; }
+  .grid > .cell:nth-child(2) { order: 4; }
+  /* Genz-Ryan — long */
+  .grid > .cell:nth-child(6) { order: 5; }
+  .grid > .cell:nth-child(7) { order: 6; }
+  .grid > .cell:nth-child(8) { order: 7; }
+  /* Brody Pennell — long */
+  .grid > .cell:nth-child(9) { order: 8; }
+  .grid > .cell:nth-child(10) { order: 9; }
   /* Shipley as a long tile: logo top-left, stat bottom-left (same footprint as Genz-Ryan) */
   .grid > .cell:nth-child(1) .logo-tl { top: 18px; left: 18px; }
 }
@@ -290,8 +329,11 @@
   .st-slide .st-player { position: absolute; inset: 0; aspect-ratio: auto; z-index: 1; }
   .stories .st-media { display: none; }
   .stories .st-info { margin-top: 32px; gap: 28px; }
-  .stories .st-quote { order: 1; } .stories .st-stat { order: 2; } .stories .st-products { order: 3; }
-  .stories .st-num { font-size: 40px !important; line-height: 1; } .stories .st-lbl { font-size: 15px !important; }
+  .stories .st-quote { order: 1; }
+  .stories .st-stat { order: 2; }
+  .stories .st-products { order: 3; }
+  .stories .st-num { font-size: 40px !important; line-height: 1; }
+  .stories .st-lbl { font-size: 15px !important; }
 }
 @media (max-width: 760px) {
   .stories .st-num { font-size: 34px !important; }
@@ -319,11 +361,12 @@
   .cta-form { gap: 12px; }
 }
 /* mobile menu v5: smaller parent items (less size change into the header = smoother) */
-@media (max-width: 760px) {
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
   .m-item { font-size: 22px; padding: 14px 0; will-change: transform; }
   .m-chev { font-size: 22px; }
   .m-menu.drill .m-item.pick { font-size: 17px; }
 }
+
 /* stories mobile v3: more air between every block */
 @media (max-width: 760px) {
   .stories .st-wrap { padding-top: 80px; }
@@ -339,18 +382,24 @@
   .cust-wrap h2 br { display: none; }
 }
 /* iOS Safari tints the status-bar area from the hero's own background: make it sky blue, not navy */
-@media (max-width: 760px) { .hero { background: var(--blue); } } /* brand blue: white banner text passes 4.5:1 */
+@media (max-width: 760px) {
+  .hero { background: var(--blue); }
+} /* brand blue: white banner text passes 4.5:1 */
 /* edge-to-edge on iPhone: the hero runs under the status bar / Dynamic Island; content keeps clear of it */
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
+  .nav.float { height: calc(64px + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+}
 @media (max-width: 760px) {
   .hero-inner { padding-top: env(safe-area-inset-top, 0px); }
-  .nav.float { height: calc(64px + env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
 }
 /* constant navy band behind the status bar / Dynamic Island on mobile, wherever you are on the page */
 @media (max-width: 760px) {
   body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: var(--navy); z-index: 1000; pointer-events: none; }
 }
 /* mobile hero: wider email field */
-@media (max-width: 760px) { .email-cta, #heroEmailForm { width: min(400px, 100%) !important; } }
+@media (max-width: 760px) {
+  .email-cta, #heroEmailForm { width: min(400px, 100%) !important; }
+}
 /* (Dec 14) Book a Demo and Talk to our AI stack full width; Log in moved up into the list as a plain row like Customers */
 @media (max-width: 1180px) { .m-actions { grid-template-columns: 1fr; } }
 /* (Dec 14) less air between the top bar and the first menu row */
@@ -368,7 +417,6 @@
     background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.35) 55%, rgba(0,0,0,0)); color: #fff; pointer-events: none; }
   .st-slide-roi b { font-family: "Special Gothic Expanded One", sans-serif; font-weight: 400; font-size: 52px; line-height: 1; letter-spacing: -.02em; }
   .st-slide-roi span { font-size: 17px; font-weight: 500; line-height: 1.35; }
-
   .st-dots button { all: unset; cursor: pointer; width: 8px; height: 8px; background: color-mix(in srgb, var(--navy) 22%, transparent); transition: background-color .25s, width .35s cubic-bezier(.16,1,.3,1); }
   .st-dots button[aria-selected="true"] { width: 22px; background: var(--navy); }
 }
@@ -390,7 +438,9 @@
   body .rg-copy p { padding-left: 0 !important; padding-right: 0 !important; }
   body .ft-intro p br { display: none; }
 }
-@media (max-width: 760px) { .stories .st-info { margin-top: 24px !important; } }
+@media (max-width: 760px) {
+  .stories .st-info { margin-top: 24px !important; }
+}
 /* (Dec 14) phones: the dataset block runs on the 16px gutter like the other sections, and each stat row (the blue fill) runs edge to edge */
 @media (max-width: 760px) {
   body .rs-in { width: auto !important; margin-left: 0 !important; margin-right: 0 !important; padding: 0 16px !important; }
@@ -402,13 +452,16 @@
 /* mobile header rhythm: 80px from section top to the heading, 16px heading to copy, 40px copy to content */
 @media (max-width: 760px) {
   body[data-era="new"] #features .ft-intro.ft-top { padding-bottom: 16px !important; }
-  body .st-wrap { padding-top: 80px !important; } body .st-head { margin-bottom: 40px !important; }
-  body .v3-bento { padding-top: 80px !important; } body .ic-head { margin-bottom: 40px !important; }
+  body .st-wrap { padding-top: 80px !important; }
+  body .st-head { margin-bottom: 40px !important; }
+  body .v3-bento { padding-top: 80px !important; }
+  body .ic-head { margin-bottom: 40px !important; }
   body .rg-sticky { padding-top: 80px !important; }
   body .rg-stage { flex: 0 0 auto !important; align-items: start !important; place-items: start !important; padding: 40px 0 0 !important; }
   body .ct-head { margin-bottom: 40px !important; }
   body .rs-in > .rs-rule:first-child { margin-bottom: 80px !important; }
-  body .hfaq.hfaq-in { padding-top: 80px !important; } body .hfaq-head { margin-bottom: 12px !important; }
+  body .hfaq.hfaq-in { padding-top: 80px !important; }
+  body .hfaq-head { margin-bottom: 12px !important; }
   body .cta { padding-top: 80px !important; padding-bottom: 80px !important; }
   #features .ft-go { color: var(--blue) !important; }
   /* rings on phones: no pin (rings.js plays it once on scroll-in), rings centred, the three options under the circle */
@@ -439,20 +492,22 @@
 
 /* phones: Book a Demo bar that rises on scroll-down (mobile.js), over a fade in the colour of the section beneath */
 .m-sticky { display: none; }
-@media (max-width: 760px) {
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
   .m-sticky { display: block; position: fixed; z-index: 90; left: 0; right: 0; bottom: 0; --fade: #f0ebe0;
     padding: 56px 16px calc(16px + env(safe-area-inset-bottom)); pointer-events: none;
     background: linear-gradient(to bottom, color-mix(in srgb, var(--fade) 0%, transparent), var(--fade) 72%);
     transform: translateY(100%); opacity: 0; transition: transform .4s cubic-bezier(.16, 1, .3, 1), opacity .3s ease; }
   .m-sticky.on { transform: none; opacity: 1; }
-  /* (Dec 15) Esteban: iOS Safari tints its bottom toolbar from whatever fixed element touches the bottom edge, and it was picking
-     up the blue button even while the bar was hidden. Hidden = not rendered (visibility waits for the slide-out to finish), and a
-     solid parchment strip under the button is what touches the edge when the bar is up, so the toolbar matches the page. */
   .m-sticky:not(.on) { visibility: hidden; transition: transform .4s cubic-bezier(.16, 1, .3, 1), opacity .3s ease, visibility 0s .4s; }
   .m-sticky::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(16px + env(safe-area-inset-bottom)); background-color: var(--fade); z-index: -1; }
   .m-sticky-cta { display: flex; align-items: center; justify-content: center; height: 56px; background: var(--blue, #0072ce); color: #fff;
     font: 500 17px/1 "Instrument Sans", sans-serif; text-decoration: none; -webkit-tap-highlight-color: transparent; pointer-events: auto; }
   .m-sticky:not(.on) .m-sticky-cta { pointer-events: none; }
+}
+@media (max-width: 760px) {
+  /* (Dec 15) Esteban: iOS Safari tints its bottom toolbar from whatever fixed element touches the bottom edge, and it was picking
+     up the blue button even while the bar was hidden. Hidden = not rendered (visibility waits for the slide-out to finish), and a
+     solid parchment strip under the button is what touches the edge when the bar is up, so the toolbar matches the page. */
   @media (prefers-reduced-motion: reduce) { .m-sticky { transition: opacity .2s ease; } }
 }
 @media (max-width: 760px) {
@@ -469,7 +524,7 @@
 
 /* (Dec 14) mobile menu sections: slide-over panels (mobile.js). The root list eases left and fades; the section panel slides in from
    the right on transform + opacity only, so it stays smooth on any phone. The old drill-down (.m-sub) is no longer used. */
-@media (max-width: 760px) {
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
   .m-sub { display: none !important; }
   .m-menu > .m-stage, .m-menu > .m-actions { transition: transform .38s cubic-bezier(.32, .72, 0, 1), opacity .25s ease; }
   .m-menu.pushed > .m-stage, .m-menu.pushed > .m-actions { transform: translateX(-28%); opacity: 0; }
@@ -487,13 +542,17 @@
   .m-pbody .m-eb { margin: 14px 0 6px; }
   .m-pbody a { display: flex; align-items: center; gap: 12px; padding: 11px 0; font-size: 18px; font-weight: 500; color: var(--navy); -webkit-tap-highlight-color: transparent; }
   .m-item[data-panel] { -webkit-tap-highlight-color: transparent; }
+}
+@media (max-width: 760px) {
   @media (prefers-reduced-motion: reduce) { .m-pane, .m-pane.on, .m-menu > .m-stage, .m-menu > .m-actions { transition: none; } }
 }
 
 /* (Dec 14) the section's links still load in: a short staggered rise once the panel is sliding in (replays each time it opens) */
-@media (max-width: 760px) {
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
   .m-pane .m-pbody .m-eb, .m-pane .m-pbody a { opacity: 0; }
   .m-pane.on .m-pbody .m-eb, .m-pane.on .m-pbody a { animation: mSub .42s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.14s + var(--i, 0) * 28ms); }
+}
+@media (max-width: 760px) {
   @media (prefers-reduced-motion: reduce) { .m-pane .m-pbody .m-eb, .m-pane .m-pbody a { opacity: 1; animation: none !important; } }
 }
 
@@ -509,7 +568,8 @@
   body .dm-calls > .cr-wrap { width: auto; padding-inline: 16px; }
   body .dm-head-c { text-align: left; justify-items: start; }
   body .dm-head-c h2, body .dm-head-c p { margin-left: 0; margin-right: 0; }
-  body .sg-pj.bp .sg-pj-pin { padding-top: 40px; }  /* the logo band above overlaps 96px; this lands the h2 ~80px under it */
+  body .sg-pj.bp .sg-pj-pin { padding-top: 40px; }
+  /* the logo band above overlaps 96px; this lands the h2 ~80px under it */
   /* industry "See it in action": match the home header rhythm */
   body .iuc-wrap { padding-top: 80px; }
   body .iuc-head { text-align: left; margin-bottom: 40px; }
@@ -579,15 +639,23 @@
   #features .ft-item .ft-go { margin-top: 36px !important; }
   #features .ft-item .ft-mpanel { margin-top: 36px !important; }
 }
-@media (max-width: 760px) { #features .ft-sticky { padding-bottom: 56px !important; } } /* less air under the last product before the section line (Dec 15) */
-/* mobile menu (Dec 15): Log in is a full-width grey button under Book a Demo / Talk to our AI */
 @media (max-width: 760px) {
+  #features .ft-sticky { padding-bottom: 56px !important; }
+} /* less air under the last product before the section line (Dec 15) */
+/* mobile menu (Dec 15): Log in is a full-width grey button under Book a Demo / Talk to our AI */
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
   .m-actions .m-signin { grid-column: 1 / -1; background: color-mix(in srgb, var(--navy) 9%, var(--cream)); border-color: transparent; color: var(--navy); }
 }
+
 /* phones (Dec 15): Take the Wheel cards get more vertical padding */
-@media (max-width: 760px) { body .ct-card { padding: 40px 24px !important; } }
+@media (max-width: 760px) {
+  body .ct-card { padding: 40px 24px !important; }
+}
 /* phones (Dec 15): FAQ rows keep the + clear of the right edge */
-@media (max-width: 760px) { body .hfaq.hfaq-in { padding-left: 20px !important; padding-right: 20px !important; } body .hfaq-i summary { padding-right: 4px; } }
+@media (max-width: 760px) {
+  body .hfaq.hfaq-in { padding-left: 20px !important; padding-right: 20px !important; }
+  body .hfaq-i summary { padding-right: 4px; }
+}
 /* phones (Dec 15): closing CTA is a square sky tile with one hugging Book a Demo button */
 @media (max-width: 760px) {
   body .cta { height: auto !important; min-height: 0 !important; aspect-ratio: 1 / 1; }
@@ -602,7 +670,9 @@
   body .cta-m .cta-m-sub { margin: 0 0 28px; font-size: 18px; font-weight: 500; line-height: 1.4; color: var(--cream); }
 }
 /* phones (Dec 15): the demo modal is just the form: no photo slider, no logo strip */
-@media (max-width: 760px) { body .dm .dm-art, body .dm .dm-trust { display: none !important; } }
+@media (max-width: 760px) {
+  body .dm .dm-art, body .dm .dm-trust { display: none !important; }
+}
 /* phones (Dec 15): every demo modal is the plain sheet (as the industry pages' dm-simple): inputs only, as tall as its content */
 @media (max-width: 760px) {
   dialog.dm:not(.dm-simple) { height: auto !important; max-height: 92svh; background: var(--cream); }
@@ -643,8 +713,15 @@
   dialog.dm .dm-card { padding-bottom: calc(24px + env(safe-area-inset-bottom)) !important; }
   dialog.dm .dm-x { top: -60px !important; right: 16px !important; width: 44px; height: 44px; color: #fff; border: 1px solid rgba(255, 255, 255, .6) !important; background: transparent !important; }
 }
-@media (max-width: 760px) { dialog.dm .dm-side { position: static !important; } dialog.dm .dm-in { position: static !important; } dialog.dm[open] .dm-x { position: absolute !important; z-index: 5; } }
-@media (max-width: 760px) { dialog.dm .dm-x, dialog.dm .dm-x svg { color: #fff !important; } dialog.dm .dm-x svg :is(path, line) { stroke: #fff !important; } }
+@media (max-width: 760px) {
+  dialog.dm .dm-side { position: static !important; }
+  dialog.dm .dm-in { position: static !important; }
+  dialog.dm[open] .dm-x { position: absolute !important; z-index: 5; }
+}
+@media (max-width: 760px) {
+  dialog.dm .dm-x, dialog.dm .dm-x svg { color: #fff !important; }
+  dialog.dm .dm-x svg :is(path, line) { stroke: #fff !important; }
+}
 /* phones (Dec 15): every demo sheet (simple or not) hugs its content; the floating X leaves with the sheet */
 @media (max-width: 760px) {
   dialog.dm, dialog.dm.dm-simple { height: auto !important; min-height: 0 !important; }
@@ -661,15 +738,18 @@
   body :is(.cta-email, .dm-email, .cta-f:not(.cta-check), .fl-field):not(.cta-wide-ta) { height: 64px !important; min-height: 64px; }
   body :is(.cta-f, .fl-field) textarea { min-height: 120px; }
 }
-@media (max-width: 760px) { dialog.dm .dm-form { padding-top: 36px !important; } }
+@media (max-width: 760px) {
+  dialog.dm .dm-form { padding-top: 36px !important; }
+}
 /* phones (Dec 15): the top stat's brand-blue fill fades in again as it scrolls in (everything else in results stays static) */
 @media (max-width: 760px) {
   body .rs .rs-list > .rs-row.rs-row { transition: background-color .9s ease .2s !important; }
 }
 /* phones (Dec 15): the nav Book a Demo has no arrow block on tap/hover */
-@media (max-width: 760px) {
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
   body .nav .nav-demo .btn-blk { display: none !important; }
 }
+
 /* phones (Dec 15): no close X; a grab bar sits on top of the sheet and dragging the sheet down closes it (demo-modal.js) */
 .dm-grab { display: none; }
 @media (max-width: 760px) {
@@ -678,10 +758,14 @@
   dialog.dm .dm-head { padding-top: 36px !important; }
 }
 /* phones (Dec 15): Log in in the menu is a plain text button, no grey fill */
-@media (max-width: 760px) { body .m-actions .m-signin { background: transparent !important; border-color: transparent !important; } }
+@media (max-width: 1180px) { /* (Dec 16) Esteban: tablets get the phone nav */
+  body .m-actions .m-signin { background: transparent !important; border-color: transparent !important; }
+}
+
 /* phones (Dec 15): logo strip under the hero sits closer to it (less top space) with slightly tighter logos */
 @media (max-width: 760px) {
-  body .v3-logos { height: auto !important; padding: 32px 0 31px !important; } /* equal space above and below the logos (31 + the 1px bottom rule) */
+  body .v3-logos { height: auto !important; padding: 32px 0 31px !important; }
+  /* equal space above and below the logos (31 + the 1px bottom rule) */
   body .v3-logo-run { gap: 56px !important; padding-right: 56px !important; }
 }
 /* phones (Dec 15, later): the grab bar sits just above the sheet, on the dimmed page, in white */
@@ -698,7 +782,9 @@
   body .sg-bkline .cr-bkline-logos img[alt="Call Dad"] { max-height: 24px !important; }
   body .sg-bkline .cr-bkline-logos img[alt="Brody Pennell"] { max-height: 46px !important; }
 }
-@media (max-width: 760px) { body .sg-bkline { height: auto !important; padding-bottom: 32px !important; } }
+@media (max-width: 760px) {
+  body .sg-bkline { height: auto !important; padding-bottom: 32px !important; }
+}
 /* phones (Dec 15): every customer film section (careers, segment pages, compare pages): the film is a 1:1 square at the top
    that fades to black, and the quote sits below it on the black (overlapping the fade), with the play/pause just above it */
 @media (max-width: 760px) {
@@ -712,6 +798,7 @@
   body .cr-team > .cr-team-quote { position: relative !important; inset: auto !important; z-index: 2; margin: calc(100vw - 56px) 16px 0 !important; width: auto !important; max-width: none !important; }
   body .cr-team > .cr-vid-btn { position: absolute !important; top: calc(100vw - 56px - 60px) !important; bottom: auto !important; z-index: 3; }
   body .cr-team > .sg-st-title { z-index: 3; }
+}
 /* (Dec 15) Esteban: phones: no eyebrow labels above headings (saves room); the nav menu's column labels (.np-eyebrow) stay */
 @media (max-width: 760px) {
   .sg-eyebrow, .st-eyebrow, .pk-eyebrow, .cl-eyebrow, .rf-eyebrow, .ob-roi-eyebrow { display: none !important; }
@@ -780,4 +867,15 @@
 @media (max-width: 760px) {
   body dialog.dm, body dialog.dm.dm-simple { max-height: calc(100dvh - 32px) !important; }
   body dialog.dm .dm-side, body dialog.dm:not(.dm-simple) .dm-side { max-height: calc(100dvh - 32px) !important; overflow-y: auto !important; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+}
+/* (Dec 16) Esteban: phones: larger footer text */
+@media (max-width: 760px) {
+  body .site-ft .ft-col { gap: 14px; }
+  body .site-ft .ft-col h4 { font-size: 1.0625rem; margin-bottom: 4px; }
+  body .site-ft .ft-col a { font-size: 1.0625rem; }
+}
+/* (Dec 16) Esteban: tablets: the homepage nav runs full width (like the inner pages' bar) and sits higher */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .hero > .hero-inner { padding-top: 0; }
+  .hero > .hero-inner > .nav { top: 0; width: 100vw; margin-left: calc(50% - 50vw); padding: 0 16px; box-sizing: border-box; }
 }

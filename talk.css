@@ -265,3 +265,16 @@ html.tt-in .vox-acts { animation-delay: .58s; } html.tt-in .vox-pager { animatio
   background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: voxPlacing 1.3s linear infinite; }
 @keyframes voxPlacing { from { background-position: 100% 0; } to { background-position: -150% 0; } }
 @media (prefers-reduced-motion: reduce) { .vox-card .btn.is-placing .btn-label { animation: none; color: var(--cream); background: none; } }
+/* (Dec 16) Esteban: phones: no privacy line or voice dots (or their divider) on the picker; the CTA sits at the very bottom,
+   and the voice tags stay on one line, scrolling sideways instead of wrapping */
+@media (max-width: 760px) {
+  .vox-body .pc-line { display: none !important; }
+  .vox-pager { display: none !important; }
+  .vox-acts { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+  .vox-copy { bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+  .vox-blurb { flex-wrap: nowrap; overflow-x: auto; margin-left: -20px; margin-right: -20px; padding: 0 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .vox-blurb::-webkit-scrollbar { display: none; }
+  .vox-blurb li { flex: none; white-space: nowrap; }
+  /* step 2: the form scrolls (the layer itself takes the touch; it was pointer-events: none, so iOS wouldn't scroll it) */
+  .vox-form { pointer-events: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+}

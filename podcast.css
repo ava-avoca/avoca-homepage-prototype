@@ -248,3 +248,5 @@ body.pd-body { background: var(--navy-deep); color: var(--cream); }
   .pd-x { width: 40px; height: 40px; }
   .pd-arrows { display: none; }
 }
+/* (Dec 16) Esteban: phones: the X sits on the left of the menu button */
+@media (max-width: 760px) { .pd-bar > .pd-bar-r { order: 1; } .pd-bar > #pdMenuBtn, .pd-bar > .pd-mbtn { order: 2; } }

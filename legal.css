@@ -145,3 +145,5 @@ html.scroll-ready:has(body.legal-body) { scroll-behavior: smooth; }
 .rf-err { color: var(--orange-deep); font: 500 14px/1.4 var(--font-sans); text-align: left; }
 .ev1-meta { font: 600 14px/1.3 var(--font-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); }
 @media (max-width: 560px) { .rf-row { grid-template-columns: 1fr; } }
+/* (Dec 16) Esteban: header + description close, actions further off (32px) */
+.ux-actions { margin-top: 16px; }

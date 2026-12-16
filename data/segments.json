@@ -629,7 +629,7 @@
         "slides": [
           {
             "name": "Lodi Garage Door",
-            "img": "https://cdn.sanity.io/images/neepyjvo/production/1a94d10562b4e2507446aa9555618202aabb646e-2510x1362.png?w=1920&fm=jpg&q=80",
+            "img": "/assets/customers/lodi/lodi-truck-2400.webp",
             "big": "1,000+",
             "label": "calls in 90 days that used to go to voicemail",
             "quote": "Before Avoca AI, it was all me. I took the calls, answered the emails, whatever. I can actually have a weekend now. I can rely on it. It's a big difference.",
@@ -797,7 +797,7 @@
           },
           {
             "name": "Lodi Garage Door",
-            "img": "https://cdn.sanity.io/images/neepyjvo/production/1a94d10562b4e2507446aa9555618202aabb646e-2510x1362.png?w=1400&fm=jpg&q=80",
+            "img": "/assets/customers/lodi/lodi-truck-1600.webp",
             "logo": "assets/l-lodi.svg",
             "mono": true
           }

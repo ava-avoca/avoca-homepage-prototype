@@ -89,7 +89,7 @@ tail = f'''
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=53"></script>
+  <script src="mobile.js?v=54"></script>
   <script src="devgrid.js?v=6"></script>
   <script src="tokens-model.js?v=2"></script>
   <script src="tokens-panel.js?v=6"></script>
@@ -97,7 +97,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "481"  # bumped Dec 15 (Carey edits merged with PE modal, simple modal everywhere)
+V = "482"  # bumped Dec 16 (tablet nav, phone two-step demo form, podcast PRs #8 #9, spacing + logo fixes)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -172,7 +172,7 @@ guide = head.replace("{TITLE}", "Styles | Avoca").replace("</head>", '  <link re
 ''' + '''
   <script src="tokens-model.js?v={V}"></script>
   <script src="styles-page.js?v={V}"></script>
-  <script src="mobile.js?v=53"></script>
+  <script src="mobile.js?v=54"></script>
 </body>
 </html>
 '''
@@ -777,7 +777,13 @@ def _cimg(c, w=1400):  # no hero in Sanity -> "" so callers fall back to their s
     return f'{h}?w={w}&auto=format' if h and h != "None" else ""
 # white customer logo, top-left of every bento box (local transparent files where Sanity's logo has a solid ground)
 _BX_LOGO = {"brody": "assets/customers/brody-white.svg", "gbi": "assets/customers/gbi-logo.png?v=4",
-            "sila": "assets/customers/sila-logo.webp", "genz": "assets/customers/genzryan-logo.svg"}
+            "sila": "assets/customers/sila-logo.webp", "genz": "assets/customers/genzryan-logo.svg",
+            "lodi": "assets/l-lodi.svg", "shipley": "assets/customers/shipley-white.png"}  # (Dec 16) Sanity's Lodi logo is a solid navy disc: it went white as a blob
+# (Dec 16) Esteban: a card about another customer than the one it links through gets that customer's own logo (or a skeleton when we have none)
+def _relogo(html, src, alt):
+    import re as _re
+    new = f'<img class="bx-logo" src="{src}" alt="{_h.escape(alt)}" loading="lazy">' if src else '<span class="bx-logo-skel" aria-hidden="true"></span>'
+    return _re.sub(r'<img class="bx-logo" [^>]*>', lambda m: new, html, count=1)
 def _bx_logo(c):
     src = next((v for k, v in _BX_LOGO.items() if c["slug"].startswith(k)), c["logo"])
     return f'<img class="bx-logo" src="{src}" alt="{_h.escape(c["title"].split("|")[0].strip())}" loading="lazy">'
@@ -858,17 +864,19 @@ SG_BX_ENT = "".join([
              src="assets/customers/milestone.jpg"),
     _bx_photo(CP_SHIP, "assets/segments/shipley-truck.jpg", "0 min", "on hold on the coldest days, down from 20–30 minutes"),
     _bx_said(CP_MILE, "The partner that you choose matters when it comes to implementing something as critical as AI in your business.", "Alan Tuttle, Chief Business Officer, Milestone").replace('alt="Sila Services"', 'alt="Milestone"', 1),
-    _bx_to(_bx_photo(CP_SHIP, _SAN + "60c9d6034e02eb81621a2dbc853f99e28f662c18-1806x1806.heif?w=900&fm=jpg&q=80", "+17%", "booking rate on overflow calls at My Plumber Plus", "bx-narrow"), _AVCS + "my-plumber-plus"),
+    _relogo(_bx_to(_bx_photo(CP_SHIP, _SAN + "60c9d6034e02eb81621a2dbc853f99e28f662c18-1806x1806.heif?w=900&fm=jpg&q=80", "+17%", "booking rate on overflow calls at My Plumber Plus", "bx-narrow"), _AVCS + "my-plumber-plus"), None, ""),  # no My Plumber Plus logo on file yet
 ])
 SG_BX_OWN = "".join([
-    _bx_to(_bx_case(CP_LODI, "After hours became the best channel", ["Electrical", "Florida"],
+    _relogo(_bx_to(_bx_case(CP_LODI, "After hours became the best channel", ["Electrical", "Florida"],
                     "Top Flight Electric's after-hours booking rate went from 10% to 75%: $175K from calls that used to go unanswered, and 4 new technicians hired to keep up.",
                     src=_SAN + "57dabdd40432ab5eeede955efbd6ab7ef65c0f18-3222x1806.heif?w=900&fm=jpg&q=80"), _AVCS + "top-flight-electric"),
+            "assets/customers/topflight-logo.svg", "Top Flight Electric"),
     _bx_tall(CP_GBI, "<5 min", ["Lead response", "down from a 24-hour goal"],
              "GBI Pools' first Outbound campaign booked over $100,000 in a single week.", src="assets/customers/gbi-tall.jpg?v=4"),
-    _bx_to(_bx_photo(CP_LODI, "assets/customers/aireserv-poster.jpg", "58 → 208", "after-hours bookings at Aire Serv of Sevierville"), _AVCS + "aire-serv"),
+    _relogo(_bx_to(_bx_photo(CP_LODI, "assets/customers/aireserv-poster.jpg", "58 → 208", "after-hours bookings at Aire Serv of Sevierville"), _AVCS + "aire-serv"),
+            "assets/customers/aireserv-logo.webp", "Aire Serv"),
     _bx_says(_AVCS + "hl-bowman", "assets/customers/hlbowman-logo.svg", "HL Bowman", "The best decision I've ever made for the business.", "Bryan Enders, President, HL Bowman"),
-    _bx_photo(CP_LODI, _SAN + "1a94d10562b4e2507446aa9555618202aabb646e-2510x1362.png?w=900&fm=jpg&q=80", "1,000+", "calls in 90 days that used to go to voicemail", "bx-narrow"),
+    _bx_photo(CP_LODI, "/assets/customers/lodi/lodi-truck-960.webp", "1,000+", "calls in 90 days that used to go to voicemail", "bx-narrow"),
 ])
 SG_BANDS = {"sila": SG_BX_SILA, "enterprise": SG_BX_ENT, "owner": SG_BX_OWN}
 CP_LOGOS = [("l-windownation.svg", "Window Nation"), ("l-genzryan.svg", "Genz-Ryan"), ("l-shipley.svg", "Shipley"),
@@ -883,7 +891,7 @@ ctail = f"""
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=53"></script>
+  <script src="mobile.js?v=54"></script>
 </body>
 </html>
 """
@@ -1360,7 +1368,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
       <button class="cr-vid-btn" type="button" aria-label="Pause video" data-state="playing"><svg class="vid-pp" data-lt="play-pause" data-lt-toggle="morph-pause" data-lt-watch="data-state=playing" viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M5 3l8 5-8 5z"/></svg></button>
     </section>
     <section class="cr-values" aria-labelledby="crValuesTitle">
-      <ul class="cr-vrows" role="list">{_vrows}</ul>
+      <ul class="cr-vrows" role="list" data-lt-still="(max-width: 760px)">{_vrows}</ul>
       <div class="cr-vside">
         <h2 id="crValuesTitle">{_e(_vv["heading"])}</h2>
         <div class="cr-vtext" id="crVText" aria-live="polite"><p>{_e(_vv["body"])}</p></div>
@@ -1400,7 +1408,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=53"></script>
+  <script src="mobile.js?v=54"></script>
 </body>
 </html>
 """.replace("{footer}", footer)
@@ -2187,7 +2195,7 @@ for P in _sg:
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=53"></script>
+  <script src="mobile.js?v=54"></script>
 </body>
 </html>
 """
@@ -2437,7 +2445,7 @@ def _ob_story(s, i):
       </section>
 """
 _obsp = _obR["split"]
-_ob_close = cta.replace('<section class="cta"', '<section class="cta" id="talk"', 1).replace("<h2>Never Miss a Moment</h2>", f'<h2>{_e(_ob["close"]["title"])}</h2>')
+_ob_close = cta.replace('<section class="cta"', '<section class="cta" id="talk"', 1).replace("<h2>Never Miss a Moment</h2>", f'<h2>{_e(_ob["close"]["title"]).replace(chr(10), "<br>")}</h2>')
 _obhead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}.2" />\n  <link rel="stylesheet" href="outbound.css?v={V}" />\n</head>')
 _obhead = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(_ob["meta"])}"', _obhead)
 _obhead = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(_ob["seo_title"])} | Avoca"', _obhead)
@@ -2482,7 +2490,7 @@ outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" 
       <div class="ob-hero-in">
         <div class="ob-hero-main"><p class="sg-eyebrow ob-eyebrow">{_e(_obH["eyebrow"])}</p>
         <h1 class="ob-title" id="obTitle"><span>{_e(_obH["title"][0])}</span> <span class="ob-t2">{_e(_obH["title"][1])}</span></h1></div>
-        <div class="ob-hero-side"><p>{_e(_obH["sub"])}</p><div class="sg-ctas">{_sgbtn(_obH["cta"]["label"], _obH["cta"]["href"])}{_sgbtn(_obH["cta2"]["label"], _obH["cta2"]["href"], "cream")}</div></div>
+        <div class="ob-hero-side"><p>{_e(_obH["sub"])}</p><div class="sg-ctas">{_sgbtn(_obH["cta"]["label"], _obH["cta"]["href"], block=True)}{_sgbtn(_obH["cta2"]["label"], _obH["cta2"]["href"], "cream", block=True)}</div></div>
       </div>
     </section>
     <section class="ob-film" aria-label="{_e(_ob["film"]["label"])}">
@@ -2517,7 +2525,7 @@ outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" 
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=53"></script>
+  <script src="mobile.js?v=54"></script>
 </body>
 </html>
 """
@@ -3050,14 +3058,14 @@ def _pr_page(P):
     logos = P.get("logos_html", _ob_logos)  # an industry page passes only its trade's logos ("" drops the band)  # "art": an industry page's own text-swapped copies
     why = "".join(f'<li class="sg-pb{" hw-card hwx" if n < len(art) else ""}"><div class="sg-pb-art oa-art{" hw-art" if n < len(art) else ""}" aria-hidden="true">{art[n] if n < len(art) else ""}</div><div class="sg-pb-body"><h3>{_e(w["title"])}</h3>{f'<p class="sg-pb-text">{_e(w["text"])}</p>' if w.get("text") else ""}</div></li>' for n, w in enumerate(W_["items"]))
     nav2 = H.get("cta2") if (H.get("cta2") or {}).get("in_nav") else None  # cta2 takes the nav's Log in slot instead of sitting in the hero
-    ctas = _sgbtn(H["cta"]["label"], H["cta"]["href"]) + (_sgbtn(H["cta2"]["label"], H["cta2"]["href"], "cream") if H.get("cta2") and (not nav2 or H["cta2"].get("in_hero")) else "")  # in_hero: also beside the main CTA (inbound, Dec 11)
+    ctas = _sgbtn(H["cta"]["label"], H["cta"]["href"], block=True) + (_sgbtn(H["cta2"]["label"], H["cta2"]["href"], "cream", block=True) if H.get("cta2") and (not nav2 or H["cta2"].get("in_hero")) else "")  # in_hero: also beside the main CTA (inbound, Dec 11)
     hd = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}.2" />\n  <link rel="stylesheet" href="outbound.css?v={V}" />\n</head>')
     hd = re.sub(r'<meta name="description" content="[^"]*"', f'<meta name="description" content="{_e(P["meta"])}"', hd)
     hd = re.sub(r'<meta property="og:title" content="[^"]*"', f'<meta property="og:title" content="{_e(P["seo_title"])} | Avoca"', hd)
     hd = re.sub(r'<meta property="og:description" content="[^"]*"', f'<meta property="og:description" content="{_e(P["meta"])}"', hd)
     tp = _pr_links(top.replace('<body class="cms">', f'<body class="cms cr-body sg-body ob-body pr-body pr-{P["slug"]}">'))
     if nav2: tp = tp.replace('<a href="talk.html" class="btn-ghost nav-login">Talk to our AI</a>', f'<a href="{nav2["href"]}" class="btn-ghost nav-login">{_e(nav2["label"])}</a>').replace('<a href="talk.html" class="m-login">Talk to our AI</a>', f'<a href="{nav2["href"]}" class="m-login">{_e(nav2["label"])}</a>')
-    close = cta.replace('<section class="cta"', '<section class="cta" id="talk"', 1).replace("<h2>Never Miss a Moment</h2>", f'<h2>{_e(P["close"]["title"])}</h2>')
+    close = cta.replace('<section class="cta"', '<section class="cta" id="talk"', 1).replace("<h2>Never Miss a Moment</h2>", f'<h2>{_e(P["close"]["title"]).replace(chr(10), "<br>")}</h2>')
     stories = "".join(_ob_story(_pr_story(s), i) for i, s in enumerate(P["stories"]))
     faq = (f"""    <section class="sg-sec sg-faq" aria-labelledby="prFaq">
       <div class="cr-wrap">
@@ -3111,7 +3119,7 @@ def _pr_page(P):
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=53"></script>
+  <script src="mobile.js?v=54"></script>
 </body>
 </html>
 """
@@ -3277,7 +3285,7 @@ _ptnums = "".join(f'<li><b>{_e(s["big"])}</b><span>{_e(s["label"])}</span><em>{_
 _Q = _pt["quote"]
 _pttypes = "".join(f'<li><div class="pt-type-img"><img src="{it["img"]}" alt="" loading="lazy" decoding="async"></div><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></li>' for it in _pt["types"]["items"])
 # each step is a photo block with its number on the image and the copy in a container along the bottom (no photo yet: a skeleton)
-_ptsteps = "".join(f'<li class="pt-step">' + (f'<img class="pt-step-img" src="{it["img"]}" alt="" loading="lazy" decoding="async">' if it.get("img") else '<span class="pt-step-img cr-skel"></span>') + f'<span class="pt-step-n">{i + 1}</span><div class="pt-step-box"><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></div></li>' for i, it in enumerate(_pt["steps"]["items"]))
+_ptsteps = "".join(f'<li class="pt-step">' + (f'<img class="pt-step-img" src="{it["img"]}"' + (f' srcset="{it["img"].replace("-1080.", "-640.")} 640w, {it["img"]} 1080w, {it["img"].replace("-1080.", "-1600.")} 1600w" sizes="(max-width: 760px) 100vw, 34vw"' if it["img"].endswith("-1080.webp") else "") + ' alt="" loading="lazy" decoding="async">' if it.get("img") else '<span class="pt-step-img cr-skel"></span>') + f'<span class="pt-step-n">{i + 1}</span><div class="pt-step-box"><h3>{_e(it["title"])}</h3><p>{_e(it["text"])}</p></div></li>' for i, it in enumerate(_pt["steps"]["items"]))
 _PLUS = '<svg class="pt-pm" viewBox="0 0 16 16" aria-hidden="true"><path class="pt-pm-v" d="M8 2v12"/><path d="M2 8h12"/></svg>'
 _ptfaq = "".join(f'<li><details{" open" if i == 0 else ""}><summary><span>{_e(f["q"])}</span>{_PLUS}</summary><p>{_e(f["a"])}</p></details></li>' for i, f in enumerate(_pt["faq"]["items"]))
 pthead = head.replace("</head>", '  <link rel="stylesheet" href="careers.css?v={V}" />\n  <link rel="stylesheet" href="segments.css?v={V}" />\n  <link rel="stylesheet" href="demo-modal.css?v={V}.2" />\n  <link rel="stylesheet" href="partners.css?v={V}" />\n</head>')
@@ -3358,7 +3366,7 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=53"></script>
+  <script src="mobile.js?v=54"></script>
 </body>
 </html>
 """
@@ -3441,7 +3449,7 @@ refer = rfhead.replace("{TITLE}", f'{_e(_rf["seo_title"])} | Avoca') + "\n" + to
   <script src="demo-modal.js?v={{V}}"></script>
   <script src="refer.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=53"></script>
+  <script src="mobile.js?v=54"></script>
 </body>
 </html>
 """
@@ -3638,7 +3646,7 @@ presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class=
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=53"></script>
+  <script src="mobile.js?v=54"></script>
 </body>
 </html>
 """

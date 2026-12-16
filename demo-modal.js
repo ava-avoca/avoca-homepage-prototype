@@ -17,6 +17,7 @@
     document.documentElement.style.overflow = "hidden";
     const inp = dm.querySelector('.cta-step1 input[type="email"], .cta-steps[data-one] input[type="email"], .pe-form input[type="email"]');
     if (email && inp) { inp.value = email; inp.dispatchEvent(new Event("input")); }
+    stage(PH2.matches && !emOk(inp ? inp.value : ""));
     go(0);
     // (Dec 15) Esteban: phones don't auto-focus (the keyboard opened over the field); showModal's own focus is dropped too
     // (Dec 15, later) Esteban: the industry pages' one-step form does focus its email field on phones too
@@ -24,6 +25,19 @@
     if (matchMedia("(max-width: 760px)").matches && !one) document.activeElement?.blur(); else inp?.focus({ preventScroll: true });
   };
   const shut = () => dm.close();
+  // (Dec 16) Esteban: phones: the one-step form asks for the business email first (Continue), then shows the rest
+  const PH2 = matchMedia("(max-width: 760px)"), emOk = (v) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+  const f1 = dm.querySelector(".cta-steps[data-one] .cta-step2"), btnL = f1?.querySelector('button[type="submit"] .btn-label'), lbl0 = btnL?.textContent;
+  function stage(first) { if (!f1) return; f1.classList.toggle("dm-e1", first); if (btnL) btnL.textContent = first ? "Continue" : lbl0; }
+  dm.addEventListener("submit", (e) => {
+    if (e.target !== f1 || !f1.classList.contains("dm-e1")) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    const em = f1.querySelector('input[type="email"]'), err = f1.closest(".cta-steps").querySelector(".cta-err");
+    if (!emOk(em.value)) { if (err) { err.textContent = "Add in your business email."; err.hidden = false; } em.focus(); return; }
+    if (err) err.hidden = true;
+    em.blur(); stage(false);
+  }, true);
+  PH2.addEventListener("change", (e) => { if (!e.matches) stage(false); });
   // (Dec 15) Esteban: phones have no X; a grab bar on top of the sheet, and dragging the sheet down closes it
   {
     const PHONE = matchMedia("(max-width: 760px)");

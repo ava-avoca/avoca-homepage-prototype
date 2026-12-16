@@ -954,8 +954,7 @@ section.cp-band.sg-band { --ov: 0px; margin-top: 0; } /* no overlap: the film an
 .sg-backed { margin-top: 0; border-top: 0; }
 .sg-backed + .sg-faq { padding-top: clamp(72px, 8vw, 128px); }
 
-/* SG&A pressure: calmer, no camera move */
-.sg-pj .sg-pb:nth-child(3) .pa-stage { animation: none; }
+/* SG&A pressure: (Dec 16) Esteban: the 3D camera move is back (tilts over the source, the boxes extrude); phones play it on scroll-in */
 
 /* SG&A pressure: the blocks stay put and are all brand blue; only the connecting lines draw */
 .sg-pj .sg-pb:nth-child(3) .pa-copy { display: none; }
@@ -1571,6 +1570,7 @@ dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 40px 36px; }
 .cp-bx > .bx > .bx-logo-skel { display: block; width: 110px !important; height: 24px !important; background: rgba(248,246,242,.18); }
 .cp-bx > .bx.bx-quote img.bx-qlogo.bx-qlogo-skel { width: 120px !important; height: 26px !important; background: color-mix(in srgb, var(--navy) 12%, transparent); filter: none !important; }
 .cp-bx > .bx > img.bx-logo[src*="fhfurr-logo"] { filter: none !important; height: 44px !important; max-width: 150px; } /* full-colour lockup with its own outline: a flat-white mark would lose it */
+.cp-bx > .bx > img.bx-logo[src*="topflight-logo"] { display: none !important; } /* multi-colour illustration: white filter makes a blob, full colour covers the face; the video already carries the logo */
 /* (Dec 15) Esteban, phones: the hero photos sit higher and a little smaller so the backer logos start to show in the first screen */
 @media (max-width: 760px) {
   .sg-hero-cr .cr-cluster { aspect-ratio: 402 / 196; }
@@ -1727,3 +1727,26 @@ dialog.dm.is-sent .dm-head { display: none; }
 dialog.dm.is-sent .dm-side { display: flex; flex-direction: column; }
 dialog.dm.is-sent .dm-card, dialog.dm.is-sent .dm-form { flex: 1; display: flex; flex-direction: column; }
 dialog.dm.is-sent .pe-done { padding: 48px 0 !important; }
+/* (Dec 16) Esteban: PE phones: hero photos match the careers layout (tall photo flush left, wide photo lower right running off
+   the edge, careers' --m slots) and lose the outline */
+@media (max-width: 760px) {
+  .sg-body[data-seg="private-equity"] .sg-hero .cr-ph-in { outline: 0; }
+  .sg-body[data-seg="private-equity"] .sg-hero-cr .cr-cluster { aspect-ratio: 402 / 250; }
+  .sg-body[data-seg="private-equity"] .sg-hero-cr .cr-ph:not(.cr-dt) { left: 0; top: 6vw; width: 38vw; height: 50.67vw; } /* literal: the inline --m* win over stylesheet vars */
+  .sg-body[data-seg="private-equity"] .sg-hero-cr .cr-ph:not(.cr-dt) ~ .cr-ph:not(.cr-dt) { left: 50vw; top: 22vw; width: 56vw; height: 37.33vw; }
+  .sg-body[data-seg="private-equity"] .sg-hero-cr .cr-hero-in { row-gap: 36px; padding-bottom: 40px; }
+}
+/* (Dec 16) Esteban: dividers on navy are always the light line at 30% */
+.sg-view-feats li { border-top-color: rgb(255 255 255 / .3) !important; }
+/* (Dec 16) the story band and the "one view" section meet without a hairline gap on iOS (a 1px seam showed the page ground) */
+.sg-view { margin-top: -1px; }
+/* (Dec 16) Esteban: header + description read as one block (16px), the CTA sits further off (32px, .cr-lede gap).
+   The hero grid's row-gap also spaces the photos, so the description pulls up by (row-gap - 16) instead */
+@media (max-width: 1023px) {
+  .cr-hero-in > .cr-lede { margin-top: -20px; }  /* row-gap 36 */
+  .sg-hero-in > .cr-lede { margin-top: -16px; }  /* row-gap 32 */
+}
+@media (max-width: 760px) {
+  .sg-hero-cr .cr-hero-in > .cr-lede { margin-top: -8px; }  /* row-gap 24 */
+  .sg-body[data-seg="private-equity"] .sg-hero-cr .cr-hero-in > .cr-lede { margin-top: -20px; }  /* row-gap 36 */
+}

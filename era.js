@@ -117,7 +117,7 @@
     // then fade in while the whole row glides over so the full content ends up centred.
     let stopIntro = null;
     const intro = () => {
-      if (matchMedia("(prefers-reduced-motion: reduce), (max-width: 760px)").matches) return; // (Dec 14) phones: no reel, the word is just there
+      if (matchMedia("(prefers-reduced-motion: reduce), (max-width: 1180px)").matches) return; // (Dec 14) phones: no reel, the word is just there; (Dec 16) Esteban: tablets too, the reel is desktop only
       const side = tag.closest(".era-side"), p = tag.closest("p"), cta = side && side.querySelector(".era-cta");
       const landing = items[0], rows = PRODUCTS ? ["AI CSR", "Outbound", "Speed to Lead", "Coach", landing] : ["HVAC & Plumbing", "Electrical", "Roofing", "Garage Door", landing];
       const win = document.createElement("span"), reel = document.createElement("span");
@@ -148,11 +148,13 @@
         win.style.opacity = Math.min(1, x / .3);
         reel.style.transform = `translate3d(0, ${-(rows.length - 1) * rh * ease(x)}px, 0)`;
         // (Dec 14) the window tracks the width of the word passing through it, so it lands exactly on "every trade" (no gap, no jump)
+        // (Dec 16) Esteban: one width (the widest trade) while the names flip, then it eases to hug "every trade" on the last step
         const f = (rows.length - 1) * ease(x), k = Math.min(rows.length - 2, Math.floor(f)), ws = [...reel.children].map(e => e.scrollWidth);
-        win.style.width = (ws[k] + (ws[k + 1] - ws[k]) * (f - k)) + "px";
+        const wMax = Math.max(...ws.slice(0, -1)), last = rows.length - 2, u = k < last ? 0 : f - last, sm = u * u * (3 - 2 * u);
+        win.style.width = (wMax + (ws[rows.length - 1] - wMax) * sm) + "px";
         if (x < 1) raf = requestAnimationFrame(run); else { cur = 0; setTimeout(() => finish(), 120); }
       };
-      const go = () => { if (!stopIntro) return; win.style.height = reel.firstChild.offsetHeight + "px"; win.style.width = reel.firstChild.scrollWidth + "px"; raf = requestAnimationFrame(run); };
+      const go = () => { if (!stopIntro) return; win.style.height = reel.firstChild.offsetHeight + "px"; win.style.width = Math.max(...[...reel.children].slice(0, -1).map(e => e.scrollWidth)) + "px"; raf = requestAnimationFrame(run); };
       setTimeout(() => (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go), Math.max(0, START - performance.now()));
     };
     // hover opens with a mouse only: a tap would fire mouseenter (open) and then click (toggle shut)

@@ -277,3 +277,16 @@
 /* (Dec 15) Esteban: phones hide Become a Partner in the top bar (no room), so it joins the hero buttons there */
 .pk-m-only { display: none !important; }
 @media (max-width: 560px) { .pk-m-only { display: inline-flex !important; } }
+/* (Dec 16) Esteban: phones (iOS Safari): the logo sat off-centre and the tile ran off the right edge (the img's 100% height
+   inside the aspect-ratio grid box resolved wrong, and its intrinsic width pushed the track). The art box is now a fixed
+   frame with the logo absolutely centred in it; the download chips stay pinned bottom-right */
+@media (max-width: 760px) {
+  .pk-tiles > .pk-tile { min-width: 0; max-width: 100%; overflow: hidden; }
+  .pk-tile-art, .pk-logo-row[data-logo] .pk-tile-art { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0 !important; }
+  .pk-tile-art img { position: absolute; left: 0; right: 0; top: 0; bottom: 0; margin: auto; width: 72%; height: 58%; max-width: none; object-fit: contain; object-position: 50% 50%; translate: 0 -8%; }
+  .pk-logo-row:is([data-logo="mark"], [data-logo="mark-shaded"]) .pk-tile-art img { width: 52%; height: 52%; }
+  .pk-tile-meta { left: auto; right: 0; bottom: 0; justify-content: flex-end; }
+}
+/* (Dec 16) Esteban: header + description 16px apart, CTA 32px below, same as every hero */
+.pk-lede { margin-top: 16px; }
+.pk-ctas { margin-top: 32px; }

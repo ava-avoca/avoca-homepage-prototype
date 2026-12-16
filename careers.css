@@ -375,3 +375,44 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-team.cr-takeover .cr-team-quote { bottom: 32px; }
   .cr-team.cr-takeover .cr-vid-btn { left: var(--pad); right: auto; bottom: calc(32px + var(--cq-h, 190px) + 12px); }
 }
+/* (Dec 16) Esteban: phones: the journey fill is CSS scroll-driven (no JS on scroll; the old per-frame toggles jittered).
+   Every square lights as it crosses a line 70% down the screen; each milestone row follows its own orange square's
+   timeline (named in careers.js); the sticky tag counts up with the grid's own timeline. careers.js only adds .cr-css when supported */
+@property --crn { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@keyframes cr-sq-on { to { background-color: var(--blue); } }
+@keyframes cr-ms-on { to { background-color: var(--orange); } }
+@keyframes cr-li-on { to { color: var(--ink); } }
+@keyframes cr-tag-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 760px) {
+  .cr-css .cr-grid100 { view-timeline: --crg block; view-timeline-inset: 70% 29%; }
+  .cr-css .cr-grid100 i { transition: none; animation: cr-sq-on linear both; animation-timeline: view(block 70% 29%); }
+  .cr-css .cr-grid100 i.ms { animation-name: cr-ms-on; }
+  .cr-css .cr-ms li { transition: none; animation: cr-li-on linear both; } /* animation-timeline: --crmN, inline */
+  .cr-css .cr-ms li::before { transition: none; animation: cr-ms-on linear both; animation-timeline: inherit; }
+  .cr-css .cr-gtag { animation: cr-count linear both, cr-tag-in linear both; animation-timeline: --crg, --crg; animation-range: normal, cover 0% cover 2%; counter-reset: crn var(--crn); }
+  .cr-css .cr-gtag b { font-variant-numeric: tabular-nums; }
+  .cr-css .cr-gtag b::before { content: counter(crn) " Employees"; }
+}
+/* (Dec 16) Esteban: phones: the journey fill is CSS scroll-driven (no JS on scroll; the old per-frame toggles jittered).
+   Every square lights as it crosses a line 70% down the screen; each milestone row follows its own orange square's
+   timeline (named in careers.js); the sticky tag counts up with the grid's own timeline. careers.js only adds .cr-css when supported */
+@property --crn { syntax: "<integer>"; inherits: true; initial-value: 0; }
+@keyframes cr-sq-on { to { background-color: var(--blue); } }
+@keyframes cr-ms-on { to { background-color: var(--orange); } }
+@keyframes cr-li-on { to { color: var(--ink); } }
+@keyframes cr-tag-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 760px) {
+  .cr-css .cr-grid100 { view-timeline: --crg block; view-timeline-inset: 70% 29%; }
+  .cr-css .cr-grid100 i { transition: none; animation: cr-sq-on linear both; animation-timeline: view(block 70% 29%); }
+  .cr-css .cr-grid100 i.ms { animation-name: cr-ms-on; }
+  .cr-css .cr-ms li { transition: none; animation: cr-li-on linear both; } /* animation-timeline: --crmN, inline */
+  .cr-css .cr-ms li::before { transition: none; animation: cr-ms-on linear both; animation-timeline: inherit; }
+  .cr-css .cr-gtag { animation: cr-count linear both, cr-tag-in linear both; animation-timeline: --crg, --crg; animation-range: normal, cover 0% cover 2%; counter-reset: crn var(--crn); }
+  .cr-css .cr-gtag b { font-variant-numeric: tabular-nums; }
+  .cr-css .cr-gtag b::before { content: counter(crn) " Employees"; }
+}
+/* (Dec 16) Esteban: phones: the journey header sits closer to the values above (both on parchment, so the two 72px paddings
+   stacked into ~144px); one section gap between them now */
+@media (max-width: 760px) { .cr-join { padding-top: 0; } }
+/* (Dec 16) Esteban: header + description read as one block (16px); the CTA stays 32px off (.cr-lede gap). Pulls up by row-gap 36 - 16 */
+@media (max-width: 1023px) { .cr-hero-in > .cr-lede { margin-top: -20px; } }
