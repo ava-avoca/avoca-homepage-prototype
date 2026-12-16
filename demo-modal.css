@@ -173,3 +173,4 @@ dialog.dm:not([open]) { display: none; }
   @keyframes dmE2 { from { opacity: 0; transform: translateY(8px); } }
 }
 @media (max-width: 760px) and (prefers-reduced-motion: reduce) { .dm .cta-step2 :is(.cta-fields, .dm-terms) { animation: none !important; } }
+

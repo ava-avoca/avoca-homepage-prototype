@@ -880,3 +880,12 @@
   .hero > .hero-inner { padding-top: 0; }
   .hero > .hero-inner > .nav { top: 0; width: 100vw; margin-left: calc(50% - 50vw); padding: 0 16px; box-sizing: border-box; }
 }
+
+/* (Dec 16) Esteban: phones: the demo sheet always fills the screen (height = the visible area above the keyboard, set by demo-modal.js),
+   so the steps are never covered by the keyboard; the content scrolls inside the sheet. Replaces the Dec 15 "hug its content" sheet. */
+@media (max-width: 760px) {
+  body dialog.dm, body dialog.dm.dm-simple { inset: var(--dm-top, 0px) 0 auto 0 !important; height: var(--dm-vh, 100svh) !important; max-height: none !important; overflow: hidden !important; }
+  body dialog.dm .dm-in { height: 100% !important; }
+  body dialog.dm .dm-side, body dialog.dm:not(.dm-simple) .dm-side { height: 100% !important; max-height: none !important; overflow-y: auto !important; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  body dialog.dm .dm-grab { top: 10px !important; background: color-mix(in srgb, var(--navy) 28%, transparent) !important; }
+}

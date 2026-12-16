@@ -25,6 +25,19 @@
     if (matchMedia("(max-width: 760px)").matches && !one) document.activeElement?.blur(); else inp?.focus({ preventScroll: true });
   };
   const shut = () => dm.close();
+  // (Dec 16) Esteban: on phones the sheet is always full height, sized to the visible area (the keyboard shrinks the visual viewport),
+  // so the form steps are never covered by the keyboard; the focused field scrolls into view inside the sheet
+  {
+    const vv = window.visualViewport, PH = matchMedia("(max-width: 760px)");
+    const fit = () => {
+      if (!PH.matches || !dm.open || !vv) { dm.style.removeProperty("--dm-vh"); dm.style.removeProperty("--dm-top"); return; }
+      dm.style.setProperty("--dm-vh", vv.height + "px"); dm.style.setProperty("--dm-top", vv.offsetTop + "px");
+    };
+    vv?.addEventListener("resize", fit); vv?.addEventListener("scroll", fit); PH.addEventListener("change", fit);
+    dm.addEventListener("close", fit); dm.addEventListener("toggle", fit);
+    dm.addEventListener("focusin", (e) => { if (!PH.matches || !e.target.matches("input, select, textarea")) return; fit(); setTimeout(() => e.target.scrollIntoView({ block: "center", behavior: "smooth" }), 320); });
+    new MutationObserver(fit).observe(dm, { attributes: true, attributeFilter: ["open"] });
+  }
   // (Dec 16) Esteban: phones: the one-step form asks for the business email first (Continue), then shows the rest
   const PH2 = matchMedia("(max-width: 760px)"), emOk = (v) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
   const f1 = dm.querySelector(".cta-steps[data-one] .cta-step2"), btnL = f1?.querySelector('button[type="submit"] .btn-label'), lbl0 = btnL?.textContent;

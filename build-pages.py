@@ -127,7 +127,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "490"  # bumped Dec 16 (refer page: standard form fields, +$600, bottom-aligned form, Back beside Submit, arrow box blue; /api/subscribe HubSpot CRM upsert)
+V = "491"  # bumped Dec 16 (refer page: standard form fields, +$600, bottom-aligned form, Back beside Submit, arrow box blue; /api/subscribe HubSpot CRM upsert)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
