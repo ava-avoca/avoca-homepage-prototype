@@ -278,3 +278,5 @@ html.tt-in .vox-acts { animation-delay: .58s; } html.tt-in .vox-pager { animatio
   /* step 2: the form scrolls (the layer itself takes the touch; it was pointer-events: none, so iOS wouldn't scroll it) */
   .vox-form { pointer-events: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
 }
+/* (Dec 16) Esteban: desktop: the pinned privacy links line up with the page's 32px left edge (Start over, the copy, the pager) */
+@media (min-width: 761px) { .vox-body .pc-line.pc-pin { padding-left: 32px; padding-right: 32px; } }
