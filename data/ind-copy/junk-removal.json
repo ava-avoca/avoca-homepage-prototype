@@ -1,0 +1,289 @@
+{
+  "slug": "junk-removal",
+  "scenario": "Cleanout: web lead for a garage cleanout, a couch-and-fridge call, then a quote to clear the rest",
+  "company": "Cartwheel Junk Removal",
+  "customer": "Brian K.",
+  "tech": "Jamal",
+  "techRole": "crew lead",
+  "leadSources": [
+    "Google Guaranteed",
+    "Yelp",
+    "Thumbtack",
+    "Angi",
+    "Nextdoor"
+  ],
+  "convert": [
+    [
+      "Hey Brian! Saw your request on Google for a garage cleanout.",
+      "in"
+    ],
+    [
+      "Yes! Can you come out this week?",
+      "out"
+    ],
+    [
+      "You’re booked for Thursday at 9 AM ✓",
+      "in"
+    ]
+  ],
+  "call": [
+    [
+      "Brian",
+      "I need an old couch and a fridge hauled away.",
+      "Issue Identified",
+      "id"
+    ],
+    [
+      "Avoca",
+      "I can get a crew out today between 2 and 4."
+    ],
+    [
+      "Brian",
+      "Can I talk to a person about the price?"
+    ],
+    [
+      "Avoca",
+      "Sure, connecting you with Tasha now.",
+      "Human Transfer",
+      "hu"
+    ]
+  ],
+  "outbound": {
+    "status": "More in the garage",
+    "touches": [
+      {
+        "k": "text",
+        "name": "Cleanout Text",
+        "day": "Day 1",
+        "bubbles": [
+          [
+            "Hi Brian, it’s Cartwheel Junk Removal. Jamal saw more in the garage. Want a quote to clear the rest?",
+            "in"
+          ],
+          [
+            "Sure, what would that run?",
+            "out"
+          ],
+          [
+            "Half a truck is $289, all in ✓",
+            "in"
+          ]
+        ]
+      },
+      {
+        "k": "mail",
+        "name": "Reminder Postcard",
+        "day": "Day 7",
+        "postcard": {
+          "brand": "Cartwheel Junk Removal",
+          "headline": "Get your garage back, Brian.",
+          "body": "Your cleanout quote is saved. Spring dates fill fast.",
+          "phone": "(404) 555-0156",
+          "cta": "Book your pickup"
+        }
+      },
+      {
+        "k": "call",
+        "name": "Follow-up Call",
+        "day": "Day 10",
+        "talk": [
+          [
+            "Avoca",
+            "Hi Brian, checking in on the cleanout quote we sent."
+          ],
+          [
+            "Brian",
+            "Good timing. Your postcard’s been on my fridge all week."
+          ],
+          [
+            "Avoca",
+            "Glad it made the cut! Want it cleared this month?"
+          ],
+          [
+            "Brian",
+            "Yes please. Does Saturday morning work?"
+          ],
+          [
+            "Avoca",
+            "You’re set for Saturday at 8 AM. Jamal’s crew will text first."
+          ]
+        ],
+        "result": "✓ Cleanout booked · Sat 8 AM"
+      }
+    ]
+  },
+  "job": {
+    "status": "Pickup with Jamal’s crew",
+    "texts": [
+      {
+        "k": "cal",
+        "name": "Appointment Reminder",
+        "day": "Day before",
+        "bubbles": [
+          [
+            "Hi Brian, it’s Cartwheel. Reminder: Jamal’s crew arrives tomorrow between 8 and 10 AM for your pickup.",
+            "in"
+          ],
+          [
+            "Perfect, see you then.",
+            "out"
+          ]
+        ],
+        "badge": "✓ Appointment confirmed"
+      },
+      {
+        "k": "eta",
+        "name": "On-the-Way Text",
+        "day": "8:15 AM",
+        "bubbles": [
+          [
+            "Good morning Brian! Jamal’s crew is on the way and will be there in about 15 minutes.",
+            "in"
+          ],
+          [
+            "Great, the garage is open.",
+            "out"
+          ]
+        ],
+        "badge": "ETA 8:30 AM"
+      },
+      {
+        "k": "star",
+        "name": "Happy Text",
+        "day": "2:00 PM",
+        "bubbles": [
+          [
+            "Thanks for choosing Cartwheel! How did Jamal’s crew do today?",
+            "in"
+          ],
+          [
+            "Fast, and they swept up after.",
+            "out"
+          ],
+          [
+            "So glad to hear it! Would you leave us a quick review?",
+            "in"
+          ]
+        ],
+        "badge": "★★★★★ New 5-star review"
+      }
+    ]
+  },
+  "journey": [
+    {
+      "lab": "Search",
+      "ev": "Brian finds you on Google",
+      "add": 0
+    },
+    {
+      "lab": "Reach out",
+      "ev": "Brian books a garage cleanout by text",
+      "add": 289
+    },
+    {
+      "lab": "Call",
+      "ev": "Brian calls and books a couch pickup",
+      "add": 199
+    },
+    {
+      "lab": "The job",
+      "ev": "Brian adds the old fridge after the job",
+      "add": 79
+    },
+    {
+      "lab": "Due again",
+      "ev": "Brian clears the rest of the garage",
+      "add": 289
+    }
+  ],
+  "coach": {
+    "locations": [
+      {
+        "lab": "Atlanta",
+        "name": "Keisha W.",
+        "sc": 92,
+        "r": [
+          92,
+          98,
+          95,
+          88
+        ],
+        "tot": [
+          4218,
+          91,
+          68
+        ]
+      },
+      {
+        "lab": "Marietta",
+        "name": "Andre L.",
+        "sc": 88,
+        "r": [
+          86,
+          94,
+          90,
+          82
+        ],
+        "tot": [
+          2904,
+          88,
+          64
+        ]
+      },
+      {
+        "lab": "Decatur",
+        "name": "Callie M.",
+        "sc": 95,
+        "r": [
+          96,
+          97,
+          98,
+          90
+        ],
+        "tot": [
+          1876,
+          93,
+          71
+        ]
+      },
+      {
+        "lab": "Alpharetta",
+        "name": "Devon R.",
+        "sc": 84,
+        "r": [
+          80,
+          90,
+          86,
+          79
+        ],
+        "tot": [
+          2311,
+          85,
+          61
+        ]
+      },
+      {
+        "lab": "Smyrna",
+        "name": "Priya N.",
+        "sc": 90,
+        "r": [
+          89,
+          95,
+          92,
+          85
+        ],
+        "tot": [
+          3140,
+          90,
+          66
+        ]
+      }
+    ],
+    "rubric": [
+      "Items captured",
+      "Process adherence",
+      "Friendly tone",
+      "Clear pricing"
+    ]
+  }
+}

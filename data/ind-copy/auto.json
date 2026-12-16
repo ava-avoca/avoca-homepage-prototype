@@ -1,0 +1,289 @@
+{
+  "slug": "auto",
+  "scenario": "Repair shop: web lead for squeaky brakes, a check-engine call, then the 60,000-mile service reminder",
+  "company": "Northgate Auto Care",
+  "customer": "Chris P.",
+  "tech": "Rico",
+  "techRole": "technician",
+  "leadSources": [
+    "Google",
+    "Yelp",
+    "RepairPal",
+    "CARFAX",
+    "Facebook"
+  ],
+  "convert": [
+    [
+      "Hey Chris! Saw your request on Google for a brake inspection.",
+      "in"
+    ],
+    [
+      "Yes! They squeak when I stop.",
+      "out"
+    ],
+    [
+      "You’re booked for Thursday at 9 AM ✓",
+      "in"
+    ]
+  ],
+  "call": [
+    [
+      "Chris",
+      "My check engine light just came on.",
+      "Issue Identified",
+      "id"
+    ],
+    [
+      "Avoca",
+      "We can look at it tomorrow at 8 AM."
+    ],
+    [
+      "Chris",
+      "Can I talk to a person about the cost?"
+    ],
+    [
+      "Avoca",
+      "Sure, connecting you with Ray now.",
+      "Human Transfer",
+      "hu"
+    ]
+  ],
+  "outbound": {
+    "status": "Due for 60K service",
+    "touches": [
+      {
+        "k": "text",
+        "name": "Service Text",
+        "day": "Day 1",
+        "bubbles": [
+          [
+            "Hi Chris, it’s Northgate Auto Care. Your car is due for its 60,000-mile service. Want to book it?",
+            "in"
+          ],
+          [
+            "Sure, what does it cost?",
+            "out"
+          ],
+          [
+            "$289, and we’ll check the brakes too ✓",
+            "in"
+          ]
+        ]
+      },
+      {
+        "k": "mail",
+        "name": "Reminder Postcard",
+        "day": "Day 7",
+        "postcard": {
+          "brand": "Northgate Auto Care",
+          "headline": "60,000 miles, Chris. Nice!",
+          "body": "Your service is due. Book it and get a free tire rotation.",
+          "phone": "(512) 555-0121",
+          "cta": "Book your service"
+        }
+      },
+      {
+        "k": "call",
+        "name": "Follow-up Call",
+        "day": "Day 10",
+        "talk": [
+          [
+            "Avoca",
+            "Hi Chris, checking in on your 60K service."
+          ],
+          [
+            "Chris",
+            "Good timing. Your postcard’s been on my fridge all week."
+          ],
+          [
+            "Avoca",
+            "Glad it made the cut! Want to bring it in this week?"
+          ],
+          [
+            "Chris",
+            "Yes please. Can I drop it off Friday?"
+          ],
+          [
+            "Avoca",
+            "You’re set for Friday at 8 AM. We’ll text you when it’s ready."
+          ]
+        ],
+        "result": "✓ Service booked · Fri 8 AM"
+      }
+    ]
+  },
+  "job": {
+    "status": "Brake job with Rico, your tech",
+    "texts": [
+      {
+        "k": "cal",
+        "name": "Appointment Reminder",
+        "day": "Day before",
+        "bubbles": [
+          [
+            "Hi Chris, it’s Northgate. Reminder: your brake service is tomorrow at 8 AM.",
+            "in"
+          ],
+          [
+            "Perfect, I’ll drop it off at 7:45.",
+            "out"
+          ]
+        ],
+        "badge": "✓ Appointment confirmed"
+      },
+      {
+        "k": "eta",
+        "name": "Ready Text",
+        "day": "3:30 PM",
+        "bubbles": [
+          [
+            "Hi Chris! Rico finished your brakes. Your car is ready for pickup.",
+            "in"
+          ],
+          [
+            "Great, I’ll be there at 5.",
+            "out"
+          ]
+        ],
+        "badge": "Ready for pickup"
+      },
+      {
+        "k": "star",
+        "name": "Happy Text",
+        "day": "6:00 PM",
+        "bubbles": [
+          [
+            "Thanks for choosing Northgate! How did Rico do today?",
+            "in"
+          ],
+          [
+            "Great. The brakes feel brand new.",
+            "out"
+          ],
+          [
+            "So glad to hear it! Would you leave us a quick review?",
+            "in"
+          ]
+        ],
+        "badge": "★★★★★ New 5-star review"
+      }
+    ]
+  },
+  "journey": [
+    {
+      "lab": "Search",
+      "ev": "Chris finds you on Google",
+      "add": 0
+    },
+    {
+      "lab": "Reach out",
+      "ev": "Chris books a brake job by text",
+      "add": 420
+    },
+    {
+      "lab": "Call",
+      "ev": "Chris calls about his check engine light",
+      "add": 180
+    },
+    {
+      "lab": "The job",
+      "ev": "Chris adds an oil change after the job",
+      "add": 79
+    },
+    {
+      "lab": "Due again",
+      "ev": "Chris books his 60K service",
+      "add": 289
+    }
+  ],
+  "coach": {
+    "locations": [
+      {
+        "lab": "Austin",
+        "name": "Gabby R.",
+        "sc": 92,
+        "r": [
+          92,
+          98,
+          95,
+          88
+        ],
+        "tot": [
+          4218,
+          91,
+          68
+        ]
+      },
+      {
+        "lab": "Round Rock",
+        "name": "Luis M.",
+        "sc": 88,
+        "r": [
+          86,
+          94,
+          90,
+          82
+        ],
+        "tot": [
+          2904,
+          88,
+          64
+        ]
+      },
+      {
+        "lab": "Cedar Park",
+        "name": "Tanya W.",
+        "sc": 95,
+        "r": [
+          96,
+          97,
+          98,
+          90
+        ],
+        "tot": [
+          1876,
+          93,
+          71
+        ]
+      },
+      {
+        "lab": "Pflugerville",
+        "name": "Brett K.",
+        "sc": 84,
+        "r": [
+          80,
+          90,
+          86,
+          79
+        ],
+        "tot": [
+          2311,
+          85,
+          61
+        ]
+      },
+      {
+        "lab": "Buda",
+        "name": "Amber J.",
+        "sc": 90,
+        "r": [
+          89,
+          95,
+          92,
+          85
+        ],
+        "tot": [
+          3140,
+          90,
+          66
+        ]
+      }
+    ],
+    "rubric": [
+      "Vehicle details",
+      "Process adherence",
+      "Friendly tone",
+      "Clear pricing"
+    ]
+  }
+}

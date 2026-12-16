@@ -1,0 +1,289 @@
+{
+  "slug": "roofing",
+  "scenario": "Storm damage: web lead for a free inspection, a hail-leak call with an insurance handoff, then a replacement estimate",
+  "company": "Stonebridge Roofing",
+  "customer": "Greg W.",
+  "tech": "Tony",
+  "techRole": "roofer",
+  "leadSources": [
+    "Google Guaranteed",
+    "Angi",
+    "Facebook",
+    "Nextdoor",
+    "Yelp"
+  ],
+  "convert": [
+    [
+      "Hey Greg! Saw your request on Google for a roof inspection.",
+      "in"
+    ],
+    [
+      "Yes! The hail hit us hard last night.",
+      "out"
+    ],
+    [
+      "Inspection booked for Thursday, 9 AM ✓",
+      "in"
+    ]
+  ],
+  "call": [
+    [
+      "Greg",
+      "Hail last night, and now there’s a leak upstairs.",
+      "Issue Identified",
+      "id"
+    ],
+    [
+      "Avoca",
+      "I can get an inspector out tomorrow, 8 to 10."
+    ],
+    [
+      "Greg",
+      "Can I talk to someone about insurance?"
+    ],
+    [
+      "Avoca",
+      "Sure, connecting you with Lisa now.",
+      "Human Transfer",
+      "hu"
+    ]
+  ],
+  "outbound": {
+    "status": "Due for a new roof",
+    "touches": [
+      {
+        "k": "text",
+        "name": "Estimate Text",
+        "day": "Day 1",
+        "bubbles": [
+          [
+            "Hi Greg, it’s Stonebridge Roofing. Tony found hail damage across your roof. Want a replacement estimate?",
+            "in"
+          ],
+          [
+            "Sure, will insurance cover it?",
+            "out"
+          ],
+          [
+            "Sent your estimate and claim photos ✓",
+            "in"
+          ]
+        ]
+      },
+      {
+        "k": "mail",
+        "name": "Reminder Postcard",
+        "day": "Day 7",
+        "postcard": {
+          "brand": "Stonebridge Roofing",
+          "headline": "Storm season isn’t over, Greg.",
+          "body": "Your roof estimate is saved. Book before the spring rush.",
+          "phone": "(214) 555-0164",
+          "cta": "Book your new roof"
+        }
+      },
+      {
+        "k": "call",
+        "name": "Follow-up Call",
+        "day": "Day 10",
+        "talk": [
+          [
+            "Avoca",
+            "Hi Greg, checking in on the roof estimate we sent."
+          ],
+          [
+            "Greg",
+            "Good timing. The adjuster just approved the claim."
+          ],
+          [
+            "Avoca",
+            "Great news! Want to get on the schedule?"
+          ],
+          [
+            "Greg",
+            "Yes please. Is next Friday open?"
+          ],
+          [
+            "Avoca",
+            "You’re set for Friday at 7 AM. Tony will text when he’s on his way."
+          ]
+        ],
+        "result": "✓ New roof booked · Fri 7 AM"
+      }
+    ]
+  },
+  "job": {
+    "status": "Leak repair with Tony, your roofer",
+    "texts": [
+      {
+        "k": "cal",
+        "name": "Appointment Reminder",
+        "day": "Day before",
+        "bubbles": [
+          [
+            "Hi Greg, it’s Stonebridge. Reminder: Tony will be there tomorrow between 8 and 10 AM to patch the leak.",
+            "in"
+          ],
+          [
+            "Perfect, see you then.",
+            "out"
+          ]
+        ],
+        "badge": "✓ Appointment confirmed"
+      },
+      {
+        "k": "eta",
+        "name": "On-the-Way Text",
+        "day": "8:15 AM",
+        "bubbles": [
+          [
+            "Good morning Greg! Tony is on the way and will be there in about 15 minutes.",
+            "in"
+          ],
+          [
+            "Great, the ladder spot’s clear.",
+            "out"
+          ]
+        ],
+        "badge": "ETA 8:30 AM"
+      },
+      {
+        "k": "star",
+        "name": "Happy Text",
+        "day": "2:00 PM",
+        "bubbles": [
+          [
+            "Thanks for choosing Stonebridge! How did Tony do today?",
+            "in"
+          ],
+          [
+            "He was great, and the yard’s spotless.",
+            "out"
+          ],
+          [
+            "So glad to hear it! Would you leave us a quick review?",
+            "in"
+          ]
+        ],
+        "badge": "★★★★★ New 5-star review"
+      }
+    ]
+  },
+  "journey": [
+    {
+      "lab": "Search",
+      "ev": "Greg finds you on Google",
+      "add": 0
+    },
+    {
+      "lab": "Reach out",
+      "ev": "Greg books an inspection by text",
+      "add": 0
+    },
+    {
+      "lab": "Call",
+      "ev": "Greg calls and books a leak repair",
+      "add": 650
+    },
+    {
+      "lab": "The job",
+      "ev": "Greg adds gutter guards after the job",
+      "add": 1400
+    },
+    {
+      "lab": "Due again",
+      "ev": "Greg books a new roof",
+      "add": 14500
+    }
+  ],
+  "coach": {
+    "locations": [
+      {
+        "lab": "Dallas",
+        "name": "Bianca T.",
+        "sc": 92,
+        "r": [
+          92,
+          98,
+          95,
+          88
+        ],
+        "tot": [
+          4218,
+          91,
+          68
+        ]
+      },
+      {
+        "lab": "Plano",
+        "name": "Cody H.",
+        "sc": 88,
+        "r": [
+          86,
+          94,
+          90,
+          82
+        ],
+        "tot": [
+          2904,
+          88,
+          64
+        ]
+      },
+      {
+        "lab": "Frisco",
+        "name": "Maya N.",
+        "sc": 95,
+        "r": [
+          96,
+          97,
+          98,
+          90
+        ],
+        "tot": [
+          1876,
+          93,
+          71
+        ]
+      },
+      {
+        "lab": "Arlington",
+        "name": "Jorge A.",
+        "sc": 84,
+        "r": [
+          80,
+          90,
+          86,
+          79
+        ],
+        "tot": [
+          2311,
+          85,
+          61
+        ]
+      },
+      {
+        "lab": "Fort Worth",
+        "name": "Kristen W.",
+        "sc": 90,
+        "r": [
+          89,
+          95,
+          92,
+          85
+        ],
+        "tot": [
+          3140,
+          90,
+          66
+        ]
+      }
+    ],
+    "rubric": [
+      "Insurance questions",
+      "Process adherence",
+      "Empathetic response",
+      "Inspection booked"
+    ]
+  }
+}

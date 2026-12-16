@@ -1,0 +1,289 @@
+{
+  "slug": "energy",
+  "scenario": "Heating oil: web lead for a delivery, an out-of-oil call, then automatic delivery",
+  "company": "Ridgeview Oil & Propane",
+  "customer": "Paul R.",
+  "tech": "Ed",
+  "techRole": "driver",
+  "leadSources": [
+    "Google",
+    "Facebook",
+    "Nextdoor",
+    "Yelp",
+    "HeatFleet"
+  ],
+  "convert": [
+    [
+      "Hey Paul! Saw your request on Google for a heating oil delivery.",
+      "in"
+    ],
+    [
+      "Yes! The tank’s under a quarter.",
+      "out"
+    ],
+    [
+      "Your delivery is set for Thursday ✓",
+      "in"
+    ]
+  ],
+  "call": [
+    [
+      "Paul",
+      "We’re out of oil and the furnace won’t start.",
+      "Issue Identified",
+      "id"
+    ],
+    [
+      "Avoca",
+      "I can get a driver out today between 1 and 3."
+    ],
+    [
+      "Paul",
+      "Can I ask someone about budget plans?"
+    ],
+    [
+      "Avoca",
+      "Sure, connecting you with Karen now.",
+      "Human Transfer",
+      "hu"
+    ]
+  ],
+  "outbound": {
+    "status": "Ran out last winter",
+    "touches": [
+      {
+        "k": "text",
+        "name": "Auto-Delivery Text",
+        "day": "Day 1",
+        "bubbles": [
+          [
+            "Hi Paul, it’s Ridgeview Oil & Propane. Want automatic delivery so you never run out again?",
+            "in"
+          ],
+          [
+            "Sure, what does it cost?",
+            "out"
+          ],
+          [
+            "No fee, and we fill before you’re low ✓",
+            "in"
+          ]
+        ]
+      },
+      {
+        "k": "mail",
+        "name": "Reminder Postcard",
+        "day": "Day 7",
+        "postcard": {
+          "brand": "Ridgeview",
+          "headline": "Never run out again, Paul.",
+          "body": "Switch to automatic delivery and lock in this winter’s price.",
+          "phone": "(508) 555-0134",
+          "cta": "Start auto-delivery"
+        }
+      },
+      {
+        "k": "call",
+        "name": "Follow-up Call",
+        "day": "Day 10",
+        "talk": [
+          [
+            "Avoca",
+            "Hi Paul, checking in on automatic delivery."
+          ],
+          [
+            "Paul",
+            "Good timing. Your postcard’s been on my fridge all week."
+          ],
+          [
+            "Avoca",
+            "Glad it made the cut! Start with a fill this week?"
+          ],
+          [
+            "Paul",
+            "Yes please. Is Friday morning open?"
+          ],
+          [
+            "Avoca",
+            "You’re set for Friday morning. Ed will text when he’s on his way."
+          ]
+        ],
+        "result": "✓ Auto-delivery started · Fri AM"
+      }
+    ]
+  },
+  "job": {
+    "status": "Oil delivery with Ed, your driver",
+    "texts": [
+      {
+        "k": "cal",
+        "name": "Appointment Reminder",
+        "day": "Day before",
+        "bubbles": [
+          [
+            "Hi Paul, it’s Ridgeview. Reminder: Ed will be there tomorrow between 8 and 10 AM to fill your tank.",
+            "in"
+          ],
+          [
+            "Perfect, see you then.",
+            "out"
+          ]
+        ],
+        "badge": "✓ Appointment confirmed"
+      },
+      {
+        "k": "eta",
+        "name": "On-the-Way Text",
+        "day": "8:15 AM",
+        "bubbles": [
+          [
+            "Good morning Paul! Ed is on the way and will be there in about 15 minutes.",
+            "in"
+          ],
+          [
+            "Great, the gate’s unlocked.",
+            "out"
+          ]
+        ],
+        "badge": "ETA 8:30 AM"
+      },
+      {
+        "k": "star",
+        "name": "Happy Text",
+        "day": "2:00 PM",
+        "bubbles": [
+          [
+            "Thanks for choosing Ridgeview! How did Ed do today?",
+            "in"
+          ],
+          [
+            "Great. In and out in ten minutes.",
+            "out"
+          ],
+          [
+            "So glad to hear it! Would you leave us a quick review?",
+            "in"
+          ]
+        ],
+        "badge": "★★★★★ New 5-star review"
+      }
+    ]
+  },
+  "journey": [
+    {
+      "lab": "Search",
+      "ev": "Paul finds you on Google",
+      "add": 0
+    },
+    {
+      "lab": "Reach out",
+      "ev": "Paul books an oil delivery by text",
+      "add": 650
+    },
+    {
+      "lab": "Call",
+      "ev": "Paul calls and books an emergency fill",
+      "add": 420
+    },
+    {
+      "lab": "The job",
+      "ev": "Paul adds a service plan after the job",
+      "add": 249
+    },
+    {
+      "lab": "Due again",
+      "ev": "Paul signs up for automatic delivery",
+      "add": 3200
+    }
+  ],
+  "coach": {
+    "locations": [
+      {
+        "lab": "Worcester",
+        "name": "Diane M.",
+        "sc": 92,
+        "r": [
+          92,
+          98,
+          95,
+          88
+        ],
+        "tot": [
+          4218,
+          91,
+          68
+        ]
+      },
+      {
+        "lab": "Shrewsbury",
+        "name": "Sean O.",
+        "sc": 88,
+        "r": [
+          86,
+          94,
+          90,
+          82
+        ],
+        "tot": [
+          2904,
+          88,
+          64
+        ]
+      },
+      {
+        "lab": "Framingham",
+        "name": "Renee B.",
+        "sc": 95,
+        "r": [
+          96,
+          97,
+          98,
+          90
+        ],
+        "tot": [
+          1876,
+          93,
+          71
+        ]
+      },
+      {
+        "lab": "Leominster",
+        "name": "Matt C.",
+        "sc": 84,
+        "r": [
+          80,
+          90,
+          86,
+          79
+        ],
+        "tot": [
+          2311,
+          85,
+          61
+        ]
+      },
+      {
+        "lab": "Auburn",
+        "name": "Joyce K.",
+        "sc": 90,
+        "r": [
+          89,
+          95,
+          92,
+          85
+        ],
+        "tot": [
+          3140,
+          90,
+          66
+        ]
+      }
+    ],
+    "rubric": [
+      "Tank level check",
+      "Plan offered",
+      "Empathetic response",
+      "Clear pricing"
+    ]
+  }
+}

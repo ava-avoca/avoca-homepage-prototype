@@ -1,0 +1,289 @@
+{
+  "slug": "plumbing",
+  "scenario": "Leaking water heater: web lead for a slow drain, a leak call, then a replacement quote months later",
+  "company": "Cedar Creek Plumbing",
+  "customer": "Ryan T.",
+  "tech": "Luis",
+  "techRole": "plumber",
+  "leadSources": [
+    "Google Guaranteed",
+    "Yelp",
+    "Angi",
+    "Thumbtack",
+    "Nextdoor"
+  ],
+  "convert": [
+    [
+      "Hey Ryan! Saw your request on Google for a slow kitchen drain.",
+      "in"
+    ],
+    [
+      "Yes! Can someone come look at it this week?",
+      "out"
+    ],
+    [
+      "You’re booked for Thursday at 9 AM ✓",
+      "in"
+    ]
+  ],
+  "call": [
+    [
+      "Ryan",
+      "Our water heater is leaking all over the garage.",
+      "Issue Identified",
+      "id"
+    ],
+    [
+      "Avoca",
+      "I can get a plumber out today between 2 and 4."
+    ],
+    [
+      "Ryan",
+      "Can I talk to someone about a new one?"
+    ],
+    [
+      "Avoca",
+      "Sure, connecting you with Megan now.",
+      "Human Transfer",
+      "hu"
+    ]
+  ],
+  "outbound": {
+    "status": "Water heater due",
+    "touches": [
+      {
+        "k": "text",
+        "name": "Replacement Text",
+        "day": "Day 1",
+        "bubbles": [
+          [
+            "Hi Ryan, it’s Cedar Creek Plumbing. Luis noted your water heater is 13 years old. Want a quote on a new one?",
+            "in"
+          ],
+          [
+            "Sure, what would that run?",
+            "out"
+          ],
+          [
+            "Sent you tank and tankless options, from $2,400 ✓",
+            "in"
+          ]
+        ]
+      },
+      {
+        "k": "mail",
+        "name": "Reminder Postcard",
+        "day": "Day 7",
+        "postcard": {
+          "brand": "Cedar Creek Plumbing",
+          "headline": "Still thinking it over, Ryan?",
+          "body": "Your water heater quote is saved. Lock in this year’s price.",
+          "phone": "(303) 555-0138",
+          "cta": "Book your install"
+        }
+      },
+      {
+        "k": "call",
+        "name": "Follow-up Call",
+        "day": "Day 10",
+        "talk": [
+          [
+            "Avoca",
+            "Hi Ryan, checking in on the water heater quote we sent."
+          ],
+          [
+            "Ryan",
+            "Good timing. Your postcard’s been on my fridge all week."
+          ],
+          [
+            "Avoca",
+            "Glad it made the cut! Want it in before winter?"
+          ],
+          [
+            "Ryan",
+            "Yes please. Does Friday morning work?"
+          ],
+          [
+            "Avoca",
+            "You’re set for Friday at 8 AM. Luis will text when he’s on his way."
+          ]
+        ],
+        "result": "✓ New water heater booked · Fri 8 AM"
+      }
+    ]
+  },
+  "job": {
+    "status": "Leak repair with Luis, your plumber",
+    "texts": [
+      {
+        "k": "cal",
+        "name": "Appointment Reminder",
+        "day": "Day before",
+        "bubbles": [
+          [
+            "Hi Ryan, it’s Cedar Creek. Reminder: Luis will be there tomorrow between 8 and 10 AM to fix the leak.",
+            "in"
+          ],
+          [
+            "Perfect, see you then.",
+            "out"
+          ]
+        ],
+        "badge": "✓ Appointment confirmed"
+      },
+      {
+        "k": "eta",
+        "name": "On-the-Way Text",
+        "day": "8:15 AM",
+        "bubbles": [
+          [
+            "Good morning Ryan! Luis is on the way and will be there in about 15 minutes.",
+            "in"
+          ],
+          [
+            "Great, I’ll leave the garage open.",
+            "out"
+          ]
+        ],
+        "badge": "ETA 8:30 AM"
+      },
+      {
+        "k": "star",
+        "name": "Happy Text",
+        "day": "2:00 PM",
+        "bubbles": [
+          [
+            "Thanks for choosing Cedar Creek! How did Luis do today?",
+            "in"
+          ],
+          [
+            "He was great. Quick, and he explained everything.",
+            "out"
+          ],
+          [
+            "So glad to hear it! Would you leave us a quick review?",
+            "in"
+          ]
+        ],
+        "badge": "★★★★★ New 5-star review"
+      }
+    ]
+  },
+  "journey": [
+    {
+      "lab": "Search",
+      "ev": "Ryan finds you on Google",
+      "add": 0
+    },
+    {
+      "lab": "Reach out",
+      "ev": "Ryan books a drain clearing by text",
+      "add": 189
+    },
+    {
+      "lab": "Call",
+      "ev": "Ryan calls and books a leak repair",
+      "add": 450
+    },
+    {
+      "lab": "The job",
+      "ev": "Ryan joins as a member after the job",
+      "add": 179
+    },
+    {
+      "lab": "Due again",
+      "ev": "Ryan books a new water heater",
+      "add": 2400
+    }
+  ],
+  "coach": {
+    "locations": [
+      {
+        "lab": "Denver",
+        "name": "Alicia M.",
+        "sc": 92,
+        "r": [
+          92,
+          98,
+          95,
+          88
+        ],
+        "tot": [
+          4218,
+          91,
+          68
+        ]
+      },
+      {
+        "lab": "Aurora",
+        "name": "Derrick J.",
+        "sc": 88,
+        "r": [
+          86,
+          94,
+          90,
+          82
+        ],
+        "tot": [
+          2904,
+          88,
+          64
+        ]
+      },
+      {
+        "lab": "Lakewood",
+        "name": "Hana S.",
+        "sc": 95,
+        "r": [
+          96,
+          97,
+          98,
+          90
+        ],
+        "tot": [
+          1876,
+          93,
+          71
+        ]
+      },
+      {
+        "lab": "Littleton",
+        "name": "Victor L.",
+        "sc": 84,
+        "r": [
+          80,
+          90,
+          86,
+          79
+        ],
+        "tot": [
+          2311,
+          85,
+          61
+        ]
+      },
+      {
+        "lab": "Westminster",
+        "name": "Paige R.",
+        "sc": 90,
+        "r": [
+          89,
+          95,
+          92,
+          85
+        ],
+        "tot": [
+          3140,
+          90,
+          66
+        ]
+      }
+    ],
+    "rubric": [
+      "Emergency triage",
+      "Membership offer",
+      "Empathetic response",
+      "Clear pricing"
+    ]
+  }
+}
