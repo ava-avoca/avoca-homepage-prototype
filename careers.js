@@ -180,6 +180,23 @@
     const n = parseInt(g.dataset.n, 10) || 100;
     const ms = (g.dataset.ms || "").split(",").filter(Boolean).map(Number); // employee numbers of the milestones (1-based)
     g.innerHTML = Array.from({ length: n }, (_, i) => (ms.includes(i + 1) ? '<i class="ms"></i>' : "<i></i>")).join("");
+    // (Dec 16, later) Esteban: phones: the milestone list "bounced" under the nav on iOS. The nav is position: fixed and the list
+    // was position: sticky; Safari moves the two against different viewports while its toolbar collapses, so they drifted apart.
+    // Now the in-flow list just scrolls, and a fixed copy (same mechanism as the nav, so they move together) takes over the
+    // moment the list reaches the nav, until the grid ends. Two IntersectionObservers, no scroll handler.
+    const msOl = document.querySelector(".cr-join .cr-ms");
+    if (msOl && "IntersectionObserver" in window && matchMedia("(max-width: 760px)").matches) {
+      const fx = msOl.cloneNode(true); fx.classList.add("cr-ms-fix"); fx.setAttribute("aria-hidden", "true");
+      fx.querySelectorAll("a").forEach((a) => a.setAttribute("tabindex", "-1"));
+      (msOl.closest(".cr-page") || document.body).appendChild(fx);
+      const topPx = () => fx.offsetTop || 64; // the fixed copy's top: right under the nav (careers.css)
+      let past = false, done = false;
+      const show = () => { const on = past && !done; fx.classList.toggle("on", on); fx.classList.toggle("end", done); msOl.style.visibility = on ? "hidden" : ""; };
+      const watch = (el, fn) => { let io; const mk = () => { io && io.disconnect(); io = new IntersectionObserver(([e]) => { fn(e); show(); }, { rootMargin: `-${fn === endFn ? topPx() + fx.offsetHeight : topPx()}px 0px 0px 0px`, threshold: [0, 1] }); io.observe(el); }; mk(); addEventListener("resize", mk); };
+      const startFn = (e) => { past = e.boundingClientRect.top < e.rootBounds.top + .5; };
+      const endFn = (e) => { done = !e.isIntersecting && e.boundingClientRect.bottom < e.rootBounds.top; };
+      watch(msOl, startFn); watch(g, endFn);
+    }
     const sq = [...g.children], msLi = [...document.querySelectorAll(".cr-ms li")];
     let lit = 0, raf = 0, hovering = () => 0;
     // tag under the last lit square: "N Employees" (the date was dropped, Carey Dec 10; when() is kept for the hc anchors)

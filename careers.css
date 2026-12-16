@@ -378,7 +378,6 @@ html.cr-intro .cr-title { visibility: hidden; }
 /* (Dec 16, later) Esteban: phones: the fill is set by an IntersectionObserver (careers.js), only as rows cross; the pinned list
    gets its own compositing layer so its row colour changes never repaint the page around it while scrolling */
 @media (max-width: 760px) {
-  .cr-ms { transform: translateZ(0); }
   .cr-gtag { transform: translateZ(0); }
   .cr-grid100 i { transition: background-color .3s ease, transform .3s ease; }
 }
@@ -387,3 +386,13 @@ html.cr-intro .cr-title { visibility: hidden; }
 @media (max-width: 760px) { .cr-join { padding-top: 0; } }
 /* (Dec 16) Esteban: header + description read as one block (16px); the CTA stays 32px off (.cr-lede gap). Pulls up by row-gap 36 - 16 */
 @media (max-width: 1023px) { .cr-hero-in > .cr-lede { margin-top: -20px; } }
+/* (Dec 16, later) Esteban: phones: the in-flow milestone list scrolls normally; a fixed copy (careers.js) sits under the nav while
+   the dots scroll past, so it moves with the nav instead of bouncing against it on iOS */
+@media (max-width: 760px) {
+  .cr-join .cr-ms { position: relative !important; top: auto !important; }
+  .cr-ms.cr-ms-fix { position: fixed !important; top: calc(64px + env(safe-area-inset-top, 0px)) !important; left: 0; right: 0; z-index: 60; margin: 0 !important;
+    visibility: hidden; pointer-events: none; transform: translate3d(0, 0, 0); }
+  .cr-ms.cr-ms-fix.on { visibility: visible; pointer-events: auto; }
+  .cr-ms.cr-ms-fix.end { transform: translate3d(0, -100%, 0); transition: transform .35s cubic-bezier(.4, 0, .2, 1), visibility 0s .35s; }
+}
+@media (min-width: 761px) { .cr-ms.cr-ms-fix { display: none; } }
