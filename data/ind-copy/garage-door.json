@@ -1,0 +1,289 @@
+{
+  "slug": "garage-door",
+  "scenario": "New door: web lead for a noisy door, a broken-spring call, then a new door quote",
+  "company": "Hometown Overhead Doors",
+  "customer": "Steve B.",
+  "tech": "Nate",
+  "techRole": "tech",
+  "leadSources": [
+    "Google Guaranteed",
+    "Yelp",
+    "Angi",
+    "Thumbtack",
+    "Nextdoor"
+  ],
+  "convert": [
+    [
+      "Hey Steve! Saw your request on Google for a noisy garage door.",
+      "in"
+    ],
+    [
+      "Yes! Can someone look at it this week?",
+      "out"
+    ],
+    [
+      "You’re booked for Thursday at 9 AM ✓",
+      "in"
+    ]
+  ],
+  "call": [
+    [
+      "Steve",
+      "My garage door won’t open. I think a spring broke.",
+      "Issue Identified",
+      "id"
+    ],
+    [
+      "Avoca",
+      "I can get a tech out today between 2 and 4."
+    ],
+    [
+      "Steve",
+      "Can I talk to a person about pricing?"
+    ],
+    [
+      "Avoca",
+      "Sure, connecting you with Amy now.",
+      "Human Transfer",
+      "hu"
+    ]
+  ],
+  "outbound": {
+    "status": "Due for a new door",
+    "touches": [
+      {
+        "k": "text",
+        "name": "Replacement Text",
+        "day": "Day 1",
+        "bubbles": [
+          [
+            "Hi Steve, it’s Hometown Overhead Doors. Nate noted your door is 20 years old. Want a quote on a new one?",
+            "in"
+          ],
+          [
+            "Sure, what would that run?",
+            "out"
+          ],
+          [
+            "Sent you three styles, starting at $1,850 ✓",
+            "in"
+          ]
+        ]
+      },
+      {
+        "k": "mail",
+        "name": "Reminder Postcard",
+        "day": "Day 7",
+        "postcard": {
+          "brand": "Hometown",
+          "headline": "Ready for a quieter door, Steve?",
+          "body": "Your new door quote is saved. Lock in this year’s price before winter.",
+          "phone": "(612) 555-0146",
+          "cta": "Book your install"
+        }
+      },
+      {
+        "k": "call",
+        "name": "Follow-up Call",
+        "day": "Day 10",
+        "talk": [
+          [
+            "Avoca",
+            "Hi Steve, checking in on the door quote we sent."
+          ],
+          [
+            "Steve",
+            "Good timing. Your postcard’s been on my fridge all week."
+          ],
+          [
+            "Avoca",
+            "Glad it made the cut! Want it in before the snow?"
+          ],
+          [
+            "Steve",
+            "Yes please. Does Friday morning work?"
+          ],
+          [
+            "Avoca",
+            "You’re set for Friday at 8 AM. Nate will text when he’s on his way."
+          ]
+        ],
+        "result": "✓ New door booked · Fri 8 AM"
+      }
+    ]
+  },
+  "job": {
+    "status": "Spring repair with Nate, your tech",
+    "texts": [
+      {
+        "k": "cal",
+        "name": "Appointment Reminder",
+        "day": "Day before",
+        "bubbles": [
+          [
+            "Hi Steve, it’s Hometown. Reminder: Nate will be there tomorrow between 8 and 10 AM to fix your spring.",
+            "in"
+          ],
+          [
+            "Perfect, see you then.",
+            "out"
+          ]
+        ],
+        "badge": "✓ Appointment confirmed"
+      },
+      {
+        "k": "eta",
+        "name": "On-the-Way Text",
+        "day": "8:15 AM",
+        "bubbles": [
+          [
+            "Good morning Steve! Nate is on the way and will be there in about 15 minutes.",
+            "in"
+          ],
+          [
+            "Great, I’ll leave the side door open.",
+            "out"
+          ]
+        ],
+        "badge": "ETA 8:30 AM"
+      },
+      {
+        "k": "star",
+        "name": "Happy Text",
+        "day": "2:00 PM",
+        "bubbles": [
+          [
+            "Thanks for choosing Hometown! How did Nate do today?",
+            "in"
+          ],
+          [
+            "Great. The door’s quiet for the first time in years.",
+            "out"
+          ],
+          [
+            "So glad to hear it! Would you leave us a quick review?",
+            "in"
+          ]
+        ],
+        "badge": "★★★★★ New 5-star review"
+      }
+    ]
+  },
+  "journey": [
+    {
+      "lab": "Search",
+      "ev": "Steve finds you on Google",
+      "add": 0
+    },
+    {
+      "lab": "Reach out",
+      "ev": "Steve books a door tune-up by text",
+      "add": 129
+    },
+    {
+      "lab": "Call",
+      "ev": "Steve calls and books a spring repair",
+      "add": 380
+    },
+    {
+      "lab": "The job",
+      "ev": "Steve joins as a member after the job",
+      "add": 99
+    },
+    {
+      "lab": "Due again",
+      "ev": "Steve books a new garage door",
+      "add": 1850
+    }
+  ],
+  "coach": {
+    "locations": [
+      {
+        "lab": "Minneapolis",
+        "name": "Erica J.",
+        "sc": 92,
+        "r": [
+          92,
+          98,
+          95,
+          88
+        ],
+        "tot": [
+          4218,
+          91,
+          68
+        ]
+      },
+      {
+        "lab": "St. Paul",
+        "name": "Logan P.",
+        "sc": 88,
+        "r": [
+          86,
+          94,
+          90,
+          82
+        ],
+        "tot": [
+          2904,
+          88,
+          64
+        ]
+      },
+      {
+        "lab": "Bloomington",
+        "name": "Mei C.",
+        "sc": 95,
+        "r": [
+          96,
+          97,
+          98,
+          90
+        ],
+        "tot": [
+          1876,
+          93,
+          71
+        ]
+      },
+      {
+        "lab": "Plymouth",
+        "name": "Travis K.",
+        "sc": 84,
+        "r": [
+          80,
+          90,
+          86,
+          79
+        ],
+        "tot": [
+          2311,
+          85,
+          61
+        ]
+      },
+      {
+        "lab": "Eagan",
+        "name": "Holly R.",
+        "sc": 90,
+        "r": [
+          89,
+          95,
+          92,
+          85
+        ],
+        "tot": [
+          3140,
+          90,
+          66
+        ]
+      }
+    ],
+    "rubric": [
+      "Safety check",
+      "Process adherence",
+      "Empathetic response",
+      "Clear pricing"
+    ]
+  }
+}

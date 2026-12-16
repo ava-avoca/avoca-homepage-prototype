@@ -1,0 +1,289 @@
+{
+  "slug": "movers",
+  "scenario": "Quote to booking: web lead for a moving quote, an early-closing call, then locking in the date",
+  "company": "Lantern Moving Co.",
+  "customer": "Jason L.",
+  "tech": "Mateo",
+  "techRole": "crew lead",
+  "leadSources": [
+    "Google Guaranteed",
+    "Yelp",
+    "Thumbtack",
+    "Angi",
+    "Moving.com"
+  ],
+  "convert": [
+    [
+      "Hey Jason! Saw your request on Google for a moving quote.",
+      "in"
+    ],
+    [
+      "Yes! A 2-bedroom, moving on the 30th.",
+      "out"
+    ],
+    [
+      "Video estimate set for Thursday, 9 AM ✓",
+      "in"
+    ]
+  ],
+  "call": [
+    [
+      "Jason",
+      "We close early and need to move a week sooner.",
+      "Issue Identified",
+      "id"
+    ],
+    [
+      "Avoca",
+      "I can move your estimate to tomorrow at 10."
+    ],
+    [
+      "Jason",
+      "Can I talk to someone about packing?"
+    ],
+    [
+      "Avoca",
+      "Sure, connecting you with Nicole now.",
+      "Human Transfer",
+      "hu"
+    ]
+  ],
+  "outbound": {
+    "status": "Moving on the 30th",
+    "touches": [
+      {
+        "k": "text",
+        "name": "Quote Text",
+        "day": "Day 1",
+        "bubbles": [
+          [
+            "Hi Jason, it’s Lantern Moving Co. Your quote for the 30th is ready. Want to lock in the date?",
+            "in"
+          ],
+          [
+            "Sure, what’s the total?",
+            "out"
+          ],
+          [
+            "$1,640 for a crew of 3, all in ✓",
+            "in"
+          ]
+        ]
+      },
+      {
+        "k": "mail",
+        "name": "Reminder Postcard",
+        "day": "Day 7",
+        "postcard": {
+          "brand": "Lantern Moving Co.",
+          "headline": "Moving day’s coming, Jason.",
+          "body": "Your quote is saved, but end-of-month dates go fast.",
+          "phone": "(312) 555-0147",
+          "cta": "Lock in your date"
+        }
+      },
+      {
+        "k": "call",
+        "name": "Follow-up Call",
+        "day": "Day 10",
+        "talk": [
+          [
+            "Avoca",
+            "Hi Jason, checking in on your moving quote."
+          ],
+          [
+            "Jason",
+            "Good timing. Your postcard’s been on my fridge all week."
+          ],
+          [
+            "Avoca",
+            "Glad it made the cut! Want to lock in the 30th?"
+          ],
+          [
+            "Jason",
+            "Yes please. Can you start at 8?"
+          ],
+          [
+            "Avoca",
+            "You’re set for the 30th at 8 AM. Mateo’s crew will text first."
+          ]
+        ],
+        "result": "✓ Move booked · 30th, 8 AM"
+      }
+    ]
+  },
+  "job": {
+    "status": "Your move with Mateo’s crew",
+    "texts": [
+      {
+        "k": "cal",
+        "name": "Appointment Reminder",
+        "day": "Day before",
+        "bubbles": [
+          [
+            "Hi Jason, it’s Lantern. Reminder: Mateo’s crew arrives tomorrow between 8 and 10 AM for your move.",
+            "in"
+          ],
+          [
+            "Perfect, see you then.",
+            "out"
+          ]
+        ],
+        "badge": "✓ Appointment confirmed"
+      },
+      {
+        "k": "eta",
+        "name": "On-the-Way Text",
+        "day": "8:15 AM",
+        "bubbles": [
+          [
+            "Good morning Jason! Mateo’s crew is on the way and will be there in about 15 minutes.",
+            "in"
+          ],
+          [
+            "Great, I saved the spot out front.",
+            "out"
+          ]
+        ],
+        "badge": "ETA 8:30 AM"
+      },
+      {
+        "k": "star",
+        "name": "Happy Text",
+        "day": "2:00 PM",
+        "bubbles": [
+          [
+            "Thanks for choosing Lantern! How did Mateo’s crew do today?",
+            "in"
+          ],
+          [
+            "Great. Not a scratch on anything.",
+            "out"
+          ],
+          [
+            "So glad to hear it! Would you leave us a quick review?",
+            "in"
+          ]
+        ],
+        "badge": "★★★★★ New 5-star review"
+      }
+    ]
+  },
+  "journey": [
+    {
+      "lab": "Search",
+      "ev": "Jason finds you on Google",
+      "add": 0
+    },
+    {
+      "lab": "Reach out",
+      "ev": "Jason books an estimate by text",
+      "add": 0
+    },
+    {
+      "lab": "Call",
+      "ev": "Jason calls and books his move",
+      "add": 1640
+    },
+    {
+      "lab": "The job",
+      "ev": "Jason adds packing on moving day",
+      "add": 480
+    },
+    {
+      "lab": "Due again",
+      "ev": "Jason books his next move",
+      "add": 1900
+    }
+  ],
+  "coach": {
+    "locations": [
+      {
+        "lab": "Chicago",
+        "name": "Sofia R.",
+        "sc": 92,
+        "r": [
+          92,
+          98,
+          95,
+          88
+        ],
+        "tot": [
+          4218,
+          91,
+          68
+        ]
+      },
+      {
+        "lab": "Evanston",
+        "name": "Grant H.",
+        "sc": 88,
+        "r": [
+          86,
+          94,
+          90,
+          82
+        ],
+        "tot": [
+          2904,
+          88,
+          64
+        ]
+      },
+      {
+        "lab": "Naperville",
+        "name": "Leah K.",
+        "sc": 95,
+        "r": [
+          96,
+          97,
+          98,
+          90
+        ],
+        "tot": [
+          1876,
+          93,
+          71
+        ]
+      },
+      {
+        "lab": "Oak Park",
+        "name": "Marcus T.",
+        "sc": 84,
+        "r": [
+          80,
+          90,
+          86,
+          79
+        ],
+        "tot": [
+          2311,
+          85,
+          61
+        ]
+      },
+      {
+        "lab": "Schaumburg",
+        "name": "Nina D.",
+        "sc": 90,
+        "r": [
+          89,
+          95,
+          92,
+          85
+        ],
+        "tot": [
+          3140,
+          90,
+          66
+        ]
+      }
+    ],
+    "rubric": [
+      "Inventory captured",
+      "Date confirmed",
+      "Friendly tone",
+      "Clear pricing"
+    ]
+  }
+}

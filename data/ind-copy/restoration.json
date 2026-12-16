@@ -1,0 +1,289 @@
+{
+  "slug": "restoration",
+  "scenario": "Water damage: web lead for a mold inspection, a burst-pipe call with an insurance handoff, then the rebuild estimate",
+  "company": "Northpoint Restoration",
+  "customer": "Scott H.",
+  "tech": "Ben",
+  "techRole": "technician",
+  "leadSources": [
+    "Google Guaranteed",
+    "Yelp",
+    "Angi",
+    "Nextdoor",
+    "Thumbtack"
+  ],
+  "convert": [
+    [
+      "Hey Scott! Saw your request on Google for a mold inspection.",
+      "in"
+    ],
+    [
+      "Yes! The basement smells musty.",
+      "out"
+    ],
+    [
+      "You’re booked for Thursday at 9 AM ✓",
+      "in"
+    ]
+  ],
+  "call": [
+    [
+      "Scott",
+      "A pipe burst and the basement is flooding.",
+      "Issue Identified",
+      "id"
+    ],
+    [
+      "Avoca",
+      "I can get a crew to you within the hour."
+    ],
+    [
+      "Scott",
+      "Can I talk to a person about insurance?"
+    ],
+    [
+      "Avoca",
+      "Sure, connecting you with Dana now.",
+      "Human Transfer",
+      "hu"
+    ]
+  ],
+  "outbound": {
+    "status": "Ready for repairs",
+    "touches": [
+      {
+        "k": "text",
+        "name": "Rebuild Text",
+        "day": "Day 1",
+        "bubbles": [
+          [
+            "Hi Scott, it’s Northpoint Restoration. Your basement is dry. Want an estimate for new drywall and floors?",
+            "in"
+          ],
+          [
+            "Sure, will insurance cover it?",
+            "out"
+          ],
+          [
+            "Sent it to you and your adjuster ✓",
+            "in"
+          ]
+        ]
+      },
+      {
+        "k": "mail",
+        "name": "Reminder Postcard",
+        "day": "Day 7",
+        "postcard": {
+          "brand": "Northpoint Restoration",
+          "headline": "Let’s finish your basement, Scott.",
+          "body": "Your repair estimate is saved, and we work with your insurer.",
+          "phone": "(206) 555-0138",
+          "cta": "Book your repairs"
+        }
+      },
+      {
+        "k": "call",
+        "name": "Follow-up Call",
+        "day": "Day 10",
+        "talk": [
+          [
+            "Avoca",
+            "Hi Scott, checking in on the repair estimate we sent."
+          ],
+          [
+            "Scott",
+            "Good timing. The claim just got approved."
+          ],
+          [
+            "Avoca",
+            "Great news! Want to get started this month?"
+          ],
+          [
+            "Scott",
+            "Yes please. Is next Monday open?"
+          ],
+          [
+            "Avoca",
+            "You’re set for Monday at 8 AM. Ben will text when he’s on his way."
+          ]
+        ],
+        "result": "✓ Repairs booked · Mon 8 AM"
+      }
+    ]
+  },
+  "job": {
+    "status": "Drying check with Ben, your tech",
+    "texts": [
+      {
+        "k": "cal",
+        "name": "Appointment Reminder",
+        "day": "Day before",
+        "bubbles": [
+          [
+            "Hi Scott, it’s Northpoint. Reminder: Ben will be there tomorrow between 8 and 10 AM for a drying check.",
+            "in"
+          ],
+          [
+            "Perfect, see you then.",
+            "out"
+          ]
+        ],
+        "badge": "✓ Appointment confirmed"
+      },
+      {
+        "k": "eta",
+        "name": "On-the-Way Text",
+        "day": "8:15 AM",
+        "bubbles": [
+          [
+            "Good morning Scott! Ben is on the way and will be there in about 15 minutes.",
+            "in"
+          ],
+          [
+            "Great, the side door’s open.",
+            "out"
+          ]
+        ],
+        "badge": "ETA 8:30 AM"
+      },
+      {
+        "k": "star",
+        "name": "Happy Text",
+        "day": "2:00 PM",
+        "bubbles": [
+          [
+            "Thanks for choosing Northpoint! How did Ben do today?",
+            "in"
+          ],
+          [
+            "Great. He kept us in the loop every day.",
+            "out"
+          ],
+          [
+            "So glad to hear it! Would you leave us a quick review?",
+            "in"
+          ]
+        ],
+        "badge": "★★★★★ New 5-star review"
+      }
+    ]
+  },
+  "journey": [
+    {
+      "lab": "Search",
+      "ev": "Scott finds you on Google",
+      "add": 0
+    },
+    {
+      "lab": "Reach out",
+      "ev": "Scott books a mold inspection by text",
+      "add": 350
+    },
+    {
+      "lab": "Call",
+      "ev": "Scott calls and books an emergency cleanup",
+      "add": 3800
+    },
+    {
+      "lab": "The job",
+      "ev": "Scott adds mold treatment after the job",
+      "add": 1200
+    },
+    {
+      "lab": "Due again",
+      "ev": "Scott books his basement rebuild",
+      "add": 14000
+    }
+  ],
+  "coach": {
+    "locations": [
+      {
+        "lab": "Seattle",
+        "name": "Hailey S.",
+        "sc": 92,
+        "r": [
+          92,
+          98,
+          95,
+          88
+        ],
+        "tot": [
+          4218,
+          91,
+          68
+        ]
+      },
+      {
+        "lab": "Bellevue",
+        "name": "Ivan P.",
+        "sc": 88,
+        "r": [
+          86,
+          94,
+          90,
+          82
+        ],
+        "tot": [
+          2904,
+          88,
+          64
+        ]
+      },
+      {
+        "lab": "Tacoma",
+        "name": "Jasmine L.",
+        "sc": 95,
+        "r": [
+          96,
+          97,
+          98,
+          90
+        ],
+        "tot": [
+          1876,
+          93,
+          71
+        ]
+      },
+      {
+        "lab": "Everett",
+        "name": "Cole B.",
+        "sc": 84,
+        "r": [
+          80,
+          90,
+          86,
+          79
+        ],
+        "tot": [
+          2311,
+          85,
+          61
+        ]
+      },
+      {
+        "lab": "Redmond",
+        "name": "Rachel A.",
+        "sc": 90,
+        "r": [
+          89,
+          95,
+          92,
+          85
+        ],
+        "tot": [
+          3140,
+          90,
+          66
+        ]
+      }
+    ],
+    "rubric": [
+      "Damage triage",
+      "Insurance details",
+      "Empathetic response",
+      "Crew dispatched"
+    ]
+  }
+}

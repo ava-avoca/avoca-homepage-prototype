@@ -1,0 +1,289 @@
+{
+  "slug": "home-services",
+  "scenario": "Remodel: web lead for a shower conversion, a cracked-tub call with a financing handoff, then new windows",
+  "company": "Hearthstone Home Services",
+  "customer": "Dan W.",
+  "tech": "Eli",
+  "techRole": "installer",
+  "leadSources": [
+    "Google Guaranteed",
+    "Angi",
+    "Thumbtack",
+    "Houzz",
+    "Nextdoor"
+  ],
+  "convert": [
+    [
+      "Hey Dan! Saw your request on Google for a shower conversion.",
+      "in"
+    ],
+    [
+      "Yes! Can someone come measure this week?",
+      "out"
+    ],
+    [
+      "Your free estimate is Thursday at 9 AM ✓",
+      "in"
+    ]
+  ],
+  "call": [
+    [
+      "Dan",
+      "Our tub is cracked and we want a walk-in shower.",
+      "Issue Identified",
+      "id"
+    ],
+    [
+      "Avoca",
+      "I can get a designer out tomorrow between 10 and 12."
+    ],
+    [
+      "Dan",
+      "Can I talk to a person about financing?"
+    ],
+    [
+      "Avoca",
+      "Sure, connecting you with Anna now.",
+      "Human Transfer",
+      "hu"
+    ]
+  ],
+  "outbound": {
+    "status": "Due for new windows",
+    "touches": [
+      {
+        "k": "text",
+        "name": "Windows Text",
+        "day": "Day 1",
+        "bubbles": [
+          [
+            "Hi Dan, it’s Hearthstone Home Services. Eli noted a few drafty windows. Want a quote on new ones?",
+            "in"
+          ],
+          [
+            "Sure, what would that run?",
+            "out"
+          ],
+          [
+            "Sent you three options, from $650 a window ✓",
+            "in"
+          ]
+        ]
+      },
+      {
+        "k": "mail",
+        "name": "Reminder Postcard",
+        "day": "Day 7",
+        "postcard": {
+          "brand": "Hearthstone",
+          "headline": "Feel that draft, Dan?",
+          "body": "Your window quote is saved. Lock in this year’s price before winter.",
+          "phone": "(704) 555-0143",
+          "cta": "Book your install"
+        }
+      },
+      {
+        "k": "call",
+        "name": "Follow-up Call",
+        "day": "Day 10",
+        "talk": [
+          [
+            "Avoca",
+            "Hi Dan, checking in on the window quote we sent."
+          ],
+          [
+            "Dan",
+            "Good timing. Your postcard’s been on my fridge all week."
+          ],
+          [
+            "Avoca",
+            "Glad it made the cut! Want them in before winter?"
+          ],
+          [
+            "Dan",
+            "Yes please. Does Friday morning work?"
+          ],
+          [
+            "Avoca",
+            "You’re set for Friday at 8 AM. Eli will text when he’s on his way."
+          ]
+        ],
+        "result": "✓ Window install booked · Fri 8 AM"
+      }
+    ]
+  },
+  "job": {
+    "status": "New shower with Eli, your installer",
+    "texts": [
+      {
+        "k": "cal",
+        "name": "Appointment Reminder",
+        "day": "Day before",
+        "bubbles": [
+          [
+            "Hi Dan, it’s Hearthstone. Reminder: Eli will be there tomorrow between 8 and 10 AM to start your shower.",
+            "in"
+          ],
+          [
+            "Perfect, see you then.",
+            "out"
+          ]
+        ],
+        "badge": "✓ Appointment confirmed"
+      },
+      {
+        "k": "eta",
+        "name": "On-the-Way Text",
+        "day": "8:15 AM",
+        "bubbles": [
+          [
+            "Good morning Dan! Eli is on the way and will be there in about 15 minutes.",
+            "in"
+          ],
+          [
+            "Great, I’ll put the coffee on.",
+            "out"
+          ]
+        ],
+        "badge": "ETA 8:30 AM"
+      },
+      {
+        "k": "star",
+        "name": "Happy Text",
+        "day": "2:00 PM",
+        "bubbles": [
+          [
+            "Thanks for choosing Hearthstone! How did Eli do today?",
+            "in"
+          ],
+          [
+            "He was great, and he cleaned up after.",
+            "out"
+          ],
+          [
+            "So glad to hear it! Would you leave us a quick review?",
+            "in"
+          ]
+        ],
+        "badge": "★★★★★ New 5-star review"
+      }
+    ]
+  },
+  "journey": [
+    {
+      "lab": "Search",
+      "ev": "Dan finds you on Google",
+      "add": 0
+    },
+    {
+      "lab": "Reach out",
+      "ev": "Dan books a free estimate by text",
+      "add": 0
+    },
+    {
+      "lab": "Call",
+      "ev": "Dan calls and books a walk-in shower",
+      "add": 9800
+    },
+    {
+      "lab": "The job",
+      "ev": "Dan adds grab bars after the job",
+      "add": 350
+    },
+    {
+      "lab": "Due again",
+      "ev": "Dan books new windows",
+      "add": 6500
+    }
+  ],
+  "coach": {
+    "locations": [
+      {
+        "lab": "Charlotte",
+        "name": "Courtney L.",
+        "sc": 92,
+        "r": [
+          92,
+          98,
+          95,
+          88
+        ],
+        "tot": [
+          4218,
+          91,
+          68
+        ]
+      },
+      {
+        "lab": "Concord",
+        "name": "Jamie F.",
+        "sc": 88,
+        "r": [
+          86,
+          94,
+          90,
+          82
+        ],
+        "tot": [
+          2904,
+          88,
+          64
+        ]
+      },
+      {
+        "lab": "Matthews",
+        "name": "Renata G.",
+        "sc": 95,
+        "r": [
+          96,
+          97,
+          98,
+          90
+        ],
+        "tot": [
+          1876,
+          93,
+          71
+        ]
+      },
+      {
+        "lab": "Huntersville",
+        "name": "Kyle S.",
+        "sc": 84,
+        "r": [
+          80,
+          90,
+          86,
+          79
+        ],
+        "tot": [
+          2311,
+          85,
+          61
+        ]
+      },
+      {
+        "lab": "Gastonia",
+        "name": "Whitney P.",
+        "sc": 90,
+        "r": [
+          89,
+          95,
+          92,
+          85
+        ],
+        "tot": [
+          3140,
+          90,
+          66
+        ]
+      }
+    ],
+    "rubric": [
+      "Project scoped",
+      "Financing offered",
+      "Empathetic response",
+      "Estimate booked"
+    ]
+  }
+}

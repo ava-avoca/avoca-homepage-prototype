@@ -1,0 +1,289 @@
+{
+  "slug": "pest-control",
+  "scenario": "Quarterly plan: web lead for ants, a roach call, then the quarterly plan offer",
+  "company": "Fairway Pest Control",
+  "customer": "Mark D.",
+  "tech": "Carlos",
+  "techRole": "tech",
+  "leadSources": [
+    "Google Guaranteed",
+    "Yelp",
+    "Angi",
+    "Thumbtack",
+    "Nextdoor"
+  ],
+  "convert": [
+    [
+      "Hey Mark! Saw your request on Google about ants in the kitchen.",
+      "in"
+    ],
+    [
+      "Yes! Can someone come out this week?",
+      "out"
+    ],
+    [
+      "You’re booked for Thursday at 9 AM ✓",
+      "in"
+    ]
+  ],
+  "call": [
+    [
+      "Mark",
+      "We keep seeing roaches in the kitchen at night.",
+      "Issue Identified",
+      "id"
+    ],
+    [
+      "Avoca",
+      "I can get a tech out tomorrow between 8 and 10."
+    ],
+    [
+      "Mark",
+      "Can I talk to someone about a plan?"
+    ],
+    [
+      "Avoca",
+      "Sure, connecting you with Jess now.",
+      "Human Transfer",
+      "hu"
+    ]
+  ],
+  "outbound": {
+    "status": "Quarterly plan due",
+    "touches": [
+      {
+        "k": "text",
+        "name": "Plan Text",
+        "day": "Day 1",
+        "bubbles": [
+          [
+            "Hi Mark, it’s Fairway Pest Control. Carlos says the ants could come back. Want quarterly service?",
+            "in"
+          ],
+          [
+            "Sure, what does that cost?",
+            "out"
+          ],
+          [
+            "Plans start at $49 a month ✓",
+            "in"
+          ]
+        ]
+      },
+      {
+        "k": "mail",
+        "name": "Reminder Postcard",
+        "day": "Day 7",
+        "postcard": {
+          "brand": "Fairway Pest Control",
+          "headline": "Keep the bugs out, Mark.",
+          "body": "Your quarterly plan is saved. Start before the spring swarms.",
+          "phone": "(813) 555-0138",
+          "cta": "Start your plan"
+        }
+      },
+      {
+        "k": "call",
+        "name": "Follow-up Call",
+        "day": "Day 10",
+        "talk": [
+          [
+            "Avoca",
+            "Hi Mark, checking in on the quarterly plan we sent."
+          ],
+          [
+            "Mark",
+            "Good timing. Your postcard’s been on my fridge all week."
+          ],
+          [
+            "Avoca",
+            "Glad it made the cut! Want to start this month?"
+          ],
+          [
+            "Mark",
+            "Yes please. Does Friday morning work?"
+          ],
+          [
+            "Avoca",
+            "You’re set for Friday at 8 AM. Carlos will text when he’s on his way."
+          ]
+        ],
+        "result": "✓ Quarterly plan started · Fri 8 AM"
+      }
+    ]
+  },
+  "job": {
+    "status": "Treatment with Carlos, your tech",
+    "texts": [
+      {
+        "k": "cal",
+        "name": "Appointment Reminder",
+        "day": "Day before",
+        "bubbles": [
+          [
+            "Hi Mark, it’s Fairway. Reminder: Carlos will be there tomorrow between 8 and 10 AM for your treatment.",
+            "in"
+          ],
+          [
+            "Perfect, see you then.",
+            "out"
+          ]
+        ],
+        "badge": "✓ Appointment confirmed"
+      },
+      {
+        "k": "eta",
+        "name": "On-the-Way Text",
+        "day": "8:15 AM",
+        "bubbles": [
+          [
+            "Good morning Mark! Carlos is on the way and will be there in about 15 minutes.",
+            "in"
+          ],
+          [
+            "Great, the dog’s inside.",
+            "out"
+          ]
+        ],
+        "badge": "ETA 8:30 AM"
+      },
+      {
+        "k": "star",
+        "name": "Happy Text",
+        "day": "2:00 PM",
+        "bubbles": [
+          [
+            "Thanks for choosing Fairway! How did Carlos do today?",
+            "in"
+          ],
+          [
+            "He was great. Explained everything he treated.",
+            "out"
+          ],
+          [
+            "So glad to hear it! Would you leave us a quick review?",
+            "in"
+          ]
+        ],
+        "badge": "★★★★★ New 5-star review"
+      }
+    ]
+  },
+  "journey": [
+    {
+      "lab": "Search",
+      "ev": "Mark finds you on Google",
+      "add": 0
+    },
+    {
+      "lab": "Reach out",
+      "ev": "Mark books an ant treatment by text",
+      "add": 149
+    },
+    {
+      "lab": "Call",
+      "ev": "Mark calls and books a roach treatment",
+      "add": 225
+    },
+    {
+      "lab": "The job",
+      "ev": "Mark adds a mosquito plan after the job",
+      "add": 240
+    },
+    {
+      "lab": "Due again",
+      "ev": "Mark starts a quarterly plan",
+      "add": 588
+    }
+  ],
+  "coach": {
+    "locations": [
+      {
+        "lab": "Tampa",
+        "name": "Natalie V.",
+        "sc": 92,
+        "r": [
+          92,
+          98,
+          95,
+          88
+        ],
+        "tot": [
+          4218,
+          91,
+          68
+        ]
+      },
+      {
+        "lab": "St. Petersburg",
+        "name": "Omar S.",
+        "sc": 88,
+        "r": [
+          86,
+          94,
+          90,
+          82
+        ],
+        "tot": [
+          2904,
+          88,
+          64
+        ]
+      },
+      {
+        "lab": "Clearwater",
+        "name": "Gina P.",
+        "sc": 95,
+        "r": [
+          96,
+          97,
+          98,
+          90
+        ],
+        "tot": [
+          1876,
+          93,
+          71
+        ]
+      },
+      {
+        "lab": "Brandon",
+        "name": "Wes D.",
+        "sc": 84,
+        "r": [
+          80,
+          90,
+          86,
+          79
+        ],
+        "tot": [
+          2311,
+          85,
+          61
+        ]
+      },
+      {
+        "lab": "Wesley Chapel",
+        "name": "Tori L.",
+        "sc": 90,
+        "r": [
+          89,
+          95,
+          92,
+          85
+        ],
+        "tot": [
+          3140,
+          90,
+          66
+        ]
+      }
+    ],
+    "rubric": [
+      "Pest identified",
+      "Plan offered",
+      "Empathetic response",
+      "Clear pricing"
+    ]
+  }
+}

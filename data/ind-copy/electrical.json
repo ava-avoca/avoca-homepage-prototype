@@ -1,0 +1,289 @@
+{
+  "slug": "electrical",
+  "scenario": "Panel upgrade: web lead for an EV charger, an outlets-out call, then a panel upgrade quote",
+  "company": "Brightline Electric",
+  "customer": "Kevin S.",
+  "tech": "Andre",
+  "techRole": "electrician",
+  "leadSources": [
+    "Google Guaranteed",
+    "Yelp",
+    "Angi",
+    "Thumbtack",
+    "Nextdoor"
+  ],
+  "convert": [
+    [
+      "Hey Kevin! Saw your request on Google for an EV charger install.",
+      "in"
+    ],
+    [
+      "Yes! Can someone come take a look this week?",
+      "out"
+    ],
+    [
+      "You’re booked for Thursday at 9 AM ✓",
+      "in"
+    ]
+  ],
+  "call": [
+    [
+      "Kevin",
+      "Half my outlets just stopped working.",
+      "Issue Identified",
+      "id"
+    ],
+    [
+      "Avoca",
+      "I can get an electrician out today between 1 and 3."
+    ],
+    [
+      "Kevin",
+      "Can I talk to a person about pricing?"
+    ],
+    [
+      "Avoca",
+      "Sure, connecting you with Rachel now.",
+      "Human Transfer",
+      "hu"
+    ]
+  ],
+  "outbound": {
+    "status": "Panel upgrade due",
+    "touches": [
+      {
+        "k": "text",
+        "name": "Upgrade Text",
+        "day": "Day 1",
+        "bubbles": [
+          [
+            "Hi Kevin, it’s Brightline Electric. Andre noted your panel is near capacity. Want a quote on an upgrade?",
+            "in"
+          ],
+          [
+            "Sure, what would that run?",
+            "out"
+          ],
+          [
+            "Sent you two options, starting at $2,900 ✓",
+            "in"
+          ]
+        ]
+      },
+      {
+        "k": "mail",
+        "name": "Reminder Postcard",
+        "day": "Day 7",
+        "postcard": {
+          "brand": "Brightline Electric",
+          "headline": "Ready for more power, Kevin?",
+          "body": "Your panel quote is saved. Lock in this year’s price before spring.",
+          "phone": "(602) 555-0119",
+          "cta": "Book your upgrade"
+        }
+      },
+      {
+        "k": "call",
+        "name": "Follow-up Call",
+        "day": "Day 10",
+        "talk": [
+          [
+            "Avoca",
+            "Hi Kevin, checking in on the panel quote we sent."
+          ],
+          [
+            "Kevin",
+            "Good timing. The breaker tripped again last night."
+          ],
+          [
+            "Avoca",
+            "Let’s fix that for good. Want it done this month?"
+          ],
+          [
+            "Kevin",
+            "Yes please. Does Friday morning work?"
+          ],
+          [
+            "Avoca",
+            "You’re set for Friday at 8 AM. Andre will text when he’s on his way."
+          ]
+        ],
+        "result": "✓ Panel upgrade booked · Fri 8 AM"
+      }
+    ]
+  },
+  "job": {
+    "status": "Outlet repair with Andre, your tech",
+    "texts": [
+      {
+        "k": "cal",
+        "name": "Appointment Reminder",
+        "day": "Day before",
+        "bubbles": [
+          [
+            "Hi Kevin, it’s Brightline. Reminder: Andre will be there tomorrow between 8 and 10 AM to fix your outlets.",
+            "in"
+          ],
+          [
+            "Perfect, see you then.",
+            "out"
+          ]
+        ],
+        "badge": "✓ Appointment confirmed"
+      },
+      {
+        "k": "eta",
+        "name": "On-the-Way Text",
+        "day": "8:15 AM",
+        "bubbles": [
+          [
+            "Good morning Kevin! Andre is on the way and will be there in about 15 minutes.",
+            "in"
+          ],
+          [
+            "Great, the dog’s inside.",
+            "out"
+          ]
+        ],
+        "badge": "ETA 8:30 AM"
+      },
+      {
+        "k": "star",
+        "name": "Happy Text",
+        "day": "2:00 PM",
+        "bubbles": [
+          [
+            "Thanks for choosing Brightline! How did Andre do today?",
+            "in"
+          ],
+          [
+            "He was great. Found the problem in minutes.",
+            "out"
+          ],
+          [
+            "So glad to hear it! Would you leave us a quick review?",
+            "in"
+          ]
+        ],
+        "badge": "★★★★★ New 5-star review"
+      }
+    ]
+  },
+  "journey": [
+    {
+      "lab": "Search",
+      "ev": "Kevin finds you on Google",
+      "add": 0
+    },
+    {
+      "lab": "Reach out",
+      "ev": "Kevin books an EV charger by text",
+      "add": 1200
+    },
+    {
+      "lab": "Call",
+      "ev": "Kevin calls and books an outlet repair",
+      "add": 350
+    },
+    {
+      "lab": "The job",
+      "ev": "Kevin joins as a member after the job",
+      "add": 149
+    },
+    {
+      "lab": "Due again",
+      "ev": "Kevin books a panel upgrade",
+      "add": 2900
+    }
+  ],
+  "coach": {
+    "locations": [
+      {
+        "lab": "Phoenix",
+        "name": "Rosa G.",
+        "sc": 92,
+        "r": [
+          92,
+          98,
+          95,
+          88
+        ],
+        "tot": [
+          4218,
+          91,
+          68
+        ]
+      },
+      {
+        "lab": "Mesa",
+        "name": "Tyler B.",
+        "sc": 88,
+        "r": [
+          86,
+          94,
+          90,
+          82
+        ],
+        "tot": [
+          2904,
+          88,
+          64
+        ]
+      },
+      {
+        "lab": "Chandler",
+        "name": "Imani K.",
+        "sc": 95,
+        "r": [
+          96,
+          97,
+          98,
+          90
+        ],
+        "tot": [
+          1876,
+          93,
+          71
+        ]
+      },
+      {
+        "lab": "Scottsdale",
+        "name": "Owen F.",
+        "sc": 84,
+        "r": [
+          80,
+          90,
+          86,
+          79
+        ],
+        "tot": [
+          2311,
+          85,
+          61
+        ]
+      },
+      {
+        "lab": "Glendale",
+        "name": "Lauren C.",
+        "sc": 90,
+        "r": [
+          89,
+          95,
+          92,
+          85
+        ],
+        "tot": [
+          3140,
+          90,
+          66
+        ]
+      }
+    ],
+    "rubric": [
+      "Safety screening",
+      "Process adherence",
+      "Empathetic response",
+      "Clear pricing"
+    ]
+  }
+}
