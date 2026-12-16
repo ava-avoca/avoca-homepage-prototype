@@ -155,6 +155,38 @@
   {
    "name": "Unisource Roofing",
    "src": "assets/logos-ind/unisource-roofing.png"
+  },
+  {
+   "name": "Kirkin Exteriors",
+   "src": "assets/logos-ind/kirkin-exteriors.png"
+  },
+  {
+   "name": "A. Caspersen Company",
+   "src": "assets/logos-ind/a-caspersen-company.png"
+  },
+  {
+   "name": "Roofing King",
+   "src": "assets/logos-ind/roofing-king.png"
+  },
+  {
+   "name": "Roof-Tastic & Beyond Exteriors",
+   "src": "assets/logos-ind/roof-tastic-beyond-exteriors.png"
+  },
+  {
+   "name": "Adam Vaillancourt Roofing & Gutters",
+   "src": "assets/logos-ind/adam-vaillancourt-roofing.png"
+  },
+  {
+   "name": "C&C Family Roofing & Siding",
+   "src": "assets/logos-ind/c-and-c-family-roofing.png"
+  },
+  {
+   "name": "Preferred Roofing",
+   "src": "assets/logos-ind/preferred-roofing.png"
+  },
+  {
+   "name": "Kanga Roof",
+   "src": "assets/logos-ind/kanga-roof.png"
   }
  ],
  "garage-door": [
@@ -227,12 +259,32 @@
   {
    "name": "Pink Zebra Moving",
    "src": "assets/logos-ind/pink-zebra-moving.svg"
+  },
+  {
+   "name": "Stairhopper Movers",
+   "src": "assets/logos-ind/stairhopper-movers.png"
   }
  ],
  "restoration": [
   {
    "name": "Leak Pros Georgia",
    "src": "assets/logos-ind/leak-pros-georgia.png"
+  },
+  {
+   "name": "SERVPRO",
+   "src": "assets/logos-ind/servpro.png"
+  },
+  {
+   "name": "ServiceMaster Restore",
+   "src": "assets/logos-ind/servicemaster-restore.png"
+  },
+  {
+   "name": "Flood Response",
+   "src": "assets/logos-ind/flood-response.png"
+  },
+  {
+   "name": "1-800 Water Damage of Southeast Michigan",
+   "src": "assets/logos-ind/1800-water-damage.png"
   }
  ],
  "home-services": [
