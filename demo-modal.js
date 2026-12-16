@@ -33,7 +33,7 @@
     if (e.target !== f1 || !f1.classList.contains("dm-e1")) return;
     e.preventDefault(); e.stopImmediatePropagation();
     const em = f1.querySelector('input[type="email"]'), err = f1.closest(".cta-steps").querySelector(".cta-err");
-    if (!emOk(em.value)) { if (err) { err.textContent = "Add in your business email."; err.hidden = false; } em.focus(); return; }
+    const eMsg = window.avocaEmailErr ? window.avocaEmailErr(em.value) : (emOk(em.value) ? "" : "Add in your business email."); if (eMsg) { if (err) { err.textContent = eMsg; err.hidden = false; } em.focus(); return; }
     if (err) err.hidden = true;
     em.blur(); stage(false);
   }, true);

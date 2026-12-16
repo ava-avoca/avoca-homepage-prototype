@@ -1750,3 +1750,14 @@ dialog.dm.is-sent .pe-done { padding: 48px 0 !important; }
   .sg-hero-cr .cr-hero-in > .cr-lede { margin-top: -8px; }  /* row-gap 24 */
   .sg-body[data-seg="private-equity"] .sg-hero-cr .cr-hero-in > .cr-lede { margin-top: -20px; }  /* row-gap 36 */
 }
+/* (Dec 16) Esteban: enterprise + mid-sized "Trusted by" logos as a bento strip: equal cells, no gaps, 1px line dividers */
+.sg-bkline { gap: 0; }
+.sg-bkline .cr-bkline-label { padding-right: 4vw; }
+.sg-bkline .cr-bkline-logos { align-self: stretch; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; }
+.sg-bkline .cr-bkline-logos li { padding: 0 28px; border-left: 1px solid rgba(13, 32, 79, .12); }
+.sg-bkline .cr-bkline-logos li:last-child { border-right: 1px solid rgba(13, 32, 79, .12); }
+.sg-bkline { align-items: stretch; }
+.sg-bkline .cr-bkline-label { align-self: center; }
+.sg-bkline .cr-bkline-logos { height: auto; align-items: stretch; }
+.sg-bkline .cr-bkline-logos li { height: auto; }
+.sg-bkline .cr-bkline-logos img[alt="Top Flight Electric"] { filter: none; mix-blend-mode: normal; max-height: 40px; } /* navy mascot logo: the grey filter muddies it */

@@ -1,0 +1,274 @@
+{
+ "hvac": [
+  {
+   "name": "TurnPoint Services",
+   "src": "assets/logos-ind/turnpoint-services.png"
+  },
+  {
+   "name": "Sila Services",
+   "src": "assets/l-sila.svg"
+  },
+  {
+   "name": "Apex Service Partners",
+   "src": "assets/l-apex.svg"
+  },
+  {
+   "name": "Brody Pennell",
+   "src": "assets/customers/brody-dark.svg"
+  },
+  {
+   "name": "Intermountain Home Services",
+   "src": "assets/logos-ind/intermountain-home-services.svg"
+  },
+  {
+   "name": "Prime Service Partners",
+   "src": "assets/logos-ind/prime-service-partners.svg"
+  },
+  {
+   "name": "Legacy Service Partners",
+   "src": "assets/logos-ind/legacy-service-partners.svg"
+  },
+  {
+   "name": "Master Trades Group",
+   "src": "assets/logos-ind/master-trades-group.png"
+  }
+ ],
+ "plumbing": [
+  {
+   "name": "TurnPoint Services",
+   "src": "assets/logos-ind/turnpoint-services.png"
+  },
+  {
+   "name": "Sila Services",
+   "src": "assets/l-sila.svg"
+  },
+  {
+   "name": "Intermountain Home Services",
+   "src": "assets/logos-ind/intermountain-home-services.svg"
+  },
+  {
+   "name": "Prime Service Partners",
+   "src": "assets/logos-ind/prime-service-partners.svg"
+  },
+  {
+   "name": "Legacy Service Partners",
+   "src": "assets/logos-ind/legacy-service-partners.svg"
+  },
+  {
+   "name": "Master Trades Group",
+   "src": "assets/logos-ind/master-trades-group.png"
+  },
+  {
+   "name": "Right Time Group of Companies",
+   "src": "assets/logos-ind/right-time-group-of-companies.png"
+  },
+  {
+   "name": "Flint Group",
+   "src": "assets/logos-ind/flint-group.png"
+  }
+ ],
+ "electrical": [
+  {
+   "name": "TurnPoint Services",
+   "src": "assets/logos-ind/turnpoint-services.png"
+  },
+  {
+   "name": "Sila Services",
+   "src": "assets/l-sila.svg"
+  },
+  {
+   "name": "Intermountain Home Services",
+   "src": "assets/logos-ind/intermountain-home-services.svg"
+  },
+  {
+   "name": "Prime Service Partners",
+   "src": "assets/logos-ind/prime-service-partners.svg"
+  },
+  {
+   "name": "Master Trades Group",
+   "src": "assets/logos-ind/master-trades-group.png"
+  },
+  {
+   "name": "Flint Group",
+   "src": "assets/logos-ind/flint-group.png"
+  },
+  {
+   "name": "Milestone Electric",
+   "src": "assets/logos/milestone.png"
+  },
+  {
+   "name": "Bardi",
+   "src": "assets/logos-ind/bardi-heating-cooling-plumbing-electrical.png"
+  }
+ ],
+ "pest-control": [
+  {
+   "name": "Rose Pest Solutions",
+   "src": "assets/logos-ind/rose-pest-solutions.svg"
+  },
+  {
+   "name": "Lloyd Pest Control",
+   "src": "assets/logos-ind/lloyd-pest-control.png"
+  },
+  {
+   "name": "Burns Pest Elimination",
+   "src": "assets/logos-ind/burns-pest-elimination.png"
+  },
+  {
+   "name": "Rottler Pest Solutions",
+   "src": "assets/logos-ind/rottler-pest-solutions.svg"
+  },
+  {
+   "name": "Prodigy Pest Solutions",
+   "src": "assets/logos-ind/prodigy-pest-solutions.png"
+  },
+  {
+   "name": "Excel Pest Services",
+   "src": "assets/logos-ind/excel-pest-services.svg"
+  },
+  {
+   "name": "GoGo Gecko Pest Control",
+   "src": "assets/logos-ind/gogo-gecko-pest-control.png"
+  }
+ ],
+ "roofing": [
+  {
+   "name": "Best Choice Roofing",
+   "src": "assets/logos-ind/best-choice-roofing.png"
+  },
+  {
+   "name": "Omnia Exterior Solutions",
+   "src": "assets/l-omnia.svg"
+  },
+  {
+   "name": "Larson Home Services",
+   "src": "assets/logos-ind/larson-home-services.png"
+  },
+  {
+   "name": "Doing It Right Roofing",
+   "src": "assets/logos-ind/doing-it-right-roofing-siding-remodeling.png"
+  },
+  {
+   "name": "WeatherCheck",
+   "src": "assets/logos-ind/weathercheck.png"
+  },
+  {
+   "name": "Unisource Roofing",
+   "src": "assets/logos-ind/unisource-roofing.png"
+  }
+ ],
+ "garage-door": [
+  {
+   "name": "Reliable Residential",
+   "src": "assets/logos-ind/reliable-residential.png"
+  },
+  {
+   "name": "OGD",
+   "src": "assets/logos-ind/ogd.png"
+  },
+  {
+   "name": "Precision Garage Door",
+   "src": "assets/logos-ind/precision-garage-door-okc.png"
+  },
+  {
+   "name": "Iconic Garage Door Services",
+   "src": "assets/logos-ind/iconic-garage-door-services.png"
+  },
+  {
+   "name": "Eco Garage Door Services",
+   "src": "assets/logos-ind/eco-garage-door-services.png"
+  },
+  {
+   "name": "Lodi Garage Door",
+   "src": "assets/l-lodi.svg"
+  }
+ ],
+ "energy": [
+  {
+   "name": "Townsend Energy",
+   "src": "assets/logos-ind/townsend-energy.svg"
+  },
+  {
+   "name": "Countryside Fuel",
+   "src": "assets/logos-ind/countryside-fuel.png"
+  },
+  {
+   "name": "Moyer",
+   "src": "assets/logos-ind/moyer-indoor-outdoor.svg"
+  },
+  {
+   "name": "Shipley Energy",
+   "src": "assets/l-shipley.svg"
+  },
+  {
+   "name": "Air Solutions CT",
+   "src": "assets/logos-ind/air-solutions-ct.png"
+  },
+  {
+   "name": "ECI Comfort",
+   "src": "assets/logos-ind/eci-comfort.png"
+  },
+  {
+   "name": "MacFarlane Energy",
+   "src": "assets/logos-ind/macfarlane-energy.png"
+  },
+  {
+   "name": "Gault Energy",
+   "src": "assets/logos-ind/gault-energy-home-solutions.png"
+  }
+ ],
+ "junk-removal": [
+  {
+   "name": "Aloha Junk Man",
+   "src": "assets/logos-ind/aloha-junk-man.png"
+  },
+  {
+   "name": "Lug Away",
+   "src": "assets/logos-ind/lug-away.png"
+  }
+ ],
+ "movers": [
+  {
+   "name": "Pink Zebra Moving",
+   "src": "assets/logos-ind/pink-zebra-moving.svg"
+  }
+ ],
+ "restoration": [
+  {
+   "name": "Leak Pros Georgia",
+   "src": "assets/logos-ind/leak-pros-georgia.png"
+  }
+ ],
+ "home-services": [
+  {
+   "name": "TurnPoint Services",
+   "src": "assets/logos-ind/turnpoint-services.png"
+  },
+  {
+   "name": "Homefront Brands",
+   "src": "assets/logos-ind/homefront-brands.png"
+  },
+  {
+   "name": "Intermountain Home Services",
+   "src": "assets/logos-ind/intermountain-home-services.svg"
+  },
+  {
+   "name": "United Comfort Group",
+   "src": "assets/logos-ind/united-comfort-group.png"
+  },
+  {
+   "name": "Lighthouse Service Partners",
+   "src": "assets/logos-ind/lighthouse-service-partners.png"
+  },
+  {
+   "name": "Larson Home Services",
+   "src": "assets/logos-ind/larson-home-services.png"
+  }
+ ],
+ "auto": [
+  {
+   "name": "Straightaway Tire & Auto",
+   "src": "assets/l-straightaway.svg"
+  }
+ ]
+}

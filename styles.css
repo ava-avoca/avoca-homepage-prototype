@@ -2783,7 +2783,24 @@ body[data-era="new"] .era-media video { filter: none !important; transform: none
    puts in the scene (.fx-set), which the .ft-tags rule in mobile.css didn't reach */
 @media (min-width: 761px) { .ft-fx .fx-set > .ft-tag-m, .ft-tags > .ft-tag-m { display: none; } }
 
-/* (Dec 16) story products: Responder details under the product (Shipley). Text lines in line with the product name, a short rule for the icon */
-.st-products li.st-sub { position: relative; padding-left: 36px; margin-top: -6px; font-size: 15px; color: color-mix(in srgb, var(--navy) 72%, transparent); }
-.st-products li.st-sub::before { content: ""; position: absolute; left: 4px; top: 50%; width: 10px; height: 2px; background: var(--blue); }
+/* (Dec 16) story products: an integration row under the product (Shipley + Cargas), same row style as the product */
+.st-products li.st-int { color: color-mix(in srgb, var(--navy) 72%, transparent); }
 .st-lbl, .st-slide-roi span { text-wrap: balance; }
+/* (Dec 16) industry pages: a still, centred logo row instead of the moving carousel (few logos per trade); wraps on phones */
+.v3-logos.v3-logos-static { height: auto; min-height: 113px; padding: 28px 24px; justify-content: center; }
+.v3-logos.v3-logos-static .v3-logo-track { animation: none !important; transform: none !important; width: 100%; clip-path: none; justify-content: center; }
+.v3-logos.v3-logos-static .v3-logo-run { --ls: 1; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px calc(64px * var(--ls)); padding: 0; width: 100%; }
+/* (Dec 16) each logo carries its optical size (--lh/--lw from build-pages _logo_size); --ls scales the whole row */
+.v3-logos.v3-logos-static .v3-logo-run img { flex: none; height: calc(var(--lh, 32px) * var(--ls)); width: calc(var(--lw, auto) * var(--ls)); max-width: none; max-height: none; object-fit: contain; }
+@media (min-width: 1024px) { .v3-logos.v3-logos-static .v3-logo-run { flex-wrap: nowrap; --ls: .74; } }
+@media (min-width: 1200px) { .v3-logos.v3-logos-static .v3-logo-run { --ls: .86; } }
+@media (min-width: 1360px) { .v3-logos.v3-logos-static .v3-logo-run { --ls: 1; } }
+@media (max-width: 760px) { .v3-logos.v3-logos-static .v3-logo-run { --ls: .7; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-items: center; gap: 32px 16px; } .v3-logos.v3-logos-static .v3-logo-run img { max-width: 100%; } }
+/* (Dec 16) hero email box: the personal-email warning under the box */
+.hero-err { position: absolute; left: 0; top: calc(100% + 8px); margin: 0; padding: 6px 10px; background: var(--navy); color: #fff; font: 500 13px/1.3 var(--font-sans); white-space: nowrap; }
+/* (Dec 16) Esteban: in the one-step demo form the email field matches the fields under it: same height, inset, label,
+   hairline border, and the same 8px gap to the next row (the form's own gap is 18px) */
+.cta-steps[data-one] .cta-email { height: 60px; padding: 0 16px; box-shadow: inset 0 0 0 1px rgba(13, 32, 79, .14); margin-bottom: -10px; }
+.cta-steps[data-one] .cta-email.fl-wrap .fl-lab { left: 16px; font-size: 15px; }
+.cta-steps[data-one] .cta-email.invalid { box-shadow: inset 0 0 0 2px var(--orange-deep); }
+.cta-steps[data-one] .cta-email:has(+ .cta-err:not([hidden])) { margin-bottom: 0; } /* the warning line sits under it at the usual spacing */

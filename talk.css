@@ -284,3 +284,31 @@ html.tt-in .vox-acts { animation-delay: .58s; } html.tt-in .vox-pager { animatio
   .vox-body .pc-line.pc-pin { left: 50%; right: auto; bottom: 32px; translate: -50% 0; height: 20px; padding: 0; align-items: center; justify-content: center; font-size: 13px; }
 }
 @media (min-width: 761px) and (max-width: 900px) { .vox-body .pc-line.pc-pin { bottom: 20px; } } /* the pager sits 20px up here */
+
+/* (Dec 16) Esteban: /internal/thank-you and /internal/success open on a full-screen intro: the big word ("Thank you" /
+   "Success") rises in, "Experience the AI" follows, both hold, then the panel wipes up and the page loads in behind it
+   (the usual entrance, pushed back to start as the wipe clears) */
+.vox-intro { --vi-out: 2.7s; position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px;
+  background: var(--vox-bg); color: var(--vox-ink); text-align: center; pointer-events: none;
+  animation: viWipe .75s cubic-bezier(.76, 0, .24, 1) var(--vi-out) forwards; }
+/* both lines share one spot and one style, on two faces of a cube: the first word rolls up and away as the second
+   rolls up into its place (faces turn about the cube's centre, half a line behind the text) */
+.vox-intro { perspective: 1400px; }
+.vox-intro p { grid-area: 1 / 1; margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(72px, 11vw, 200px); line-height: .86; text-wrap: balance;
+  transform-origin: 50% 50% -.43em; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.vox-intro .vi-a { animation: viRise .8s cubic-bezier(.16, 1, .3, 1) .15s both, viCubeOut .75s cubic-bezier(.65, 0, .35, 1) 1.2s forwards; }
+.vox-intro .vi-b { animation: viCubeIn .75s cubic-bezier(.65, 0, .35, 1) 1.2s both; }
+@keyframes viRise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes viCubeOut { to { transform: rotateX(90deg); opacity: .35; } }
+@keyframes viCubeIn { from { transform: rotateX(-90deg); opacity: .35; } }
+@keyframes viWipe { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+html .vox-quick :is(.vox-cv, .vox-bar, .vox-greet, .vox-copy, .vox-lwrap, .vox-acts, .vox-pager) { animation: ttRise 1.1s cubic-bezier(.22, 1, .36, 1) both; }
+html .vox-quick .vox-cv { animation-name: ttFade; animation-duration: 1.4s; animation-delay: 2.90s; }
+html .vox-quick .vox-bar { animation-delay: 3.00s; } html .vox-quick .vox-greet { animation-delay: 3.05s; } html .vox-quick .vox-copy { animation-delay: 3.13s; }
+html .vox-quick .vox-lwrap { animation-delay: 3.23s; } html .vox-quick .vox-acts { animation-delay: 3.33s; } html .vox-quick .vox-pager { animation-delay: 3.43s; }
+body:has(.vox-intro) .pc-line { animation: ttFade .6s 3.3s both; } /* consent.js adds the privacy line outside main: hold it back until the intro clears */
+@media (prefers-reduced-motion: reduce) { .vox-intro { display: none; } body:has(.vox-intro) .pc-line { animation: none; } html .vox-quick :is(.vox-cv, .vox-bar, .vox-greet, .vox-copy, .vox-lwrap, .vox-acts, .vox-pager) { animation: none !important; } }
+.vox-greet-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* (Dec 16) Esteban: the privacy line consent.js adds sits on the blue ground: white, not the body's navy */
+body:has(.vox) .pc-line { color: #fff; }

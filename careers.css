@@ -396,3 +396,6 @@ html.cr-intro .cr-title { visibility: hidden; }
   .cr-ms.cr-ms-fix.end { transform: translate3d(0, -100%, 0); transition: transform .35s cubic-bezier(.4, 0, .2, 1), visibility 0s .35s; }
 }
 @media (min-width: 761px) { .cr-ms.cr-ms-fix { display: none; } }
+
+/* (Dec 16) Esteban: phones skip the "We've grown fast" milestones + employee grid section entirely (too many scroll issues on iOS) */
+@media (max-width: 760px) { .cr-join, .cr-ms.cr-ms-fix { display: none !important; } }

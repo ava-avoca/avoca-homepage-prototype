@@ -2,7 +2,7 @@
  *  - the current event's photo sits top right and fades into the ground; the copy (type, name, summary, Subscribe, details) bottom left
  *  - a strip of event cards along the bottom, oldest to newest within the year; cards, arrows and ← → swap everything in place
  *  - year tabs beside the name switch the strip
- *  - Subscribe opens an email field beside it; the second press submits (front end only, like the blog's subscribe)
+ *  - Subscribe opens an email field beside it; the second press submits (to HubSpot via avocaSubscribe in cta-form.js)
  * Opens on the next upcoming event, else the most recent. ?event=<slug> opens one and stays in sync. */
 (() => {
   const D = window.AVOCA_EVENTS, page = document.getElementById("evPage");
@@ -156,7 +156,8 @@
     const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
     sub.classList.toggle("bad", !ok);
     msg.hidden = false;
-    if (!ok) { msg.textContent = "Add your business email."; input.focus(); return; }
+    if (!ok) { msg.textContent = "Add your email."; input.focus(); return; }
+    window.avocaSubscribe?.(input.value, "Events subscribe");
     sub.classList.add("done"); field.hidden = true; sub.querySelector(".ev-terms").hidden = true; sub.querySelector("button").hidden = true;
     msg.textContent = "You're subscribed. We'll email you before each event.";
   });

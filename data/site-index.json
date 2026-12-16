@@ -522,6 +522,10 @@
     {
       "title": "Vertical integration logos",
       "note": "Connect with vertical leads to get the right integration logos and nuances represented"
+    },
+    {
+      "title": "Careers milestones on phones",
+      "note": "Hidden on phones for now; bring back without pinning (list scrolls, grid fills once in view)"
     }
   ],
   "backlog": [

@@ -513,8 +513,8 @@
             "src": "assets/l-lodi.svg"
           },
           {
-            "name": "HL Bowman",
-            "src": "assets/customers/hlbowman-logo.svg"
+            "name": "Top Flight Electric",
+            "src": "assets/logos/topflight.png"
           },
           {
             "name": "Call Dad",
@@ -534,9 +534,9 @@
         "title_hi": "The AI team",
         "photos": [
           {
-            "src": "https://cdn.sanity.io/images/neepyjvo/production/090eed694d0132ac7b884a5054b9fe8bc01055f5-1059x690.webp?w=1000&fm=jpg&q=80",
-            "pos": "68% 40%",
-            "alt": "Bryan Enders, President of HL Bowman, in front of a company truck"
+            "src": "assets/customers/topflight-poster.jpg",
+            "pos": "18% 40%",
+            "alt": "Braquel Norwood of Top Flight Electric"
           },
           {
             "src": "https://cdn.sanity.io/images/neepyjvo/production/28acf184a08b2c0572877fa9bc38583428d8ce25-1200x630.jpg?w=1000&fm=jpg&q=80",
@@ -768,8 +768,8 @@
             "src": "assets/l-lodi.svg"
           },
           {
-            "name": "HL Bowman",
-            "src": "assets/customers/hlbowman-logo.svg"
+            "name": "Top Flight Electric",
+            "src": "assets/logos/topflight.png"
           },
           {
             "name": "Genz-Ryan",

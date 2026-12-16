@@ -17,6 +17,70 @@ window.AVOCA_HS_VALUES = {
 document.querySelectorAll(":is(.cta-step1, .cta-step2, .dm-s1) > :is(.cta-err, .dm-err)").forEach((e) => {
   const f = e.parentElement.querySelector(":scope > :is(.cta-email, .dm-email)"); if (f && f.nextElementSibling !== e) f.after(e);
 });
+/* (Dec 16) Esteban: demo forms block personal emails with a warning (they used to pass and be dropped silently).
+ * Returns "" for a valid business email, else the message to show. Full list: free-email-domains.js (deferred, on every page). */
+window.avocaEmailErr = (v) => {
+  const e = (v || "").trim(), dom = e.slice(e.indexOf("@") + 1).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) return "Add in your business email.";
+  const free = window.FREE_EMAIL_DOMAINS ? window.FREE_EMAIL_DOMAINS.has(dom)
+    : /^(gmail|googlemail|yahoo|ymail|rocketmail|hotmail|outlook|aol|icloud|me|mac|live|msn|proton(mail)?|pm|gmx|yandex|mail|zoho|comcast|att|sbcglobal|verizon|cox|charter|bellsouth|earthlink|frontier)\./.test(dom);
+  return free ? "Use your business email, not a personal one." : "";
+};
+window.avocaHeroWarn = (f, msg) => {
+  let m = f.querySelector(".hero-err");
+  if (!m) { m = document.createElement("p"); m.className = "hero-err"; m.setAttribute("role", "alert"); f.append(m);
+    f.querySelector('input[type="email"]')?.addEventListener("input", () => (m.hidden = true)); }
+  m.textContent = msg; m.hidden = false;
+};
+/* (Dec 16) Esteban: a personal email is removed from the field as soon as it leaves it, and no form that asks for a
+ * business email can be submitted with one. Covers every demo form plus any email field labelled "business"
+ * (events, podcast, private equity). Plain "Email" fields (field raffle) stay open. */
+/* subscribe forms take any email (Dec 16, Esteban): blog/changelog (.bp-sub), podcast (#pdSubF), events (#evSub) */
+const bizEmail = (x) => x instanceof HTMLInputElement && x.type === "email" && !x.closest(".bp-sub, #pdSubF, #evSub") &&
+  (!!x.closest(".cta-steps, .dm, .hero") || /business/i.test((x.getAttribute("aria-label") || "") + " " + (x.placeholder || "") + " " + (x.closest("label")?.textContent || "")));
+const isPersonal = (v) => (window.avocaEmailErr(v) || "").startsWith("Use");
+const bizWarn = (x, msg) => {
+  const root = x.closest(".cta-steps, .dm, form") || x.parentElement;
+  if (x.closest(".hero") && window.avocaHeroWarn && x.form?.id === "heroEmailForm") { window.avocaHeroWarn(x.form, msg); return; }
+  let err = (x.closest(".cta-steps") || root).querySelector(".cta-err:not(.cta-req-err), .dm-err");
+  if (!err) { err = document.createElement("p"); err.className = "cta-err"; err.setAttribute("role", "alert");
+    (x.closest(".cta-f, .dm-email, .cta-email, label") || x).after(err); }
+  err.textContent = msg; err.hidden = false;
+  const l = x.closest(".cta-f, .dm-email, .cta-email"); l?.classList.add("invalid");
+  x.addEventListener("input", () => { l?.classList.remove("invalid"); if (err.textContent === msg) err.hidden = true; }, { once: true });
+};
+const bizClear = (x) => {
+  const msg = window.avocaEmailErr(x.value);
+  x.value = ""; x.closest(".cta-f")?.classList.remove("has");
+  bizWarn(x, msg);
+};
+document.addEventListener("focusout", (ev) => {
+  const x = ev.target; if (!bizEmail(x) || !x.value.trim() || !isPersonal(x.value)) return;
+  bizClear(x);
+});
+/* capture phase: runs before each form's own submit handler, so nothing downstream ever sees a personal email */
+window.addEventListener("submit", (ev) => {
+  const x = [...ev.target.querySelectorAll('input[type="email"]')].find((i) => bizEmail(i) && i.value.trim() && isPersonal(i.value));
+  if (!x) return;
+  ev.preventDefault(); ev.stopImmediatePropagation();
+  bizClear(x); x.focus();
+}, true);
+/* (Dec 16) Esteban: subscribe forms (blog post, changelog post, events, podcast) push the email to HubSpot through the
+ * public Forms Submission API (no key; HubSpot's own embed posts to the same place), into live avoca.ai's native subscribe
+ * form. Any email is fine here (no business-email rule). `source` lands in pageName so each list can be told apart.
+ * `extra` = hidden contact fields: blog + podcast send { subscribed_to_newsletter: true } (bool) so HubSpot lists them.
+ * NB the form must accept email-only submissions (RevOps): when it still required name + phone it answered 400 REQUIRED_FIELD. */
+const SUB_PORTAL = "47270154", SUB_FORM = "b54268f8-8f4c-4ea8-b527-898bb2fce758"; // live avoca.ai's subscribe form (BlogSubscribe.tsx)
+window.avocaSubscribe = (email, source, extra = {}) => {
+  email = (email || "").trim(); if (!email) return Promise.resolve(false);
+  const ck = (n) => { const m = document.cookie.split("; ").find((c) => c.startsWith(n + "=")); return m ? decodeURIComponent(m.slice(n.length + 1)) : ""; };
+  const context = { pageUri: location.href, pageName: source || document.title }; const hutk = ck("hubspotutk"); if (hutk) context.hutk = hutk;
+  return fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${SUB_PORTAL}/${SUB_FORM}`, { method: "POST", keepalive: true,
+    headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: [{ objectTypeId: "0-1", name: "email", value: email },
+      ...Object.entries(extra).map(([name, value]) => ({ objectTypeId: "0-1", name, value: String(value) }))], context }) })
+    .then((r) => { if (!r.ok) r.text().then((t) => console.warn("[subscribe]", r.status, t)); return r.ok; })
+    .catch((e) => { console.warn("[subscribe] failed", e); return false; });
+};
 /* (Dec 15) Book a Demo leads take the same path as avoca.ai's /demo form (avoca-next DemoStepForm): each step posts to
  * /api/hubspot-fallback-lead (forwarded to www.avoca.ai), which syncs the HubSpot contact + company and logs a row to the
  * demo-form Sheet. Step 1 sends the email with partial_demo_submission "true"; step 2 sends the details with "false".
@@ -64,7 +128,7 @@ window.avocaBook = (scope, emailVal) => {
  * marks each empty required field, focuses the first, and shows one message above the button. Returns true when all are filled. */
 window.avocaCheck = (scope) => {
   const bad = [...scope.querySelectorAll("input[required], select[required]")].filter((x) => x.type !== "hidden" && !x.disabled &&
-    (x.type === "checkbox" ? !x.checked : !x.value.trim() || (x.type === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.value.trim()))));
+    (x.type === "checkbox" ? !x.checked : !x.value.trim() || (x.type === "email" && !!window.avocaEmailErr(x.value))));
   scope.querySelectorAll(".cta-f.invalid, .dm-email.invalid").forEach((l) => l.classList.remove("invalid"));
   let msg = scope.querySelector(".cta-req-err");
   if (!bad.length) { if (msg) msg.hidden = true; return true; }
@@ -85,13 +149,17 @@ window.avocaCheck = (scope) => {
 document.querySelectorAll(".cta-steps").forEach((root) => {
   // (Dec 14) one-step version (industry pages' demo modal): email, consent and details in one form, one submit
   if (root.hasAttribute("data-one")) {
-    const f = root.querySelector(".cta-step2"), em = f?.querySelector('input[type="email"]'), err = root.querySelector(".cta-err");
+    const f = root.querySelector(".cta-step2"), em = f?.querySelector('input[type="email"]');
     if (!f || !em) return;
+    // (Dec 16) the one-step form had no error line, so a bad or personal email was blocked with no message: add one under the email
+    let err = root.querySelector(".cta-err:not(.cta-req-err)");
+    if (!err) { err = document.createElement("p"); err.className = "cta-err"; err.setAttribute("role", "alert"); err.hidden = true;
+      (em.closest(".cta-f, .cta-email, .dm-email") || em).after(err); }
     const sync = () => f.querySelectorAll(".cta-f input, .cta-f select").forEach((x) => x.closest(".cta-f")?.classList.toggle("has", !!x.value));
     f.addEventListener("input", sync); f.addEventListener("change", sync);
     f.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)) { if (err) { err.textContent = "Add in your business email."; err.hidden = false; } em.focus(); return; }
+      const eMsg = window.avocaEmailErr(em.value); if (eMsg) { if (err) { err.textContent = eMsg; err.hidden = false; } em.focus(); return; }
       if (err) err.hidden = true;
       if (!window.avocaCheck(f)) return;
       f.hidden = true; root.querySelector(".cta-done").hidden = false;
@@ -109,7 +177,7 @@ document.querySelectorAll(".cta-steps").forEach((root) => {
   const swapTitle = (t) => { if (!title) return; title.classList.add("out"); setTimeout(() => { title.textContent = t; title.classList.remove("out"); }, 220); };
   s1.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) { if (err) err.hidden = false; email.focus(); return; }
+    const eMsg = window.avocaEmailErr(email.value); if (eMsg) { if (err) { err.textContent = eMsg; err.hidden = false; } email.focus(); return; }
     if (err) err.hidden = true;
     window.avocaLead({ email: email.value, partial_demo_submission: "true" });
     root.dataset.step = "2"; setL();
@@ -149,7 +217,7 @@ document.querySelectorAll(".cta-steps").forEach((root) => {
       setTimeout(() => (f.style.display = "none"), 500);
       return;
     }
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) { f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); email.focus(); return; }
+    if (window.avocaEmailErr(email.value)) { f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); window.avocaHeroWarn?.(f, window.avocaEmailErr(email.value)); email.focus(); return; }
     window.avocaLead({ email: email.value, partial_demo_submission: "true" });
     window.avocaHeroHold = true;
     document.querySelector(".hero").classList.add("demo-open");

@@ -185,7 +185,7 @@
     // Now the in-flow list just scrolls, and a fixed copy (same mechanism as the nav, so they move together) takes over the
     // moment the list reaches the nav, until the grid ends. Two IntersectionObservers, no scroll handler.
     const msOl = document.querySelector(".cr-join .cr-ms");
-    if (msOl && "IntersectionObserver" in window && matchMedia("(max-width: 760px)").matches) {
+    if (false && msOl) { // (Dec 16) Esteban: the whole section is off on phones now (careers.css), so no fixed copy
       const fx = msOl.cloneNode(true); fx.classList.add("cr-ms-fix"); fx.setAttribute("aria-hidden", "true");
       fx.querySelectorAll("a").forEach((a) => a.setAttribute("tabindex", "-1"));
       (msOl.closest(".cr-page") || document.body).appendChild(fx);

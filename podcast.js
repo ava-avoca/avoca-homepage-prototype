@@ -216,7 +216,7 @@
   page.classList.add("pd-ready");
 })();
 
-/* (Dec 14) Subscribe: a small modal next to the close X; email only, nothing is sent (prototype), badge-check on success */
+/* (Dec 14) Subscribe: a small modal next to the close X; email only, sent to HubSpot via avocaSubscribe (cta-form.js), badge-check on success */
 (() => {
   const dlg = document.getElementById("pdSubDlg"), open = document.getElementById("pdSubOpen"); if (!dlg || !open) return;
   const f = dlg.querySelector("#pdSubF"), ok = dlg.querySelector(".pd-subok"), err = dlg.querySelector(".pd-suberr"), inp = f.querySelector("input");
@@ -225,6 +225,7 @@
   f.addEventListener("submit", (e) => {
     e.preventDefault();
     const good = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim()); err.hidden = good; if (!good) return;
+    window.avocaSubscribe?.(inp.value, "Podcast subscribe", { subscribed_to_newsletter: true });
     f.hidden = true; ok.hidden = false;
     const ic = ok.querySelector(".pd-subok-ic"); ic.innerHTML = "";
     if (window.lottie) fetch("/assets/lottie/badge-check.json").then((r) => r.json()).then((d) => {

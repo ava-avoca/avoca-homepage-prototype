@@ -228,8 +228,8 @@
     <div class="cs-stick">
       ${toc.length > 1 ? `<nav class="cs-toc" aria-label="On this page">${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("")}</nav>` : ""}
       <form class="cs-form bp-sub" novalidate>
-        <label class="cta-f cs-email"><input type="email" placeholder="Business Email" aria-label="Business email" autocomplete="email"></label>
-        <p class="cs-err" hidden>Add in your business email.</p>
+        <label class="cta-f cs-email"><input type="email" placeholder="Email" aria-label="Email" autocomplete="email"></label>
+        <p class="cs-err" hidden>Add in your email.</p>
         <p class="dm-terms">By subscribing, you agree to our <a href="/legal/terms-and-conditions">Terms and Conditions</a>.</p>
         <button type="submit" class="btn" data-variant="block" data-blk="in" data-blk-lock data-cta data-tone="navy">Subscribe</button>
         <div class="cs-done bp-sub-done" hidden role="status"><span class="bp-sub-ic" aria-hidden="true"></span><p>You're subscribed. New posts land in your inbox.</p></div>
@@ -240,6 +240,7 @@
     e.preventDefault();
     const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(sub.querySelector("input").value.trim());
     sub.querySelector(".cs-err").hidden = ok; if (!ok) return;
+    window.avocaSubscribe?.(sub.querySelector("input").value, "Blog subscribe", { subscribed_to_newsletter: true });
     sub.querySelectorAll(".cs-email, button").forEach((x) => (x.hidden = true)); sub.querySelector(".cs-done").hidden = false;
     // (Dec 14) success: the Lordicon check-circle draws in (in-reveal) above the message
     const ic = sub.querySelector(".bp-sub-ic");

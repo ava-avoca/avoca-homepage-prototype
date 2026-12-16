@@ -25,8 +25,9 @@
       tags: [["industry", "Energy & Fuel"], ["size", "Pennsylvania"]], stat: ["39", "Calls handled at the same time"],
       quote: "Our ROI has been really fantastic. The fact that we are now able to answer the phone every single time is a huge advantage for us.",
       author: "Matt Sommer", role: "President, Shipley Energy", products: ["Responder"],
-      // (Dec 16) Esteban: one product, so show what Responder does for energy instead (case study: live pricing by address, quotes on the call).
-      details: ["Live fuel pricing by address", "Takes fuel orders and payments on the call", "Connected to Shipley's own systems"] },
+      // (Dec 16) Esteban: one product, so the box adds Shipley's system with a plug icon (Esteban's call after Ava noted the agent
+      // reaches Cargas data through Shipley's own Order API, not a direct Cargas connection)
+      integration: "Integration with Cargas" },
     { slug: "hl-bowman", loopMux: "00lKnUJMDHQPkgptyXsPlf4oPXP8CponyA2Ut01UQVBFA", name: "HL Bowman", logo: "hlbowman-logo.svg", mux: "q01rkC4OWnUD3Sz500UytgmGlzmil77sXJ2Cyi02trj8GU", img: "hlbowman",
       tags: [["industry", "HVAC"], ["size", "Pennsylvania"]], stat: ["70%", "Revenue growth YoY"],
       quote: "The best decision I've ever made for the business.",
@@ -50,6 +51,7 @@
       quote: "The bot handles customer interactions effectively, ensuring that no calls slip through the cracks, even when our team is off the clock.",
       author: "Ben Snyder", role: "VP of Business Development, Viking Pest Control", products: ["Responder"] },
   ];
+  const PLUG = '<svg aria-hidden="true" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M96 24v48M160 24v48M64 72h128v40a64 64 0 0 1-128 0V72zM128 176v56"/></svg>';
   const PRODUCT_ICON = { Responder: "Responder", "Responder Hybrid": "Responder Hybrid", Coach: "Coach", "Outbound Campaign": "Outbound Campaign",
     "Speed to Lead": "Speed to Lead", "Simple Scheduler": "Simple Scheduler", WebChat: "WebChat", "Human-in-the-loop": "Human-in-the-loop" };
   const TAG_ICON = { industry: ICONS.industry, bolt: ICONS["Speed to Lead"], size: ICONS.size };
@@ -162,7 +164,7 @@
       // single-product customers: one extra proof point under the product
       if (!s.products.placeholder && s.products.length === 1 && s.extra)
         ul.insertAdjacentHTML("beforeend", `<li class="st-extra"><b>${s.extra[0]}</b><span>${txt(s.extra[1])}</span></li>`);
-      if (!s.products.placeholder && s.details) ul.insertAdjacentHTML("beforeend", s.details.map((d) => `<li class="st-sub">${txt(d)}</li>`).join(""));
+      if (!s.products.placeholder && s.integration) ul.insertAdjacentHTML("beforeend", `<li class="st-int">${PLUG}${txt(s.integration)}</li>`);
       ul.style.height = "auto"; const to = ul.offsetHeight;
       ul.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 450, easing: "cubic-bezier(.16,1,.3,1)" });
       root.classList.remove("swap");

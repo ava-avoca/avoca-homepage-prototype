@@ -665,5 +665,5 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
    (same 96px rhythm as the Discover/Connect gap) */
 @media (min-width: 1181px) and (max-width: 1399px) {
   .nav:has(#np-explore.active) .nav-vrule { display: block !important; left: 396px; }
-  #np-explore .np-spot { left: 493px; }
+  #np-explore .np-spot { left: auto; right: 20px; } /* (Dec 16) Esteban: spotlight always sits hard right at this breakpoint */
 }

@@ -152,7 +152,7 @@
   function reset() {
     S = { mode: "idle", ms: 0, speed: CFG.speed, dist: 0, y: GROUND - 39, vy: 0, jump: false, reachedMin: false, cut: false, drop: false, duck: false, down: false, up: false, alt: 0, safeUntil: 0,
           obs: [], hist: [], clouds: [{ x: 120, y: 38 }, { x: 410, y: 22 }], gx: 0, score: 0, flashUntil: 0, nightUntil: 0, night: false, crashMs: 0, crashDuck: false,
-          agents: [], nextAgent: 9000, nextKind: 0, fly: false, flyEnd: 0, grace: false, power: null, bonus: 0, missiles: [], fx: [], pops: [], lastShot: 0, lines: [] };
+          agents: [], nextAgent: 2000, nextKind: 0, fly: false, flyEnd: 0, grace: false, power: null, bonus: 0, missiles: [], fx: [], pops: [], lastShot: 0, lines: [] };
     const q = new URLSearchParams(location.search).get("agent"); // review hook: ?agent=out|lead|csr sends that box first, early
     if (KINDS.includes(q)) { S.nextAgent = 3500; S.nextKind = KINDS.indexOf(q); }
     overEl.hidden = true; setNight(false); clearPower(); fill();
