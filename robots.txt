@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /internal/
+
+Sitemap: https://www.avoca.ai/sitemap.xml

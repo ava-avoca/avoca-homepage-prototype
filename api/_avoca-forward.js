@@ -2,8 +2,11 @@
 // live site's own route of the same name (www.avoca.ai/api/...), which holds the key and runs every check
 // (allowed countries, work email, blocked contacts, rate limit) before app.avoca.ai places the call.
 const ORIGIN = process.env.AVOCA_SITE_ORIGIN || "https://www.avoca.ai";
+// (Dec 16) Go-live: once www.avoca.ai serves this site, AVOCA_SITE_ORIGIN must be avoca-next's own hostname or these calls would loop
+const loops = (req) => new URL(ORIGIN).host === (req.headers["x-forwarded-host"] || req.headers.host);
 module.exports = (route) => async (req, res) => {
   if (req.method !== "POST") { res.status(405).json({ error: "POST only" }); return; }
+  if (loops(req)) { console.error("[forward] AVOCA_SITE_ORIGIN points at this site:", ORIGIN); res.status(502).json({ error: "We couldn't reach the call service. Try again." }); return; }
   try {
     const body = typeof req.body === "string" ? req.body : JSON.stringify(req.body || {});
     const ip = (req.headers["x-forwarded-for"] || "").split(",")[0].trim();

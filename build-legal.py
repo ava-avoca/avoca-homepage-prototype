@@ -465,3 +465,7 @@ print(f"built site-index.html: {total} pages ({tally['built']} built, {tally['te
 # (Dec 14) live URLs: internal links -> www.avoca.ai paths, <base href="/"> (see liveurls.py)
 import liveurls as _lu
 print(f"live URLs: relinked {_lu.relink_files(sorted(glob.glob('*.html')) + sorted(glob.glob('legal/*.html')))} pages")
+
+# (Dec 16) go-live SEO pass, always last: www.avoca.ai og/canonical tags, sitemap.xml, robots.txt (seo.py)
+import seo as _seo
+_seo.run()

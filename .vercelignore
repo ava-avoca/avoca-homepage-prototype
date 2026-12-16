@@ -34,6 +34,8 @@ data/partners
 !assets/customers/*.png
 # hero logo bar: navy one-colour logos (Dec 15)
 !assets/logos/*.png
+# industry pages: still logo rows (Dec 16) - PNGs here were 404ing live in V487
+!assets/logos-ind/*.png
 
 # photos used by pages and animations (portraits, demo people, hero stills)
 !assets/**/*.jpg
@@ -54,6 +56,7 @@ ip-src
 iuc-src
 sanity
 build-redirects.py
+seo.py
 check-redirects.py
 redirects-live.tsv
 design-sweep

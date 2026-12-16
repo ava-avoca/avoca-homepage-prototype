@@ -120,7 +120,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "487"  # bumped Dec 16 (personal-email block on every business-email form, industry logo rows (static, optical sizing), careers milestones hidden on phones, Cargas row, bento logo strips, Top Flight swap, thank-you/success cube intro, subscribe -> HubSpot, nav spotlight right)
+V = "488"  # bumped Dec 16 (go-live prep: www.avoca.ai og/canonical tags, sitemap.xml + robots.txt (seo.py), avoca-next API pass-through + loop guard, industry logo PNGs deployed)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -3791,3 +3791,7 @@ for _f in sorted(glob.glob("*.html")):
 # ---------------- Live URLs (Dec 14): internal links -> www.avoca.ai paths, <base href="/"> on every page (see liveurls.py)
 import liveurls as _lu
 print(f"live URLs: relinked {_lu.relink_files(sorted(glob.glob('*.html')))} pages")
+
+# (Dec 16) go-live SEO pass, always last: www.avoca.ai og/canonical tags, sitemap.xml, robots.txt (seo.py)
+import seo as _seo
+_seo.run()
