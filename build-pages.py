@@ -89,7 +89,7 @@ tail = f'''
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=54"></script>
+  <script src="mobile.js?v=55"></script>
   <script src="devgrid.js?v=6"></script>
   <script src="tokens-model.js?v=2"></script>
   <script src="tokens-panel.js?v=6"></script>
@@ -97,7 +97,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "483"  # bumped Dec 16 (shared logo carousel, careers phone fill via IntersectionObserver, podcast copy + per-episode links + S2 first)
+V = "484"  # bumped Dec 16 (mobile.js parse fix: phone menu; podcast Spotify + Apple episode links from Ava)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -172,7 +172,7 @@ guide = head.replace("{TITLE}", "Styles | Avoca").replace("</head>", '  <link re
 ''' + '''
   <script src="tokens-model.js?v={V}"></script>
   <script src="styles-page.js?v={V}"></script>
-  <script src="mobile.js?v=54"></script>
+  <script src="mobile.js?v=55"></script>
 </body>
 </html>
 '''
@@ -891,7 +891,7 @@ ctail = f"""
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=54"></script>
+  <script src="mobile.js?v=55"></script>
 </body>
 </html>
 """
@@ -1408,7 +1408,7 @@ careers = crhead.replace("{TITLE}", "Careers | Avoca") + "\n" + top.replace('<bo
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js"></script>
   <script src="careers.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=54"></script>
+  <script src="mobile.js?v=55"></script>
 </body>
 </html>
 """.replace("{footer}", footer)
@@ -2195,7 +2195,7 @@ for P in _sg:
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=54"></script>
+  <script src="mobile.js?v=55"></script>
 </body>
 </html>
 """
@@ -2528,7 +2528,7 @@ outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" 
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=54"></script>
+  <script src="mobile.js?v=55"></script>
 </body>
 </html>
 """
@@ -3116,7 +3116,7 @@ def _pr_page(P):
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=54"></script>
+  <script src="mobile.js?v=55"></script>
 </body>
 </html>
 """
@@ -3363,7 +3363,7 @@ partners = pthead.replace("{TITLE}", f'{_e(_pt["seo_title"])} | Avoca') + "\n" +
   <script src="sky.js?v=1"></script>
   <script src="stripes.js"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=54"></script>
+  <script src="mobile.js?v=55"></script>
 </body>
 </html>
 """
@@ -3446,7 +3446,7 @@ refer = rfhead.replace("{TITLE}", f'{_e(_rf["seo_title"])} | Avoca') + "\n" + to
   <script src="demo-modal.js?v={{V}}"></script>
   <script src="refer.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=54"></script>
+  <script src="mobile.js?v=55"></script>
 </body>
 </html>
 """
@@ -3643,7 +3643,7 @@ presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class=
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js"></script>
   <script src="lottie-icons.js?v={{V}}"></script>
   <script src="footer-mark.js?v=7"></script>
-  <script src="mobile.js?v=54"></script>
+  <script src="mobile.js?v=55"></script>
 </body>
 </html>
 """

@@ -62,7 +62,8 @@ Object.assign(M_ICONS, {"Press Kit": "<svg viewBox=\"0 0 256 256\" fill=\"curren
 
   const set = (on) => {
     if (on) { const bar = document.querySelector(".nav-bar"), br = bar.getBoundingClientRect(); m.style.top = Math.max(0, Math.round(br.bottom)) + "px";
-      const inset = Math.max(16, Math.round(br.left)); m.style.paddingLeft = m.style.paddingRight = innerWidth > 760 ? inset + "px" : ""; } // (Dec 16) tablets: the sheet lines up with the logo b.setAttribute("aria-expanded", on); document.body.classList.toggle("m-open", on); m.hidden = !on; if (!on) back(true); };
+      const inset = Math.max(16, Math.round(br.left)); m.style.paddingLeft = m.style.paddingRight = innerWidth > 760 ? inset + "px" : ""; } // (Dec 16) tablets: the sheet lines up with the logo
+    b.setAttribute("aria-expanded", on); document.body.classList.toggle("m-open", on); m.hidden = !on; if (!on) back(true); };
   b.addEventListener("click", () => set(b.getAttribute("aria-expanded") !== "true"));
   m.addEventListener("click", (e) => { const a = e.target.closest("a"); if (a && !a.closest(".m-item[data-panel]")) set(false); });
   addEventListener("keydown", (e) => { if (e.key === "Escape") openKey ? back() : set(false); });
