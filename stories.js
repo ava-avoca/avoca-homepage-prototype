@@ -22,13 +22,21 @@
     { slug: "shipley-energy", name: "Shipley Energy", logo: "shipley-energy.svg", yt: "zv-b6XdbVTQ",
       poster: "https://cdn.sanity.io/images/neepyjvo/production/1285d3f8b2de680665ab60c1481541030a6cbba8-2412x1410.png?w=1600&fm=webp",
       photo: "https://cdn.sanity.io/images/neepyjvo/production/1285d3f8b2de680665ab60c1481541030a6cbba8-2412x1410.png?w=480&fm=webp",
-      tags: [["industry", "Energy & Fuel"], ["size", "Pennsylvania"]], stat: ["0 min", "Hold time on the coldest days, down from 20–30 min"],
+      tags: [["industry", "Energy & Fuel"], ["size", "Pennsylvania"]], stat: ["39", "Calls handled at the same time on the coldest days"],
       quote: "Our ROI has been really fantastic. This past winter, which was particularly cold in the Northeast, we were able to run 39 instances simultaneously.",
       author: "Matt Sommer", role: "President, Shipley Energy", products: ["Responder"] },
     { slug: "hl-bowman", loopMux: "00lKnUJMDHQPkgptyXsPlf4oPXP8CponyA2Ut01UQVBFA", name: "HL Bowman", logo: "hlbowman-logo.svg", mux: "q01rkC4OWnUD3Sz500UytgmGlzmil77sXJ2Cyi02trj8GU", img: "hlbowman",
       tags: [["industry", "HVAC"], ["size", "Pennsylvania"]], stat: ["70%", "Revenue growth YoY"],
       quote: "The best decision I've ever made for the business.",
       author: "Bryan Enders", role: "President, HL Bowman", products: ["Outbound Campaign", "Responder", "Simple Scheduler", "Speed to Lead"] },
+    // (Dec 16) Carey: GBI Pools takes HL Bowman's spot on the homepage, so the stories show more than HVAC. Set up like Shipley:
+    // no Mux loop, so the panel plays its YouTube film; stills are gbi-tall / gbi-main. Stat + tag from the case study
+    // "Outbound Campaigns Make a Splash" ($100K+ booked in one week from the first campaign; response 24 hrs -> under 5 min).
+    { slug: "gbi-pools", name: "GBI Pools", logo: "gbi-logo.png", yt: "3aTIBCTsG-o",
+      poster: "assets/customers/gbi-main.jpg?v=1", photo: "assets/customers/gbi-tall.jpg?v=1",
+      tags: [["industry", "Pools"], ["bolt", "Replies in under 5 min, down from 24 hrs"]], stat: ["$100K+", "Booked in one week from their first Outbound campaign"],
+      quote: "It was just walking into the office on Monday morning and seeing all the jobs booked on the board with all the information needed.",
+      author: "Garrett Incze", role: "President, GBI Pools", products: ["Outbound Campaign", "Speed to Lead", "Responder", "Coach"] },
     { slug: "lodi-garage-door", loopMux: "2GLqJ02Z201CCJ4jsyGKfYInMiivDs7LdehquMY6yyFUI", name: "Lodi Garage Door", logo: "lodi-logo.webp", yt: "52Kvg9gkpMc", img: "lodi",
       tags: [["industry", "Garage Doors"]], stat: ["70%", "Closing rate"],
       quote: "We had our best service month in December. We followed that with our best replacement month in probably the company’s history in January.",
@@ -56,7 +64,7 @@
     if (!keep.length) { root.remove(); return; }
     STORIES.splice(0, STORIES.length, ...keep);
   } else {
-    for (const g of ["viking-pest-control", "lodi-garage-door"]) STORIES.splice(STORIES.findIndex((s) => s.slug === g), 1);
+    for (const g of ["viking-pest-control", "lodi-garage-door", "hl-bowman"]) STORIES.splice(STORIES.findIndex((s) => s.slug === g), 1);
     // (Dec 15) Carey: Sila is the homepage's first story (industry pages keep the order above)
     STORIES.unshift(...STORIES.splice(STORIES.findIndex((s) => s.slug === "sila-services"), 1));
   }
@@ -131,7 +139,7 @@
     if (window.__stSync) window.__stSync(i, user);
     root.classList.toggle("has-full", !!(s.mux || s.yt));
     // "Read more" → that customer's CMS story (customers.html when there isn't one yet)
-    const CMS = { "brody-pennell": "brody-pennell-platform-consolidation", "sila-services": "sila-services", "genz-ryan": "genz-ryan-outbound", "lodi-garage-door": "lodi-garage-door-record-months", "viking-pest-control": "viking-pest-control", "shipley-energy": "shipley-energy-complexity" };
+    const CMS = { "brody-pennell": "brody-pennell-platform-consolidation", "sila-services": "sila-services", "genz-ryan": "genz-ryan-outbound", "lodi-garage-door": "lodi-garage-door-record-months", "viking-pest-control": "viking-pest-control", "shipley-energy": "shipley-energy-complexity", "gbi-pools": "gbi-pools-outbound" };
     const more = root.querySelector(".st-more");
     if (more) more.href = CMS[s.slug] ? `/customers/${CMS[s.slug]}` : "customers.html";
     root.classList.add("swap");

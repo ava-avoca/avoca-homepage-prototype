@@ -1452,3 +1452,15 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 .gb-flow .gb-brand svg { width: 20px; height: 20px; flex: none; }
 .gb-flow .gb-pick { padding-top: 40px; } /* room under the brand row */
 @media (max-width: 760px) { .gb-flow .gb-pick { padding-top: 36px; } .gb-flow .gb-brand { top: 16px; left: 16px; font-size: 13px; } .gb-flow .gb-brand svg { width: 18px; height: 18px; } }
+/* (Dec 16) Carey: Google result actions as round icon buttons with a label under each (Call, Book, Request quote) */
+.gb-acts { gap: 20px; margin-top: 14px; }
+.gb-act { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #1a73e8; white-space: nowrap; }
+.gb-act > i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #dadce0; background: #fff; color: #1a73e8; }
+.gb-act > i svg { width: 18px; height: 18px; }
+.gb-act.gb-book { background: none; border: 0; padding: 0; color: #1a73e8; }
+.gb-act.gb-book > i { background: #1a73e8; border-color: #1a73e8; color: #fff; }
+@media (max-width: 1023px) { .gb-acts { gap: 16px; } }
+/* (Dec 16) Carey: the route animation is one move per call (pr-route.js): no "Incoming call" line, no lane flash; each row lands Booked */
+.rt-in { display: none; }
+.rt-lane.rt-hot { box-shadow: none; }
+.rt-row.rt-on.rt-bk em { transition-delay: 0s; }

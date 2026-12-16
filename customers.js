@@ -4,7 +4,8 @@
   // (Dec 15) card thumbnails Ava made (Sanity drafts until published): used here so the cards show them now
   const SAN_IMG = "https://cdn.sanity.io/images/neepyjvo/production/";
   const THUMB = { "aire-serv": SAN_IMG + "d2215dbd32842127ba7ca33b991f8d43672f7f07-1728x1080.jpg", "wilson-companies": SAN_IMG + "9dba0f87ff847f32160bbf7ca68ca3bb16857ed5-1728x1080.jpg" };
-  const ALL = (window.AVOCA_CUSTOMERS || []).map((c) => ({
+  // (Dec 16) Carey: Granite Comfort comes off the site, so its two stories never list here
+  const ALL = (window.AVOCA_CUSTOMERS || []).filter((c) => !/^granite-comfort/.test(c.slug || "")).map((c) => ({
     ...c, ...(THUMB[c.slug] ? { thumb: THUMB[c.slug] } : {}),
     name: (c.title || "").split("|")[0].trim(),
     headline: (c.caseStudyTitle || c.title || "").trim(),
@@ -142,7 +143,8 @@
     // the others are narrow portraits. Hover / focus / click opens a panel; play swaps the photo for the story's video in place.
     // the hero's stories, in order (Carey, Dec 10): Sila, Shipley, Brody, Viking, GBI; the first one opens
     // (Dec 15) Esteban: the five title cards are Sila, Brody, Milestone, Shipley and Granite Comfort
-    const HERO = ["sila-services", "brody-pennell-platform-consolidation", "milestone-electric-scaling", "shipley-energy-complexity", "granite-comfort"];
+    // (Dec 16) Carey: Granite Comfort out; GBI Pools takes the fifth card
+    const HERO = ["sila-services", "brody-pennell-platform-consolidation", "milestone-electric-scaling", "shipley-energy-complexity", "gbi-pools-outbound"];
     const panels = HERO.map((s) => ALL.find((c) => c.slug === s)).filter(Boolean);
     // the open panel's button: the Lottie arrow turned up-right (Dec 11); static svg until the Lottie mounts (btn.js / lottie-icons.js)
     // the open panel's tag (Dec 11): "Read More"; on hover the BLOCK square with the Lottie arrow grows out of it (buttons.css .btn-blk)
@@ -238,7 +240,7 @@
     const SORTS = [["new", "Newest"], ["old", "Oldest"], ["az", "A–Z"]];
     // default order leads with Brody Pennell's platform story (Dec 11); the other sorts are untouched
     const PIN = "brody-pennell-platform-consolidation";
-    const PINS = [PIN, "granite-comfort", "granite-comfort-people", "aire-serv", "wilson-companies"], pr = (c) => { const i = PINS.indexOf(c.slug); return i < 0 ? 99 : i; }; // (Dec 15) both Granite Comfort stories next, so they show without Load more
+    const PINS = [PIN, "aire-serv", "wilson-companies"], pr = (c) => { const i = PINS.indexOf(c.slug); return i < 0 ? 99 : i; }; // (Dec 15) both Granite Comfort stories next, so they show without Load more
     const sorter = { new: (a, b) => pr(a) - pr(b) || String(b._createdAt).localeCompare(String(a._createdAt)), old: (a, b) => String(a._createdAt).localeCompare(String(b._createdAt)), az: (a, b) => a.name.localeCompare(b.name) };
     const listC = () => { const q = st.q.trim().toLowerCase();
       return POOL.slice().sort(sorter[st.sort]).filter((c) => (!st.ind || industriesOf(c).includes(st.ind)) && (!st.prod || c.products.map(pname).includes(st.prod))

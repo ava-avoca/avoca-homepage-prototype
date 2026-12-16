@@ -97,7 +97,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "484"  # bumped Dec 16 (mobile.js parse fix: phone menu; podcast Spotify + Apple episode links from Ava)
+V = "485"  # bumped Dec 16 (Carey notes via Ava: Granite out, GBI story, Shipley 39, lost Dec 15 copy, Google band, HITL anim; careers fixed milestone list; talk privacy row; desktop mobile-only tags)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -2639,12 +2639,16 @@ def _pr_gband(G):
           "srch": '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
           "ok": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4 4 9-9.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
     def ad(a):
-        btns = ((f'<span class="gb-btn gb-book">{ic["cal"]}Book online</span>' if a.get("book") else "")
-                + f'<span class="gb-btn">{ic["call"]}<span class="gb-l">Call</span></span><span class="gb-btn">{ic["msg"]}<span class="gb-l">Message</span></span>')
+        # (Dec 16) Carey: like a real Google result: three round icon buttons with a label under each (Call, Book, Request quote);
+        # the tap still lands on Book, so the booked card pops up as before
+        quote = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9.5 12h6M9.5 16h6M9.5 8h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+        btns = (f'<span class="gb-act"><i>{ic["call"]}</i><span>Call</span></span>'
+                + (f'<span class="gb-act gb-book"><i>{ic["cal"]}</i><span>Book</span></span>' if a.get("book") else "")
+                + f'<span class="gb-act"><i>{quote}</i><span>Request quote</span></span>')
         return (f'<li class="gb-ad{" gb-ad-us" if a.get("book") else ""}"><b class="gb-name">{_e(a["name"])}</b>'
                 f'<span class="gb-rate">{_e(a["rating"])} <span class="gb-stars">{star * 5}</span> ({_e(a["reviews"])})</span>'
                 f'<span class="gb-gg">{gg}Google Guaranteed</span><span class="gb-meta">{_e(a["meta"])}</span><span class="gb-meta">{_e(a["hours"])}</span>'
-                f'<span class="gb-btns">{btns}</span></li>')
+                f'<span class="gb-btns gb-acts">{btns}</span></li>')
     B = G["booked"]
     # with "pick": a played flow instead of the CSS loop. A cursor taps Book online, a time picker opens, it taps a slot
     # (turns blue), then the picker becomes the booked card. Driven by outbound.js (.gb-flow); reduced motion shows the booked card.
