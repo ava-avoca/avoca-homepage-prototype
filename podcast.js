@@ -15,12 +15,16 @@
   const co = (e) => (e.company || e.name || "").split(" | ")[0].trim(); // the company, without the customer story's " | tagline"
   const ico = (k) => { const i = D.icons?.[k]; return i ? `<svg viewBox="${i.vb}" aria-hidden="true"><path fill="currentColor" d="${i.d}"/></svg>` : ""; };
   const CH = [["youtube", "YouTube"], ["spotify", "Spotify"], ["apple", "Apple Podcasts"]];
-  const SEASONS = [1, 2];
+  const SEASONS = [2, 1]; // (Dec 16) Esteban: newest season first
+  const OPEN = { 2: "from-the-ground-up-s2-e2" }; // (Dec 16) Esteban: season 2 opens on episode 2
   const eps = D.episodes.map((e) => ({ ...e, season: e.season ?? +((e.slug || "").match(/-s(\d+)-e\d+/)?.[1] ?? 1) }));
   const $ = (id) => document.getElementById(id);
 
   // show-level Follow row
-  $("pdSubs").innerHTML = CH.filter(([k]) => D.show[k]).map(([k, n]) => `<a class="pd-ch" href="${esc(D.show[k])}" target="_blank" rel="noopener" aria-label="Follow on ${n}">${ico(k)}</a>`).join("");
+  // (Dec 16) Esteban: each icon opens the current episode on that platform (the show page only where the episode has no link yet)
+  const subs = (e) => { $("pdSubs").innerHTML = CH.filter(([k]) => e?.links?.[k] || D.show[k]).map(([k, n]) => { const u = e?.links?.[k];
+    return `<a class="pd-ch" href="${esc(u || D.show[k])}" target="_blank" rel="noopener" aria-label="${u ? `Listen to this episode on ${n}` : `Follow on ${n}`}">${ico(k)}</a>`; }).join(""); };
+  subs(null);
 
   // ---------- background clip ----------
   const bg = $("pdBg");
@@ -95,6 +99,7 @@
     $("pdLen").textContent = e.duration || "";
     $("pdMeta").innerHTML = e.publishedDate ? "<i>·</i>" + esc(date(e.publishedDate)) : "";
     $("pdPlay").setAttribute("aria-label", `Play episode ${e.episodeNumber}: ${e.name}`);
+    subs(e);
     if (animate && !RM) { copy.classList.remove("swap"); void copy.offsetWidth; copy.classList.add("swap"); }
   }
 
@@ -158,7 +163,7 @@
   tabs.addEventListener("click", (ev) => {
     const b = ev.target.closest(".pd-season"); if (!b || +b.dataset.s === season) return;
     season = +b.dataset.s; renderStrip();
-    const first = inSeason()[0]; if (first != null) select(first, { push: true, animate: true });
+    const o = eps.findIndex((e) => e.slug === OPEN[season]), first = o >= 0 ? o : inSeason()[0]; if (first != null) select(first, { push: true, animate: true, flush: true }); // (Dec 16) the opening episode sits flush with the arrows
   });
 
   // ---------- film overlay ----------
@@ -191,8 +196,8 @@
   });
 
   const q = new URLSearchParams(location.search).get("episode");
-  const start = Math.max(0, eps.findIndex((e) => e.slug === q));
-  season = eps[start].season; renderStrip(); select(start);
+  const start = Math.max(0, eps.findIndex((e) => e.slug === (q || OPEN[SEASONS[0]])));
+  season = eps[start].season; renderStrip(); select(start, { flush: true }); // (Dec 16) Esteban: the active episode lines up with the arrows
 
   // ---------- cards: after the first (instant) alignment, the ones on screen rise in left to right; the rest just sit there ----------
   loaded = true;

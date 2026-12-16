@@ -250,3 +250,5 @@ body.pd-body { background: var(--navy-deep); color: var(--cream); }
 }
 /* (Dec 16) Esteban: phones: the X sits on the left of the menu button */
 @media (max-width: 760px) { .pd-bar > .pd-bar-r { order: 1; } .pd-bar > #pdMenuBtn, .pd-bar > .pd-mbtn { order: 2; } }
+/* (Dec 16) Esteban: more room between the play icon and its label */
+.pd-cta { --btn-gap: 12px; }

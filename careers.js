@@ -216,19 +216,29 @@
       msLi.forEach((li) => li.classList.toggle("on", +li.dataset.at <= lit));
       if (!hovering()) tagAt(lit);
     };
-    // (Dec 16) Esteban: phones scrub the fill in CSS (scroll-driven animations in careers.css, .cr-css), with no scroll handler,
-    // because the per-frame class toggles jittered. Here we only name the timelines once: each orange square is its milestone's timeline
-    const scope = g.closest(".cr-join-in");
-    const cssFill = isTeam && scope && !reduce && matchMedia("(max-width: 760px)").matches
-      && CSS.supports("animation-timeline: view()") && CSS.supports("timeline-scope: --a");
-    if (cssFill) {
-      const names = ["--crg"];
-      sq.forEach((el, i) => { if (el.classList.contains("ms")) { el.style.viewTimelineName = `--crm${i + 1}`; names.push(`--crm${i + 1}`); } });
-      msLi.forEach((li) => { li.style.animationTimeline = `--crm${li.dataset.at}`; });
-      scope.style.timelineScope = names.join(", ");
-      document.head.insertAdjacentHTML("beforeend", `<style>@keyframes cr-count { to { --crn: ${n}; } }</style>`);
-      tag.innerHTML = "<b></b>"; tag.hidden = false;
-      scope.classList.add("cr-css");
+    // (Dec 16, later) Esteban: phones still jittered (the pinned list shook) with the CSS scroll-driven fill: Safari runs those
+    // colour animations on the main thread every frame, so the page repainted and recommitted while the list was pinned.
+    // Phones now change nothing while scrolling except when a row of squares crosses the line 70% down the screen
+    // (IntersectionObserver, about 30 updates for the whole grid); the colours fade with CSS transitions, the tag's number
+    // counts up between rows. Desktop keeps the scroll handler.
+    if (isTeam && "IntersectionObserver" in window && matchMedia("(max-width: 760px)").matches) {
+      const on = new Uint8Array(n), shown = { v: 0 }; let cur = 0, tw = 0;
+      tag.innerHTML = "<b></b>"; const tb = tag.firstChild;
+      const count = (to) => { // tween the tag's number to the new count over .35s (text only; the tag has a fixed width)
+        cancelAnimationFrame(tw); const from = shown.v, t0 = performance.now();
+        const step = (t) => { const k = Math.min(1, (t - t0) / 350); shown.v = Math.round(from + (to - from) * (1 - (1 - k) ** 3));
+          tb.textContent = `${shown.v} Employee${shown.v === 1 ? "" : "s"}`; tag.hidden = !shown.v; if (k < 1) tw = requestAnimationFrame(step); };
+        reduce ? step(t0 + 350) : (tw = requestAnimationFrame(step));
+      };
+      tag.hidden = true;
+      const io = new IntersectionObserver((es) => {
+        es.forEach((e) => { const i = sq.indexOf(e.target); const v = e.boundingClientRect.top < e.rootBounds.bottom ? 1 : 0; if (on[i] !== v) { on[i] = v; e.target.classList.toggle("on", !!v); } });
+        let k = 0; for (let i = n - 1; i >= 0; i--) if (on[i]) { k = i + 1; break; }
+        if (k === cur) return; cur = k;
+        msLi.forEach((li) => li.classList.toggle("on", +li.dataset.at <= k));
+        count(k);
+      }, { rootMargin: "0px 0px -30% 0px", threshold: 0 });
+      sq.forEach((el) => io.observe(el));
     } else {
       addEventListener("scroll", () => raf || (raf = requestAnimationFrame(set)), { passive: true });
       addEventListener("resize", set);

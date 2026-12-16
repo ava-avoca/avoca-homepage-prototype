@@ -97,7 +97,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "482"  # bumped Dec 16 (tablet nav, phone two-step demo form, podcast PRs #8 #9, spacing + logo fixes)
+V = "483"  # bumped Dec 16 (shared logo carousel, careers phone fill via IntersectionObserver, podcast copy + per-episode links + S2 first)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -2246,6 +2246,15 @@ for P in _sg:
 # panels: selfie-style video left, story right, then flipped) -> closing CTA -> footer. JS: outbound.js (+ careers.js for the panels).
 _ob = _json.load(open("data/outbound.json"))
 _obH, _obW, _obR, _obS = _ob["hero"], _ob["why"], _ob["roi"], _ob["stories"]
+# (Dec 16) Esteban: one logo carousel site-wide. Product, outbound and industry product pages render the homepage's
+# v3-logos component (index.html); an industry product page passes its trade's logos as (src, name) pairs.
+_V3_LOGOS = re.search(r'  <section class="v3-logos bp".*?\n  </section>\n', open("index.html").read(), re.S).group(0)
+def _v3_logos(pairs=None):
+    if pairs is None: return _V3_LOGOS
+    bar = list(pairs) * -(-10 // len(pairs))  # repeat so one run is wider than the viewport
+    run = lambda hide: f'<div class="v3-logo-run"{' aria-hidden="true"' if hide else ''}>' + "".join(f'<img loading="lazy" src="{s}" alt="{"" if hide else _h.escape(a)}" />' for s, a in bar) + "</div>"
+    return re.sub(r'<div class="v3-logo-track">.*?</div></div>', lambda m: f'<div class="v3-logo-track">{run(False)}{run(True)}</div>', _V3_LOGOS, count=1, flags=re.S)
+
 _ob_logos = "".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy"></li>' if l["src"] else f'<li><span class="cr-skel sg-logo-skel" role="img" aria-label="{_e(l["name"])} logo to come"></span></li>' for l in _ob["logos"])
 # "Why it works": the PE problem cards (segments.css .sg-pb), drawn with the PE drawing kit (_pz boxes, .pa-* lines; the camera tilts
 # and the boxes gain depth while a card plays; segments.js plays the cards one at a time). Outbound's own scenes; cameras in outbound.css.
@@ -2497,13 +2506,7 @@ outbound = _obhead.replace("{TITLE}", f'{_e(_ob["seo_title"])} | Avoca') + "\n" 
       <div class="ob-film-frame" role="img" aria-label="{_e(_ob["film"]["label"])}{"" if _ob["film"].get("anim") else " to come"}">{f'<video class="ob-film-bg" src="{_ob["film"]["video"]}" poster="{_ob["film"].get("poster", _ob["film"]["bg"])}" autoplay muted loop playsinline aria-hidden="true"></video>' if _ob["film"].get("video") else f'<img class="ob-film-bg" src="{_ob["film"]["bg"]}" alt="" loading="eager" decoding="async">'}{f'<iframe class="ob-film-anim" data-src="{_ob["film"]["anim"]}" title="Avoca outbound campaign animation" aria-hidden="true" tabindex="-1"></iframe>' if _ob["film"].get("anim") else ""}</div>
     </section>
     </div>
-    <section class="cr-backers sg-logos ob-logos" aria-labelledby="obLogos">
-      <div class="cr-backers-in">
-        <h2 id="obLogos" class="sg-sr">Who runs on Avoca</h2>
-        <div class="ob-marq"><ul class="ob-marq-row">{_ob_logos}</ul><ul class="ob-marq-row" aria-hidden="true">{_ob_logos.replace(' alt="', ' alt="" data-alt="')}</ul></div>
-      </div>
-    </section>
-    <section class="ob-why" aria-labelledby="obWhy">
+{_v3_logos()}    <section class="ob-why" aria-labelledby="obWhy">
       <div class="sg-pb-head"><h2 id="obWhy">{_e(_obW["title"])}</h2>{f'<p>{_e(_obW["sub"])}</p>' if _obW.get("sub") else ""}</div>
       <ul class="sg-pb-grid ob-why-grid" role="list">{_ob_why}</ul>
     </section>
@@ -3055,7 +3058,7 @@ def _film_quote(Q):
 def _pr_page(P):
     H, W_, F = P["hero"], P["why"], P["film"]
     art = P.get("art") or _HX_ART.get(P["slug"], [])
-    logos = P.get("logos_html", _ob_logos)  # an industry page passes only its trade's logos ("" drops the band)  # "art": an industry page's own text-swapped copies
+    logos = P.get("logos_html", _v3_logos())  # an industry page passes only its trade's logos ("" drops the band)  # "art": an industry page's own text-swapped copies
     why = "".join(f'<li class="sg-pb{" hw-card hwx" if n < len(art) else ""}"><div class="sg-pb-art oa-art{" hw-art" if n < len(art) else ""}" aria-hidden="true">{art[n] if n < len(art) else ""}</div><div class="sg-pb-body"><h3>{_e(w["title"])}</h3>{f'<p class="sg-pb-text">{_e(w["text"])}</p>' if w.get("text") else ""}</div></li>' for n, w in enumerate(W_["items"]))
     nav2 = H.get("cta2") if (H.get("cta2") or {}).get("in_nav") else None  # cta2 takes the nav's Log in slot instead of sitting in the hero
     ctas = _sgbtn(H["cta"]["label"], H["cta"]["href"], block=True) + (_sgbtn(H["cta2"]["label"], H["cta2"]["href"], "cream", block=True) if H.get("cta2") and (not nav2 or H["cta2"].get("in_hero")) else "")  # in_hero: also beside the main CTA (inbound, Dec 11)
@@ -3091,13 +3094,7 @@ def _pr_page(P):
       </div>
     </section>
 {film}    </div>
-{f'''    <section class="cr-backers sg-logos ob-logos" aria-labelledby="prLogos">
-      <div class="cr-backers-in">
-        <h2 id="prLogos" class="sg-sr">Who runs on Avoca</h2>
-        <div class="ob-marq"><ul class="ob-marq-row">{logos}</ul><ul class="ob-marq-row" aria-hidden="true">{logos.replace(' alt="', ' alt="" data-alt="')}</ul></div>
-      </div>
-    </section>
-''' if logos else ''}    <section class="ob-why" aria-labelledby="prWhy">
+{logos}    <section class="ob-why" aria-labelledby="prWhy">
       <div class="sg-pb-head"><h2 id="prWhy">{_e(W_["title"])}</h2>{f'<p>{_e(W_["sub"])}</p>' if W_.get("sub") else ""}</div>
       <ul class="sg-pb-grid ob-why-grid" role="list">{why}</ul>
     </section>
@@ -3230,7 +3227,7 @@ def _ip_page(I, slug, label, o, biz=None):
         if v: F["demo_page"] = _os.path.basename(v)
     B["stories"] = _ip_stories(trade_slug, slug)
     keep = [l for l in _ob["logos"] if trade_slug in _IPL.get(l["name"], [])]
-    B["logos_html"] = "".join(f'<li><img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy"></li>' for l in keep) if len(keep) >= 4 else ""
+    B["logos_html"] = _v3_logos([(l["src"], l["name"]) for l in keep if l["src"]]) if len(keep) >= 4 else ""
     if _HX_ART.get(slug) and mp: B["art"] = [_ip_swap(a, mp) for a in _HX_ART[slug]]
     html = _pr_page(B)
     # breadcrumb picker in place of the eyebrow; the industry's use-case demos under the features

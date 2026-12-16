@@ -11,8 +11,8 @@ eps = json.load(urllib.request.urlopen(url))["result"]
 for e in eps:  # "Episode 1 · Rescue Air & Plumbing" -> name "Rescue Air & Plumbing"
     e["name"] = re.sub(r"^Episode\s*\d+\s*[·:\-–]\s*", "", e.get("title") or "").strip()
 # the show's channel pages (same as the current /media page)
-show = {"youtube": "https://www.youtube.com/watch?v=Rs4B5M7Gvm8&list=PLrzlO6-XsHNcR7J-MZreVfFi5dbLWMqk6&index=6",
-        "spotify": "https://open.spotify.com/episode/1kdj9dfaIedu2XLmTGZW50?si=7fb850e7ba224b6a",
+show = {"youtube": "https://www.youtube.com/playlist?list=PLrzlO6-XsHNcR7J-MZreVfFi5dbLWMqk6",  # (Dec 16) the show, not episode 1
+        "spotify": "https://open.spotify.com/show/2hV6KXmGmAAAYtzKjz2BRU",
         "apple": "https://podcasts.apple.com/us/podcast/trade-secrets-from-the-ground-up-stories-of/id1896316214"}
 # platform icons (YouTube + Spotify from Font Awesome brands, Apple Podcasts from the current site), kept in data/podcast-icons.json
 icons = json.load(open("data/podcast-icons.json"))
