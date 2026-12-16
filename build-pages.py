@@ -2250,6 +2250,9 @@ _obH, _obW, _obR, _obS = _ob["hero"], _ob["why"], _ob["roi"], _ob["stories"]
 # v3-logos component (index.html); an industry product page passes its trade's logos as (src, name) pairs.
 _V3_LOGOS = re.search(r'  <section class="v3-logos bp".*?\n  </section>\n', open("index.html").read(), re.S).group(0)
 def _v3_logos(pairs=None):
+    return _v3_logos_raw(pairs).replace('class="v3-logos bp" data-frame="on"', 'class="v3-logos v3-logos-plain"').replace('<div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>', '', 1)
+def _v3_logos_raw(pairs=None):
+    # (Dec 16) Esteban: product + industry pages show the strip without the homepage's frame rails and corner squares (_v3_logos strips them)
     if pairs is None: return _V3_LOGOS
     bar = list(pairs) * -(-10 // len(pairs))  # repeat so one run is wider than the viewport
     run = lambda hide: f'<div class="v3-logo-run"{' aria-hidden="true"' if hide else ''}>' + "".join(f'<img loading="lazy" src="{s}" alt="{"" if hide else _h.escape(a)}" />' for s, a in bar) + "</div>"
