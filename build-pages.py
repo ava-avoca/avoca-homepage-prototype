@@ -9,6 +9,13 @@ _cli = _cl0.get("image", "")
 _CL_HEAD = {"custom-capacity-booking-windows": "Custom Capacity"}  # short spotlight headers; default: the title before its colon
 import json as _json_il, os as _os_il
 _IND_LOGOS = _json_il.load(open("data/ind-logos.json")) if _os_il.path.exists("data/ind-logos.json") else {}
+# (Dec 16) Esteban: a trade with fewer than 6 cleared logos of its own (roofing, auto, restoration, movers, junk removal...) is topped up with HVAC's, biggest first (Ava's cleared, non-churned list), so every industry page has a logo strip
+_LOGO_MIN = 6
+for _k, _v in list(_IND_LOGOS.items()):
+    if _k != "hvac" and len(_v) < _LOGO_MIN and _IND_LOGOS.get("hvac"):
+        _have = {x["name"] for x in _v}
+        _IND_LOGOS[_k] = _v + [dict(x, fill="hvac") for x in _IND_LOGOS["hvac"] if x["name"] not in _have][: _LOGO_MIN - len(_v)]
+
 _LOGO_M = _json_il.load(open("data/logo-metrics.json")) if _os_il.path.exists("data/logo-metrics.json") else {}
 def _logo_size(src):
     # (Dec 16) optical normalising: every logo gets the same visual weight. Ink box area is held constant
