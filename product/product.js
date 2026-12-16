@@ -114,6 +114,7 @@
    * 5 Take the Wheel — the five circles drop into the Avoca core at the floor of the box; the city rises above it and
    *   Avoca lights routes up through it to the homes it books (the v1 finale, in the current fine-line style).
    * The grey box is the constant: once formed it stays, and only its inputs (top) and output panel (bottom) change. */
+  const IND = window.AVOCA_IND || null; // per-industry copy (data/ind-copy/<slug>.json, injected by build-pages.py); the homepage + HVAC keep the defaults below
   const LINE = 290;
   const P = {                                   // dot/frame centres per phase (canvas px)
     open: [138, 249, 360, 471, 583].map((x) => [x, LINE]),          // sites-stats.html's spread-out frames
@@ -133,13 +134,18 @@
   const tagIcon = (name) => { const t = [...document.querySelectorAll('#features .ft-item[data-i="1"] .ft-tags span')].find((x) => x.textContent.trim() === name); return t ? t.firstElementChild.outerHTML : ""; };
   const SHIELD = '<svg viewBox="0 0 24 24"><path d="M12 2 3.5 5.2v6.1c0 5.2 3.6 9.6 8.5 10.7 4.9-1.1 8.5-5.5 8.5-10.7V5.2Z" fill="#4caf72"/><path d="m8 12.2 2.8 2.8L16.4 9.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const FB = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6H17V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.5v3.3h2.8V22Z"/></svg>';
-  const LEADS = [
+  const LEADS_D = [
     { cls: "g", html: `<span class="gw"><b style="color:#4285f4">G</b><b style="color:#ea4335">o</b><b style="color:#fbbc05">o</b><b style="color:#4285f4">g</b><b style="color:#34a853">l</b><b style="color:#ea4335">e</b></span>${SHIELD}` },
     { cls: "c", html: tagIcon("Yelp") },
     { cls: "c", html: '<i class="mk" style="-webkit-mask-image:url(assets/src-2.svg);mask-image:url(assets/src-2.svg)"></i>' },
     { cls: "c", html: '<i class="mk" style="-webkit-mask-image:url(assets/src-3.svg);mask-image:url(assets/src-3.svg)"></i>' },
     { cls: "c", html: FB },
   ];
+  const GW = LEADS_D[0].html, MK = (n) => `<i class="mk" style="-webkit-mask-image:url(assets/src-${n}.svg);mask-image:url(assets/src-${n}.svg)"></i>`;
+  // a source we have no logo for (Nextdoor, CARFAX, Houzz…) is an empty circle, never a stand-in logo
+  const leadDot = (n) => n === "Google Guaranteed" ? { cls: "g", html: GW } : n === "Google" ? { cls: "g", html: GW.replace(SHIELD, "") } : n === "Yelp" ? { cls: "c", html: tagIcon("Yelp") }
+    : n === "Thumbtack" ? { cls: "c", html: MK(2) } : n === "Angi" ? { cls: "c", html: MK(3) } : n === "Facebook" ? { cls: "c", html: FB } : { cls: "c", html: "" };
+  const LEADS = IND ? [...IND.leadSources].sort((a, b) => /^Google/.test(b) - /^Google/.test(a)).map(leadDot) : LEADS_D;
   const CALL = [
     { cls: "q", html: "" },      // another call waiting
     { cls: "q sm", html: "" },   // another call waiting
@@ -155,12 +161,13 @@
     ["mail", "Build a direct mail campaign"],
   ];
   const SCAN = '<svg viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>';
-  const SAY = [ // one line at a time; the caller asks for a person, and that's when Human in the Loop appears
+  const SAY_D = [ // one line at a time; the caller asks for a person, and that's when Human in the Loop appears
     ["Alejandro", "My AC stopped blowing cold air this morning.", "Issue Identified", "id"],
     ["Avoca", "I can get a tech out tomorrow between 8 and 10."],
     ["Alejandro", "Can I talk to a person about pricing?"],
     ["Avoca", "Sure, connecting you with Mike now.", "Human Transfer", "hu"],
   ];
+  const SAY = IND ? IND.call : SAY_D;
   const IC = {
     text: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9.5L5 19.5V16H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>',
     call: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 16.4v2.6a1.8 1.8 0 0 1-2 1.8 17.6 17.6 0 0 1-7.7-2.7 17.4 17.4 0 0 1-5.3-5.4 17.6 17.6 0 0 1-2.7-7.7A1.8 1.8 0 0 1 4.6 3h2.6a1.8 1.8 0 0 1 1.8 1.5c.1.9.3 1.7.6 2.5a1.8 1.8 0 0 1-.4 1.9l-1.1 1.1a14 14 0 0 0 5.3 5.3l1.1-1.1a1.8 1.8 0 0 1 1.9-.4c.8.3 1.6.5 2.5.6a1.8 1.8 0 0 1 1.5 1.8z"/></svg>',
@@ -174,28 +181,34 @@
     done: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.3 2.5 2.5 5-5.2"/></svg>',
   };
   // Alejandro's own follow-up after the tech flagged his old AC (Comfort Air, times + numbers made up): one touch per circle
-  const DRIP = [
+  const DRIP_D = [
     { k: "text", name: "Replacement Text", day: "Day 1" },
     { k: "mail", name: "Reminder Postcard", day: "Day 7" },
     { k: "call", name: "Follow-up Call", day: "Day 10" },
   ];
+  const DRIP = IND ? IND.outbound.touches.map((t) => ({ k: t.k, name: t.name, day: t.day })) : DRIP_D;
   // the job day, by text to Alejandro (Comfort Air; times made up): reminder, on-the-way ETA, happy text
-  const FIELD = [
+  const FIELD_D = [
     { k: "cal", name: "Appointment Reminder", day: "Day before" },
     { k: "eta", name: "On-the-Way Text", day: "8:15 AM" },
     { k: "star", name: "Happy Text", day: "2:00 PM" },
   ];
-  const ME = { name: "Alejandro A.", img: "assets/av3.webp" };
+  const FIELD = IND ? IND.job.texts.map((t) => ({ k: t.k, name: t.name, day: t.day })) : FIELD_D;
+  const CONVERT_D = [["Hey Alejandro! Saw your request on Google for an AC tune-up.", "in"], ["Yes! Can someone come look at it this week?", "out"], ["You’re booked for Thursday at 9 AM ✓", "in"]];
+  const ME = { name: IND ? IND.customer : "Alejandro A.", img: "assets/av3.webp" };
+  const OBSTATUS = IND ? IND.outbound.status : "Due for a new AC", JOBSTATUS = IND ? IND.job.status : "AC repair with Dave, your tech";
   const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
   // coaching: one location per dot. sc = team score in the circle; r = the call's scorecard; tot = calls scored, avg score, booking rate %
-  const COACH = [
+  const COACH_D = [
     { lab: "Austin", name: "Jackie R.", sc: 92, r: [92, 98, 95, 88], tot: [4218, 91, 68] },
     { lab: "Georgetown", name: "Carey L.", sc: 88, r: [86, 94, 90, 82], tot: [2904, 88, 64] },
     { lab: "Kyle", name: "Sonya P.", sc: 95, r: [96, 97, 98, 90], tot: [1876, 93, 71] },
     { lab: "San Marcos", name: "Steven K.", sc: 84, r: [80, 90, 86, 79], tot: [2311, 85, 61] },
     { lab: "Round Rock", name: "Ellie M.", sc: 90, r: [89, 95, 92, 85], tot: [3140, 90, 66] },
   ];
-  const RUBRIC = ["Objection handling", "Process adherence", "Empathetic response", "Clear pricing"];
+  const COACH = IND ? IND.coach.locations : COACH_D;
+  const RUBRIC_D = ["Objection handling", "Process adherence", "Empathetic response", "Clear pricing"];
+  const RUBRIC = IND ? IND.coach.rubric : RUBRIC_D;
   function CoachCall({ i }) {
     const c = COACH[i];
     return html`<div class="tv cov">
@@ -220,7 +233,12 @@
   const talk = (lines, ok) => html`<div class="tv cv">
     ${lines.map(([w, t], j) => html`<p class=${"tl" + (w === "Avoca" || w === "Avo" ? " av" : "")} style=${{ "--d": 200 + j * 700 + "ms" }}><span>${w}</span>${t}</p>`)}
     ${ok ? html`<span class="okp" style=${{ "--d": 200 + lines.length * 700 + 100 + "ms" }}>${ok}</span>` : null}</div>`;
+  const PC = IND ? IND.outbound.touches.find((t) => t.postcard).postcard : { brand: "Comfort Air", headline: "Still thinking it over, Alejandro?", body: "Your AC quote is saved. Lock in this year’s price before summer.", phone: "(512) 555-0142", cta: "Book your install" };
+  const BUB_MS = [150, 1000, 1800];
   function Touch({ i }) {
+    if (IND) { const t = IND.outbound.touches[i]; // trade copy: a text thread, a call, or the postcard (below)
+      if (t.bubbles) return html`<div class="tv">${bubs(t.bubbles.map(([x, c], j) => [x, c, BUB_MS[j]]))}</div>`;
+      if (t.talk) return talk(t.talk, t.result); }
     // Day 1: the tech flagged his AC on the repair, so the follow-up starts there
     if (i === 0) return html`<div class="tv">${bubs([["Hi Alejandro, it’s Comfort Air. Dave noted your AC is near the end of its life. Want a quote on a new one?", "in", 150], ["Sure, what would that run?", "out", 1000], ["Sent you three options, starting at $8,900 ✓", "in", 1800]])}</div>`;
     // Day 10: the postcard did its job, and he books the install
@@ -231,11 +249,13 @@
     return html`<div class="tv pv"><div class="pc">
       <div class="pc-ph"><i class="sk" style=${{ "--j": 0 }}></i></div>
       <div class="pc-tx"><i class="sk s1" style=${{ "--j": 1 }}></i><i class="sk s2" style=${{ "--j": 2 }}></i><i class="sk s3" style=${{ "--j": 3 }}></i><i class="sk s4" style=${{ "--j": 4 }}></i>
-        <span class="pc-b">Comfort Air</span><b class="pc-h">Still thinking it over, Alejandro?</b><span class="pc-s">Your AC quote is saved. Lock in this year’s price before summer. Call <span style=${{ whiteSpace: "nowrap" }}>(512) 555-0142</span>.</span><span class="pc-c">Book your install</span></div>
+        <span class="pc-b">${PC.brand}</span><b class="pc-h">${PC.headline}</b><span class="pc-s">${PC.body} Call <span style=${{ whiteSpace: "nowrap" }}>${PC.phone}</span>.</span><span class="pc-c">${PC.cta}</span></div>
     </div></div>`;
   }
   // the job day: Comfort Air's texts to Alejandro (business on the left, his replies on the right)
   function JobStep({ i }) {
+    if (IND) { const t = IND.job.texts[i];
+      return html`<div class="tv fv">${bubs(t.bubbles.map(([x, c], j) => [x, c, BUB_MS[j]]))}<span class="okp" style=${{ "--d": (t.bubbles.length > 2 ? 2500 : 1700) + "ms" }}>${t.badge}</span></div>`; }
     if (i === 0) return html`<div class="tv fv">${bubs([["Hi Alejandro, it’s Comfort Air. Reminder: Dave will be there tomorrow between 8 and 10 AM to fix your AC.", "in", 150], ["Perfect, see you then.", "out", 1000]])}<span class="okp" style=${{ "--d": "1700ms" }}>✓ Appointment confirmed</span></div>`;
     if (i === 1) return html`<div class="tv fv">${bubs([["Good morning Alejandro! Dave is on his way and will be there in about 15 minutes.", "in", 150], ["Great, I’ll leave the gate open.", "out", 1000]])}<span class="okp" style=${{ "--d": "1700ms" }}>ETA 8:30 AM</span></div>`;
     return html`<div class="tv fv">${bubs([["Thanks for choosing Comfort Air! How did Dave do today?", "in", 150], ["He was great. Quick, and he explained everything.", "out", 1000], ["So glad to hear it! Would you leave us a quick review?", "in", 1800]])}<span class="okp" style=${{ "--d": "2500ms" }}>★★★★★ New 5-star review</span></div>`;
@@ -304,7 +324,7 @@
         <path d="M360 304 V346" pathLength="1" style=${{ "--d": "1500ms" }} />
       </svg>
       <span class="oc"><i dangerouslySetInnerHTML=${{ __html: BOLT }}></i>30s outreach</span>
-      <div class="who2"><b>Alejandro A.</b></div>
+      <div class="who2"><b>${ME.name}</b></div>
       <svg class="wires2" viewBox="0 0 720 752" aria-hidden="true"><path d="M360 190 V237" pathLength="1" style=${{ "--d": "700ms" }} /><path d="M360 353 V400" pathLength="1" style=${{ "--d": "1250ms" }} /></svg>
       <div class="core">
         <div class="blob"><svg viewBox="0 0 172 116"><path d="M82.5 5.4 C98.8 13 112 20 130 20 L134 20 A38 38 0 0 1 134 96 L130 96 C112 96 98.8 103 82.5 110.6 A58 58 0 1 1 82.5 5.4 Z" /></svg><i dangerouslySetInnerHTML=${{ __html: PEOPLE }}></i></div>
@@ -330,14 +350,12 @@
       <div class="ocamp">
         <div class="cl1"><span class="pd-lab">${ph === "co" ? "Team Coaching" : ph === "job" ? "Job Texts" : "Outbound Campaign"}</span><b key=${ph + "n" + act}><i dangerouslySetInnerHTML=${{ __html: ph === "co" ? PIN : IC[(D[act] || D[0]).k] }}></i>${ph === "co" ? COACH[act].lab : (D[act] || D[0]).name}</b></div>
         ${ph === "co" ? html`<div class="cst">${["Calls Scored", "Avg. Score", "Booking Rate"].map((l, k) => html`<span><${Count} to=${COACH[act].tot[k]} suf=${k === 2 ? "%" : ""} />${l}</span>`)}</div>`
-          : html`<div class="ome"><span class="ome-f"><img src=${ME.img} alt="" /></span><span class="ome-t"><b>${ME.name}</b><small>${ph === "job" ? "AC repair with Dave, your tech" : "Due for a new AC"}</small></span></div>`}
+          : html`<div class="ome"><span class="ome-f"><img src=${ME.img} alt="" /></span><span class="ome-t"><b>${ME.name}</b><small>${ph === "job" ? JOBSTATUS : OBSTATUS}</small></span></div>`}
       </div>
       <div class="msgs">
         <div class="mi">
           <span class="who" style=${{ "--d": "1750ms" }}>Manager</span>
-          <p class="bub in" style=${{ "--d": "1750ms" }}>Hey Alejandro! Saw your request on Google for an AC tune-up.</p>
-          <p class="bub out" style=${{ "--d": "2700ms" }}>Yes! Can someone come look at it this week?</p>
-          <p class="bub in" style=${{ "--d": "3600ms" }}>You’re booked for Thursday at 9 AM ✓</p>
+          ${(IND ? IND.convert : CONVERT_D).map(([t, c], j) => html`<p class=${"bub " + c} style=${{ "--d": [1750, 2700, 3600][j] + "ms" }}>${t}</p>`)}
         </div>
         <div class="obx">${ph === "ob" ? html`<${Touch} i=${act} key=${"t" + act} />` : ph === "job" ? html`<${JobStep} i=${act} key=${"j" + act} />` : ph === "co" ? html`<${CoachCall} i=${act} key=${"c" + act} />` : null}</div>
         <div class="lg">

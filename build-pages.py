@@ -120,7 +120,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "489"  # bumped Dec 16 (refer page: standard form fields, +$600, bottom-aligned form, Back beside Submit, arrow box blue; /api/subscribe HubSpot CRM upsert)
+V = "490"  # bumped Dec 16 (refer page: standard form fields, +$600, bottom-aligned form, Back beside Submit, arrow box blue; /api/subscribe HubSpot CRM upsert)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -1968,6 +1968,20 @@ for I in _j.load(open("data/industries.json")):
     # (Dec 14, later) the logo carousel sits right under the hero, the use cases right after it
     pg = pg.replace("  <!-- ============ FEATURES", _iuc_section(I).replace('class="iuc bp"', 'class="iuc iuc-top bp"', 1) + "\n  <!-- ============ FEATURES", 1)
     pg = pg.replace("</head>", f'  <link rel="stylesheet" href="iuc.css?v={V}" />\n</head>', 1)
+    # (Dec 16) Esteban + Ava (PR #10): each trade tells its own story in the product animation + customer journey: data/ind-copy/<slug>.json
+    # -> window.AVOCA_IND (product/product.js, features.js). HVAC (and the homepage) keep the built-in copy. The lead-source chips under "When they reach out" follow the trade's sources.
+    _ic = f"data/ind-copy/{I['slug']}.json"
+    if I["slug"] != "hvac" and __import__("os").path.exists(_ic):
+        _ind = _j.load(open(_ic))
+        pg = pg.replace("</head>", '  <script>window.AVOCA_IND=' + _j.dumps(_ind, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + '</script>\n</head>', 1)
+        _t0 = pg.find('When they reach out')
+        _blk = re.search(r'<div class="ft-tags"><span><i class="mk" style="-webkit-mask-image:url\(assets/src-2.svg\).*?</div>', pg[_t0:], flags=re.S)
+        if _blk:
+            _spans = {re.sub(r'<[^>]*>', '', x).strip(): x for x in re.findall(r'<span>.*?</span>', _blk.group(0), flags=re.S)}
+            _alias = {"Google Guaranteed": "Google LSA", "Google": "Google LSA", "Angi": "Angi's"}
+            _chips = "".join(_spans.get(_alias.get(n, n)) or f"<span>{_h.escape(n)}</span>" for n in sorted(_ind["leadSources"], key=lambda n: not n.startswith("Google")))
+            _mob = re.search(r'<span class="ft-tag-m">[^<]*</span>', _blk.group(0))
+            pg = pg[:_t0 + _blk.start()] + '<div class="ft-tags">' + _chips + (_mob.group(0) if _mob else "") + "</div>" + pg[_t0 + _blk.end():]
     pg = pg.replace("</body>", f'  <script src="iuc.js?v={V}"></script>\n</body>', 1)
     assert 'class="iuc ' in pg
     # (Dec 14) the logo bar under the hero: HVAC and home services show their own customers (trades per logo:

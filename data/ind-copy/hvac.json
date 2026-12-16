@@ -1,47 +1,230 @@
 {
-  "_note": "Variant copy for the product-suite animation on the industry pages (parent component: product/product.js). hvac = today's copy, the reference. One file per industry slug; anything left out falls back to hvac.",
-  "company": "Comfort Air",
-  "customer": {"name": "Alejandro A.", "first": "Alejandro"},
-  "tech": "Dave",
-  "leadSources": ["Google Guaranteed", "Yelp", "Thumbtack", "Angi", "Facebook"],
-  "convert": {
-    "tag": "30s outreach",
-    "who": "Manager",
-    "thread": [
-      {"from": "in", "text": "Hey Alejandro! Saw your request on Google for an AC tune-up."},
-      {"from": "out", "text": "Yes! Can someone come look at it this week?"},
-      {"from": "in", "text": "You’re booked for Thursday at 9 AM ✓"}
+ "slug": "hvac",
+ "_note": "Reference only: HVAC (and the homepage) run on the defaults built into product/product.js + features.js; this file documents them in the same shape as the other trades (Ava's PR #10).",
+ "scenario": "AC tune-up lead, no-cool call, then a replacement quote",
+ "company": "Comfort Air",
+ "customer": "Alejandro A.",
+ "tech": "Dave",
+ "techRole": "tech",
+ "leadSources": [
+  "Google Guaranteed",
+  "Yelp",
+  "Thumbtack",
+  "Angi",
+  "Facebook"
+ ],
+ "convert": [
+  [
+   "Hey Alejandro! Saw your request on Google for an AC tune-up.",
+   "in"
+  ],
+  [
+   "Yes! Can someone come look at it this week?",
+   "out"
+  ],
+  [
+   "You’re booked for Thursday at 9 AM ✓",
+   "in"
+  ]
+ ],
+ "call": [
+  [
+   "Alejandro",
+   "My AC stopped blowing cold air this morning.",
+   "Issue Identified",
+   "id"
+  ],
+  [
+   "Avoca",
+   "I can get a tech out tomorrow between 8 and 10."
+  ],
+  [
+   "Alejandro",
+   "Can I talk to a person about pricing?"
+  ],
+  [
+   "Avoca",
+   "Sure, connecting you with Mike now.",
+   "Human Transfer",
+   "hu"
+  ]
+ ],
+ "outbound": {
+  "status": "Due for a new AC",
+  "touches": [
+   {
+    "k": "text",
+    "name": "Replacement Text",
+    "day": "Day 1",
+    "bubbles": [
+     [
+      "in",
+      "Hi Alejandro, it’s Comfort Air. Dave noted your AC is near the end of its life. Want a quote on a new one?"
+     ],
+     [
+      "out",
+      "Sure, what would that run?"
+     ],
+     [
+      "in",
+      "Sent you three options, starting at $8,900 ✓"
+     ]
     ]
-  },
-  "call": {
-    "tag": "Issue Identified",
-    "lines": [
-      ["Alejandro", "My AC stopped blowing cold air this morning."],
-      ["Avoca", "I can get a tech out tomorrow between 8 and 10."],
-      ["Alejandro", "Can I talk to a person about pricing?"],
-      ["Avoca", "Sure, connecting you with Mike now."]
-    ]
-  },
-  "outbound": {
-    "status": "Due for a new AC",
-    "touches": [
-      {"day": "Day 1", "kind": "text", "name": "Replacement Text", "thread": [["in", "Hi Alejandro, it’s Comfort Air. Dave noted your AC is near the end of its life. Want a quote on a new one?"], ["out", "Sure, what would that run?"], ["in", "Sent you three options, starting at $8,900 ✓"]]},
-      {"day": "Day 7", "kind": "mail", "name": "Reminder Postcard", "postcard": {"brand": "Comfort Air", "headline": "Still thinking it over, Alejandro?", "body": "Your AC quote is saved. Lock in this year’s price before summer. Call (512) 555-0142."}},
-      {"day": "Day 10", "kind": "call", "name": "Follow-up Call", "lines": [["Avoca", "Hi Alejandro, checking in on the AC quote we sent."], ["Alejandro", "Good timing. Your postcard’s been on my fridge all week."], ["Avoca", "Glad it made the cut! Want it in before summer?"], ["Alejandro", "Yes please. Does Friday morning work?"], ["Avoca", "You’re set for Friday at 8 AM. Dave will text when he’s on his way."]], "result": "✓ New system booked · Fri 8 AM"}
-    ]
-  },
-  "job": {
-    "status": "AC repair with Dave, your tech",
-    "touches": [
-      {"day": "Day before", "name": "Appointment Reminder", "thread": [["in", "Hi Alejandro, it’s Comfort Air. Reminder: Dave will be there tomorrow between 8 and 10 AM to fix your AC."], ["out", "Perfect, see you then."]]},
-      {"day": "8:15 AM", "name": "On-the-Way Text"},
-      {"day": "2:00 PM", "name": "Happy Text", "thread": [["in", "Thanks for choosing Comfort Air! How did Dave do today?"], ["out", "He was great. Quick, and he explained everything."], ["in", "So glad to hear it! Would you leave us a quick review?"]]}
-    ]
-  },
-  "coach": {
-    "locations": [
-      {"label": "Austin", "name": "Jackie R."}, {"label": "Georgetown", "name": "Carey L."}, {"label": "Kyle", "name": "Sonya P."}, {"label": "San Marcos", "name": "Steven K."}, {"label": "Round Rock", "name": "Ellie M."}
+   },
+   {
+    "k": "mail",
+    "name": "Reminder Postcard",
+    "day": "Day 7",
+    "postcard": {
+     "brand": "Comfort Air",
+     "headline": "Still thinking it over, Alejandro?",
+     "body": "Your AC quote is saved. Lock in this year’s price before summer.",
+     "phone": "(512) 555-0142",
+     "cta": "Book your install"
+    }
+   },
+   {
+    "k": "call",
+    "name": "Follow-up Call",
+    "day": "Day 10",
+    "talk": [
+     [
+      "Avoca",
+      "Hi Alejandro, checking in on the AC quote we sent."
+     ],
+     [
+      "Alejandro",
+      "Good timing. Your postcard’s been on my fridge all week."
+     ],
+     [
+      "Avoca",
+      "Glad it made the cut! Want it in before summer?"
+     ],
+     [
+      "Alejandro",
+      "Yes please. Does Friday morning work?"
+     ],
+     [
+      "Avoca",
+      "You’re set for Friday at 8 AM. Dave will text when he’s on his way."
+     ]
     ],
-    "rubric": ["Objection handling", "Process adherence", "Empathetic response", "Clear pricing"]
+    "result": "✓ New system booked · Fri 8 AM"
+   }
+  ]
+ },
+ "job": {
+  "status": "AC repair with Dave, your tech",
+  "texts": [
+   {
+    "k": "cal",
+    "name": "Appointment Reminder",
+    "day": "Day before",
+    "badge": "✓ Appointment confirmed",
+    "bubbles": [
+     [
+      "in",
+      "Hi Alejandro, it’s Comfort Air. Reminder: Dave will be there tomorrow between 8 and 10 AM to fix your AC."
+     ],
+     [
+      "out",
+      "Perfect, see you then."
+     ]
+    ]
+   },
+   {
+    "k": "eta",
+    "name": "On-the-Way Text",
+    "day": "8:15 AM",
+    "badge": "ETA 8:30 AM",
+    "bubbles": [
+     [
+      "Good morning Alejandro! Dave is on his way and will be there in about 15 minutes.",
+      "in"
+     ],
+     [
+      "Great, I’ll leave the gate open.",
+      "out"
+     ]
+    ]
+   },
+   {
+    "k": "star",
+    "name": "Happy Text",
+    "day": "2:00 PM",
+    "badge": "★★★★★ New 5-star review",
+    "bubbles": [
+     [
+      "in",
+      "Thanks for choosing Comfort Air! How did Dave do today?"
+     ],
+     [
+      "out",
+      "He was great. Quick, and he explained everything."
+     ],
+     [
+      "in",
+      "So glad to hear it! Would you leave us a quick review?"
+     ]
+    ]
+   }
+  ]
+ },
+ "journey": [
+  {
+   "lab": "Search",
+   "ev": "Alejandro finds you on Google",
+   "add": 0
+  },
+  {
+   "lab": "Reach out",
+   "ev": "Alejandro books a tune-up by text",
+   "add": 129
+  },
+  {
+   "lab": "Call",
+   "ev": "Alejandro calls and books an AC repair",
+   "add": 640
+  },
+  {
+   "lab": "The job",
+   "ev": "Alejandro joins as a member after the job",
+   "add": 199
+  },
+  {
+   "lab": "Due again",
+   "ev": "Alejandro books a new AC",
+   "add": 10800
   }
+ ],
+ "coach": {
+  "locations": [
+   {
+    "lab": "Austin",
+    "name": "Jackie R."
+   },
+   {
+    "lab": "Georgetown",
+    "name": "Carey L."
+   },
+   {
+    "lab": "Kyle",
+    "name": "Sonya P."
+   },
+   {
+    "lab": "San Marcos",
+    "name": "Steven K."
+   },
+   {
+    "lab": "Round Rock",
+    "name": "Ellie M."
+   }
+  ],
+  "rubric": [
+   "Objection handling",
+   "Process adherence",
+   "Empathetic response",
+   "Clear pricing"
+  ]
+ }
 }

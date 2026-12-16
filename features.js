@@ -117,13 +117,14 @@
    * On phones each step ends with his total so far. Illustrative numbers.
    * Five stops: search, reach out, call, the job itself (job texts), due again.
  * Desktop: the column sits to the right of the scene (Carey, Dec 10: "move the lifetime revenue and customer journey to the right"). */
-  const JOURNEY = [
+  const JOURNEY_D = [
     { lab: "Search", ev: "Alejandro finds you on Google", add: 0 },
     { lab: "Reach out", ev: "Alejandro books a tune-up by text", add: 129 },
     { lab: "Call", ev: "Alejandro calls and books an AC repair", add: 640 },
     { lab: "The job", ev: "Alejandro joins as a member after the job", add: 199 },
     { lab: "Due again", ev: "Alejandro books a new AC", add: 10800 },
   ];
+  const JOURNEY = (window.AVOCA_IND && window.AVOCA_IND.journey) || JOURNEY_D; // the trade's own customer (data/ind-copy/<slug>.json)
   if (sec.querySelector(".ft-list[data-journey]") && (!clickOnly || timed)) {
     // (Dec 11) kept independent of the saved LTV track: each step's tags live in the scene now, as chips over its foot that fade in one by one, instead of boxes under
     // the copy (Carey, Dec 10: "all these boxes removed and maybe incorporated a little bit more into the animation")
