@@ -32,7 +32,7 @@
   <!-- (Dec 14) Lottie icons load as plain tags ahead of Osano: injected later (btn.js), Osano held them back and every arrow stayed static -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie_light.min.js" defer></script>
   <script src="/lottie-icons.js?v=7" defer></script>
-  <script id="osano-cmp" src="https://cmp.osano.com/Lv65TThgA6/518078e9-f2ac-4ad0-9f34-4d7cde38cac5/osano.js?v=1797380254" defer></script>
+  <script id="osano-cmp" src="https://cmp.osano.com/Lv65TThgA6/518078e9-f2ac-4ad0-9f34-4d7cde38cac5/osano.js?v=1797381303" defer></script>
   <script src="/consent.js?v=5" defer></script>
   <style id="osano-widget-off">.osano-cm-widget{display:none!important}</style>
   <base href="/">
@@ -370,25 +370,17 @@
   <script src="careers.js?v=475"></script>
   <script src="outbound.js?v=475"></script>
   <script src="pr-route.js?v=475"></script>
-<!-- dm-all -->  <dialog class="dm" id="demoModal" aria-labelledby="dmTitle">
+<!-- dm-all -->  <dialog class="dm dm-simple" id="demoModal" aria-labelledby="dmTitle">
     <div class="dm-in">
-      <div class="dm-art" aria-roledescription="carousel">
-        <figure class="dm-slide is-on"><img src="https://cdn.sanity.io/images/neepyjvo/production/090eed694d0132ac7b884a5054b9fe8bc01055f5-1059x690.webp?w=1400&fm=jpg&q=80" alt="" style="object-position:50% 50%"><img class="dm-logo is-mono" src="assets/customers/hlbowman-logo.svg" alt="HL Bowman"></figure><figure class="dm-slide"><img src="assets/customers/aireserv-poster.jpg" alt="" style="object-position:50% 50%" loading=lazy><img class="dm-logo is-mono" src="assets/customers/aireserv-logo.webp" alt="Aire Serv"></figure><figure class="dm-slide"><img src="assets/customers/topflight-tile.jpg" alt="" style="object-position:50% 50%" loading=lazy><img class="dm-logo is-mono" src="assets/customers/topflight-logo.svg" alt="Top Flight Electric"></figure><figure class="dm-slide"><img src="https://cdn.sanity.io/images/neepyjvo/production/1a94d10562b4e2507446aa9555618202aabb646e-2510x1362.png?w=1400&fm=jpg&q=80" alt="" style="object-position:50% 50%" loading=lazy><img class="dm-logo is-mono" src="assets/l-lodi.svg" alt="Lodi Garage Door"></figure>
-        <div class="dm-nav"><button type="button" class="dm-arw" data-d="-1" aria-label="Previous"><svg data-lt="arrow-right" data-lt-flip viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><span class="dm-dots" aria-hidden="true"><i class=is-on><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></span><button type="button" class="dm-arw" data-d="1" aria-label="Next"><svg data-lt="arrow-right" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
-      </div>
       <div class="dm-side">
         <div class="dm-head"><h2 id="dmTitle">Never miss another weekend call</h2><p>See in 30 minutes how Avoca answers your calls and books the jobs you&#x27;d have missed.</p></div>
         <button type="button" class="dm-x" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
         <div class="dm-card">
-          <div class="dm-form"><div class="cta-steps" data-step="1">
+          <div class="dm-form"><div class="cta-steps" data-step="2" data-one>
         <div class="cta-sub"><span class="cta-seg"><i></i></span><span class="cta-title">Get a 30 min walkthrough</span><span class="cta-seg"><i></i></span></div>
-        <form class="cta-form cta-step1" novalidate>
-          <label class="cta-email"><input type="email" placeholder="Business Email" aria-label="Business email" autocomplete="email"><svg class="cta-mail" data-lt="mail" viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 2l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
-          <p class="cta-err" hidden>Add in your business email.</p>
-          <p class="dm-terms">By booking a demo, you agree to our <a href="/legal/terms-and-conditions">Terms and Conditions</a>.</p>
-          <button type="submit" class="btn" data-variant="block" data-blk="full" data-tone="navy" data-size="lg"><span class="btn-label">Get Started</span><span class="btn-blk" aria-hidden="true"><svg class="btn-blk-ar" data-lt="arrow-right" viewBox="0 0 17 17"><path d="M3.5 8.5h10M8.5 3.5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></button>
-        </form>
-        <form class="cta-form cta-step2" hidden novalidate>
+        
+        <form class="cta-form cta-step2" novalidate>
+          <label class="cta-email"><input type="email" placeholder="Business Email" aria-label="Business email" autocomplete="email"></label>
           <div class="cta-fields">
             <label class="cta-f cta-wide"><select required><option value="" selected disabled hidden>Industry</option><option>HVAC & Plumbing</option><option>Electrical</option><option>Roofing</option><option>Pest Control</option><option>Restoration</option><option>Garage Doors & Access</option><option>Energy (Oil & Gas)</option><option>Auto</option><option>Home Services (General)</option><option>Other</option></select><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></label>
             <label class="cta-f"><input type="tel" placeholder="Phone Number" autocomplete="tel" required></label>
@@ -401,7 +393,6 @@
         </form>
         <p class="cta-done" hidden>Thanks, we’ll be in touch shortly.</p>
 </div></div>
-          <div class="dm-trust"><p>Trusted by 1,000+ service businesses</p><div class="dm-logos"><img src="assets/l-lodi.svg" alt="Lodi Garage Door" loading="lazy"><img src="assets/customers/hlbowman-logo.svg" alt="HL Bowman" loading="lazy"><img src="assets/l-genzryan.svg" alt="Genz-Ryan" loading="lazy"></div></div>
         </div>
       </div>
     </div>

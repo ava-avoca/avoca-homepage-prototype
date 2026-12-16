@@ -23,7 +23,7 @@
       const r = await fetch("/api/pe-lead", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       if (r.status === 400) { const j = await r.json().catch(() => ({})); if (j.error) { fail("Add in your business email."); btn.disabled = false; label.textContent = idle; email.focus(); return; } }
       if (!r.ok) throw 0;
-      f.hidden = true; done.hidden = false;
+      const dlg = f.closest("dialog"); if (dlg) { const side = dlg.querySelector(".dm-side"); if (side) side.style.minHeight = side.offsetHeight + "px"; dlg.classList.add("is-sent"); } f.hidden = true; done.hidden = false; // (Dec 15) success replaces the whole form: check + thanks only
     } catch {
       fail("Something went wrong. Email us at all@avoca.ai."); btn.disabled = false; label.textContent = idle;
     }

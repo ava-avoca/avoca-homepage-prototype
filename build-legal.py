@@ -377,6 +377,9 @@ for o in SI["offSitemap"]:
     elif p in OFF_TEMPLATE: f = OFF_TEMPLATE[p]; st = "template"
     else: f, st = None, "todo"
     groups[o["group"]].append((o["title"], p, f if exists(f) else None, st, o["note"]))
+# (Dec 15) roadmap: fast-follow pages (no indexable page yet) and backlog tasks; kept out of the page tallies
+groups["Fast follow"] = [(o["title"], "(no page yet)", None, "todo", o["note"]) for o in SI.get("fastFollow", [])]
+groups["Backlog"] = [(o["title"], "(task)", None, "todo", o["note"]) for o in SI.get("backlog", [])]
 industries = sorted(matrix)
 mx_count = sum(len(v) for v in matrix.values())
 
@@ -420,7 +423,9 @@ si_toc = ('<aside class="lg-toc"><p class="lg-toc-h">On the sitemap</p><nav aria
           + "".join(_toc_li(k, len(groups[k])) for k in ("Core pages", "Products", "Industries")) + _toc_li("Product × industry", mx_count)
           + "".join(_toc_li(k, len(groups[k])) for k in ("Customers", "Blog", "Changelog"))
           + '</ul></nav><p class="lg-toc-h si-toc-h2">Off the sitemap</p><nav aria-label="Off-sitemap sections"><ul>'
-          + "".join(_toc_li(k, len(groups[k])) for k in ("Legal", "Utility", "Campaign")) + "</ul></nav></aside>")
+          + "".join(_toc_li(k, len(groups[k])) for k in ("Legal", "Utility", "Campaign"))
+          + '</ul></nav><p class="lg-toc-h si-toc-h2">Roadmap</p><nav aria-label="Roadmap sections"><ul>'
+          + "".join(_toc_li(k, len(groups[k])) for k in ("Fast follow", "Backlog")) + "</ul></nav></aside>")
 snap = _dt.date.fromisoformat(SI["snapshot"]).strftime("%b %-d, %Y")
 body = f'''
   <main class="legal-page si-page">
@@ -445,6 +450,8 @@ body = f'''
         {"".join(group(k, groups[k]) for k in ("Customers", "Blog", "Changelog"))}
         <h2 class="si-part">Off the sitemap, still needed <span>{len(off_rows)}</span></h2>
         {"".join(group(k, groups[k]) for k in ("Legal", "Utility", "Campaign"))}
+        <h2 class="si-part">Roadmap <span>{len(groups["Fast follow"]) + len(groups["Backlog"])}</span></h2>
+        {"".join(group(k, groups[k]) for k in ("Fast follow", "Backlog"))}
         <p class="si-empty" hidden>No pages match.</p>
         </div>
       </div>

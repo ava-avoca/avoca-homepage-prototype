@@ -1820,7 +1820,7 @@ def _sgmodal(P):
           <button type="submit" class="btn" data-variant="block" data-blk="full" data-tone="navy" data-size="lg"><span class="btn-label">{_e(F["button"])}</span>{BLK}</button>
           <p class="pe-fine">{_e(F["fine"])}</p>
         </form>
-        <p class="pe-done" hidden role="status">{_e(F["done"])}</p>'''
+        <div class="pe-done" hidden role="status"><svg class="pe-done-ico" data-lt="badge-check" data-lt-toggle="in-reveal" data-lt-watch="!hidden" data-lt-scope=".pe-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><h3>{_e(F.get("done_title", ""))}</h3><p>{_e(F["done"])}</p></div>'''
     logos = "".join(f'<img src="{l["src"]}" alt="{_e(l["name"])}" loading="lazy">' for l in M["logos"])
     return f'''  <dialog class="dm" id="demoModal" aria-labelledby="dmTitle">
     <div class="dm-in">
@@ -3714,6 +3714,17 @@ for _f in sorted(glob.glob("*.html")):
         _p = _p.replace("</body>", f'  <script src="demo-modal.js?v={V}.5"></script>\n</body>', 1)
     open(_f, "w").write(_p)
     print(f"demo modal added: {_f}")
+
+# (Dec 15) Esteban: the photo-carousel demo modal is retired everywhere; every page gets the simple one-step card (industry pages' modal)
+def _simplify_dm(p):
+    i = p.find('<dialog class="dm"')
+    if i < 0: return p
+    j = p.index("</dialog>", i) + len("</dialog>")
+    return p[:i] + _dm_simple(p[i:j]) + p[j:]
+for _f in sorted(glob.glob("*.html")):
+    _p = open(_f).read()
+    _q = _simplify_dm(_p)
+    if _q != _p: open(_f, "w").write(_q)
 
 # ---------------- Live URLs (Dec 14): internal links -> www.avoca.ai paths, <base href="/"> on every page (see liveurls.py)
 import liveurls as _lu

@@ -1710,3 +1710,15 @@ dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 40px 36px; }
 
 /* (Dec 15) Esteban: "Enterprise-grade security" stays on one line on desktop, at a smaller size */
 @media (min-width: 761px) { .sg-trust-stat b { white-space: nowrap; font-size: clamp(1.75rem, 2.6vw, 2.75rem); } }
+
+/* (Dec 15) PE modal: note matches the email field's type; success replaces the form (Lordicon badge-check plays in) */
+.dm:has(#peForm) .pe-note textarea { font-size: 15px; padding: 18px 20px; }
+.pe-form[hidden] { display: none; }
+dialog.dm.is-sent .dm-head { display: none; }
+.dm:has(#peForm) .pe-done:not([hidden]) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; margin: auto 0; padding: 0; background: none; text-align: center; color: var(--navy); }
+.pe-done .pe-done-ico { width: 72px; height: 72px; margin-bottom: 8px; color: var(--navy); }
+.pe-done h3 { margin: 0; font: 600 clamp(1.5rem, 2.4vw, 2rem)/1.15 var(--font-sans); color: var(--navy); }
+.pe-done p { margin: 0; font: 500 1rem/1.45 var(--font-sans); color: rgb(0 0 0 / .65); }
+dialog.dm.is-sent .dm-side { display: flex; flex-direction: column; }
+dialog.dm.is-sent .dm-card, dialog.dm.is-sent .dm-form { flex: 1; display: flex; flex-direction: column; }
+dialog.dm.is-sent .pe-done { padding: 48px 0 !important; }

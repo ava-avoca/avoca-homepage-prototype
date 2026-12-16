@@ -450,12 +450,13 @@
         ],
         "form": {
           "interests": [
-            "I'm interested in learning more about how Avoca works for PE-backed platforms",
-            "I'd like to discuss rolling Avoca out across my portfolio"
+            "How Avoca works for PE-backed platforms",
+            "Rolling Avoca out across my portfolio"
           ],
           "note": "Anything else we should know? (optional)",
           "button": "Send",
-          "done": "Thanks, our PE team will be in touch shortly.",
+          "done_title": "Thanks for reaching out",
+          "done": "Our PE team will be in touch shortly.",
           "fine": "By sending, you agree to hear from Avoca about your request. See our Privacy Policy.",
           "cta_title": "Talk to our PE team",
           "nav": "Talk to Us"
