@@ -33,7 +33,7 @@
   // ROI figures are quoted from each customer's own Sanity case study (impact bullets / ROI summary), never made up.
   const ROI = { "milestone-electric-scaling": ["85–90%", "AI booking rate, up from ~80%"], "hl-bowman": ["70%", "Revenue growth year over year"],
     "sila-services": ["$100M+", "Revenue booked through Avoca this year"], "gbi-pools-outbound": ["<5 min", "Lead response time, down from 24 hours"],
-    "shipley-energy-complexity": ["39", "Calls handled at once on the coldest days"], "lodi-garage-door-record-months": ["70%", "Closing rate"],
+    "shipley-energy-complexity": ["39", "Calls handled at the same time"], "lodi-garage-door-record-months": ["70%", "Closing rate"],
     "brody-pennell-platform-consolidation": ["90%", "Booking rate, up from ~70%"], "rescue-air": ["~$250", "Recovered per call that used to be missed"],
     "top-flight-electric": ["75%", "Booking rate, up from 10%"], "call-dad": ["78%", "Of all calls handled entirely by AI"],
     "my-plumber-plus": ["17%", "Higher booking rate on AI-handled calls"], "aire-serv": ["70%", "Booking increase"] };

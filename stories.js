@@ -18,13 +18,15 @@
       author: "Keith Chisholm", role: "CTO, Sila Services", products: ["Responder", "Simple Scheduler"], extra: ["43", "Locations nationwide · full rollout"] },
     // (Dec 15) Carey: Shipley above HL Bowman. Shipley instead of Lodi on the homepage (Lodi stays on the garage-door / home-services pages). Sanity customer
     // shipley-energy-complexity: no Mux, so the panel plays its YouTube film and the tile + poster use the case study's hero still.
-    // Stat + quote are from the published case study (holds on the coldest days 20–30 min → 0; quote = its first two sentences).
+    // Stat + quote are from the published case study (Dec 16, reviewed with Ava: quote = Matt's ROI line + the next one from the film, so it doesn't repeat the 39; not Cargas: the agent talks to Shipley's own Order API; GBI label simplified, thumbnail = branded van).
     { slug: "shipley-energy", name: "Shipley Energy", logo: "shipley-energy.svg", yt: "zv-b6XdbVTQ",
       poster: "https://cdn.sanity.io/images/neepyjvo/production/1285d3f8b2de680665ab60c1481541030a6cbba8-2412x1410.png?w=1600&fm=webp",
       photo: "https://cdn.sanity.io/images/neepyjvo/production/1285d3f8b2de680665ab60c1481541030a6cbba8-2412x1410.png?w=480&fm=webp",
-      tags: [["industry", "Energy & Fuel"], ["size", "Pennsylvania"]], stat: ["39", "Calls handled at the same time on the coldest days"],
-      quote: "Our ROI has been really fantastic. This past winter, which was particularly cold in the Northeast, we were able to run 39 instances simultaneously.",
-      author: "Matt Sommer", role: "President, Shipley Energy", products: ["Responder"] },
+      tags: [["industry", "Energy & Fuel"], ["size", "Pennsylvania"]], stat: ["39", "Calls handled at the same time"],
+      quote: "Our ROI has been really fantastic. The fact that we are now able to answer the phone every single time is a huge advantage for us.",
+      author: "Matt Sommer", role: "President, Shipley Energy", products: ["Responder"],
+      // (Dec 16) Esteban: one product, so show what Responder does for energy instead (case study: live pricing by address, quotes on the call).
+      details: ["Live fuel pricing by address", "Takes fuel orders and payments on the call", "Connected to Shipley's own systems"] },
     { slug: "hl-bowman", loopMux: "00lKnUJMDHQPkgptyXsPlf4oPXP8CponyA2Ut01UQVBFA", name: "HL Bowman", logo: "hlbowman-logo.svg", mux: "q01rkC4OWnUD3Sz500UytgmGlzmil77sXJ2Cyi02trj8GU", img: "hlbowman",
       tags: [["industry", "HVAC"], ["size", "Pennsylvania"]], stat: ["70%", "Revenue growth YoY"],
       quote: "The best decision I've ever made for the business.",
@@ -33,8 +35,8 @@
     // no Mux loop, so the panel plays its YouTube film; stills are gbi-tall / gbi-main. Stat + tag from the case study
     // "Outbound Campaigns Make a Splash" ($100K+ booked in one week from the first campaign; response 24 hrs -> under 5 min).
     { slug: "gbi-pools", name: "GBI Pools", logo: "gbi-logo.png", yt: "3aTIBCTsG-o",
-      poster: "assets/customers/gbi-main.jpg?v=1", photo: "assets/customers/gbi-tall.jpg?v=1",
-      tags: [["industry", "Pools"], ["bolt", "Replies in under 5 min, down from 24 hrs"]], stat: ["$100K+", "Booked in one week from their first Outbound campaign"],
+      poster: "assets/customers/gbi-main.jpg?v=1", photo: "assets/customers/gbi-thumb.jpg?v=1",
+      tags: [["industry", "Pools"], ["bolt", "Replies in under 5 min, down from 24 hrs"]], stat: ["$100K+", "Booked in one week"],
       quote: "It was just walking into the office on Monday morning and seeing all the jobs booked on the board with all the information needed.",
       author: "Garrett Incze", role: "President, GBI Pools", products: ["Outbound Campaign", "Speed to Lead", "Responder", "Coach"] },
     { slug: "lodi-garage-door", loopMux: "2GLqJ02Z201CCJ4jsyGKfYInMiivDs7LdehquMY6yyFUI", name: "Lodi Garage Door", logo: "lodi-logo.webp", yt: "52Kvg9gkpMc", img: "lodi",
@@ -160,6 +162,7 @@
       // single-product customers: one extra proof point under the product
       if (!s.products.placeholder && s.products.length === 1 && s.extra)
         ul.insertAdjacentHTML("beforeend", `<li class="st-extra"><b>${s.extra[0]}</b><span>${txt(s.extra[1])}</span></li>`);
+      if (!s.products.placeholder && s.details) ul.insertAdjacentHTML("beforeend", s.details.map((d) => `<li class="st-sub">${txt(d)}</li>`).join(""));
       ul.style.height = "auto"; const to = ul.offsetHeight;
       ul.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 450, easing: "cubic-bezier(.16,1,.3,1)" });
       root.classList.remove("swap");
@@ -204,8 +207,8 @@
   const MARK = { "genz-ryan": "assets/l-genzryan.svg", "brody-pennell": A + "brody-white.svg", "sila-services": "assets/l-sila.svg",
     "hl-bowman": A + "hlbowman-logo.svg", "lodi-garage-door": "assets/l-lodi.svg" };
   const track = document.createElement("div"); track.className = "st-swipe";
-  track.innerHTML = STORIES.map((s, i) => `<div class="st-slide" data-i="${i}" style="${s.img ? `background-image:url(${A}${s.img}-poster.webp)` : ""}">
-    ${s.img || !s.logo ? "" : `<img class="st-slide-logo" src="${A}${s.logo}" alt="">`}${MARK[s.slug] || s.logo ? `<img class="st-slide-mark" src="${MARK[s.slug] || A + s.logo}" alt="${s.name}">` : ""}<span class="st-slide-name">${s.name}</span>${s.stat ? `<div class="st-slide-roi"><b>${s.stat[0]}</b><span>${s.stat[1]}</span></div>` : ""}</div>`).join("");
+  track.innerHTML = STORIES.map((s, i) => `<div class="st-slide" data-i="${i}" style="${s.img ? `background-image:url(${A}${s.img}-poster.webp)` : s.poster ? `background-image:url(${s.poster})` : ""}">
+    ${s.img || s.poster || !s.logo ? "" : `<img class="st-slide-logo" src="${A}${s.logo}" alt="">`}${MARK[s.slug] || s.logo ? `<img class="st-slide-mark" src="${MARK[s.slug] || A + s.logo}" alt="${s.name}">` : ""}<span class="st-slide-name">${s.name}</span>${s.stat ? `<div class="st-slide-roi"><b>${s.stat[0]}</b><span>${s.stat[1]}</span></div>` : ""}</div>`).join("");
   media.before(track);
 
   const slides = [...track.children];

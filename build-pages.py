@@ -6,7 +6,7 @@ src = open("index.html").read()
 import json as _json_cl, html as _html_cl, re as _re_cl
 _cl0 = [e for e in _json_cl.load(open("data/changelog.json"))["entries"] if e["type"] != "Webinar" and "webinar" not in e["title"].lower()][0]
 _cli = _cl0.get("image", "")
-_CL_HEAD = {"custom-capacity-booking-windows": "Capacity Management"}  # short spotlight headers; default: the title before its colon
+_CL_HEAD = {"custom-capacity-booking-windows": "Custom Capacity"}  # short spotlight headers; default: the title before its colon
 if "cdn.sanity.io" in _cli: _cli = _cli.split("?")[0] + "?w=460&h=316&fit=crop&auto=format"
 _cl_spot = f'''<!--cl-spot: filled from data/changelog.json by build-pages.py (latest entry)-->
             <a href="changelog-post.html?slug={_html_cl.escape(_cl0["slug"])}" class="np-col np-spot np-spot-sol">
@@ -97,7 +97,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "485"  # bumped Dec 16 (Carey notes via Ava: Granite out, GBI story, Shipley 39, lost Dec 15 copy, Google band, HITL anim; careers fixed milestone list; talk privacy row; desktop mobile-only tags)
+V = "486"  # bumped Dec 16 (reviewed with Ava: GBI thumb/stat, Shipley 39 + quote + Responder details, Google band actions right + Google-style picker, "Every team. Every trade.", Custom Capacity)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">

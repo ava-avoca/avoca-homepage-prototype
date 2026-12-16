@@ -79,7 +79,7 @@
   // one-line card titles (Dec 11); the long story titles stay on the story pages
   const CARD_T = { "milestone-electric-scaling": "Milestone: Start Small, Scale Fast", "hl-bowman": "HL Bowman: The Best Decision",
     "viking-pest-control": "Viking Pest: Deep CRM Integration", "brody-pennell-direct-mail": "Brody Pennell: Direct Mail at Speed",
-    "sila-services": "Sila: One Playbook, 40+ Brands", "gbi-pools-outbound": "GBI Pools: $100K in One Weekend",
+    "sila-services": "Sila: One Playbook, 40+ Brands", "gbi-pools-outbound": "GBI Pools: $100K in One Week",
     "genz-ryan-outbound": "Genz-Ryan: 115 Jobs in Month One", "granite-comfort": "Granite Comfort: From 9 to 1 Contact Centers", "granite-comfort-people": "Granite Comfort: The People Behind the Bot", "aire-serv": "Aire Serv: After-Hours Booking", "shipley-energy-complexity": "Shipley Energy: Fuel Market, Handled",
     "lodi-garage-door-record-months": "Lodi: New-Build Warranty, Done Right", "rescue-air": "Rescue Air & Plumbing: Every Call Answered", "top-flight-electric": "Top Flight Electric: 10x Booking Rate", "call-dad": "Call Dad: Scaled Instantly with AI", "my-plumber-plus": "My Plumber Plus: Hold Times, Eliminated", "brody-pennell-platform-consolidation": "Brody Pennell: Four Platforms to One",
     "brody-pennell-customer-service-legacy": "Brody Pennell: Customer Service Legacy" };
@@ -154,7 +154,7 @@
     // accordion headline number per company, taken from each story's own ROI summary; companies without one show their summary line
     const ACC_STATS = { "Brody Pennell": ["90%", "booking rate, up from ~70%"],
       "Sila Services": ["$100M+", "revenue booked through Avoca this year"], "GBI Pools": ["<5 min", "response time, down from 24 hrs"],
-      "Shipley Energy": ["39 calls", "handled at once on the coldest days"], "Milestone": ["$10M+", "revenue that flowed through Avoca quarterly"],
+      "Shipley Energy": ["39 calls", "handled at the same time"], "Milestone": ["$10M+", "revenue that flowed through Avoca quarterly"],
       "Granite Comfort": ["9 → 1", "contact centers, with a 20% revenue lift at its pilot brand"] };
     // Sanity's Brody logo is an opaque navy square, which the white logo filter turns into a blank box; use the transparent file
     // hero stills picked over the Sanity hero (Dec 11): Sila = the warehouse hand-truck frame from the Sila film

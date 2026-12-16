@@ -25,7 +25,7 @@
     [ // hero centre, tall bricks either side
       { ind: "Electrical", img: I + "electrical.webp", d: [1, 2, 1, 4] },
       { ind: "Home Services", img: I + "home-services.webp", d: [3, 3, 1, 4] },
-      { ind: "Energy & Fuel", img: I + "energy.webp", d: [6, 4, 1, 4], m: { t: "Call Capacity", n: "40", d: "Calls Shipley Energy handles at once", logo: "assets/l-shipley.svg", co: "Shipley Energy" } },
+      { ind: "Energy & Fuel", img: I + "energy.webp", d: [6, 4, 1, 4], m: { t: "Call Capacity", n: "39", d: "Calls Shipley Energy handles at once", logo: "assets/l-shipley.svg", co: "Shipley Energy" } },
       { ind: "Plumbing", img: I + "plumbing-2.webp", d: [10, 3, 1, 4] },
     ],
     [ // hero left again, tall bricks on the right
@@ -57,7 +57,7 @@
     { ind: "Electrical", img: I + "electrical.webp", at: [13, 2, 1, 4] },
     { ind: "Garage Door", img: I + "garage-door.webp", at: [15, 3, 1, 2] },
     { ind: "Cleaning", img: I + "cleaning.webp", at: [15, 3, 3, 2] },
-    { ind: "Energy & Fuel", img: I + "energy.webp", at: [18, 4, 1, 4], m: { t: "Call Capacity", n: "40", d: "Calls Shipley Energy handles at once", logo: "assets/l-shipley.svg", co: "Shipley Energy" } },
+    { ind: "Energy & Fuel", img: I + "energy.webp", at: [18, 4, 1, 4], m: { t: "Call Capacity", n: "39", d: "Calls Shipley Energy handles at once", logo: "assets/l-shipley.svg", co: "Shipley Energy" } },
     { ind: "Movers", img: I + "movers.webp", at: [22, 3, 1, 4] },
     { ind: "Roofing", img: I + "roofing.webp", at: [25, 4, 1, 4], m: { t: "Booking Lift", n: "35%", d: "More jobs booked with Avoca", logo: "assets/l-omnia.svg", co: "Omnia Exterior Solutions" } },
     { ind: "Home Services", img: I + "home-services.webp", at: [29, 4, 1, 2] },

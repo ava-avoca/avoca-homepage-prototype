@@ -2782,3 +2782,8 @@ body[data-era="new"] .era-media video { filter: none !important; transform: none
 /* (Dec 16) Esteban: mobile-only tags (.ft-tag-m: Web Chat, Web Forms, ...) stay off desktop, including the copies features.js
    puts in the scene (.fx-set), which the .ft-tags rule in mobile.css didn't reach */
 @media (min-width: 761px) { .ft-fx .fx-set > .ft-tag-m, .ft-tags > .ft-tag-m { display: none; } }
+
+/* (Dec 16) story products: Responder details under the product (Shipley). Text lines in line with the product name, a short rule for the icon */
+.st-products li.st-sub { position: relative; padding-left: 36px; margin-top: -6px; font-size: 15px; color: color-mix(in srgb, var(--navy) 72%, transparent); }
+.st-products li.st-sub::before { content: ""; position: absolute; left: 4px; top: 50%; width: 10px; height: 2px; background: var(--blue); }
+.st-lbl, .st-slide-roi span { text-wrap: balance; }

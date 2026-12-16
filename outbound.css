@@ -1464,3 +1464,20 @@ body.has-sky.at-top .nav.float:not(.open)::before { border-bottom-color: rgba(25
 .rt-in { display: none; }
 .rt-lane.rt-hot { box-shadow: none; }
 .rt-row.rt-on.rt-bk em { transition-delay: 0s; }
+/* (Dec 16) Esteban: Google band reads like Google's own page. The listing puts its actions on the right (info left), and the
+   picker + booked screens fill the panel in Google's type and blue instead of Avoca's. Phones keep the actions under the info. */
+@media (min-width: 761px) {
+  .gb-solo .gb-ad { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; row-gap: 4px; align-items: start; padding: 16px 20px; }
+  .gb-solo .gb-ad > * { grid-column: 1; }
+  .gb-solo .gb-ad > .gb-acts { grid-column: 2; grid-row: 1 / span 5; align-self: center; margin-top: 0; }
+}
+.gb-flow .gb-pick, .gb-flow .gb-done { font-family: Roboto, Arial, sans-serif; color: #202124; }
+.gb-flow .gb-pick b, .gb-flow .gb-done b { font-weight: 500; color: #202124; letter-spacing: 0; }
+.gb-flow .gb-day, .gb-flow .gb-done div > span { color: #5f6368; }
+.gb-flow .gb-done div { font-family: Roboto, Arial, sans-serif; }
+@media (min-width: 761px) { .gb-flow .gb-serp { min-height: 296px; } .gb-flow .gb-pick { padding-top: 48px; } }
+.gb-flow .gb-slot { justify-content: center; border: 1px solid #dadce0; border-radius: 8px; color: #1a73e8; font-weight: 500; }
+.gb-flow .gb-slot.is-full { color: #9aa0a6; border-color: #e8eaed; }
+.gb-flow .pr-gb-art.is-chosen .gb-slot.is-pick { background: #1a73e8; border-color: #1a73e8; color: #fff; }
+.gb-flow .gb-done > i { background: #1a73e8; }
+.gb-flow .gb-done em { color: #188038; }
