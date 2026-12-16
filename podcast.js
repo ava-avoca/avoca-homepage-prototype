@@ -230,28 +230,21 @@
   });
 })();
 
-/* (Dec 15) Phones: the bar is logo + show name + a menu button; the menu opens as a bottom sheet (sheet.js) with the seasons,
-   Subscribe and the way back home. The season rows drive the (hidden) season tabs, so the strip logic stays in one place. */
+/* (Dec 15) Phones: the bar is logo + show name + a menu button + the close X; the menu opens as a bottom sheet (sheet.js) with
+   only the seasons. The season rows drive the (hidden) season tabs, so the strip logic stays in one place. */
 (() => {
   const btn = document.getElementById("pdMenuBtn"), menu = document.getElementById("pdMenu"), tabs = document.getElementById("pdSeasons");
   if (!btn || !menu || !tabs) return;
-  const ICON = {
-    sub: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11v8.5h-11zM2.5 4.5L8 9l5.5-4.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
-    home: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7.2 3.8L3 8l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
-  };
   const render = () => {
     const seasons = [...tabs.querySelectorAll(".pd-season")];
     menu.innerHTML = `<p class="bl-menu-h">Seasons</p>`
-      + seasons.map((b) => `<button type="button" role="menuitemradio" class="pd-mseason" data-s="${b.dataset.s}" aria-checked="${b.getAttribute("aria-selected")}">${b.textContent}</button>`).join("")
-      + `<button type="button" role="menuitem" class="pd-mact" data-act="sub"><span class="bl-mi">${ICON.sub}Subscribe</span></button>`
-      + `<a role="menuitem" class="pd-mact" href="index.html"><span class="bl-mi">${ICON.home}Back to Avoca</span></a>`;
+      + seasons.map((b) => `<button type="button" role="menuitemradio" class="pd-mseason" data-s="${b.dataset.s}" aria-checked="${b.getAttribute("aria-selected")}">${b.textContent}</button>`).join("");
   };
   const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); };
   btn.addEventListener("click", (e) => { e.stopPropagation(); if (!menu.hidden) return close(); render(); menu.hidden = false; btn.setAttribute("aria-expanded", "true"); menu.querySelector("button")?.focus({ preventScroll: true }); });
   menu.addEventListener("click", (e) => {
     e.stopPropagation();
-    const s = e.target.closest(".pd-mseason"); if (s) { tabs.querySelector(`.pd-season[data-s="${s.dataset.s}"]`)?.click(); close(); return; }
-    if (e.target.closest('[data-act="sub"]')) { close(); document.getElementById("pdSubOpen")?.click(); }
+    const s = e.target.closest(".pd-mseason"); if (s) { tabs.querySelector(`.pd-season[data-s="${s.dataset.s}"]`)?.click(); close(); }
   });
   document.addEventListener("click", () => { if (!menu.hidden) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { close(); btn.focus(); } });

@@ -240,3 +240,11 @@ body.pd-body { background: var(--navy-deep); color: var(--cream); }
 @media (max-width: 760px) {
   .pd-menu [data-act="sub"] { margin: 0 -16px !important; width: calc(100% + 32px) !important; }
 }
+/* (Dec 15) Esteban: phones get the close X right next to the menu button (it leaves the page, as on desktop), no swiper arrows
+   and no Subscribe button; the menu sheet holds only the seasons. */
+@media (max-width: 760px) {
+  .pd-bar { gap: 8px; } .pd-bar-l { margin-right: auto; }
+  .pd-bar-r { display: flex; order: 1; } .pd-subbtn { display: none; }
+  .pd-x { width: 40px; height: 40px; }
+  .pd-arrows { display: none; }
+}
