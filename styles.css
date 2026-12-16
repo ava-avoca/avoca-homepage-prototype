@@ -2779,5 +2779,6 @@ body[data-era="new"] .era-media video { filter: none !important; transform: none
 
 /* (Dec 15) Esteban: the nav Book a Demo arrow was too large for its 36px square: 14px, same as the hero button */
 .nav .nav-demo.btn .btn-blk :is(.btn-blk-ar, .lt-ico) { width: 14px; height: 14px; margin: -7px 0 0 -7px; }
-/* (Dec 16) Esteban: desktop: the Speed to Lead tags fit one row; drop the 6th (Web Forms) that wrapped under them */
-@media (min-width: 761px) { .ft-tags > span:nth-child(6):last-child:has(> svg path[d^="M213.66,82.34"]) { display: none; } }
+/* (Dec 16) Esteban: mobile-only tags (.ft-tag-m: Web Chat, Web Forms, ...) stay off desktop, including the copies features.js
+   puts in the scene (.fx-set), which the .ft-tags rule in mobile.css didn't reach */
+@media (min-width: 761px) { .ft-fx .fx-set > .ft-tag-m, .ft-tags > .ft-tag-m { display: none; } }
