@@ -382,7 +382,7 @@
           },
           {
             "title": "Avo flags what changed",
-            "text": "A drop at one brand surfaces right away."
+            "text": "If bookings drop at one brand, Avo flags it right away and shows you what changed."
           },
           {
             "title": "Totals and detail",
@@ -751,18 +751,6 @@
         }
       ],
       "hide_roll": true,
-      "backed": {
-        "title": "Backed by",
-        "line": "$125M+ raised at a $1B valuation",
-        "logos": [
-          "Amplify Partners",
-          "Kleiner Perkins",
-          "Y Combinator",
-          "General Catalyst",
-          "Meritech",
-          "BoxGroup"
-        ]
-      },
       "faq_title": "Questions owners ask",
       "faq_sub": "",
       "trust": {
@@ -824,7 +812,7 @@
       "meta": "Avoca has something for every customer touchpoint, from the first search to the next visit: one platform, one login for your whole team, systems that talk to each other. SOC 2 Type 2 and SSO.",
       "hero": {
         "eyebrow": "",
-        "title": "The full customer journey,\nin one platform",
+        "title": "Every touchpoint\nin one platform",
         "sub": "Deliver the best customer experience with one seamless journey.",
         "cta": {
           "label": "Talk to our enterprise team",
@@ -884,7 +872,7 @@
         ],
         "cred": "",
         "badges": [],
-        "title_hi": "The full customer journey",
+        "title_hi": "Every touchpoint",
         "photos": [
           {
             "src": "https://cdn.sanity.io/images/neepyjvo/production/b5e17ec42c1d8982b2301852a6f904d04becb54d-2526x1380.png?w=1200&fm=jpg&q=80",
@@ -897,7 +885,7 @@
             "alt": "A Shipley Energy fuel truck"
           },
           {
-            "src": "assets/customers/brody-poster.jpg",
+            "src": "assets/customers/brody-main.jpg",
             "pos": "50% 50%",
             "alt": "Brody Pennell's team at its Avoca rollout"
           }
@@ -1147,7 +1135,7 @@
           },
           {
             "title": "Avo flags what changed",
-            "text": "A drop at one location surfaces right away."
+            "text": "If bookings drop at one location, Avo flags it right away and shows you what changed."
           },
           {
             "title": "Totals and detail",
@@ -1203,7 +1191,7 @@
           },
           {
             "name": "Brody Pennell",
-            "img": "assets/customers/brody-poster.jpg",
+            "img": "assets/customers/brody-main.jpg",
             "logo": "assets/customers/brody-light.svg"
           },
           {
@@ -1221,13 +1209,11 @@
         ]
       },
       "circle": {
-        "title": "You put your customer at the center.",
-        "sub": "So we did too.",
+        "title": "We handle every customer touchpoint to grow lifetime revenue",
         "who": "",
         "stops": [
           {
             "t": "They book a job",
-            "p": "AI CSR",
             "laps": [
               {
                 "v": 0,
@@ -1248,7 +1234,6 @@
           },
           {
             "t": "You do the job",
-            "p": "Avo in the Field",
             "laps": [
               {
                 "v": 389,
@@ -1269,7 +1254,6 @@
           },
           {
             "t": "They get nurtured",
-            "p": "Outbound",
             "laps": [
               {
                 "v": 389,

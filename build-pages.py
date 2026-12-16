@@ -97,7 +97,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "475"  # bumped Dec 15 (PE intro email from Vivian, PE page trims)
+V = "481"  # bumped Dec 15 (Carey edits merged with PE modal, simple modal everywhere)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
@@ -837,15 +837,15 @@ _PE_FURR = {"slug": "fh-furr", "logo": "assets/customers/fhfurr-logo.png", "titl
 _PE_RT = {"slug": "right-time-group", "logo": "assets/pe-logos/right-time.svg", "title": "Right Time Group"}
 _PE_HLB = {"slug": "hl-bowman", "logo": "assets/customers/hlbowman-logo.svg", "title": "HL Bowman"}
 SG_BX_SILA = "".join([
-    _pe_card(_bx_case(_PE_FURR, "Outbound booked like 7 full-time CSRs", ["HVAC, plumbing, electrical", "Mid-Atlantic"],
-             "AI texts past customers a reason to book. Those visits led to ~$9M in completed work, Jan. to Nov. ’26.", src="assets/segments/fhfurr-tech.jpg"), "/customers", skel_img=False),
+    _pe_card(_bx_case(_PE_FURR, "Outbound booked as much as 7 full-time CSRs", ["HVAC, plumbing, electrical", "Mid-Atlantic"],
+             "AI texts give past customers a reason to book again. Those visits turned into about $9M of completed work in 2026.", src="assets/segments/fhfurr-tech.jpg"), "/customers", skel_img=False),
     _pe_card(_bx_tall(_PE_HLB, "60 → 12", ["CSRs needed", "Harrisburg, PA"],
-             "HL Bowman grew revenue 70% year on year while cost per conversion fell from $350 to $215.",
+             "HL Bowman grew revenue 70% in a year and cut its cost per conversion from $350 to $215.",
              src="assets/segments/hlbowman-vans.jpg"), _AVCS + "hl-bowman", skel_img=False),
-    _pe_card(_bx_photo(_PE_RT, "assets/segments/righttime-van.jpg?v=3", "+8 pts", "booking rate across 6 Ontario brands, with fewer people on the phones"), "/customers", skel_img=False),
+    _pe_card(_bx_photo(_PE_RT, "assets/segments/righttime-van.jpg?v=3", "+8 points", "higher booking rate across 6 Ontario brands, with fewer people on the phones"), "/customers", skel_img=False),
     _pe_card(_bx_says("/customers", "assets/pe-logos/right-time.svg", "Right Time Group", "The superpower of being able to review 100% of calls and then grade them… I think that’s the big game changer for us.",
              "Sean Ruczko, Right Time Group"), "/customers", skel_img=False),
-    _pe_card(_bx_photo(_PE_FURR, "assets/segments/fhfurr-van.jpg", "1 in 3", "outbound-booked visits led to a sale", "bx-narrow"), "/customers", skel_img=False),
+    _pe_card(_bx_photo(_PE_FURR, "assets/segments/fhfurr-van.jpg", "1 in 3", "visits booked by Outbound ended in a sale", "bx-narrow"), "/customers", skel_img=False),
 ])
 CP_MILE = next(x for x in _cs if x["slug"] == "milestone-electric-scaling")
 CP_SHIP = next(x for x in _cs if x["slug"] == "shipley-energy-complexity")
@@ -1687,7 +1687,7 @@ def _sgcirc(P):
         ttl = "".join(f'<b{hid(j)}>{_e(t)}</b>' for j, t in enumerate(tts)) if len(set(tts)) > 1 else f'<b>{_e(tts[0])}</b>'
         stops.append(f'<li class="cc-lab" data-side="{side}"' + (f' data-v="{s["v"]}"' if "v" in s else "")
                      + (f' data-vs="{",".join(str(x["v"]) for x in L)}"' if len(L) > 1 else "")
-                     + f' style="left:{50 + 45.5 * c:.2f}%;top:{50 + 45.5 * si:.2f}%">{ttl}<em>{_e(s["p"])}</em>'
+                     + f' style="left:{50 + 45.5 * c:.2f}%;top:{50 + 45.5 * si:.2f}%">{ttl}{f"<em>{_e(s[chr(112)])}</em>" if s.get("p") else ""}'
                      + (f'<span class="cc-ok">{_CC_OK}{_e(s["ok"])}</span>' if s.get("ok") else "")
                      + "".join(f'<span class="cc-ok cc-msg"{hid(j)}>{_CC_CH.get(x.get("ch"), "")}<span>{_cc_msg(x["msg"])}</span></span>' for j, x in enumerate(L) if x.get("msg")) + '</li>')
     laps = max(len(s.get("laps") or [s]) for s in C["stops"])
@@ -1700,7 +1700,7 @@ def _sgcirc(P):
     ltv = f'<span class="cc-ltv"><small>{_e(lv)}</small><b class="cc-v">${v0:,}</b></span>' if has else ""
     return f"""    <section class="sg-circ" aria-labelledby="sgCirc">
       <div class="sg-circ-in">
-        <div class="cc-copy"><h2 id="sgCirc">{_e(C["title"])}</h2><p class="cc-sub">{_e(C["sub"])}</p><ul class="cc-pts" role="list">{pts}</ul></div>
+        <div class="cc-copy"><h2 id="sgCirc">{_e(C["title"])}</h2>{f'<p class="cc-sub">{_e(C["sub"])}</p>' if C.get("sub") else ""}<ul class="cc-pts" role="list">{pts}</ul></div>
         <div class="cc-stage">
           <div class="cc-ring"{f' data-laps="{laps}"' if laps > 1 else ""}>
             <svg class="cc-rings" viewBox="0 0 100 100" aria-hidden="true">{gauge}</svg>
@@ -1896,6 +1896,8 @@ def _iuc_section(I, first=None):
     if I.get("iuc_mix"):  # (Dec 14) HVAC & Plumbing: each product's demo from the trade named in data/industries.json iuc_mix
         _pool = {t: {d["kind"]: d for d in _j.load(open(f"data/iuc/{t}.json"))} for t in set(I["iuc_mix"].values())}
         demos = [_pool[t][k] for k, t in I["iuc_mix"].items() if k in _pool[t]]
+    # (Dec 15) Carey: "remove coach ai use case across each industry"; an industry x Coach page still opens on its own demo
+    demos = [d for d in demos if d["kind"] != "coach" or first == "coach"]
     if first: demos = sorted(demos, key=lambda d: d["kind"] != first)  # (Dec 14) an industry x product page opens on its own product's demo
     ps = []
     for n, d in enumerate(demos):
@@ -1906,7 +1908,8 @@ def _iuc_section(I, first=None):
                   f'<span class="iuc-prod"><span class="iuc-ic">{CP_PICON[icon]}</span>{_h.escape(label)}</span></button>'
                   f'<div class="iuc-stage"></div></article>')
     data = _j.dumps(demos, separators=(",", ":")).replace("</", "<\\/")
-    sub = I.get("ucSub") or f"Calls, texts and coaching, built for {_h.unescape(I['word']).lower() if I['word'] != 'HVAC Pros' else 'HVAC pros'}."
+    who = I.get("uc_who") or (_h.unescape(I['word']).lower() if I['word'] != 'HVAC Pros' else 'HVAC pros')  # (Dec 15) Carey: "built for restoration businesses"
+    sub = f"{'Calls, texts and coaching' if any(d['kind'] == 'coach' for d in demos) else 'Calls and texts'}, built for {who}."
     return (f'<section class="iuc bp" data-frame="on" id="use-cases" aria-label="Industry use cases" data-v="{V}">\n'
             f'    <div class="bp-frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>\n'
             f'    <div class="iuc-wrap"><header class="iuc-head"><h2>See it in action</h2><p>{_h.escape(sub)}</p></header>\n'
@@ -1919,7 +1922,7 @@ for I in _j.load(open("data/industries.json")):
     pg = pg.replace("Avoca | AI For Service Businesses", f"Avoca for {_h.escape(trade)} | AI Front Office")
     pg = pg.replace('<meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/" />', f'<meta property="og:url" content="https://avoca-homepage-prototype.vercel.app/industry-{I["slug"]}" />', 1)
     assert 'class="era-ind"' in pg
-    pg = pg.replace('aria-live="polite">every industry</span>', 'aria-live="polite">every moment</span>', 1).replace('aria-label="Choose an industry"', 'aria-label="Choose a product"', 1)  # (Dec 13) era.js lists products here
+    pg = pg.replace('aria-live="polite">every trade</span>', 'aria-live="polite">every moment</span>', 1).replace('aria-label="Choose an industry"', 'aria-label="Choose a product"', 1)  # (Dec 13) era.js lists products here
     pg = pg.replace("02bg5JT02zXcM19B00wkrKM00kG01LeR024600RYg7vEABTf02M", I.get("hero_mux_m", ""))  # (Dec 14) phones play the trade's 9:16 cut (era.js, data-mux-m)
     if not I.get("hero_mux_m"): pg = re.sub(r'<source class="era-poster-m"[^>]*>', "", pg, count=1)  # (Dec 15) no 9:16 cut: phones use the 16:9 first frame
     pg = pg.replace("WFhFEADn97alnK3kTUPp3pQraP9vpYb3S1qixU6e7K00", I["hero_mux"])  # (Dec 13) the trade's own hero cut on Mux (data/industries.json hero_mux): data-mux + poster
@@ -2616,6 +2619,7 @@ def _pr_gband(G):
     # Simple Scheduler: a small navy banner under the feature list about booking from Google (Avoca is a Google LSA
     # booking partner): copy on the left, a Local Services ad mock on the right; the Book button gets tapped and a
     # "You're booked" card pops up (CSS loop, still under reduced motion). Per Carey, Dec 9.
+    # (Dec 15) only the listing with Book online shows (Carey: "simplify this a bit maybe just show one listing").
     star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>'
     gg = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#188038"/><path d="M7 12.4l3.2 3.2L17.2 8.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     ic = {"cal": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
@@ -2634,7 +2638,9 @@ def _pr_gband(G):
     # with "pick": a played flow instead of the CSS loop. A cursor taps Book online, a time picker opens, it taps a slot
     # (turns blue), then the picker becomes the booked card. Driven by outbound.js (.gb-flow); reduced motion shows the booked card.
     K = G.get("pick")
-    pick = (f'          <div class="gb-pick" aria-hidden="true"><b>{_e(K["title"])}</b><span class="gb-day">{_e(K["day"])}</span><span class="gb-slots">'
+    # (Dec 15) Carey: make it clear this is Avoca Simple Scheduler: a brand row on the picker and the booked card
+    brand = '<span class="gb-brand"><svg viewBox="0 0 29.9441 29.798" fill="none" aria-hidden="true"><g><g><path d="M15.6431 7.27325L15.4478 7.25825C11.3215 7.07296 7.21524 6.38192 3.24416 5.20512C4.7064 6.86265 8.86277 11.7752 11.1763 16.6376L11.2314 16.7528C12.9891 20.2081 14.3562 23.8587 15.2676 27.6445C16.1539 25.0855 18.167 19.7874 20.9012 15.7913L21.0113 15.6261C23.1696 12.2309 25.7286 9.09104 28.653 6.30177C25.9639 6.80253 20.4255 7.65884 15.6482 7.27325H15.6431Z" fill="#0d204f"/><path d="M20.9811 17.9847C18.8479 21.5502 17.2554 25.7166 16.4492 28.0551L16.1487 28.9215C16.5594 29.8078 17.7262 30.1033 18.4973 29.4273C20.0697 28.0602 21.6371 26.6931 23.2095 25.321C23.6452 24.9404 23.8255 24.3495 23.6752 23.7936C23.0443 21.445 22.4133 19.0964 21.7824 16.7478L20.9861 17.9998L20.9761 17.9847H20.9811Z" fill="#0d204f"/><path d="M1.33121 4.9248C0.499935 5.02495 -0.146042 5.81617 0.0292266 6.71254C0.42984 8.75567 0.83043 10.8038 1.22604 12.8469C1.3362 13.4128 1.76188 13.8685 2.31773 14.0137C4.67634 14.6447 7.03994 15.2757 9.39855 15.9066C7.04495 11.545 3.43443 7.30845 2.30771 6.02649L1.33121 4.91982V4.9248Z" fill="#0d204f"/><path d="M17.591 6.11172C21.6823 6.18183 26.0189 5.5158 28.4176 5.07012L29.5894 4.85479C30.2604 4.05858 29.9449 2.81166 28.9334 2.46613C26.9654 1.79009 24.9923 1.11406 23.0243 0.43803C22.4785 0.252747 21.8726 0.392947 21.467 0.798567C19.7243 2.54624 17.9766 4.28892 16.2339 6.0366L17.606 6.09669L17.596 6.11671L17.591 6.11172Z" fill="#0d204f"/></g></g></svg>Avoca Simple Scheduler</span>' if K else ""
+    pick = (f'          <div class="gb-pick" aria-hidden="true">{brand}<b>{_e(K["title"])}</b><span class="gb-day">{_e(K["day"])}</span><span class="gb-slots">'
             + "".join(f'<span class="gb-slot{" is-full" if i in K.get("full", []) else ""}{" is-pick" if i == K["choose"] else ""}">{_e(x)}</span>' for i, x in enumerate(K["slots"]))
             + '</span></div>\n          <svg class="gb-cur" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 3 L5 24.5 L10.2 19.6 L13.6 27.4 L17.4 25.8 L14.1 18.2 L21.2 18.2 Z"/></svg>\n') if K else ""
     return f"""    <section class="pr-gb{" gb-flow" if K else ""}" aria-labelledby="prGoogle">
@@ -2646,12 +2652,12 @@ def _pr_gband(G):
           <a class="pr-gb-link" href="{_e(G["link"]["href"])}">{_e(G["link"]["label"])}<svg data-lt="arrow-right" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4L12.5 8l-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
         <div class="pr-gb-art" role="img" aria-label="A Google Local Services ad with a Book online button. Tapping it and picking a time books the job and adds it to ServiceTitan.">
-          <div class="gb-serp" aria-hidden="true">
+          <div class="gb-serp gb-solo" aria-hidden="true">
             <div class="gb-search">{_G_LOGO}<span>{_e(G["query"])}</span>{ic["srch"]}</div>
             <p class="gb-spon">Sponsored</p>
-            <ul class="gb-ads">{"".join(ad(a) for a in G["ads"])}</ul>
+            <ul class="gb-ads">{"".join(ad(a) for a in ([a for a in G["ads"] if a.get("book")] or G["ads"])[:1])}</ul>
           </div>
-{pick}          <div class="gb-done" aria-hidden="true"><i>{ic["ok"]}</i><div><b>{_e(B[0])}</b><span>{_e(B[1])}</span><em>{ic["ok"]}{_e(B[2])}</em></div></div>
+{pick}          <div class="gb-done" aria-hidden="true">{brand}<i>{ic["ok"]}</i><div><b>{_e(B[0])}</b><span>{_e(B[1])}</span><em>{ic["ok"]}{_e(B[2])}</em></div></div>
         </div>
       </div>
     </section>
@@ -3540,7 +3546,7 @@ def _pk_cp(text, what):
     return f'<button type="button" class="pk-cp" data-copy="{_h.escape(text)}" aria-label="Copy {_h.escape(what)}">{_PK_COPY_ICON}<em data-copy-label></em></button>'
 def _pk_cpw(html, text, what): return f'<span class="pk-cpw">{html}{_pk_cp(text, what)}</span>'
 # no banner or navbar on the press kit
-_m_stmt = " ".join(_cr["hero"]["title_top"] + _cr["hero"]["title_bottom"]) + "."  # every headline line, not just the first of each
+_m_stmt = (_cr["hero"].get("mission") or " ".join(_cr["hero"]["title_top"] + _cr["hero"]["title_bottom"])) + "."  # every headline line, not just the first of each
 presskit = pkhead.replace("{TITLE}", "Press Kit | Avoca") + "\n" + '<body class="cms pk-nonav">\n' + '''  <header class="pk-bar"><div class="pk-wrap pk-bar-in">
     <a href="index.html" class="pk-bar-logo" aria-label="Avoca home"><img src="assets/press/avoca-lockup-white.svg" alt="Avoca" /></a>
     <div class="pk-bar-acts">

@@ -346,7 +346,7 @@
       "gband": {
         "badge": "Reserve with Google Partner",
         "title": "Book straight from Google",
-        "text": "Customers tap Book on your Local Services ad and pick a time your team can take.",
+        "text": "Customers tap Book on your Local Services ad and pick a time in Avoca Simple Scheduler.",
         "link": {
           "label": "How it works with Google LSA",
           "href": "google-lsa.html"
@@ -614,7 +614,7 @@
         "anim": "assets/google-lsa/hero/anim.html"
       },
       "why": {
-        "title": "How Avoca answers each button",
+        "title": "How Avoca books every Google lead",
         "items": [
           {
             "title": "Tap Call: Responder answers"
@@ -652,7 +652,7 @@
       "gband": {
         "badge": "Reserve with Google Partner",
         "title": "Book straight from Google",
-        "text": "Google approved Avoca as a Booking Partner, so customers can book from your ad without calling.",
+        "text": "Customers book right from your ad, no call needed.",
         "link": {
           "label": "See Simple Scheduler",
           "href": "simple-scheduler.html"
@@ -853,7 +853,7 @@
         ]
       },
       "features": {
-        "title": "Coach every call, lift your booking rate",
+        "title": "Coach your team to book more jobs",
         "sub": "Every call scored, so you know who to coach and why.",
         "demo": "coach",
         "items": [
@@ -1078,7 +1078,7 @@
       "name": "Brody Pennell",
       "headline": "Call types fixed automatically",
       "stat": "7,000+",
-      "stat_label": "calls retyped in ServiceTitan in 90 days, with no one touching them",
+      "stat_label": "mislabeled calls corrected in ServiceTitan in 90 days",
       "by": "Manny Andrade",
       "role": "Call Center Manager, Brody Pennell",
       "quote": "It gave me back at least three hours a day."

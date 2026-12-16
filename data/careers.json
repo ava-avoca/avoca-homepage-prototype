@@ -1,13 +1,12 @@
 {
  "hero": {
   "title_top": [
-   "Build the",
-   "operating layer"
+   "Join us to build"
   ],
   "title_bottom": [
    "for the trades"
   ],
-  "lede": "Join us as we build the AI operating layer powering the $1 trillion+ industry.",
+  "lede": "We’re building for the hardworking pros behind a $1 trillion+ industry.",
   "cta": "View open roles",
   "photos_top": [
    {
@@ -43,7 +42,8 @@
     "src": "assets/placeholders/unsplash-1595351298020-038700609878.jpg",
     "pos": "50% 50%"
    }
-  ]
+  ],
+  "mission": "Build the operating layer for the trades"
  },
  "who": {
   "num": "01",
@@ -149,7 +149,7 @@
   "stat": "283",
   "stat_label": "employees and counting",
   "body": "",
-  "milestones_note": "Orange squares: 'at' is the employee number when it happened. Dec 14 (Ava, public sources): YC Winter 2023, at 2 = the two founders (confirmed). First home-services customer = Rescue Air, 2023 (Fortune, Apr 27 2026); 'first paying' isn't provable (restaurant customers came first), so the label says home-services. Series A: never announced alone; it went public Apr 27 2026 with the Series B (Kleiner Perkins post is the link). Series B: Apr 2026, Fortune. 'Booked $1B Jobs' removed: nothing public says we've crossed it. The 'at' counts (5, 90, 200) and today's 283 are NOT confirmed: only Rippling/Erika can confirm them. The last entry ('now') is today's headcount (stat).",
+  "milestones_note": "Orange squares: 'at' is the employee number when it happened. Dec 14 (Ava, public sources): YC Winter 2023, at 2 = the two founders (confirmed). First home-services customer = Rescue Air, 2023 (Fortune, Apr 27 2026); 'first paying' isn't provable (restaurant customers came first), so the label says home-services. Series A: never announced alone; it went public Apr 27 2026 with the Series B (Kleiner Perkins post is the link). Series B: Apr 2026, Fortune. 'Booked $1B Jobs' removed: nothing public says we've crossed it. The 'at' counts (5, 90, 200) and today's 283 are NOT confirmed: only Rippling/Erika can confirm them. The last entry ('now') is today's headcount (stat). Santa Barbara office (Carey, Dec 15): #office-santa-barbara opened Apr 3 2026 and the team was in 419 State St by Apr 8 2026, so April 2026; its 'at' (190, between the Series A and B) is a placeholder like the others.",
   "milestones": [
    {
     "label": "Got into Y Combinator",
@@ -169,6 +169,11 @@
     "date": "April 2026",
     "href": "https://www.kleinerperkins.com/perspectives/avoca-bringing-ai-to-the-backbone-of-the-real-economy/",
     "link": "Read the announcement"
+   },
+   {
+    "label": "Opened our Santa Barbara office",
+    "at": 190,
+    "date": "April 2026"
    },
    {
     "label": "Raised our Series B",

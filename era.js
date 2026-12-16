@@ -58,9 +58,9 @@
   (() => {
     const tag = document.getElementById("eraTag"); if (!tag) return;
     const btn = tag.querySelector(".era-tag-btn"), txt = tag.querySelector(".era-tag-txt"), menu = tag.querySelector(".era-tag-menu");
-    let items = ["every industry", "HVAC & Plumbing", "Junk Removal", "Movers", "Home Services", "Garage Door", "Electrical", "Auto", "Restoration", "Energy & Fuel", "Pest Control", "Roofing"] // (Dec 14) the nav's Industries copy, same order;
+    let items = ["every trade", "HVAC & Plumbing", "Junk Removal", "Movers", "Home Services", "Garage Door", "Electrical", "Auto", "Restoration", "Energy & Fuel", "Pest Control", "Roofing"] // (Dec 14) the nav's Industries copy, same order;
     const ICON = { // Phosphor (same set as the industries ticker), 256 viewBox
-      "every industry": "<path d=\"M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z\"/>",
+      "every trade": "<path d=\"M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z\"/>",
       "HVAC & Plumbing": "<path d=\"M233,135a60,60,0,0,0-89.62-35.45l16.39-65.44a8,8,0,0,0-3.45-8.68A60,60,0,1,0,95.69,128.91L30.82,147.44a8,8,0,0,0-5.8,7.32,60,60,0,0,0,44.42,60.66,60.52,60.52,0,0,0,15.62,2.07,60.07,60.07,0,0,0,59.88-62l48.48,46.92a8,8,0,0,0,9.25,1.35A60,60,0,0,0,233,135Zm-121-7a16,16,0,1,1,16,16A16,16,0,0,1,112,128ZM80,76a44,44,0,0,1,62.75-39.82L127.77,96A32,32,0,0,0,99.85,112.8,43.85,43.85,0,0,1,80,76Zm27,119.57a44,44,0,0,1-65.86-34.43l59.31-16.94A32,32,0,0,0,128,160l.91,0A43.82,43.82,0,0,1,107,195.57Zm106.17-23a43.92,43.92,0,0,1-13,14.14l-44.32-42.89a31.91,31.91,0,0,0-.59-32.57,44,44,0,0,1,57.91,61.32Z\"/>",
       "Junk Removal": "<path d=\"M255.42,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-8-8H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A7.94,7.94,0,0,0,255.42,117ZM192,88h34.58l9.6,24H192ZM32,72H176v64H32ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208Zm81-24H111a32,32,0,0,0-62,0H32V152H176v12.31A32.11,32.11,0,0,0,161,184Zm31,24a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm48-24H223a32.06,32.06,0,0,0-31-24V128h48Z\"/>",
       "Movers": "<path d=\"M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z\"/>",
@@ -73,7 +73,7 @@
       "Pest Control": "<path d=\"M144,92a12,12,0,1,1,12,12A12,12,0,0,1,144,92ZM100,80a12,12,0,1,0,12,12A12,12,0,0,0,100,80Zm116,64A87.76,87.76,0,0,1,213,167l22.24,9.72A8,8,0,0,1,232,192a7.89,7.89,0,0,1-3.2-.67L207.38,182a88,88,0,0,1-158.76,0L27.2,191.33A7.89,7.89,0,0,1,24,192a8,8,0,0,1-3.2-15.33L43,167A87.76,87.76,0,0,1,40,144v-8H16a8,8,0,0,1,0-16H40v-8a87.76,87.76,0,0,1,3-23L20.8,79.33a8,8,0,1,1,6.4-14.66L48.62,74a88,88,0,0,1,158.76,0l21.42-9.36a8,8,0,0,1,6.4,14.66L213,89.05a87.76,87.76,0,0,1,3,23v8h24a8,8,0,0,1,0,16H216ZM56,120H200v-8a72,72,0,0,0-144,0Zm64,95.54V136H56v8A72.08,72.08,0,0,0,120,215.54ZM200,144v-8H136v79.54A72.08,72.08,0,0,0,200,144Z\"/>",
       "Roofing": "<path d=\"M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z\"/>",
     };
-    // each trade links to its industry page; "every industry" (the header row) goes home
+    // each trade links to its industry page; "every trade" (the header row) goes home
     let HREF = ["index.html", "industry-hvac.html", "industry-junk-removal.html", "industry-movers.html", "industry-home-services.html", "industry-garage-door.html", "industry-electrical.html", "industry-auto.html", "industry-restoration.html", "industry-energy.html", "industry-pest-control.html", "industry-roofing.html"];
     const here = (document.querySelector('meta[name="avoca-page"]')?.content || location.pathname.split("/").pop() || "index").replace(/\.html$/, "") + ".html"; // (Dec 14) file stem: pages live at /industries/<slug> now
     // (Dec 13) industry pages: "The AI front office for every moment", and the menu lists our products instead of trades
@@ -113,7 +113,7 @@
       if (sheet && menu.parentNode !== document.body) document.body.appendChild(menu);
       if (!sheet && menu.parentNode !== tag) tag.appendChild(menu); }
     // intro, part of the page-load sequence: (1) the word fades in and scrolls a short reel of trades on one eased curve (the
-    // count-up ease), landing on "every industry"; the line sits centred on its own meanwhile; (2) the dot and Book a Demo
+    // count-up ease), landing on "every trade"; the line sits centred on its own meanwhile; (2) the dot and Book a Demo
     // then fade in while the whole row glides over so the full content ends up centred.
     let stopIntro = null;
     const intro = () => {
@@ -147,7 +147,7 @@
         const x = Math.min(1, (now - t0) / DUR), rh = reel.firstChild.offsetHeight;
         win.style.opacity = Math.min(1, x / .3);
         reel.style.transform = `translate3d(0, ${-(rows.length - 1) * rh * ease(x)}px, 0)`;
-        // (Dec 14) the window tracks the width of the word passing through it, so it lands exactly on "every industry" (no gap, no jump)
+        // (Dec 14) the window tracks the width of the word passing through it, so it lands exactly on "every trade" (no gap, no jump)
         const f = (rows.length - 1) * ease(x), k = Math.min(rows.length - 2, Math.floor(f)), ws = [...reel.children].map(e => e.scrollWidth);
         win.style.width = (ws[k] + (ws[k + 1] - ws[k]) * (f - k)) + "px";
         if (x < 1) raf = requestAnimationFrame(run); else { cur = 0; setTimeout(() => finish(), 120); }
