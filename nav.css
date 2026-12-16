@@ -661,3 +661,9 @@ body .nav .nav-login, body .nav .nav-demo { font-weight: 500; }
 }
 /* (Dec 16) Esteban: under 1400px the spotlight past the divider has no room (213px at 1440, 53px at 1280): drop it and the divider */
 @media (max-width: 1399px) { :is(#np-serve, #np-solutions) .np-spot, #np-explore .np-mission, .nav-vrule { display: none !important; } } /* Explore keeps its spotlight card; its mission line (pinned at 1002px) would run off the edge */
+/* (Dec 16) Esteban: at this width the Explore spotlight sits on the left, right after Connect, with the divider between them
+   (same 96px rhythm as the Discover/Connect gap) */
+@media (min-width: 1181px) and (max-width: 1399px) {
+  .nav:has(#np-explore.active) .nav-vrule { display: block !important; left: 396px; }
+  #np-explore .np-spot { left: 493px; }
+}
