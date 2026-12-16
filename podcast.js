@@ -39,9 +39,13 @@
   document.addEventListener("visibilitychange", sync);
   function heroClip(e) {
     hls?.destroy(); hls = null; clearTimeout(clipT); const n = ++clipN;
-    bg.innerHTML = `<img src="${thumb(e, 1920)}" alt=""${firstClip ? ' fetchpriority="high"' : ""} decoding="async">`;
     // the short muted preview clip the current site plays on thumbnail hover (/media); the full episode stream if there isn't one
     const clip = e.hoverMuxPlaybackId || e.muxPlaybackId;
+    // (Dec 15) Esteban: no jump on load. The still is the clip's own frame at `at` and the clip starts playing from there, so the
+    // fade from still to video stays on the same shot (the still was the episode at 8 s while the clip started at 0 s: another shot)
+    const at = clip && clip !== e.muxPlaybackId ? 0 : 8;
+    const still = clip ? `https://image.mux.com/${clip}/thumbnail.webp?width=1920&time=${at}` : thumb(e, 1920);
+    bg.innerHTML = `<img src="${still}" alt=""${firstClip ? ' fetchpriority="high"' : ""} decoding="async">`;
     if (RM || LITE || !clip) return;
     const wait = firstClip ? loaded$ : new Promise((ok) => (clipT = setTimeout(ok, 350)));
     firstClip = false;
@@ -50,10 +54,12 @@
       const v = document.createElement("video"); v.muted = true; v.loop = true; v.playsInline = true; v.preload = "none"; v.setAttribute("playsinline", "");
       bg.append(v);
       const src = `https://stream.mux.com/${clip}.m3u8`;
-      v.addEventListener("playing", () => v.classList.add("on"), { once: true });
+      // fade in only once it's playing from `at`, never on a frame from the start of the clip
+      const show = () => { if (v.currentTime < at - 0.5) return; v.classList.add("on"); v.removeEventListener("playing", show); v.removeEventListener("timeupdate", show); };
+      v.addEventListener("playing", show); v.addEventListener("timeupdate", show);
       // hls.js first: desktop Chrome now says it "maybe" plays HLS natively, then fails (MEDIA_ERR_SRC_NOT_SUPPORTED); native only where hls.js can't run (iOS Safari)
-      if (H?.isSupported()) { hls = new H({ capLevelToPlayerSize: true, maxBufferLength: 10, maxMaxBufferLength: 20 }); hls.loadSource(src); hls.attachMedia(v); }
-      else if (v.canPlayType("application/vnd.apple.mpegurl")) v.src = src;
+      if (H?.isSupported()) { hls = new H({ capLevelToPlayerSize: true, maxBufferLength: 10, maxMaxBufferLength: 20, startPosition: at }); hls.loadSource(src); hls.attachMedia(v); }
+      else if (v.canPlayType("application/vnd.apple.mpegurl")) { v.addEventListener("loadedmetadata", () => { if (at && v.duration > at) v.currentTime = at; }, { once: true }); v.src = src; }
       else return;
       v.dataset.ready = "1";
       if (want()) v.play().catch(() => {});
