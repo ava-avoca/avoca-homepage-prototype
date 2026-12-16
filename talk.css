@@ -278,5 +278,9 @@ html.tt-in .vox-acts { animation-delay: .58s; } html.tt-in .vox-pager { animatio
   /* step 2: the form scrolls (the layer itself takes the touch; it was pointer-events: none, so iOS wouldn't scroll it) */
   .vox-form { pointer-events: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
 }
-/* (Dec 16) Esteban: desktop: the pinned privacy links line up with the page's 32px left edge (Start over, the copy, the pager) */
-@media (min-width: 761px) { .vox-body .pc-line.pc-pin { padding-left: 32px; padding-right: 32px; } }
+/* (Dec 16) Esteban: desktop: the pinned privacy links sit on the pager's row (same line as "Swipe to hear another voice"),
+   centred between the hint and the voice dots, instead of a line of their own under it */
+@media (min-width: 761px) {
+  .vox-body .pc-line.pc-pin { left: 50%; right: auto; bottom: 32px; translate: -50% 0; height: 20px; padding: 0; align-items: center; justify-content: center; font-size: 13px; }
+}
+@media (min-width: 761px) and (max-width: 900px) { .vox-body .pc-line.pc-pin { bottom: 20px; } } /* the pager sits 20px up here */
