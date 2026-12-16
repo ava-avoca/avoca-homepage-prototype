@@ -1,0 +1,47 @@
+{
+  "_note": "Variant copy for the product-suite animation on the industry pages (parent component: product/product.js). hvac = today's copy, the reference. One file per industry slug; anything left out falls back to hvac.",
+  "company": "Comfort Air",
+  "customer": {"name": "Alejandro A.", "first": "Alejandro"},
+  "tech": "Dave",
+  "leadSources": ["Google Guaranteed", "Yelp", "Thumbtack", "Angi", "Facebook"],
+  "convert": {
+    "tag": "30s outreach",
+    "who": "Manager",
+    "thread": [
+      {"from": "in", "text": "Hey Alejandro! Saw your request on Google for an AC tune-up."},
+      {"from": "out", "text": "Yes! Can someone come look at it this week?"},
+      {"from": "in", "text": "You’re booked for Thursday at 9 AM ✓"}
+    ]
+  },
+  "call": {
+    "tag": "Issue Identified",
+    "lines": [
+      ["Alejandro", "My AC stopped blowing cold air this morning."],
+      ["Avoca", "I can get a tech out tomorrow between 8 and 10."],
+      ["Alejandro", "Can I talk to a person about pricing?"],
+      ["Avoca", "Sure, connecting you with Mike now."]
+    ]
+  },
+  "outbound": {
+    "status": "Due for a new AC",
+    "touches": [
+      {"day": "Day 1", "kind": "text", "name": "Replacement Text", "thread": [["in", "Hi Alejandro, it’s Comfort Air. Dave noted your AC is near the end of its life. Want a quote on a new one?"], ["out", "Sure, what would that run?"], ["in", "Sent you three options, starting at $8,900 ✓"]]},
+      {"day": "Day 7", "kind": "mail", "name": "Reminder Postcard", "postcard": {"brand": "Comfort Air", "headline": "Still thinking it over, Alejandro?", "body": "Your AC quote is saved. Lock in this year’s price before summer. Call (512) 555-0142."}},
+      {"day": "Day 10", "kind": "call", "name": "Follow-up Call", "lines": [["Avoca", "Hi Alejandro, checking in on the AC quote we sent."], ["Alejandro", "Good timing. Your postcard’s been on my fridge all week."], ["Avoca", "Glad it made the cut! Want it in before summer?"], ["Alejandro", "Yes please. Does Friday morning work?"], ["Avoca", "You’re set for Friday at 8 AM. Dave will text when he’s on his way."]], "result": "✓ New system booked · Fri 8 AM"}
+    ]
+  },
+  "job": {
+    "status": "AC repair with Dave, your tech",
+    "touches": [
+      {"day": "Day before", "name": "Appointment Reminder", "thread": [["in", "Hi Alejandro, it’s Comfort Air. Reminder: Dave will be there tomorrow between 8 and 10 AM to fix your AC."], ["out", "Perfect, see you then."]]},
+      {"day": "8:15 AM", "name": "On-the-Way Text"},
+      {"day": "2:00 PM", "name": "Happy Text", "thread": [["in", "Thanks for choosing Comfort Air! How did Dave do today?"], ["out", "He was great. Quick, and he explained everything."], ["in", "So glad to hear it! Would you leave us a quick review?"]]}
+    ]
+  },
+  "coach": {
+    "locations": [
+      {"label": "Austin", "name": "Jackie R."}, {"label": "Georgetown", "name": "Carey L."}, {"label": "Kyle", "name": "Sonya P."}, {"label": "San Marcos", "name": "Steven K."}, {"label": "Round Rock", "name": "Ellie M."}
+    ],
+    "rubric": ["Objection handling", "Process adherence", "Empathetic response", "Clear pricing"]
+  }
+}

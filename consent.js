@@ -212,6 +212,11 @@
     const a = e.target.closest && e.target.closest("[data-privacy-choices]"); if (!a || !window.Osano?.cm) return;
     e.preventDefault(); e.stopImmediatePropagation(); window.Osano.cm.showDrawer();
   }, true);
+  // (Dec 16) the footer's "Cookie Preferences" button does exactly what Osano's floating cookie icon does: opens the preferences drawer
+  window.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-cookie-prefs]"); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation(); window.avocaOpenCookiePreferences();
+  }, true);
   // pages without the site footer (demo, partner, talk, podcast, 404...) get the same link, in a quiet line at the end of the page
   const addLink = () => {
     if (document.querySelector("[data-privacy-choices]")) return;

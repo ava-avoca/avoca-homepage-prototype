@@ -615,7 +615,10 @@ body, button, input, select, textarea { font-family: var(--font-sans); font-weig
 .ft-col { display: flex; flex-direction: column; gap: 10px; }
 .ft-col h4 { margin: 0 0 6px; font-size: 14px; font-weight: 500; color: var(--cream); }
 .ft-col a { font-size: 14px; color: color-mix(in srgb, var(--cream) 65%, transparent); transition: color .2s; }
-.ft-col a:hover { color: var(--cream); }
+.ft-col a:hover, .ft-col .ft-cookie:hover { color: var(--cream); }
+/* (Dec 16) Cookie Preferences: a button under Legal that opens Osano's preferences, same as the floating cookie icon; looks like the links around it */
+.ft-col .ft-cookie { all: unset; box-sizing: border-box; cursor: pointer; width: fit-content; font: inherit; font-size: 14px; color: color-mix(in srgb, var(--cream) 65%, transparent); transition: color .2s; }
+.ft-col .ft-cookie:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .ft-bot { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; font-size: 13px; color: color-mix(in srgb, var(--cream) 60%, transparent); }
 .ft-bot nav { display: flex; gap: 22px; } .ft-bot a { color: inherit; text-decoration: underline; text-underline-offset: 3px; } .ft-bot a:hover { color: var(--cream); }
 @media (max-width: 1000px) { .ft-top { grid-template-columns: 1fr 1fr; } .cta { height: 560px; } .cta h2 { font-size: 36px; } }
@@ -2431,7 +2434,10 @@ body[data-era="new"] .era-side p::after { transition: opacity .9s ease; }
   .rs-spark::after, .rs-ab::after { content: ""; position: absolute; top: -40px; bottom: -36px; right: -24px; width: 1px; background: rgba(248, 246, 242, .18);
     transform-origin: top; scale: 1 0; transition: scale 1.2s cubic-bezier(.65, 0, .35, 1) .1s; }
   .rs.in .rs-spark::after, .rs.in .rs-ab::after { scale: 1; }
-  .rs-row:last-child .rs-ab::after, .rs-row:last-child .rs-spark::after { bottom: -100px; } /* last divider runs down to the closing rule: cells read as a bento */
+  /* (Dec 16) the last divider now stops exactly on the closing rule (it used to run 64px past it); every divider gets the frame's dot where it meets a hairline */
+  .rs-spark::before, .rs-ab::before { content: ""; position: absolute; z-index: 3; right: -35px; bottom: -47px; width: 22px; height: 22px;
+    background: linear-gradient(rgba(248, 246, 242, .22), rgba(248, 246, 242, .22)) center / 6px 6px no-repeat, var(--navy-deep); opacity: 0; transition: opacity .6s ease 1.1s; }
+  .rs.in .rs-spark::before, .rs.in .rs-ab::before { opacity: 1; }
   .rs-spark, .rs-ab { width: 300px; align-items: center; text-align: center; } /* text centred under each product animation; same column width so the dividers line up */
   .rs-spark .rs-sp-plot { width: 220px; }
   .rs-row:has(.rs-spark) b, .rs-row:has(.rs-ab) b { min-width: 2.1em; justify-content: flex-end; } /* same figure width: the two dividers line up */

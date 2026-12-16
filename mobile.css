@@ -873,7 +873,7 @@
 @media (max-width: 760px) {
   body .site-ft .ft-col { gap: 14px; }
   body .site-ft .ft-col h4 { font-size: 1.0625rem; margin-bottom: 4px; }
-  body .site-ft .ft-col a { font-size: 1.0625rem; }
+  body .site-ft .ft-col :is(a, .ft-cookie) { font-size: 1.0625rem; }
 }
 /* (Dec 16) Esteban: tablets: the homepage nav runs full width (like the inner pages' bar) and sits higher */
 @media (min-width: 761px) and (max-width: 1180px) {
