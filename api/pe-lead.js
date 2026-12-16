@@ -5,25 +5,32 @@
 const CHANNEL = "C0CRCHL0TP1"; // #pe-nibbles
 const TAGS = "<@U09CM8F8144> <@U0BMJTKRDFU>"; // Jay, Vivian
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-// Intro email via Resend (the live site's provider; email.avoca.ai is its verified sending domain).
-//   RESEND_API_KEY   required for the email; without it only the Slack post happens
-//   PE_EMAIL_FROM    optional sender override
+// (Dec 15) Intro email from Vivian's own Gmail (shows in her Sent folder), copying Jay. Gmail API with an OAuth refresh token
+// Vivian granted once on her computer (scripts/gmail-auth.mjs, scope gmail.send only). Vercel env:
+//   GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN   all three required; without them only the Slack post happens
 const INTRO = {
-  from: process.env.PE_EMAIL_FROM || "Jay & Vivian at Avoca <pe@email.avoca.ai>",
-  cc: ["jp@avoca.ai", "vivian@avoca.ai"],
-  reply_to: ["jp@avoca.ai", "vivian@avoca.ai"],
+  from: "Vivian Tang <vivian@avoca.ai>",
+  cc: "jp@avoca.ai",
   subject: "Looking forward to connecting",
-  text: "Hi there,\n\nThanks for reaching out about Avoca for your portfolio. Looking forward to connecting.\n\nWe'll follow up shortly to find a time. In the meantime, reply here with anything you'd like us to cover.\n\nJay Parekh & Vivian Tang\nAvoca",
+  text: "Hi there,\n\nThanks for reaching out about Avoca for your portfolio. Looking forward to connecting.\n\nWe'll follow up shortly to find a time. In the meantime, reply here with anything you'd like us to cover.\n\nVivian Tang\nAvoca",
 };
 const introHtml = () => INTRO.text.split("\n\n").map((p) => `<p style="margin:0 0 16px;font:15px/1.5 -apple-system,Helvetica,Arial,sans-serif;color:#0D204F">${p.replace(/\n/g, "<br>")}</p>`).join("");
+const b64url = (s) => Buffer.from(s).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 async function sendIntro(to) {
-  const key = process.env.RESEND_API_KEY;
-  if (!key) return;
-  await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-    body: JSON.stringify({ ...INTRO, to: [to], html: introHtml() }),
-  });
+  const { GMAIL_CLIENT_ID: id, GMAIL_CLIENT_SECRET: secret, GMAIL_REFRESH_TOKEN: refresh } = process.env;
+  if (!id || !secret || !refresh) return false;
+  const t = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ client_id: id, client_secret: secret, refresh_token: refresh, grant_type: "refresh_token" }) }).then((r) => r.json());
+  if (!t.access_token) { console.error("[pe-lead] gmail token refresh failed", t.error); return false; }
+  const boundary = "avoca-" + Date.now().toString(36);
+  const mime = [`From: ${INTRO.from}`, `To: ${to}`, `Cc: ${INTRO.cc}`, `Subject: ${INTRO.subject}`, "MIME-Version: 1.0",
+    `Content-Type: multipart/alternative; boundary="${boundary}"`, "",
+    `--${boundary}`, "Content-Type: text/plain; charset=UTF-8", "", INTRO.text, "",
+    `--${boundary}`, "Content-Type: text/html; charset=UTF-8", "", introHtml(), "", `--${boundary}--`, ""].join("\r\n");
+  const r = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", { method: "POST",
+    headers: { "content-type": "application/json", authorization: `Bearer ${t.access_token}` }, body: JSON.stringify({ raw: b64url(mime) }) });
+  if (!r.ok) { console.error("[pe-lead] gmail send failed", r.status, (await r.text()).slice(0, 300)); return false; }
+  return true;
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -53,20 +60,21 @@ module.exports = async function handler(req, res) {
     { type: "context", elements: [{ type: "mrkdwn", text: `${esc(page || "private-equity")} · ${new Date().toISOString().replace("T", " ").slice(0, 16)} UTC` }] },
   ];
 
-  // the lead also gets a short intro email from Jay and Vivian (best effort: a failed email never loses the lead)
-  const mail = sendIntro(email).catch(() => {});
+  // the lead also gets a short intro email from Vivian (Jay copied) (best effort: a failed email never loses the lead)
+  const mail = sendIntro(email).catch((e) => { console.error("[pe-lead] gmail error", e && e.message); return false; });
 
   const hook = process.env.SLACK_PE_WEBHOOK_URL, token = process.env.SLACK_BOT_TOKEN;
-  if (!hook && !token) return res.status(500).json({ ok: false, error: "not configured" });
+  // no Slack yet: the intro email copies Jay, so a sent email still reaches the team
+  if (!hook && !token) return (await mail) ? res.status(200).json({ ok: true }) : res.status(500).json({ ok: false, error: "not configured" });
   try {
     const r = hook
       ? await fetch(hook, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, blocks }) })
       : await fetch("https://slack.com/api/chat.postMessage", { method: "POST", headers: { "content-type": "application/json; charset=utf-8", authorization: `Bearer ${token}` }, body: JSON.stringify({ channel: CHANNEL, text, blocks }) });
     const out = hook ? { ok: r.ok } : await r.json();
     await mail;
-    if (!out.ok) return res.status(502).json({ ok: false, error: "slack" });
+    if (!out.ok) return (await mail) ? res.status(200).json({ ok: true }) : res.status(502).json({ ok: false, error: "slack" });
     return res.status(200).json({ ok: true });
   } catch {
-    return res.status(502).json({ ok: false, error: "slack" });
+    return (await mail) ? res.status(200).json({ ok: true }) : res.status(502).json({ ok: false, error: "slack" });
   }
 };

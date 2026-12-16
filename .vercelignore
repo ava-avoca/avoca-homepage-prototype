@@ -66,3 +66,6 @@ assets/careers/nyc-sunset.jpg
 assets/outbound/hero-ambient.jpg
 data/blog-raw.json
 assets/direct-mail/film.mp4
+
+# (Dec 15) one-time setup scripts, not served
+scripts/

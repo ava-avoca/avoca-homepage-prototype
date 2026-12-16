@@ -1707,3 +1707,6 @@ dialog.dm.dm-simple:has(#peForm) .dm-card { padding: 0 40px 36px; }
     color-mix(in srgb, var(--cream) 45%, transparent) 42%, color-mix(in srgb, var(--cream) 72%, transparent) 60%,
     color-mix(in srgb, var(--cream) 90%, transparent) 76%, var(--cream) 90%); }
 }
+
+/* (Dec 15) Esteban: "Enterprise-grade security" stays on one line on desktop, at a smaller size */
+@media (min-width: 761px) { .sg-trust-stat b { white-space: nowrap; font-size: clamp(1.75rem, 2.6vw, 2.75rem); } }

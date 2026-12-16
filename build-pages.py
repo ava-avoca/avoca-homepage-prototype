@@ -97,7 +97,7 @@ tail = f'''
 </body>
 </html>
 '''
-V = "474"  # bumped Dec 15 (Safari product blocks, careers pin, popup + call polish)
+V = "475"  # bumped Dec 15 (PE intro email from Vivian, PE page trims)
 home = head.replace("{TITLE}", "Customers | Avoca") + "\n" + top + '''
   <main class="cms-home" id="cmsHome">
     <section class="ch-hero">
