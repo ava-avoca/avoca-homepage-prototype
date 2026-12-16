@@ -65,19 +65,13 @@ window.addEventListener("submit", (ev) => {
   ev.preventDefault(); ev.stopImmediatePropagation();
   bizClear(x); x.focus();
 }, true);
-/* (Dec 16) Esteban: subscribe forms (blog post, changelog post, events, podcast) push the email to HubSpot through the
- * public Forms Submission API (no key; HubSpot's own embed posts to the same place), into live avoca.ai's native subscribe
- * form. Any email is fine here (no business-email rule). `source` lands in pageName so each list can be told apart.
- * `extra` = hidden contact fields: blog + podcast send { subscribed_to_newsletter: true } (bool) so HubSpot lists them.
- * NB the form must accept email-only submissions (RevOps): when it still required name + phone it answered 400 REQUIRED_FIELD. */
-const SUB_PORTAL = "47270154", SUB_FORM = "b54268f8-8f4c-4ea8-b527-898bb2fce758"; // live avoca.ai's subscribe form (BlogSubscribe.tsx)
+/* (Dec 16) Esteban: subscribe forms (blog post, changelog post, events, podcast) sync the contact through our own
+ * /api/subscribe (HubSpot CRM API upsert by email, no form submission, no deal). Any email is fine here (no business-email rule).
+ * `extra` = contact fields: blog + podcast send { subscribed_to_newsletter: true } (the server allow-lists it) so HubSpot lists them. */
 window.avocaSubscribe = (email, source, extra = {}) => {
   email = (email || "").trim(); if (!email) return Promise.resolve(false);
-  const ck = (n) => { const m = document.cookie.split("; ").find((c) => c.startsWith(n + "=")); return m ? decodeURIComponent(m.slice(n.length + 1)) : ""; };
-  const context = { pageUri: location.href, pageName: source || document.title }; const hutk = ck("hubspotutk"); if (hutk) context.hutk = hutk;
-  return fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${SUB_PORTAL}/${SUB_FORM}`, { method: "POST", keepalive: true,
-    headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: [{ objectTypeId: "0-1", name: "email", value: email },
-      ...Object.entries(extra).map(([name, value]) => ({ objectTypeId: "0-1", name, value: String(value) }))], context }) })
+  return fetch("/api/subscribe", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, source, extra }) })
     .then((r) => { if (!r.ok) r.text().then((t) => console.warn("[subscribe]", r.status, t)); return r.ok; })
     .catch((e) => { console.warn("[subscribe] failed", e); return false; });
 };

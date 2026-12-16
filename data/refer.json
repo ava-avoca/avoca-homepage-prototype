@@ -46,7 +46,7 @@
       {
         "name": "Signed deal",
         "per": "Per signed deal",
-        "amount": "$600",
+        "amount": "+$600",
         "text": "When a referral signs a contract with Avoca, you earn an additional $600 bonus."
       }
     ]

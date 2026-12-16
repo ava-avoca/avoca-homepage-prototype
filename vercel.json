@@ -34,7 +34,7 @@
       "permanent": false
     },
     {
-      "source": "/api/:path((?!(?:revalidate|customers|demo-call|twilio|try-avoca-lead|hubspot-fallback-lead|hubspot-try-ai-sync|internal|pe-lead|vault-login)(?:/|$)).*)",
+      "source": "/api/:path((?!(?:revalidate|customers|demo-call|twilio|try-avoca-lead|hubspot-fallback-lead|hubspot-try-ai-sync|internal|pe-lead|vault-login|subscribe)(?:/|$)).*)",
       "destination": "https://app.avoca.ai/api/:path",
       "permanent": false
     },
